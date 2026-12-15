@@ -970,7 +970,7 @@
           "id": "campaign-skeletons",
           "level": 12,
           "label": "Skeletal Snipers, Unearth and Raging Spirits",
-          "summary": "Volcano is the first real skill gem and doubles as the ignite source: Skeletal Snipers fire a gas arrow on Command that explodes on ignited enemies, which is the campaign's single-target damage. Unearth adds temporary bone constructs, Frost Bomb applies exposure, and the King in the Mists Spirit gem buys Raging Spirits so every Volcano spawns more bodies.",
+          "summary": "Volcano is the first real skill gem and supplies fire damage and ignite; Skeletal Snipers fire a gas arrow on Command for single-target damage. Pinned Gas Arrow text says the cloud explodes only when hit by a Detonator Skill, and no skill in this loadout has the Detonator tag, so that explosion is UNVERIFIED here. Unearth adds temporary bone constructs, Frost Bomb applies exposure, and the King in the Mists Spirit gem buys Raging Spirits so every Volcano spawns more bodies.",
           "main": "Skeletal Sniper Minion",
           "gems": [
             {
@@ -1010,7 +1010,7 @@
               ]
             }
           ],
-          "watch": "Raging Spirits costs 30 Spirit and must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns the pool long before the damage matters. Attribute nodes: 2 Strength, 4 Intelligence. The Spell Damage and Energy Shield recharge points taken here are temporary filler and are refunded at level 24.",
+          "watch": "Raging Spirits costs 30 Spirit and must be toggled on in the Skills panel by right-clicking the gem, otherwise Volcano never summons them. Do not level Volcano past 7; the mana cost outruns the pool long before the damage matters. Do not count on Gas Arrow clouds exploding until a Detonator skill is verified. Attribute nodes: 2 Strength, 4 Intelligence. The Spell Damage and Energy Shield recharge points taken here are temporary filler and are refunded at level 24.",
           "goals": [
             "Cut Volcano from the Primal tab, then Skeletal Sniper from the Occult tab.",
             "Bank the King in the Mists Spirit gem for Raging Spirits.",
@@ -1059,16 +1059,28 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Skeletal Sniper Command gas arrow needs an ignited target or detonator; Raging Spirits spawns from Fire Spells you cast yourself and must be active",
+                "context": "Raging Spirits spawns from Fire Spells you cast yourself and must be active; Volcano is a self-cast Fire Spell",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 skill descriptions: SummonSkeletalSnipersPlayer fires a gas arrow on Command and RagingSpiritsPlayer summons from Fire Spells you use yourself; Volcano is a self-cast Fire Spell in pinned skill data.",
+                "source": "Pinned PoB2 v0.26.0 RagingSpiritsPlayer description: Fire Spells you use yourself also summon Raging Spirits; VolcanoPlayer skillTypes include Spell and Fire; pinned src/generated/poe2/gems.json Raging Spirits has persistent/buff/minion tags.",
                 "satisfied": true
               },
               {
+                "check": "skill-dependency",
+                "context": "Skeletal Sniper Command fires a Gas Arrow; pinned Gas Arrow text says the cloud explodes only when hit by a Detonator Skill, Volcano has no Detonator tag, and no other skill in this loadout has the Detonator tag, so igniting and exploding the cloud with Volcano is UNVERIFIED",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/minion.lua GasShotSkeletonSniperMinion description: the cloud will explode if hit by a Detonator Skill; pinned src/Data/Skills/act_str.lua VolcanoPlayer skillTypes contain no Detonator; pinned src/Data/Skills/act_int.lua SummonSkeletalSnipersPlayer Command fires a gas arrow; no Detonator skill is in this level-12 loadout."
+              },
+              {
                 "check": "target",
-                "context": "Volcano provides the ignite for Skeletal Sniper gas arrows; Unearth needs corpses or dead Reviving Minions",
+                "context": "Gas Arrow cloud explosion requires a Detonator Skill hit; no pinned Detonator skill is present in this level-12 loadout and Volcano is not a Detonator",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 GasShotSkeletonSniperMinion description requires a Detonator Skill hit; VolcanoPlayer skillTypes contain no Detonator; no Detonator skill appears in this step."
+              },
+              {
+                "check": "target",
+                "context": "Unearth needs Corpses or dead Reviving Minions; Frost Bomb applies Elemental Exposure and leaves a Cold Infusion remnant",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 Volcano player description and SummonSkeletalSnipersPlayer Command description; Unearth description consumes Corpses and dead Reviving Minions.",
+                "source": "Pinned PoB2 v0.26.0 UnearthPlayer description consumes Corpses and dead Reviving Minions; FrostBombPlayer description applies Elemental Exposure and leaves a Cold Infusion.",
                 "satisfied": true
               },
               {
@@ -1113,7 +1125,7 @@
           "id": "campaign-command",
           "level": 24,
           "label": "Barya of Kelari and the command rotation",
-          "summary": "The first two ascendancy points go into Barya of Kelari and Kelari's Deception, which is what makes this a Djinn build: Kelari is summoned once and then acts on Command, and Kelari's Deception is the heavy hit. Skeletal Arsonists take over pack clearing and Freezing Mark marks bosses for stronger armour break; the two filler points from the early levels are refunded to reach At your Command.",
+          "summary": "The first two ascendancy points go into Barya of Kelari and Kelari's Deception, which is what makes this a Djinn build: Kelari is summoned once and then acts on Command, and Kelari's Deception is the heavy hit. Skeletal Arsonists take over pack clearing, and the two filler points from the early levels are refunded to reach At your Command.",
           "switchWhen": "At Lv 24, once the first trial's two points buy Barya of Kelari: summon Kelari and drive him with Command; the skeletons keep clearing.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
@@ -1141,23 +1153,13 @@
               ]
             },
             {
-              "slot": "Mark",
-              "gems": [
-                {
-                  "name": "Freezing Mark",
-                  "maxLevel": 1
-                },
-                "Mark for Death I"
-              ]
-            },
-            {
               "slot": "Spirit",
               "gems": [
                 "Raging Spirits"
               ]
             }
           ],
-          "watch": "Kelari does not act on his own. The shell is broken if you stop pressing the Command key, so bind Kelari's Deception next to Frost Bomb. Never level Freezing Mark, it is a debuff application, not damage. Kelari's Spirit cost is not fixed in the pinned data; confirm the total in the Skills panel. Attribute nodes: 4 Strength, 10 Intelligence.",
+          "watch": "Kelari does not act on his own. The shell is broken if you stop pressing the Command key, so bind Kelari's Deception next to Frost Bomb. Volcano stays capped at gem level 7. Kelari's Spirit cost is not fixed in the pinned data; confirm the total in the Skills panel. Attribute nodes: 4 Strength, 10 Intelligence.",
           "goals": [
             "Finish the first Trial of the Sekhemas and take Barya of Kelari and Kelari's Deception.",
             "Bank the first Lesser Jeweller's Orb (drop level 25) for the Djinn link; Bidding I and Brutality II fit a fresh gem.",
@@ -1208,35 +1210,35 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Kelari only acts on Command and Kelari's Deception is the damage Command; Freezing Mark is a Mark with no Hit, so Armour Demolisher I does not support it; Mark for Death I only makes armour break applied to the marked target stronger",
+                "context": "Kelari only acts on Command and Kelari's Deception is the damage Command; Marks wait for the break-armour ring at level 38",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 skill descriptions for SummonSandDjinnPlayer, ExplosiveTeleportSandDjinn, FreezingMarkPlayer and Mark for Death; FreezingMarkPlayer has Mark/Buff/Cold/Duration and no Hit skill type; SupportArcaneSurge/ArmourDemolisher support matching requires Hit for Armour Demolisher I.",
+                "source": "Pinned PoB2 v0.26.0 SummonSandDjinnPlayer description: Kelari will only act when you Command him; ExplosiveTeleportSandDjinn description; Freezing Mark and Mark for Death I move to campaign-army at level 38.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Freezing Mark targets one enemy; Kelari's Deception targets a location; Skeletal Arsonists need no corpses",
+                "context": "Kelari's Deception targets a location; Skeletal Arsonists summon bomb-throwing minions without a corpse prerequisite",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions: Freezing Mark marks a target, Kelari's Deception blasts a target location, Skeletal Arsonist summons bomb-throwing minions without a corpse prerequisite.",
+                "source": "Pinned PoB2 v0.26.0 ExplosiveTeleportSandDjinn and SummonSkeletalArsonistsPlayer descriptions.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding I and Brutality II (CommandableMinion, Hit); Freezing Mark + Mark for Death I (Mark); Muster removed from Kelari (requires CreatesUndeadMinion), Loyalty removed from Raging Spirits (requires Companion) and Armour Demolisher I removed from Freezing Mark (requires Hit); Arsonists and Raging Spirits unsupported",
+                "context": "Kelari + Bidding I and Brutality II (CommandableMinion, Hit); Muster removed from Kelari (requires CreatesUndeadMinion), Loyalty removed from Raging Spirits (requires Companion) and Armour Demolisher I removed from Freezing Mark (requires Hit); Arsonists and Raging Spirits unsupported; Marks wait for level 38",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 require/exclude skill types and active skill/minionSkillTypes: Bidding I accepts CommandableMinion or CommandsMinions; Brutality II accepts Hit or DamageOverTime; Mark for Death I requires Mark; Muster requires CreatesUndeadMinion; Loyalty requires Companion and excludes MinionsAreUndamagable; Armour Demolisher I requires Hit.",
+                "source": "Pinned PoB2 v0.26.0 require/exclude skill types and active skill/minionSkillTypes: Bidding I accepts CommandableMinion or CommandsMinions; Brutality II accepts Hit or DamageOverTime; Muster requires CreatesUndeadMinion; Loyalty requires Companion and excludes MinionsAreUndamagable; Armour Demolisher I requires Hit.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Kelari comes from the first trial at level 22; Bidding I, Brutality II and Mark for Death I are Tier 2 supports at item level 16; Muster is Tier 3 item level 33 and waits; Freezing Mark base dropLevel 23 <= 24; Skeletal Arsonist dropLevel 7; Volcano capped at gem level 7 and Freezing Mark at gem level 1; named bases Tonal Focus 22/Int 33, Aged Cuffs 16/Str 13/Int 13, Ruby Ring 8, Amethyst Ring 20, Long Belt 20/req 20 are legal at level 24 and item level 26",
+                "context": "Kelari comes from the first trial at level 22; Bidding I and Brutality II are Tier 2 supports at item level 16; Muster is Tier 3 item level 33 and waits; Skeletal Arsonist dropLevel 7; Volcano capped at gem level 7; Freezing Mark and Mark for Death I are deferred to level 38 with the break-armour ring; named bases Tonal Focus 22/Int 33, Aged Cuffs 16/Str 13/Int 13, Ruby Ring 8, Amethyst Ring 20, Long Belt 20/req 20 are legal at level 24 and item level 26",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and GemTooltip/support gate conventions (Tier 2 item level 16, Tier 3 item level 33); pinned src/generated/poe2/items.json dropLevels and PoB2 Bases requirement levels; scripts/builds-poe2/verify.mjs ascendancy trial gate level 22 for the first two points.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and support gate conventions (Tier 2 item level 16, Tier 3 item level 33); pinned src/generated/poe2/items.json dropLevels and PoB2 Bases requirement levels; scripts/builds-poe2/verify.mjs ascendancy trial gate level 22 for the first two points.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Kelari uses two supports (Bidding I, Brutality II; fresh gem limit two); Mark uses one; no Jeweller's Orb needed at level 24",
+                "context": "Kelari uses two supports (Bidding I, Brutality II; fresh gem limit two); Arsonists, Raging Spirits and Volcano use none; no Jeweller's Orb needed at level 24",
                 "status": "inferred",
                 "source": "PoE 2 1.0 fresh skill gems have two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25. Every group here fits a fresh gem.",
                 "satisfied": true
@@ -1262,7 +1264,7 @@
           "id": "campaign-army",
           "level": 38,
           "label": "Skeletal Reavers and the skeleton core",
-          "summary": "This step builds the skeleton core before the second trial: Skeletal Reavers join the Arsonists and Snipers, and Growing Swarm plus Restless Dead keep the bodies coming back. Skeletal Cleric needs level 52, so it joins in maps. Spectres stay absent; at 1.0 the campaign damage is the Djinn and skeletons.",
+          "summary": "This step builds the skeleton core before the second trial: Skeletal Reavers join the Arsonists and Snipers, the break-armour ring enables Freezing Mark with Mark for Death I, and Growing Swarm plus Restless Dead keep the bodies coming back. Skeletal Cleric requires level 52 (base drop 53), so it joins at 68. Spectres stay absent; at 1.0 the campaign damage is the Djinn and skeletons.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1290,6 +1292,16 @@
               ]
             },
             {
+              "slot": "Mark",
+              "gems": [
+                {
+                  "name": "Freezing Mark",
+                  "maxLevel": 1
+                },
+                "Mark for Death I"
+              ]
+            },
+            {
               "slot": "Reavers",
               "gems": [
                 "Skeletal Reaver Minion",
@@ -1303,9 +1315,10 @@
               ]
             }
           ],
-          "watch": "Drop Raging Spirits here to free its 30 Spirit for the skeleton core; keep Spirit for skeletons rather than binding a spectre. Attribute nodes: 5 Strength, 15 Intelligence.",
+          "watch": "Drop Raging Spirits here to free its 30 Spirit for the skeleton core; keep Spirit for skeletons rather than binding a spectre. Never level Freezing Mark; it only marks targets, while the ring's minion armour break does the breaking. Gas Arrow cloud detonation remains UNVERIFIED until a Detonator is confirmed. Attribute nodes: 5 Strength, 15 Intelligence.",
           "goals": [
             "Add the Skeletal Reavers and stop summoning temporary Unearth constructs.",
+            "Equip the break-armour ring and use Freezing Mark with Mark for Death I on bosses.",
             "Take Restless Dead and Growing Swarm so skeleton deaths are cheap.",
             "Keep every resistance above 40% before the Act 3 boss."
           ],
@@ -1353,35 +1366,41 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Skeletal Sniper Command gas arrow detonates ignited enemies; Skeletal Reaver enrages on Command; Feeding Frenzy I supports created damageable Minions; Raging Spirits is not listed so its 30 Spirit is freed",
+                "context": "Skeletal Reaver enrages on Command; Feeding Frenzy I supports created damageable Minions; Freezing Mark is a Mark with no Hit and Mark for Death I strengthens armour break applied to marked targets; Raging Spirits is not listed so its 30 Spirit is freed",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 SummonSkeletalSnipersPlayer and SummonSkeletalReaversPlayer command descriptions; SupportFeedingFrenzyPlayer requires CreatesMinion and excludes MinionsAreUndamagable; Raging Spirits is absent from this step's gem groups.",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalReaversPlayer description; SupportFeedingFrenzyPlayer requires CreatesMinion and excludes MinionsAreUndamagable; FreezingMarkPlayer has Mark/Buff/Cold/Duration and no Hit skill type; Mark for Death support requires Mark.",
                 "satisfied": true
               },
               {
+                "check": "skill-dependency",
+                "context": "Skeletal Sniper Gas Arrow cloud explosion remains UNVERIFIED: pinned Gas Arrow needs a Detonator Skill hit, Volcano is not a Detonator, and pinned Skeletal Arsonist's Detonator tag does not establish that it detonates the Gas Arrow cloud",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 GasShotSkeletonSniperMinion description requires a Detonator Skill hit; VolcanoPlayer skillTypes have no Detonator; SummonSkeletalArsonistsPlayer has Detonator and says it can detonate other Minions on Command, but the Gas Arrow cloud interaction is not stated."
+              },
+              {
                 "check": "target",
-                "context": "summoned skeletons need no corpse or target prerequisite; Skeletal Cleric is not yet available",
+                "context": "summoned skeletons need no corpse or target prerequisite; Freezing Mark marks one enemy, and the authored break-armour ring gives minions armour break for Mark for Death I to strengthen",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 summon descriptions require only activation; pinned src/generated/poe2/items.json Skeletal Cleric dropLevel 53 and character level requirement 52 put it beyond level 38.",
+                "source": "Pinned PoB2 v0.26.0 summon descriptions; FreezingMarkPlayer and Mark for Death support descriptions; authored Ring 1 mod Minions Break Armour equal to 10% of Physical Damage dealt at this step.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding I and Brutality II; Arsonists + Muster (CreatesUndeadMinion) and Magnified Area II (Area); Snipers + Multishot I (Projectile) and Fire Attunement (Hit); Reavers + Feeding Frenzy I (CreatesMinion); Bidding II and Feeding Frenzy II are Tier 4 and wait",
+                "context": "Kelari + Bidding I and Brutality II; Arsonists + Muster (CreatesUndeadMinion) and Magnified Area II (Area); Snipers + Multishot I (Projectile) and Fire Attunement (Hit); Reavers + Feeding Frenzy I (CreatesMinion); Freezing Mark + Mark for Death I (Mark); Bidding II and Feeding Frenzy II are Tier 4 and wait",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude types and active skill/minionSkillTypes: Muster requires CreatesUndeadMinion; Magnified Area II requires Area or MinionsCanExplode; Multishot I requires Projectile or ProjectileNumber; Fire Attunement requires Hit; Feeding Frenzy I/II require CreatesMinion and exclude MinionsAreUndamagable. Bidding II and Feeding Frenzy II are Tier 4 item level 45; Feeding Frenzy I is Tier 3 item level 33.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude types and active skill/minionSkillTypes: Muster requires CreatesUndeadMinion; Magnified Area II requires Area or MinionsCanExplode; Multishot I requires Projectile or ProjectileNumber; Fire Attunement requires Hit; Feeding Frenzy I/II require CreatesMinion and exclude MinionsAreUndamagable; Mark for Death I requires Mark. Bidding II and Feeding Frenzy II are Tier 4 item level 45; Feeding Frenzy I is Tier 3 item level 33.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Muster and Magnified Area II are Tier 3 item level 33; Feeding Frenzy I is Tier 3 item level 33; Skeletal Reaver dropLevel 32 <= 38; Skeletal Cleric requires level 52 (base dropLevel 53) and is omitted; named bases Silk Robe 22/Int 37, Goldcast Cuffs 33/Str 24/Int 24, Ruby Ring 8, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 38 and item level 40",
+                "context": "Muster and Magnified Area II are Tier 3 item level 33; Feeding Frenzy I is Tier 3 item level 33; Mark for Death I is Tier 2 item level 16; Freezing Mark base dropLevel 23 and is capped at gem level 1; Skeletal Reaver dropLevel 32 <= 38; Skeletal Cleric requires level 52 (base dropLevel 53) and is deferred to level 68; named bases Silk Robe 22/Int 37, Goldcast Cuffs 33/Str 24/Int 24, Ruby Ring 8, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 38 and item level 40",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers (Tier 3 item level 33, Tier 4 item level 45); pinned src/generated/poe2/items.json and PoB2 Bases drop/requirement levels. pinned src/presets/poe2/quest-rewards.yaml places Act 3 Spirit at the level-44 band.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers (Tier 2=16, Tier 3=33, Tier 4=45); pinned src/generated/poe2/items.json and PoB2 Bases drop/requirement levels; pinned src/presets/poe2/quest-rewards.yaml places Act 3 Spirit at the level-44 band.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "maximum two supports per gem at this step (Kelari, Arsonists and Snipers each use two; fresh gem limit two); no Jeweller's Orb needed",
+                "context": "maximum two supports per gem at this step (Kelari, Arsonists and Snipers each use two; Reavers and Mark use one; fresh gem limit two); no Jeweller's Orb needed",
                 "status": "inferred",
                 "source": "PoE 2 1.0 fresh skill gems have two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25. Every group here fits a fresh gem.",
                 "satisfied": true
@@ -1411,7 +1430,7 @@
           "id": "maps-entry",
           "level": 52,
           "label": "Barya of Ruzhan and the second trial",
-          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn that attacks whenever you cast a damaging spell, and the pair's second point is an Energy Shield small passive beside the Disciple start. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Cleric needs level 52 (its base drops at 53), so keep Skeletal Reaver until it drops or is traded.",
+          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn that attacks whenever you cast a damaging spell, and the pair's second point is an Energy Shield small passive beside the Disciple start. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Reaver holds the melee slot at 52; Skeletal Cleric requires level 52 but its base gem drops at 53, so it joins at 68 once acquired.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1439,13 +1458,10 @@
               ]
             },
             {
-              "slot": "Cleric",
+              "slot": "Reavers",
               "gems": [
-                {
-                  "name": "Skeletal Cleric Minion",
-                  "note": "Requires level 52; base drops at 53. Keep Skeletal Reaver until it drops or is traded."
-                },
-                "Last Gasp"
+                "Skeletal Reaver Minion",
+                "Feeding Frenzy II"
               ]
             },
             {
@@ -1454,6 +1470,16 @@
                 "Skeletal Sniper Minion",
                 "Multishot I",
                 "Pierce II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                {
+                  "name": "Freezing Mark",
+                  "maxLevel": 1
+                },
+                "Mark for Death I"
               ]
             },
             {
@@ -1473,12 +1499,12 @@
               ]
             }
           ],
-          "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb or Elemental Weakness is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage. Confirm Kelari and Ruzhan's Spirit cost in the Skills panel and drop extra skeleton copies first if the bar is short. Attribute nodes: 6 Strength, 18 Intelligence.",
+          "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb or Elemental Weakness is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage. Keep Freezing Mark at gem level 1 with Mark for Death I while the break-armour ring is equipped. Confirm Kelari and Ruzhan's Spirit cost in the Skills panel and drop extra skeleton copies first if the bar is short. Attribute nodes: 6 Strength, 18 Intelligence.",
           "goals": [
             "Finish the second ascendancy and take Barya of Ruzhan plus the Energy Shield small passive.",
             "Cap fire, cold and lightning resistance at 75% before buying damage.",
-            "Run Pain Offering on cooldown for bosses and keep Elemental Weakness on the ground.",
-            "Check the Skills panel for the combined Djinn and skeleton Spirit cost; drop extra skeleton copies first if short."
+            "Run Pain Offering on cooldown for bosses and keep Elemental Weakness and the Mark package up.",
+            "Keep Skeletal Reaver at 52; add Skeletal Cleric at 68 once its level-52 gem (base drop 53) is acquired."
           ],
           "lookFor": [
             {
@@ -1524,42 +1550,42 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: available 295 = sceptre 100 x 1.45 = 145 + body +40 + amulet +50 + Act 1 and Act 3 quests +60 (265 if Act 3 The Azak Bog is not done); Kelari and Ruzhan are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 13 (req 52) are Arsonist 40, Cleric 21 and Sniper 31 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills, leaving one of each at about 36 + 19 + 28 = 83 before Djinn costs; counts are not authored, so total required is UNKNOWN",
+                "context": "weapon set 1 / Spirit: available 295 = sceptre 100 x 1.45 = 145 + body +40 + amulet +50 + Act 1 and Act 3 quests +60 (265 if Act 3 The Azak Bog is not done); Kelari and Ruzhan are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 13 (req 52) are Arsonist 40, Reaver 31 and Sniper 31 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills, leaving one of each at about 36 + 28 + 28 = 92 before Djinn costs; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 40, SummonSkeletalClericsPlayer 21 and SummonSkeletalSnipersPlayer 31 at level 13 (levelRequirement 52); SummonSkeletalWarriorsPlayer first two free; src/Data/Skills/other.lua SummonSandDjinnPlayer and SummonFireDjinnPlayer have HasReservation/ReserveInAllSets with no spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; pinned PoB2 CalcDefence rounds flat reservation per skill. Pinned PoB2 Bases/sceptre.lua base spirit 100; authored body +40 and amulet +50; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop extra skeleton copies first if short and never bind a spectre.",
+                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 40, SummonSkeletalReaversPlayer 31 and SummonSkeletalSnipersPlayer 31 at level 13 (levelRequirement 52); SummonSkeletalWarriorsPlayer first two free; src/Data/Skills/other.lua SummonSandDjinnPlayer and SummonFireDjinnPlayer have HasReservation/ReserveInAllSets with no spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; pinned PoB2 CalcDefence rounds flat reservation per skill. Pinned PoB2 Bases/sceptre.lua base spirit 100; authored body +40 and amulet +50; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop extra skeleton copies first if short and never bind a spectre.",
                 "available": 295
               },
               {
                 "check": "skill-dependency",
-                "context": "Ruzhan attacks whenever you cast a damaging spell; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Skeletal Cleric heals and revives fallen Skeletons; Kelari only acts on Command",
+                "context": "Ruzhan attacks whenever you cast a damaging spell; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Freezing Mark marks a target and Mark for Death I strengthens armour break applied to it; Skeletal Reaver enrages on Command; Kelari only acts on Command",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions: SummonFireDjinnPlayer emerges when you use a damaging Skill; SupportCursedGroundPlayer requires AppliesCurse; PainOfferingPlayer skewers a Skeleton; SummonSkeletalClericsPlayer heals and revives fallen Skeletons; SummonSandDjinnPlayer acts only on Command.",
+                "source": "Pinned PoB2 v0.26.0 descriptions: SummonFireDjinnPlayer emerges when you use a damaging Skill; SupportCursedGroundPlayer requires AppliesCurse; PainOfferingPlayer skewers a Skeleton; FreezingMarkPlayer is a Mark; Mark for Death support strengthens Armour Break on affected marks; SummonSkeletalReaversPlayer enrages on Command; SummonSandDjinnPlayer acts only on Command.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Pain Offering requires a living Skeleton in the same step (Skeletal Arsonist, Sniper and Cleric are present); Elemental Weakness targets enemies; Ruzhan triggers from damaging spells",
+                "context": "Pain Offering requires a living Skeleton in the same step (Skeletal Arsonist, Sniper and Reaver are present); Elemental Weakness targets enemies; Freezing Mark targets one enemy; Ruzhan triggers from damaging spells",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer description and scripts/gameplay-checks.mjs Pain Offering skeleton check; ElementalWeaknessPlayer and SummonFireDjinnPlayer descriptions.",
+                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer description and scripts/gameplay-checks.mjs skeleton check; ElementalWeaknessPlayer, FreezingMarkPlayer and SummonFireDjinnPlayer descriptions.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding II, Brutality II and Kurgal's Leash (CommandableMinion; three supports); Ruzhan + Magnified Area II (Area) and Fire Attunement (Hit); Arsonists + Muster (CreatesUndeadMinion); Cleric + Last Gasp (CreatesMinion AND Persistent); Sniper + Multishot I (Projectile) and Pierce II (Projectile); Elemental Weakness + Cursed Ground (AppliesCurse) and Efficiency I (not Persistent); Pain Offering + Prolonged Duration II (Duration) and Meat Shield II (CreatesMinion)",
+                "context": "Kelari + Bidding II, Brutality II and Kurgal's Leash (CommandableMinion; three supports); Ruzhan + Magnified Area II (Area) and Fire Attunement (Hit); Arsonists + Muster (CreatesUndeadMinion); Reavers + Feeding Frenzy II (CreatesMinion); Sniper + Multishot I (Projectile) and Pierce II (Projectile); Elemental Weakness + Cursed Ground (AppliesCurse) and Efficiency I (not Persistent); Freezing Mark + Mark for Death I (Mark); Pain Offering + Prolonged Duration II (Duration) and Meat Shield II (CreatesMinion)",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Cursed Ground requires AppliesCurse; Efficiency I excludes Persistent and EW is not persistent; Last Gasp requires CreatesMinion and Persistent and excludes MinionsAreUndamagable; Meat Shield II requires CreatesMinion and excludes MinionsAreUndamagable.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Cursed Ground requires AppliesCurse; Efficiency I excludes Persistent and EW is not persistent; Feeding Frenzy II requires CreatesMinion and excludes MinionsAreUndamagable; Mark for Death I requires Mark; Meat Shield II requires CreatesMinion and excludes MinionsAreUndamagable.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Skeletal Cleric requires character level 52 but its base drops at level 53; acquire by trade or a level-53 drop and keep Skeletal Reaver until then; Bidding II Tier 4 item level 45; Pierce II Tier 3 item level 33; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; named bases Whorl Focus 51/Int 73, Luxurious Robe 51/Int 82, Heirloom Cuffs 51/Str 35/Int 35, Gold Ring 40, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 52 and item level 55",
+                "context": "Feeding Frenzy II is Tier 4 item level 45; Bidding II is Tier 4 item level 45; Pierce II is Tier 3 item level 33; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; Freezing Mark base dropLevel 23 and capped at gem level 1; Skeletal Cleric requires level 52 but its base drops at level 53, so it is deferred to level 68 and Skeletal Reaver remains in this step; named bases Whorl Focus 51/Int 73, Luxurious Robe 51/Int 82, Heirloom Cuffs 51/Str 35/Int 35, Gold Ring 40, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 52 and item level 55",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json: Skeletal Cleric dropLevel 53, Elemental Weakness 23, Pain Offering 15; pinned PoB2 v0.26.0 Gems.lua tiers (Tier 2=16, Tier 3=33, Tier 4=45, Tier 5=55) and the Skeletal Cleric level-52 requirement recorded in src/builds-poe2/ravenous-swarm-infernalist.json; pinned item/PoB2 base requirement levels.",
+                "source": "Pinned src/generated/poe2/items.json: Skeletal Cleric dropLevel 53, Elemental Weakness and Freezing Mark 23, Pain Offering 15; pinned PoB2 v0.26.0 Gems.lua tiers (Tier 2=16, Tier 3=33, Tier 4=45, Tier 5=55) and the Skeletal Cleric level-52 requirement recorded in src/builds-poe2/ravenous-swarm-infernalist.json; pinned item/PoB2 base requirement levels.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Kelari uses three supports (Bidding II, Brutality II, Kurgal's Leash) requiring a Lesser Jeweller's Orb (pinned dropLevel 25); every other group uses two or fewer; no Greater Jeweller's Orb needed",
+                "context": "Kelari uses three supports (Bidding II, Brutality II, Kurgal's Leash) requiring a Lesser Jeweller's Orb (pinned dropLevel 25); Reavers and Mark use one each and every other group uses two or fewer; no Greater Jeweller's Orb needed",
                 "status": "inferred",
                 "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. The maximum here is three supports on Kelari.",
                 "satisfied": true
@@ -1656,7 +1682,7 @@
               ]
             }
           ],
-          "watch": "Never take Heavy Buffer with Chaos Inoculation: damage bypassing Energy Shield can kill you. Kelari, Ruzhan and Discipline Spirit costs are not fixed in the pinned data; check the Skills panel and drop extra skeleton copies first. Attribute nodes: 8 Strength, 24 Intelligence.",
+          "watch": "Skeletal Cleric requires level 52 and its base gem drops at 53; add it here once acquired. Never take Heavy Buffer with Chaos Inoculation: damage bypassing Energy Shield can kill you. Kelari, Ruzhan and Discipline Spirit costs are not fixed in the pinned data; check the Skills panel and drop extra skeleton copies first. Attribute nodes: 8 Strength, 24 Intelligence.",
           "goals": [
             "Reach roughly 5,000 Energy Shield before considering Chaos Inoculation.",
             "Run Discipline permanently and put Spirit on the body armour and amulet.",
@@ -1737,9 +1763,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "Feeding Frenzy II is Tier 4 item level 45; Pierce III is Tier 5 item level 55; Kurgal's Leash base dropLevel 25; named bases Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 68 and item level 70; Bones of Ullr and Evergrasping Ring are unique targets",
+                "context": "Skeletal Cleric requires level 52 and its base drops at level 53, legal at 68; Feeding Frenzy II is Tier 4 item level 45; Pierce III is Tier 5 item level 55; Kurgal's Leash base dropLevel 25; named bases Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 68 and item level 70; Bones of Ullr and Evergrasping Ring are unique targets",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and pinned src/generated/poe2/items.json dropLevels and base requirement levels for the named bases and uniques.",
+                "source": "Pinned src/generated/poe2/items.json Skeletal Cleric dropLevel 53 and named base dropLevels and requirements; pinned PoB2 v0.26.0 Gems.lua tiers and the Skeletal Cleric level-52 requirement recorded in src/builds-poe2/ravenous-swarm-infernalist.json.",
                 "satisfied": true
               },
               {
@@ -1956,7 +1982,7 @@
           "id": "endgame-max",
           "level": 100,
           "label": "Djinn commander min-max",
-          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Dampening Shield turns the pool into stun and ailment threshold while Devoted Protector converts armour into elemental mitigation. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree is complete before 100, so the last levels are jewels and rolls.",
+          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Dampening Shield turns the pool into stun and ailment threshold while Devoted Protector converts armour into elemental mitigation. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree fills at level 100 with the last 15 points, so plan those final passives and then chase jewels and rolls.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -2028,7 +2054,7 @@
               ]
             }
           ],
-          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive. Clarity II adds 20 Spirit to Discipline; drop Clarity II or extra skeleton copies if the Skills panel is short. Attribute nodes: 9 Strength, 37 Intelligence.",
+          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive. Clarity II adds 20 Spirit to Discipline; drop Clarity II or extra skeleton copies if the Skills panel is short. The PoB export drops Prolonged Duration III, leaving Pain Offering with Brutus' Brain only; manually add Prolonged Duration II to the level-100 link until the exporter supports III. Attribute nodes: 9 Strength, 37 Intelligence.",
           "goals": [
             "Instill the amulet and replace the last rare ring with a second minion ring.",
             "Take Resurging Archon and Soul Bloom so the Chaos Inoculation pool recovers between packs.",
@@ -2093,7 +2119,7 @@
                 "check": "support-compatibility",
                 "context": "Kelari + Bidding II, Concentrated Area and Kurgal's Leash; Ruzhan + Magnified Area II and Fire Attunement; Arsonists + Muster; Cleric + Last Gasp; Storm Mage unsupported; Sniper + Multishot II (Projectile), Pierce III (Projectile) and Feeding Frenzy II (CreatesMinion); Elemental Weakness + Cursed Ground; Discipline + Clarity II (Persistent AND Buff); Pain Offering + Prolonged Duration III (Duration) and Brutus' Brain (CreatesMinion)",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Clarity II requires Persistent AND Buff and matches Discipline; Prolonged Duration III exists in pinned src/generated/poe2/gems.json with duration tag but is omitted from the pinned PoB2 v0.26.0 metadata, so the export uses its note and keeps Prolonged Duration II as the functional fallback.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Clarity II requires Persistent AND Buff and matches Discipline; Prolonged Duration III exists in pinned src/generated/poe2/gems.json with duration tag, but is absent from pinned PoB2 v0.26.0 metadata so the export drops it; manually add Prolonged Duration II as the level-100 fallback.",
                 "satisfied": true
               },
               {
@@ -2105,9 +2131,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "Prolonged Duration III is in pinned RePoE 1.0.0.2.4 but absent from pinned PoB2 v0.26.0 metadata, so the live PoB export omits it; keep Prolonged Duration II in the imported setup until the exporter supports it",
+                "context": "Prolonged Duration III is in pinned RePoE 1.0.0.2.4 but absent from pinned PoB2 v0.26.0 metadata, so the live PoB export drops it and leaves Pain Offering linked only to Brutus' Brain; manually add Prolonged Duration II to the level-100 Offering link until the exporter supports III",
                 "status": "unknown",
-                "source": "Pinned src/generated/poe2/gems.json has Prolonged Duration III id Metadata/Items/Gems/SupportGemPersistenceThree (duration support); pinned src/generated/poe2/pob2-metadata.json has no Prolonged Duration III entry; src/core/poe2/pob2-serializer.mjs omits a gem absent from the pinned table and adds an export note. No in-game replacement is required."
+                "source": "Pinned src/generated/poe2/gems.json has Prolonged Duration III id Metadata/Items/Gems/SupportGemPersistenceThree (duration support); pinned src/generated/poe2/pob2-metadata.json has no Prolonged Duration III entry; src/core/poe2/pob2-serializer.mjs omits a gem absent from the pinned table without auto-substitution and adds an export note. No in-game replacement is required."
               },
               {
                 "check": "socket-capacity",
@@ -2160,7 +2186,7 @@
   ],
   "guide": {
     "summary": {
-      "text": "Start with Firebolt and Spark until the first skeleton setup. Use Volcano to ignite enemies and detonate Skeletal Sniper gas arrows. Kelari joins at the first trial; keep pressing his Command rather than resummoning. Arsonists clear packs, Snipers focus single targets, and later a Cleric helps keep the permanent army alive.",
+      "text": "Start with Firebolt and Spark until the first skeleton setup. Use Volcano for fire damage and ignite, and Skeletal Snipers for single-target Gas Arrows; pinned Gas Arrow clouds need a Detonator hit, so their explosion is unverified here. Kelari joins at the first trial; keep pressing his Command rather than resummoning. Arsonists clear packs and later a Cleric keeps the permanent army alive.",
       "facts": [
         "uncertain in game: the exact 1.0 penalty to spectres and tamed beasts. The plan avoids both and keeps skeletons plus the Djinn.",
         "Eight ascendancy points is the cap (four two-point trial awards), so the plan takes five notables and three small passives.",
@@ -2169,34 +2195,38 @@
       ]
     },
     "leveling": {
-      "text": "Start with Firebolt, Spark and a Rattling Sceptre for two free warriors. At 12, ignite with Volcano, Command the Sniper gas arrow and enable Raging Spirits (30 Spirit); Unearth adds temporary constructs. At 24, take Barya of Kelari and refund the two early filler passives for At your Command. Keep Volcano at gem level 7 or lower and Freezing Mark at level 1. Add Arsonists, Snipers and Reavers by 38, drop Raging Spirits, and add Skeletal Cleric at 52 when its level-52 gem is acquired.",
+      "text": "Start with Firebolt, Spark and a Rattling Sceptre for two free warriors. At 12, use Volcano for fire damage and ignite, Command the Sniper Gas Arrow for single-target damage, and enable Raging Spirits (30 Spirit) after the King in the Mists reward; Gas Arrow cloud detonation needs a Detonator and is unverified here. Unearth adds temporary constructs. At 24, take Barya of Kelari and refund the two early filler passives for At your Command. Keep Volcano at gem level 7 or lower. At 38 add Arsonists, Snipers and Reavers, drop Raging Spirits, and add Freezing Mark at gem level 1 with Mark for Death I once the break-armour ring is equipped. Skeletal Cleric requires level 52 (base gem drops at 53) and joins at 68.",
       "facts": [
         "Volcano stays at gem level 7 or lower.",
         "Raging Spirits needs the Skills-panel toggle.",
         "Raging Spirits reserves 30 Spirit and extra Skeletal Warriors reserve Spirit; the first two Warriors from the sceptre are free.",
+        "Skeletal Sniper Gas Arrow cloud explosion requires a Detonator hit; Volcano has no Detonator tag and no campaign skill here has one, so that interaction is UNVERIFIED.",
         "The two Energy Shield passives from levels 2 to 23 are refunded at level 24.",
-        "Skeletal Cleric requires level 52 (its base gem drops at level 53), so it joins at maps.",
+        "Freezing Mark joins at 38 and stays at gem level 1; with Mark for Death I it strengthens armour break from the break-armour ring.",
+        "Skeletal Cleric requires level 52 but its base gem drops at level 53; keep Skeletal Reaver through 52 and add Cleric at 68.",
         "No spectre is bound: at 1.0 the skeleton core is the army."
       ]
     },
     "maps": {
-      "text": "Barya of Ruzhan joins at 52 and attacks when you cast a damaging spell. Add Skeletal Cleric at 52 once its level-52 gem drops or is traded; keep Reaver until then. Apply Elemental Weakness on Cursed Ground and Pain Offering regularly. Lord of Horrors and Necrotised Flesh support reviving skeletons; Command skills feed Archon of Undeath. The fourth award grants Sacred Rituals, converting 60% of current Energy Shield into armour. Aim for roughly 5,000 Energy Shield before Chaos Inoculation near 85. Never combine it with Heavy Buffer.",
+      "text": "Barya of Ruzhan joins at 52 and attacks when you cast a damaging spell. Skeletal Cleric requires level 52 and its base gem drops at 53; keep Skeletal Reaver through 52 and add Cleric at 68 once acquired. Apply Elemental Weakness on Cursed Ground, Pain Offering regularly, and Freezing Mark with Mark for Death I while the break-armour ring is equipped through 52. Lord of Horrors and Necrotised Flesh support reviving skeletons; Command skills feed Archon of Undeath. The fourth award grants Sacred Rituals, converting 60% of current Energy Shield into armour. Aim for roughly 5,000 Energy Shield before Chaos Inoculation near 85. Never combine it with Heavy Buffer.",
       "facts": [
         "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
         "Heavy Buffer must never be allocated with Chaos Inoculation.",
         "The only physical mitigation layer is Energy Shield plus Sacred Rituals' armour conversion, not block.",
         "Chaos Inoculation is an endgame swap, not a campaign choice.",
-        "Skeletal Cleric requires level 52; its base gem drops at level 53, so keep Skeletal Reaver until it is acquired.",
+        "Skeletal Cleric requires level 52, but its base gem drops at level 53; keep Skeletal Reaver through 52 and add Cleric at 68.",
+        "Freezing Mark joins at 38 and stays at gem level 1 with Mark for Death I while the break-armour ring is equipped; drop the Mark link at 68 when Evergrasping Ring replaces it.",
         "Kelari, Ruzhan and Discipline reserve Spirit with no numeric cost in the pinned data; confirm the Skills panel total and drop extra skeleton copies first if short.",
         "Bones of Ullr adds 20-30% increased Reservation Efficiency of Skills which create Undead Minions; Lord of Horrors adds 12% for minion skills."
       ]
     },
     "bossing": {
-      "text": "Pre-cast Elemental Weakness and Pain Offering, Command Ruzhan to place tornadoes, then cast Frost Bomb and repeatedly Command Kelari’s Deception when available. Refresh Ruzhan’s Trap when the tornadoes expire. If Commands behave differently in game, use exposure and the skeleton army while testing them. Keep Snipers and Cleric rather than binding a spectre.",
+      "text": "Pre-cast Elemental Weakness and Pain Offering, then Command Ruzhan to use Ruzhan's Gambit and spread runes that erupt into fiery tornadoes when an enemy steps on one. Cast Frost Bomb and repeatedly Command Kelari's Deception when available; re-use it while a clone is alive to detonate that clone per the pinned skill text. Refresh Ruzhan's Gambit when the runes or tornadoes expire. If Commands behave differently in game, use exposure and the skeleton army while testing them. Keep Snipers and Cleric rather than binding a spectre.",
       "facts": [
-        "Kelari's Deception is the main damage Command; its repeat bonus is uncertain in game.",
-        "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
-        "Whether Kelari can die is uncertain in game; re-summon rather than assume.",
+        "Kelari's Deception: pinned skill text says it stores three charges and reusing it while a clone is alive makes that clone explode for more damage; the exact repeat bonus and in-game behaviour are UNVERIFIED.",
+        "Ruzhan's Gambit: pinned text says the greatsword spreads runes that erupt into fiery tornadoes when an enemy steps on one; the in-game trigger behaviour is not separately verified.",
+        "Ruzhan emerges to Strike near your target with Ruzhan's Zealotry when you use a damaging Skill such as Frost Bomb; exact proc timing is not separately verified.",
+        "Pinned summon text calls Kelari and Ruzhan invulnerable; whether they can die or need re-summoning in game is UNVERIFIED.",
         "No spectre is bound in this plan."
       ]
     }
@@ -2241,7 +2271,10 @@
         "Replaced 15 illegal gear bases (cuffs, belts, rings, robes and focuses) with legal same-slot bases at each checkpoint level, and corrected pinned unique modifiers.",
         "Added structured gameplay facts and a per-step Spirit ledger: known skeleton, Raging Spirits and Clarity II costs from pinned PoB2 v0.26.0, available Spirit from pinned sceptre/quest/gear values, and explicit UNKNOWN costs for Kelari, Ruzhan and Discipline with fallbacks.",
         "Fixed gem links and gates: removed invalid Muster on Kelari, Loyalty on Raging Spirits and Armour Demolisher I on Freezing Mark; split multi-skill skeleton groups; deferred Bidding II and Feeding Frenzy II until item level 45, Pierce III until 55 and Skeletal Cleric until level 52; capped Volcano at level 7 and Freezing Mark at level 1.",
-        "Added per-step Attribute node overrides and attribute copy to meet active gem and gear requirements; kept the Curse and Pain Offering links in the maps/endgame steps."
+        "Added per-step Attribute node overrides and attribute copy to meet active gem and gear requirements; kept the Curse and Pain Offering links in the maps/endgame steps.",
+        "Replaced legacy charm names with pinned charm bases (Stone, Sapphire, Topaz and Antidote) and exact trigger text, removed the beltless level-1 charm, and replaced illegal belt charm-slot mods with base-implicit notes plus legal Has +1/+2 Charm Slots suffixes.",
+        "Marked Volcano-ignite Gas Arrow cloud detonation UNVERIFIED because pinned Gas Arrow requires a Detonator hit; moved Freezing Mark and Mark for Death I to level 38 with the break-armour ring, kept them at 52, deferred Skeletal Cleric to 68 and kept Skeletal Reaver at 52.",
+        "Corrected bossing copy to Ruzhan's Gambit and pinned Kelari/Ruzhan mechanics with explicit UNVERIFIED notes, clarified the level-100 Prolonged Duration II manual fallback, and fixed the level-100 tree-fill wording."
       ]
     }
   ],
@@ -2404,7 +2437,8 @@
         "mods": [
           "+25 to maximum Life",
           "+15% to Lightning Resistance"
-        ]
+        ],
+        "note": "Belt base implicit provides its Charm Slot."
       }
     ],
     "campaign-command": [
@@ -2524,9 +2558,9 @@
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
-          "Has 2 Charm Slots",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots."
       }
     ],
     "campaign-army": [
@@ -2646,9 +2680,9 @@
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "Has 2 Charm Slots",
           "+25% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots."
       }
     ],
     "maps-entry": [
@@ -2769,9 +2803,10 @@
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "Has 3 Charm Slots",
-          "+30% to Cold Resistance"
-        ]
+          "+30% to Cold Resistance",
+          "Has +1 Charm Slot"
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots; the Has +1 Charm Slot suffix raises the cap to 3."
       }
     ],
     "maps-archon": [
@@ -2894,9 +2929,10 @@
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
-          "Has 3 Charm Slots",
-          "+35% to Cold Resistance"
-        ]
+          "+35% to Cold Resistance",
+          "Has +1 Charm Slot"
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots; the Has +1 Charm Slot suffix raises the cap to 3."
       }
     ],
     "endgame-ci": [
@@ -3019,9 +3055,10 @@
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "Has 3 Charm Slots",
-          "+40% to Cold Resistance"
-        ]
+          "+40% to Cold Resistance",
+          "Has +2 Charm Slots"
+        ],
+        "note": "Belt base implicit provides at least 1 Charm Slot; the Has +2 Charm Slots suffix raises the cap to 3."
       }
     ],
     "endgame-max": [
@@ -3146,122 +3183,111 @@
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "Has 3 Charm Slots",
-          "+45% to Cold Resistance"
-        ]
+          "+45% to Cold Resistance",
+          "Has +2 Charm Slots"
+        ],
+        "note": "Belt base implicit provides at least 1 Charm Slot; the Has +2 Charm Slots suffix raises the cap to 3."
       }
     ]
   },
   "charms": {
-    "campaign-spark": [
-      {
-        "slot": "Charm 1",
-        "base": "Stun Charm",
-        "rarity": "MAGIC",
-        "ilvl": 2,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      }
-    ],
     "campaign-skeletons": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 13,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
     "campaign-command": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when you take Cold damage from a Hit"
         ]
       }
     ],
     "campaign-army": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when you take Cold damage from a Hit"
         ]
       }
     ],
     "maps-entry": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 55,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Cold Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 55,
         "budget": "authored",
         "mods": [
-          "Used when you take Cold Damage"
+          "Used when you take Cold damage from a Hit"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Topaz Charm",
         "rarity": "MAGIC",
         "ilvl": 55,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when you take Lightning damage from a Hit"
         ]
       }
     ],
     "maps-archon": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
@@ -3271,29 +3297,29 @@
         "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Also grants Guard when used"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Topaz Charm",
         "rarity": "MAGIC",
         "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when you take Lightning damage from a Hit"
         ]
       }
     ],
     "endgame-ci": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 84,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
@@ -3303,29 +3329,29 @@
         "ilvl": 84,
         "budget": "authored",
         "mods": [
-          "Also grants Guard when used"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Lightning Charm",
+        "base": "Topaz Charm",
         "rarity": "MAGIC",
         "ilvl": 84,
         "budget": "authored",
         "mods": [
-          "Used when you take Lightning Damage"
+          "Used when you take Lightning damage from a Hit"
         ]
       }
     ],
     "endgame-max": [
       {
         "slot": "Charm 1",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
@@ -3335,13 +3361,12 @@
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "Also grants Guard when used",
-          "increased Charges gained"
+          "Used when you become Stunned"
         ]
       },
       {
         "slot": "Charm 3",
-        "base": "Poison Charm",
+        "base": "Antidote Charm",
         "rarity": "MAGIC",
         "ilvl": 88,
         "budget": "authored",
