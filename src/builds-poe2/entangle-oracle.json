@@ -1055,7 +1055,7 @@
           "id": "campaign-start",
           "level": 1,
           "label": "Entangle from the first gem",
-          "summary": "A fresh Druid begins with Volcano on the starting Voltaic Staff. Cut Entangle from the first Uncut Skill Gem and switch to it: the fissure damages and Slows enemies along a line, then attaches vines that keep hitting. At gem level 1 it needs only 4 Strength and 4 Intelligence, and no passive points are spent yet.",
+          "summary": "A fresh Druid begins with the Volcano skill gem and a Voltaic Staff. Cut Entangle from the first Uncut Skill Gem and switch to it: the fissure damages and Slows enemies along a line, then attaches vines that keep hitting. At gem level 1 it needs only 4 Strength and 4 Intelligence, and no passive points are spent yet.",
           "main": "Entangle",
           "gems": [
             {
@@ -1067,7 +1067,7 @@
           ],
           "watch": "Level 1 grants no passive point, so the first point is spent at level 2. Keep the starting staff or any staff with spell damage and cast speed; do not reserve Spirit or plan around totems.",
           "goals": [
-            "Cut Entangle from the first Uncut Skill Gem, or take it from the Act 1 Clearfell chest and use Volcano until then.",
+            "Cut Entangle from the first Uncut Skill Gem, or take it from the Act 1 Clearfell chest and use the starting Volcano skill gem until then.",
             "Aim Entangle through the middle of a pack so the lingering vines catch stragglers.",
             "Do not allocate a totem or reserve Spirit; spend the first points in the attribute corridor at level 2."
           ],
@@ -1109,7 +1109,7 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Level 1: Druid starts with Volcano on a Voltaic Staff; Entangle is a self-cast physical plant spell with no weapon or minion dependency.",
+                "context": "Level 1: Druid starts with the Volcano skill gem and a Voltaic Staff; Entangle is a self-cast physical plant spell with no weapon or minion dependency.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
                 "satisfied": true
@@ -1130,7 +1130,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "Level 1: Entangle is Tier 1 and usable at character level 1; Volcano is the Druid starting skill on the Voltaic Staff. Uncut skill gems are common early rewards, not guaranteed at level 1.",
+                "context": "Level 1: Entangle is Tier 1 and usable at character level 1; the Druid starts with the Volcano skill gem and a Voltaic Staff. Uncut skill gems are common early rewards, not guaranteed at level 1.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
                 "satisfied": true
@@ -1144,9 +1144,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 1: Fresh Druid starts at 11 Strength, 7 Dexterity and 11 Intelligence with a Voltaic Staff and Changeling Talisman; authored level-1 bases have drop level <=2 (Voltaic Staff 2; Twig Circlet, Tattered Robe, Straw Sandals, Azure Amulet and Iron Ring 1) and Entangle at gem level 1 needs 4 Strength and 4 Intelligence.",
+                "context": "Level 1: Fresh Druid starts at 11 Strength, 7 Dexterity and 11 Intelligence with a Voltaic Staff and Changeling Talisman; authored level-1 bases have drop level <=2 (Voltaic Staff 2; Twig Circlet, Tattered Robe, Straw Sandals, Azure Amulet and Iron Ring 1) and Entangle at gem level 1 needs 4 Strength and 4 Intelligence. Attribute totals count only Druid base plus listed Attribute choices; no fixed tree attribute bonus is allocated before level 28.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1256,9 +1256,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 7: Authored level-7 bases have drop level <=7 (Voltaic Staff 2, Twig Circlet/Tattered Robe/Torn Gloves/Straw Sandals/Linen Belt/Azure Amulet/Iron Ring/Dusk Ring 1, Sapphire Charm 5). Three Attribute overrides are assigned Strength and two Intelligence, giving 26 Strength and 21 Intelligence with the Druid base; Entangle's requirement scales with gem level. Authored gear is a target, not observed.",
+                "context": "Level 7: Authored level-7 bases have drop level <=7 (Voltaic Staff 2, Twig Circlet/Tattered Robe/Torn Gloves/Straw Sandals/Linen Belt/Azure Amulet/Iron Ring/Dusk Ring 1, Sapphire Charm 5). Three Attribute overrides are assigned Strength and two Intelligence, giving 26 Strength and 21 Intelligence with the Druid base; Entangle's requirement scales with gem level. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices; no fixed tree attribute bonus is allocated before level 28.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1384,9 +1384,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 14: Authored level-14 bases have drop level <=14 (Druidic Staff 11, Wicker Tiara 10, Hexer's Robe 11, Sombre Gloves 12, Wrapped Sandals 11, Linen Belt 1, Lunar Amulet 14, Ruby Ring 8, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Attribute choices are Strength and seven Intelligence, giving 51 Strength and 46 Intelligence with the Druid base, covering level-14 spell requirements. Authored gear is a target, not observed.",
+                "context": "Level 14: Authored level-14 bases have drop level <=14 (Druidic Staff 11, Wicker Tiara 10, Hexer's Robe 11, Sombre Gloves 12, Wrapped Sandals 11, Linen Belt 1, Lunar Amulet 14, Ruby Ring 8, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Attribute choices are Strength and seven Intelligence, giving 51 Strength and 46 Intelligence with the Druid base, covering level-14 spell requirements. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices; no fixed tree attribute bonus is allocated before level 28.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1428,7 +1428,7 @@
               ]
             }
           ],
-          "watch": "The first trial at level 22 gives two points: take the Passive Point then The Unseen Path, which opens the Oracle-only passives in the Druid tree. Keep Prolonged Duration I on Entangle and add Accelerated Growth because Thunderstorm rain or Boundless Growth's 20% chance makes plants Overgrown, triggering its explosive blooming flower; fresh vines do nothing.",
+          "watch": "The first trial at level 22 gives two points: take the Passive Point then The Unseen Path, which opens the Oracle-only passives in the Druid tree. Keep Prolonged Duration I on Entangle and add Accelerated Growth because Thunderstorm rain makes plants Overgrown, triggering its explosive blooming flower; fresh vines do nothing.",
           "goals": [
             "Run the first trial at level 22 and take the Passive Point and The Unseen Path.",
             "Take Relentless Vindicator, Lasting Incantations and the shared Druid spine, then add Dangerous Blossom and Return to Nature for physical and plant damage.",
@@ -1514,9 +1514,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 28: Authored level-28 bases have drop level <=28 (Chiming Staff 25, Chain Tiara 26, Keth Raiment 28, Jewelled Gloves 26, Lattice Sandals 16, Long Belt 20, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Strength and eight Intelligence Attribute choices give 51/51 with the Druid base, covering Entangle and Thunderstorm gem-level requirements. Authored gear is a target, not observed.",
+                "context": "Level 28: Authored level-28 bases have drop level <=28 (Chiming Staff 25, Chain Tiara 26, Keth Raiment 28, Jewelled Gloves 26, Lattice Sandals 16, Long Belt 20, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Strength and eight Intelligence Attribute choices give 51/51 with the Druid base, covering Entangle and Thunderstorm gem-level requirements. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1653,9 +1653,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 36: Authored level-36 bases have drop level <=36 (Chiming Staff 25, Feathered Tiara 33, Votive Raiment 33, Intricate Gloves 33, Feathered Sandals 33, Ornate Belt 31, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32). Nine Strength and eight Intelligence Attribute choices give 56/51 with the Druid base, covering level-36 spell requirements; authored target, not observed.",
+                "context": "Level 36: Authored level-36 bases have drop level <=36 (Chiming Staff 25, Feathered Tiara 33, Votive Raiment 33, Intricate Gloves 33, Feathered Sandals 33, Ornate Belt 31, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32). Nine Strength and eight Intelligence Attribute choices give 56/51 with the Druid base, covering level-36 spell requirements; authored target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1797,9 +1797,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 45: Authored level-45 bases have drop level <=45 (Rending Staff 33, Druidic Circlet 45, Altar Robe 40, Ominous Gloves 45, Flax Sandals 45, Double Belt 44, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Eleven Strength and eleven Intelligence Attribute choices give 66/66 with the Druid base; authored target, not observed.",
+                "context": "Level 45: Authored level-45 bases have drop level <=45 (Rending Staff 33, Druidic Circlet 45, Altar Robe 40, Ominous Gloves 45, Flax Sandals 45, Double Belt 44, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Eleven Strength and eleven Intelligence Attribute choices give 66/66 with the Druid base; authored target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1947,9 +1947,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 52: Authored level-52 bases have drop level <=52 (Roaring Staff 49, Jade Tiara 50, Cursespeaker's Robe 48, Embellished Gloves 51, Bangled Sandals 51, Mail Belt 40, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Twelve Strength and twelve Intelligence Attribute choices give 71/71 with the Druid base; authored target, not observed.",
+                "context": "Level 52: Authored level-52 bases have drop level <=52 (Roaring Staff 49, Jade Tiara 50, Cursespeaker's Robe 48, Embellished Gloves 51, Bangled Sandals 51, Mail Belt 40, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Twelve Strength and twelve Intelligence Attribute choices give 71/71 with the Druid base; authored target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -1966,7 +1966,7 @@
           "id": "maps-lightning",
           "level": 62,
           "label": "Cut to the Bone and the third trial",
-          "summary": "Ten points add Cut to the Bone with physical and spell critical damage nodes, boosting critical spell damage. The third trial at level 60 adds Critical Hit Chance and Forced Outcome so your hits reroll until they crit, losing 50% less Critical Damage Bonus on each missed reroll (additive, so repeated misses stack until the crit succeeds).",
+          "summary": "Ten points add Cut to the Bone with physical and spell critical damage nodes, boosting critical spell damage. The third trial at level 60 adds Critical Hit Chance and Forced Outcome so hits reroll until they crit, with 50% less Critical Damage Bonus per rerolled Critical Hit, additive, until the crit succeeds.",
           "main": "Entangle",
           "gems": [
             {
@@ -2007,7 +2007,7 @@
               ]
             }
           ],
-          "watch": "The level-60 third trial adds Critical Hit Chance and Forced Outcome, making plant hits reliable critical strikes; each missed reroll subtracts another 50% less Critical Damage Bonus additively until the crit succeeds. Heft (tier 5, item level 55) replaces Zenith II on Thrashing Vines and raises its maximum physical hit. Keep Blasphemy with Temporal Chains until the level-75 switch.",
+          "watch": "The level-60 third trial adds Critical Hit Chance and Forced Outcome, making plant hits reliable critical strikes with 50% less Critical Damage Bonus per rerolled Critical Hit, additive, until the crit succeeds. Heft (tier 5, item level 55) replaces Zenith II on Thrashing Vines and raises its maximum physical hit. Keep Blasphemy with Temporal Chains until the level-75 switch.",
           "goals": [
             "Run the third trial at level 60 and add Critical Hit Chance and Forced Outcome.",
             "Swap Heft onto Thrashing Vines as tier-5 supports (item level 55) become available.",
@@ -2093,9 +2093,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 62: Authored level-62 bases have drop level <=62 (Paralysing Staff 54, Magus Tiara 61, Havoc Raiment 61, Adorned Gloves 61, Dunerunner Sandals 59, Heavy Belt 50, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fourteen Strength and fourteen Intelligence Attribute choices give 81/81 with the Druid base; authored target, not observed.",
+                "context": "Level 62: Authored level-62 bases have drop level <=62 (Paralysing Staff 54, Magus Tiara 61, Havoc Raiment 61, Adorned Gloves 61, Dunerunner Sandals 59, Heavy Belt 50, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fourteen Strength and fourteen Intelligence Attribute choices give 81/81 with the Druid base; authored target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -2257,9 +2257,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 75: Authored level-75 gear bases have drop level <=75 (Sanctified Staff 58, Skycrown Tiara 65, Vile Robe 65, Nightscale unique ilvl75, Bound Sandals 65, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fifteen Strength and fifteen Intelligence Attribute choices give 86/86 with the Druid base plus +20 Strength on Ring 1 and +20 Intelligence on the helmet, +25 on the amulet and +16 on Nightscale. Nightscale rolls stay within pinned PoB2 v0.26.0 ranges (60-100% ES, 30-40% Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance, 100% critical-recent mana regeneration and the no-crit regeneration lock); authored Siren's Scales Level 11 is a conservative observed minimum (observed items 11-18, grant line omitted from pinned unique text). Solar Amulet implicit is +(10-15) Spirit plus authored +25 explicit Spirit. Authored gear is a target, not observed.",
+                "context": "Level 75: Authored level-75 gear bases have drop level <=75 (Sanctified Staff 58, Skycrown Tiara 65, Vile Robe 65, Nightscale unique ilvl75, Bound Sandals 65, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fifteen Strength and fifteen Intelligence Attribute choices give 86/86 with the Druid base plus +20 Strength on Ring 1 and +20 Intelligence on the helmet, +25 on the amulet and +16 on Nightscale. Nightscale rolls stay within pinned PoB2 v0.26.0 ranges (60-100% ES, 30-40% Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance, 100% critical-recent mana regeneration) and match the observed 1.0 mod set, which grants Siren's Scales across all 33 observed 2026-12-15 items; authored Siren's Scales Level 11 is a conservative authored minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation), not an ilvl-specific observation. Solar Amulet implicit is +(10-15) Spirit plus authored +25 explicit Spirit. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -2422,9 +2422,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 85: Authored level-85 bases have drop level <=85 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl85, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Seventeen Strength and seventeen Intelligence choices give 96/96 with the Druid base plus gear Intelligence and Strength. Nightscale ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28%, 100% critical-recent mana regeneration and the no-crit lock are within pinned PoB2 v0.26.0 ranges; Siren's Scales Level 11 is a conservative observed minimum. Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed.",
+                "context": "Level 85: Authored level-85 bases have drop level <=85 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl85, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Seventeen Strength and seventeen Intelligence choices give 96/96 with the Druid base plus gear Intelligence and Strength. Nightscale ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28% and 100% critical-recent mana regeneration are within pinned PoB2 v0.26.0 ranges, and the observed 1.0 mod set grants Siren's Scales across all 33 observed 2026-12-15 items; Siren's Scales Level 11 is a conservative authored minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation), not an ilvl-specific observation. Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -2584,9 +2584,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Level 100: Authored level-100 bases have drop level <=100 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl100, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Twenty Strength and nineteen Intelligence choices give 111/106 with the Druid base plus gear Intelligence and Strength. Nightscale rolls are within pinned PoB2 v0.26.0 ranges: ES 90% (60-100), Critical Hit Chance 40% (capped from 45 to the pinned 30-40 range), Intelligence +20 (10-20), Cold Resistance +30% (20-30), 100% critical-recent mana regeneration and the no-crit lock; Siren's Scales Level 11 is a conservative observed minimum from observed grants 11-18 (grant line omitted from pinned unique text). Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed.",
+                "context": "Level 100: Authored level-100 bases have drop level <=100 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl100, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Twenty Strength and nineteen Intelligence choices give 111/106 with the Druid base plus gear Intelligence and Strength. Nightscale rolls are within pinned PoB2 v0.26.0 ranges: ES 90% (60-100), Critical Hit Chance 40% (capped from 45 to the pinned 30-40 range), Intelligence +20 (10-20), Cold Resistance +30% (20-30) and 100% critical-recent mana regeneration; the observed 1.0 mod set grants Siren's Scales across all 33 observed 2026-12-15 items, and Siren's Scales Level 11 is a conservative authored minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation), not an ilvl-specific observation. Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed. Attribute totals count only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence (present from level 28), so effective totals are 5 higher in both attributes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for the observed 1.0 Nightscale grant/ilvl range (33 items: Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 observation) and observed 1.0 mod set. Attribute counts include only Druid base plus listed Attribute choices and exclude fixed tree bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence from level 28. Gear target is authored, not measured.",
                 "satisfied": true
               },
               {
@@ -2631,7 +2631,7 @@
       ]
     },
     "leveling": {
-      "text": "The Druid starts with Volcano on a Voltaic Staff; cut Entangle from your first Uncut Skill Gem. Thunderstorm arrives at level 14 and Thrashing Vines at 31. Follow the corridor to Wildsurge Incantation at 14, then take Relentless Vindicator, Lasting Incantations and the plant clusters. Run the first trial at 22 for the Passive Point and The Unseen Path, swap Mana Remnants for Blasphemy with Temporal Chains once you have 60 Spirit, and add Critical Damage Bonus on You and The Lesser Harm at the level-40 trial.",
+      "text": "The Druid starts with the Volcano skill gem and a Voltaic Staff; cut Entangle from your first Uncut Skill Gem. Thunderstorm arrives at level 14 and Thrashing Vines at 31. Follow the corridor to Wildsurge Incantation at 14, then take Relentless Vindicator, Lasting Incantations and the plant clusters. Run the first trial at 22 for the Passive Point and The Unseen Path, swap Mana Remnants for Blasphemy with Temporal Chains once you have 60 Spirit, and add Critical Damage Bonus on You and The Lesser Harm at the level-40 trial.",
       "facts": [
         "Wildsurge Incantation is allocated at level 14 and cuts Entangle and Thunderstorm duration by 75%.",
         "The level-22 first trial takes the Passive Point and The Unseen Path; the level-40 second trial adds Critical Damage Bonus on You and The Lesser Harm.",
@@ -2643,7 +2643,7 @@
       "facts": [
         "Cast on Critical needs character level 58 and 100 Intelligence and reserves 100 Spirit; Mana Remnants adds 30 Spirit. The 130 total uses 100 quest Spirit (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) and a Solar Amulet implicit plus a +Spirit roll; if the Interlude is skipped, keep Cast on Critical and Mana Remnants offline until Kriar Village or gear Spirit reaches 130. With 100 quest Spirit and no +Spirit roll, run Cast on Critical alone and leave Mana Remnants off.",
         "The level-60 third trial adds Critical Hit Chance and Forced Outcome; the level-75 fourth trial adds the second Passive Point and Entwined Realities.",
-        "Nightscale grants Siren's Scales (observed 2026-12-15 Nightscale items grant Level 11-18 Siren's Scales; the pinned PoB2 unique text omits the grant line, so authored Level 11 is a conservative observed minimum), a persistent buff that drains mana to reduce Physical and Cold hit damage taken.",
+        "Nightscale grants Siren's Scales (1.0 Nightscale items grant Siren's Scales; 33 observed 2026-12-15 items span Level 11 at ilvl 45 to Level 18 at ilvl 80, so authored Level 11 is a conservative minimum rather than an ilvl-specific observation, and all observed 1.0 imports match the authored mod set), a persistent buff that drains mana to reduce Physical and Cold hit damage taken.",
         "Entangle and Thrashing Vines each need five supports and a Perfect Jeweller's Orb (drop level 65) at level 75; the Cast on Critical meta group sockets Thunderstorm plus four supports into its five sockets, requiring a third Perfect Jeweller's Orb or dropping one support."
       ]
     },
@@ -2673,7 +2673,7 @@
         "Evidence coverage: exact guide-level observations exist only at level 36 (1 sample) and level 85 (3 profiles, including 1 Spell Totem variant). Levels 1-29, 45, 52, 62, 75 and 100 are inferred from nearby anchors (28 to 30, 45 to 48, 52 to 54, 62 to 65, 75 to 73/77, 100 to 96). Cohort source/mode/variant/snapshot metadata is unknown; two totem profiles were excluded from build reasoning, and no single exact-level-85 non-totem profile shows Cast on Critical and Forced Outcome together.",
         "Reworked the passive checkpoints into one connected 121-point tree covering Relentless Vindicator, Lasting Incantations, plant and physical clusters, Arcane Surge, Energy Shield and the Pin package; aligned ascendancy awards to The Unseen Path, The Lesser Harm, Forced Outcome and Entwined Realities and recorded attribute choices. The level-100 tree uses 121 of 123 points (2 unspent).",
         "Added legal campaign gem timing (Thunderstorm 14, Thrashing Vines 31, Mana Remnants 10, Blasphemy 26), support tier and socket progression, Cast on Critical with Mana Remnants at 75+ on an explicit 130 Spirit ledger (100 quest Spirit = Act 1 Freythorn 30 + Act 3 Azak Bog 30 + Act 5 Kriar Village 40 plus Solar Amulet implicit and +Spirit roll, with fallback when the Interlude is skipped), 1.0 support upgrades (removed Prolonged Duration III, elemental and Herald gems), real gear bases with a Solar Amulet + Spirit roll, Nightscale at 75+, and legal charm levels.",
-        "Review corrections: Forced Outcome missed-reroll penalty is 50% less Critical Damage Bonus per reroll (additive, pinned PoB2 inevitableCritDamageBonusPerReroll=-50); Nightscale critical chance capped within the pinned 30-40% range with pinned/observed provenance for Siren's Scales grant level; Prolonged Duration II, Accelerated Growth flower trigger, Mana Remnants elemental-ailment condition, Druid Volcano/Voltaic Staff start and unused Impale line corrected; two Perfect Jeweller's Orbs are disclosed for Entangle and Thrashing Vines at 75 plus a third for the five-socket Cast on Critical meta group with four-support fallbacks; added structured gameplay facts to all 11 steps and a player-facing inference notice; structural checks passed (yaml:validate, builds:verify:poe2, pinned PoB2 live export) and the build remains untested in game."
+        "Review corrections: Forced Outcome penalty is 50% less Critical Damage Bonus per rerolled Critical Hit, additive (pinned PoB2 inevitableCritDamageBonusPerReroll=-50); Nightscale critical chance capped within the pinned 30-40% range, Siren's Scales Level 11 documented as a conservative authored minimum below the observed 1.0 ilvl-to-grant trend (Level 11 at ilvl 45 to Level 18 at ilvl 80), and the stale pre-1.0 Nightscale mod removed so gear matches all 33 observed 1.0 imports; Prolonged Duration II, Accelerated Growth flower trigger, Mana Remnants elemental-ailment condition, Druid Volcano skill gem/Voltaic Staff start, level-28 Thunderstorm-only Overgrow wording and unused Impale line corrected; fixed tree attribute bonuses such as Relentless Vindicator's +5 Strength/+5 Intelligence are noted as excluded from attribute counts; two Perfect Jeweller's Orbs are disclosed for Entangle and Thrashing Vines at 75 plus a third for the five-socket Cast on Critical meta group with four-support fallbacks; added structured gameplay facts to all 11 steps and a player-facing inference notice; structural checks passed (yaml:validate, builds:verify:poe2, pinned PoB2 live export) and the build remains untested in game."
       ]
     }
   ],
@@ -3558,10 +3558,9 @@
           "38% increased Critical Hit Chance",
           "+16 to Intelligence",
           "+26% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
-          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; authored rolls stay within pinned PoB2 v0.26.0 ranges ((60-100)% Energy Shield, (30-40)% increased Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance) and match the pinned 100% Mana Regeneration Rate after a Critical Hit plus the no-crit lock. Pinned unique text omits the Siren's Scales grant line; observed 2026-12-15 Nightscale items grant Level 11-18, so authored Level 11 is a conservative observed minimum. Rare Energy Shield gloves with life, critical hit chance and resistances are the fallback."
+        "note": "Pauascale Gloves unique; authored rolls (70% ES, 38% Critical Hit Chance, +16 Intelligence, +26% Cold Resistance, 100% Mana Regeneration Rate after a Critical Hit) stay within pinned PoB2 v0.26.0 ranges ((60-100)% ES, (30-40)% Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance). 1.0 Nightscale grants Siren's Scales, and all 33 observed 2026-12-15 items match the authored 1.0 mod set. Siren's Scales Level 11 is an authored conservative minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 item was observed), not an ilvl-specific observation. Rare Energy Shield gloves with life, critical hit chance and resistances are the fallback."
       },
       {
         "slot": "Boots",
@@ -3684,10 +3683,9 @@
           "40% increased Critical Hit Chance",
           "+18 to Intelligence",
           "+28% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
-          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; authored ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges and the no-crit regeneration lock is included. Siren's Scales Level 11 is an authored conservative minimum from observed grants of Level 11-18 (the pinned unique text omits the grant line)."
+        "note": "Pauascale Gloves unique; authored ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges. 1.0 Nightscale grants Siren's Scales, and all 33 observed 2026-12-15 items match the authored 1.0 mod set. Siren's Scales Level 11 is an authored conservative minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 item was observed), not an ilvl-specific observation."
       },
       {
         "slot": "Boots",
@@ -3813,10 +3811,9 @@
           "40% increased Critical Hit Chance",
           "+20 to Intelligence",
           "+30% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
-          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; authored ES 90%, Critical Hit Chance 40% (capped to the pinned 30-40% range), Intelligence +20, Cold Resistance +30% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges and the no-crit regeneration lock is included. Siren's Scales Level 11 is an authored conservative minimum from observed grants of Level 11-18 (the pinned unique text omits the grant line)."
+        "note": "Pauascale Gloves unique; authored ES 90%, Critical Hit Chance 40% (capped to the pinned 30-40% range), Intelligence +20, Cold Resistance +30% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges. 1.0 Nightscale grants Siren's Scales, and all 33 observed 2026-12-15 items match the authored 1.0 mod set. Siren's Scales Level 11 is an authored conservative minimum below the observed ilvl-to-grant trend (observed grants Level 11 at ilvl 45 through Level 18 at ilvl 80; no ilvl 75/85/100 item was observed), not an ilvl-specific observation."
       },
       {
         "slot": "Boots",
