@@ -44,6 +44,7 @@ See [Supported games](./games.html) for how game data, capabilities, and compati
 ExileFoundry ships as a static multi-page site with a shared header across:
 
 - **Build catalogue** (`builds.html?game=poe1` or `builds.html?game=poe2`, chosen from `index.html`) — browse builds, chips, and medals.
+- **Build tier list** (`tier-list.html?game=poe1` or `tier-list.html?game=poe2`) — compare builds for league start, endgame bossing, and SSF with one shared scoring rule.
 - **Build guides** (`build.html`) — inspect step plans, passive trees, inventory sheets, and gear snapshots.
 - **Filter builder** (`filter.html`) — generate, customise, and sync `.filter` files.
 - **Loot simulator** (`filter-simulator.html`) — test drops and `Ctrl+V` clipboard items against the active filter.
