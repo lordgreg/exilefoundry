@@ -176,6 +176,10 @@ owner authorization.
 
 ### Point and ascendancy ledger
 
+Use `src/presets/poe2/campaign-checklist.yaml` for player-facing quest names,
+locations, and reward directions. The separate `quest-rewards.yaml` is the
+passive-budget baseline used by the verifier, not a campaign route.
+
 - Passive points are a budget, not a target: `level - 1 + normal quest points`,
   with the quest points read from `src/presets/poe2/quest-rewards.yaml`.
 - Each `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: it

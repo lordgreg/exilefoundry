@@ -136,6 +136,10 @@ schema check or import does not demonstrate gameplay quality.
 
 ### Point and ascendancy ledger
 
+Use `src/presets/poe2/campaign-checklist.yaml` for player-facing quest names,
+locations, and reward directions. The separate `quest-rewards.yaml` is the
+passive-budget baseline used by the verifier, not a campaign route.
+
 - Recompute the normal passive budget independently from
   `src/presets/poe2/quest-rewards.yaml`: `level - 1` plus two points per
   `+2 Weapon Set Passive Skill Points` row earned by then. For each row the two
