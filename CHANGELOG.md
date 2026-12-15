@@ -13,6 +13,10 @@ Cumulative pull-request previews
   validation failure. Its banner lists the deployed SHA, included PRs and
   conflicting PRs on one horizontally scrollable line.
 
+- **Legacy entry pages redirect instead of returning 404.** `/poe2-builds.html`
+  forwards to the PoE 2 catalogue and `/tests.html` forwards to the behaviour
+  audit, matching the existing `/poe2-filter.html` and `/demo.html` aliases.
+
 ## 1.1.0 — 2026-12-12
 
 Feedback moves to Discord, and a new tagline
