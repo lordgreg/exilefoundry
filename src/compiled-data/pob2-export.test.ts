@@ -111,6 +111,11 @@ describe('published PoB 2 exports', () => {
     expect(heraldExport.xml).toContain('<AttributeOverride strNodes="');
     expect(heraldExport.xml).toContain('dexNodes="');
     expect(heraldExport.xml).toContain('intNodes="');
+
+    const djinn = POE2_GUIDES.find((guide) => guide.id === 'djinn-minion-disciple-of-varashta')!;
+    const djinnExport = await generatePob2(djinn);
+    expect(djinnExport.xml).toContain('nameSpec="Mark for Death I"');
+    expect(djinnExport.xml).not.toContain('Gem &quot;Mark for Death I&quot; has no id');
   });
 
   it('a guide edit immediately changes the exported XML without stored code', async () => {

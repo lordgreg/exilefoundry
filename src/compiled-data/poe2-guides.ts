@@ -5,7 +5,7 @@ import minionArmySpiritWalker from '../builds-poe2/minion-army-spirit-walker.jso
 import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye-poe2.json';
 import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
 import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
-import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';
+import sunderTitan from '../builds-poe2/sunder-titan.json';
 import arcStormweaver from '../builds-poe2/arc-stormweaver.json';
 import poisonburstPathfinder from '../builds-poe2/poisonburst-arrow-pathfinder.json';
 import lightningSpearAmazon from '../builds-poe2/lightning-spear-amazon.json';
@@ -127,7 +127,7 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   iceShotDeadeye as unknown as Poe2Guide,
   djinnDisciple as unknown as Poe2Guide,
   minionArmyInfernalist as unknown as Poe2Guide,
-  boneshatterTitan as unknown as Poe2Guide,
+  sunderTitan as unknown as Poe2Guide,
   arcStormweaver as unknown as Poe2Guide,
   poisonburstPathfinder as unknown as Poe2Guide,
   lightningSpearAmazon as unknown as Poe2Guide,
@@ -144,8 +144,13 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   heraldOfChayulaAcolyteOfChayula as unknown as Poe2Guide,
 ];
 
+const LEGACY_POE2_GUIDE_IDS: Record<string, string> = {
+  'boneshatter-titan': 'sunder-titan',
+};
+
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
-  return POE2_GUIDES.find((guide) => guide.id === id);
+  const resolved = LEGACY_POE2_GUIDE_IDS[id] ?? id;
+  return POE2_GUIDES.find((guide) => guide.id === resolved);
 }
 
 export { POE2_ROOT_IDS, poe2OrderedSteps } from '../core/poe2/guide-checkpoints.ts';

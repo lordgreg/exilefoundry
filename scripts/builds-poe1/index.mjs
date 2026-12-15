@@ -142,6 +142,8 @@ export function buildCatalogueIndex(builds) {
       status: build.status,
       seedHash: build.seedHash,
       editorialHash: editorialHashById.get(build.id),
+      createdAt: build.changelog?.[0]?.date,
+      updatedAt: build.changelog?.at(-1)?.date,
       ...(build.pipeline?.checkedAt ? { verifiedAt: build.pipeline.checkedAt } : {}),
       ...(build.stale ? { stale: build.stale } : {}),
       ...(build.ratings ? { ratings: build.ratings } : {}),
