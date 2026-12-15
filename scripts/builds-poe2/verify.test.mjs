@@ -341,6 +341,29 @@ test('shared gameplay checks keep weapon sets separate and distinguish unknowns 
   assert.ok(result.warnings.some(e => e.includes('refund affordability')));
 });
 
+test('reservation checks distinguish explicitly verified zero from missing or unknown costs', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const facts = [
+    {check:'reservation', context:'verified zero', source:'owner in-game Skills panel observation 2026-12-15', status:'verified', available:30, required:0},
+    {check:'reservation', context:'missing numeric fields', source:'pinned configuration', status:'validated', satisfied:true},
+    {check:'reservation', context:'unknown text cost', source:'pinned data has no numeric field', status:'unknown', satisfied:true},
+  ];
+  const result = checkGameplay([{id:'step', gameplay:{facts}}], {checkpoints:{step: []}});
+  assert.equal(result.errors.length, 0);
+  assert.ok(!result.warnings.some(warning => warning.includes('verified zero')));
+  assert.ok(result.warnings.some(warning => warning.includes('missing numeric fields') && /zero is not assumed/.test(warning)));
+  assert.ok(result.warnings.some(warning => warning.includes('unknown text cost')));
+
+  const unmet = checkGameplay([{
+    id: 'step',
+    gameplay: { facts: [
+      { check: 'reservation', context: 'verified unmet reservation', source: 'pinned configuration', status: 'validated', satisfied: false },
+    ] },
+  }], { checkpoints: { step: [] } });
+  assert.equal(unmet.errors.length, 1);
+  assert.match(unmet.errors[0], /verified prerequisite not met/);
+});
+
 test('meta gem remains in the linked socket group in the exported XML', async () => {
   const { buildSkillGroups } = await import('./export-pob2.mjs');
   const record = (name, extra = {}) => ({
