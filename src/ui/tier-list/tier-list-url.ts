@@ -1,4 +1,5 @@
 import type { GameId } from '../../core/games/types.ts';
+import { tierListPageHref } from '../site-header-navigation.ts';
 
 export const TIER_LIST_DESIGNS = [
   {
@@ -36,7 +37,7 @@ export const TIER_LIST_DESIGNS = [
 export type TierListDesignId = (typeof TIER_LIST_DESIGNS)[number]['id'];
 
 export function tierListHref(game: GameId, design: TierListDesignId = 'board'): string {
-  return `./tier-list.html?game=${game}&design=${design}`;
+  return `${tierListPageHref(game)}&design=${design}`;
 }
 
 export function readTierListDesign(search: string): TierListDesignId {

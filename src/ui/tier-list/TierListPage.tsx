@@ -102,7 +102,7 @@ export default function TierListPage({
     <div className="min-h-dvh">
       <SkipLink />
       <SiteHeader
-        active="builds"
+        active="tier-list"
         game={game}
         onGameChange={(nextGame) => {
           window.location.assign(tierListHref(nextGame, design));
