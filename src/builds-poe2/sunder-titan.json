@@ -50,7 +50,7 @@
       "weight": 2
     },
     {
-      "text": "Eternal Rage endgame needs +Spirit gear",
+      "text": "Berserk life drain needs Rage and recovery",
       "weight": 2
     }
   ],
@@ -1527,7 +1527,7 @@
                 "check": "acquisition",
                 "context": "gem tiers, uncut drops and base levels at level 31",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Sunder and Forge Hammer are Tier 9 (level 31); Armour Breaker is Tier 3 (level 6); Aftershock I is a tier-2 support (item level 16); Fist of War I and Fire Attunement are tier-1 supports (item level 1); Lesser Jeweller's Orb drops from level 25. Temple Maul drops from 28, Steel Plate from 27, Bolstered Mitts from 27, Trimmed Greaves from 27, Wrapped Greathelm from 16, Plate Belt from 25 and Stellar Amulet from 24. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Sunder and Forge Hammer are Tier 9 (level 31); Armour Breaker is Tier 3 (level 6); Aftershock I is a tier-2 support (item level 16); Fist of War I and Fire Attunement are tier-1 supports (item level 1); Lesser Jeweller's Orb drops from level 25. Temple Maul drops from 28, Steel Plate from 27, Bolstered Mitts from 27, Trimmed Greaves from 27, Wrapped Greathelm from 16, Plate Belt from 25 and Stellar Amulet drops from level 25 (PoB equip requirement level 24). Uncut gems and supports are drops or vendor items, not guaranteed.",
                 "satisfied": true
               },
               {
@@ -2000,7 +2000,7 @@
               ]
             }
           ],
-          "watch": "Enable Berserk after Rage III and Relentless regeneration are running; Herald of Ash, Scavenged Plating and Berserk use 90 of 100 Spirit. If no Perfect Jeweller's Orb has dropped, drop Rage III and keep Sunder on a legal five-gem link. Heavy Swing and Fire Attunement each need separate copies for the slam and Forge Hammer links. Hrimnor's Hymn is an optional Oak Greathammer upgrade; the rare Giant Maul stays the fallback.",
+          "watch": "Enable Berserk after Rage III and Relentless regeneration are running; Herald of Ash, Scavenged Plating and Berserk use 90 of 100 Spirit. If no Perfect Jeweller's Orb has dropped, drop Rage III and keep Sunder on a legal five-gem link. Fist of War III and Fire Attunement each need separate copies for Sunder and Forge Hammer; Heavy Swing also needs a second copy for Hammer of the Gods. Hrimnor's Hymn is an optional Oak Greathammer upgrade; the rare Giant Maul stays the fallback.",
           "goals": [
             "Complete the third trial at level 60 and the fourth at level 75 for eight ascendancy points.",
             "Add Polished Iron, Heavy Armour, Brute Strength and Battle Trance on the way to map bosses.",
@@ -2067,7 +2067,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per group with matching support tags",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Forge Hammer and Hammer of the Gods use four supports each; Armour Breaker and movement use two; the warcry uses three. Without a Perfect Orb, drop Rage III and keep Sunder on a legal five-gem link. Heavy Swing and Fire Attunement each need separate copies for both slams and Forge Hammer.",
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Forge Hammer and Hammer of the Gods use four supports each; Armour Breaker and movement use two; the warcry uses three. Without a Perfect Orb, drop Rage III and keep Sunder on a legal five-gem link. Fist of War III and Fire Attunement are shared by Sunder and Forge Hammer, and Heavy Swing is shared by Sunder and Hammer of the Gods; each shared support needs a separate copy.",
                 "satisfied": true
               },
               {
@@ -2081,7 +2081,7 @@
                 "check": "socket-capacity",
                 "context": "support socket tiers at level 75",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Forge Hammer and Hammer of the Gods use four supports each; Armour Breaker and movement use two; the warcry uses three. Without a Perfect Orb, drop Rage III and keep Sunder on a legal five-gem link. Heavy Swing and Fire Attunement each need separate copies for both slams and Forge Hammer.",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Forge Hammer and Hammer of the Gods use four supports each; Armour Breaker and movement use two; the warcry uses three. Without a Perfect Orb, drop Rage III and keep Sunder on a legal five-gem link. Fist of War III and Fire Attunement are shared by Sunder and Forge Hammer, and Heavy Swing is shared by Sunder and Hammer of the Gods; each shared support needs a separate copy.",
                 "satisfied": true
               },
               {
@@ -2109,8 +2109,8 @@
           "id": "endgame-giants-blood",
           "level": 86,
           "act": 5,
-          "label": "Giant's Blood, Chernobog's Pillar and Eternal Rage",
-          "summary": "Giant's Blood unlocks the endgame weapon-and-shield setup: The Hammer of Faith in one hand and Chernobog's Pillar in the other. The tree adds Groundbreaking and Prism Guard; the Spirit bar swaps Scavenged Plating for Eternal Rage and Time of Need, and the gloves add mana leech for the unique mace.",
+          "label": "Giant's Blood, Chernobog's Pillar and Time of Need",
+          "summary": "Giant's Blood unlocks the endgame weapon-and-shield setup: The Hammer of Faith in one hand and Chernobog's Pillar in the other. The tree adds Groundbreaking and Prism Guard; Time of Need replaces Scavenged Plating, and the gloves add mana leech for the unique mace.",
           "main": "Sunder",
           "gems": [
             {
@@ -2188,12 +2188,6 @@
               ]
             },
             {
-              "slot": "Eternal Rage",
-              "gems": [
-                "Eternal Rage"
-              ]
-            },
-            {
               "slot": "Recovery",
               "gems": [
                 "Time of Need"
@@ -2206,10 +2200,10 @@
               ]
             }
           ],
-          "watch": "Equip Giant's Blood, The Hammer of Faith and Chernobog's Pillar together: the mace needs 324 Strength under Giant's Blood, the shield 86 Strength. Nine Attribute nodes are on Intelligence for Time of Need (45 Int at gem level 19). Herald of Ash, Berserk, Eternal Rage and Time of Need reserve 190 Spirit; campaign 100 plus the Gold Amulet +50 and body armour +40 supply 190. Gloves carry 8% physical attack mana leech. Without the Spirit gear, keep Scavenged Plating and skip Eternal Rage and Time of Need.",
+          "watch": "Equip Giant's Blood, The Hammer of Faith and Chernobog's Pillar together: the mace needs 324 Strength, the shield 86 Strength. Nine Attribute nodes are on Intelligence for Time of Need (45 Int at gem level 19). Herald of Ash, Berserk and Time of Need use 90 of 100 campaign Spirit; no Spirit gear is needed. Rage III and Relentless keep Berserk going while Time of Need heals its drain. Gloves carry 8% mana leech; hold Raise Shield between slams.",
           "goals": [
             "Equip The Hammer of Faith and Chernobog's Pillar with Giant's Blood, 324 Strength and at least 45 Int.",
-            "Swap Scavenged Plating for Eternal Rage and Time of Need once the +50 Spirit Gold Amulet and +40 body armour are equipped.",
+            "Replace Scavenged Plating with Time of Need at 90 of 100 campaign Spirit; keep Berserk safe with Rage III and Relentless.",
             "Keep 8% physical attack mana leech on gloves and hold Raise Shield between slams."
           ],
           "lookFor": [
@@ -2242,25 +2236,25 @@
           "band": "endgame",
           "trigger": {
             "from": 75,
-            "skill": "Eternal Rage"
+            "skill": "Time of Need"
           },
           "gameplay": {
             "playable": true,
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Time of Need 30",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30 = 190 Spirit. Campaign rewards grant 100 Spirit; the Gold Amulet's legal +50 Spirit suffix and body armour's legal +40 Spirit prefix bring available Spirit to 190. No link adds flat Spirit cost.",
-                "available": 190,
-                "required": 190,
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30 + Berserk 30 + Time of Need 30 = 90 Spirit. Campaign rewards grant 100 Spirit; no gear or link adds or reserves Spirit. Eternal Rage (100 Spirit, 7/67 supplied profiles) is omitted so the checkpoint stays within the 9 base SkillSlots.",
+                "available": 100,
+                "required": 90,
                 "satisfied": true
               },
               {
                 "check": "skill-dependency",
                 "context": "mace slam and armour-break dependency",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Sunder, Forge Hammer, Hammer of the Gods and Armour Breaker require a mace; Giant's Blood allows the two-handed mace in one hand beside a tower shield; Sunder cannot break armour and Armour Breaker supplies Fully Broken Armour; Forge Hammer plus Infernal Cry creates Molten Fissures. Herald of Ash, Berserk, Eternal Rage and Time of Need are separate persistent Spirit skills.",
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Sunder, Forge Hammer, Hammer of the Gods and Armour Breaker require a mace; Giant's Blood allows the two-handed mace in one hand beside a tower shield; Sunder cannot break armour and Armour Breaker supplies Fully Broken Armour; Forge Hammer plus Infernal Cry creates Molten Fissures. Herald of Ash, Berserk and Time of Need are separate persistent Spirit skills.",
                 "satisfied": true
               },
               {
@@ -2281,7 +2275,7 @@
                 "check": "acquisition",
                 "context": "gem tiers, uncut drops and base levels at level 86",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: The Hammer of Faith (Giant Maul) and Chernobog's Pillar (Blacksteel Tower Shield) are level-61 uniques; Eternal Rage is Tier 14 (level 58) and Time of Need is Tier 8 (level 26). Glorious Plate and Guardian Greathelm drop from 61, Titan Mitts from 54, Totemic Greaves from 61, Heavy Belt from 50 and Gold Amulet from 35. The Gold Amulet's +50 Spirit and body armour's +40 Spirit are authored legal target mods; gloves carry legal 8% physical attack mana leech (ManaLeech5, level 65). Without the Spirit gear, keep Scavenged Plating and skip Eternal Rage and Time of Need. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: The Hammer of Faith (Giant Maul) and Chernobog's Pillar (Blacksteel Tower Shield) are level-61 uniques; Time of Need is Tier 8 (level 26). Glorious Plate and Guardian Greathelm drop from 61, Titan Mitts from 54, Totemic Greaves from 61, Heavy Belt from 50 and Gold Amulet from 35. Gloves carry legal 8% physical attack mana leech (ManaLeech5, level 65); Eternal Rage is omitted to keep the build within the 9 base SkillSlots, and Time of Need replaces Scavenged Plating at 90 of 100 campaign Spirit. Uncut gems and supports are drops or vendor items, not guaranteed.",
                 "satisfied": true
               },
               {
@@ -2295,7 +2289,7 @@
                 "check": "equipment-requirement",
                 "context": "bases, attributes and authored gear targets at level 86",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 items, ModItem affix tiers and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export: Bases require level 86 or less; affixes are legal at item level 86. Giant's Blood triples the Giant Maul's 108 Strength requirement to 324 Strength; Chernobog's Pillar requires 86 Strength and is not tripled. Nine Attribute nodes are assigned to Intelligence, one to Dexterity and 12 to Strength, giving 52 Int and 12 Dex (Time of Need gem level 19 needs 45 Int and 114 Strength; green support gems need 10 Dex) while keeping Strength at or above 324. Campaign 100 Spirit + Gold Amulet 50 + body armour 40 = 190 available against 190 reserved; gloves supply 8% physical attack mana leech; three charms match the belt implicit rolled to three Charm Slots. A pinned PoB2 v0.26.0 headless check confirms every active-skill and support-gem colour requirement is met at this step level.",
+                "source": "Pinned RePoE 1.0.0.2.4 items, ModItem affix tiers and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export: Bases require level 86 or less; affixes are legal at item level 86. Giant's Blood triples the Giant Maul's 108 Strength requirement to 324 Strength; Chernobog's Pillar requires 86 Strength and is not tripled. Nine Attribute nodes are assigned to Intelligence, one to Dexterity and 12 to Strength, giving 52 Int and 12 Dex (Time of Need gem level 19 needs 45 Int and 114 Strength; green support gems need 10 Dex) while keeping Strength at or above 324. Campaign rewards provide 100 Spirit against 90 reserved (Herald of Ash 30 + Berserk 30 + Time of Need 30); the Gold Amulet and body armour carry no Spirit mods. Gloves supply 8% physical attack mana leech; three charms match the belt implicit rolled to three Charm Slots. A pinned PoB2 v0.26.0 headless check confirms every active-skill and support-gem colour requirement is met at this step level.",
                 "satisfied": true
               },
               {
@@ -2392,12 +2386,6 @@
               ]
             },
             {
-              "slot": "Eternal Rage",
-              "gems": [
-                "Eternal Rage"
-              ]
-            },
-            {
               "slot": "Recovery",
               "gems": [
                 "Time of Need"
@@ -2410,11 +2398,11 @@
               ]
             }
           ],
-          "watch": "Check 324 Strength for The Hammer of Faith, 86 for Chernobog's Pillar and 48 Int for Time of Need at gem level 20 before swapping gear. Both slams and Forge Hammer share support names, so level separate copies, and keep 8% mana leech on gloves. Herald of Ash, Berserk, Eternal Rage and Time of Need use 190 of 190 Spirit. The Hammer six-link needs a second Perfect Jeweller's Orb; keep a five-link if it is missing.",
+          "watch": "Check 324 Strength for The Hammer of Faith, 86 for Chernobog's Pillar and 48 Int for Time of Need at gem level 20 before swapping gear. Both slams and Forge Hammer share support names, so level separate copies, and keep 8% mana leech on gloves. Herald of Ash, Berserk and Time of Need use 90 of 100 Spirit. The Hammer six-link needs a second Perfect Jeweller's Orb; keep a five-link if it is missing.",
           "goals": [
             "Complete For Battle and Battle Fever plus the last Mace Stun Buildup and Armour Break nodes.",
             "Finish the Hammer of the Gods six-link and keep separate copies of shared supports.",
-            "Hold 75% fire, cold and lightning resistance with 190 of 190 Spirit reserved, 48 Int and 324 Strength."
+            "Hold 75% fire, cold and lightning resistance with 90 of 100 Spirit reserved, 48 Int and 324 Strength."
           ],
           "lookFor": [
             {
@@ -2453,18 +2441,18 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Time of Need 30",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30 = 190 Spirit. Campaign rewards grant 100 Spirit; the Gold Amulet's legal +50 Spirit suffix and body armour's legal +40 Spirit prefix bring available Spirit to 190. No link adds flat Spirit cost.",
-                "available": 190,
-                "required": 190,
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30 + Berserk 30 + Time of Need 30 = 90 Spirit. Campaign rewards grant 100 Spirit; no gear or link adds or reserves Spirit. Eternal Rage (100 Spirit, 7/67 supplied profiles) is omitted so the checkpoint stays within the 9 base SkillSlots.",
+                "available": 100,
+                "required": 90,
                 "satisfied": true
               },
               {
                 "check": "skill-dependency",
                 "context": "mace slam and armour-break dependency",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Sunder, Forge Hammer, Hammer of the Gods and Armour Breaker require a mace; Giant's Blood enables the two-handed mace with Chernobog's Pillar; Sunder needs Fully Broken Armour for Sundered Armour; Forge Hammer plus Infernal Cry creates Molten Fissures; persistent skills are separately reserved.",
+                "source": "Pinned PoB2 v0.26.0 data and RePoE 1.0.0.2.4 gems/items: Sunder, Forge Hammer, Hammer of the Gods and Armour Breaker require a mace; Giant's Blood enables the two-handed mace with Chernobog's Pillar; Sunder needs Fully Broken Armour for Sundered Armour; Forge Hammer plus Infernal Cry creates Molten Fissures; Herald of Ash, Berserk and Time of Need are separately reserved.",
                 "satisfied": true
               },
               {
@@ -2499,7 +2487,7 @@
                 "check": "equipment-requirement",
                 "context": "bases, attributes and authored gear targets at level 100",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 items, ModItem affix tiers and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export: Giant's Blood still triples The Hammer of Faith's 108 Strength requirement to 324 Strength; Chernobog's Pillar requires 86 Strength and is not tripled. Nine Attribute nodes are assigned to Intelligence, one to Dexterity and 12 to Strength, giving 52 Int and 12 Dex and meeting Time of Need's 48 Int and 122 Strength at gem level 20 while keeping Strength at or above 324. 190 Spirit is available against 190 reserved (Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30); gloves supply 8% physical attack mana leech; three charms match the belt implicit rolled to three Charm Slots. A pinned PoB2 v0.26.0 headless check confirms every active-skill and support-gem colour requirement is met at this step level.",
+                "source": "Pinned RePoE 1.0.0.2.4 items, ModItem affix tiers and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export: Giant's Blood still triples The Hammer of Faith's 108 Strength requirement to 324 Strength; Chernobog's Pillar requires 86 Strength and is not tripled. Nine Attribute nodes are assigned to Intelligence, one to Dexterity and 12 to Strength, giving 52 Int and 12 Dex and meeting Time of Need's 48 Int and 122 Strength at gem level 20 while keeping Strength at or above 324. Campaign rewards provide 100 Spirit against 90 reserved (Herald of Ash 30 + Berserk 30 + Time of Need 30); the Gold Amulet and body armour carry no Spirit mods. Gloves supply 8% physical attack mana leech; three charms match the belt implicit rolled to three Charm Slots. A pinned PoB2 v0.26.0 headless check confirms every active-skill and support-gem colour requirement is met at this step level.",
                 "satisfied": true
               },
               {
@@ -2542,7 +2530,7 @@
         "Giant's Blood lets you wield a two-handed mace in one hand beside a shield and halves inherent Strength life; Giant Maul and The Hammer of Faith require 324 Strength under Giant's Blood, while Chernobog's Pillar requires 86 Strength.",
         "Time of Need requires 45 Int at gem level 19 and 48 Int at gem level 20; nine Attribute nodes are assigned to Intelligence, one to Dexterity and twelve to Strength.",
         "No unique is required to finish the campaign; The Hammer of Faith and Chernobog's Pillar are optional endgame targets with rare fallbacks. This guide is not yet playtested and claims no Path of Building DPS measurement.",
-        "Provenance: 67 owner-supplied offline Warrior/Titan profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; levels 19-97; mode, variant and source unknown) informed the route alongside the official 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0. No external archive was inspected."
+        "Provenance: 67 owner-supplied offline Warrior/Titan profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; levels 19-97; mode, variant and source unknown) informed the route alongside the official 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0. No external archive was inspected. Belt implicit Charm Slot rolls are recorded in gear notes because the PoB export emits the base range rather than the chosen roll."
       ]
     },
     "leveling": {
@@ -2555,12 +2543,12 @@
       ]
     },
     "maps": {
-      "text": "Cap fire, cold and lightning resistance at 75% and keep armour, life and Strength on every rare. Add Hammer of the Gods at 52 for Glory bursts, then Berserk at 75 once Rage III is linked and the last two trials raise the ascendancy to eight points. Lodge Forge Hammer and shatter it with Infernal Cry alongside Sunder. Swap Scavenged Plating for Eternal Rage and Time of Need only when the Spirit gear is equipped.",
+      "text": "Cap fire, cold and lightning resistance at 75% and keep armour, life and Strength on every rare. Add Hammer of the Gods at 52 for Glory bursts, then Berserk at 75 once Rage III is linked and the last two trials raise the ascendancy to eight points. Lodge Forge Hammer and shatter it with Infernal Cry alongside Sunder. Replace Scavenged Plating with Time of Need at 86; Rage III, Relentless and Time of Need keep Berserk safe.",
       "facts": [
         "Maps start at level 52; Act 5 Spirit and passive points arrive by level 64.",
         "Hammer of the Gods is Tier 13 (level 52) and spends 20 Glory built by Heavy Stunning enemies.",
         "High-level supplied profiles use Forge Hammer plus Infernal Cry (3/3 at level 75, 2/3 at level 86 and 11/13 at level 96); Hammer of the Gods remains an optional Glory payoff (4/13 at level 96).",
-        "Berserk reserves 30 Spirit and drains life while Rage is not being lost; keep Relentless regeneration and recovery until Spirit gear supports Eternal Rage and Time of Need."
+        "Berserk reserves 30 Spirit and drains life while Rage is not being lost; keep Relentless regeneration and recovery, then replace Scavenged Plating with Time of Need at level 86 (90 of 100 Spirit)."
       ]
     },
     "bossing": {
@@ -2569,7 +2557,7 @@
         "Boss order: Infernal Cry, Armour Breaker, Forge Hammer shatter, Sunder, then Hammer of the Gods at 20 Glory.",
         "Chernobog's Pillar grants Raise Shield and adds 1% of damage as Fire damage per 1% Chance to Block.",
         "Giant's Blood requires 324 Strength for The Hammer of Faith; Chernobog's Pillar requires 86 Strength and is not tripled.",
-        "Time of Need reserves 30 Spirit and needs 48 Int at gem level 20; nine Attribute nodes are assigned to Intelligence."
+        "Time of Need reserves 30 Spirit and needs 48 Int at gem level 20; nine Attribute nodes are assigned to Intelligence, one to Dexterity and twelve to Strength."
       ]
     }
   },
@@ -2578,11 +2566,11 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-15",
       "notes": [
-        "Replaces boneshatter-titan with an evidence-backed Sunder Titan guide: Rolling Slam and Boneshatter campaign opener, Sunder and Forge Hammer at level 31, map entry at 52, and Giant's Blood with The Hammer of Faith and Chernobog's Pillar at level 86.",
+        "Replaces boneshatter-titan with an evidence-backed Sunder Titan guide: Rolling Slam and Boneshatter campaign opener, Sunder and Forge Hammer at level 31, map entry at 52, and Giant's Blood with The Hammer of Faith and Chernobog's Pillar at level 86; Eternal Rage (7/67 supplied profiles, 100 Spirit) is omitted to stay within the 9 base SkillSlots.",
         "Includes the Forge Hammer + Infernal Cry Molten Fissure package alongside Sunder and keeps Hammer of the Gods as an optional Glory payoff: Forge Hammer appears in 3/3 level-75, 2/3 level-86 and 11/13 level-96 supplied profiles, while Hammer of the Gods appears in 4/13 level-96 profiles.",
         "Authored ten checkpoints from level 1 to 100 against 67 owner-supplied offline Warrior/Titan profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; levels 19-97; metadata mode, variant and source unknown). Exact-level anchors are 19-45, 69-75 and 85-97; levels 1-18, 46-68 and 100 are inferred from pinned 1.0.0 tree, quest and gem data. No level-100 observation or same-character progression exists, no external archive was inspected, and no source URL is fabricated.",
         "Pinned facts use the official 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0 on-demand export/headless validation; pathing, gear modifiers and explanations are independently authored, and no PoB DPS measurement or playtest is claimed.",
-        "Gear legality and budgets corrected: legal ModItem affix tiers/ilvls and slot caps, Gold Amulet replacing the ambiguous Lament Amulet implicit, Giant's Blood thresholds of 324 Strength for Giant Maul/The Hammer of Faith and 86 Strength for Chernobog's Pillar, 9 Intelligence, 1 Dexterity and 12 Strength Attribute-node split so Time of Need meets 45/48 Int at gem levels 19/20, 190/190 endgame Spirit (100 campaign + 50 Gold Amulet + 40 body armour), 8% physical attack mana leech on gloves for The Hammer of Faith, and a legal five-gem Sunder fallback when a Perfect Jeweller's Orb is unavailable.",
+        "Gear legality and budgets corrected: legal ModItem affix tiers/ilvls and slot caps, Gold Amulet replacing the ambiguous Lament Amulet implicit, Giant's Blood thresholds of 324 Strength for Giant Maul/The Hammer of Faith and 86 Strength for Chernobog's Pillar, 9 Intelligence, 1 Dexterity and 12 Strength Attribute-node split so Time of Need meets 45/48 Int at gem levels 19/20, 90/100 endgame Spirit (Herald of Ash 30 + Berserk 30 + Time of Need 30; no Spirit gear), 8% physical attack mana leech on gloves for The Hammer of Faith, and a legal five-gem Sunder fallback when a Perfect Jeweller's Orb is unavailable. The belt implicit Charm Slot roll is recorded in notes because the PoB export emits the base range rather than the chosen roll.",
         "Cover art public/builds/sunder-titan.webp and public/builds/thumbs/sunder-titan.webp are generated from the owner-supplied Titan's Hammer Shatters the Volcanic Rift-5.png."
       ]
     }
@@ -3115,7 +3103,8 @@
           "+1 to Level of all Melee Skills",
           "+20 to Strength",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Stellar Amulet drops from level 25 (PoB equip requirement level 24); character level 31 meets it."
       }
     ],
     "campaign-aftershock": [
@@ -3558,8 +3547,8 @@
         "budget": "authored",
         "mods": [
           "+310 to Armour",
+          "110% increased Armour",
           "+250 to maximum Life",
-          "+40 to Spirit",
           "+45% to Lightning Resistance",
           "+27% to Chaos Resistance",
           "34 Life Regeneration per second"
@@ -3646,7 +3635,6 @@
         "budget": "authored",
         "mods": [
           "+159 to maximum Life",
-          "+50 to Spirit",
           "+3 to Level of all Melee Skills",
           "+33 to Strength",
           "+45% to Cold Resistance"
@@ -3709,8 +3697,8 @@
         "budget": "authored",
         "mods": [
           "+310 to Armour",
+          "110% increased Armour",
           "+250 to maximum Life",
-          "+40 to Spirit",
           "+45% to Lightning Resistance",
           "+27% to Chaos Resistance",
           "34 Life Regeneration per second"
@@ -3798,7 +3786,6 @@
         "budget": "authored",
         "mods": [
           "+159 to maximum Life",
-          "+50 to Spirit",
           "+3 to Level of all Melee Skills",
           "+33 to Strength",
           "+45% to Cold Resistance"
