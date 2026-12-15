@@ -11,6 +11,14 @@ When owner-supplied PoB codes exist, run `npm run evidence:analyze:poe2 -- --bui
 and `npm run evidence:compare:poe2 -- --build <id>` (if a guide exists).
 Read `.cache/evidence/poe2/<id>/analysis.json` and `comparison.json`
 alongside their Markdown summaries. See [offline evidence CLI](../../../scripts/evidence/README.md).
+Read the comparison's compatibility details, signed level delta, linked skill
+groups, explicit weapon assignments and per-character observations before
+making changes. Prefer exact-level compatible evidence; nearby levels are
+context only, not proof of checkpoint allocations or playable progression.
+Do not merge mismatched patch, league, class, ascendancy or archetype
+variants; unknown metadata and unclassified skill roles are review gaps.
+Persistent/minion tags and exported reservation stats do not establish
+legal reservation budgets. Missing equipment or set assignments stay unknown.
 Treat same-level frequencies and representative complete active trees as **observed**
 only within compatible known patch, league, mode, class and variant cohorts.
 Unknown metadata, absent gear and missing levels are coverage gaps, not evidence
@@ -250,3 +258,4 @@ it does not refresh authored builds or replace historical measurement or
 client-probe evidence. Treat review-required movements and failed checks as
 review work. A successful current-runtime import check is not a new gameplay
 measurement and does not change the original evidence's provenance.
+
