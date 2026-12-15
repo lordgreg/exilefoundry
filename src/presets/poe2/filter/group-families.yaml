@@ -118,17 +118,17 @@ families:
     armourTags: [int_armour, str_int_armour]
     shieldTags: [str_int_armour]
     excludedClasses: [Traps]
-    # The granted skill is fixed by the base. Chronal, Clasped, Shrine, Stoic
-    # and Wrath grant non-minion skills no summoner uses, so their normal, magic
-    # and rare drops are all noise; unique drops stay visible. Omen's Malice and
-    # the skill-granting wand bases stay in excludedMagicBases (normal and magic
-    # hidden, rare kept) because a rare can still roll explicit minion mods and
-    # the Spirit Walker guide uses a rare Omen Sceptre. Every skill-granting wand
-    # base is listed; Runic Fork, which grants no skill, stays visible. Iron
-    # Ring is wasted on a summoner.
+    # The granted skill is fixed by the base. Chronal, Clasped, Omen, Shrine,
+    # Stoic and Wrath grant non-minion skills no summoner uses, so their normal,
+    # magic and rare drops are all noise; unique drops stay visible. The
+    # skill-granting wand bases stay in excludedMagicBases (normal and magic
+    # hidden, rare kept) because a rare can still roll explicit minion mods.
+    # Every skill-granting wand base is listed; Runic Fork, which grants no
+    # skill, stays visible. Iron Ring is wasted on a summoner.
     excludedBases:
       - Chronal Sceptre
       - Clasped Sceptre
+      - Omen Sceptre
       - Shrine Sceptre
       - Stoic Sceptre
       - Wrath Sceptre
@@ -142,7 +142,6 @@ families:
       - Galvanic Wand
       - Iron Ring
       - Offering Wand
-      - Omen Sceptre
       - Primordial Wand
       - Searing Wand
       - Siphoning Wand

@@ -41,6 +41,7 @@ const SUPPORTED_CLASS_RARITIES = new Map<string, Set<string>>([
   ['Crossbows', new Set(['Magic', 'Rare'])],
   ['Spears', new Set(['Magic', 'Rare'])],
   ['Bucklers', new Set(['Magic'])],
+  ['Sceptres', new Set(['Rare'])],
 ]);
 
 const NEW_ITEM_CLASSES_WITHOUT_BASE = new Set<string>([
@@ -155,7 +156,10 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
     } else {
       item.baseType = baseLine.value;
     }
-  } else if (className === 'Body Armours' && headerLines.length === 2) {
+  } else if (
+    (className === 'Body Armours' || className === 'Sceptres') &&
+    headerLines.length === 2
+  ) {
     item.baseType = headerLines[1]!.value;
   } else {
     diagnostics.push(diag(rarityLine!, 'Unsupported class/rarity/name layout; header is unusable.'));
