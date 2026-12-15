@@ -32,17 +32,21 @@ it was played. Never silently substitute one game/version's mechanics.
   lab/trial budgets. No forced notable per award, no forced gameplay divergence;
   explain intentional unspent points and alternative choices. A frequency
   is not proof of optimality.
-- **Evidence:** observed imports, inferred route, validated game facts, PoB
-  simulations and playtesting are distinct. Successful PoB import alone is
-  not verification: check that active skills, groups/meta links, equipment,
-  passive allocations and weapon-set restrictions survive export; document
-  unsupported functionality. Validate only the actual configuration: an
-  item-less PoB cannot establish gear-dependent damage, attributes or
-  reservation. Partial validation is not full verification. Missing facts are UNVERIFIED, not
-  fabricated or passed. Do not recommend demonstrably impossible setups;
-  record critical unknowns and provide a verified fallback where possible.
-  Keep raw external data local, honor source rights; no extraction or AI calls
-  in validators.
+- **Evidence:** observed imports, inferred route, validated game facts,
+  direct owner-confirmed in-game verification (`verified`), PoB simulations and
+  playtesting are distinct. A PoB skill with `enabled=true` does not prove it
+  was active in game; require the in-game Skills panel or explicit active-state
+  evidence. Successful PoB import alone is not verification: check that active
+  skills, groups/meta links, equipment, passive allocations and weapon-set
+  restrictions survive export; document unsupported functionality. Validate
+  only the actual configuration: an item-less PoB cannot establish
+  gear-dependent damage, attributes or reservation. Partial validation is not
+  full verification. Missing facts are UNVERIFIED, not fabricated or passed.
+  Missing reservation fields never imply zero: record zero only as an explicit
+  verified numeric value (`required: 0`) with its source. Do not recommend
+  demonstrably impossible setups; record critical unknowns and provide a
+  verified fallback where possible. Keep raw external data local, honor source
+  rights; no extraction or AI calls in validators.
 
 Use the existing step's optional `gameplay` object for structured evidence:
 `playable` and `facts`. Each fact has `check`, `context`, `status`, and
@@ -50,9 +54,17 @@ a source identifying the exact pinned configuration or game fact. Numeric
 comparisons use `available` and `required` in the same units; other facts
 use `satisfied`. Record each resource/weapon-set combination independently
 (e.g. "weapon set 1 / Spirit"), never combine incompatible contexts. Use only
-observed or validated facts backed by actual evidence for an automated
-comparison; inferred or missing facts are warnings. This is not a measurement
-engine: the numeric check cannot independently authenticate an authored
-value, and absence of an error does not establish feasibility. The reviewer
-must inspect the source, completeness and all unknowns. Keep gameplay prose
-and structured facts synchronized; no invented numbers to pass a check.
+observed, validated or `verified` facts backed by actual evidence for an
+automated comparison; a `verified` fact records direct owner-confirmed in-game
+observation (what was checked, when and in game) separately from extracted
+pinned data. Reservation facts always need explicit numeric `available` and
+`required` values: an explicit `required: 0` records verified zero cost, while
+a missing numeric field is a warning and is never assumed zero. Support-added
+flat Spirit costs and reservation multipliers still apply to the supported
+skill even when its base cost is zero; check them and any reservation
+efficiency/Spirit gear explicitly. Inferred or missing facts are warnings.
+This is not a measurement engine: the numeric check cannot independently
+authenticate an authored value, and absence of an error does not establish
+feasibility. The reviewer must inspect the source, completeness and all
+unknowns. Keep gameplay prose and structured facts synchronized; no invented
+numbers to pass a check.

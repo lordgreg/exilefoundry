@@ -1143,7 +1143,7 @@
                 "check": "support-compatibility",
                 "context": "two single-gem groups with no support links; one active skill per group",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 gem data and PoB2 v0.25.0 gem table (src/generated/poe2/pob2-metadata.json).",
+                "source": "Pinned RePoE 1.0.0.2.4 gem data and historical PoB2 v0.25.0 gem table (src/generated/poe2/pob2-metadata.json).",
                 "satisfied": true
               },
               {
@@ -1164,7 +1164,7 @@
                 "check": "equipment-requirement",
                 "context": "No Attribute nodes are allocated; the character starts at 7 Strength / 7 Dexterity / 15 Intelligence. Level-1 Bone Blast and Skeletal Warrior have no pinned PoB2 attribute threshold (poe2db lists 4 Int for Bone Blast); no equipped base requires attributes; the Rattling Sceptre is item level 1.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime: 7 Str / 7 Dex / 15 Int; https://poe2db.tw/us/Bone_Blast level 1 requirement (4 Int); poe2db Rattling Sceptre requires level 1; pinned RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1; support gems are level 1 with 0 attribute requirements.",
+                "source": "historical PoB2 v0.25.0 headless runtime: 7 Str / 7 Dex / 15 Int; https://poe2db.tw/us/Bone_Blast level 1 requirement (4 Int); poe2db Rattling Sceptre requires level 1; pinned RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1; support gems are level 1 with 0 attribute requirements.",
                 "satisfied": true
               },
               {
@@ -1258,7 +1258,7 @@
                 "check": "reservation",
                 "context": "Ravenous Swarm 30 + Raging Spirits 30 = 60 Spirit when Raging Spirits is enabled (30 Spirit at level 10 until the level-11 drop/level-up); available 130 Spirit",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1 Freythorn; poe2db/PoB2 v0.25.0 Ravenous Swarm 30 Spirit and Raging Spirits 30 Spirit; pinned RePoE 1.0.0.2.4 base_items Raging Spirits drop_level 11 and Uncut Spirit Gem (Level 4) drop_level 11; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit; authored level-10 body and amulet have no Spirit mod because explicit +Spirit starts at item level 16. Support gems do not add Spirit cost.",
+                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1 Freythorn; poe2db/historical PoB2 v0.25.0 Ravenous Swarm 30 Spirit and Raging Spirits 30 Spirit; pinned RePoE 1.0.0.2.4 base_items Raging Spirits drop_level 11 and Uncut Spirit Gem (Level 4) drop_level 11; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit; authored level-10 body and amulet have no Spirit mod because explicit +Spirit starts at item level 16. Support gems do not add Spirit cost.",
                 "satisfied": true,
                 "available": 130,
                 "required": 60
@@ -1281,7 +1281,7 @@
                 "check": "support-compatibility",
                 "context": "each group has one active skill plus at most two supports; support tags fit the active skills",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; Armour Demolisher I and Rapid Attacks I are observed on early Ravenous Swarm links; Fire Attunement and Rapid Casting I fit Raging Spirits and Flame Wall.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; Armour Demolisher I and Rapid Attacks I are observed on early Ravenous Swarm links; Fire Attunement and Rapid Casting I fit Raging Spirits and Flame Wall.",
                 "satisfied": true
               },
               {
@@ -1302,7 +1302,7 @@
                 "check": "equipment-requirement",
                 "context": "No Attribute nodes are allocated; totals are 7 Strength / 20 Dexterity / 25 Intelligence. Level-4 active gems (Ravenous Swarm, Raging Spirits, Flame Wall, Skeletal Warrior) require 21 Int; no equipped base requires attributes; support gems are level 1 with 0 attribute requirements.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights (Int) and base_items dropLevel; PoB2 v0.25.0 headless runtime with 0 Attribute nodes: 7 Str / 20 Dex / 25 Int against 21 Int for level-4 active gems; authored sceptre base drop level 1 and armour pieces low-level bases; support gems level 1 require 0 attributes.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights (Int) and base_items dropLevel; historical PoB2 v0.25.0 headless runtime with 0 Attribute nodes: 7 Str / 20 Dex / 25 Int against 21 Int for level-4 active gems; authored sceptre base drop level 1 and armour pieces low-level bases; support gems level 1 require 0 attributes.",
                 "satisfied": true
               },
               {
@@ -1427,7 +1427,7 @@
                 "check": "reservation",
                 "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Sniper Minion level 7 35 = 95 Spirit; available 230 Spirit (160 with a legal rare +30-33 Spirit body fallback); Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1; poe2db/PoB2 v0.25.0 Ravenous Swarm 30, Raging Spirits 30, SummonSkeletalSnipersPlayer level 7 requires level 22 and reserves 35 Spirit; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit and Enfolding Dawn +100 Spirit; a rare body with legal level-16 +30-33 Spirit leaves 160 available, still above 95; Demon Magus Spirit cost is UNVERIFIED and not counted. Support gems do not add Spirit cost.",
+                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1; poe2db/historical PoB2 v0.25.0 Ravenous Swarm 30, Raging Spirits 30, SummonSkeletalSnipersPlayer level 7 requires level 22 and reserves 35 Spirit; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit and Enfolding Dawn +100 Spirit; a rare body with legal level-16 +30-33 Spirit leaves 160 available, still above 95; Demon Magus Spirit cost is UNVERIFIED and not counted. Support gems do not add Spirit cost.",
                 "satisfied": true,
                 "available": 230,
                 "required": 95
@@ -1450,7 +1450,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per non-Magus group; supports fit the active skill tags; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; observed level-25 exports use Ravenous Swarm + Armour Demolisher I + Rapid Attacks I, Skeletal Sniper + Rapid Attacks I + Brutality I, and Skeletal Warrior + Sacrificial Lamb I + Meat Shield I; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; observed level-25 exports use Ravenous Swarm + Armour Demolisher I + Rapid Attacks I, Skeletal Sniper + Rapid Attacks I + Brutality I, and Skeletal Warrior + Sacrificial Lamb I + Meat Shield I; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -1471,7 +1471,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan: 5 Strength / 0 Dexterity / 3 Intelligence choices from the 8 Attribute nodes; totals 32 Strength / 15 Dexterity / 68 Intelligence. Level-7 active gems require 41 Int; Effigial Tower Shield requires 32 Str; Horned Crown requires 10 Str and 10 Int; Stitched Gloves require 22 Int; Wrapped Sandals require 17 Int; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with Attribute choices 5 Str / 0 Dex / 3 Int: 32 Str / 15 Dex / 68 Int; active-gem requirement 41 Int via CalcTools.getGemStatRequirement; base requirements: Effigial Tower Shield 32 Str, Horned Crown 10 Str/10 Int, Stitched Gloves 22 Int, Wrapped Sandals 17 Int; authored gear bases have drop level at or below 22; rare body fallback needs the same level-16 +30-33 Spirit affix tier; Enfolding Dawn is a body-armour unique with its all-resistance range conflict marked UNVERIFIED separately.",
+                "source": "historical PoB2 v0.25.0 headless runtime with Attribute choices 5 Str / 0 Dex / 3 Int: 32 Str / 15 Dex / 68 Int; active-gem requirement 41 Int via CalcTools.getGemStatRequirement; base requirements: Effigial Tower Shield 32 Str, Horned Crown 10 Str/10 Int, Stitched Gloves 22 Int, Wrapped Sandals 17 Int; authored gear bases have drop level at or below 22; rare body fallback needs the same level-16 +30-33 Spirit affix tier; Enfolding Dawn is a body-armour unique with its all-resistance range conflict marked UNVERIFIED separately.",
                 "satisfied": true
               },
               {
@@ -1490,9 +1490,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -1635,7 +1635,7 @@
                 "check": "reservation",
                 "context": "Ravenous Swarm 30 + Raging Spirits 30 + Bind Spectre 50 (VaalGuardMortarLiving) + Skeletal Sniper Minion level 9 35 = 145 Spirit; available 260 Spirit; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 Spirit here (Act 3 reward is extra headroom); poe2db/PoB2 v0.25.0 SummonSkeletalSnipersPlayer level 9 requires level 31 and reserves 35 Spirit; pinned PoB2 Spectres.lua gives grenade Vaal Guard Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; dated ConquestCapped guide lists 32 for Vaal Guard but pinned PoB2 50 is used here; authored Shrine Sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit at level 33; Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 Spirit here (Act 3 reward is extra headroom); poe2db/historical PoB2 v0.25.0 SummonSkeletalSnipersPlayer level 9 requires level 31 and reserves 35 Spirit; pinned PoB2 Spectres.lua gives grenade Vaal Guard Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; dated ConquestCapped guide lists 32 for Vaal Guard but pinned PoB2 50 is used here; authored Shrine Sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit at level 33; Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 260,
                 "required": 145
@@ -1658,7 +1658,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; early observed exports use the same Ravenous Swarm, Raging Spirits, Skeletal Sniper, Pain Offering and Unearth support families; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; early observed exports use the same Ravenous Swarm, Raging Spirits, Skeletal Sniper, Pain Offering and Unearth support families; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -1679,7 +1679,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 62 Strength / 17 Dexterity / 75 Intelligence. Level-9 active gems require 57 Int; Shrine Sceptre's granted Purity of Fire requires 19 Str and 45 Int; the Heraldric Tower Shield requires 48 Str; Shrine Sceptre requires 17 Str and 38 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires an armoured shield.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 62 Str / 17 Dex / 75 Int; level-9 active gems 57 Int; Shrine Sceptre-granted level-9 Purity of Fire 19 Str/45 Int; Heraldric Tower Shield 48 Str; Shrine Sceptre 17 Str/38 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Heraldric Tower Shield.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 62 Str / 17 Dex / 75 Int; level-9 active gems 57 Int; Shrine Sceptre-granted level-9 Purity of Fire 19 Str/45 Int; Heraldric Tower Shield 48 Str; Shrine Sceptre 17 Str/38 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Heraldric Tower Shield.",
                 "satisfied": true
               },
               {
@@ -1698,9 +1698,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -1849,7 +1849,7 @@
                 "check": "reservation",
                 "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Storm Mage Minion level 11 42 + Bind Spectre 50 (VaalGuardMortarLiving) = 152 Spirit; available 290 Spirit; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30 and Act 3 +30 Spirit = 60; poe2db/PoB2 v0.25.0 SummonSkeletalStormMagesPlayer level 11 requires level 41 and reserves 42 Spirit; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; a Plague Harvester or Gargantuan Wasp would reserve 84 and raise the total to 186, still within 290; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit; Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30 and Act 3 +30 Spirit = 60; poe2db/historical PoB2 v0.25.0 SummonSkeletalStormMagesPlayer level 11 requires level 41 and reserves 42 Spirit; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; a Plague Harvester or Gargantuan Wasp would reserve 84 and raise the total to 186, still within 290; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit; Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 290,
                 "required": 152
@@ -1872,7 +1872,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the level-45 supplied export uses the same Ravenous Swarm Armour Demolisher II/Brutality II/Rapid Attacks I, Raging Spirits Last Gasp/Fire Attunement/Prolonged Duration II and Summon Infernal Hound Elemental Armament II links; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; the level-45 supplied export uses the same Ravenous Swarm Armour Demolisher II/Brutality II/Rapid Attacks I, Raging Spirits Last Gasp/Fire Attunement/Prolonged Duration II and Summon Infernal Hound Elemental Armament II links; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -1893,7 +1893,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan unchanged from level 33: cumulative 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 77 Strength / 37 Dexterity / 75 Intelligence. Level-11 active gems require 74 Int; Devotional Sceptre requires 26 Str and 63 Int; Heraldric Tower Shield requires 48 Str; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Heraldric Tower Shield.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 77 Str / 37 Dex / 75 Int; level-11 active gems 74 Int; Devotional Sceptre 26 Str/63 Int; Heraldric Tower Shield 48 Str; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 77 Str / 37 Dex / 75 Int; level-11 active gems 74 Int; Devotional Sceptre 26 Str/63 Int; Heraldric Tower Shield 48 Str; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield.",
                 "satisfied": true
               },
               {
@@ -1912,9 +1912,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2083,7 +2083,7 @@
                 "check": "reservation",
                 "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Cleric Minion level 13 21 + Skeletal Storm Mage Minion level 13 40 + Bind Spectre 50 (VaalGuardMortarLiving) + Convalescence 30 = 201 Spirit; available 295 Spirit (242-245 with a rare +47-50 Spirit body fallback); Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 and Act 3 +30 = 60 before the Interlude +40; poe2db/PoB2 v0.25.0 Storm Mage level 13 (level 52) 40 and Cleric level 13 (level 52) 21; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50 (other Vaal Guard variants 53/62; an 84-cost Plague Harvester or Gargantuan Wasp raises the total to 235); poe2db Convalescence 30 Spirit; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +35 Spirit. A rare body armour at item level 57 can roll +47-50 Spirit (tier level 54), so replacing Enfolding Dawn leaves 242-245 available: above 201 and still above 235 with an 84-cost spectre only near the top roll. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 and Act 3 +30 = 60 before the Interlude +40; poe2db/historical PoB2 v0.25.0 Storm Mage level 13 (level 52) 40 and Cleric level 13 (level 52) 21; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50 (other Vaal Guard variants 53/62; an 84-cost Plague Harvester or Gargantuan Wasp raises the total to 235); poe2db Convalescence 30 Spirit; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +35 Spirit. A rare body armour at item level 57 can roll +47-50 Spirit (tier level 54), so replacing Enfolding Dawn leaves 242-245 available: above 201 and still above 235 with an 84-cost spectre only near the top roll. Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 295,
                 "required": 201
@@ -2106,7 +2106,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; supports are drawn from observed level-73-88 minion exports and pinned tag checks; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; supports are drawn from observed level-73-88 minion exports and pinned tag checks; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -2127,7 +2127,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 12 Strength / 0 Dexterity / 12 Intelligence choices from 24 Attribute nodes; totals 87 Strength / 22 Dexterity / 120 Intelligence. Level-13 active gems require 92 Int; Crucible Tower Shield requires 64 Str; Jade Tiara requires 71 Int; Devotional Sceptre requires 26 Str and 63 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Crucible Tower Shield.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 12 Str / 0 Dex / 12 Int Attribute choices: 87 Str / 22 Dex / 120 Int; level-13 active gems 92 Int; item base requirements: Crucible Tower Shield 64 Str, Jade Tiara 71 Int, Devotional Sceptre 26 Str/63 Int, Kalguuran Cuffs 32 Str/32 Int, Bones of Ullr 23 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Crucible Tower Shield.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 12 Str / 0 Dex / 12 Int Attribute choices: 87 Str / 22 Dex / 120 Int; level-13 active gems 92 Int; item base requirements: Crucible Tower Shield 64 Str, Jade Tiara 71 Int, Devotional Sceptre 26 Str/63 Int, Kalguuran Cuffs 32 Str/32 Int, Bones of Ullr 23 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Crucible Tower Shield.",
                 "satisfied": true
               },
               {
@@ -2146,9 +2146,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2325,7 +2325,7 @@
                 "check": "reservation",
                 "context": "With Lord of Horrors (+12% minion reservation efficiency): Swarm 27 + Raging Spirits 27 + Cleric level 17 18 + Storm Mage level 17 35 + Bind Spectre 75 (84 / 1.12, rounded) + Convalescence 30 = 212 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 390 Spirit; 182 with a 50-cost Vaal Guard; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml assumes Act 1 +30, Act 3 +30 and Interlude +40 Spirit = 100 by level 73; poe2db/PoB2 v0.25.0 Storm Mage level 17 39 base and Cleric level 17 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; PoB2 v0.25.0 CalcDefence.lua reserves flat Spirit as round(base / (1 + efficiency/100)): 30/1.12=27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +40 Spirit. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml assumes Act 1 +30, Act 3 +30 and Interlude +40 Spirit = 100 by level 73; poe2db/historical PoB2 v0.25.0 Storm Mage level 17 39 base and Cleric level 17 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; historical PoB2 v0.25.0 CalcDefence.lua reserves flat Spirit as round(base / (1 + efficiency/100)): 30/1.12=27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +40 Spirit. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 390,
                 "required": 212
@@ -2348,7 +2348,7 @@
                 "check": "support-compatibility",
                 "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; supports are selected from observed level-73-88 minion links and poe2db recommended supports, not every link is claimed as one exact snapshot; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; supports are selected from observed level-73-88 minion links and poe2db recommended supports, not every link is claimed as one exact snapshot; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -2369,7 +2369,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; totals 118 Strength / 63 Dexterity / 166 Intelligence. Level-17 active gems require 126 Int; Hallowed Sceptre requires 114 Int; Jade Tiara requires 71 Int; Prism Guardian requires 27 Str and 27 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian requires level 65 and grants Raise Shield.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices: 118 Str / 63 Dex / 166 Int; level-17 active gems 126 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (level 65, Grants Skill: Raise Shield); Jade Tiara 71 Int; Kalguuran Cuffs 32 Str/32 Int; Bones of Ullr 23 Int.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices: 118 Str / 63 Dex / 166 Int; level-17 active gems 126 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (level 65, Grants Skill: Raise Shield); Jade Tiara 71 Int; Kalguuran Cuffs 32 Str/32 Int; Bones of Ullr 23 Int.",
                 "satisfied": true
               },
               {
@@ -2388,9 +2388,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2570,7 +2570,7 @@
                 "check": "reservation",
                 "context": "With Lord of Horrors (+12% minion reservation efficiency): Swarm 27 + Raging Spirits 27 + Cleric level 19 18 + Storm Mage level 19 35 + Bind Spectre 75 (84 / 1.12, rounded) + Convalescence 30 = 212 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 395 Spirit; a second 84-cost spectre adds 75 for 287; 182 with a 50-cost Vaal Guard; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30 and Interlude +40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage level 19 39 base and Cleric level 19 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; PoB2 v0.25.0 CalcDefence.lua rounds each flat minion reservation as round(base / (1 + efficiency/100)): 30->27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a second 84-cost spectre adds 75 (287 total); a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30 and Interlude +40 = 100 quest Spirit; poe2db/historical PoB2 v0.25.0 Storm Mage level 19 39 base and Cleric level 19 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; historical PoB2 v0.25.0 CalcDefence.lua rounds each flat minion reservation as round(base / (1 + efficiency/100)): 30->27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a second 84-cost spectre adds 75 (287 total); a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 395,
                 "required": 212
@@ -2593,7 +2593,7 @@
                 "check": "support-compatibility",
                 "context": "each link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; links are drawn from supports used by supplied level-84-94 minion exports; the Swarm and Impale Spectre links match exact combinations in observed level-91-95 exports, while other links combine observed supports and pinned tag checks; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; links are drawn from supports used by supplied level-84-94 minion exports; the Swarm and Impale Spectre links match exact combinations in observed level-91-95 exports, while other links combine observed supports and pinned tag checks; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -2614,7 +2614,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan unchanged from level 73: cumulative 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; Insightfulness's 6% increased Intelligence lifts totals to 120 Strength / 50 Dexterity / 194 Intelligence. Level-19 active gems require 147 Int; Hallowed Sceptre requires 114 Int; Prism Guardian requires 27 Str and 27 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian grants Raise Shield and requires an armoured shield.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 120 Str / 50 Dex / 194 Int; level-19 active gems 147 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (Grants Skill: Raise Shield).",
+                "source": "historical PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 120 Str / 50 Dex / 194 Int; level-19 active gems 147 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (Grants Skill: Raise Shield).",
                 "satisfied": true
               },
               {
@@ -2633,9 +2633,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
                 "status": "unknown",
-                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "source": "historical PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
                 "satisfied": true
               }
             ]
@@ -2821,7 +2821,7 @@
                 "check": "reservation",
                 "context": "With Lord of Horrors (+12%) and Gigantic Following (-25%) net -13% minion reservation efficiency: Swarm 34 + Raging Spirits 34 + Cleric level 20 23 + Storm Mage level 20 45 + Bind Spectre 97 (84 / 0.87, rounded) + Convalescence 30 = 263 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 340 Spirit; refunding Gigantic Following lowers one spectre to 212 and lets two 84-cost spectres fit at 287; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) the one-spectre total is 212 and two 84-cost spectres total 287; authored Hallowed Sceptre 100, rare Vile Robe +45, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/historical PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); historical PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) the one-spectre total is 212 and two 84-cost spectres total 287; authored Hallowed Sceptre 100, rare Vile Robe +45, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 340,
                 "required": 263
@@ -2844,7 +2844,7 @@
                 "check": "support-compatibility",
                 "context": "each non-Magus link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the Ravenous Swarm link (Armour Demolisher II, Corrosion, Feeding Frenzy II, Rage III, Rapid Attacks II) and the Plague Harvester or Gargantuan Wasp Spectre link (Feeding Frenzy II, Rapid Attacks II, Brutality II, Impale, Rage III) match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; the Ravenous Swarm link (Armour Demolisher II, Corrosion, Feeding Frenzy II, Rage III, Rapid Attacks II) and the Plague Harvester or Gargantuan Wasp Spectre link (Feeding Frenzy II, Rapid Attacks II, Brutality II, Impale, Rage III) match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -2865,7 +2865,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 16 Strength / 0 Dexterity / 15 Intelligence choices from 31 Attribute nodes; Insightfulness lifts totals to 133 Strength / 53 Dexterity / 192 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 16 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 133 Str / 53 Dex / 192 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 16 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 133 Str / 53 Dex / 192 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
                 "satisfied": true
               },
               {
@@ -3062,7 +3062,7 @@
                 "check": "reservation",
                 "context": "With Lord of Horrors (+12%) and Gigantic Following (-25%) net -13% minion reservation efficiency: Swarm 34 + Raging Spirits 34 + Cleric level 20 23 + Storm Mage level 20 45 + Bind Spectre 97 (84 / 0.87, rounded) + Convalescence 30 = 263 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 360 Spirit; a second 84-cost spectre adds 97 for exactly 360; refunding Gigantic Following lowers one spectre to 212 and two to 287; Demon Magus excluded as UNVERIFIED",
                 "status": "inferred",
-                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; a second 84-cost spectre adds 97 (360 exact); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) one spectre totals 212 and two total 287; authored Hallowed Sceptre 100, rare Vile Robe +60, Prism Guardian +50 and amulet +50 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/historical PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); historical PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; a second 84-cost spectre adds 97 (360 exact); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) one spectre totals 212 and two total 287; authored Hallowed Sceptre 100, rare Vile Robe +60, Prism Guardian +50 and amulet +50 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
                 "satisfied": true,
                 "available": 360,
                 "required": 263
@@ -3085,7 +3085,7 @@
                 "check": "support-compatibility",
                 "context": "each non-Magus link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the Ravenous Swarm link and the Plague Harvester or Gargantuan Wasp Impale Spectre link match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and historical PoB2 v0.25.0 gem table; the Ravenous Swarm link and the Plague Harvester or Gargantuan Wasp Impale Spectre link match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
                 "satisfied": true
               },
               {
@@ -3106,7 +3106,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute plan cumulative: 18 Strength / 0 Dexterity / 15 Intelligence choices from 33 Attribute nodes; Insightfulness lifts totals to 149 Strength / 54 Dexterity / 204 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; no equipped base requires Dexterity; support gems are level 1 with 0 attribute requirements.",
                 "status": "validated",
-                "source": "PoB2 v0.25.0 headless runtime with 18 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 149 Str / 54 Dex / 204 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "source": "historical PoB2 v0.25.0 headless runtime with 18 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 149 Str / 54 Dex / 204 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
                 "satisfied": true
               },
               {
@@ -3133,19 +3133,20 @@
     "summary": {
       "text": "Ravenous Swarm Infernalist: poison and break armour with a growing insect swarm while skeletons, spectres and a Hellhound hold the line; the Demon Magus is an optional extra if its unverified 1.0 rules work for you. Minion gem levels and Spirit scale the army.",
       "facts": [
-        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; PoB2 v0.25.0 export runtime.",
+        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; historical PoB2 v0.25.0 export runtime.",
         "Required character level / pinned base drop level: Ravenous Swarm 10/10, Raging Spirits 10/11, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53.",
         "Vassal of K'Tash grants the Demon Magus, but the Demon Magus is UNVERIFIED in 1.0: it may require level 52, and its Spirit cost and socket rules are unknown; fallback is to drop the Magus group and cast Bonestorm yourself. Loyal Hellhound grants Summon Infernal Hound; Altered Flesh converts 15% physical and 20% cold/lightning damage taken to fire.",
         "Beidat's Will reserves 33% of maximum life and grants +1 Spirit per 25 maximum life.",
         "The PoB2 export includes the granted Demon Magus gem, but its 1.0 level, Spirit and socket rules remain unverified; keep its socketed spells optional until verified.",
         "Dated 1.0 reference routes were checked 2026-12-14 at https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/.",
-        "Not yet playtested; no damage or tick measurement is claimed."
+        "Not yet playtested; no damage or tick measurement is claimed.",
+        "Runtime pin: live PoB2 exports are validated against pinned PoB2 v0.26.0; source notes citing historical PoB2 v0.25.0 record earlier data checks made before the v0.26.0 pin update."
       ]
     },
     "leveling": {
       "text": "Open with Bone Blast and two free Skeletal Warriors from a Rattling Sceptre, then swap to Ravenous Swarm at level 10 once you claim the Act 1 Freythorn Spirit. Raging Spirits requires character level 10, but its base and Level 4 Uncut Spirit Gem drop at level 11, so wait for a drop or level 11 before enabling it; Flame Wall summons the spirits once it is active. Pain Offering and Skeletal Sniper arrive at 22 with Vassal of K'Tash. Bind a Vaal Guard in Utzaal and keep Skeletal Sniper until you do. Take Loyal Hellhound at 40 and add Storm Mage at 41 (base drop level 42); Cleric requires 52 (base drop level 53). Keep resistances and a Spirit sceptre current; hold the previous links until replacement sockets and uncut supports are ready.",
       "facts": [
-        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; PoB2 v0.25.0 export runtime.",
+        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; historical PoB2 v0.25.0 export runtime.",
         "The passive route grows without a passive respec; every checkpoint is connected and within its earned point budget.",
         "Owner exports cover levels 25, 29, 30, 33, 36, 40, 45, 49, 54 and 70-95; levels 1-20, 57, 100 and early gear are inferred from dated 1.0 sources.",
         "Vaal Guard spectres and the level-1 opening are inferred from dated 1.0 sources; no supplied reference exists below level 25.",
@@ -3193,7 +3194,7 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-14",
       "notes": [
-        "Review follow-up on 2026-12-14: corrected charm slots (one charm at level 10, two at 22-33, three from 45 onward matched to Has 3 Charm Slots), legalized all rare gear modifiers against PoB2 v0.25.0 ModItem.lua (affix levels, roll ranges, slot weights, base implicits), recorded Enfolding Dawn resistance text at pinned +(5-15)% while marking the pinned-vs-observed range conflict UNVERIFIED, removed illegal ring Spirit modifiers, and recomputed every Spirit ledger with pinned Spectres.lua (Plague Harvester/Gargantuan Wasp 84; grenade Vaal Guard 50; other Vaal Guard variants 53/62) and PoB2 CalcDefence rounding (round(base / (1 + efficiency/100))). Level 10 has 130 available; level 33 has 260; level 88 has 395; level 94 has 340 available / 263 required with Lord of Horrors +12% and Gigantic Following -25% net -13%; level 100 has 360 available / 263 required for one 84-cost spectre and exactly 360 for two, all excluding the unverified Demon Magus Spirit cost.",
+        "Review follow-up on 2026-12-14: corrected charm slots (one charm at level 10, two at 22-33, three from 45 onward matched to Has 3 Charm Slots), legalized all rare gear modifiers against historical PoB2 v0.25.0 ModItem.lua (affix levels, roll ranges, slot weights, base implicits), recorded Enfolding Dawn resistance text at pinned +(5-15)% while marking the pinned-vs-observed range conflict UNVERIFIED, removed illegal ring Spirit modifiers, and recomputed every Spirit ledger with pinned Spectres.lua (Plague Harvester/Gargantuan Wasp 84; grenade Vaal Guard 50; other Vaal Guard variants 53/62) and PoB2 CalcDefence rounding (round(base / (1 + efficiency/100))). Level 10 has 130 available; level 33 has 260; level 88 has 395; level 94 has 340 available / 263 required with Lord of Horrors +12% and Gigantic Following -25% net -13%; level 100 has 360 available / 263 required for one 84-cost spectre and exactly 360 for two, all excluding the unverified Demon Magus Spirit cost.",
         "Clarified that Loyal Pack needs two extra ascendancy points (Minion Revive Speed and Loyal Pack) after Loyal Hellhound and is not a straight swap for the Hound; it displaces another two-point branch. Documented Gigantic Following as a size-only notable with 25% reduced minion reservation efficiency, not a damage or reservation benefit, and made refunding it the first Spirit-saving move; added the level-57 rare-body fallback (+47-50 Spirit, 242-245 available versus 201 required and 235 with an 84-cost spectre at top roll).",
         "Separated required character levels from pinned RePoE base drop levels in prose and facts: Ravenous Swarm 10/10, Raging Spirits 10/11 with a level-10 wait-for-drop-or-level-11 fallback, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53. Fixed the Storm Mage fallen/dead-Skeleton and Sniper gas-cloud ignition wording, reconciled step copy with gear/tree changes, rewrote reason fields in player-facing terms, and narrowed observed-link claims to exact Swarm and Impale Spectre combinations versus assembled observed support sets.",
         "Demon Magus stays in loadouts from level 22 onward but is explicitly UNVERIFIED (status unknown in structured facts) at every checkpoint with a non-Magus fallback (drop the Magus group and cast Bonestorm yourself), citing sibling src/builds-poe2/minion-army-infernalist.json (may require level 52; Spirit cost and socket rules unknown) and the dated ConquestCapped 2026-12-14 reference.",
@@ -3214,7 +3215,7 @@
       "date": "2026-12-14",
       "notes": [
         "Resolved Attribute choice nodes with a fixed per-node Strength/Intelligence assignment (no Dexterity requirement on any equipped base or active gem): Strength [1433,3041,4140,11672,11679,15782,15885,18407,19240,22419,23382,31238,34058,35896,39886,40783,47168,59376]; Dexterity []; Intelligence [29148,30979,34840,39037,44495,44733,46358,47555,48552,50104,53697,56935,57710,59093,61042]. Cumulative choices (Strength/Dexterity/Intelligence) are L22 5/0/3, L33 8/0/8, L45 8/0/8, L57 12/0/12, L73 15/0/15, L88 15/0/15, L94 16/0/15 and L100 18/0/15; pinned PoB2 headless runtime totals are L1 7/7/15, L10 7/20/25, L22 32/15/68, L33 62/17/75, L45 77/37/75, L57 87/22/120, L73 118/63/166, L88 120/50/194, L94 133/53/192 and L100 149/54/204. Active-gem and gear/base requirements are met at every step (for example 75 Int against the L45 floor of 74; 192 Int at L94 and 204 Int at L100 against the level-20 floor of 157; 133/149 Str against the 32 Str shield/glove bases); level-1 support gems require 0 attributes in pinned PoB2. Attribute allocation instructions and exact equipment-requirement totals were added to the affected steps; the integrator supplies the per-step tree.attributeOverrides subsets from this mapping.",
-        "Removed duplicate Has 2/3 Charm Slots entries from explicit belt mods (the belt bases already carry Has (1-3) Charm Slot) and recorded the rolled slot count in each belt note. Moved the ConquestCapped source URL sentence out of guide.leveling.text into structured facts/changelog. Marked the Enfolding Dawn resistance range conflict UNVERIFIED in item notes and structured facts: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "Removed duplicate Has 2/3 Charm Slots entries from explicit belt mods (the belt bases already carry Has (1-3) Charm Slot) and recorded the rolled slot count in each belt note. Moved the ConquestCapped source URL sentence out of guide.leveling.text into structured facts/changelog. Marked the Enfolding Dawn resistance range conflict UNVERIFIED in item notes and structured facts: historical PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances while dated poe2db/observed 1.0 data reports +(10-20)%."
       ]
     }
   ],
@@ -3454,7 +3455,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3579,7 +3580,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3706,7 +3707,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3837,7 +3838,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -3972,7 +3973,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",
@@ -4109,7 +4110,7 @@
           "+(5-15)% to all Elemental Resistances",
           "Gain no inherent bonus from Intelligence"
         ],
-        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: historical PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
       },
       {
         "slot": "Gloves",

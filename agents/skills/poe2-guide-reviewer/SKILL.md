@@ -26,6 +26,10 @@ acquisition. Do not require an early tree to be a subset of the final tree.
 Validate point budgets, connectivity, game facts and supported PoB measurements
 at each intended checkpoint before calling anything **validated**. Never
 describe inferred steps as observed snapshots or PoB performance as playtesting.
+Treat owner-confirmed in-game observation as **verified** evidence, distinct
+from extracted game data and imported profiles. Do not treat PoB `enabled=true`
+as proof of in-game activation, and do not treat a missing reservation field as
+zero.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
@@ -164,6 +168,10 @@ affected evidence. Leave publication to the owner.
 
 Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
 For skill groups, set `weaponSets: [1]`, `[2]` or `[1, 2]` only when the assignment is explicitly supported. Omit unknown assignments rather than guessing. Verify gem compatibility and persistent Spirit reservations separately for each set.
+
+### Reservation evidence
+
+Rebuild the Spirit ledger independently at every checkpoint: base costs of active persistent skills in each weapon set, support-added flat Spirit costs (for example Deadly Herald +20, Clarity I +10 / Clarity II +20, Precision I +10), support reservation multipliers, reservation efficiency and gear Spirit. Do not accept `enabled=true` in a PoB export as proof of in-game activation or persisted reservation state. A missing reservation field in PoB2, RePoE or other extracted data is UNKNOWN, not zero; zero is valid only as an explicit observed value. Distinguish owner-confirmed in-game Skills panel evidence (`verified`, with date and observed value) from extracted `validated` data and require a source for both. Flag any guide that treats a missing field or imported profile as proof of a zero cost.
 
 ### Upstream synchronization
 

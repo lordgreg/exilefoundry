@@ -60,12 +60,28 @@ export function checkGameplay(steps, { gemData, checkpoints, label = 'guide' } =
       if (missing.length) unknown(`no structured facts for ${missing.join(', ')}; inspect applicability manually`);
     }
     for (const fact of facts) {
-      if (!fact.source || !['observed', 'validated'].includes(fact.status)) {
+      if (!fact.source || !['observed', 'validated', 'verified'].includes(fact.status)) {
         unknown(`${fact.check} (${fact.context}): no verified configuration evidence`);
         continue;
       }
       // Known comparable bounds, not item level, tooltip estimates or values
       // summed across inactive weapon sets. Each context stands independently.
+      if (fact.check === 'reservation') {
+        if (fact.satisfied === false) {
+          error(`${fact.check} (${fact.context}): verified prerequisite not met`);
+          continue;
+        }
+        const hasAvailable = typeof fact.available === 'number';
+        const hasRequired = typeof fact.required === 'number';
+        if (!hasAvailable || !hasRequired) {
+          // An explicitly verified zero has required: 0. A missing numeric
+          // reservation is UNVERIFIED and must never be read as zero.
+          unknown(`${fact.check} (${fact.context}): missing explicit numeric reservation; zero is not assumed`);
+        } else if (fact.available < fact.required) {
+          error(`${fact.check} (${fact.context}): requires ${fact.required}, has ${fact.available}`);
+        }
+        continue;
+      }
       if (typeof fact.available === 'number' && typeof fact.required === 'number') {
         if (fact.available < fact.required) error(`${fact.check} (${fact.context}): requires ${fact.required}, has ${fact.available}`);
       } else if (fact.satisfied === false) {

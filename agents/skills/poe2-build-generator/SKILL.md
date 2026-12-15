@@ -26,6 +26,10 @@ acquisition. Do not require an early tree to be a subset of the final tree.
 Validate point budgets, connectivity, game facts and supported PoB measurements
 at each intended checkpoint before calling anything **validated**. Never
 describe inferred steps as observed snapshots or PoB performance as playtesting.
+An owner-confirmed in-game observation is **verified** evidence; keep it
+distinct from extracted game data and imported profiles. A PoB skill with
+`enabled=true` does not prove it was active in game, and a missing reservation
+field must not be recorded as zero.
 Keep raw codes, individual profiles and local reports out of Git; only separately
 reviewed, rights-cleared derived summaries may be committed.
 
@@ -232,6 +236,10 @@ permitted asset provenance.
 
 Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand. Record only equipment supported by authored data or source evidence. A blank slot is not evidence that the slot is intentionally empty; do not copy set I into set II by default. Keep modifiers and base names intact, and check both sets in the guide and PoB export.
 For skill groups, set `weaponSets: [1]`, `[2]` or `[1, 2]` only when the assignment is explicitly supported. Omit unknown assignments rather than guessing. Verify gem compatibility and persistent Spirit reservations separately for each set.
+
+### Reservation evidence
+
+Do not infer Spirit reservation from absence of a numeric field in PoB2, RePoE or other extracted data, and do not infer in-game activation from a PoB skill with `enabled=true`; a profile can list a skill as enabled while it was inactive in game or cost a different amount. Record an explicit owner-confirmed in-game Skills panel observation as `status: "verified"` with the observed value, date and context, separate from extracted game data. A verified zero cost must be an explicit numeric reservation fact (`required: 0`, with `available`), never a missing field. Recalculate Spirit at every checkpoint from base costs of all active reservations plus support-added flat Spirit costs (for example Deadly Herald +20, Clarity I +10 / Clarity II +20, Precision I +10), support reservation multipliers, reservation efficiency and gear Spirit. Missing or unknown reservation fields stay UNKNOWN and never become zero.
 
 ### Upstream synchronization
 
