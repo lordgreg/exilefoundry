@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the guide gear fact table from the pinned RePoE PoE 2 0.5.5.10 export.
+ * Build the guide gear fact table from the pinned RePoE PoE 2 export.
  *
  *   node scripts/extract-poe2-items.mjs
  *   node scripts/extract-poe2-items.mjs --base /path/base_items.json --unique /path/uniques.json
@@ -14,7 +14,8 @@ import { readFile } from 'node:fs/promises';
 import { writeGenerated } from './lib/write-generated.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PIN, fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import { fetchPinnedJson } from './extract-repoe-poe2.mjs';
+import PIN from '../src/core/data/poe2-facts-pin.json' with { type: 'json' };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, 'src/generated/poe2/items.json');
@@ -34,7 +35,7 @@ function fail(message) {
 }
 
 async function readSource(path, expectedHash, fallbackPath) {
-  if (!path) return fetchPinnedJson(fallbackPath, expectedHash);
+  if (!path) return fetchPinnedJson(fallbackPath, expectedHash, PIN.dataCommit);
   const bytes = await readFile(path);
   const digest = createHash('sha256').update(bytes).digest('hex');
   if (digest !== expectedHash) {
@@ -54,12 +55,36 @@ function byName(records, project) {
   return Object.fromEntries([...out].sort(([a], [b]) => a.localeCompare(b)));
 }
 
+// The upstream item class collapses some unique weapon families and charms.
+// Preserve that class for validation; derive the more specific art category
+// from the pinned visual-identity metadata, not localized item names.
+function artworkFacts(record) {
+  const artPath = record.visual_identity?.dds_file ?? '';
+  const itemClass = record.item_class;
+  const weaponHand = artPath.includes('/TwoHandWeapons/') ? 'Two'
+    : artPath.includes('/OneHandWeapons/') ? 'One' : undefined;
+  const artClass = (itemClass === 'Sword' || itemClass === 'Mace') && weaponHand
+    ? `${weaponHand} Hand ${itemClass}`
+    : itemClass === 'UtilityFlask' && artPath.includes('/Charms/') ? 'Charm' : undefined;
+  const properties = record.properties;
+  const armourProfile = properties && ['Helmet', 'Body Armour', 'Gloves', 'Boots'].includes(itemClass)
+    ? [['armour', 'armour'], ['evasion', 'evasion'], ['energy_shield', 'es']]
+      .filter(([property]) => properties[property]?.max > 0)
+      .map(([, profile]) => profile).join('-')
+    : undefined;
+  return {
+    ...(artClass ? { artClass } : {}),
+    ...(armourProfile ? { armourProfile } : {}),
+  };
+}
+
 function main() {
   const check = process.argv.includes('--check');
   const args = process.argv.slice(2);
   let basePath = null;
   let uniquePath = null;
   for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === '--check') continue;
     if (args[index] === '--base') basePath = resolve(args[++index] ?? '');
     else if (args[index] === '--unique') uniquePath = resolve(args[++index] ?? '');
     else fail(`Unknown argument: ${args[index]}`);
@@ -75,14 +100,16 @@ function main() {
       gameVersion: PIN.dataExport.split('.').slice(0, 3).join('.'),
       source: {
         ...SOURCE,
-        scope: 'Every base item and unique item in the pinned 0.5.5.10 export.',
+        scope: `Every base item and unique item in the pinned RePoE ${PIN.dataExport} export.`,
       },
       bases: byName(baseItems, (record) => ({
         itemClass: record.item_class ?? null,
         dropLevel: Number.isFinite(record.drop_level) ? record.drop_level : null,
+        ...artworkFacts(record),
       })),
       uniques: byName(uniques, (record) => ({
         itemClass: record.item_class ?? null,
+        ...artworkFacts(record),
       })),
     };
     const status = await writeGenerated(

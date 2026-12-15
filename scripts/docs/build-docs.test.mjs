@@ -26,6 +26,13 @@ const ALLOWED_EXTERNAL_PREFIXES = [
   'https://discord.gg/',
 ];
 
+// External source attribution is intentionally limited to the two approved
+// artwork references on the licensing page, not entire third-party domains.
+const LICENSING_LOGO_SOURCE_URLS = new Set([
+  'https://en.wikipedia.org/wiki/File:Path_of_Exile_Logo.png',
+  'https://cdn.cloudflare.steamstatic.com/steam/apps/2694490/logo.png',
+]);
+
 function stripHash(href) {
   const idx = href.indexOf('#');
   return idx === -1 ? href : href.slice(0, idx);
@@ -102,7 +109,8 @@ test('docs generator builds all manifest pages with valid links and metadata', a
         if (/^https?:\/\//i.test(rawHref)) {
           if (slug === null || authoredSlugs.has(slug)) {
             assert.ok(
-              ALLOWED_EXTERNAL_PREFIXES.some((prefix) => rawHref.startsWith(prefix)),
+              ALLOWED_EXTERNAL_PREFIXES.some((prefix) => rawHref.startsWith(prefix)) ||
+                (slug === 'licensing' && LICENSING_LOGO_SOURCE_URLS.has(rawHref)),
               `${file}: unexpected external URL on authored page: ${rawHref}`,
             );
           }

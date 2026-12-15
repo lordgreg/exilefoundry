@@ -12,9 +12,9 @@
     },
     "gems": {
       "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0",
+      "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
       "path": "src/Data/Gems.lua",
-      "sha256": "28649ca509d1356fc44be7c020611c09bd189e385e6908955ae92d8855cf5ff6"
+      "sha256": "d9c7d090de75bb19af9b77a2aaf2ad89e5de6c36653a6e8fac894710013b702b"
     },
     "gemFallback": {
       "repository": "repoe-fork/poe2",
@@ -33,9 +33,12 @@
     "Huntress/Spirit Walker": "Huntress2",
     "Mercenary/Tactician": "Mercenary1",
     "Mercenary/Witchhunter": "Mercenary2",
+    "Monk/Acolyte of Chayula": "Monk3",
     "Monk/Martial Artist": "Monk1",
     "Ranger/Deadeye": "Ranger1",
     "Ranger/Pathfinder": "Ranger3",
+    "Shadow/Assassin": "Shadow1",
+    "Shadow/Infiltrator": "Shadow2",
     "Sorceress/Disciple of Varashta": "Sorceress3",
     "Sorceress/Stormweaver": "Sorceress1",
     "Warrior/Titan": "Warrior1",
@@ -52,7 +55,12 @@
     "97": "attack_speed2_",
     "116": "energy_shield34_",
     "144": "elemental27",
+    "162": "shadow_stealth23_",
+    "229": "minion_reservation15_",
+    "244": "boss_slaying2_",
     "326": "quarterstaff12",
+    "328": "bow8",
+    "331": "deflect38",
     "336": "cold_penetration22",
     "372": "armour17",
     "517": "energy_shield11",
@@ -67,57 +75,85 @@
     "762": "AscendancyMercenary1Small9",
     "765": "AscendancyHuntress2Notable4",
     "858": "chaos13",
+    "1019": "armour_and_evasion5",
+    "1053": "AscendancyShadow1Notable5",
     "1087": "two_handed16",
-    "1140": "dexterity25",
     "1143": "spell_criticals7",
     "1170": "area_attacks12",
     "1200": "attributes70",
     "1207": "strength18",
+    "1347": "AscendancyMonk3Small5",
     "1352": "stun_threshold31",
     "1420": "area_attacks58",
     "1433": "intelligence49",
     "1447": "minion_offence3",
     "1448": "companions55",
+    "1506": "remnant14",
     "1546": "energy_shield_and_armour14",
+    "1599": "physical1",
+    "1723": "poison8",
     "1739": "AscendancyMonk1Notable7",
+    "1755": "spell_criticals2__",
     "1823": "energy_shield39",
     "1826": "intelligence18",
+    "1841": "evasion21",
     "1865": "endurance_charges13",
     "1869": "chill_and_freeze2",
+    "1878": "energy_shield_and_armour31",
     "1913": "armour7",
+    "1928": "minion_offence48",
     "1988": "AscendancyMercenary1Notable9_",
     "1994": "AscendancyWarrior2Small5",
     "2113": "quarterstaff18",
+    "2134": "poison38",
     "2138": "chaos34__",
+    "2226": "decay2_",
     "2254": "witch_sorceress_notable2",
-    "2334": "dexterity110",
-    "2336": "wyvern15",
+    "2335": "projectile_spells9",
+    "2349": "AscendancyDuelist1Style2Choice3Notable1_",
     "2408": "dexterity58",
     "2455": "projectiles19",
+    "2491": "jewel_slot1974",
+    "2500": "poison12",
     "2582": "dexterity51",
     "2645": "mace6_",
+    "2732": "mana_regeneration45",
     "2745": "azmerianimals48",
+    "2802": "shadow_stealth22_",
+    "2843": "armour_and_evasion40",
+    "2847": "strength81",
     "2857": "AscendancySorceress1Notable5",
     "2863": "chill_and_freeze18",
+    "2864": "attributes72",
     "2955": "projectiles37",
     "3041": "attributes2",
+    "3091": "infusion13",
     "3109": "grenades3",
+    "3128": "cold1",
     "3209": "evasion26",
     "3215": "energy_shield35",
     "3242": "mana_regeneration14",
     "3251": "attributes1",
     "3336": "power_charges4",
+    "3418": "shadow_impale10",
+    "3419": "dagger4",
+    "3431": "movement_speed4",
     "3443": "minion_offence25",
     "3446": "strength70",
     "3458": "criticals91",
+    "3463": "attributes76",
     "3492": "chaos36",
-    "3567": "mana38",
+    "3516": "melee43",
+    "3543": "cold44",
     "3630": "evasion_and_energy_shield21_",
     "3665": "companions64",
+    "3823": "cold34",
+    "3921": "heralds17",
     "3936": "melee17",
+    "3985": "elemental_attacks10",
     "3987": "AscendancyRanger1Small3",
-    "3994": "deflect49",
     "3995": "crossbow11",
+    "4059": "attributes23",
     "4061": "energy_shield43",
     "4083": "poison14",
     "4128": "armour18",
@@ -126,43 +162,56 @@
     "4238": "one_handed10",
     "4245": "AscendancyMercenary1Small4",
     "4313": "projectiles14",
+    "4328": "intelligence64",
     "4331": "melee65",
     "4345": "archon19",
     "4456": "intelligence88",
     "4527": "attributes51",
+    "4664": "trap5",
     "4725": "sentinels5",
     "4739": "spells18",
     "4748": "energy_shield_recovery24",
     "4776": "lightning_penetration8",
+    "4784": "duelist86",
     "4806": "cold_penetration8",
-    "4828": "mana30",
     "4844": "ranged2",
     "4847": "cast_speed28__",
     "4850": "lightning44",
+    "4925": "chaos9",
     "4931": "energy_shield_recovery18",
     "4959": "cold33",
     "4985": "stun18",
+    "4991": "AscendancyShadow2Small1",
+    "5088": "elemental10",
     "5186": "chaos25",
     "5191": "companions54",
+    "5227": "evasion6",
+    "5252": "AscendancyDuelist1Style2Choice3Notable2",
     "5257": "cold37",
+    "5295": "lightning26_",
+    "5305": "movement_speed5",
     "5314": "intelligence57",
     "5335": "stun_threshold_from_energy_shield21",
-    "5390": "cold47",
+    "5501": "spell_criticals14",
     "5564": "lightning15",
     "5571": "AscendancyDruid1Notable2",
     "5642": "slam_area5",
+    "5655": "shadow_impale15",
     "5663": "endurance_charges7",
     "5686": "armour41",
     "5692": "chill_and_freeze15",
     "5695": "archon2_",
-    "5702": "dexterity4_",
     "5703": "lightning40",
     "5704": "accuracy38",
     "5710": "marauder_brute_notable1",
     "5777": "minion_offence13",
     "5817": "AscendancyRanger1Notable4",
+    "5936": "elemental53",
+    "5961": "lightning25",
+    "6006": "energy_shield9",
     "6008": "spells4",
     "6015": "strength16",
+    "6030": "poison11",
     "6078": "poison22",
     "6127": "AscendancyWarrior2Notable3",
     "6294": "cast_speed27",
@@ -170,6 +219,7 @@
     "6530": "companions56",
     "6544": "fire38",
     "6588": "mastery_caster43",
+    "6596": "boss_slaying5",
     "6689": "shield4",
     "6715": "energy_shield13",
     "6744": "intelligence32",
@@ -181,39 +231,47 @@
     "6898": "templar_druid_notable1",
     "6923": "two_handed13",
     "6935": "AscendancyMercenary2Notable6",
+    "6950": "elemental59",
     "6951": "poison3",
     "7054": "area_attacks44",
     "7204": "stun6",
-    "7246": "AscendancySorceress1Small2",
-    "7344": "life_on_kill14",
+    "7218": "attributes109",
     "7353": "criticals92",
     "7405": "lightning28",
     "7424": "energy_shield29",
     "7526": "dexterity63",
     "7576": "attack_damage1",
     "7628": "strength38",
+    "7716": "armour47",
     "7721": "marauder_brute_notable2",
+    "7777": "elemental37_",
     "7793": "AscendancyWitch1Small4",
     "7809": "lightning33",
     "7972": "endurance_charges2",
+    "7998": "AscendancySorceress1Small6",
     "8092": "projectiles7",
+    "8246": "attack8",
+    "8357": "minion_offence17",
     "8406": "strength12",
-    "8456": "cold41",
     "8483": "area_spells28",
+    "8493": "attributes7",
     "8569": "intelligence79",
     "8600": "attributes82",
     "8616": "intelligence6",
     "8737": "minion_offence42",
+    "8782": "infusion4",
     "8789": "duelist_minions3_",
     "8791": "duelist_minions11",
     "8821": "lightning21",
     "8854": "AscendancyWitch1Small3",
     "8867": "AscendancySorceress1Notable1",
-    "8904": "projectiles30",
+    "8975": "intelligence9",
     "8983": "minion_offence9",
+    "9020": "boss_slaying10",
+    "9029": "AscendancyDuelist1Style2Choice3Notable3",
     "9046": "criticals47",
+    "9050": "attack25",
     "9065": "minion_reservation6",
-    "9089": "deflect50_",
     "9141": "elemental42",
     "9164": "two_handed17",
     "9217": "one_handed22",
@@ -221,32 +279,37 @@
     "9240": "spear5",
     "9275": "accuracy37",
     "9294": "AscendancyHuntress1Notable1",
-    "9421": "cold_penetration24",
+    "9405": "evasion28",
     "9444": "quarterstaff14",
     "9642": "energy_shield37",
+    "9703": "poison6",
+    "9737": "area_attacks11",
     "9798": "AscendancyRanger3Small4",
     "10029": "area_spells25",
-    "10041": "companions34",
     "10048": "duelist52",
     "10100": "attributes50",
     "10131": "intelligence60",
     "10156": "intelligence29",
+    "10192": "sorcerer_start2",
     "10247": "strength35",
     "10251": "stun8_",
-    "10267": "cold42_",
     "10315": "companions1_",
     "10320": "minion_defence18",
     "10364": "attack_speed25",
+    "10382": "attributes24",
     "10423": "fire_penetration22",
+    "10452": "energy_shield_and_armour30",
     "10474": "area_attacks7",
     "10508": "shield27",
     "10602": "attack_speed32_",
-    "10648": "projectiles24",
     "10742": "minion_offence18",
     "10841": "mastery_caster_6357",
     "10909": "dexterity31",
+    "10998": "armour_and_evasion11",
     "11037": "cooldowns20",
     "11248": "intelligence75_",
+    "11252": "area_attacks54",
+    "11312": "AscendancyShadow1Notable7",
     "11335": "AscendancyDruid1Small1",
     "11410": "enemies_on_low_life13",
     "11578": "lightning37",
@@ -256,7 +319,8 @@
     "11679": "attributes78",
     "11736": "lightning17",
     "11741": "intelligence74",
-    "11813": "evasion3",
+    "11771": "AscendancyMonk3Small6",
+    "11786": "armour46",
     "11825": "dexterity12_",
     "11826": "ranged32",
     "11855": "accuracy15",
@@ -264,17 +328,22 @@
     "11886": "stun27",
     "12000": "AscendancyWarrior1Notable7",
     "12033": "AscendancyRanger1Notable1",
+    "12078": "projectiles13",
     "12120": "evasion19",
+    "12166": "cold6",
     "12174": "azmerianimals43",
+    "12237": "shadow_impale12",
     "12253": "dexterity41",
     "12311": "crossbow12",
     "12337": "lightning35",
     "12367": "chaos3",
+    "12398": "shadow_impale8",
     "12419": "chaos12",
     "12488": "AscendancySorceress1Small9",
     "12498": "quivers3",
     "12611": "elemental32",
     "12777": "energy_shield_and_armour3",
+    "12799": "AscendancyShadow1Notable1",
     "12817": "shield23",
     "12890": "dexterity57",
     "12893": "companions60",
@@ -292,24 +361,33 @@
     "13437": "AscendancyDuelist1Style3Choice3Notable3",
     "13457": "evasion_and_energy_shield13",
     "13474": "one_handed17",
+    "13511": "jewel_slot2010_",
+    "13537": "energy_shield24",
     "13576": "lightning9",
+    "13624": "marks15",
+    "13708": "two_handed15",
     "13738": "lightning39",
     "13748": "elemental43",
     "13769": "mana_regeneration21",
     "13828": "evasion11",
     "13855": "placeholder1",
+    "13890": "shadow_impale9",
     "13895": "spear13",
     "13980": "mace15",
     "14033": "spells55",
+    "14231": "triggers1",
     "14254": "attack_speed14",
     "14262": "attributes27",
     "14267": "dexterity48",
+    "14294": "life_costs10",
+    "14328": "energy_shield_and_armour33",
     "14340": "dexterity70",
     "14363": "lightning_penetration10",
     "14446": "intelligence68",
     "14508": "AscendancyRanger3Small1",
     "14511": "melee57",
     "14515": "jagged_ground4",
+    "14539": "evasion27",
     "14543": "attributes57",
     "14548": "minion_defence13",
     "14572": "cooldowns2",
@@ -321,6 +399,7 @@
     "14666": "energy_shield10_",
     "14725": "attack_speed46",
     "14739": "energy_shield_recovery31",
+    "14799": "decay1",
     "14832": "mastery_mace153",
     "14890": "chill_and_freeze9_",
     "14934": "cast_speed34",
@@ -328,25 +407,30 @@
     "14958": "criticals41",
     "14997": "two_handed7",
     "15044": "AscendancyMercenary1Notable1",
+    "15182": "attributes45",
     "15343": "evasion_and_energy_shield33",
     "15358": "minion_defence20",
-    "15408": "energy_shield27",
+    "15438": "jewel_slot2005",
     "15494": "endurance_charges15",
-    "15507": "dexterity24_",
     "15580": "oracle_damage_and_minions3",
+    "15618": "spell_criticals4",
     "15625": "azmerianimals38",
     "15671": "attributes34",
     "15775": "dexterity47",
     "15782": "attributes53",
     "15838": "exploiting_elemental_ailments6",
+    "15855": "sword13",
     "15885": "intelligence47",
     "15969": "exploiting_elemental_ailments3",
     "15975": "evasion_and_energy_shield27",
+    "15986": "poison16",
     "16084": "one_handed18",
+    "16109": "shadow_impale14",
     "16123": "mastery_criticals67",
     "16142": "cold48",
     "16150": "companions2",
     "16168": "strength27",
+    "16347": "rage2",
     "16367": "elemental46",
     "16387": "attributes41",
     "16460": "dexterity15",
@@ -355,24 +439,30 @@
     "16499": "curses18",
     "16538": "one_handed21",
     "16568": "companions24",
+    "16596": "elemental6",
     "16705": "intelligence66",
     "16725": "strength21",
+    "16790": "mana_regeneration50_",
     "16845": "attributes48",
     "16938": "duelist_minions4",
-    "16940": "mana_regeneration44_",
     "17024": "lightning16",
     "17029": "armour32",
-    "17044": "elemental47",
     "17088": "intelligence7",
     "17112": "melee63",
     "17118": "attributes47",
+    "17229": "sentinels9",
+    "17246": "shadow_impale20",
+    "17248": "intelligence4",
     "17316": "one_handed3",
+    "17340": "movement_speed11",
     "17356": "AscendancyMonk1Notable4",
+    "17367": "evasion_and_energy_shield16",
+    "17394": "minion_offence23",
     "17420": "lightning4",
     "17468": "strength57",
+    "17501": "minion_reservation5",
     "17517": "area_of_effect1",
     "17548": "criticals38_",
-    "17600": "duelist_minions10",
     "17602": "stun_threshold_from_energy_shield13",
     "17646": "AscendancyMercenary2Notable2",
     "17686": "melee23_",
@@ -384,12 +474,17 @@
     "17788": "AscendancyWitch3Notable1",
     "17791": "mace3",
     "17854": "evasion31",
+    "17867": "slowed_enemies28",
+    "17955": "evasion7_",
     "17973": "energy_shield_recovery14",
     "18073": "slow_attacks2_",
     "18086": "cold_penetration25",
+    "18157": "armour49",
     "18245": "minion_defence3",
     "18262": "AscendancyDuelist1Style1Choice2Notable3",
+    "18286": "shadow_impale17_",
     "18348": "AscendancyWitch1Notable4",
+    "18357": "shadow_impale5__",
     "18407": "intelligence12",
     "18448": "attributes16",
     "18505": "slow_attacks10",
@@ -399,49 +494,63 @@
     "18629": "block7_",
     "18651": "lightning19",
     "18717": "lightning8",
+    "18744": "remnant18",
+    "18793": "infusion14",
     "18818": "attack51",
     "18845": "spells15",
     "18864": "azmerianimals44",
     "18913": "chaos2",
     "18923": "dexterity64",
+    "18959": "energy_shield_and_armour35",
+    "19006": "minion_reservation12",
     "19011": "melee56",
-    "19044": "mana37",
     "19104": "accuracy18",
     "19112": "chaos18_",
+    "19125": "spells33",
     "19240": "intelligence27",
     "19277": "area_spells16",
     "19337": "accuracy40",
+    "19355": "energy_shield44",
     "19370": "AscendancyMonk1Notable3",
     "19424": "AscendancyWarrior1Small5",
     "19674": "slams4",
     "19722": "cold32",
+    "19779": "chaos10",
     "19820": "armour40",
     "19873": "area_of_effect4",
+    "20008": "ranged25",
+    "20091": "sword5",
     "20115": "attributes80",
     "20350": "armour_break11",
-    "20499": "mana_regeneration41",
+    "20380": "shadow_traps7",
+    "20397": "area_attacks30",
+    "20429": "dagger7",
     "20547": "stun23",
     "20677": "criticals29",
     "20718": "slowed_enemies6",
     "20766": "companions41",
-    "20787": "cold46",
+    "20782": "chaos5",
+    "20820": "attack_speed10",
     "20831": "evasion39",
     "20874": "attributes84",
-    "20909": "cold_penetration3",
     "20916": "attack16",
     "20952": "attributes37",
     "21080": "chill_and_freeze1",
     "21081": "energy_shield_and_armour20",
+    "21112": "bow5",
     "21142": "area_attacks51",
     "21164": "minion_defence22_",
+    "21213": "energy_shield_and_armour56_",
     "21225": "spear3",
     "21274": "attributes46",
     "21280": "dexterity21",
     "21314": "attack50",
     "21336": "evasion_and_energy_shield26",
-    "21380": "criticals39",
+    "21349": "azmerianimals24_",
+    "21377": "decay8_",
     "21387": "strength67",
     "21390": "endurance_charges3",
+    "21438": "armour_and_evasion7",
     "21495": "elemental_attacks12",
     "21519": "AscendancyHuntress2Small4",
     "21560": "lightning62",
@@ -449,20 +558,28 @@
     "21684": "block3",
     "21746": "dexterity11",
     "21755": "dexterity13",
+    "21762": "attributes85",
     "21885": "stun_threshold27",
     "21945": "daze_3",
+    "22049": "ranged6",
     "22133": "oracle_solo_commander2",
     "22188": "heralds7",
+    "22290": "spell_criticals10",
+    "22314": "elemental14",
     "22331": "minion_defence11__",
     "22393": "minion_offence5",
     "22419": "intelligence11",
+    "22439": "elemental21",
     "22517": "poison33",
     "22558": "strength9",
     "22616": "strength11",
     "22691": "energy_shield_recovery29",
     "22713": "cold3",
+    "22783": "minion_reservation1",
     "22795": "projectiles16",
     "22811": "azmerianimals42",
+    "22821": "cold2",
+    "22873": "elemental4",
     "22928": "strength20",
     "22949": "area_spells4_",
     "22967": "shield25",
@@ -471,30 +588,41 @@
     "23253": "azmerianimals39",
     "23265": "AscendancySorceress3Notable13",
     "23307": "strength59_",
+    "23374": "poison10",
     "23382": "intelligence41__",
+    "23427": "chill_and_freeze14",
     "23570": "strength26",
     "23608": "poison19",
     "23764": "lightning45",
     "23861": "two_handed10",
     "23880": "AscendancyWitch1Small7",
-    "23915": "criticals23",
     "23930": "elemental8_",
     "23961": "companions33",
-    "24070": "dexterity106",
+    "24035": "elemental60",
+    "24060": "infusion12",
+    "24087": "infusion3",
     "24129": "mastery_critical_268",
-    "24178": "companions36",
+    "24269": "companions57__",
     "24287": "dexterity82_",
     "24299": "mastery_grenade_6807_",
+    "24338": "exploiting_elemental_ailments5",
+    "24401": "poison37",
     "24647": "dexterity5",
     "24786": "dexterity81",
     "24807": "AscendancyWarrior1Notable8",
+    "24813": "area_attacks19",
     "24825": "dexterity14",
     "24868": "AscendancyRanger3Notable2",
     "24871": "attack_speed6",
     "24922": "attributes19",
     "24958": "dexterity44",
+    "25055": "attack2",
+    "25070": "area_attacks53",
     "25092": "AscendancyDruid1Small7",
+    "25101": "elemental35",
+    "25304": "triggers3",
     "25315": "armour38",
+    "25344": "AscendancyShadow1Small8",
     "25374": "strength86",
     "25513": "two_handed18",
     "25557": "intelligence62",
@@ -503,6 +631,7 @@
     "25700": "elemental25",
     "25745": "energy_shield_and_armour19",
     "25753": "fire57",
+    "25829": "orb3",
     "25893": "mana24",
     "25927": "minion_offence44_",
     "25934": "mastery_twohand244",
@@ -511,22 +640,27 @@
     "26034": "evasion_and_energy_shield5",
     "26068": "attack35",
     "26070": "warcries24",
+    "26107": "ranged30_",
+    "26135": "projectile_spells3",
     "26291": "lightning30",
-    "26294": "AscendancyHuntress2Small1",
+    "26308": "azmerianimals22",
     "26324": "armour11",
-    "26400": "projectiles25",
     "26432": "dexterity85_",
     "26437": "armour_break4",
     "26532": "armour19",
     "26572": "daze_7",
     "26598": "dexterity40",
+    "26739": "elemental13",
+    "26762": "chaos29",
     "26786": "dexterity66",
+    "26885": "chaos24",
     "26905": "lightning22",
     "26926": "archon23",
-    "26931": "life_on_kill2",
+    "27017": "azmerianimals23",
     "27048": "companions14",
     "27082": "strength69",
     "27095": "chill_and_freeze3",
+    "27290": "sword6",
     "27296": "strength64",
     "27373": "strength19",
     "27418": "AscendancyWarrior1Small6",
@@ -538,16 +672,22 @@
     "27705": "attributes10",
     "27726": "armour14",
     "27785": "lightning_penetration12",
+    "27834": "trap12",
     "27859": "heralds3",
     "27910": "attack42",
     "27950": "armour12",
+    "27955": "shadow_stealth7",
     "28002": "attributes31",
     "28044": "heralds16_",
     "28050": "dexterity20",
     "28061": "elemental54",
     "28086": "cold_penetration6",
+    "28092": "archon5__",
     "28101": "fire_penetration5",
     "28142": "companions58",
+    "28175": "strength85",
+    "28258": "marks5_",
+    "28304": "attributes17_",
     "28370": "strength36",
     "28414": "companions62__",
     "28431": "AscendancyWitch3Notable6",
@@ -555,6 +695,7 @@
     "28475": "jewel_slot1964",
     "28510": "strength32",
     "28542": "armour_break16_",
+    "28544": "jewel_slot2006",
     "28556": "strength43",
     "28573": "minion_defence19",
     "28800": "projectiles38_",
@@ -562,16 +703,21 @@
     "28950": "templar_druid_notable2",
     "28975": "lightning29",
     "28976": "poison7",
+    "28982": "strength48",
     "28992": "ranger_huntress_notable2",
     "29009": "intelligence56",
     "29074": "AscendancyRanger3Notable4",
+    "29123": "jewel_slot2009",
     "29148": "intelligence48",
     "29162": "AscendancyMercenary1Small1",
+    "29322": "AscendancyShadow2Notable1_",
     "29323": "AscendancyWarrior1Small8",
     "29370": "mastery_elemental_6476_",
-    "29391": "infusion19_",
+    "29408": "mana_regeneration11",
     "29432": "energy_shield42__",
+    "29447": "armour48",
     "29458": "poison2",
+    "29474": "shadow_traps9",
     "29479": "dexterity87",
     "29502": "cast_speed10",
     "29514": "grenades11",
@@ -580,72 +726,93 @@
     "29611": "strength46",
     "29652": "spells6",
     "29695": "energy_shield_recovery19",
+    "29726": "shadow_traps6_",
     "29763": "lightning_penetration1",
-    "29800": "infusion25",
     "29843": "evasion4",
     "29930": "duelist_minions5_",
     "29959": "criticals87",
     "30115": "AscendancyWarrior1Notable5",
     "30123": "two_handed3",
     "30141": "attributes15",
-    "30197": "companions31_",
     "30265": "AscendancySorceress3Small1",
     "30341": "quivers4",
     "30346": "energy_shield14",
     "30390": "block23",
-    "30456": "evasion5",
     "30494": "attributes49",
     "30523": "minion_offence16",
     "30554": "minion_defence2",
     "30555": "attributes40",
     "30615": "power_charges6_",
+    "30634": "energy_shield_recovery5",
+    "30643": "shadow_traps10",
+    "30657": "attributes9",
     "30662": "lightning1_",
+    "30720": "minion_reservation14",
     "30808": "attributes11",
     "30829": "accuracy27",
+    "30905": "elemental_attacks3",
     "30910": "duelist_minions1",
+    "30973": "dagger11",
     "30979": "intelligence38",
     "31129": "companions7",
+    "31189": "attack33_",
     "31238": "attributes14",
+    "31286": "physical5",
+    "31288": "shadow_impale7",
+    "31290": "energy_shield_and_armour52",
     "31419": "duration2",
     "31433": "elemental_attacks8",
     "31644": "energy_shield_recovery21",
+    "31683": "jewel_slot1963",
+    "31755": "shadow_impale2",
     "31765": "dexterity7",
     "31773": "archon7",
+    "31825": "cold45",
+    "31826": "companions5",
+    "31888": "mana_regeneration8",
     "31890": "energy_shield_and_armour18",
+    "31898": "heralds2",
     "31903": "strength76",
     "31950": "intelligence78",
     "31955": "energy_shield_and_armour44",
     "32009": "curses16",
-    "32078": "mana_regeneration43",
     "32155": "elemental18",
     "32183": "attributes22_",
     "32185": "companions65",
     "32194": "intelligence34",
+    "32301": "shock6",
     "32309": "archon3",
     "32319": "bow21",
     "32349": "passive_keystone_giants_blood",
+    "32404": "spell_criticals9",
     "32416": "armour35",
     "32427": "cold_penetration5",
     "32438": "chaos27",
+    "32443": "shadow_impale11",
     "32474": "attributes4",
     "32545": "attack_speed47",
     "32561": "two_handed6",
     "32597": "energy_shield_and_armour2",
-    "32655": "companions8",
     "32683": "cold39__",
     "32701": "dexterity39",
+    "32763": "jewel_slot1976",
+    "32764": "energy_shield_and_armour55_",
+    "32771": "AscendancyMonk3Small9",
     "32799": "companions4",
     "32805": "AscendancyDuelist1Style1Choice1Notable2",
     "32847": "minion_offence50",
+    "32891": "deflect39",
     "32896": "poison32",
     "32905": "AscendancyDruid1Notable1",
+    "32943": "companions19_",
     "32951": "duration6",
     "33053": "ranged1",
+    "33104": "decay6",
     "33141": "AscendancyWitch3Small6_",
     "33180": "area_spells11",
     "33240": "minion_offence14",
     "33242": "exploiting_elemental_ailments7",
-    "33255": "passive_keystone_emergency_aid",
+    "33254": "spells3",
     "33292": "lightning67_",
     "33340": "stun24_",
     "33463": "attributes75",
@@ -653,14 +820,19 @@
     "33570": "AscendancyWitch3Notable5",
     "33585": "companions6",
     "33612": "minion_offence10_",
+    "33639": "infusion15",
+    "33713": "projectiles9_",
     "33722": "intelligence72",
     "33736": "AscendancyRanger3Small3",
     "33815": "poison15",
     "33866": "attack_damage3",
+    "33922": "elemental61_",
     "33939": "maximum_resistances6",
+    "33974": "attack32_",
     "33978": "block12",
     "34015": "dexterity55",
     "34058": "intelligence35_",
+    "34061": "armour_and_evasion3",
     "34081": "AscendancyMonk1Small4",
     "34090": "armour15",
     "34136": "dexterity8",
@@ -669,31 +841,42 @@
     "34207": "AscendancySorceress3Notable9",
     "34210": "two_handed1",
     "34233": "attack_speed37",
+    "34300": "mana_regeneration17",
     "34313": "AscendancyDruid1Notable7",
     "34324": "evasion_and_energy_shield11",
-    "34327": "mana_regeneration42",
+    "34449": "trap9",
     "34463": "AscendancyDuelist1Style1Choice1Small3",
+    "34473": "chaos32",
     "34478": "companions53",
     "34493": "sentinels1",
     "34501": "AscendancyMercenary2Small6",
     "34552": "mastery_minionoffence186",
     "34553": "spells59",
+    "34567": "AscendancyMonk3Notable10",
     "34621": "criticals10",
     "34702": "companions27",
+    "34813": "attributes108",
+    "34817": "AscendancyMonk3Notable9",
     "34840": "attributes33",
-    "34908": "deflect53",
+    "34912": "trap3_",
     "35033": "AscendancyHuntress1Small3",
+    "35173": "physical2",
     "35187": "AscendancyHuntress1Notable4",
     "35234": "projectiles22",
     "35265": "strength79",
+    "35284": "heralds1",
+    "35304": "shadow_traps13",
+    "35380": "chaos22",
     "35426": "strength89",
     "35453": "AscendancyWarrior1Small1",
     "35503": "lightning48",
+    "35534": "marks32",
     "35560": "minion_offence47_",
     "35644": "poison17",
     "35660": "attack_speed3",
     "35696": "dexterity59",
     "35708": "chill_and_freeze16",
+    "35739": "area_attacks31",
     "35787": "duration4",
     "35876": "warcries21",
     "35878": "elemental55",
@@ -702,6 +885,7 @@
     "35901": "dexterity34",
     "35987": "ranger_huntress_notable1",
     "36027": "slow_attacks3",
+    "36044": "jewel_slot1982",
     "36071": "mastery_spear_6704",
     "36163": "block25_",
     "36170": "armour_and_evasion4",
@@ -709,54 +893,71 @@
     "36286": "spells53",
     "36293": "lightning_penetration15_",
     "36302": "cast_speed36_",
+    "36352": "shadow_impale22",
     "36358": "chaos16",
     "36479": "lightning41",
     "36507": "minion_defence35",
+    "36522": "area_attacks15",
+    "36576": "attack6",
     "36596": "enemies_on_low_life6",
     "36629": "strength22",
+    "36634": "jewel_slot1957",
     "36639": "curses15",
     "36643": "AscendancyMonk1Small6",
     "36659": "AscendancyWarrior2Notable2",
+    "36668": "AscendancyShadow2Small5_",
     "36677": "spear12",
     "36696": "AscendancyWitch3Small5",
     "36709": "stun_threshold13",
     "36746": "mana22",
     "36778": "lightning42",
     "36814": "curses17",
+    "36927": "marks8",
     "36931": "attack45",
     "36994": "energy_shield41",
     "37084": "duelist76",
+    "37092": "slowed_enemies29",
+    "37220": "evasion10",
+    "37250": "area_attacks48",
     "37258": "attributes18",
     "37266": "duelist_minions9",
+    "37276": "rage6",
     "37279": "lightning52",
-    "37304": "elemental20",
     "37372": "lightning10",
     "37389": "attack36",
+    "37563": "AscendancyShadow2Small4",
     "37594": "minion_offence7",
     "37629": "strength7",
+    "37688": "trap17",
     "37691": "attack24",
-    "37695": "evasion1",
+    "37739": "boosted_skills9",
+    "37742": "mana_leech19",
+    "37767": "boss_slaying4",
     "37769": "AscendancyHuntress2Small3",
     "37778": "oracle_self_sacrificing5_",
     "37782": "AscendancyDruid1Notable5",
     "37806": "shock5",
-    "37951": "deflect51",
+    "37963": "sword11_",
     "37974": "energy_shield46_",
+    "38068": "elemental52",
+    "38105": "energy_shield22",
     "38130": "warcries19_",
-    "38143": "dexterity17",
-    "38215": "lightning_penetration7",
+    "38263": "AscendancyShadow2Notable2",
     "38323": "strength17",
-    "38329": "cold43",
     "38338": "elemental44",
     "38342": "daze_2",
     "38345": "aftershock12",
+    "38463": "dexterity80",
+    "38535": "elemental33",
     "38541": "criticals17",
+    "38564": "sword4",
     "38601": "AscendancyMercenary2Notable5",
     "38628": "poison9",
     "38646": "armour6",
     "38676": "attack41__",
     "38694": "heralds4",
     "38707": "strength53",
+    "38728": "evasion22",
     "38769": "AscendancyWarrior2Small1",
     "38779": "armour_and_evasion27",
     "38814": "dexterity71",
@@ -766,8 +967,8 @@
     "38972": "minion_offence39",
     "39037": "intelligence17",
     "39128": "daze_9",
+    "39130": "life_costs7",
     "39131": "strength44",
-    "39204": "AscendancySorceress1Notable2",
     "39241": "AscendancyWitch3Small7",
     "39280": "duration10",
     "39292": "AscendancyRanger3Small5",
@@ -775,27 +976,39 @@
     "39365": "AscendancyWarrior2Small6",
     "39411": "AscendancyWarrior2Notable6",
     "39423": "lightning_penetration2",
+    "39461": "minion_reservation13_",
     "39470": "AscendancyWitch1Small10",
     "39495": "companions10",
     "39517": "block8",
-    "39567": "intelligence101_",
+    "39564": "melee41",
     "39569": "criticals46",
     "39581": "stun4_",
     "39594": "fire_penetration1",
     "39595": "AscendancyMonk1Notable8",
+    "39640": "AscendancySorceress1Notable6",
     "39659": "AscendancyDruid1Small5",
     "39710": "attributes54_",
     "39723": "AscendancyRanger1Small8",
+    "39752": "elemental50",
     "39857": "oracle_solo_commander3",
+    "39881": "physical32__",
     "39886": "intelligence14",
     "39887": "AscendancyHuntress2Notable7",
+    "39911": "area_attacks56",
     "39986": "companions9",
     "39987": "chaos1",
     "39990": "slowed_enemies10",
+    "40007": "AscendancyShadow1Small9",
     "40068": "cold28",
+    "40121": "boosted_skills14",
+    "40166": "attack_speed36",
     "40200": "minion_offence11",
     "40313": "archon8",
-    "40333": "companions29",
+    "40321": "boosted_skills4",
+    "40396": "duelist59",
+    "40399": "triggers16",
+    "40453": "triggers5",
+    "40462": "shadow_poison4_",
     "40691": "mana21",
     "40719": "AscendancyMercenary2Small2",
     "40783": "intelligence86",
@@ -806,31 +1019,43 @@
     "41031": "strength25",
     "41096": "elemental28",
     "41126": "area_attacks6__",
+    "41129": "exploiting_elemental_ailments4",
     "41130": "spells57",
     "41159": "lightning53",
     "41210": "projectiles28_",
+    "41263": "jewel_slot1959",
     "41372": "energy_shield7",
     "41384": "energy_shield_and_armour42",
     "41394": "archon11",
-    "41401": "AscendancyHuntress2Notable1",
     "41493": "slams1",
     "41511": "minion_offence43",
     "41512": "melee37_",
-    "41529": "criticals37",
+    "41580": "attack5",
+    "41601": "shadow_poison3",
     "41646": "strength39_",
     "41657": "armour20",
+    "41669": "cold7",
+    "41768": "strength47",
     "41861": "passive_keystone_two_companions",
     "41877": "dexterity43",
     "41905": "minion_defence9",
+    "41965": "spell_criticals1",
+    "41972": "cold_penetration26",
     "41991": "minion_offence19",
+    "42064": "decay4",
     "42077": "energy_shield_recovery16",
+    "42103": "deflect41",
     "42111": "armour_break10",
     "42118": "attributes74",
+    "42151": "AscendancyShadow2Notable4",
     "42250": "dexterity65_",
     "42275": "AscendancyWarrior1Notable1",
     "42350": "strength34",
+    "42379": "attributes25",
+    "42410": "area_attacks18",
     "42416": "AscendancyRanger1Notable2_Choice",
     "42459": "AscendancyDuelist1Style1Choice1Small1",
+    "42522": "AscendancySorceress1Notable10",
     "42736": "attributes39",
     "42750": "attack22",
     "42781": "projectiles23",
@@ -839,63 +1064,92 @@
     "42813": "duration8",
     "42857": "attack_speed27",
     "42959": "poison29",
-    "42998": "companions37",
+    "42961": "jewel_slot1985",
+    "42999": "chaos7",
     "43044": "attributes73",
     "43064": "companions68",
+    "43082": "movement_speed9",
     "43088": "heralds20",
     "43095": "AscendancyHuntress1Small4_",
-    "43102": "companions30",
     "43131": "AscendancyMercenary2Small1",
+    "43139": "elemental40",
     "43174": "armour_break13",
+    "43281": "triggers2",
     "43303": "lightning65__",
+    "43404": "AscendancyShadow1Small6_",
+    "43423": "elemental_attacks11",
     "43461": "fire56",
     "43575": "melee24_",
+    "43578": "projectiles4__",
     "43584": "endurance_charges16_",
     "43633": "archon14",
     "43677": "poison18",
     "43691": "dexterity10",
     "43736": "energy_shield_recovery20",
-    "43746": "dexterity16",
     "43778": "jagged_ground1",
+    "43842": "archon1",
     "43867": "fire_penetration2",
     "43877": "attack_speed57",
+    "43893": "elemental12",
     "43923": "accuracy9",
+    "43938": "trap6",
     "43979": "archon22__",
     "44014": "accuracy24",
     "44082": "energy_shield_recovery35",
     "44255": "minion_defence12",
+    "44299": "energy_shield36",
     "44330": "one_handed26",
+    "44344": "attributes63",
     "44345": "lightning12",
+    "44360": "shadow_poison5",
+    "44372": "orb1",
+    "44373": "chaos38",
     "44405": "lightning63",
     "44406": "stun12_",
+    "44424": "boosted_skills3",
+    "44455": "cold13",
+    "44484": "AscendancySorceress1Small10",
     "44495": "attributes83",
+    "44498": "elemental34",
     "44516": "quarterstaff9_",
     "44605": "duelist_mercenary_notable2",
+    "44628": "attack_speed26",
     "44659": "strength23",
     "44669": "duration12",
     "44684": "companions69",
+    "44699": "companions15",
     "44707": "shield1",
     "44733": "intelligence2",
     "44746": "AscendancyMercenary1Notable4_",
+    "44756": "marks17",
+    "44776": "evasion24_",
     "44783": "area_spells1",
     "44836": "armour_and_evasion28",
+    "44841": "marks13",
     "44871": "energy_shield15",
     "44872": "attributes79",
-    "44891": "cold_penetration2",
+    "44914": "shadow_stealth1",
+    "44932": "shock3",
     "44951": "minion_offence4",
-    "44974": "cold51",
     "45012": "attack18",
     "45013": "enemies_on_low_life9_",
     "45090": "slow_attacks5",
+    "45193": "poison13",
     "45228": "AscendancyHuntress2Small7",
     "45304": "poison24_",
+    "45319": "projectile_spells1",
     "45327": "stun25_",
     "45363": "melee55",
     "45383": "lightning3",
+    "45390": "marks14",
+    "45394": "AscendancyDuelist1Style1Choice1Small2",
     "45599": "shield5",
     "45609": "criticals48",
     "45631": "evasion_and_energy_shield6_",
+    "45824": "sword1",
     "45885": "intelligence54",
+    "45918": "passive_keystone_mind_over_matter",
+    "45922": "decay5",
     "45923": "strength4",
     "45969": "strength31",
     "45992": "armour22",
@@ -906,18 +1160,23 @@
     "46157": "shock2",
     "46325": "melee18",
     "46358": "intelligence37",
+    "46365": "minion_reservation16",
     "46386": "companions11",
+    "46402": "evasion8",
     "46522": "AscendancyMercenary1Small5_",
     "46554": "intelligence59",
+    "46565": "sword18",
     "46604": "chaos17",
     "46628": "intelligence76",
     "46644": "AscendancyWitch1Notable3",
     "46696": "one_handed20",
+    "46742": "passive_keystone_elemental_equilibrium",
     "46782": "attack13_",
     "46819": "attributes21",
     "46854": "AscendancyRanger1Small1__",
     "46989": "area_spells9",
     "47006": "armour_break12",
+    "47009": "area_attacks47",
     "47088": "companions21",
     "47097": "AscendancyWarrior2Notable4_",
     "47150": "armour_and_evasion26",
@@ -926,11 +1185,16 @@
     "47177": "intelligence85",
     "47190": "AscendancyDruid1Small2",
     "47263": "strength54",
+    "47270": "chill_and_freeze4",
     "47307": "cast_speed15_",
+    "47359": "triggers4",
     "47363": "two_handed14",
     "47375": "companions16",
+    "47420": "minion_reservation2___",
+    "47490": "boosted_skills1",
     "47514": "daze_19",
     "47555": "intelligence13",
+    "47569": "shadow_stealth6",
     "47635": "lightning_penetration22_",
     "47759": "passive_keystone_whispers_of_doom",
     "47853": "companions52",
@@ -946,9 +1210,12 @@
     "48290": "mastery_miniondefence180",
     "48305": "strength6",
     "48401": "dexterity23_",
+    "48530": "life_costs4",
     "48552": "attributes13",
+    "48565": "sentinels10",
     "48568": "attributes67",
     "48581": "exploiting_elemental_ailments16",
+    "48585": "evasion9",
     "48588": "projectiles20",
     "48631": "attributes65",
     "48635": "attributes30_",
@@ -959,39 +1226,52 @@
     "48833": "lightning13",
     "48935": "oracle_flat_lightning1",
     "49023": "shield21",
-    "49046": "attributes38",
     "49088": "minion_offence15",
     "49122": "AscendancyDuelist1Style1Choice1Notable3",
     "49153": "oracle_damage_and_minions4",
+    "49159": "AscendancyShadow1Small1",
     "49189": "AscendancySorceress1Notable9",
     "49220": "shadow_monk_notable1",
     "49235": "energy_shield_recovery30__",
+    "49320": "dagger10_",
     "49356": "evasion_and_energy_shield31",
     "49357": "intelligence33_",
     "49363": "passive_keystone_wildsurge_incantation",
     "49380": "AscendancyWarrior2Small2",
-    "49388": "elemental17",
+    "49444": "duelist56",
+    "49455": "energy_shield23",
     "49485": "azmerianimals47",
     "49512": "intelligence46",
+    "49537": "elemental7",
     "49593": "sentinels4",
+    "49652": "shadow_traps11_",
     "49657": "dexterity30_",
+    "49691": "evasion12",
     "49734": "attributes55",
     "49759": "AscendancySorceress1Small5",
+    "49804": "elemental58_",
     "49938": "strength13",
     "49996": "attributes35",
     "50042": "AscendancyDuelist1ThreeWeaponSetsNode_",
     "50084": "placeholder2",
+    "50098": "AscendancyMonk3Notable5",
     "50104": "intelligence51",
     "50121": "cold11",
     "50150": "lightning46",
     "50253": "slams5",
+    "50277": "shock15",
+    "50342": "evasion15",
+    "50359": "shadow_impale16",
     "50423": "intelligence39",
     "50459": "ranger596",
-    "50469": "attributes66",
     "50498": "lightning70",
+    "50587": "shadow_stealth10",
     "50626": "energy_shield_and_armour1",
     "50635": "attack_speed5",
+    "50673": "deflect42",
+    "50701": "shock4",
     "50720": "minion_offence35",
+    "50755": "intelligence103",
     "50795": "ranged31",
     "50816": "intelligence102",
     "50837": "archon21",
@@ -1003,14 +1283,17 @@
     "51129": "armour_break35",
     "51169": "mana40",
     "51184": "witch_sorceress_notable1",
-    "51234": "lightning56",
+    "51194": "infusion11",
     "51248": "fire27",
     "51267": "stun26_",
     "51299": "strength50",
+    "51335": "fire32",
     "51336": "elemental_attacks5",
     "51369": "fire10",
     "51396": "jewel_slot1998",
-    "51416": "spells17",
+    "51477": "shadow_stealth9",
+    "51522": "attack_speed58",
+    "51561": "strength71",
     "51606": "evasion30",
     "51672": "energy_shield_and_armour43",
     "51690": "AscendancyWarrior1Small7",
@@ -1019,32 +1302,45 @@
     "51741": "intelligence25",
     "51821": "strength51",
     "51825": "two_handed20",
+    "51847": "attack31",
     "51921": "strength42",
+    "51934": "triggers17",
+    "51968": "fire3",
+    "52125": "dexterity79",
     "52126": "stun_threshold25",
+    "52191": "chaos33_",
+    "52199": "elemental36",
+    "52215": "dagger9",
+    "52229": "orb5",
     "52241": "mana_regeneration47_",
     "52274": "grenades8",
     "52295": "AscendancyMonk1Small3",
     "52298": "strength61_",
     "52319": "strength5",
+    "52373": "rage1",
     "52392": "two_handed8",
-    "52415": "companions32",
+    "52395": "AscendancyMonk3Notable6_Choice",
     "52429": "cast_speed26",
+    "52442": "attack_speed1",
     "52454": "chaos15",
-    "52501": "cold50",
+    "52556": "rage3",
     "52568": "companions51",
+    "52695": "chaos6",
+    "52799": "cold10",
     "52800": "bow19",
     "53149": "cold29",
     "53150": "accuracy30",
-    "53188": "mastery_mana158",
     "53194": "warcries20",
     "53207": "lightning_penetration3",
     "53266": "lightning7",
+    "53287": "shadow_traps5",
     "53294": "fire33",
     "53373": "stun_threshold26",
     "53396": "intelligence30",
     "53405": "strength58",
     "53443": "area_attacks24",
     "53527": "stun17",
+    "53539": "ranged17",
     "53560": "shock1",
     "53589": "attributes64",
     "53595": "poison4",
@@ -1052,6 +1348,7 @@
     "53697": "intelligence26",
     "53698": "attack14",
     "53719": "attributes71",
+    "53739": "boosted_skills10",
     "53756": "decay7",
     "53785": "area_attacks8",
     "53823": "block14",
@@ -1060,43 +1357,65 @@
     "53941": "evasion_and_energy_shield15",
     "53960": "intelligence5",
     "53965": "lightning27",
+    "53975": "spells1",
+    "54036": "minion_reservation4",
+    "54099": "strength83",
+    "54138": "sword8",
     "54232": "strength24_",
+    "54282": "strength82",
     "54283": "armour10",
     "54417": "dexterity29",
+    "54447": "witch595",
+    "54453": "minion_reservation11",
     "54521": "intelligence53_",
     "54545": "daze_8",
-    "54557": "cold_penetration7",
     "54632": "minion_defence33",
-    "54678": "shock10",
+    "54675": "lightning24",
     "54811": "strength15",
     "54814": "auras19",
+    "54818": "strength80",
     "54838": "AscendancyMercenary1Notable5",
+    "54883": "chaos21",
     "54964": "sentinels3",
     "54984": "dexterity54",
     "54999": "melee58",
     "55011": "mastery_caster_6355",
+    "55101": "elemental11_",
+    "55104": "spells12",
+    "55114": "shadow_traps1",
     "55149": "chaos30",
     "55180": "minion_offence21_",
     "55227": "mana_leech7",
     "55308": "projectiles39",
+    "55342": "intelligence3",
+    "55429": "projectiles17",
     "55478": "area_attacks22",
     "55507": "elemental22",
+    "55664": "companions12",
     "55668": "intelligence63__",
     "55708": "lightning_penetration27",
     "55796": "AscendancyHuntress1Notable3",
+    "55802": "dexterity77",
     "55829": "area_attacks52",
-    "55835": "cold_penetration23",
+    "55909": "sorcerer_start3",
     "55933": "strength8",
+    "55982": "shadow_impale6",
     "56045": "dexterity6",
     "56061": "fire16",
     "56063": "chaos37",
     "56090": "oracle_spell_poison1_",
+    "56176": "decay3_",
+    "56284": "minion_offence46",
     "56349": "passive_keystone_chaos_inoculation",
+    "56366": "dagger13",
+    "56409": "elemental51",
+    "56451": "AscendancyShadow2Small2",
     "56453": "attack27",
     "56466": "oracle_spell_poison4",
     "56493": "attack_speed60_",
     "56608": "attributes42",
     "56651": "projectiles15",
+    "56729": "azmerianimals19",
     "56776": "criticals49",
     "56818": "elemental_attacks7",
     "56838": "evasion_and_energy_shield22",
@@ -1105,6 +1424,7 @@
     "56847": "heralds12_",
     "56857": "AscendancySorceress3Notable1",
     "56910": "duelist_mercenary_notable1",
+    "56914": "lightning_penetration4",
     "56935": "intelligence15",
     "56956": "minion_defence31",
     "56978": "dexterity73",
@@ -1113,16 +1433,22 @@
     "57039": "cooldowns1",
     "57088": "cold_penetration1",
     "57190": "heralds19",
+    "57230": "chaos8",
     "57405": "slam_area4",
     "57449": "AscendancyMonk1Small5",
+    "57462": "projectiles11",
+    "57538": "shadow_impale3",
     "57552": "one_handed19",
     "57615": "bow20",
     "57703": "attributes32",
     "57710": "intelligence16",
+    "57724": "chaos20_",
+    "57791": "orb4",
     "57821": "dexterity9",
     "57928": "lightning66",
     "57933": "companions18",
     "58013": "ranged4",
+    "58016": "elemental39",
     "58022": "chaos19",
     "58096": "spells31",
     "58109": "dexterity69",
@@ -1130,21 +1456,26 @@
     "58170": "spells2",
     "58295": "strength45_",
     "58329": "intelligence77",
-    "58363": "archon9",
+    "58362": "sorcerer_start1",
     "58387": "chaos14",
-    "58397": "dexterity102",
+    "58389": "shadow_impale21",
+    "58418": "AscendancyShadow2Notable6",
     "58528": "melee54",
     "58651": "minion_offence1",
     "58704": "AscendancyWarrior2Notable1",
     "58714": "grenades10",
     "58751": "AscendancyWitch3Small9",
+    "58814": "attributes8_",
     "58815": "duelist105",
+    "58915": "shadow_poison6",
     "58930": "cast_speed25",
     "58932": "AscendancyWitch3Notable8",
     "59028": "projectiles6__",
+    "59064": "marks16",
     "59070": "archon4",
     "59093": "intelligence71",
     "59136": "oracle_spell_poison2",
+    "59263": "sword14",
     "59362": "intelligence45",
     "59376": "intelligence83",
     "59498": "auras6",
@@ -1152,9 +1483,11 @@
     "59541": "minion_defence15",
     "59636": "mana_regeneration22_",
     "59647": "duelist_minions8",
+    "59653": "movement_speed3",
     "59694": "quarterstaff17",
     "59720": "evasion33",
     "59767": "area_attacks32",
+    "59775": "chaos23",
     "59777": "strength65_",
     "59779": "armour_and_evasion2",
     "59785": "attributes5",
@@ -1163,32 +1496,48 @@
     "59881": "dexterity28",
     "59915": "projectiles18",
     "59945": "attributes81",
+    "60138": "chaos35",
     "60173": "one_handed11",
+    "60184": "shadow_stealth24",
     "60191": "crossbow27",
+    "60203": "attributes112",
+    "60230": "elemental15",
     "60239": "evasion_and_energy_shield32",
+    "60251": "AscendancyMonk3Small10",
     "60269": "area_spells24",
+    "60324": "remnant16_",
     "60362": "criticals88_",
     "60483": "lightning5",
     "60505": "dexterity19",
+    "60515": "cold12",
+    "60598": "boosted_skills15",
     "60634": "AscendancyWarrior1Notable6",
     "60685": "intelligence19",
     "60692": "fire34",
-    "60700": "cold49",
+    "60741": "elemental57",
+    "60764": "bow13",
     "60878": "lightning69_",
     "60992": "companions3",
     "61026": "minion_defence21",
+    "61042": "attributes62",
+    "61056": "triggers9",
+    "61063": "elemental2",
     "61067": "spell_criticals6",
+    "61106": "movement_speed1",
     "61112": "spear18",
     "61119": "poison25",
     "61196": "intelligence10",
     "61246": "elemental26",
     "61281": "one_handed23",
     "61312": "dexterity22",
+    "61318": "armour_and_evasion17",
     "61338": "lightning_penetration25",
     "61356": "quivers2",
     "61367": "oracle_flat_lightning2",
+    "61396": "armour_and_evasion16",
     "61403": "intelligence69",
     "61438": "strength33_",
+    "61441": "sword7_",
     "61461": "AscendancyRanger1Small2",
     "61471": "oracle_damage_and_minions1",
     "61487": "enemies_on_low_life5",
@@ -1197,17 +1546,19 @@
     "61741": "poison28",
     "61842": "minion_offence12_",
     "61897": "AscendancyMercenary2Small5",
-    "61921": "lightning_penetration24",
     "61938": "jagged_ground3",
     "61973": "AscendancyMercenary2Notable1",
     "61976": "attributes43",
     "61977": "oracle_damage_and_minions2",
     "61991": "AscendancyRanger3Notable1_",
     "62034": "maximum_resistances21",
+    "62039": "melee42",
+    "62051": "movement_speed8_",
     "62096": "companions63",
     "62166": "accuracy39",
     "62216": "warcries23",
     "62230": "energy_shield33_",
+    "62427": "deflect40",
     "62436": "energy_shield16",
     "62464": "evasion17_",
     "62498": "attributes6",
@@ -1216,14 +1567,18 @@
     "62743": "AscendancyHuntress2Notable3",
     "62841": "evasion_and_energy_shield17",
     "62844": "cold_penetration9",
+    "62914": "cold5",
     "62984": "evasion_and_energy_shield35_",
     "62986": "one_handed13",
     "63064": "energy_shield_recovery12",
+    "63074": "chaos31",
     "63114": "strength68",
     "63192": "companions67",
     "63243": "oracle_self_sacrificing1",
     "63246": "companions25",
     "63255": "frenzy_charges8",
+    "63282": "AscendancyShadow1Notable8",
+    "63365": "shadow_impale1",
     "63393": "stun_threshold15",
     "63431": "poison27",
     "63451": "stun15",
@@ -1231,20 +1586,30 @@
     "63545": "minion_offence26",
     "63585": "lightning36",
     "63618": "companions17",
+    "63659": "trap13",
+    "63731": "boss_slaying7",
+    "63759": "poison30",
+    "63830": "marks12",
     "63863": "lightning20__",
     "63888": "attributes29",
+    "63891": "chaos11",
     "64119": "crossbow13",
+    "64140": "elemental_attacks4",
     "64213": "elemental16",
     "64223": "AscendancySorceress3Small2",
     "64239": "oracle_flat_lightning3_",
     "64284": "melee19",
     "64312": "two_handed9",
+    "64318": "elemental1",
     "64327": "block15",
     "64352": "lightning11",
     "64370": "intelligence31",
     "64443": "area_attacks29",
     "64462": "mana_leech2",
+    "64471": "strength84",
     "64543": "elemental30",
+    "64665": "attack34",
+    "64667": "shadow_impale13",
     "64789": "AscendancySorceress1Small1",
     "64807": "slam_area1",
     "64870": "armour13_",
@@ -1254,6 +1619,9 @@
     "65091": "evasion16",
     "65167": "companions61",
     "65204": "power_charges8",
+    "65248": "elemental49",
+    "65328": "sentinels2",
+    "65393": "mana_regeneration46",
     "65437": "energy_shield_recovery4",
     "65509": "energy_shield_and_armour41"
   },
@@ -1283,8 +1651,11 @@
     "Arcane Surge": {
       "support": "Metadata/Items/Gems/SupportGemArcaneSurge"
     },
-    "Archmage": {
-      "skill": "Metadata/Items/Gem/SkillGemArchmage"
+    "Archon of Chayula": {
+      "skill": "Metadata/Items/Gems/SkillGemArchonOfChayula"
+    },
+    "Arctic Armour": {
+      "skill": "Metadata/Items/Gems/SkillGemArcticArmour"
     },
     "Armour Break II": {
       "support": "Metadata/Items/Gems/SupportGemSplinterTwo"
@@ -1294,6 +1665,12 @@
     },
     "Armour Demolisher I": {
       "support": "Metadata/Items/Gems/SupportGemDemolisher"
+    },
+    "Armour Demolisher II": {
+      "support": "Metadata/Items/Gems/SupportGemDemolisherTwo"
+    },
+    "Ball Lightning": {
+      "skill": "Metadata/Items/Gems/SkillGemBallLightning"
     },
     "Berserk": {
       "skill": "Metadata/Items/Gem/SkillGemBerserk"
@@ -1313,6 +1690,9 @@
     "Biting Frost II": {
       "support": "Metadata/Items/Gems/SupportGemBitingFrostTwo"
     },
+    "Blade of Night": {
+      "skill": "Metadata/Items/Gems/SkillGemBladeOfNight"
+    },
     "Blasphemy": {
       "skill": "Metadata/Items/Gems/SkillGemBlasphemy"
     },
@@ -1325,8 +1705,20 @@
     "Blink": {
       "skill": "Metadata/Items/Gem/SkillGemBlink"
     },
+    "Bloodied Blade": {
+      "skill": "Metadata/Items/Gems/SkillGemBloodiedBlade"
+    },
+    "Bone Blast": {
+      "skill": "Metadata/Items/Gem/SkillGemBoneBlast"
+    },
     "Boneshatter": {
       "skill": "Metadata/Items/Gems/SkillGemBoneshatter"
+    },
+    "Bonestorm": {
+      "skill": "Metadata/Items/Gem/SkillGemBonestorm"
+    },
+    "Boundless Energy II": {
+      "support": "Metadata/Items/Gem/SupportGemImpetusTwo"
     },
     "Bow Shot": {
       "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultBow"
@@ -1343,6 +1735,12 @@
     "Bursting Plague": {
       "support": "Metadata/Items/Gems/SupportGemBurstingPlague"
     },
+    "Cadence": {
+      "support": "Metadata/Items/Gem/SupportGemCadence"
+    },
+    "Cast on Elemental Ailment": {
+      "skill": "Metadata/Items/Gems/SkillGemCastOnElementalAilment"
+    },
     "Chain I": {
       "support": "Metadata/Items/Gems/SupportGemChain"
     },
@@ -1351,6 +1749,9 @@
     },
     "Chance to Freeze": {
       "support": "Metadata/Items/Gems/SupportGemChanceToFreeze"
+    },
+    "Chaos Attunement": {
+      "support": "Metadata/Items/Gems/SupportGemChaosInfusion"
     },
     "Chaos Mastery": {
       "support": "Metadata/Items/Gems/SupportGemChaosMastery"
@@ -1361,11 +1762,8 @@
     "Charged Mark": {
       "support": "Metadata/Items/Gems/SupportGemChargedMark"
     },
-    "Charged Shots I": {
-      "support": "Metadata/Items/Gem/SupportGemChargedShots"
-    },
-    "Charged Shots II": {
-      "support": "Metadata/Items/Gem/SupportGemChargedShotsTwo"
+    "Charged Slash": {
+      "skill": "Metadata/Items/Gems/SkillGemChargedSlash"
     },
     "Charged Staff": {
       "skill": "Metadata/Items/Gems/SkillGemChargedStaff"
@@ -1382,11 +1780,38 @@
     "Close Combat II": {
       "support": "Metadata/Items/Gems/SupportGemCloseCombatTwo"
     },
+    "Cold Attunement": {
+      "support": "Metadata/Items/Gems/SupportGemColdInfusion"
+    },
+    "Cold Mastery": {
+      "support": "Metadata/Items/Gems/SupportGemColdMastery"
+    },
     "Combat Frenzy": {
       "skill": "Metadata/Items/Gem/SkillGemCombatFrenzy"
     },
+    "Comet": {
+      "skill": "Metadata/Items/Gems/SkillGemComet"
+    },
+    "Companion: Diretusk Boar": {
+      "skill": "Metadata/Items/Gems/SkillGemSummonBeast"
+    },
+    "Companion: Mighty Silverfist": {
+      "skill": "Metadata/Items/Gems/SkillGemSummonBeast"
+    },
+    "Companion: Plague Harvester": {
+      "skill": "Metadata/Items/Gems/SkillGemSummonBeast"
+    },
+    "Compressed Duration II": {
+      "support": "Metadata/Items/Gems/SupportGemFastForwardTwo"
+    },
+    "Conceal": {
+      "support": "Metadata/Items/Gem/SupportGemConceal"
+    },
     "Concentrated Area": {
       "support": "Metadata/Items/Gems/SupportGemConcentratedEffect"
+    },
+    "Conduit of the Stormy Seas": {
+      "skill": "Metadata/Items/Gems/SkillGemBrinerotConduit"
     },
     "Considered Casting": {
       "support": "Metadata/Items/Gem/SupportGemConsideredCasting"
@@ -1406,14 +1831,32 @@
     "Cooldown Recovery II": {
       "support": "Metadata/Items/Gems/SupportGemIngenuityTwo"
     },
+    "Corrosion": {
+      "support": "Metadata/Items/Gems/SupportGemCorrosion"
+    },
+    "Crescendo I": {
+      "support": "Metadata/Items/Gems/SupportGemCrescendo"
+    },
+    "Culling Strike II": {
+      "support": "Metadata/Items/Gem/SupportGemCullingStrikeTwo"
+    },
     "Cursed Ground": {
       "support": "Metadata/Items/Gem/SupportGemCursedGround"
     },
     "Cyclone": {
       "skill": "Metadata/Items/Gem/SkillGemCyclone"
     },
+    "Dagger Stab": {
+      "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultDagger"
+    },
+    "Danse Macabre": {
+      "support": "Metadata/Items/Gem/SupportGemDanseMacabre"
+    },
     "Dark Effigy": {
       "skill": "Metadata/Items/Gem/SkillGemDarkEffigy"
+    },
+    "Dart Traps": {
+      "skill": "Metadata/Items/Gems/SkillGemAscendancyDartTraps"
     },
     "Deadly Herald": {
       "support": "Metadata/Items/Gems/SupportGemDeadlyHeralds"
@@ -1445,6 +1888,9 @@
     "Echoing Strikes": {
       "skill": "Metadata/Items/Gems/SkillGemEchoingStrikes"
     },
+    "Eclipse": {
+      "skill": "Metadata/Items/Gems/SkillGemEclipse"
+    },
     "Efficiency I": {
       "support": "Metadata/Items/Gems/SupportGemInspiration"
     },
@@ -1460,11 +1906,20 @@
     "Elemental Army": {
       "support": "Metadata/Items/Gems/SupportGemElementalArmy"
     },
+    "Elemental Conflux": {
+      "skill": "Metadata/Items/Gem/SkillGemElementalConflux"
+    },
+    "Elemental Focus": {
+      "support": "Metadata/Items/Gems/SupportGemElementalFocus"
+    },
     "Elemental Penetration": {
       "support": "Metadata/Items/Gems/SupportGemColdPenetration"
     },
     "Elemental Weakness": {
       "skill": "Metadata/Items/Gem/SkillGemElementalWeakness"
+    },
+    "Ember Fusillade": {
+      "skill": "Metadata/Items/Gems/SkillGemEmberFusillade"
     },
     "Embitter": {
       "support": "Metadata/Items/Gem/SupportGemEmbitter"
@@ -1472,8 +1927,14 @@
     "Enduring Impact I": {
       "support": "Metadata/Items/Gem/SupportGemEnduringImpact"
     },
+    "Engage": {
+      "skill": "Metadata/Items/Gems/SkillGemEngage"
+    },
     "Entangle": {
       "skill": "Metadata/Items/Gem/SkillGemEntangle"
+    },
+    "Escalating Poison": {
+      "support": "Metadata/Items/Gems/SupportGemComorbidity"
     },
     "Escape Shot": {
       "skill": "Metadata/Items/Gems/SkillGemEscapeShot"
@@ -1481,8 +1942,20 @@
     "Essence Drain": {
       "skill": "Metadata/Items/Gems/SkillGemEssenceDrain"
     },
+    "Eternal Mark": {
+      "support": "Metadata/Items/Gems/SupportGemEternalMark"
+    },
     "Eternal Rage": {
       "skill": "Metadata/Items/Gems/SkillGemEternalRage"
+    },
+    "Ethereal Knives": {
+      "skill": "Metadata/Items/Gems/SkillGemEtherealKnives"
+    },
+    "Execute III": {
+      "support": "Metadata/Items/Gems/SupportGemExecuteThree"
+    },
+    "Expanse": {
+      "support": "Metadata/Items/Gem/SupportGemExpanse"
     },
     "Explosive Grenade": {
       "skill": "Metadata/Items/Gem/SkillGemExplosiveGrenade"
@@ -1517,6 +1990,9 @@
     "Flame Wall": {
       "skill": "Metadata/Items/Gems/SkillGemFlameWall"
     },
+    "Focused Curse": {
+      "support": "Metadata/Items/Gem/SupportGemFocusedCurse"
+    },
     "Fork": {
       "support": "Metadata/Items/Gems/SupportGemFork"
     },
@@ -1532,6 +2008,9 @@
     "Fragmentation Rounds": {
       "skill": "Metadata/Items/Gem/SkillGemFragmentationRounds"
     },
+    "Freeze": {
+      "support": "Metadata/Items/Gems/SupportGemGlaciation"
+    },
     "Freezing Mark": {
       "skill": "Metadata/Items/Gem/SkillGemFreezingMark"
     },
@@ -1543,9 +2022,6 @@
     },
     "Frost Bomb": {
       "skill": "Metadata/Items/Gems/SkillGemFrostBomb"
-    },
-    "Frost Nexus": {
-      "support": "Metadata/Items/Gems/SupportGemFrostNexus"
     },
     "Frozen Locus": {
       "skill": "Metadata/Items/Gem/SkillGemFrozenLocus"
@@ -1562,6 +2038,9 @@
     "Glacial Cascade": {
       "skill": "Metadata/Items/Gems/SkillGemGlacialCascade"
     },
+    "Glorious Carnage": {
+      "support": "Metadata/Items/Gems/SupportGemGloriousCarnage"
+    },
     "Hammer of the Gods": {
       "skill": "Metadata/Items/Gem/SkillGemHammerOfTheGods"
     },
@@ -1570,6 +2049,9 @@
     },
     "Harmonic Remnants I": {
       "support": "Metadata/Items/Gem/SupportGemDissipate"
+    },
+    "Harmonic Remnants II": {
+      "support": "Metadata/Items/Gem/SupportGemDissipateTwo"
     },
     "Heavy Swing": {
       "support": "Metadata/Items/Gems/SupportGemHeavySwing"
@@ -1585,6 +2067,9 @@
     },
     "Herald of Blood": {
       "skill": "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+    },
+    "Herald of Chayula": {
+      "skill": "Metadata/Items/Gem/SkillGemHeraldOfChayula"
     },
     "Herald of Ice": {
       "skill": "Metadata/Items/Gems/SkillGemHeraldOfIce"
@@ -1607,6 +2092,9 @@
     "Holy Descent": {
       "support": "Metadata/Items/Gem/SupportGemHolyDescent"
     },
+    "Hulking Minions": {
+      "support": "Metadata/Items/Gem/SupportGemEnormity"
+    },
     "Ice Bite I": {
       "support": "Metadata/Items/Gems/SupportGemIceBite"
     },
@@ -1625,8 +2113,8 @@
     "Impact Shockwave": {
       "support": "Metadata/Items/Gems/SupportGemImpactShockwave"
     },
-    "Inexorable Critical": {
-      "support": "Metadata/Items/Gems/SupportGemInevitableCritical"
+    "Impale": {
+      "support": "Metadata/Items/Gem/SupportGemImpale"
     },
     "Infernal Cry": {
       "skill": "Metadata/Items/Gems/SkillGemInfernalCry"
@@ -1646,6 +2134,9 @@
     "Killing Palm": {
       "skill": "Metadata/Items/Gems/SkillGemKillingPalm"
     },
+    "Knockback": {
+      "support": "Metadata/Items/Gems/SupportGemBludgeon"
+    },
     "Kurgal's Leash": {
       "support": "Metadata/Items/Gem/SupportGemKurgalsLeash"
     },
@@ -1655,14 +2146,26 @@
     "Leap Slam": {
       "skill": "Metadata/Items/Gems/SkillGemLeapSlam"
     },
+    "Lightning Arrow": {
+      "skill": "Metadata/Items/Gems/SkillGemLightningArrow"
+    },
     "Lightning Attunement": {
       "support": "Metadata/Items/Gems/SupportGemLightningInfusion"
     },
     "Lightning Exposure": {
       "support": "Metadata/Items/Gems/SupportGemLightningExposure"
     },
+    "Lightning Mastery": {
+      "support": "Metadata/Items/Gems/SupportGemLightningMastery"
+    },
     "Lightning Spear": {
       "skill": "Metadata/Items/Gems/SkillGemLightningSpear"
+    },
+    "Living Bomb": {
+      "skill": "Metadata/Items/Gem/SkillGemLivingBombPlayer"
+    },
+    "Living Lightning II": {
+      "support": "Metadata/Items/Gem/SupportGemLivingLightningTwo"
     },
     "Long Fuse II": {
       "support": "Metadata/Items/Gem/SupportGemLongFuseTwo"
@@ -1685,8 +2188,14 @@
     "Magnified Area II": {
       "support": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
     },
+    "Maim": {
+      "support": "Metadata/Items/Gems/SupportGemMaim"
+    },
     "Malice": {
       "skill": "Metadata/Items/Gem/SkillGemMalice"
+    },
+    "Malignant Growth": {
+      "support": "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo"
     },
     "Mana Remnants": {
       "skill": "Metadata/Items/Gem/SkillGemManaRemnants"
@@ -1700,11 +2209,17 @@
     "Mark for Death I": {
       "support": "Metadata/Items/Gem/SupportGemSingleOut"
     },
+    "Mark for Death II": {
+      "support": "Metadata/Items/Gem/SupportGemSingleOutTwo"
+    },
     "Mark of Siphoning I": {
       "support": "Metadata/Items/Gems/SupportGemMarkOfSiphoning"
     },
     "Mark of Siphoning II": {
       "support": "Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo"
+    },
+    "Meat Shield I": {
+      "support": "Metadata/Items/Gems/SupportGemMeatShield"
     },
     "Meat Shield II": {
       "support": "Metadata/Items/Gems/SupportGemMeatShieldTwo"
@@ -1714,6 +2229,12 @@
     },
     "Minion Splash I": {
       "support": "Metadata/Items/Gems/SupportGemMinionMeleeSplash"
+    },
+    "Minion Splash II": {
+      "support": "Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo"
+    },
+    "Mirage Deadeye": {
+      "skill": "Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye"
     },
     "Mobility": {
       "support": "Metadata/Items/Gems/SupportGemMobility"
@@ -1726,6 +2247,9 @@
     },
     "Muster": {
       "support": "Metadata/Items/Gem/SupportGemMuster"
+    },
+    "Mysticism II": {
+      "support": "Metadata/Items/Gem/SupportGemMysticismTwo"
     },
     "Orb of Storms": {
       "skill": "Metadata/Items/Gems/SkillGemOrbOfStorms"
@@ -1769,6 +2293,12 @@
     "Potent Exposure": {
       "support": "Metadata/Items/Gem/SupportGemStripAway"
     },
+    "Pounce": {
+      "skill": "Metadata/Items/Gems/SkillGemWolfPounce"
+    },
+    "Profanity": {
+      "support": "Metadata/Items/Gem/SupportGemProfanity"
+    },
     "Projected Mirage": {
       "skill": "Metadata/Items/Gem/SkillGemMirageArcher"
     },
@@ -1784,11 +2314,20 @@
     "Purity of Fire": {
       "skill": "Metadata/Items/Gems/SkillGemPurityOfFire"
     },
+    "Quarterstaff Strike": {
+      "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff"
+    },
     "Rage I": {
       "support": "Metadata/Items/Gems/SupportGemRage"
     },
+    "Rage II": {
+      "support": "Metadata/Items/Gems/SupportGemRageTwo"
+    },
     "Rage III": {
       "support": "Metadata/Items/Gems/SupportGemRageThree"
+    },
+    "Rageforged II": {
+      "support": "Metadata/Items/Gem/SupportGemRageforgedTwo"
     },
     "Raging Cry": {
       "support": "Metadata/Items/Gem/SupportGemRagingCry"
@@ -1814,6 +2353,9 @@
     "Ravenous Swarm": {
       "skill": "Metadata/Items/Gem/SkillGemRavenousSwarm"
     },
+    "Rigwald's Ferocity": {
+      "support": "Metadata/Items/Gem/SupportGemRigwaldsFerocity"
+    },
     "Rising Tempest": {
       "support": "Metadata/Items/Gems/SupportGemRisingTempest"
     },
@@ -1826,6 +2368,15 @@
     "Ruzhan, the Blazing Sword": {
       "skill": "Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn"
     },
+    "Sacrificial Lamb I": {
+      "support": "Metadata/Items/Gem/SupportGemSacrificialLamb"
+    },
+    "Sacrificial Lamb II": {
+      "support": "Metadata/Items/Gem/SupportGemSacrificialLambTwo"
+    },
+    "Sacrificial Offering": {
+      "support": "Metadata/Items/Gem/SupportGemAblation"
+    },
     "Scavenged Plating": {
       "skill": "Metadata/Items/Gem/SkillGemScavengedPlating"
     },
@@ -1835,8 +2386,17 @@
     "Second Wind II": {
       "support": "Metadata/Items/Gems/SupportGemSecondWindTwo"
     },
+    "Second Wind III": {
+      "support": "Metadata/Items/Gems/SupportGemSecondWindThree"
+    },
     "Seismic Cry": {
       "skill": "Metadata/Items/Gems/SkillGemSeismicCry"
+    },
+    "Seismic Upheaval": {
+      "support": "Metadata/Items/Gem/SupportGemUpheavalTwo"
+    },
+    "Shadow Assault": {
+      "skill": "Metadata/Items/Gem/SkillGemShadowAssault"
     },
     "Shield Charge": {
       "skill": "Metadata/Items/Gems/SkillGemShieldCharge"
@@ -1855,6 +2415,12 @@
     },
     "Short Fuse II": {
       "support": "Metadata/Items/Gem/SupportGemExpediteTwo"
+    },
+    "Shrapnel Trap": {
+      "skill": "Metadata/Items/Gems/SkillGemShrapnelTrap"
+    },
+    "Shroud": {
+      "skill": "Metadata/Items/Gems/SkillGemShroud"
     },
     "Sigil of Power": {
       "skill": "Metadata/Items/Gems/SkillGemSigilOfPower"
@@ -1895,8 +2461,20 @@
     "Spark": {
       "skill": "Metadata/Items/Gems/SkillGemSpark"
     },
+    "Spear Stab": {
+      "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultSpear"
+    },
     "Spear Throw": {
       "skill": "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow"
+    },
+    "Spell Cascade": {
+      "support": "Metadata/Items/Gem/SupportGemSpellCascade"
+    },
+    "Spell Echo": {
+      "support": "Metadata/Items/Gems/SupportGemSpellEcho"
+    },
+    "Steadfast I": {
+      "support": "Metadata/Items/Gem/SupportGemSteadfast"
     },
     "Storm Lance": {
       "skill": "Metadata/Items/Gem/SkillGemStormLance"
@@ -1909,6 +2487,9 @@
     },
     "Stormcaller Arrow": {
       "skill": "Metadata/Items/Gem/SkillGemStormcallerArrow"
+    },
+    "Stun II": {
+      "support": "Metadata/Items/Gems/SupportGemOverpowerTwo"
     },
     "Summon Infernal Hound": {
       "skill": "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound"
@@ -1931,6 +2512,9 @@
     "Thrashing Vines": {
       "skill": "Metadata/Items/Gem/SkillGemThrashingVines"
     },
+    "Thunderous Leap": {
+      "skill": "Metadata/Items/Gem/SkillGemThunderousLeap"
+    },
     "Thunderstorm": {
       "skill": "Metadata/Items/Gems/SkillGemThunderstorm"
     },
@@ -1946,11 +2530,21 @@
     "Unearth": {
       "skill": "Metadata/Items/Gem/SkillGemUnearth"
     },
+    "Unleash": {
+      "skill": "Metadata/Items/Gem/SkillGemAscendancyUnleash",
+      "support": "Metadata/Items/Gems/SupportGemUnleash"
+    },
     "Vanguard II": {
       "support": "Metadata/Items/Gem/SupportGemVanguardTwo"
     },
+    "Vilenta's Propulsion": {
+      "support": "Metadata/Items/Gems/SupportGemVilentasPropulsion"
+    },
     "Vine Arrow": {
       "skill": "Metadata/Items/Gem/SkillGemVineArrow"
+    },
+    "Viper Strike": {
+      "skill": "Metadata/Items/Gems/SkillGemViperStrike"
     },
     "Vitality I": {
       "support": "Metadata/Items/Gems/SupportGemVitality"
@@ -1961,11 +2555,26 @@
     "Volcano": {
       "skill": "Metadata/Items/Gems/SkillGemVolcano"
     },
+    "Volt": {
+      "support": "Metadata/Items/Gem/SupportGemVolt"
+    },
+    "Vorana's Siege": {
+      "support": "Metadata/Items/Gem/SupportGemVoranasSiege"
+    },
+    "Vulnerability": {
+      "skill": "Metadata/Items/Gems/SkillGemVulnerability"
+    },
+    "War Banner": {
+      "skill": "Metadata/Items/Gem/SkillGemWarBanner"
+    },
     "Wave of Frost": {
       "skill": "Metadata/Items/Gems/SkillGemWaveOfFrost"
     },
     "Whirling Assault": {
       "skill": "Metadata/Items/Gems/SkillGemWhirlingAssault"
+    },
+    "Whispers of the Damned": {
+      "skill": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned"
     },
     "Wild Protector": {
       "skill": "Metadata/Items/Gem/SkillGemWildProtector"
@@ -1973,11 +2582,20 @@
     "Wind Dancer": {
       "skill": "Metadata/Items/Gem/SkillGemWindDancer"
     },
+    "Window of Opportunity II": {
+      "support": "Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo"
+    },
     "Withering Presence": {
       "skill": "Metadata/Items/Gems/UniqueSkillGemWitheringPresence"
     },
     "Worldcutter": {
       "skill": "Metadata/Items/Gems/SkillGemWorldcutter"
+    },
+    "Zarokh's Refrain": {
+      "support": "Metadata/Items/Gem/SupportGemZarokhsRefrain"
+    },
+    "Zenith II": {
+      "support": "Metadata/Items/Gem/SupportGemZenithTwo"
     }
   }
 }

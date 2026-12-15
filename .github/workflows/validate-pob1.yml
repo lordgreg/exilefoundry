@@ -1,0 +1,39 @@
+name: Validate PoE 1 PoB import
+
+# The actual pinned PoB1 importer is a specialist check, not an online
+# requirement for the browser or npm test. CI selects it on changed guides,
+# compiler/serializer inputs and shared changes; promotion checks always run it.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      POB1_SOURCE: .cache/pob
+      POB1_LUAJIT: .cache/pob1-runtime/luajit/src/luajit
+      POB1_LUA_CPATH: .cache/pob1-runtime/utf8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v5
+        with:
+          path: |
+            .cache/pob
+            .cache/pob1-runtime
+          key: pob1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/core/builds/pob1-metadata.json', 'scripts/ci/setup-pob-runtimes.sh') }}
+      - name: Fetch and verify pinned PoB1 and native Lua dependencies
+        run: bash scripts/ci/setup-pob-runtimes.sh poe1
+      - name: Verify the pinned metadata and browser-generated codes
+        run: |
+          npm run pob:metadata:refresh:poe1 -- "$POB1_SOURCE" "$POB1_LUAJIT" --check
+          npm run pob:check:poe1

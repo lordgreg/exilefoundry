@@ -9,48 +9,48 @@
   "ascendancyId": "amazon",
   "family": "hybrid",
   "mainSkill": "Lightning Spear",
-  "summary": "A spear Huntress that clears with Lightning Spear and kills bosses with lodged Storm Lances detonated by Explosive Spear. The Amazon identity is accuracy: Predatory Instinct opens weak spots, Critical Strike turns chance to hit above 100% into critical chance, and Penetrate turns the accuracy rating on the weapon into added physical damage. In 1.0 the spear moves faster while you throw it, but critical chance is scarce and charge doubling is halved, so accuracy rolls and lightning damage matter more than any critical cluster.",
+  "summary": "Clear with Lightning Spear and detonate lodged Storm Lances against bosses. Amazon converts weapon accuracy into damage, making accurate spear upgrades valuable from campaign to endgame.",
   "pros": [
     {
-      "text": "One button clears entire screens",
+      "text": "Wide one-skill clear",
       "weight": 3
     },
     {
-      "text": "Weapon accuracy converts into added damage through Penetrate",
+      "text": "Weapon accuracy adds damage",
       "weight": 3
     },
     {
-      "text": "No required unique to start mapping",
+      "text": "No required unique for maps",
       "weight": 3
     },
     {
-      "text": "Boss burst is a short, repeatable rotation",
+      "text": "Repeatable boss burst",
       "weight": 2
     },
     {
-      "text": "1.0 cuts the spear movement penalty from 70% to 50%",
+      "text": "Mobility while throwing spears",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Act 1 is rough until Lightning Spear exists",
+      "text": "Rough early campaign",
       "weight": 3
     },
     {
-      "text": "Gear reliant, especially the spear",
+      "text": "Needs frequent spear upgrades",
       "weight": 3
     },
     {
-      "text": "Squishy until the hybrid defence is online",
+      "text": "Fragile before hybrid defences",
       "weight": 2
     },
     {
-      "text": "Charge doubling is weaker in 1.0, so the clear ceiling is lower",
+      "text": "Reduced charge generation",
       "weight": 2
     },
     {
-      "text": "Outscaled by the top endgame builds",
+      "text": "Lower late-game scaling",
       "weight": 2
     }
   ],
@@ -751,7 +751,6 @@
             }
           ],
           "watch": "Do not spend the first Uncut Skill Gem on a support. Lightning Spear at level 5 is the clear skill for the rest of the campaign, and the 1.0 spear changes assume you are throwing it, not swinging.",
-          "reason": "No previous step. Maxroll's 1.0 guide (Crouching_Tuna) and GetRekt's 1.0 starter round-up agree on Explosive Spear with Parry and Disengage for the opening. This is an authored opening, not a measured state.",
           "goals": [
             "Buy the fastest spear the vendor offers; attack speed beats flat damage while Explosive Spear is the only attack.",
             "Block with Parry and follow with Disengage before the empowered Explosive Spear, not after it.",
@@ -780,17 +779,23 @@
               ]
             }
           ],
-          "band": "leveling"
+          "band": "leveling",
+          "act": 1
         },
         {
           "id": "campaign-lightning",
           "level": 12,
           "label": "Lightning Spear clear and the charge loop",
           "summary": "Lightning Spear takes over clear: the spear bursts on impact and the secondary bolts cover the pack. Lightning Attunement makes the lightning damage on your spear, rings and gloves scale the hit, while Explosive Spear stays the single-target detonator. Parry into Disengage still pays for the empowered Explosive Spear, and one low-level Frost Bomb applies exposure.",
+          "switchWhen": "Lightning Spear is a Tier 3 gem from level 5; the Lv 12 step is the planned checkpoint, and Explosive Spear stays the boss detonator.",
           "main": "Lightning Spear",
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -827,7 +832,6 @@
             }
           ],
           "watch": "Frost Bomb raises its Intelligence requirement with its level; keep it low or drop it rather than losing resistances on gear. Put the same Lightning Spear link on both weapon sets until Storm Lance exists.",
-          "reason": "Authored from Maxroll's 1.0 gem progression (Lightning Spear from level 5, Frost Bomb for exposure, Elemental Armament and Deliberation on the main attack) and the 1.0 spear changes. The level-12 checkpoint is not measured.",
           "goals": [
             "Finish the projectile-damage and attack-speed cluster from the Huntress start, then take Honed Instincts.",
             "Buy accuracy on the spear now: Penetrate turns weapon accuracy into damage later.",
@@ -862,7 +866,8 @@
           "trigger": {
             "from": 1,
             "skill": "Lightning Spear"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-boss",
@@ -873,6 +878,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -883,6 +891,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -892,6 +903,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -925,7 +939,6 @@
             }
           ],
           "watch": "Storm Lance only damages while the lance is lodged, so stay in range and detonate on time. 1.0 buffed the Frenzy Charged attack to 36–102% and the detonation to 189–531%, so spend charges on Storm Lance rather than hoarding them.",
-          "reason": "Authored from Maxroll's 1.0 rotation (Storm Lance plus Explosive Spear, Sniper's Mark for mana) and the 1.0 Spear Skill changes in the patch notes. No pinned PoB 2 checkpoint exists here.",
           "goals": [
             "Finish the Trial of the Sekhemas at 22 and take Predatory Instinct.",
             "Take the Valley of the Titans reward: +1 Charm Slot plus one of the two offered recovery bonuses.",
@@ -960,7 +973,8 @@
           "trigger": {
             "from": 12,
             "skill": "Storm Lance"
-          }
+          },
+          "act": 2
         },
         {
           "id": "campaign-ascend",
@@ -971,6 +985,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -981,6 +998,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -990,6 +1010,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1019,7 +1042,6 @@
             }
           ],
           "watch": "In for the Kill is a loan: the third trial refunds it for Critical Strike and Penetrate, so do not rebuild gear around Open Weakness uptime. Wind Dancer only pays out on an evasion body armour.",
-          "reason": "Authored from Maxroll's 1.0 ascendancy order (Predatory Instinct, then In for the Kill, later refunded) and the Spirit setup it recommends. Nothing here is measured.",
           "goals": [
             "Finish the Trial of Chaos for the second pair of ascendancy points and take In for the Kill.",
             "Add Catalysis and Shimmering on the tree before raw life nodes.",
@@ -1055,7 +1077,8 @@
           "trigger": {
             "from": 25,
             "support": "Elemental Armament II"
-          }
+          },
+          "act": 3
         }
       ]
     },
@@ -1070,6 +1093,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -1080,6 +1106,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -1089,6 +1118,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1121,8 +1153,7 @@
               ]
             }
           ],
-          "watch": "Penetrate and Critical Strike both read the accuracy rating on the weapon, and 1.0 removed Vision Runes, so an accuracy roll on the spear is worth more than it was in 0.5.5. Cap fire, cold and lightning resistance before buying any damage.",
-          "reason": "Authored from Maxroll's 1.0 maps gear (Seaglass at 51, accuracy on the spear) and the pinned 1.0.0 tree. The level-52 checkpoint is not a measured PoB 2 state.",
+          "watch": "Penetrate and Critical Strike benefit from weapon accuracy. Buy accuracy on the spear, but cap fire, cold and lightning resistance before adding damage.",
           "goals": [
             "Craft or buy a Seaglass Spear with accuracy and attack speed on both weapon sets.",
             "Cap all three elemental resistances before buying damage.",
@@ -1158,7 +1189,8 @@
           "trigger": {
             "from": 40,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         },
         {
           "id": "maps-hybrid",
@@ -1169,6 +1201,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -1179,6 +1214,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -1189,6 +1227,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1222,7 +1263,6 @@
             }
           ],
           "watch": "The respec is the point of this step: out with In for the Kill, in with the two Critical Strike branch nodes and the two Penetrate branch nodes at the third trial. 1.0 makes critical chance scarce (almost none on the tree, none on jewels), so treat Penetrate's added damage as the reliable half and crit as a bonus on a high-accuracy spear.",
-          "reason": "Authored from Maxroll's 1.0 ascendancy plan (unspec In for the Kill at the third trial for Critical Strike and Penetrate) and the pinned 1.0.0 ascendancy topology, which puts Penetrate behind Critical Strike.",
           "goals": [
             "Complete the third trial at 60 or later, refund In for the Kill and take Critical Strike plus Penetrate.",
             "Push weapon accuracy on both spears; it is now both a hit-chance stat and a damage stat.",
@@ -1259,7 +1299,8 @@
           "trigger": {
             "from": 52,
             "slot": "helmet"
-          }
+          },
+          "act": 5
         },
         {
           "id": "maps-crit",
@@ -1270,6 +1311,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -1281,6 +1325,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -1291,6 +1338,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1320,7 +1370,6 @@
             }
           ],
           "watch": "Mirage Archer needs the Spirit total to reach 120 (+20 on gear); if it does not fit, keep Ghost Dance and drop the archer. Ghost Dance only recovers energy shield when the character has some, so the energy shield helmet is not optional any more.",
-          "reason": "Authored from Maxroll's 1.0 defence plan (evasion to energy-shield hybrid, Ghost Dance and Wind Dancer) and the pinned 1.0.0 tree nodes. This step keeps its stable id from the 0.5.5 guide but no longer buys critical-damage nodes.",
           "goals": [
             "Take the fourth trial award back into In for the Kill at 75.",
             "Reach 120 Spirit with +20 on gear before reserving Mirage Archer.",
@@ -1356,7 +1405,8 @@
           "trigger": {
             "from": 64,
             "skill": "Ghost Dance"
-          }
+          },
+          "act": 5
         }
       ]
     },
@@ -1371,6 +1421,9 @@
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -1382,6 +1435,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -1392,6 +1448,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1441,7 +1500,6 @@
             }
           ],
           "watch": "Overload's larger penetration only applies while on low mana; treat the unconditional 15% as the number to plan around. Do not buy critical-damage supports for the clear link; the 1.0 tree no longer supplies the critical chance to feed them.",
-          "reason": "Authored from the pinned 1.0.0 tree plus the 1.0 spear base changes (Seaglass and Akoyan attack time 1.55, base critical chance 7.5%). The exact energy shield total is not stated by any source, so it is UNKNOWN.",
           "goals": [
             "Swap Weapon Set 1 to a rare Akoyan Spear with accuracy, attack speed and projectile levels.",
             "Finish the Spectral Ward cluster so body-armour evasion becomes flat energy shield.",
@@ -1479,17 +1537,21 @@
           "trigger": {
             "from": 75,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Flash Storm, Spectral Ward and the accuracy ceiling",
-          "summary": "The level-100 target finishes the lightning side with Flash Storm (30% increased shock chance and 15% lightning penetration) and Lightning Quick (14% lightning damage and 6% attack and cast speed with lightning skills), completes Spectral Ward, and moves both weapon sets to maxed Akoyan Spears. It is an authored target, not a measured level-100 character.",
+          "summary": "Finish Flash Storm for shock chance and lightning penetration, Lightning Quick for lightning damage and speed, and Spectral Ward. Upgrade both weapon sets to Akoyan Spears.",
           "main": "Lightning Spear",
           "gems": [
             {
               "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Lightning Spear",
                 "Lightning Attunement",
@@ -1501,6 +1563,9 @@
             },
             {
               "slot": "Boss (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Storm Lance",
                 "Lightning Attunement",
@@ -1511,6 +1576,9 @@
             },
             {
               "slot": "Detonate (Weapon Set 2)",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Explosive Spear",
                 "Overabundance I",
@@ -1559,8 +1627,7 @@
               ]
             }
           ],
-          "watch": "1.0 halves the chance for the spear's consumed-charge benefits to be doubled (20% to 10%), so quality is a bolt-count purchase (+0.1 bolt per 1%) and no longer a charge-damage plan. If the client's quality text differs from the pin, keep the accuracy and attack-speed affixes and treat the quality line as UNKNOWN.",
-          "reason": "Authored min-max target from Maxroll's 1.0 guide, the 1.0 patch-note changes to spear quality and movement, and the pinned 1.0.0 tree. No pinned level-100 PoB 2 measurement exists and nothing is claimed as one.",
+          "watch": "Quality adds bolt count. Keep accuracy and attack speed rather than chasing the reduced 10% chance to double consumed-charge benefits; check the quality text before investing.",
           "goals": [
             "Quality Lightning Spear and Storm Lance for the extra bolts and attack speed, not for charge doubling.",
             "Finish Flash Storm and Lightning Quick, then the last accuracy small passives.",
@@ -1598,7 +1665,8 @@
           "trigger": {
             "from": 85,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         }
       ]
     }
@@ -1621,36 +1689,18 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvvdToFTlne5dSiYpkpKSOFvOb2cn6WTbmcnlFEQeSRhTABsArWiu-h1mn7CfZOsAJEVRVCxbdjoz4Y1LEkmcg_N_vgPJT_778zIl1yAVE_y85w3cHgEei4Tx-XnvLx9f9ce9_3568uQD1Yv3s2c5S_GK__SEkCfmHblmsHonEjjvffzl5cseiVOq1M90Cee9n3KuJSjVI_GCShprkG_hGtKLXAv7yIymCnpEUzkH_deSC_dvXo8sKeOXIr4C_VqKPDvveT1CVQw8eb6hcLGk_xC8R1Jc9rwX-r0zw9obDUtFaKzZNeDrS9DnvbD39ORJ8Y6wxKyomU7hvPf2mnjk99_-j7z8nKVCsWsglxlQ6ZAPVMo1oTwhegFkxqTSROGlHskVXEIsePIJaCa4oWE3dNYg5G8R8g2lt2y-0JzxuaVE4hT_loRQYHMgqRDZbQgN64T80BC61EIuyVvKY3BIAlpwqpngqrEpLRlNb0MrqNMKXEPrDSczIc2qf2Zpakh8YjwhL5D8rWQW1pcPrcwugc5R-aVykI5RBlktACy5l0oBj4GImblsdn8bulGdbhQYuh-Ag5ZUg0OeS6ZZTFNyqSW7gkqIesFkcnshjurURlZh769BpoImdn-L9VSyhKgFFPI0KhO51IvbkxvXyY0tuWeS8niBhvhMpFo5JK0sU2UASUX04kqsKbeyvw3RyZb1u9ZSXqVULax2HFwy1pKm5BOVG3o0jnNJ4zWJgaWMz2-gSciTM-P35uXlFUvTMgSYN5sYUL69hyDw1C5GUjrFAHTJ-DyFIp7ZGHax4eA5TWNlKDYumM-A02kKyXlPyxx6T5-8hiWJRc61uXpNJaNcv0nOexV7hSY4XeLLuHalVFIRF70e-TWnKdPr857bIwpp7q70IaVr9FHLyOtUTGnqFeyQOSzxiXegaUI1tZI-e41_zBZew7LJ1_aGzp4-sXc2RPaKpSlSfRhZ2T29gBnNU234-riQYlUXmg2_xcc3CGyzwrHC2svYYVJ7bvKDejCxocHXhVR8cIN4zF1HS8aS-ibk8IIp4HM6h7osah_eII_qzmNlUiO5Vy5nZVhrRrjjqo-mwFPj2w8j7oqrncjW4HcjeX-P6LeXOlb-TcZ2lLB3SxdJAkn1-Au6pHO4zLNMSN2-vwutcw5L4PrmaGTXaSNx7Ia_yPbhu3-Zmp3Q9EIuKb5q2Xp1DylvIm8O3frO-kfnsL0MH77pF5CyKUhTZbfst3750H3Wnzk6lrSxd_jufqEZSy60pvGVatmduUyK64crsr7qsRts5fCwdPJMqAfLJXco2_YFt69ct-3d0hseS6AK3rIla3Nt7GToNOcJdn-HG8PWssfurp3Hw_d4uRBSv8LOY3d_5hrBi4dvrlrv2I3tMvZNlExd6Xi70nGfj3_V2nFLMC8_Z0LlEh5KMq-kUPqZWE7rkjEfEvvpTaKpFjhWNDVODg8I7-icsxmD5EICbQkK1XWCNxweGLbWPXZn7Uzevnc4GlD8ttsH3-3ah6596NqHrn24t_aB_GDBaYIh1P_xoWKdCcImBm8VpJvQfHOM2yxxdClaY6aLbQeWEXmqmVqItphWXbtF9VA-cnTlsMPX4Xv6IEUq-BySF_ne-FXdQ8qbDtjkvoWPbhj2MnyYw7-w1Q98Jae_PYSw1_k7CKGDEO4MIbyj8urBEhtnGUhlSdTkZD7-kyL2wo25bbPK0UKqM_RNQAsdxHIriGWvkXQQy17RdBDLV4NY7nKOqkNVOlTl3lGVjytxE7ByLLJiSNw3uFJbtMNXOnylw1e6KNfhKx2-0uErHb7yL4qvXGZMsgc7P_4TSJom72cfFzlPYMvM7SX87kR18SZDb6x2rMh2mPsWJIatV_kNlo2wtr7YcpOYNkscK6E6Mx1c18F1HVz3VU_T3-v30jocp8NxOhynw3E6HKfDcboo993jOI3I3QblHIvlHBW5v8h3h-h0iE6H6HSITofodIjOH43odOdruvM19_iDPh1M08E0HUzTwTQHwTQNvTaQmiOgmqO0uY_RDrDpAJuHBWwa_lDDbO4K2hzlCK3sddDN9xTNO2CqA6Y6YKoDpjpgqgOmOmCqA6b-IGDqPn77uUOmOmSqQ6a-417mO0Km9ic9Kp-L5ZS2NR1vBZ_f7oRItdrRGXCHrQ5s68C2DmzrwLYOjurgqA6O6uCoDo56YDjqYYXzeiGUftGsnsyn5MVh1dNmiWOFU2emw-puidV9AZCSV-9nlyxbCAMwtFdZVF5h5Khuu021tU3gPmqu_SzfHqO6v38Y1iFVHVLVIVUdUtUhVTVIqLHPDVh1V7TqqP21ctdhVh1m1WFW31ms7iCpDpL6DiGpgzfVCFn1fd11Y0fFrFb-vgWIpEPcOsStQ9w6xK1D3G7at_3xrQTXasmcxdVtLd6w0dqKx-qyjbnDTL77bbXut9W6E7HdidiDpg2Trf9U79r_hfAqpWphfy_PwYYv1pKm5BOVm0EDjeNc0nhNYmAp4_Nu2NANG7phw_cMYHXDhm7Y0A0bumDeDRu-_VjdDRu6YUM3bOiGDd2woRs2dMOGbtjQDRu6YUM3bOiGDd2woRs23OuwgZDinTKvP0rA0YG2zVWM_9oHBxIZxPUphJlBNJpAhxh33PwkB5NK2__40yNaAvwVpGKCn_e8v7k9EuP_Bnpjv01hX3MNktO0-IyqGHjyvLzLGKHSINcvZzOItTrv9QgXCeCLsxYW7T8hakwbSIxDj4rF2IQEkgqRPTCLnhe4TjD0hk4wDgInGo0njudO3InjDcf-2PHC0B053jgMxo438dzA8ceTie_4k3DsO8OhGw6dYegPA2cYRpHrDMPJeOQEw4lvVnQ9J3RHk9AJoyj0nHDsesM2qfj2yyo1qM4hiQUVmOCqoTv7aypfVTDhyC2kM_FHYSkibxyG24KKAhRgXVyeP3YdPxqNI8cfu6G7LUB37E8qMbrDVmH6fuiWIg1cLygEG4zDaFyKNxxNorqQncgber4TDcfjcZvAD_zX5V9bxn4p6JHfJm0_rGQeeF5T8pHbIn9vMhyOSi14oyBy_CAKRo4f4GqFXkah6za0E4wmqCNvtK0pL0Ad-SPXK7UWeMOo0p03HjU1iHcaPQ7HXjAstemPJoETDN1J6ATDaOI5wRB529Jy4A8nDV0H0aTU-HASeE4YTMaBE4b-yK1swA0qd4smk0lpD647xr-hG5a24XtR5ET-OPCsnThR6LqTNms59j-nfQNm5I-ciR-4ew3K98Oh4_kTv2Fcw_EkdLwgCg8zNG8yioy5oXFtGZ0_HlWmZ4yuMMBwMr4XM3S9sN0Y_Z2gsjHJCNcfRtGoMk_P9Ua3N9LQ9fwvmKoXuq0GG41vZ7Yemq3nTaL9JhwEkb_fkO_2i_IPa74hmtnNJjwOox07nviToGnMftRq0sPAu8mwwwm6Rt28RyNcbZ-Ru-Oh1zD14TC6yeDDMBzd2uz9ySgaOv5kHAy3XcCbhK4z9MMg3O8OgT-sZddD3SEajcaFUwwngW9cwx2XDuK5_qThJgc4SOQOA_w7QjfxJuMtlwkmvu-2Oo7vjm7lPugOdScKx0N_chtXQkE70dAPw8Pc6o6_h_eH-dWw3bm8wLsnDxsF4y_4WYT336-3-WPPc_wh8vOtet6-dDSeRPfohQcnq7ovjqJheD8eianv2_HLo34D4F_NOyP0mAfx0eG4UfaN3PH4q_kr2um_pNeOxm708L4beeHoNh7sjdALt_zYjyInHIbRniL1UJ8ejX3va3n2Medt_70c27hci3uHowidfDg-wtWDjcP7QeX2ntdw_jGa6b9hCAiGfnAvgWA48m8fDnB7Xy0ooF4OCg3DSRTeLkB4Y_w7HN9LsAg999CQgQA6oubm1XPBZ2xeAOj2zSWYkQJerm4oz_aXHxPy5A3Pck14vpyCRO-2I4bzHnBYrt_iRMESq92stGR8ft77WXDYuv2NwtOg5f1Pziqillv71rz-WWhQT5so-cWS_kNwE_hiwX_NQQqp-mLWX0kKGLc0uXYHfjhwT072PMsUoeSnnGsJSpFMir9DrFkKZJqzNHm0A8xPc6m0IvjkMqOxNmGVaUUUxIInVK7JFIuqAsHP8ASwQ1YLXLIGZyPdLKVcF9VWAW5DQlZML5ojCwPKKsbnKRCNowA9IB8xlJswTHm8xvWQY02oFDlPqijvEC50MUBQj8gHCQnVQq7JG64047EmEq6Bpoq8z4CTT0CvOCgFZouSSrBge87Zr3nxmiaJIn54SpZCAknM4U5C55RxxOIXsHR2cORY8GuQWhG9oJrkmWZLIIxrQZbi2pxWNSub0ZOtQXeRGJ1LrnAnKD4tyIJpQqfiGjD5ndrV4vIZe5tjVq3QHct5tlgrc0_BOeDwCxfELRUwZZUj8fgjn6Ms8OOVOc04IN7ANRRwzm5AzwXNKojTGA5h-ATOqFZ0rQaFGs3-lLNjVIzHaZ7gprlYkQW9BkJJ6J5W0unbujwDTlO9JkmODkXwFBkKHag5HDVyTx2ihJ0YGevDgRFaxoxKq6ylmLIUrPFsJJmIfIqWhcwDhxmas5ih0lS-REKUvJLA_7EmdjZNZtjCz6RYEt89xRW8gnQxqDIL4oNMES6I-TlVSaix-AG5QBtKlzhXpWmKmzfHCJOm9kgKM2NQJKPKOIM2Q7-ijvk7rACFaRzGamazwlIkOGaUypgNsrLEw7pZymKKIa8S1DxnCZBEikyZ9-4gHITVOv3CRuI0x_LG2r-yXy7YeBhUXyYpbjcsUXv836kHldJZeFLrubLCPvGnbwt1DsgvMAOJyLl6RN7Rz1Kk6Z-UMTzL8XRNnkuRmzbubx9zTskPeZaYCOJ55AXEgAGa-K4fOUSihTQ__pEstM7Uo7OzpV1_MJ-fZQL8M2PBfUNHnVV89g2036c2bj4mr0H_Ale64EppKjVIYqJPP89MzIsXJtpbySq6BGPUuHvfPe1r0ffc08KRFPlhso-_OWgJV3oQi-UZh5UyXPa9vttPgc5z6BfE-4Zx1YdrkOu-qVvJY_JBvPzMUij4LMJ-hmooQ1QtjGr4rCsLk7AU1zQ1vtAwTWP8BhdGkywZzQQgKcOo5eVsUaSWMyu3M_K4Wh7ZyaiOF30uNJBYLDOWWjOgulpztVoNMgF2uQEHfZYJpc8yqheY6QzBvpXGZjHVz6jUfa_vEevsOx5U2_NMpKlYGZbEbMZiRlPkbeAS-IzzeQcH-0WegyWZ0RjTnaZrDIu_wAfx0nrNwHNtwDXyJ0qDCT401wshbXDTZAkUz3Akg5MTUywwPj8xmac17-Fq9tXHhRQruzyGPTvCNzG_OkdS6XM7WJmUA8tMrNCBGxQG5HLFdLwoAqYWO7GZKqIEqsRa8UcGkgyNRJgica4RPeFXpO0bGIbbK4Bsd192sSLrCzkgFzZtN4baWyXD3wXj9jkptLGTR5hjCtWleI_aKiZMMm4XrC1I9ALWhEooS5EB-UivoK1IoHqHNaS0My-2t9la6PHOZVNspYJyq5TGXIVImOU8UeaZtjlMlcgH5M8o1c3ZHCSMK6_smRYM7pjEsGtNUzY3E0gJv-ZMWsUkApQtjKRYJUTkmqRsZqlIUExpI_G5GWtWWqyqgqIcsLPOKhRY4VwDT4Qk10wxPSCvNr4V02VG2Zz3_5PEC4ivMsG4VlgoCJmAfIw3MWk8VBmllI6DWVLExckHc_7YJkXGOSRkDmIJWq4HJyfvaKbMH_P4agESamULUaDVLgqAqidLqjXIAXkm9MLeF9szMnaPj0jtexweqnFTYyjQTv2ybx5loLZs14yCm673LEcK21Nk1GTomYkBJ5RvQZBEmIIFjd1oua5RJDDNkzmYokKsHpvwmqLTQ0KmuK8pxbJWC0KJNwjDIkETU4saxVOmbEHHpLl5J-prQUaD8NSG1DbLbRr8jZbsNCchdIVYjYT-NF_vrmcEQCXQ_ijE-kzj1pkiIgM-IM8gphgcbT6WLMtgq9L6chJr1lWb6siw0hjuO62TfYf8BPR6TS6Wy5wztFi7zqaIqBc7RVVl81Fpj1xoPAym6pXt_sLMgEzkh_-hJpUY8on5Rlh1dKrcs1rSNLWeMRccfhyQFzADjvaYrmuFO5bcyoomyyUQuKYIjKHuy5dZmisCHOR8TdSCQVp0bbXT5WXm2uBvVUEEkKAbNhZYQLoETaYwwzqdGa2uhJmNoXDNWflBo-Yqay0iAfO0Iop9NiX4kqhUILCfZ6WSJcDjetjAbk4TPKZHBE_XJBFxjo5kFf1f3sY4_krTFNalGj4yTbmqymcc74lcKxsgbcdjONhEGviMbXLOUxFf2VCHe_vLz3_--f2nnwcnJwgBYBVwWe9v8Zat018mHjSzWP1IWJXRrJVaTacimWNae8ONwHaKg2Q7SNmAwBQZRr__9k_P9U_Lz2qFOyaWDWHijSe___bPcOidbny5QaPJNlPEd93ff_vn2BvZvomWnZPK0KMFJ8D0wkrKWoFp3_SCcrSNFTV5w1Zd5XFGMsVv1qoV43OnpSgqCJgGJgOzjzKPmdKBFPdVNcljsvWNAGviu8fpM7pWG_6nKCysljaOZ_r0IoUqsqScolkybtpCMsPIoAZbuTzLUswfUJz3LZ1ik2MNw4NaY19kJOwjkXgZS5hBMYpyNBX6EW76yyAAxbOwppMpDN4mzz-pJibgEBNXxazw60183IAdYhP4BuSFKKEYZfdi2-6kX4iuOIOL5SSUwQKNdkHTa0geV9eZqnQKn7WkBm8a7NStEvAwtJXLjKap0cxqARzFYeMd2ksK9Lpo0KyzFIUktulrbYaEplarKqYpWHwCnUDFkk0BgxeWK7oeX0wvUnP0x4YJax_axo4spYzfVCVYDMPWZRjkUIOSGt8w3kBVgVFscoThkIlcEpXLa3aNAeBS5NL00sf0vM6tGj3nXvrXLZoxTZK1WWaOh6obbJLBycklNl0myJ70yR1OQJvbsbqpIFEsLdR-VJJuWQnWzQk2h-Xh0VrzZkHMjMbGGywHU0wKGD7KILGJW3SmSzs1mWMuKWanBhRVOgrGyS_1eRhvsKfdhd5wyVpTF-fapj7KyV84vrPfQXiNsKYSZEr5VU1ogtsIiwl7U69M87WFzZQ94T4olHHLs96td2t6heAsOrF58FEt8rSC05uGrAZOizIIIEA9aO9el4bSVvlWhkvBydo4mDUnRCNtwp-npnxSMS2S8YLpEv5uqgQhhKKuNKm_X6T-Wlfc2uZb6zJ5pwqEVu27udbmZNRSKlZ92zZ8IdUUirrD8fPmA2QKsaigr639oUeB3O3diyLniO79oIRd9iomE-NOigy-jZq0J3Lb-dS3nRqHtwkAG5vj5guF_A87jV7FKmvdJSyR7PZhj4p6e7kuoFm-zQ1GB2PPmQTb1MwZmrFfg-BrR2MC93R7VLEdgzZ-Y72yRGvIDA9Fz6jSA7LzleadzVn7qZmZ7QEQngB5bQ3RWnfrbxlhukxpXDCiMcC9sUhVUfQV3ftClNHpyEPd9viB4XSJEATCf7bFF5LEks70nl7_kUW1jcAxC7Q359R03q1tuVO096B1VRWgKE15j3RMuxS5RduOLYpNas2tocm8EnGOKMDHhcyVdtCgY4aAI6I1DvlFlIlt08z_JLDgeZbSpOpT2uSDq9uCbSecmqJ8gVnO7qjQyJ1OJ1decQg-YVGTtdpZ2LS4Nbztvmdo1nLHbnE31TtLtlbR28jbgunH9zEmrBmG2d0uhvEKQby3uPwnqkEWH1xqo5RLek3nUNRTz6lO8b6LOcNqvdDk3Q7EVqrc-lCC3eIuNkS0yErpA4qsbzDGGn44qFiwfhwvBEq1ikHJvrmUgfUbYy6HvGM8meUpuVhRCSaQ4n3I8SeEUp5TTWaMM2W7oxI-MWsZ8KNfgB9GBNYk6hiKKYs3EzwL5BeLGD1uryLBlDWlzI857Nj2pPWJ7XIoXlDG-4WxbU_1TIIo5rYWpcryQhDNamyG2oWiVtk-tFU0thzHUgVcNiAXJnFuM7wV7qswK_gWctsItdVUrjXi7o235fSiojLNtSnh59iV7YFmbXAux7ImIZXZ_oiza5WHGKp9XKkosqzd7dSvCvFMUwPUqJEfhiYylHPoeig2pL3wtN0vfjSXN9Xz_-YsviI_eMFpe5CPKkAJ38VUlWWFYalhPOpHxwwFU9CgmmAiPm-hSpP86hA_nqqgn_F7vjUDUQPyxqBqmB3LwYKVlR3M0Wo0VxMmNiM0RqM7OfkgnpEFVaaYnpsv_m4u20cwjuJQTCRlhhX8HiqLakbXPArglFUYFtXSTifxtRZ24k25MEABliKPSxjIYovm5GQhdgT0liKBtNw6igqWFkEUS6ZxqD4tsHWNO7Sw-LzsH7fFaUDVHZla5jjNbMWF0vSL-SoxE9uTu_Udj7AzJf_xay7045bfurAXjN64IKw4l1KhNIYLg7dbaFOV-x2cHFyGPyQHR1rOQ7J2p-LsIRm6W41R52jTSHzYhLg_mKcP9vAM_qAJk3QOfxg7cynyrFRdCysSlEivLWVzqrIITi1sHFOZPKy-7ouze9Xa8Uzdo-6OKFYeVnX3xNi9au5onu5JcU_O7PnhkydnH6hevJ89Q6Cd8bn_9P8B1zKUjw==",
-    "codeHash": "a35c75b5b54bad2f9a41452d93883c0e01d00cd752f9913277501de4e2f280a2",
-    "steps": [
-      "campaign-spear",
-      "campaign-lightning",
-      "campaign-boss",
-      "campaign-ascend",
-      "maps-entry",
-      "maps-hybrid",
-      "maps-crit",
-      "endgame-accuracy",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "Lightning Spear Amazon is a Huntress projectile build: Lightning Spear bursts on impact and its secondary bolts clear packs, while Storm Lance is planted and detonated with Explosive Spear for single target. The ascendancy is built around accuracy, not charges: Predatory Instinct reveals Open Weaknesses on rares and uniques and adds 25% more damage against them, In for the Kill converts that uptime into movement and skill speed, Critical Strike turns chance to hit above 100% into critical chance, and Penetrate adds physical damage equal to 25% of the accuracy rating on the weapon. 1.0 changed the shape of the build in three ways. Spear skills, Lightning Spear included, now have a 50% movement-speed penalty during use instead of 70%, so the clear loop is far more mobile. The chance to double the benefits of consuming a Frenzy Charge fell from 20% to 10%, so charge doubling is no longer a plan. And almost all increased critical chance left the passive tree and the jewels, with weapon critical modifiers turning multiplicative, so the guide drops the 0.5.5 critical-damage clusters and stacks accuracy, elemental damage with attacks, projectile damage and lightning penetration instead. References: Maxroll's 1.0 guide by Crouching_Tuna (updated 11 December 2026, read 11 December 2026) https://maxroll.gg/poe2/build-guides/lightning-spear-amazon ; GetRekt's 1.0 starter round-up, which names the same 50% and 20%-to-10% changes (9 December 2026) https://getrekt.com/news/poe2-1-0-league-starter-builds-every-class ; PoExile's 1.0 Amazon page for the ascendancy text and the removal of critical chance from the tree https://poexile.com/builds/huntress/amazon/ ; and the 1.0 patch-note compilation at https://www.poebuilds.net/post/path-of-exile-2-1-0-patch-notes-part-1-1 . The passive tree and ascendancy follow the official 1.0.0 export, gem and item facts stay on RePoE 0.5.5.10, and every step is authored, not measured.",
+      "text": "The early spear setup becomes Lightning Spear when the gem unlocks. Predatory Instinct exposes weak spots, while Critical Strike uses excess chance to hit and Penetrate converts weapon accuracy into added physical damage. Build accuracy and lightning damage first. For bosses, plant Storm Lances before detonating them with Explosive Spear.",
       "facts": [
-        "Editorial references are 1.0 (Maxroll, GetRekt, PoExile); gem and item facts are pinned to RePoE 0.5.5.10 because no 1.0 export exists.",
         "Lightning Spear clears; Storm Lance plus Explosive Spear is the boss rotation.",
         "Weapon accuracy is a damage stat because of Penetrate, not only a hit-chance stat.",
         "1.0 spear movement penalty is 50% (was 70%); the doubled-charge-benefit chance is 10% (was 20%).",
-        "PoExile quotes Predatory Instinct at 50% more damage against an Open Weakness; the pinned 1.0.0 node text says 25% more, and this guide follows the pinned export."
+        "PoExile quotes Predatory Instinct at 50% more damage against an Open Weakness"
       ]
     },
     "leveling": {
-      "text": "Open with Explosive Spear and Spear Throw, and use Parry into Disengage for the Frenzy Charge that empowers Explosive Spear. Switch clear to Lightning Spear as soon as the Tier 3 gem is cut, link Lightning Attunement and keep Explosive Spear as the detonator. Around the first trial Storm Lance joins the rotation: throw the lances and detonate them with Explosive Spear while they are planted. Take Predatory Instinct at the first trial and In for the Kill at the second; In for the Kill is a loan that the third trial refunds for Critical Strike and Penetrate. Keep Frost Bomb at a low level so its Intelligence requirement does not crowd out life and resistance gear, and keep accuracy on the spear from the first vendor visit. Follow the campaign-* checkpoints in order; their trees are authored allocations under the pinned geometry.",
+      "text": "Start with Explosive Spear and Spear Throw. Parry then Disengage to gain a Frenzy Charge for Explosive Spear. Switch clear to Lightning Spear from the Tier 3 gem and link Lightning Attunement. Add Storm Lance near the first trial. Take Predatory Instinct, then In for the Kill; the third trial refunds the latter for Critical Strike and Penetrate. Keep Frost Bomb low level and buy accuracy on the spear.",
       "facts": [
         "Lightning Spear is a Tier 3 gem cut from an Uncut Skill Gem and is the clear skill from level 5.",
         "Storm Lance then Explosive Spear detonations is the boss loop; 1.0 buffed both the Frenzy Charged attack and the detonation.",
@@ -1658,7 +1708,7 @@
       ]
     },
     "maps": {
-      "text": "Maps are where the weapon sets and the accuracy plan matter. Both sets carry a spear: Weapon Set 1 is the clear set, Weapon Set 2 carries Storm Lance and Explosive Spear. Buy a Seaglass Spear at 51, then an Akoyan Spear once the level requirement and budget allow; 1.0 lowered both bases to a 1.55 attack time and raised their base critical chance to 7.5%. The third trial refunds In for the Kill for Critical Strike and Penetrate, and the fourth award re-buys In for the Kill once area-75 content is open. Because 1.0 stripped almost all critical chance from the tree and the jewels, the guide buys the spear wheel, Essence of the Storm, Heavy Ammunition, the lightning-penetration cluster and accuracy notables instead of the 0.5.5 critical-damage nodes (Javelin, Headshot and the critical smalls are gone). Defensively the build moves from pure evasion to evasion plus energy shield with Ghost Dance and Spectral Ward, which needs an energy shield helmet before it is worth the Spirit. GetRekt's 1.0 round-up reports six charm slots, up from three; the pinned quest data only documents the +1 from the Valley of the Titans, so the loadouts keep three charms and the exact unlock order is UNKNOWN.",
+      "text": "Use set I for clear and set II for Storm Lance and Explosive Spear. Upgrade to Seaglass Spear at 51, then Akoyan Spear when affordable. Refund In for the Kill at the third trial and re-buy it at the fourth. Invest in lightning penetration, accuracy and spear damage. Add Ghost Dance and Spectral Ward once the Energy Shield helmet is ready. Keep three charms until you unlock more.",
       "facts": [
         "Penetrate reads accuracy on the weapon, not global accuracy from rings or the tree.",
         "Critical chance is scarce in 1.0: almost none on the tree, none on jewels, and weapon modifiers now multiply the base.",
@@ -1667,7 +1717,7 @@
       ]
     },
     "bossing": {
-      "text": "Single target is Storm Lance, then Explosive Spear detonations while the spears are lodged. In 1.0 the Frenzy Charged Storm Lance attack is 36–102% attack damage and its detonation 189–531%, and the Frenzy Charged Explosive Spear is 200–817%, so a charge spent on either is worth more than it was in 0.5.5. Parry a boss swing, Disengage for the charge and spend it on the lance or the detonator; Sniper's Mark with Mark of Siphoning pays a charge back on a critical hit and keeps mana up in long fights. Frost Bomb applies exposure before the first lance. Penetrate is the reason accuracy is on every slot: it adds physical damage equal to a quarter of the weapon's accuracy rating, most of which the spear converts to lightning. Do not chase the doubled-charge quality line, which 1.0 halved; quality is for the extra bolt. Lightning Spear remains the fallback whenever the boss leaves the lodged lances. Anything that does not behave as described here at the pinned patch is UNKNOWN; fall back to the plain Storm Lance and Explosive Spear loop and report it rather than assuming the 0.5.5 behaviour survived. Sources: https://maxroll.gg/poe2/build-guides/lightning-spear-amazon , https://poexile.com/builds/huntress/amazon/ , https://getrekt.com/news/poe2-1-0-league-starter-builds-every-class , https://poecaddy.com/gems/lightning-spear .",
+      "text": "Apply Frost Bomb, lodge Storm Lances, then detonate with Explosive Spear. Parry and Disengage for Frenzy Charges; Sniper’s Mark with Mark of Siphoning returns charges on critical hits. Penetrate adds physical damage equal to a quarter of weapon accuracy. Use Lightning Spear if the boss moves away from lodged lances.",
       "facts": [
         "Boss order: Storm Lance, Explosive Spear detonations, repeat.",
         "1.0 Frenzy Charged values: Storm Lance 36–102% attack and 189–531% detonation, Explosive Spear 200–817%.",
@@ -1681,8 +1731,7 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from Crouching_Tuna's Maxroll Lightning Spear Amazon guide and Roxarius's dving.net write-up, with onlyfarms.gg and poe-vault as corroboration.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured."
+        "Initial guide."
       ]
     },
     {
@@ -1690,22 +1739,28 @@
       "date": "2026-12-08",
       "notes": [
         "Trimmed the level-85 tree to the point budget and moved the Overload cluster to the level-100 target.",
-        "Replaced the Lycosidae claim with a rare-shield fallback and an UNKNOWN unique effect, and added a dated Wayback provenance capture."
+        "Replaced the Lycosidae claim with a rare-shield fallback and an uncertain unique effect, and added a dated Wayback provenance capture."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Full 1.0 re-author: rebuilt the tree on the official 1.0.0 export as nine steps at levels 1/12/25/40/52/64/75/85/100 that spend the exact passive budget at every step.",
+        "Updated passive progression across nine checkpoints.",
         "Removed the 0.5.5 critical-damage path (Javelin, Headshot and the critical smalls) that 1.0 no longer supports, and bought the spear wheel, accuracy, Essence of the Storm, Heavy Ammunition, Overload, Flash Storm and Lightning Quick instead.",
         "Ascendancy order verified against the 1.0 tree: Predatory Instinct, In for the Kill, then the third-trial respec into Critical Strike and Penetrate, then In for the Kill again at the fourth trial; every award is two points with a notable and the path is connected from the Amazon start.",
-        "Documented the 1.0 spear changes against the source that names both: the 70% to 50% movement penalty and the 20% to 10% doubled-charge-benefit chance.",
-        "Recorded the pinned-data split (1.0.0 tree, RePoE 0.5.5.10 gems and items) and left the PoB export, Build Planner map and cover art for the central integration pass."
+        "Documented the 1.0 spear changes against the source that names both: the 70% to 50% movement penalty and the 20% to 10% doubled-charge-benefit chance."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Added the rare buckler fallback to both spear sets so each one-handed set has its authored off hand."
       ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "gear": {
     "campaign-spear": [
       {
@@ -1718,6 +1773,17 @@
           "Adds 1 to 3 Physical Damage",
           "5% increased Attack Speed"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Leather Buckler",
+        "mods": [
+          "10% increased Block chance",
+          "+15 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -1796,7 +1862,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Winged Spear",
         "rarity": "MAGIC",
         "ilvl": 12,
@@ -1805,6 +1871,28 @@
           "+50 to Accuracy Rating",
           "Adds 2 to 4 Physical Damage"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Plated Buckler",
+        "mods": [
+          "12% increased Block chance",
+          "+20 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Plated Buckler",
+        "mods": [
+          "12% increased Block chance",
+          "+20 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -1909,7 +1997,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Winged Spear",
         "rarity": "RARE",
         "ilvl": 25,
@@ -1919,6 +2007,30 @@
           "Adds 5 to 10 Physical Damage",
           "+60 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Ridged Buckler",
+        "mods": [
+          "14% increased Block chance",
+          "+35 to maximum Life",
+          "+20% increased Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 25,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Ridged Buckler",
+        "mods": [
+          "14% increased Block chance",
+          "+35 to maximum Life",
+          "+20% increased Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 25,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2026,7 +2138,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Winged Spear",
         "rarity": "RARE",
         "ilvl": 40,
@@ -2036,6 +2148,32 @@
           "Adds 8 to 16 Physical Damage",
           "+100 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Edged Buckler",
+        "mods": [
+          "16% increased Block chance",
+          "+50 to maximum Life",
+          "+20% to Cold Resistance",
+          "+180 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Edged Buckler",
+        "mods": [
+          "16% increased Block chance",
+          "+50 to maximum Life",
+          "+20% to Cold Resistance",
+          "+180 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2143,7 +2281,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Seaglass Spear",
         "rarity": "RARE",
         "ilvl": 52,
@@ -2153,6 +2291,32 @@
           "Adds 12 to 24 Physical Damage",
           "+160 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Coiled Buckler",
+        "mods": [
+          "18% increased Block chance",
+          "+65 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+220 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Coiled Buckler",
+        "mods": [
+          "18% increased Block chance",
+          "+65 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+220 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2263,7 +2427,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Seaglass Spear",
         "rarity": "RARE",
         "ilvl": 64,
@@ -2273,6 +2437,32 @@
           "Adds 16 to 30 Physical Damage",
           "+200 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Bladeguard Buckler",
+        "mods": [
+          "20% increased Block chance",
+          "+80 to maximum Life",
+          "+28% to Lightning Resistance",
+          "+280 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Bladeguard Buckler",
+        "mods": [
+          "20% increased Block chance",
+          "+80 to maximum Life",
+          "+28% to Lightning Resistance",
+          "+280 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2385,7 +2575,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Seaglass Spear",
         "rarity": "RARE",
         "ilvl": 75,
@@ -2395,6 +2585,34 @@
           "Adds 18 to 34 Physical Damage",
           "+240 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Gutspike Buckler",
+        "mods": [
+          "22% increased Block chance",
+          "+95 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Lightning Resistance",
+          "+330 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Gutspike Buckler",
+        "mods": [
+          "22% increased Block chance",
+          "+95 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Lightning Resistance",
+          "+330 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2508,7 +2726,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Seaglass Spear",
         "rarity": "RARE",
         "ilvl": 85,
@@ -2518,6 +2736,34 @@
           "Adds 20 to 38 Physical Damage",
           "+280 to Accuracy Rating"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Ancient Buckler",
+        "mods": [
+          "24% increased Block chance",
+          "+110 to maximum Life",
+          "+32% to Fire Resistance",
+          "+32% to Lightning Resistance",
+          "+380 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Ancient Buckler",
+        "mods": [
+          "24% increased Block chance",
+          "+110 to maximum Life",
+          "+32% to Fire Resistance",
+          "+32% to Lightning Resistance",
+          "+380 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",
@@ -2632,7 +2878,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Akoyan Spear",
         "rarity": "RARE",
         "ilvl": 100,
@@ -2643,6 +2889,34 @@
           "+330 to Accuracy Rating",
           "22% increased Attack Speed"
         ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Desert Buckler",
+        "mods": [
+          "26% increased Block chance",
+          "+125 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Lightning Resistance",
+          "+420 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored"
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Desert Buckler",
+        "mods": [
+          "26% increased Block chance",
+          "+125 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Lightning Resistance",
+          "+420 to Evasion Rating"
+        ],
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored"
       },
       {
         "slot": "Helmet",

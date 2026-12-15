@@ -156,7 +156,7 @@ test('nine ascendancy points are an error', () => {
   assert.ok(errors.some((error) => /awards 9 points/.test(error)), errors.join('\n'));
 });
 
-test('a three-node increment is an error', () => {
+test('three allocated points are legal after the second trial', () => {
   const geometry = geometryFor(
     [notable(2, 'A'), notable(3, 'B'), notable(4, 'C')],
     [[1, 2], [2, 3], [3, 4]],
@@ -166,17 +166,17 @@ test('a three-node increment is an error', () => {
     guide({ steps: [{ id: 'endgame', level: 100 }], allocations }),
     geometry,
   );
-  assert.ok(errors.some((error) => /awards 3 points/.test(error)), errors.join('\n'));
+  assert.deepEqual(errors, []);
 });
 
-test('a two-node award of only smalls is an error', () => {
+test('a two-node award of only smalls is legal', () => {
   const geometry = geometryFor([small(2, 'Small A'), small(3, 'Small B')], [[1, 2], [2, 3]]);
   const allocations = { endgame: [2, 3] };
   const errors = verifyAscendancy(
     guide({ steps: [{ id: 'endgame', level: 100 }], allocations }),
     geometry,
   );
-  assert.ok(errors.some((error) => /notable/.test(error)), errors.join('\n'));
+  assert.deepEqual(errors, []);
 });
 
 test('a duplicated ascendancy node is an error', () => {
@@ -253,7 +253,7 @@ test('ten points allocated at one step are an error', () => {
   assert.ok(errors.some((error) => /awards 10 points/.test(error)), errors.join('\n'));
 });
 
-test('an odd number of newly added nodes is an error', () => {
+test('an odd number of newly added nodes is legal with earned points', () => {
   const geometry = chainGeometry(10);
   const allocations = { early: [2, 3], endgame: [2, 3, 4, 5, 6] };
   const errors = verifyAscendancy(
@@ -263,7 +263,7 @@ test('an odd number of newly added nodes is an error', () => {
     }),
     geometry,
   );
-  assert.ok(errors.some((error) => /adds 3 node/.test(error)), errors.join('\n'));
+  assert.deepEqual(errors, []);
 });
 
 test('an order notable that is never allocated is an error', () => {
@@ -315,4 +315,179 @@ test('an unconnected ascendancy node is an error', () => {
     geometry,
   );
   assert.ok(errors.some((error) => /not connected/.test(error)), errors.join('\n'));
+});
+
+test('one point from a not-yet-earned trial is still illegal', () => {
+  const errors = verifyAscendancy(guide({steps: [{id: 'early', level: 39}], allocations: {early: [2,3,4]}}), chainGeometry(3));
+  assert.ok(errors.some(error => /need level 40/.test(error)));
+});
+
+test('shared gameplay checks keep weapon sets separate and distinguish unknowns from proven errors', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const facts = [
+    {check:'reservation', context:'sceptre Spirit', source:'pinned configuration A', status:'validated', available:250, required:230},
+    {check:'reservation', context:'maul Spirit', source:'pinned configuration B', status:'validated', available:150, required:230},
+    {check:'acquisition', context:'unknown drop', status:'unknown', satisfied:false},
+    {check:'target', context:'eligible minion', source:'pinned skill fact', status:'validated', satisfied:false},
+    {check:'socket-capacity', context:'early links', source:'pinned configuration', status:'observed', available:2, required:3},
+    {check:'equipment-requirement', context:'weapon level', source:'pinned item requirement', status:'validated', available:20, required:30},
+    {check:'respec', context:'refund affordability', status:'inferred', satisfied:false},
+  ];
+  const result = checkGameplay([{id:'step', gameplay:{playable:false, facts}}], {checkpoints:{}});
+  assert.equal(result.errors.length, 6);
+  assert.ok(result.errors.some(e => e.includes('maul Spirit')));
+  assert.ok(!result.errors.some(e => e.includes('sceptre Spirit')));
+  assert.ok(result.warnings.some(e => e.includes('unknown drop')));
+  assert.ok(result.warnings.some(e => e.includes('refund affordability')));
+});
+
+test('reservation checks distinguish explicitly verified zero from missing or unknown costs', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const facts = [
+    {check:'reservation', context:'verified zero', source:'owner in-game Skills panel observation 2026-12-15', status:'verified', available:30, required:0},
+    {check:'reservation', context:'missing numeric fields', source:'pinned configuration', status:'validated', satisfied:true},
+    {check:'reservation', context:'unknown text cost', source:'pinned data has no numeric field', status:'unknown', satisfied:true},
+  ];
+  const result = checkGameplay([{id:'step', gameplay:{facts}}], {checkpoints:{step: []}});
+  assert.equal(result.errors.length, 0);
+  assert.ok(!result.warnings.some(warning => warning.includes('verified zero')));
+  assert.ok(result.warnings.some(warning => warning.includes('missing numeric fields') && /zero is not assumed/.test(warning)));
+  assert.ok(result.warnings.some(warning => warning.includes('unknown text cost')));
+
+  const unmet = checkGameplay([{
+    id: 'step',
+    gameplay: { facts: [
+      { check: 'reservation', context: 'verified unmet reservation', source: 'pinned configuration', status: 'validated', satisfied: false },
+    ] },
+  }], { checkpoints: { step: [] } });
+  assert.equal(unmet.errors.length, 1);
+  assert.match(unmet.errors[0], /verified prerequisite not met/);
+});
+
+test('meta gem remains in the linked socket group in the exported XML', async () => {
+  const { buildSkillGroups } = await import('./export-pob2.mjs');
+  const record = (name, extra = {}) => ({
+    name,
+    support: false,
+    meta: false,
+    variantId: name,
+    skillId: `${name}Player`,
+    id: `Metadata/Items/Gems/${name}`,
+    naturalMaxLevel: 20,
+    ...extra,
+  });
+  const gemsByName = {
+    Blasphemy: [record('Blasphemy', { meta: true })],
+    Vulnerability: [record('Vulnerability')],
+    'Rapid Attacks II': [record('Rapid Attacks II', { support: true })],
+  };
+  const result = buildSkillGroups({
+    level: 100,
+    main: 'Vulnerability',
+    gems: [{ slot: 'Curse', gems: ['Blasphemy', 'Vulnerability', 'Rapid Attacks II'] }],
+  }, gemsByName);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.skills.length, 1);
+  const xml = result.skills[0];
+  assert.equal((xml.match(/<Skill /g) ?? []).length, 1);
+  assert.match(xml, /nameSpec="Blasphemy"/);
+  assert.match(xml, /nameSpec="Vulnerability"/);
+  assert.match(xml, /nameSpec="Rapid Attacks II"/);
+  assert.ok(xml.indexOf('nameSpec="Blasphemy"') > xml.indexOf('<Skill '));
+});
+
+test('Blasphemy meta link is not an ambiguous multi-active group', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      Blasphemy: [{ kind: 'skill' }],
+      Vulnerability: [{ kind: 'skill' }],
+    },
+  };
+  const result = checkGameplay([
+    { id: 'curse', gems: [{ slot: 'Curse', gems: ['Blasphemy', 'Vulnerability'] }] },
+  ], { gemData });
+  assert.ok(!result.warnings.some((warning) => /multiple active gems/.test(warning)));
+});
+
+test('PoE2 Pain Offering requires a skeleton in the same step', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      'Pain Offering': [{ kind: 'skill' }],
+      'Skeletal Cleric Minion': [{ kind: 'skill' }],
+      'Companion: Mighty Silverfist': [{ kind: 'skill' }],
+    },
+  };
+  const withoutSkeleton = checkGameplay([
+    { id: 'offering', gems: [{ slot: 'Offering', gems: ['Pain Offering'] }] },
+  ], { gemData });
+  assert.ok(withoutSkeleton.errors.some((error) => /living Skeleton/.test(error)));
+  const withSkeleton = checkGameplay([
+    { id: 'offering', gems: [
+      { slot: 'Offering', gems: ['Pain Offering'] },
+      { slot: 'Skeleton', gems: ['Skeletal Cleric Minion'] },
+    ] },
+  ], { gemData });
+  assert.ok(!withSkeleton.errors.some((error) => /living Skeleton/.test(error)));
+});
+
+test('pinned gem roles reject a support as the first gem without guessing tag compatibility', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {gems: {Support:[{kind:'support'}], Active:[{kind:'skill'}]}};
+  const result = checkGameplay([{id:'step', gems:[{slot:'main', gems:['Support','Active']}]}], {gemData});
+  assert.equal(result.errors.length, 1);
+  assert.match(result.errors[0], /begins with a support/);
+});
+
+test('a name that is both a skill and a support keeps the later link as a support', async () => {
+  const { buildSkillGroups } = await import('./export-pob2.mjs');
+  const record = (name, extra = {}) => ({
+    name,
+    support: false,
+    meta: false,
+    variantId: name,
+    skillId: `${name}Player`,
+    id: `Metadata/Items/Gems/${name}`,
+    naturalMaxLevel: 20,
+    ...extra,
+  });
+  const gemsByName = {
+    Contagion: [record('Contagion')],
+    'Magnified Area I': [record('Magnified Area I', { support: true })],
+    // PoB2 lists the ascendancy skill before the support of the same name.
+    Unleash: [
+      record('Unleash', { id: 'Metadata/Items/Gem/SkillGemAscendancyUnleash' }),
+      record('Unleash', { support: true, id: 'Metadata/Items/Gems/SupportGemUnleash' }),
+    ],
+  };
+  const result = buildSkillGroups({
+    level: 58,
+    main: 'Contagion',
+    gems: [{ slot: 'Spread', gems: ['Contagion', 'Magnified Area I', 'Unleash'] }],
+  }, gemsByName);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.skills.length, 1);
+  assert.match(result.skills[0], /nameSpec="Contagion"/);
+  assert.match(result.skills[0], /gemId="Metadata\/Items\/Gems\/SupportGemUnleash"/);
+  assert.ok(!/SkillGemAscendancyUnleash/.test(result.skills[0]));
+});
+
+test('a name that is both a skill and a support is not a second active gem in a link', async () => {
+  const { checkGameplay } = await import('../gameplay-checks.mjs');
+  const gemData = {
+    game: 'poe2',
+    gems: {
+      Contagion: [{ kind: 'skill' }],
+      'Magnified Area I': [{ kind: 'support' }],
+      Unleash: [{ kind: 'skill' }, { kind: 'support' }],
+    },
+  };
+  const result = checkGameplay([
+    { id: 'spread', gems: [{ slot: 'Spread', gems: ['Contagion', 'Magnified Area I', 'Unleash'] }] },
+  ], { gemData });
+  assert.ok(!result.warnings.some((warning) => /multiple active gems/.test(warning)));
+  assert.equal(result.errors.length, 0);
 });

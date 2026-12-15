@@ -1,0 +1,2839 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "infiltrator-traps",
+  "name": "Infiltrator Traps",
+  "className": "Shadow",
+  "ascendancy": "Infiltrator",
+  "ascendancyId": "infiltrator",
+  "family": "hybrid",
+  "mainSkill": "Dart Traps",
+  "summary": "Build around the Infiltrator’s Dart Traps, trap cooldown and impale nodes. Cold exposure, curses and Freezing Mark support the damage while evasion and Energy Shield provide defence.",
+  "pros": [
+    {
+      "text": "First trial grants Dart Traps",
+      "weight": 3
+    },
+    {
+      "text": "Shared cooldown and rearm scaling",
+      "weight": 3
+    },
+    {
+      "text": "Simple cold utility",
+      "weight": 2
+    },
+    {
+      "text": "Evasion and Energy Shield defence",
+      "weight": 2
+    },
+    {
+      "text": "No mandatory unique",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Trap activation needs in-game confirmation",
+      "weight": 3
+    },
+    {
+      "text": "Early campaign uses quarterstaff attacks",
+      "weight": 3
+    },
+    {
+      "text": "Trap damage and cooldown uncertain",
+      "weight": 2
+    },
+    {
+      "text": "Tight Spirit budget",
+      "weight": 2
+    },
+    {
+      "text": "PoB export cannot include trap skills",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 8,
+    "cost": 7,
+    "leveling": 5
+  },
+  "notice": "Confirm Dart Traps activates reliably before switching away from the quarterstaff fallback. PoB cannot include trap skills.",
+  "tree": {
+    "targets": [
+      "increased Trap Damage",
+      "increased Cooldown Recovery Rate for throwing Traps",
+      "Traps have Surpassing Chance to Rearm",
+      "increased Impale Magnitude",
+      "increased Freeze Buildup",
+      "increased Attack Damage",
+      "increased Evasion Rating",
+      "increased maximum Energy Shield"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-attack": [
+        7576,
+        10364,
+        14725,
+        33866,
+        34233,
+        36479,
+        36778,
+        42857,
+        49220
+      ],
+      "campaign-first-trial": [
+        7054,
+        7576,
+        10364,
+        11604,
+        12925,
+        14725,
+        16387,
+        17088,
+        24647,
+        24958,
+        27910,
+        32683,
+        33866,
+        34233,
+        36479,
+        36778,
+        38676,
+        42750,
+        42857,
+        47009,
+        49220,
+        53149,
+        53938,
+        56045,
+        61196
+      ],
+      "campaign-traps": [
+        1420,
+        7054,
+        7576,
+        10364,
+        11604,
+        12925,
+        14725,
+        16387,
+        17088,
+        20380,
+        24647,
+        24958,
+        25971,
+        27910,
+        29474,
+        29726,
+        30643,
+        32683,
+        33866,
+        34233,
+        35304,
+        36479,
+        36778,
+        36931,
+        37250,
+        37691,
+        38676,
+        40068,
+        42750,
+        42857,
+        47009,
+        49220,
+        49652,
+        50635,
+        51741,
+        53149,
+        53287,
+        53938,
+        55114,
+        56045,
+        61196
+      ],
+      "maps-entry": [
+        1420,
+        4664,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12925,
+        14725,
+        16387,
+        17088,
+        20380,
+        21746,
+        24647,
+        24958,
+        25070,
+        25971,
+        26598,
+        27910,
+        29408,
+        29474,
+        29726,
+        30643,
+        31765,
+        31888,
+        31950,
+        32545,
+        32683,
+        32701,
+        33866,
+        34233,
+        34300,
+        34912,
+        35304,
+        36479,
+        36778,
+        36931,
+        37250,
+        37691,
+        38338,
+        38676,
+        39911,
+        40068,
+        42750,
+        42857,
+        43691,
+        43877,
+        46782,
+        47009,
+        47976,
+        49220,
+        49652,
+        50635,
+        51741,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        57821,
+        58329,
+        59538,
+        61196
+      ],
+      "maps-upgrade": [
+        1420,
+        4664,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12925,
+        14446,
+        14725,
+        16387,
+        17088,
+        20380,
+        21746,
+        24647,
+        24958,
+        25070,
+        25971,
+        26598,
+        27910,
+        29408,
+        29474,
+        29726,
+        30643,
+        31765,
+        31888,
+        31950,
+        32443,
+        32545,
+        32683,
+        32701,
+        33866,
+        34233,
+        34300,
+        34912,
+        35304,
+        36479,
+        36778,
+        36931,
+        37250,
+        37691,
+        38338,
+        38676,
+        39911,
+        40068,
+        42750,
+        42857,
+        43691,
+        43877,
+        46782,
+        47009,
+        47976,
+        49220,
+        49652,
+        50635,
+        51522,
+        51741,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        57821,
+        58329,
+        59538,
+        61196
+      ],
+      "maps-trials": [
+        144,
+        1420,
+        4664,
+        5257,
+        5703,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12925,
+        14446,
+        14725,
+        16109,
+        16367,
+        16387,
+        17088,
+        17246,
+        20380,
+        20916,
+        21746,
+        22713,
+        24647,
+        24958,
+        25070,
+        25971,
+        26598,
+        27910,
+        29408,
+        29474,
+        29726,
+        30643,
+        31765,
+        31888,
+        31950,
+        32443,
+        32545,
+        32683,
+        32701,
+        33866,
+        34233,
+        34300,
+        34449,
+        34912,
+        35304,
+        36479,
+        36778,
+        36931,
+        37250,
+        37688,
+        37691,
+        38338,
+        38676,
+        39911,
+        40068,
+        42750,
+        42857,
+        43691,
+        43877,
+        43938,
+        46782,
+        47009,
+        47976,
+        49220,
+        49652,
+        50121,
+        50359,
+        50635,
+        51522,
+        51741,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        56493,
+        57821,
+        58329,
+        59538,
+        60692,
+        61196,
+        61246,
+        64213
+      ],
+      "maps-shell": [
+        144,
+        1420,
+        4664,
+        4959,
+        5257,
+        5703,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12611,
+        12925,
+        14446,
+        14725,
+        16109,
+        16367,
+        16387,
+        17088,
+        17246,
+        18286,
+        18357,
+        19722,
+        20380,
+        20916,
+        21746,
+        22713,
+        24647,
+        24958,
+        25070,
+        25971,
+        26598,
+        27834,
+        27910,
+        29408,
+        29474,
+        29726,
+        30643,
+        31755,
+        31765,
+        31888,
+        31950,
+        32443,
+        32545,
+        32683,
+        32701,
+        33866,
+        34233,
+        34300,
+        34449,
+        34912,
+        35304,
+        36352,
+        36479,
+        36778,
+        36931,
+        37250,
+        37688,
+        37691,
+        38338,
+        38676,
+        39911,
+        40068,
+        42750,
+        42857,
+        43691,
+        43877,
+        43938,
+        46782,
+        47009,
+        47976,
+        49220,
+        49652,
+        50121,
+        50359,
+        50635,
+        51522,
+        51741,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        56493,
+        57538,
+        57821,
+        58329,
+        58389,
+        59538,
+        60692,
+        61196,
+        61246,
+        63659,
+        64213
+      ],
+      "endgame-defense": [
+        144,
+        1420,
+        1599,
+        3418,
+        4664,
+        4959,
+        5257,
+        5655,
+        5703,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12237,
+        12398,
+        12611,
+        12925,
+        14446,
+        14725,
+        16109,
+        16367,
+        16387,
+        17088,
+        17246,
+        18286,
+        18357,
+        19722,
+        20380,
+        20916,
+        21746,
+        22713,
+        24647,
+        24958,
+        25070,
+        25971,
+        26598,
+        27834,
+        27910,
+        29408,
+        29474,
+        29726,
+        30643,
+        31286,
+        31288,
+        31755,
+        31765,
+        31888,
+        31950,
+        32443,
+        32545,
+        32683,
+        32701,
+        33463,
+        33866,
+        34233,
+        34300,
+        34449,
+        34912,
+        35173,
+        35304,
+        36352,
+        36479,
+        36778,
+        36931,
+        37250,
+        37688,
+        37691,
+        38338,
+        38676,
+        39881,
+        39911,
+        40068,
+        41877,
+        42750,
+        42857,
+        43691,
+        43877,
+        43938,
+        46782,
+        47009,
+        47976,
+        49220,
+        49652,
+        50121,
+        50359,
+        50635,
+        51522,
+        51741,
+        52695,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        56493,
+        57230,
+        57538,
+        57821,
+        58329,
+        58389,
+        59538,
+        60138,
+        60692,
+        61196,
+        61246,
+        63365,
+        63659,
+        64213
+      ],
+      "endgame-minmax": [
+        144,
+        1420,
+        1599,
+        3418,
+        4664,
+        4959,
+        5257,
+        5655,
+        5703,
+        7054,
+        7576,
+        8569,
+        10364,
+        11252,
+        11604,
+        12237,
+        12398,
+        12611,
+        12925,
+        14446,
+        14725,
+        15975,
+        16109,
+        16367,
+        16387,
+        17088,
+        17246,
+        18286,
+        18357,
+        19722,
+        20380,
+        20916,
+        21336,
+        21746,
+        22713,
+        24647,
+        24958,
+        25070,
+        25971,
+        26034,
+        26598,
+        27834,
+        27910,
+        29408,
+        29474,
+        29726,
+        30634,
+        30643,
+        31286,
+        31288,
+        31755,
+        31765,
+        31888,
+        31950,
+        32443,
+        32545,
+        32683,
+        32701,
+        33463,
+        33866,
+        34233,
+        34300,
+        34324,
+        34449,
+        34912,
+        35173,
+        35304,
+        36352,
+        36479,
+        36778,
+        36931,
+        37250,
+        37688,
+        37691,
+        38338,
+        38676,
+        39881,
+        39911,
+        40068,
+        41877,
+        42750,
+        42805,
+        42857,
+        43691,
+        43877,
+        43938,
+        46782,
+        47009,
+        47976,
+        48198,
+        49220,
+        49652,
+        50121,
+        50359,
+        50635,
+        51522,
+        51741,
+        52695,
+        53149,
+        53287,
+        53698,
+        53938,
+        55114,
+        55507,
+        56045,
+        56453,
+        56493,
+        56838,
+        57230,
+        57538,
+        57821,
+        58329,
+        58389,
+        59538,
+        60138,
+        60692,
+        61196,
+        61246,
+        62984,
+        63064,
+        63365,
+        63659,
+        64213
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-first-trial": [
+        56451,
+        38263
+      ],
+      "campaign-traps": [
+        56451,
+        38263
+      ],
+      "maps-entry": [
+        56451,
+        38263,
+        36668,
+        58418
+      ],
+      "maps-upgrade": [
+        56451,
+        38263,
+        36668,
+        58418
+      ],
+      "maps-trials": [
+        56451,
+        38263,
+        36668,
+        58418,
+        4991,
+        29322
+      ],
+      "maps-shell": [
+        56451,
+        38263,
+        36668,
+        58418,
+        4991,
+        29322,
+        37563,
+        42151
+      ],
+      "endgame-defense": [
+        56451,
+        38263,
+        36668,
+        58418,
+        4991,
+        29322,
+        37563,
+        42151
+      ],
+      "endgame-minmax": [
+        56451,
+        38263,
+        36668,
+        58418,
+        4991,
+        29322,
+        37563,
+        42151
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Quarterstaff, first uncut gem and no trap yet",
+          "summary": "A level-1 Shadow has no passive point and no trap. Start on the quarterstaff with Killing Palm, add Whirling Assault at 6, and treat the first 21 levels as a quarterstaff character that is waiting for the first trial.",
+          "main": "Killing Palm",
+          "gems": [
+            {
+              "slot": "Starter",
+              "gems": [
+                "Killing Palm"
+              ]
+            }
+          ],
+          "watch": "Killing Palm needs a quarterstaff; Dexterity and Intelligence requirements increase with gem level (50 each at level 20). Take the early attribute nodes. Dart Traps starts at the first trial.",
+          "goals": [
+            "Use the default quarterstaff attack until Killing Palm is equipped.",
+            "Buy a Wrapped or Long Quarterstaff and keep it current.",
+            "Do not spend a point at level 1; the tree starts at 2."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "quarterstaff",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campaign-attack",
+          "level": 10,
+          "act": 1,
+          "band": "leveling",
+          "label": "Whirling Assault clears, Killing Palm finishes",
+          "summary": "The first nine points are attack damage, skill speed, Flow Like Water, Flow State and Essence of the Storm. Whirling Assault is the pack button and Killing Palm the rare button; both are Dexterity/Intelligence quarterstaff gems whose requirements rise with gem level, so the early +5 attribute smalls are part of the plan.",
+          "main": "Whirling Assault",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Whirling Assault",
+                "Rapid Attacks I",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Killing Palm",
+                "Rapid Attacks I"
+              ]
+            }
+          ],
+          "watch": "This is the last step before the trap engine. Keep the quarterstaff updated and do not path into the trap wheel yet: the first 25 points are the attack package that carries levels 1-21, and the trap nodes start after the first trial.",
+          "goals": [
+            "Keep the Dexterity and Intelligence requirements of Whirling Assault and Killing Palm met as the gems level.",
+            "Take the attack damage and skill speed smalls before any defence.",
+            "Run the first trial as soon as level 22 is reached."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "quarterstaff",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "attack speed",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campaign-first-trial",
+          "level": 22,
+          "act": 2,
+          "band": "leveling",
+          "label": "First trial: Dart Traps online",
+          "summary": "The first trial takes Target: The Lord's Labyrinth and Hazard Damage. Dart Traps is granted by the ascendancy, not by a gem, so the trap engine is available from here; Whirling Assault and Killing Palm stay on the bar as the verified clear until the trigger is confirmed, and the gear stays on a quarterstaff until 34.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Clear",
+              "gems": [
+                "Whirling Assault",
+                "Rapid Attacks I",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Killing Palm",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice"
+              ]
+            }
+          ],
+          "watch": "Put Dart Traps on the bar. If it requires a separate Hazard, equip a Basket Trap and Freezing Trap (level 1, 7 mana, 6-second cooldown). Keep Whirling Assault as clear until the trap tool and trigger are ready.",
+          "goals": [
+            "Clear the Trial of the Sekhemas at 22.",
+            "Take Target: The Lord's Labyrinth and Hazard Damage.",
+            "Keep Whirling Assault until Frost Bomb is acquired."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "added cold damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "intelligence",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campaign-traps",
+          "level": 34,
+          "act": 3,
+          "band": "leveling",
+          "label": "Trap cooldown, rearm and the cold utility",
+          "summary": "Add Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice. Take trap cooldown and rearm nodes, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area I",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            }
+          ],
+          "watch": "Frost Bomb applies exposure, Freezing Mark builds freeze and Elemental Weakness lowers resistance; none triggers Dart Traps. Meet 100 Intelligence for Frost Bomb and Elemental Weakness. Swap the quarterstaff for daggers only once the traps work; daggers cannot use Whirling Assault. If a separate Hazard is needed, equip a trap tool with Freezing Trap.",
+          "goals": [
+            "Equip Frost Bomb, Freezing Mark, Elemental Weakness and Herald of Ice.",
+            "Take Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
+            "Keep the two trap cooldown smalls and the rearm smalls before more attack damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "added cold damage",
+                "attack speed",
+                "dexterity"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "trap tool"
+              ],
+              "note": "Only if Dart Traps needs a separate Hazard; otherwise use daggers."
+            },
+            {
+              "slot": "body",
+              "mods": [
+                "life",
+                "energy shield",
+                "cold resistance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "act": 5,
+          "band": "maps",
+          "label": "Maps, Expert Planning and the impale/extraction wheel",
+          "summary": "Maps open with the second trial already spent on Cooldown Recovery Rate and Expert Planning. The tree adds the impale and extraction wheel; the cold utility package remains the clear and the traps are the single-target engine.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            }
+          ],
+          "watch": "The second trial at 40 is Expert Planning: +1 cooldown use and 30% cooldown recovery on non-instant skills with cooldowns. The maps tree now spends on impale and extraction; do not skip Maligaro's Workshop at 60, because the chaos area damage on extraction is the first real single-target jump. The 67-point tree assumes all Act 1-4 weapon-set rows; drop the last attack or attribute smalls if you skipped one.",
+          "goals": [
+            "Take Expert Planning and Cooldown Recovery Rate at the second trial.",
+            "Add the impale and extraction smalls before the next cold notable.",
+            "Keep Elemental Weakness on the boss and Frost Bomb under the pack."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "added physical damage",
+                "attack speed",
+                "trap levels"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "trap levels",
+                "dexterity",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maps-upgrade",
+          "level": 55,
+          "act": 5,
+          "band": "maps",
+          "label": "First maps upgrade and the exact 55 anchor",
+          "summary": "Keep the cold utility and add optional Thunderstorm for bosses. Finish the trap cooldown, rearm and extraction nodes before the third trial.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            }
+          ],
+          "watch": "Thunderstorm fills gaps while Frost Bomb recharges; it is not the main skill. Stay with the cold trap setup.",
+          "goals": [
+            "Keep the four cold buttons and add Thunderstorm only for the boss window.",
+            "Finish the trap rearm and extraction smalls.",
+            "Do not respec into Despair or Ravenous Swarm."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "added physical damage",
+                "attack speed",
+                "cold damage"
+              ]
+            },
+            {
+              "slot": "body",
+              "mods": [
+                "evasion",
+                "energy shield",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maps-trials",
+          "level": 64,
+          "act": 5,
+          "band": "maps",
+          "label": "Third-trial payoff: Maligaro's Workshop",
+          "summary": "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop. Extracted impales become spectral and deal chaos area damage, which is the trap build's single-target payoff. The level-64 step is the first legal six-point state after that trial, and the tree is close to the level-76 shell.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            }
+          ],
+          "watch": "Maligaro's Workshop is why the extraction smalls matter: every extracted impale now adds chaos area damage. Keep the impale count up with the trap hits before you extract. The third trial is gated at 60, so the level-64 step is the first legal six-point state.",
+          "goals": [
+            "Take Impale Effect and Target: Maligaro's Workshop at 60.",
+            "Keep maximum impales and extraction chance together.",
+            "Start replacing the level-40 rares with the level-60 evasion/ES set."
+          ],
+          "lookFor": [
+            {
+              "slot": "amulet",
+              "mods": [
+                "trap levels",
+                "life",
+                "cold resistance"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added physical damage",
+                "life",
+                "resistance"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "maps-shell",
+          "level": 76,
+          "act": 5,
+          "band": "maps",
+          "label": "Fourth trial, The Grand Heist and the full trap shell",
+          "summary": "Take The Grand Heist and the second Impale Effect at the fourth trial, then finish the trap cooldown, rearm, extraction and maximum-impale clusters.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm"
+              ]
+            }
+          ],
+          "watch": "The Grand Heist holds traps in stasis and pulses to detonate and rearm them. Test its activation before relying on it.",
+          "goals": [
+            "Take The Grand Heist and the second Impale Effect at 75.",
+            "Finish the cold and extraction notables before the level-90 defence.",
+            "Confirm trap activation before switching from the fallback."
+          ],
+          "lookFor": [
+            {
+              "slot": "body",
+              "mods": [
+                "evasion",
+                "energy shield",
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life",
+                "resistance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-defense",
+          "level": 90,
+          "act": 5,
+          "band": "endgame",
+          "label": "Evasion/ES, Ghost Dance and Wind Dancer",
+          "summary": "Add Ghost Dance, Wind Dancer and evasion/Energy Shield. Spend the remaining points on defence, recharge delay and physical/impale nodes.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Heightened Curse",
+                "Focused Curse"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Wind",
+              "gems": [
+                "Wind Dancer",
+                "Knockback"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            }
+          ],
+          "watch": "Herald of Ice, Ghost Dance and Wind Dancer target 90 of the 100 campaign Spirit. Check actual reservation before adding Clarity.",
+          "goals": [
+            "Add Ghost Dance and Wind Dancer only after the Spirit rewards.",
+            "Take the evasion/ES smalls and Spectral Ward; Mindful Awareness is in the level-100 finish.",
+            "Keep the cold curse setup; do not switch to Despair."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "life",
+                "energy shield",
+                "cold resistance",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "life",
+                "charm slots",
+                "resistances"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "act": 5,
+          "band": "endgame",
+          "label": "Min-max: +2 trap levels, impale and energy shield",
+          "summary": "The last ten points finish the physical/impale smalls, the evasion/ES cluster and the ES delay. The endgame amulet's +2 to Level of all Trap Skills is the single biggest upgrade; after that, trap cooldown/rearm and cold penetration.",
+          "main": "Dart Traps",
+          "gems": [
+            {
+              "slot": "Trap",
+              "gems": [
+                "Dart Traps"
+              ]
+            },
+            {
+              "slot": "Hazard",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Elemental Penetration"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark",
+                "Deep Freeze"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ice",
+                "Magnified Area II",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Heightened Curse",
+                "Focused Curse"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Wind",
+              "gems": [
+                "Wind Dancer",
+                "Knockback"
+              ]
+            },
+            {
+              "slot": "Storm",
+              "gems": [
+                "Thunderstorm",
+                "Magnified Area II",
+                "Elemental Armament II"
+              ]
+            }
+          ],
+          "watch": "Trap damage and cooldown still need in-game confirmation. Prioritize +2 trap levels, evasion/Energy Shield, life and resistances.",
+          "goals": [
+            "Buy or craft a +2 trap-level amulet before any other luxury.",
+            "Finish the ES delay and evasion/ES smalls.",
+            "Keep the cold utility and curse uptime; the traps do the damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Trap Skills",
+                "life",
+                "attributes",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "added physical damage",
+                "attack speed",
+                "critical chance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "hazard-damage",
+      "award": 1
+    },
+    {
+      "node": "target-the-lords-labyrinth",
+      "award": 1
+    },
+    {
+      "node": "cooldown-recovery-rate",
+      "award": 2
+    },
+    {
+      "node": "expert-planning",
+      "award": 2
+    },
+    {
+      "node": "impale-effect",
+      "award": 3
+    },
+    {
+      "node": "target-maligaros-workshop",
+      "award": 3
+    },
+    {
+      "node": "the-grand-heist",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Dart Traps comes from the first trial. Its exact activation remains uncertain, so keep the quarterstaff fallback until you can trigger it reliably with a Hazard. Frost Bomb applies exposure but is not a Hazard. Later passives improve cooldown, rearm and impale extraction; use Ghost Dance and Wind Dancer as Spirit allows.",
+      "facts": [
+        "The level-76 tree carries four trap cooldown, three rearm, three extraction and two maximum-impale smalls plus Clever Construction, Engineering Enigma, Specialty Sapper and Catalytic Trigger.",
+        "Dart Traps activation and damage need testing. Shrapnel and Freezing Trap require a trap tool."
+      ]
+    },
+    "leveling": {
+      "text": "Use Killing Palm from the first uncut gem and Whirling Assault at 6. Build attack speed and attributes, aiming for 100 Intelligence for Frost Bomb and Elemental Weakness. At the first trial, take Target: The Lord’s Labyrinth and Hazard Damage. Confirm Dart Traps can trigger before leaving the quarterstaff fallback. At 34 add cold utility and switch to daggers only when ready; daggers cannot use Whirling Assault. Take Expert Planning at the second trial. If skipping campaign rewards, leave the corresponding points unspent.",
+      "facts": [
+        "Frost Bomb and Elemental Weakness require 100 Intelligence; the tree carries twenty +5 attribute smalls by level 76.",
+        "The tree spends the exact level budget at 22 and 34, and at 52, 55, 64, 90 and 100; every checkpoint assumes the campaign weapon-set rows. The first trial is at 22 and the second at 40."
+      ]
+    },
+    "maps": {
+      "text": "Apply Frost Bomb, Freezing Mark and Elemental Weakness before trap damage. Keep the quarterstaff fallback if Dart Traps cannot trigger; a separate Hazard may require a trap tool. At 60, Maligaro’s Workshop adds chaos area damage to impale extraction; at 75, The Grand Heist adds its trap totem. Thunderstorm is optional. Buy evasion/Energy Shield gear, life, resistances and trap levels on the amulet. Keep weapon-set points separate.",
+      "facts": [
+        "The third trial at 60 takes Impale Effect and Target: Maligaro's Workshop; the fourth at 75 takes Impale Effect and The Grand Heist."
+      ]
+    },
+    "bossing": {
+      "text": "Apply Elemental Weakness, Frost Bomb and Freezing Mark, then maintain trap uptime. Frost Bomb is exposure, not a Hazard trigger. If Dart Traps does not trigger, use the quarterstaff fallback until the trap setup works. Prioritize Ghost Dance and Wind Dancer over a second Herald when Spirit is short. Use Thunderstorm optionally during cooldown gaps.",
+      "facts": [
+        "Rotation: Elemental Weakness, Frost Bomb, Freezing Mark, Herald of Ice; the traps are the intended damage and their Hazard detonations are the ascendancy trigger. The trigger is unconfirmed until tested.",
+        "Maligaro's Workshop is the third-trial payoff; The Grand Heist is the fourth-trial trap totem.",
+        "Spirit: Herald of Ice, Ghost Dance and Wind Dancer compete for the 100 quest Spirit; exact costs are unconfirmed."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-13",
+      "notes": [
+        "Cover art supplied by the owner and cropped to the 1400x788 guide key art."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-13",
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Wrapped Quarterstaff",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      }
+    ],
+    "campaign-attack": [
+      {
+        "slot": "Weapon 1",
+        "base": "Long Quarterstaff",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-first-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Gothic Quarterstaff",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Waxed Jacket",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "5% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 3 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-traps": [
+      {
+        "slot": "Weapon 1",
+        "base": "Crone Knife",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 9 Cold Damage",
+          "12% increased Attack Speed",
+          "+8 to Dexterity"
+        ],
+        "note": "Use a Basket Trap only if a separate Hazard is needed."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Engraved Knife",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Fire Damage",
+          "5% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Feathered Tiara",
+        "rarity": "RARE",
+        "ilvl": 21,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+15% to Cold Resistance",
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Votive Raiment",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "+20 to maximum Energy Shield",
+          "+12% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Tempered Mitts",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 15 Lightning Damage to Attacks",
+          "12% increased Critical Hit Chance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Frayed Shoes",
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+25 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "authored",
+        "mods": [
+          "+10 to Dexterity",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "MAGIC",
+        "ilvl": 16,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+20 to maximum Life"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Skinning Knife",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Physical Damage",
+          "18% increased Attack Speed",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Engraved Knife",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 12 Cold Damage",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Jade Tiara",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+60 to maximum Life",
+          "+25 to maximum Energy Shield",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Clandestine Jacket",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+80 to Evasion Rating",
+          "+30 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Embroidered Gloves",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "10% increased Attack Speed",
+          "Adds 3 to 6 Physical Damage to Attacks",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Lizardscale Boots",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+45 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 38,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "Has 2 Charm Slots",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Trap Skills",
+          "+20 to Dexterity",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "+20 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 48,
+        "budget": "authored",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+20 to maximum Life",
+          "+15 to Intelligence"
+        ]
+      }
+    ],
+    "maps-trials": [
+      {
+        "slot": "Weapon 1",
+        "base": "Obsidian Dagger",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage",
+          "20% increased Attack Speed",
+          "+12 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Mail Breaker",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Cold Damage",
+          "12% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Kamasan Tiara",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+35 to maximum Energy Shield",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Marabout Garb",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+120 to Evasion Rating",
+          "+45 to maximum Energy Shield",
+          "+85 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Burnished Gauntlets",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "12% increased Attack Speed",
+          "Adds 5 to 9 Physical Damage to Attacks",
+          "+50 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Pious Leggings",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+55 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Mail Belt",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Pearlescent Amulet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Trap Skills",
+          "+25 to Dexterity",
+          "+40 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 10 Physical Damage to Attacks",
+          "+25 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+20% to Cold Resistance",
+          "+15 to Intelligence"
+        ]
+      }
+    ],
+    "maps-shell": [
+      {
+        "slot": "Weapon 1",
+        "base": "Crone Knife",
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 18 Cold Damage",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Crone Knife",
+        "rarity": "MAGIC",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 16 Fire Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Archon Crown",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+45 to maximum Energy Shield",
+          "+25% to Cold Resistance",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Anchorite Garb",
+        "rarity": "RARE",
+        "ilvl": 59,
+        "budget": "authored",
+        "mods": [
+          "+150 to Evasion Rating",
+          "+60 to maximum Energy Shield",
+          "+90 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Buckled Wraps",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "12% increased Attack Speed",
+          "Adds 7 to 12 Physical Damage to Attacks",
+          "+55 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Pious Leggings",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "+60 to maximum Life",
+          "+20% to Lightning Resistance",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Bloodstone Amulet",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Trap Skills",
+          "+30 to Dexterity",
+          "+45 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "Adds 7 to 12 Physical Damage to Attacks",
+          "+30 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance"
+        ]
+      }
+    ],
+    "endgame-defense": [
+      {
+        "slot": "Weapon 1",
+        "base": "Ritual Dagger",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "authored",
+        "mods": [
+          "Adds 18 to 28 Physical Damage",
+          "22% increased Attack Speed",
+          "+15 to Dexterity",
+          "18% increased Critical Hit Chance"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Midnight Dirk",
+        "rarity": "RARE",
+        "ilvl": 74,
+        "budget": "authored",
+        "mods": [
+          "Adds 15 to 24 Cold Damage",
+          "14% increased Attack Speed",
+          "+12 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Twilight Tiara",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+60 to maximum Energy Shield",
+          "+30% to Cold Resistance",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Sleek Jacket",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+200 to Evasion Rating",
+          "+80 to maximum Energy Shield",
+          "+100 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Adorned Gloves",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "14% increased Attack Speed",
+          "Adds 9 to 15 Physical Damage to Attacks",
+          "+65 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Charmed Shoes",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+65 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Utility Belt",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+110 to maximum Life",
+          "Has 3 Charm Slots",
+          "+25% to Fire Resistance",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Amber Amulet",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Trap Skills",
+          "+30 to Strength",
+          "+50 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 17 Physical Damage to Attacks",
+          "+35 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Life",
+          "+30% to Cold Resistance",
+          "+20% to Lightning Resistance",
+          "+15 to Dexterity"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Honed Dagger",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 36 Physical Damage",
+          "25% increased Attack Speed",
+          "+18 to Dexterity",
+          "22% increased Critical Hit Chance"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Ritual Dagger",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Adds 20 to 32 Cold Damage",
+          "16% increased Attack Speed",
+          "+15 to Intelligence",
+          "15% increased Critical Damage Bonus"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Kamasan Tiara",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "+75 to maximum Energy Shield",
+          "+35% to Cold Resistance",
+          "+30% to Lightning Resistance",
+          "+15 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Wyrmscale Coat",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+250 to Evasion Rating",
+          "+100 to maximum Energy Shield",
+          "+110 to maximum Life",
+          "+30% to Fire Resistance",
+          "+20% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Adorned Gloves",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "16% increased Attack Speed",
+          "Adds 12 to 20 Physical Damage to Attacks",
+          "+70 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Runeforged Leatherplate Boots",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "+70 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Double Belt",
+        "rarity": "RARE",
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Trap Skills",
+          "+35 to Dexterity",
+          "+55 to maximum Life",
+          "+30% to Cold Resistance",
+          "+20% to all Elemental Resistances"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage to Attacks",
+          "+40 to maximum Life",
+          "+25% to Fire Resistance",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+30% to Cold Resistance",
+          "+25% to Lightning Resistance",
+          "+20 to Intelligence",
+          "+15% to Chaos Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-start": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "campaign-first-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-traps": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "maps-trials": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "maps-shell": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "endgame-defense": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 12,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ]
+  }
+}

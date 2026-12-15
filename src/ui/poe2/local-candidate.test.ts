@@ -81,11 +81,104 @@ describe('local PoE 2 filter candidate', () => {
     expect(minion.ok, minion.ok ? '' : JSON.stringify(minion.diagnostics)).toBe(true);
     if (!minion.ok) return;
     const minionClasses = classValues(minion.rules ?? [], 'Show');
-    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Foci']));
+    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Crest Shields']));
+    expect(minionClasses).not.toContain('Foci');
     expect(minionClasses).not.toContain('Bows');
     expect(classValues(minion.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Bows', 'Crossbows']),
     );
+  });
+
+  it('narrows the Charged Slash filter to swords instead of every melee weapon', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'charged-slash-master-of-arms',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    const shown = classValues(compiled.rules ?? [], 'Show');
+    expect(shown).toEqual(expect.arrayContaining(['One Hand Swords', 'Two Hand Swords']));
+    expect(shown).not.toContain('Two Hand Maces');
+    expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Two Hand Maces', 'Tower Shields']),
+    );
+  });
+
+  it('keeps the Orb of Storms Stormweaver filter on staves', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'orb-of-storms-stormweaver',
+        phase: 'maps',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(classValues(compiled.rules ?? [], 'Show')).toContain('Staves');
+    expect(classValues(compiled.rules ?? [], 'Show')).not.toContain('Wands');
+    expect(classValues(compiled.rules ?? [], 'Show')).not.toContain('Foci');
+    expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
+      expect.arrayContaining(['Wands', 'Foci']),
+    );
+  });
+
+  it('keeps authored focuses for the new evidence guides', () => {
+    const compile = (buildId: string, phase: 'campaign' | 'maps' | 'endgame') =>
+      compileLocalPoe2Filter({
+        state: { mode: 'build', buildId, phase, strictness: 'maps' === phase ? 'strict' : 'soft' },
+        rules: [],
+      });
+    const ravenous = compile('ravenous-swarm-infernalist', 'maps');
+    expect(ravenous.ok).toBe(true);
+    if (ravenous.ok) {
+      expect(classValues(ravenous.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Sceptres', 'Crest Shields', 'Tower Shields']),
+      );
+      expect(classValues(ravenous.rules ?? [], 'Show')).not.toContain('Wands');
+    }
+    const herald = compile('herald-of-chayula-acolyte-of-chayula', 'maps');
+    expect(herald.ok).toBe(true);
+    if (herald.ok) {
+      expect(classValues(herald.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears', 'Bucklers']),
+      );
+    }
+    const assassinCampaign = compile('assassin-shroud', 'campaign');
+    const assassinMaps = compile('assassin-shroud', 'maps');
+    expect(assassinCampaign.ok).toBe(true);
+    expect(assassinMaps.ok).toBe(true);
+    if (assassinCampaign.ok && assassinMaps.ok) {
+      expect(classValues(assassinCampaign.rules ?? [], 'Show')).toEqual(
+        expect.arrayContaining(['Daggers', 'Traps']),
+      );
+      expect(classValues(assassinMaps.rules ?? [], 'Show')).toContain('Daggers');
+      expect(classValues(assassinMaps.rules ?? [], 'Show')).not.toContain('Traps');
+      expect(
+        assassinMaps.evaluate({
+          className: 'Helmets', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 0, baseEnergyShield: 80,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({
+          className: 'Body Armours', rarity: 'Rare', itemLevel: 80,
+          baseArmour: 0, baseEvasion: 400, baseEnergyShield: 0,
+        }),
+      ).toMatchObject({ action: 'Show' });
+      expect(
+        assassinMaps.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 80 }),
+      ).toMatchObject({ action: 'Hide' });
+      expect(
+        assassinCampaign.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 20 }),
+      ).toMatchObject({ action: 'Show' });
+    }
   });
 
   it('hides off-focus weapons in the bow build filter', () => {
@@ -197,7 +290,14 @@ describe('local PoE 2 filter candidate', () => {
     if (!compiled.ok) throw new Error(JSON.stringify(compiled.diagnostics));
     expect(compiled.artifact.fileName).toBe('exilefoundry2-from-scratch-campaign-soft.filter');
     expect(compiled.artifact.text).toContain('# Game: poe2\n# Build-specific loot filter - local candidate\n');
-    expect(compiled.artifact.text).not.toContain('Hide');
+    // The from-scratch matrix has one Hide: the Gold-only stack fallback.
+    expect(compiled.presetRules?.filter((rule) => rule.action === 'Hide')).toEqual([
+      {
+        action: 'Hide',
+        conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+        styles: [],
+      },
+    ]);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
     expect(compiled.rules?.[0]?.conditions[0]).toMatchObject({
       condition: 'BaseType',

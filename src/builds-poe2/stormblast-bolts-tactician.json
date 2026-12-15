@@ -9,52 +9,48 @@
   "ascendancyId": "tactician",
   "family": "hybrid",
   "mainSkill": "Stormblast Bolts",
-  "summary": "A crossbow Mercenary that shoots one kind of bolt to clear and stacks another in the boss. Galvanic Rounds chains lightning through the pack, Stormblast Bolts plants five bolts for the single-target burst, and Right Where We Want Them pins whatever survives. A Solid Plan pays for the persistent stack — Herald of Thunder, Eternal Rage, Berserk and Mirage Archer — that turns two buttons into a damage engine.",
+  "summary": "Clear packs with chaining Galvanic Rounds, then plant and detonate Stormblast Bolts for bosses. Tactician reduces buff reservation and uses projectile pin to control enemies.",
   "pros": [
     {
-      "text": "Two buttons: Galvanic Rounds for packs, Stormblast Bolts for bosses",
+      "text": "Separate clear and boss skills",
       "weight": 3
     },
     {
-      "text": "Right Where We Want Them pins a boss out of the fight",
+      "text": "Projectile pin controls enemies",
       "weight": 3
     },
     {
-      "text": "A Solid Plan halves the reservation of every persistent buff",
+      "text": "Halved persistent buff reservation",
       "weight": 3
     },
     {
-      "text": "One crossbow and one armour/evasion set carry campaign and maps",
+      "text": "One crossbow through campaign and maps",
       "weight": 2
     },
     {
-      "text": "Trinity, Eternal Rage and Berserk stack on the same hit",
-      "weight": 2
-    },
-    {
-      "text": "Mirage Archer turns a dodge roll into a free detonation",
+      "text": "Mirage Archer detonates bolts",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Defence is crowd control and evasion; a stun or a bad angle kills you",
+      "text": "Crowd control does not stop ground damage",
       "weight": 3
     },
     {
-      "text": "Every reload is a window you have to plan around",
+      "text": "Reload windows need planning",
       "weight": 2
     },
     {
-      "text": "The single-target skill only arrives at level 41 in 1.0",
+      "text": "Stormblast Bolts unlocks at level 41",
       "weight": 2
     },
     {
-      "text": "The full persistent stack needs A Solid Plan and Spirit gear",
+      "text": "Full buff stack needs Spirit gear",
       "weight": 2
     },
     {
-      "text": "A pinned enemy still hits hard if you stand in front of it",
+      "text": "Avoid standing beside pinned enemies",
       "weight": 2
     }
   ],
@@ -734,7 +730,7 @@
           "band": "leveling",
           "label": "Permafrost Bolts and a detonator",
           "main": "Permafrost Bolts",
-          "summary": "The first act is not the Stormblast Bolts build yet. A Mercenary starts with a crossbow and no Spirit, so the opener is the freeze plan both 1.0 references level with: Permafrost Bolts locks a pack in place, Fragmentation Rounds shatters the frozen ones, and Explosive Grenade covers the rare that will not freeze. Galvanic Rounds arrives at level 14 and Stormblast Bolts at 41, so nothing bought here is thrown away later.",
+          "summary": "Start with Permafrost Bolts, Fragmentation Rounds and Explosive Grenade. Freeze packs before shattering; use grenades against resistant rares. Galvanic Rounds arrives at 14 and Stormblast Bolts at 41.",
           "gems": [
             {
               "slot": "Freeze",
@@ -756,8 +752,7 @@
               ]
             }
           ],
-          "watch": "Fragmentation Rounds only pays on a frozen target, so do not open with it: freeze first, then shatter. Permafrost Bolts has no entry in the pinned RePoE 0.5.5.10 extract, so its cost, freeze buildup and reload are UNKNOWN here. If it does not drop early, level on Fragmentation Rounds and Explosive Grenade and take the first freeze skill the campaign gives you; the step still ends on the same tree.",
-          "reason": "Authored from the campaign half of the Maxroll 1.0 Tactician guide, which levels on Permafrost Bolts into Fragmentation Rounds, and the PoExile 1.0 skill notes. Neither skill has a pinned gem entry, so their behaviour is UNKNOWN, not measured.",
+          "watch": "Freeze before shattering. If Permafrost Bolts is unavailable, use Fragmentation Rounds and Explosive Grenade until another freeze skill becomes available.",
           "goals": [
             "Buy Permafrost Bolts, Fragmentation Rounds and Explosive Grenade before the first pack.",
             "Use the first five points on the projectile-damage and attack-speed small passives at the Mercenary start.",
@@ -790,7 +785,8 @@
           "trigger": {
             "from": 1,
             "skill": "Permafrost Bolts"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-freeze",
@@ -827,8 +823,7 @@
               ]
             }
           ],
-          "watch": "Mirage Archer is a Spirit gem, so the step starts when the Act 1 Spirit reward drops, not at the level. Do not socket Fragmentation Rounds into the clone: it fires one attack and a detonator wants a frozen target it cannot guarantee. The 1.0 Spirit costs are UNKNOWN at the pin, so if the gem will not switch on, keep Explosive Grenade on your own bar and the step loses only convenience.",
-          "reason": "Authored from the Maxroll 1.0 rotation, which uses a dodge-roll Mirage Archer to detonate the bolt field, and the pinned gem tags for Mirage Archer (Spirit, persistent, trigger). The Spirit reward is campaign advice, not a measured checkpoint.",
+          "watch": "Activate Mirage Archer after the Act 1 Spirit reward. Socket Explosive Grenade, not Fragmentation Rounds, into the clone. If Spirit is short, keep the grenade on your own bar.",
           "goals": [
             "Bank the Act 1 Spirit reward for Mirage Archer and enable it in the skills panel.",
             "Take Remorseless with the fifth point, then start the crossbow path to Specialised Shots.",
@@ -863,7 +858,8 @@
           "trigger": {
             "from": 1,
             "skill": "Mirage Archer"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-rounds",
@@ -908,8 +904,7 @@
               ]
             }
           ],
-          "watch": "Galvanic Rounds is a 1.0 skill with no pinned gem entry: its level requirement (14 in both 1.0 references), cost, damage and beam count are UNKNOWN in the repo extract, and the beams are reported to chain up to two more enemies. If the uncut gem does not appear, Galvanic Shards is the fallback clear skill and Permafrost Bolts remains the fallback lockdown. Do not drop the freeze link to fit it.",
-          "reason": "Authored from the Maxroll 1.0 guide, which names Galvanic Rounds as the new gatling clear skill, and PoExile, which lists it from level 14 with beams that leap twice. The numbers are the sources' 1.0 claims and are UNKNOWN in the pinned 0.5.5.10 data.",
+          "watch": "Galvanic Rounds is available from 14. If unavailable, keep Galvanic Shards for clear and Permafrost Bolts for freeze.",
           "goals": [
             "Take Specialised Shots and Heavy Ammunition on the crossbow path.",
             "Keep the clear link at three gems until the first Lesser Jeweller's Orb.",
@@ -944,7 +939,8 @@
           "trigger": {
             "from": 6,
             "skill": "Galvanic Rounds"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-mark",
@@ -991,8 +987,7 @@
               ]
             }
           ],
-          "watch": "Supporting Fire comes from the node, not a socket: it reserves nothing and needs no gem. Do not start the persistent stack yet. Herald, Eternal Rage and Berserk all reserve Spirit and until A Solid Plan lands at the second trial that reservation is the whole pool. The 1.0 node text is pinned; Supporting Fire's numbers are UNKNOWN.",
-          "reason": "Authored from the 1.0.0 Tactician node data for Unleash Hell! and from PoExile's ascendancy discussion, which prefers A Solid Plan first. The order here is the owner-specified one and is explained rather than copied.",
+          "watch": "Supporting Fire comes from the ascendancy and needs no gem or reservation. Wait for A Solid Plan before adding more persistent buffs.",
           "goals": [
             "Run the first trial for Unleash Hell! and put Supporting Fire on the bar next to Galvanic Rounds.",
             "Take Careful Aim, then start the shock cluster: Spreading Shocks and Thunderstruck.",
@@ -1027,7 +1022,8 @@
           "trigger": {
             "from": 14,
             "skill": "Supporting Fire"
-          }
+          },
+          "act": 2
         },
         {
           "id": "campaign-herald",
@@ -1074,8 +1070,7 @@
               ]
             }
           ],
-          "watch": "Herald of Thunder reserves Spirit that A Solid Plan will halve at the second trial. If the pool is short, leave the Herald disabled until level 40 rather than dropping the Mirage Archer: the clone is what detonates the bolt field. The 1.0 ammo-swap change is from the patch notes, not the pinned extract, and Herald's reservation is UNKNOWN at the pin.",
-          "reason": "Authored from the PoExile 1.0 notes on ammo skills and from the pinned Herald of Thunder entry (persistent, lightning, herald); the reload cluster is read from the 1.0.0 tree. Nothing here is measured.",
+          "watch": "If Spirit is short, disable Herald of Thunder until A Solid Plan at 40. Keep Mirage Archer to detonate the bolt field.",
           "goals": [
             "Take Spreading Shocks, Thunderstruck and Rapid Reload in that order.",
             "Add Cold Penetration to the freeze link so a frozen rare still dies to Fragmentation Rounds.",
@@ -1110,7 +1105,8 @@
           "trigger": {
             "from": 22,
             "skill": "Herald of Thunder"
-          }
+          },
+          "act": 2
         },
         {
           "id": "campaign-stormblast",
@@ -1118,7 +1114,8 @@
           "band": "leveling",
           "label": "Stormblast Bolts and A Solid Plan",
           "main": "Stormblast Bolts",
-          "summary": "Stormblast Bolts is the single-target skill and in 1.0 it is a Tier 11 gem, so the uncut gem opens at level 41; the 1.0 note moves it up from Tier 9 and PoExile lists the level 41 gate, while the committed 0.5.5.10 extract has no entry for the gem at all. Load five bolts into the ground around the boss and let Galvanic Rounds' beams or a Mirage Archer grenade set them off: 1.0 lets an arcing shot detonate them and adds 30% more damage when a detonator does it. The second trial at 40 buys A Solid Plan, which halves the reservation of every persistent buff.",
+          "summary": "Stormblast Bolts unlocks at level 41 from a Tier 11 gem. Plant five bolts around the boss, then detonate with Galvanic Rounds beams or a Mirage Archer grenade for 30% more damage. Take A Solid Plan at the second trial for 50% less persistent reservation.",
+          "switchWhen": "At Lv 41, when a Tier 11 Uncut Skill Gem opens Stormblast Bolts; if yours opens later, run the step there and keep Galvanic Rounds on the boss.",
           "gems": [
             {
               "slot": "Boss",
@@ -1165,8 +1162,7 @@
               ]
             }
           ],
-          "watch": "Order matters: bolts first, detonator second, and do not stand in the blast while the boss can still act. If your uncut gem will not open at 41, run this step at whatever level it does and keep Galvanic Rounds on the boss meanwhile; the passive checkpoint stays at level 41. Trinity has no pinned entry in the committed extract, so its resonance values are UNKNOWN and the gem level breakpoint the reference mentions cannot be confirmed here.",
-          "reason": "Authored from the Maxroll 1.0 guide for the bolt-then-detonate rotation and the 1.0 Stormblast Bolts patch note (267-632% attack damage, +30% when detonated, Tier 11), plus PoExile for the level 41 gate. Trinity is absent from the pinned extract.",
+          "watch": "Plant bolts first and detonate second. Move out while the boss can still act. If the Tier 11 gem is unavailable, continue Galvanic Rounds. Check Trinity resonance in game.",
           "goals": [
             "Run the second trial for A Solid Plan before spending the level 41 passive point.",
             "Take Flash Storm, then rebuild the boss link around Stormblast Bolts and Trinity.",
@@ -1194,7 +1190,8 @@
           "trigger": {
             "from": 31,
             "skill": "Stormblast Bolts"
-          }
+          },
+          "act": 3
         },
         {
           "id": "campaign-ammo",
@@ -1252,8 +1249,7 @@
               ]
             }
           ],
-          "watch": "Do not level Trinity past the attributes you have; its requirement is UNKNOWN at the pin and the reference's gem level 23 breakpoint cannot be checked against the committed data. Keep 75% fire, cold and lightning resistance before any damage roll: the defence here is evasion and pin, not a large life pool.",
-          "reason": "Authored from the Maxroll 1.0 support priorities and the PoExile note that the build alternates two ammo skills. The links are authored; no damage number is claimed.",
+          "watch": "Level Trinity only while meeting attributes. Cap elemental resistances at 75% before adding damage; defence still depends on evasion and pin.",
           "goals": [
             "Take Doomsayer for Herald damage and area, then Blur, Catlike Agility and Backup Plan on the way out of the campaign.",
             "Finish the campaign with both rings carrying added lightning damage to attacks.",
@@ -1290,7 +1286,8 @@
           "trigger": {
             "from": 41,
             "slot": "weapon"
-          }
+          },
+          "act": 3
         }
       ]
     },
@@ -1361,8 +1358,7 @@
               ]
             }
           ],
-          "watch": "Berserk without Eternal Rage is a buff you cannot pay for, so take the two together rather than one at a time. Spirit is the real limiter: if the Herald and the rage pair will not all fit, drop the Herald first, because the rage pair is the larger multiplier. Eternal Rage's gem level and Berserk's rage cost are UNKNOWN at the pin, and the 1.0 reservation values are not in the extract.",
-          "reason": "Authored from the Maxroll 1.0 summary, which names Trinity, Eternal Rage and Berserk as the damage stack and A Solid Plan as the way to pay for it, and the 1.0.0 ascendancy node data for Suppressing Fire. No Spirit total is claimed.",
+          "watch": "Activate Berserk and Eternal Rage together. If Spirit is short, drop Herald first; verify Rage and reservation costs when adding the pair.",
           "goals": [
             "Run the third trial for Suppressing Fire before adding the rage pair.",
             "Buy a crossbow with projectile levels, attack speed and reload speed before any other slot.",
@@ -1400,7 +1396,8 @@
           "trigger": {
             "from": 50,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         },
         {
           "id": "maps-atlas",
@@ -1408,7 +1405,7 @@
           "band": "maps",
           "label": "Fourth trial and Right Where We Want Them",
           "main": "Stormblast Bolts",
-          "summary": "The fourth trial at 75 finishes the ascendancy with Right Where We Want Them: projectile damage now builds pin, and a pinned enemy cannot perform actions. That is the defensive layer the whole guide has been promising, because a boss that is pinned is a boss that is not casting. The tree adds the last lightning package on the way to Storm Swell: Electrifying Nature, Innate Rune's flat lightning to attacks and the ailment magnitude nodes between them.",
+          "summary": "Take Right Where We Want Them: projectile damage builds pin, preventing affected enemies from acting. Finish lightning damage and ailment magnitude through Electrifying Nature, Innate Rune and Storm Swell.",
           "gems": [
             {
               "slot": "Boss",
@@ -1467,8 +1464,7 @@
               ]
             }
           ],
-          "watch": "Pin is not a stun: it does not stop ground effects or on-death explosions, so keep moving after it lands. The node says projectile damage builds pin, which means the clear skill pins too; expect packs to stop in place rather than scatter. The 1.0 node text is pinned, but the buildup numbers and the duration are not measured anywhere in this guide.",
-          "reason": "Authored from the 1.0.0 Tactician node data for Right Where We Want Them and the pinned 1.0.0 tree for the lightning cluster. The claim that pin is not a stun is read from the node text, not measured.",
+          "watch": "Pin stops enemies acting, not ground effects or on-death explosions. Keep moving and check immobilisation against each boss.",
           "goals": [
             "Run the fourth trial for Right Where We Want Them and spend the last two points there.",
             "Take Electrifying Nature and Innate Rune before the elemental penetration nodes.",
@@ -1505,7 +1501,8 @@
           "trigger": {
             "from": 62,
             "slot": "amulet"
-          }
+          },
+          "act": 5
         }
       ]
     },
@@ -1577,8 +1574,7 @@
               ]
             }
           ],
-          "watch": "Trinity wants an even spread of added damage types, so do not stack a single gain-damage-as roll: the reference is explicit that uneven gain is a damage loss. Evasion does nothing against ground effects and is only half a defence against spells, and the pin does nothing to a target immune to immobilisation. Those two holes are why the charms and resistances come before a third damage suffix.",
-          "reason": "Authored from the Maxroll 1.0 gear and Trinity advice and the pinned 1.0.0 tree for Wild Storm and the armour and evasion notables. The even-spread rule is the source's claim, not a measurement.",
+          "watch": "Keep elemental damage balanced for Trinity. Evasion and pin cannot save you from ground effects or immobilisation-immune enemies; prioritize charms and resistances.",
           "goals": [
             "Take Wild Storm, then Sling Shots and Storm Swell with the last points.",
             "Hold 75% to all three elemental resistances with the full persistent stack running.",
@@ -1615,7 +1611,8 @@
           "trigger": {
             "from": 75,
             "slot": "body"
-          }
+          },
+          "act": 5
         },
         {
           "id": "endgame-minmax",
@@ -1683,8 +1680,7 @@
               ]
             }
           ],
-          "watch": "The last seven points buy Unbound Forces and the ailment magnitude around it, not a new mechanic. If the Spirit pool still cannot hold the whole persistent stack with A Solid Plan, drop Mirage Archer before Eternal Rage: the rage pair is the multiplier and the clone is convenience. Do not chase the reference's corrupted level-23 Trinity through a Vaal Orb unless you can afford to lose the gem; that route is 1.0 advice with no pinned data behind it.",
-          "reason": "Authored level-100 target from the Maxroll 1.0 endgame gear list and the pinned 1.0.0 tree. The Genesis and corrupted-gem routes the source describes are 1.0 content whose values are UNKNOWN in the pinned extract and are not measured here.",
+          "watch": "Finish Unbound Forces and ailment magnitude. If Spirit is short, drop Mirage Archer before the rage pair. Only corrupt Trinity if you can afford to lose it.",
           "goals": [
             "Push Stormblast Bolts, Galvanic Rounds and Trinity to 20% quality before buying another damage suffix.",
             "Recraft the amulet for projectile levels, Spirit and life, then the rings for flat lightning and accuracy.",
@@ -1721,7 +1717,8 @@
           "trigger": {
             "from": 85,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         }
       ]
     }
@@ -1744,37 +1741,17 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXd122ziSvvdTYHXObHrO0jL_RTlx5iTpdCZnknRO7N5czoFISMKaBNgAaMVzNQ-xT7hPsqcAkCL1Y0uylU7SvElskgIKVfVV1VeAxWd_-1Lk6IYISTm7GHhDd4AIS3lG2exi8NvVL6fJ4G_PT559xGr-6_RlRXO44z8_QeiZ_g3dULJ4zzNyMbj69Pr1AKU5lvIDLsjF4D0RKWFY3A5QOscCp4qId-SG5C8qxc1npjiXZIAUFjOi_rsWw_2nN0AFpuySp9dEvRG8Ki8G3gBhmRKWvVpOcYVTRVOK2QDlMPLFIPYHZ1q8t4oUEsH9GwI_XxJ1MUgGz0-e2d8QzfSgiqqcXAze3SAP_d-__xd9JKLAU8GlQi95riTCLEMYZURxhhUXA1RJcklSzrLPBJec6ZHNSs5Whvfbw8d6-PdU4BlBL0Q6JwKpueALidScHDZB0JE_1DO8wfkNZjRFn3jFMokUviYS8RsiUJoTvNf4YXt839fj_0KFVEgJinMHXVZlyYWibAbXiVVWgcX1PtNE7WkCY4e_E4HzDPEpuppXLCNCjw2aEiTnOENpXklF9lpO3J4nNPNcKi6KSY479n6BLnlOM_QxB9_afYJRe4LI1RO842wm51w56CMFSFgdTSmjck4ylOKixHTGUE7ZXlpLOt5ljHM1pyKrjaOVBd5WYmrUJwjO0WxPJxi35xlFxgl4JdTcTKRH_kRnc4U-z4kg6DNBnzFT6GpOin0m8tz2TImZ6TOEGW0kB10Jyqi6bSA5JUzSG4LknOT5XjN1ge9aS0EM0b8VlJ0W-Ms9QyL07EzHGf3j5TXN8zrk6F-WMaf-9eCg89wMgXI8gTD3iyDkX8REyRfLCV_hPJV6gpUb-hpheJKT7GKgREUGz5-9IQVKecWUvnuDBcVMvc0uBktptDADxHBBLkuStm8he88GXm-Afq9wTtXtxcAdIAmzbhjrRVHwjzm-Bdwaed7kfIJzz0qFZqSAj70nCmdYYaPfszfwj17JG1Ksiddd2NkdK3uHJcSqX-DDNnS1V_czISWqdXvPwuzH2yM-dGEbpVtbnHl8xSF-Np5yNJf4ReBZQZjCinJmEktbcZ3bqL5_jwY3jPkY7rFR1N20-AkLIo-lwtdfypxDuHojCMMZaeuvuYeam_cob3W0h2ptXbqtKjuro9lqYDus3PnmQ1vch7Y-tG0Obdtcow9tO4S2bcr7A0NbR2UmdvU6OzQdHEROv_ls4IV9OujTwZZKd5tv9Plgl1J3m_b6hPB9KW1rRnhIO_GbTwy-2yeGPjFsTgxbfePbSwzvde_-OCq8ZLQkQpoplqozl59IZG7cp7PWKA_VU0eg7zcJbFXVt5gEHrTZ02eBPgv0WeD4WcAA8lhKNKP_OrVgbytwLRLcr72V0R6qtTXh-rzwVfLCYZvzK1Z4yeXRWO1SmLV0sCrnDkVMd7DHgPuafLung_dVrigcUrDR9mrB28trbqO3b3fNB81nzLL0iIeubKN4u8HymA5hjyO0NdVcus_-9sGH2ryZbzdt9PVSXy_19VJfL_X10vdfLz38rGFfO_W1032r-wWLV7yY4C2rqx1uj8U1Iz7C4jZK1xeGfWHYF4YPLQz7fYC-4usrvm-q4nvQH3z0xV5f7P0Zir3tpsMzRqeUZC8EwVvMVz-C4Jl9bNge-zHsuE3Wvrbta9u-tn1obfvpmHWIIoLh3EzRKkHMZWSu31t9LAd5cOHRluePV89LIiTplv3Npfu0Yh98qEaa-fpCvy_0v53DxT3f3pkIPewv0nsm1DOhngn1TKhnQj0T6plQz4R6JtQzoZ4J9Uzoe2RCD_zKrJ4K9VSop0I9FfrzUaF3PL3O-IL1ZOhPSYb6gNBzv5779dyv53499_tuud-OX2Lck7ye5PUk789R0_Ukryd5PcnrA0JP8v549fQkryd5PcnrSd6eJA_eKqN_M6-VuRKE1C-V0UsxL5QpSXrAq6uUIKR5z5b3T9e-sOutOVNpfmYmitprrXduvc2seeCb-G5fT6ckVfJiMECMZwR-OFsXbPeXXh1VtPHI8QI38Rwv9KPQCcPYjZxoPBqNNwm984u0ji3zaBR6juf64cjx3LE7djwv8ePOUrwwdn3Hi8Nk7HijkR87fhKMXMdPIk__G8VOELhR4IR-ELlO6EeuaxUQjuNo5ERh6I2MMpxonCSeE43HXuTErjf2nNgLg8SJg8iPN6lq33eCHV1jse944yRxwiQMD9RfPEp21WIQRrUukyiGWZMgqPXqjsZRrd3E9YJddOzEYRD5mzS992vRjqrq0BmPnGA8joyioyjeqO1olNQ69wPPu0_znj8KHd8bRdE9VgjG_ji51xZxEG23SBy7iRPF41Gyj3WCKImcOPS88XZL7f5iueObqMHDAbbyg2C0yWKRG4babmFjPc9LrA29ZOwHXUv6XpLU9hwl0XiDVf2xF_u1bZN4HDpBknhhY2df2_kga3tBEDtRMI5XLZ94e9nfB2n38ILD3v739UEb-8mDvOFuP3CTwGu8wU_cO3zCjdyNnpGEQe0Z0TgZOUHsjdwDvCR0vR19JYmC-zxm5I3de_0m8Pzt3hMkSXKfD-39UsevGFD8URgd4kzeKOy6lJ-M3dqxAj_cHGy8OOm6WjzyoxWHS-JwN7eLArgeh4HfuGAwChx_BE5znztCoFpxStfrumYc--NNDurFYeyEPsh8j7OGcTR2wnAEz0fjeOyEceT7G504HrmNK4dJtMmhvbHvOVEQJeMV5_YD_4928f3fJ_o1fTx0O47uh4d5ux8FO_q8D1OHfjyq_T-MDRaipMZCFI88x4tGo-heXITxAejwYy92_GAcuA1S_LHX4CUaJwejJvJGNXbcGBK-m7iJE_gjQJBFUzyO98KU640ORlaQBPvgKxnDlXtQFgKzvBtrYRIk9yEu8cfRdty5kRs16Avi0Y4Y9AOLRCeOXHcj993_rbtfAY--vwbFDSgcJQC_rwTFPUDouytQHHmjvQAZRRthGUVx9Cjg3AZLD8D29cHZhuWBgHQjf39YRuMgeCAswyQ4JjjveFH1VyAOQbyCRH8cNXB04x6TB2HS9bcjM0ngye34TIL9UToK3PAHwGoAKP12EBtGYbDELbTwoW-vf3rF2ZTObAvf_KJfDO8N4HbzwPLt8OYyQs_esrJSiFXFhIiLQeybDY2LAWGkuNUxwEzWelgqQdnsYvCBM9J5_K3UR0Ps88_OmkmNtOZX_fMHroh8vta9uoIFpBQzHYFSzn6viOBCnvLp6UJgkupnb9yhHw3dk5OrOZWISoSRN3TRq-Zx6Fx-bh5_Dy0RhsUt4kwz22aW4Wr73TBfWaUpkZILpDi6nPP0elJB67l-Rjfm5Tma8zxDVDlogfNrp-mRTgguJErnmDK9DVHN5vp6idPr4XrHjppdigmXEk0qpTg7R2UOVGQKBdAEHnKQJAoeKxCfTtGCqjnCeiLEBcIrex8zs1Pm3MlxUEmZRIs5ViBBTqZqiK4WXGtSkCkRhKVEImn67EYvUIud6x_f4y-C5_n6apYWnNyiV6Vi6A0WExAOKzRXqpTnZ2eF-fRwNjsrOfHPJhXNs9NZRTMiz2Qz5Kle-6lqhvxpi4kdaE9kyHf9-NTzTz3vr3rpH_nrLzQnTyRKeVFUur6kGcGoBHnegWIYbCBMBS8QZwSY4WwG3e6lqCUnMMYw5YURU57BEPIsrz9-Ch8_5Yyc1h__yRu66yI5aDGn6Ry0Tb6UOU0paBUrxPiEZ7dojiXY_ZYYL0p5MaHMfGU9ZdostwRs1NK-1pgGoKwLaAe1T0ZoNdj9eYTtdhgu4I5UOL1eaxfXDwmCpUULbCxSqQhTaFJNpxJNqXpa6xblVCq5toulNZqbAiLUk6w5SuuR0DPLgjWuPZfOMZsR9JMfj07jwP8LwkpLbpeBFeyPmoEkGp_6roMC9y-o4IKgxZywevuPZA66okQg8A4q0e8VVyQzYsAyX3Gm1_hbmWGlZRm6iEGY6rgDVnM-1S7ha59gZCHP4iQwK4ACqQY0n07Ba3M7FPkCOHK0tKAQqkiBpjiFnr0g6BP5yF8jdxgNo6HnOmsahY80HEkQ9NuHf3z49fMHkE0biTIDd3JDxK0N52hCcr7QAbJScy5IBtHCLNxBDB5FBcGyEiQbnpzoYE_ZzPxgggyMPdUnsHRMQhOu5u3wUEnioAlJcSWJCWOAkScS8QUzO91meTMwwPn6qtRW_8BK-8XadnPO02uI-BBNARhljlPioE3veEByjpUiQtpl8H8RBjiXRlVrhxtQCvuuFgAgtYbnAg4VMK6sHoboY2V0PtX7kZclFVQhQRZYZIgyxVeisdbj-lySp9cEPBBEKQXEOKvCjGczcqoBbn0XlsRZvQJYOWQEboIyLpaBC0ydQ-C5RRjN8YQqgwGTYHJIKSTPEPkCqB2iF6D-dV9b3YPWIkqFhQKV8vRaB00uaoc0vj9dbs-C8XwfTapbiX5jOcFyjv5O8vw_rOdLrcvVPdynZj0k5dADUCh0zQjt-NQKojp1FVpU-Jzds4QJcqz0CYBOD3s65SKDgxFDdIWvIcJBVMPai7XoDkoFl3LCF02I1KI4KKdTsAwVWRflEC5rYOE856m11I2dvaSMkUyHNfjI8OTkPS7liR5i2W2HpcYujAf6EETKzqa21gnoHjKeDc05REVwGSLOjX91Y3jtAkYmAHs7KTjLjMCyDXu9U6oQZUvnsh5ecp7X6aHj4VahXX0rPiNqTsQyOtSTgry8Ut08pYs4SC_ollcoxQwAV-JbcDOD1kzwsm1ogZU554HZytTU6EnLS7XHCps3p50GsIK-cMqLMifKOpGhq5ilt0at24qn2g1VJZhEpeD_Q1IF6dB6jg4DJWUWObyUtTNAnUwhp6Tg9-cmxND6oErd9dLHgRwddXA9ponpQ_QGEKn11firlrUlhcmGTp0qZUlsnLHb9_qCg7AoeCVs2sDA6tEEyzo8TnOsUFPlQClshpMQikweoGwmh01aWmCmN6AhBzEkS10A8SnCWUayehXqtiQmeOEbTqHXB-6eE40aSf9FMjTDlJ2ax0-xRLpSrJ0w5RKq4XpKQSRngOG7yh4AUp5vyJhgjxKrdP4UKSIVIjidg7S0LrowmFkRVOASTcgUSgolKn0qGFE1PDkBugMZ86ou4AW3GQhqao4zpyk_HJOjBZkKIudDjVS1nvYqpmhu08sN0RUwSnNawoAWlDMBYRph8x9cUVjMiNLkZVnv1CxhNbrfwxo6wMJ1OG7JmWKpnuqghrNMLosta2Cdb1rnwYC5yIa6rLKkDq2Z3BrWRNlsiD6D9O1A1cZ-xbRPdooi1faGZX5updCaaWkyt6As44tdOFLDziBq8anOX4x8URrDnA3RP-CceufwH6rKxtQdz3widaByLBpPDdEDnZE6a-ipCn5Dmgm72XuIXrBbNdfrn8AT5AtOlVW_0wbKRpxsdAd9yhGcQtkyvGL094roIlV2CJ-hHKbq_-k1m_I8A0l-xgvmoI-YQvvviUSXRNxgphwoq6FdoKMdesWLArNM1993wHGILnklUgIU-8GMsUVBnbvaBJsI24NIoGVIetItBPVeVoF-eiMo0xrWYf8NUD1nI1f56_Dk5FKREnGREXFyinY-sWm3_2vAgDNRqXMPGGYtQmkFGC76otVbsfWhDTpNaoK5GLde2RStvCTMlKsbCcZKDyJv-Mj5t8gH1kiNEPTG0Ma7KbCmOFonjBtAT6BZpJAORFo5AngUXuBbU9QOjV13PfC6YlkbGoCBzjhUPHtSFS2qIZiao-jUjHKC9WpRmuseCugo5xO4UqcUXQ61dG46YW-bwqfDYUzotieXjLNV0kgL2QISxaom63KsZgN22HROcAmJXfsEDABsxiRRRQvKZg7UMtgQVSN5BooB6zJdM0H3AzYqYOqqtOrf8ejuxoesaODhd7cZW0cubSuG1tiDTpGeYWMLUlcxOl1IoscxIV6vTqdXKOC09jWXq3uACs2pWtLKJmM0OQQUImuYa0HAY3MObmtrIzClruZOTUWiz5s1bHNjHNqMU4WbZu0EC801V0CI82vZ6a7qesIaaL8DwysouZvB1q42E7raXRsV9K3JLfmihPWsYdMtg7i3mWm0CdxTY2wdD41TdUm0kbPddTEymxJxKjjTZQMwKR13VmTUNXQ7KOuy0UzU5ZGqzcjNHAsdm1b6gqaXaF1DcVToMDtcqYl0zFmxKljUOAKUPaQ24J7nkLc9DPXpksFAHQJrbKotyQti4i4DuIK-qO1wQLBrOg3LYlLRwizeANyWvCmHBqzuJC6H5F16WifEVgdBq5fW6Y3K9sIgQsLQEzKnUKDikmbok753vilCTinoUS04wkXBbefNxAMdahQvSzgIOsdiBtJp36gnA0PIBVWpyUFELYjpGRXWHLseNt78VB3kO5HBhFzdDjLNbaoMqbU9WshSTTCqWFqZvGUA1GTW0HvahFPo1dq6mSpUlcYgerhxezvAFq_wsXoQ3Z7UBs9J3XwvqILuXN2RNXhOlQ6-jCPClLhtApNu6iqgmUP0Tqu02bpZJr913qZLfd2xImo1UzyxDOkOptYmT-daBzkxDByLVHs8_DV9wwf1ozrs7cTbdCaktnPSiQH39ObmOL8htTdLIAKmLTa1tcPKhoL1sUOOMrfOKURu7WeWpNrH0jlJr0tOmRqi1hcMdIMRmEGPp93EzPu2vmugDrcNnrpBDZIyBL9lXBuiD7yOKrr5XrFcRxRd1q2EFS3Zua1WbEuvrqj0xXodOkno4rgD8Fb53FjOWe2HrnXsmg7hsl62SCtwCemXlLa_WZUzsd4UEERHnboa3e8AcZNu13ug2qVWu6AOCmtXpUXBJzSn0niUFgKYthW-NNmv2M7nc6zLC86ZzSVQP0ldxEC-Mq4U-6a9vDXRTYiJ-Mue8nm3_TQDdoOhqSg6_VZZ6ooMci5Mvt65BejoZtsKdpYG3aTaTfbNdRsXK8RZSgyGtfJNx1JrqfEtk4R1nMK2vdymb9vahNb8-x6uXZZb691YC_P9mrHnGxqwjC-Me8jl1hhu92BvmyYzEVMuCtvMgXbm9o6svraY85zYPggkgwkky1LwgkrNKOq6DJu4Ujd47dym0d2-AUKk5qsG2sUBxOgmnC2LmLowsE4BzBDYA-RcdLnQ-_Ovc5IqQae38PwHrCrA0Fumc8CnikEPantvt_YnTHMoy1EB3wygKthmhmNam6qDfU9zrjy9WqbBZ1KgNVjaIrpubXUiZ0PurAquoQln532iqQEhpyQnehVLNjMHvq-aTQjFK1P1aFVTdi2NDQQ8ZFtvdTjUy0jJOXqZWzi8wiqn1wS9mFH4815dDliIOOglTq-r0uAabmyA0XKTxCgKUkBh0zqUE0wuoP9gAryDKJiC2D2FCjrUUtkeuw5MRnum8LQ40E0zy1q3netrAKnLoVO4Y4u0Dj1f8FNzPKWVqSxDULysG6MCduvPEUb_5bdh2d2quG9foi43mk_ZzrdZ2oLgkjOtprr-MjlxgUtn1bU7exXO-iaJSemmMWIxhYsqJzZE--5f6j_ehtvrjYc79umNJxEdtVqxTKd8sys-pV9sV0XXh3BgiEpdTNo59RaOoJNKWZYEMdzuC1lDM670rubJyUf-Ugck6MLM9J-Qd2qKG5KDRBROw2Q1FeXsgAw-RJeaLdhTTVJDG6KWY8t63acR5oiD9mZu-p-1zICop7YalNbP4PypTYngRwXPCFywcuu_edc647YwX9JfUJmOxrN6Z6zelLVuDH81X2-m1ecdrHAMl1ARGu359pCGOfZxskej7RzBdwX8JxytePrRuBjJ7OfM1Zo30Kx2ZpsQ9LzahIYNyXqFw5PdW03t-Vee_drTvzYhF-foI2FECV3AfD0hgGSVVpRXcLk7NSSC_MbMpM9Ktonog9f-qKbfr4l1LA84XIrHd4RDZHk8f_jeNXEEF92zTXcsH32AGI9vmoOEeTwv_f51cQQ_3bV_eVxtHCLFY8Lke9TC4wHjkNU_qhMe0uA8rikeKtFjOuePpJ3Hc9ofSStHgNSevPW4mnmAMI8JpO9fJ48Hn-9fF0cAzb79-uNq5SHSPCZsfgStPB5wfgRtHAE6--50HFctD5HmMaHzI2jl8aDzI2jjGI3sbbtPR-4d7zLto3bMv8l1PmJX_Jtc3yM77LMz8_0EJ8_OPmI1_3X60h539Z__P7J5JGc=",
-    "codeHash": "b5d3a332a239f0fb7a335e8068d8dd1f9973da1509f5c1ea6fc950361d1a735c",
-    "steps": [
-      "campaign-opener",
-      "campaign-freeze",
-      "campaign-rounds",
-      "campaign-mark",
-      "campaign-herald",
-      "campaign-stormblast",
-      "campaign-ammo",
-      "maps-entry",
-      "maps-atlas",
-      "endgame-ward",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "This is a 1.0 Conquerors of Wraeclast Mercenary on the Tactician. Galvanic Rounds, the successor to Shockburst Rounds, clears: hold it, walk, and the beams chain through the pack. Stormblast Bolts is the boss button: plant five bolts, set them off with a beam or a Mirage Archer grenade, and Right Where We Want Them pins what is left. Two 1.0 references support the shell: the Maxroll Stormblast Bolts Tactician by Cptn Garbage at https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician (Conquerors of Wraeclast, read 2026-12-11) and PoExile's community idea page Lightning from one trigger at https://poexile.com/builds/ideas/lightning-from-one-trigger (1.0, read 2026-12-11), which is explicit that nobody has played the combination in 1.0 yet. The Maxroll guide names Trinity, Eternal Rage and Berserk as the damage stack and A Solid Plan as the reason the persistent buffs fit; PoExile lists Galvanic Rounds from level 14 and Stormblast Bolts from level 41. The 1.0 Stormblast Bolts change (267-632% attack damage at gem levels 9-20, 30% more when detonated, Tier 11) is quoted from the Content Update 1.0.0 notes at https://pathofexile2.com/news/683. The tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, Galvanic Rounds and Trinity are UNKNOWN at the pin, and every number below is authored or quoted, never measured.",
+      "text": "Level with freeze and fragmentation rounds until Galvanic Rounds unlocks. Plant Stormblast Bolts around tough targets and detonate them with chaining beams or Mirage Archer’s grenades. A Solid Plan halves persistent buff reservation, allowing the Herald, Eternal Rage and Berserk to fit more easily once Spirit gear is ready.",
       "facts": [
-        "The Maxroll 1.0 guide and PoExile's 1.0 idea page both use Galvanic Rounds for clear, Stormblast Bolts for single target and Mirage Archer as the detonator; PoExile marks the combination as untested in 1.0.",
-        "The 1.0.0 Tactician nodes read: Unleash Hell! grants Supporting Fire, A Solid Plan gives persistent buffs 50% less reservation, Suppressing Fire gives 40% more immobilisation buildup, Right Where We Want Them makes projectile damage build pin and stops pinned enemies acting.",
-        "The 1.0.0 notes move Stormblast Bolts from Tier 9 to Tier 11 and PoExile lists its level 41 gate, while the committed 0.5.5.10 extract has no Stormblast Bolts entry, so its cost, damage and exact requirement are UNKNOWN at the pin.",
-        "Galvanic Rounds has no pinned gem entry; its requirement, cost, damage and beam count are UNKNOWN with a Galvanic Shards and Permafrost Bolts fallback."
+        "Use Galvanic Rounds for clear, Stormblast Bolts for single target and Mirage Archer to detonate. This combination has not been playtested.",
+        "The 1.0.0 notes move Stormblast Bolts from Tier 9 to Tier 11 and PoExile lists its level 41 gate, while the committed 0.5.5.10 extract has no Stormblast Bolts entry, so its cost, damage and exact requirement are uncertain in game.",
+        "Check Permafrost Bolts in game and use Ice Shards if unavailable."
       ]
     },
     "leveling": {
-      "text": "Level with the freeze plan both references use, because the build's own skills are gated: Galvanic Rounds at 14 and Stormblast Bolts at 41. Permafrost Bolts locks a pack in place, Fragmentation Rounds shatters the frozen ones, and Explosive Grenade covers the rare that will not freeze. Put the first Spirit reward into Mirage Archer with Explosive Grenade socketed and practise the dodge-roll detonation on frozen packs, so the same trigger is already a habit when the bolt field exists. At 14, Galvanic Rounds takes over clear and starts shocking for Trinity. The first trial at 22 buys Unleash Hell! and its free Supporting Fire; the second at 40 buys A Solid Plan, which is what makes the Herald and later the rage pair affordable. Take resistances first, crossbow damage second, life third. The tree is an authored allocation over the pinned 1.0 tree.",
+      "text": "Freeze with Permafrost Bolts, then shatter with Fragmentation Rounds; use Explosive Grenade against rares. Add Mirage Archer after Act 1 Spirit and dodge to trigger its grenade. At 14 switch clear to Galvanic Rounds. Take Unleash Hell! at 22 and A Solid Plan at 40. Stormblast Bolts unlocks at 41; keep Galvanic Rounds for bosses until the gem is available.",
       "facts": [
         "Permafrost Bolts freezes, Fragmentation Rounds shatters, Explosive Grenade covers the rare that will not freeze.",
         "Galvanic Rounds arrives at level 14 and is the 1.0 successor to Shockburst Rounds.",
@@ -1782,7 +1759,7 @@
       ]
     },
     "maps": {
-      "text": "The third trial at 60 is Suppressing Fire and the start of the real character: with A Solid Plan already allocated, Eternal Rage, Berserk and Herald of Thunder fit in the same Spirit pool as the Mirage Archer. Take the rage pair together, because Berserk without Eternal Rage is a buff you cannot pay for, and drop the Herald rather than the rage pair if the pool is short. The fourth trial at 75 completes the ascendancy with Right Where We Want Them, which turns projectile damage into pin and stops pinned enemies acting: that is the defensive layer, not a damage number. Gear is a crossbow with projectile levels, attack speed and reload speed, armour and evasion bases, and flat lightning to attacks on both rings. Trinity wants an even spread of added damage types, so avoid a single oversized gain-damage-as roll. Spirit costs, Trinity resonance, Eternal Rage and Berserk are all UNKNOWN at the pinned patch; test each addition in a white map before trusting it.",
+      "text": "Take Suppressing Fire at the third trial and Right Where We Want Them at 75. Run Eternal Rage and Berserk together, with Herald of Thunder and Mirage Archer as Spirit permits. Drop Herald first if short. Upgrade projectile levels, attack and reload speed on the crossbow, hybrid armour/evasion and flat lightning on rings. Keep elemental damage balanced for Trinity and test new reservations before adding them.",
       "facts": [
         "Suppressing Fire is 40% more immobilisation buildup and Right Where We Want Them makes projectile damage build pin.",
         "A Solid Plan is the reservation enabler: persistent buffs have 50% less reservation.",
@@ -1791,7 +1768,7 @@
       ]
     },
     "bossing": {
-      "text": "The boss rotation is load, detonate, pin, refresh. Plant Stormblast Bolts until the five-bolt clip is in the ground around the target, then detonate with a Galvanic Rounds beam or a Mirage Archer grenade rather than a second Stormblast cast; 1.0 adds 30% more damage when a detonator sets them off, and the beams set them off by chaining. With Berserk and the Herald running and Trinity at resonance, the first detonation is the burst window, and Right Where We Want Them pins the boss out of its next action. Keep Sniper's Mark up, refresh Eternal Rage's rage, and re-plant whenever the boss moves out of the bolt field. Anything about exact damage, Spirit cost, Trinity resonance, Galvanic Rounds beam count or the 1.0 unique items the Maxroll guide lists (Enfolding Dawn, Painter's Servant, Constricting Command) is UNKNOWN at the pinned patch. Sources: https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician (Cptn Garbage, 1.0 Conquerors of Wraeclast, read 2026-12-11), https://poexile.com/builds/ideas/lightning-from-one-trigger (PoExile, 1.0, read 2026-12-11) and https://pathofexile2.com/news/683 (Grinding Gear Games, Content Update 1.0.0).",
+      "text": "Plant the five-bolt Stormblast clip around the boss, then detonate with a Galvanic Rounds beam or Mirage Archer grenade. Detonators add 30% more damage. Keep Sniper’s Mark up and replenish Rage for Berserk. Replant whenever the boss leaves the field. Pin helps control enemies but does not stop ground effects or death explosions.",
       "facts": [
         "Plant the bolts, then detonate with a beam or the Mirage Archer grenade.",
         "The 1.0 note gives 30% more damage when a detonator sets the bolts off.",
@@ -1804,8 +1781,7 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Maxroll Stormblast Bolts Tactician and PoExile's Lightning from one trigger, with the 1.0.0 Stormblast Bolts patch note quoted from GGG.",
-        "Pinned to the official 1.0.0 passive-tree export and RePoE 0.5.5.10 gems and items; Galvanic Rounds, Trinity and Eternal Rage are marked UNKNOWN with fallbacks and every step is authored, not measured.",
+        "Initial guide.",
         "Eleven steps across leveling, maps and endgame with the ascendancy gate at each trial and a level-100 gear target distinct from the starter crossbow."
       ]
     }
@@ -1825,7 +1801,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "MAGIC",
         "ilvl": 3,
@@ -1945,7 +1921,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -2067,7 +2043,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 16,
@@ -2191,7 +2167,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 24,
@@ -2315,7 +2291,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 33,
@@ -2439,7 +2415,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 43,
@@ -2563,7 +2539,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 52,
@@ -2687,7 +2663,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 64,
@@ -2811,7 +2787,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 77,
@@ -2935,7 +2911,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 87,
@@ -3060,7 +3036,7 @@
         "note": "Gemini Crossbow's extra-bolt implicit is 0.5.5 item data; its 1.0 availability and exact implicit are UNKNOWN at the pin, so confirm the bolt count before paying for the base."
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 100,

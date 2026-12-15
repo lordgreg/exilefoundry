@@ -7,7 +7,7 @@
  * use the GGG class id (`Sorceress1`) and gems use their BaseItemTypes id
  * (`Metadata/Items/Gems/SkillGemSpark`). The passives come from the pinned
  * official passive-tree export, the gems from the committed RePoE game facts
- * with the pinned PoB2 v0.25.0 gem table as fallback, so a missing id is
+ * with the pinned PoB2 gem table as fallback, so a missing id is
  * reported and skipped instead of shipping a guessed hint.
  *
  * Scope is deliberately the ids referenced by `src/builds-poe2/*.json`; the
@@ -24,6 +24,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { requireOfficialTreeSource } from '../src/core/assets/official-tree/sources.ts';
 import { parseGemsLua, SOURCE as GEM_SOURCE } from './gems-lua-poe2.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,13 +34,9 @@ const DEFAULT_SOURCE = resolve(
   ROOT,
   '.cache/official-assets/sources/poe2-passive/data.json',
 );
-const DEFAULT_MANIFEST = resolve(
-  ROOT,
-  '.cache/official-assets/sources/poe2-passive/manifest.json',
-);
 const DEFAULT_GEMS = resolve(
   ROOT,
-  '.cache/poe2-spike/upstream-0.25.0/src/Data/Gems.lua',
+  '.cache/poe2-spike/upstream/src/Data/Gems.lua',
 );
 const GEM_FACTS = resolve(ROOT, 'src/generated/poe2/gems.json');
 
@@ -52,6 +49,10 @@ const GEM_ALIASES = {
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
   'Bind Spectre': 'Spectre: {0}',
+  'Companion: Diretusk Boar': 'Companion: {0}',
+  'Companion: Mighty Silverfist': 'Companion: {0}',
+  'Companion: Plague Harvester': 'Companion: {0}',
+  'Companion: Zekoa, the Headcrusher': 'Companion: {0}',
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',
@@ -143,7 +144,7 @@ export function collectGemUsages(guides) {
 }
 
 /**
- * Prefer the committed RePoE 0.5.5.10 gem facts over PoB's Gems.lua. The facts
+ * Prefer the committed RePoE gem facts over PoB's Gems.lua. The facts
  * carry the game's own BaseItemTypes path, which is the id space the Build
  * Planner loads; PoB's table lags a patch and some of its `gameId` values are
  * stale. The facts also cover gems PoB has not added yet, so any name they
@@ -207,14 +208,6 @@ export function resolveGemIds(byName, names) {
   return { gems, unresolved };
 }
 
-async function readManifest() {
-  try {
-    return JSON.parse(await readFile(DEFAULT_MANIFEST, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
 async function main() {
   const args = process.argv.slice(2);
   let source = DEFAULT_SOURCE;
@@ -253,17 +246,17 @@ async function main() {
 
   // Some tree and gem ids the guides use have no official entry yet. Record
   // them so the exporter can skip them explicitly, never guess an id.
-  const manifest = await readManifest();
-  const sourceInfo = manifest?.source ?? {};
+  const sourceInfo = requireOfficialTreeSource('poe2-passive');
+  if (createHash('sha256').update(bytes).digest('hex') !== sourceInfo.sourceFiles.find(file => file.path === sourceInfo.dataFile)?.sha256) fail('Official tree SHA-256 mismatch');
   const output = {
     schemaVersion: 1,
     game: 'poe2',
-    gameVersion: '1.0.0',
+    gameVersion: sourceInfo.patch,
     source: {
       tree: {
-        repository: sourceInfo.repository ?? 'grindinggear/poe2-skilltree-export',
-        tag: sourceInfo.tag ?? '1.0.0',
-        commit: sourceInfo.commit ?? '73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18',
+        repository: sourceInfo.repository,
+        tag: sourceInfo.tag,
+        commit: sourceInfo.commit,
         path: 'data.json',
         sha256: createHash('sha256').update(bytes).digest('hex'),
       },

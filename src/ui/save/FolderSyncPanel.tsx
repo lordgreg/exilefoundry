@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { slugify } from '../../core/filter/name.ts';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   BRAVE_FILE_ACCESS_FLAG,
   LINUX_WRITE_COMMAND,
@@ -77,13 +75,6 @@ function dotClass(folder: FolderSyncState): string {
   }
   if (folder.probe === 'read-only') return 'bg-amber-400';
   return 'bg-emerald-400';
-}
-
-function stripAffixes(name: string, prefix: string, suffix: string): string {
-  if (name.startsWith(prefix) && name.endsWith(suffix)) {
-    return name.slice(prefix.length, name.length - suffix.length);
-  }
-  return name;
 }
 
 function BrowserFolderNotice({ folderLabel }: { folderLabel: string }) {
@@ -175,10 +166,6 @@ export default function FolderSyncPanel({
   title,
   folder,
   fileName,
-  autoFileName,
-  fileNamePrefix,
-  fileNameSuffix,
-  onFileNameChange,
   downloadLabel,
   onDownload,
   downloadDisabled = false,
@@ -187,7 +174,10 @@ export default function FolderSyncPanel({
   writeDisabled = false,
   permissionHint,
   extraActions,
+  footerActions,
+  statusActionsOnly = false,
   className = '',
+  compact = false,
   children,
 }: {
   title: string;
@@ -196,7 +186,6 @@ export default function FolderSyncPanel({
   autoFileName: string;
   fileNamePrefix: string;
   fileNameSuffix: string;
-  onFileNameChange?: (name: string | null) => void;
   downloadLabel: string;
   onDownload: (fileName: string) => void;
   downloadDisabled?: boolean;
@@ -205,51 +194,139 @@ export default function FolderSyncPanel({
   writeDisabled?: boolean;
   permissionHint?: string;
   extraActions?: ReactNode;
+  footerActions?: ReactNode;
+  /** Guide rows write automatically; their status actions handle conflicts. */
+  statusActionsOnly?: boolean;
   className?: string;
+  compact?: boolean;
   children?: ReactNode;
 }) {
-  const autoLabel = stripAffixes(autoFileName, fileNamePrefix, fileNameSuffix);
-  const initialLabel = stripAffixes(fileName, fileNamePrefix, fileNameSuffix);
-  const [draft, setDraft] = useState(initialLabel);
-  const lastFileName = useRef(fileName);
   const currentFile = folder.files?.find(
     (file) => file.name.toLowerCase() === fileName.toLowerCase(),
   );
-
-  const draftSlug = slugify(draft);
-  const resolved = draftSlug
-    ? `${fileNamePrefix}${draftSlug}${fileNameSuffix}`
-    : autoFileName;
-
+  const connected = folder.supported && folder.handle !== null;
+  const optionsRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (lastFileName.current === fileName) return;
-    lastFileName.current = fileName;
-    setDraft(stripAffixes(fileName, fileNamePrefix, fileNameSuffix));
-  }, [fileName, fileNamePrefix, fileNameSuffix]);
+    if (!compact || !connected) return;
+    const dismissOutside = (event: PointerEvent) => {
+      const options = optionsRef.current;
+      if (options?.open && !options.contains(event.target as Node)) options.open = false;
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [compact, connected]);
+  const needsAccess = connected && folder.permission !== 'granted';
+  // Choosing or granting a directory already runs a probe. Retry only when
+  // access needs attention; an unchanged restored folder can have no probe.
+  const failedProbe = folder.probe === 'read-only' || folder.probe === 'error';
+  const testNeeded = connected && (needsAccess || failedProbe);
+  const prominent = 'rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 disabled:opacity-40';
+  const secondary = 'rounded-lg border border-ink-600 px-3 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 disabled:opacity-40';
 
-  const change = (value: string) => {
-    setDraft(value);
-  };
+  const compactSecondary = 'inline-flex items-center gap-1.5 rounded border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 disabled:opacity-40';
 
-  const commit = () => {
-    const slug = slugify(draft);
-    if (!slug) {
-      setDraft('');
-      onFileNameChange?.(null);
-      return;
-    }
-    setDraft(slug);
-    const next = `${fileNamePrefix}${slug}${fileNameSuffix}`;
-    onFileNameChange?.(next === autoFileName ? null : next);
-  };
+  const download = (primary: boolean) => (
+    <button type="button" onClick={() => onDownload(fileName)} disabled={downloadDisabled}
+      className={compact ? compactSecondary : primary ? prominent : secondary}>
+      {downloadLabel}
+    </button>
+  );
+  const save = !statusActionsOnly && onWrite && (folder.handle || (compact && folder.supported)) && (
+    <button type="button" onClick={() => onWrite(fileName)}
+      disabled={folder.busy || writeDisabled || (compact && (!folder.handle || folder.permission !== 'granted'))}
+      className={secondary}>
+      {writeLabel}
+    </button>
+  );
+
+  if (compact) return (
+    <div className={`min-w-0 ${className}`}>
+      <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-400">
+        <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClass(folder)}`} />
+        <span>{title}: <span className="break-all text-zinc-300">{folder.handle?.name ?? (folder.supported ? 'Not connected' : 'Download only')}</span></span>
+        {connected && <span className="text-[10px] text-zinc-500">· {connectionLabel(folder)}</span>}
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        {folder.supported && !folder.handle && (
+          <button type="button" onClick={() => void folder.choose()} disabled={folder.busy} className={prominent}>
+            Choose folder
+          </button>
+        )}
+        {needsAccess && (
+          <button type="button" onClick={() => void folder.grant()} disabled={folder.busy} className={prominent}>
+            Grant access
+          </button>
+        )}
+        {save}
+        <div className="ml-auto flex max-w-full shrink-0 items-center justify-end gap-2">
+          {download(false)}
+          {connected && (
+            <details ref={optionsRef} className="relative shrink-0"
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector('summary')?.focus();
+                }
+              }}>
+              <summary aria-label={`${title} options`}
+                className="ml-auto w-fit cursor-pointer list-none rounded border border-ink-600 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 [&::-webkit-details-marker]:hidden">
+                Options <span aria-hidden>▾</span>
+              </summary>
+              <div className="absolute right-0 top-full z-30 mt-1 flex w-max min-w-[10rem] max-w-[calc(100vw-2.5rem)] flex-col gap-1 rounded-lg border border-ink-600 bg-ink-900 p-1.5 text-xs shadow-xl
+                [&_button]:break-words [&_button]:text-left [&_button]:whitespace-normal"
+                onClick={(event) => {
+                  if (!(event.target instanceof Element) || !event.target.closest('button:not(:disabled)')) return;
+                  const disclosure = event.currentTarget.closest('details');
+                  if (disclosure) {
+                    disclosure.open = false;
+                    disclosure.querySelector('summary')?.focus();
+                  }
+                }}>
+                <button type="button" onClick={() => void folder.choose()} disabled={folder.busy}
+                  className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Change folder</button>
+                {testNeeded && (
+                  <button type="button" onClick={() => void folder.test()} disabled={folder.busy}
+                    className="rounded px-2 py-1.5 text-zinc-200 hover:bg-ink-800 disabled:opacity-40">Test access</button>
+                )}
+                <button type="button" onClick={() => void folder.forget()} disabled={folder.busy}
+                  className="rounded px-2 py-1.5 text-zinc-300 hover:bg-ink-800 disabled:opacity-40">Forget</button>
+                {extraActions}
+              </div>
+            </details>
+          )}
+        </div>
+      </div>
+      {!folder.supported && (
+        <details className="mt-1 text-[11px] text-zinc-400">
+          <summary className="cursor-pointer">Why folder sync is unavailable</summary>
+          <BrowserFolderNotice folderLabel={title.toLowerCase()} />
+        </details>
+      )}
+      {connected && folder.permission === 'granted' && (folder.probe === 'read-only' || folder.probe === 'error') && (
+        <div className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
+          <p>{permissionHint ?? writeHint(folder.platform)}</p>
+          {folder.platform !== 'windows' && (
+            <button type="button" onClick={() => void copyText(LINUX_WRITE_COMMAND)}
+              className="mt-1 text-[10px] underline underline-offset-2">Copy Linux command</button>
+          )}
+        </div>
+      )}
+      {folder.status && folder.handle && (needsAccess || failedProbe) && (
+        <p role="status" className={`mt-2 break-words text-[11px] leading-relaxed ${folder.probe === 'error' ? 'text-red-300' : 'text-zinc-400'}`}>
+          {folder.status}
+        </p>
+      )}
+      {footerActions && <div className="mt-2 flex flex-wrap items-center gap-2">{footerActions}</div>}
+      {children}
+    </div>
+  );
 
   return (
     <div className={className}>
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
-          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-            {title}
-          </h3>
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">{title}</h3>
           <p className="mt-1 text-[10px] leading-relaxed text-zinc-500">
             {platformLabel(folder.platform)} · {browserLabel()} ·{' '}
             {folder.supported ? 'folder writing available' : 'download only'}
@@ -257,50 +334,31 @@ export default function FolderSyncPanel({
         </div>
         <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2 pr-1">
           {folder.supported && (
-            <button
-              type="button"
-              onClick={() => void folder.choose()}
-              disabled={folder.busy}
-              className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 disabled:opacity-40"
-            >
+            <button type="button" onClick={() => void folder.choose()} disabled={folder.busy}
+              className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 disabled:opacity-40">
               {folder.handle ? 'Change folder' : 'Choose folder'}
             </button>
           )}
-          {folder.supported &&
-            folder.handle &&
-            folder.permission !== 'granted' && (
-              <button
-                type="button"
-                onClick={() => void folder.grant()}
-                disabled={folder.busy}
-                className="rounded border border-gold-400/50 px-2 py-1 text-[11px] text-gold-300 disabled:opacity-40"
-              >
-                Grant access
-              </button>
-            )}
-          {folder.supported && folder.handle && folder.permission === 'granted' && (
-            <button
-              type="button"
-              onClick={() => void folder.test()}
-              disabled={folder.busy}
-              className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 disabled:opacity-40"
-            >
+          {needsAccess && (
+            <button type="button" onClick={() => void folder.grant()} disabled={folder.busy}
+              className="rounded border border-gold-400/50 px-2 py-1 text-[11px] text-gold-300 disabled:opacity-40">
+              Grant access
+            </button>
+          )}
+          {testNeeded && (
+            <button type="button" onClick={() => void folder.test()} disabled={folder.busy}
+              className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 disabled:opacity-40">
               Test access
             </button>
           )}
-          {folder.supported && folder.handle && (
-            <button
-              type="button"
-              onClick={() => void folder.forget()}
-              disabled={folder.busy}
-              className="text-[10px] text-zinc-500 underline underline-offset-2 hover:text-zinc-300 disabled:opacity-40"
-            >
+          {connected && (
+            <button type="button" onClick={() => void folder.forget()} disabled={folder.busy}
+              className="text-[10px] text-zinc-500 underline underline-offset-2 hover:text-zinc-300 disabled:opacity-40">
               Forget
             </button>
           )}
         </div>
       </div>
-
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClass(folder)}`} />
@@ -319,109 +377,26 @@ export default function FolderSyncPanel({
         The browser hides the full path. Pick the folder the game reads; the
         folder name above is what the browser exposes.
       </p>
-
-      {!folder.supported && (
-        <BrowserFolderNotice folderLabel={title.toLowerCase()} />
-      )}
-
-      {folder.handle &&
-        folder.permission === 'granted' &&
-        folder.probe !== 'ok' && (
-          <div className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
-            <p>{permissionHint ?? writeHint(folder.platform)}</p>
-            {folder.platform !== 'windows' && (
-              <button
-                type="button"
-                onClick={() => void copyText(LINUX_WRITE_COMMAND)}
-                className="mt-1 text-[10px] underline underline-offset-2"
-              >
-                Copy Linux command
-              </button>
-            )}
-          </div>
-        )}
-
-      {onFileNameChange && (
-        <div className="mt-3">
-          <label
-            htmlFor="folder-sync-file-name"
-            className="text-[10px] uppercase tracking-wide text-zinc-500"
-          >
-            File name
-          </label>
-          <div className="mt-1 flex min-w-0 items-center gap-1 rounded border border-ink-600 bg-ink-900/60 px-2 py-1 focus-within:border-ink-500">
-            <span className="shrink-0 font-mono text-[10px] text-zinc-500">
-              {fileNamePrefix}
-            </span>
-            <input
-              id="folder-sync-file-name"
-              type="text"
-              value={draft}
-              placeholder={autoLabel}
-              onChange={(event) => change(event.target.value)}
-              onBlur={commit}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  commit();
-                  event.currentTarget.blur();
-                }
-              }}
-              spellCheck={false}
-              autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent font-mono text-[11px] text-zinc-200 outline-none placeholder:text-zinc-600"
-            />
-            <span className="shrink-0 font-mono text-[10px] text-zinc-500">
-              {fileNameSuffix}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setDraft('');
-                onFileNameChange(null);
-              }}
-              className="shrink-0 rounded border border-ink-600 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-zinc-400 hover:text-zinc-200"
-            >
-              Auto
-            </button>
-          </div>
-          <p className="mt-1 text-[10px] leading-relaxed text-zinc-500">
-            Lowercase letters, digits and hyphens. Leave empty to use the
-            generated name.
-          </p>
+      <p className="mt-2 break-all font-mono text-[11px] text-zinc-300">{fileName}</p>
+      {!folder.supported && <BrowserFolderNotice folderLabel={title.toLowerCase()} />}
+      {folder.handle && folder.permission === 'granted' && failedProbe && (
+        <div className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
+          <p>{permissionHint ?? writeHint(folder.platform)}</p>
+          {folder.platform !== 'windows' && (
+            <button type="button" onClick={() => void copyText(LINUX_WRITE_COMMAND)}
+              className="mt-1 text-[10px] underline underline-offset-2">Copy Linux command</button>
+          )}
         </div>
       )}
-
       <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => onDownload(resolved)}
-          disabled={downloadDisabled}
-          className="rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 disabled:opacity-40"
-        >
-          {downloadLabel}
-        </button>
-        {onWrite && folder.handle && (
-          <button
-            type="button"
-            onClick={() => onWrite(resolved)}
-            disabled={folder.busy || writeDisabled}
-            className="rounded-lg border border-ink-600 px-3 py-1.5 text-xs text-zinc-200 hover:border-gold-400 hover:text-gold-200 disabled:opacity-40"
-          >
-            {writeLabel}
-          </button>
-        )}
+        {download(true)}
+        {save}
         {extraActions}
       </div>
-
+      {footerActions && <div className="mt-2 flex flex-wrap items-center gap-2">{footerActions}</div>}
       {children}
-
       {folder.status && (
-        <p
-          role="status"
-          className={`mt-3 break-words text-[11px] leading-relaxed ${
-            folder.probe === 'error' ? 'text-red-300' : 'text-zinc-400'
-          }`}
-        >
+        <p role="status" className={`mt-2 break-words text-[11px] leading-relaxed ${folder.probe === 'error' ? 'text-red-300' : 'text-zinc-400'}`}>
           {folder.status}
         </p>
       )}

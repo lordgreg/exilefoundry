@@ -23,8 +23,8 @@
     },
     "families": {
       "type": "array",
-      "minItems": 12,
-      "maxItems": 12,
+      "minItems": 13,
+      "maxItems": 13,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -52,7 +52,8 @@
               "minion",
               "bow",
               "melee",
-              "hybrid"
+              "hybrid",
+              "shadow"
             ]
           },
           "name": {
@@ -108,14 +109,38 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "excludedMagicBases": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "excludedBases": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "excludedClasses": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       }
     },
     "ascendancies": {
       "type": "array",
-      "minItems": 23,
-      "maxItems": 23,
+      "minItems": 27,
+      "maxItems": 27,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -152,7 +177,11 @@
               "shaman",
               "martial-artist",
               "invoker",
-              "acolyte-of-chayula"
+              "acolyte-of-chayula",
+              "master-at-arms",
+              "knight",
+              "assassin",
+              "infiltrator"
             ]
           },
           "name": {
@@ -168,7 +197,9 @@
               "Sorceress",
               "Mercenary",
               "Druid",
-              "Monk"
+              "Monk",
+              "Duelist",
+              "Shadow"
             ]
           },
           "defaultFamily": {
@@ -184,7 +215,8 @@
               "minion",
               "bow",
               "melee",
-              "hybrid"
+              "hybrid",
+              "shadow"
             ]
           },
           "attributes": {

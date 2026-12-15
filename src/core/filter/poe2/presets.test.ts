@@ -32,6 +32,23 @@ function findRule(
   return rules.findIndex(predicate);
 }
 
+function hideRuleFor(
+  rules: readonly Poe2Rule[],
+  baseType: string,
+  rarity: string,
+): Poe2Rule | undefined {
+  return rules.find(
+    (rule) =>
+      rule.action === 'Hide' &&
+      rule.conditions.some(
+        (condition) => condition.condition === 'BaseType' && condition.value === baseType,
+      ) &&
+      rule.conditions.some(
+        (condition) => condition.condition === 'Rarity' && condition.value === rarity,
+      ),
+  );
+}
+
 describe('PoE 2 preset rule composition', () => {
   it('builds a full show/hide matrix that keeps the fallback visible', () => {
     for (const selection of selections) {
@@ -109,6 +126,8 @@ describe('PoE 2 preset rule composition', () => {
           const gold = matchPoe2StarterCandidate(filter, {
             className: 'Stackable Currency',
             baseType: 'Gold',
+            areaLevel: 5,
+            stackSize: 1,
           });
           expect(gold.match?.action).toBe('Show');
           const waystone = matchPoe2StarterCandidate(filter, {
@@ -128,6 +147,176 @@ describe('PoE 2 preset rule composition', () => {
       expect(variants.size).toBeGreaterThan(1);
     }
   }, 120_000);
+
+  it('hides normal and magic Iron Rings for caster, minion and ranged families', () => {
+    for (const familyId of [
+      'caster',
+      'minion',
+      'wand-focus',
+      'staff',
+      'bow-quiver',
+      'bow',
+      'crossbow',
+    ]) {
+      const filter = buildPoe2Preset({
+        mode: 'family',
+        familyId,
+        phase: 'endgame',
+        strictness: 'soft',
+      });
+      const { rules } = filter;
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(rules, 'Iron Ring', rarity),
+          `${familyId} ${rarity}`,
+        ).toBeDefined();
+        const match = matchPoe2StarterCandidate(filter, {
+          className: 'Rings',
+          baseType: 'Iron Ring',
+          rarity,
+        });
+        expect(match.match?.action, `${familyId} ${rarity}`).toBe('Hide');
+      }
+      expect(hideRuleFor(rules, 'Iron Ring', 'Rare')).toBeUndefined();
+      const rare = matchPoe2StarterCandidate(filter, {
+        className: 'Rings',
+        baseType: 'Iron Ring',
+        rarity: 'Rare',
+      });
+      expect(rare.match?.action).toBe('Show');
+    }
+  });
+
+  it('hides non-minion wand bases for minions but leaves them for casters', () => {
+    // Every wand base that grants a skill grants a non-minion one; Runic Fork
+    // grants none, so it is not listed.
+    const skillWands = [
+      'Acrid Wand',
+      'Attuned Wand',
+      'Bone Wand',
+      'Critical Wand',
+      'Dueling Wand',
+      'Frigid Wand',
+      'Galvanic Wand',
+      'Offering Wand',
+      'Primordial Wand',
+      'Searing Wand',
+      'Siphoning Wand',
+      'Torture Wand',
+      'Twisted Wand',
+      'Volatile Wand',
+      'Withered Wand',
+    ];
+    const minion = buildPoe2Preset({
+      mode: 'family',
+      familyId: 'minion',
+      phase: 'endgame',
+      strictness: 'soft',
+    });
+    for (const baseType of skillWands) {
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(minion.rules, baseType, rarity),
+          `${baseType} ${rarity}`,
+        ).toBeDefined();
+        const match = matchPoe2StarterCandidate(minion, {
+          className: 'Wands',
+          baseType,
+          rarity,
+        });
+        expect(match.match?.action, `minion ${baseType} ${rarity}`).toBe('Hide');
+      }
+      expect(hideRuleFor(minion.rules, baseType, 'Rare')).toBeUndefined();
+      const minionRare = matchPoe2StarterCandidate(minion, {
+        className: 'Wands',
+        baseType,
+        rarity: 'Rare',
+      });
+      expect(minionRare.match?.action, `minion ${baseType} rare`).toBe('Show');
+    }
+
+    const caster = buildPoe2Preset({
+      mode: 'family',
+      familyId: 'caster',
+      phase: 'endgame',
+      strictness: 'soft',
+    });
+    for (const baseType of skillWands) {
+      for (const rarity of ['Normal', 'Magic']) {
+        expect(
+          hideRuleFor(caster.rules, baseType, rarity),
+          `${baseType} ${rarity}`,
+        ).toBeUndefined();
+        const match = matchPoe2StarterCandidate(caster, {
+          className: 'Wands',
+          baseType,
+          rarity,
+        });
+        expect(match.match?.action, `caster ${baseType} ${rarity}`).toBe('Show');
+      }
+    }
+  });
+
+  it('hides the reported Shrine and Omen Sceptres for Minion Army Spirit Walker', () => {
+    const classes = ['Wands', 'Sceptres', 'Crest Shields'] as const;
+    const focus = {
+      id: 'minion-army-spirit-walker',
+      familyId: 'minion',
+      classesByPhase: { campaign: classes, maps: classes, endgame: classes },
+    } as const;
+    const items = [
+      { baseType: 'Shrine Sceptre', itemLevel: 35 },
+      { baseType: 'Omen Sceptre', itemLevel: 37 },
+    ];
+    for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        const filter = buildPoe2Preset(
+          { mode: 'build', buildId: focus.id, phase, strictness },
+          focus,
+        );
+        for (const item of items) {
+          const sample = { className: 'Sceptres', areaLevel: item.itemLevel, ...item };
+          for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+            expect(
+              matchPoe2StarterCandidate(filter, { ...sample, rarity }).match?.action,
+              `${item.baseType}/${phase}/${strictness}/${rarity}`,
+            ).toBe('Hide');
+          }
+          expect(
+            matchPoe2StarterCandidate(filter, { ...sample, rarity: 'Unique' }).match?.action,
+            `${item.baseType}/${phase}/${strictness}/Unique`,
+          ).toBe('Show');
+        }
+      }
+    }
+  });
+
+  it('hides shapeshift talismans as off-focus weapons in every family preset', () => {
+    for (const { id } of catalogue.families) {
+      for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+        const filter = buildPoe2Preset({
+          mode: 'family',
+          familyId: id,
+          phase,
+          strictness: 'soft',
+        });
+        for (const rarity of ['Normal', 'Magic', 'Rare']) {
+          const match = matchPoe2StarterCandidate(filter, {
+            className: 'Talismans',
+            baseType: 'Familial Talisman',
+            rarity,
+          });
+          expect(match.match?.action, `${id} ${phase} ${rarity}`).toBe('Hide');
+        }
+        const unique = matchPoe2StarterCandidate(filter, {
+          className: 'Talismans',
+          baseType: 'Familial Talisman',
+          rarity: 'Unique',
+        });
+        expect(unique.match?.action, `${id} ${phase} unique`).toBe('Show');
+      }
+    }
+  });
 
   it('filters armour bases by the family defence type', () => {
     const bodyArmourRules = (familyId: string) =>
@@ -272,7 +461,24 @@ describe('PoE 2 preset rule composition', () => {
     const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = conditionValues(current.rules, 'BaseType');
     const standardCurrency = conditionValues(standard.rules, 'BaseType');
-    expect(currentCurrency).toEqual(['Gold', ...Object.keys(economy.tiers.currency)]);
+    const currencyTiers = Object.keys(economy.tiers.currency);
+    // Five Gold bands plus their Gold-only fallback precede the currency tiers.
+    expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);
+    expect(currentCurrency.slice(6, 6 + currencyTiers.length)).toEqual(currencyTiers);
+    // The abyss desecration bases follow the economy tiers with the green role.
+    expect(currentCurrency.slice(6 + currencyTiers.length)).toEqual([
+      'Gnawed Collarbone',
+      'Gnawed Jawbone',
+      'Gnawed Rib',
+      'Preserved Collarbone',
+      'Preserved Cranium',
+      'Preserved Jawbone',
+      'Preserved Rib',
+      'Preserved Vertebrae',
+      'Ancient Collarbone',
+      'Ancient Jawbone',
+      'Ancient Rib',
+    ]);
     expect(standardCurrency).toEqual(currentCurrency);
     for (const { id } of THEMES) {
       const filter = buildPoe2Preset({ ...shared, theme: id });

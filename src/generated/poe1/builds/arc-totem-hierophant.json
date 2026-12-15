@@ -7,27 +7,27 @@
   "family": "caster",
   "mainSkill": "Lightning Tendrils of Eccentricity",
   "dad": true,
-  "summary": "The Tendrils totem is the default link: Lightning Tendrils of Eccentricity channels a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike). Marylene's Fallacy multiplies that guaranteed critical strike into the boss hit and Lioneye's Remorse is the armour and life behind the flasks; Arc sits in the four-link helmet for open layouts. The measured damage is per totem. Both required uniques are cheap common drops; there is no expensive required unique.",
+  "summary": "Let Lightning Tendrils totems channel into nearby packs while you move. Use Arc for open layouts, with guaranteed stronger-pulse critical strikes supporting boss damage.",
   "pros": [
     {
       "weight": 3,
-      "text": "Totems clear and boss"
+      "text": "Totems clear packs and bosses"
     },
     {
       "weight": 3,
-      "text": "Cheap required uniques"
+      "text": "Inexpensive required uniques"
     },
     {
       "weight": 2,
-      "text": "Real physical layer"
+      "text": "Armour and flask defence"
     },
     {
       "weight": 2,
-      "text": "Safe while moving"
+      "text": "Damage while moving"
     },
     {
       "weight": 1,
-      "text": "Arc clears without aiming"
+      "text": "Arc needs little aiming"
     }
   ],
   "cons": [
@@ -37,11 +37,11 @@
     },
     {
       "weight": 3,
-      "text": "Needs transfigured gem"
+      "text": "Needs a transfigured gem"
     },
     {
       "weight": 2,
-      "text": "Slow between packs"
+      "text": "Slower between packs"
     },
     {
       "weight": 2,
@@ -49,7 +49,7 @@
     },
     {
       "weight": 1,
-      "text": "Expensive endgame gems"
+      "text": "Costly endgame gems"
     }
   ],
   "gearProfile": "spell",
@@ -1300,6 +1300,49 @@
           }
         ]
       }
+    },
+    "ascendancyAllocations": {
+      "leveling-1-12": [],
+      "leveling-12-28": [],
+      "leveling-28-38": [],
+      "leveling-38-68": [
+        1105,
+        14870,
+        26714,
+        34434,
+        40510,
+        44797
+      ],
+      "maps-white": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
+      ],
+      "maps-red": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
+      ],
+      "endgame-pinnacle": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
+      ]
     }
   },
   "steps": [
@@ -1309,6 +1352,7 @@
         {
           "id": "leveling-1-12",
           "level": 12,
+          "act": 1,
           "main": "Rolling Magma",
           "measure": true,
           "gems": [
@@ -1337,12 +1381,12 @@
             {
               "slot": "life",
               "name": "Medium Life Flask",
-              "note": "Small until level 3."
+              "note": "Use a Small Life Flask until level 3."
             },
             {
               "slot": "mana",
               "name": "Small Mana Flask",
-              "note": "Spells are expensive early."
+              "note": "Use for early spell costs."
             },
             {
               "slot": "utility",
@@ -1393,6 +1437,7 @@
         {
           "id": "leveling-12-28",
           "level": 28,
+          "act": 3,
           "main": "Lightning Tendrils",
           "trigger": {
             "from": 12,
@@ -1441,7 +1486,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-28",
@@ -1497,13 +1542,14 @@
         {
           "id": "leveling-28-38",
           "level": 38,
+          "act": 4,
           "main": "Lightning Tendrils",
           "trigger": {
             "from": 28
           },
           "points": 42,
           "measure": true,
-          "watch": "Spell Totem and Lightning Penetration replace Controlled Destruction and Arcane Surge in the four-link; a second Spell Totem setup for Arc moves to the helmet, and Determination comes online. The fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Spell Totem and Lightning Penetration replace Controlled Destruction and Arcane Surge in the four-link; a second Spell Totem setup for Arc moves to the helmet, and Determination becomes available. Add the fifth link at 68 and the sixth in red maps.",
           "gems": [
             {
               "slot": "Body Armour",
@@ -1560,7 +1606,7 @@
             {
               "slot": "utility",
               "name": "Quicksilver Flask",
-              "note": "Movement, not damage."
+              "note": "Use for movement."
             }
           ],
           "band": "until-38",
@@ -1570,9 +1616,9 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "At 38 the body link is Lightning Tendrils, Spell Totem, Added Lightning Damage, Lightning Penetration.",
-            "Gems new at 38 are Arc, Determination.",
-            "Lightning Tendrils keeps this link until 68, and the 42 points stay on the notables already chosen."
+            "Level 38 body links: Lightning Tendrils, Spell Totem, Added Lightning Damage, Lightning Penetration.",
+            "Add at 38: Arc, Determination.",
+            "Keep Lightning Tendrils's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1616,6 +1662,7 @@
         {
           "id": "leveling-38-68",
           "level": 68,
+          "act": 10,
           "main": "Lightning Tendrils",
           "trigger": {
             "from": 38,
@@ -1747,6 +1794,7 @@
         {
           "id": "maps-white",
           "level": 80,
+          "act": 10,
           "main": "Lightning Tendrils of Eccentricity",
           "trigger": {
             "from": 68,
@@ -1875,6 +1923,7 @@
         {
           "id": "maps-red",
           "level": 90,
+          "act": 10,
           "main": "Lightning Tendrils of Eccentricity",
           "trigger": {
             "from": 80
@@ -2022,6 +2071,7 @@
         {
           "id": "endgame-pinnacle",
           "level": 96,
+          "act": 10,
           "main": "Lightning Tendrils of Eccentricity",
           "trigger": {
             "from": 90
@@ -2603,7 +2653,8 @@
           "name": "Quicksilver Flask",
           "note": "Act 2 quest reward."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-12-28": {
       "level": 28,
@@ -3104,7 +3155,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-28-38": {
       "level": 38,
@@ -3764,7 +3816,8 @@
           "name": "Quicksilver Flask",
           "note": "Movement, not damage."
         }
-      ]
+      ],
+      "ascendancyNodeIds": []
     },
     "leveling-38-68": {
       "level": 68,
@@ -4896,6 +4949,14 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        1105,
+        14870,
+        26714,
+        34434,
+        40510,
+        44797
       ]
     },
     "maps-white": {
@@ -6164,6 +6225,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance until it is capped."
         }
+      ],
+      "ascendancyNodeIds": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
       ]
     },
     "maps-red": {
@@ -7526,7 +7597,8 @@
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nMarylene's Fallacy\nLapis Amulet\nItem Level: 82\nQuality: 0\nVariant: Pre 1.3.0\nVariant: Pre 2.0.0\nVariant: Pre 2.2.0\nVariant: Pre 2.6.0\nVariant: Current\nRequires Level 40\nImplicits: 1\n{tags:attribute}+(20-30) to Intelligence\n{tags:attack}+(80-120) to Accuracy Rating\n{variant:1,2,3}{tags:critical}+(140-160)% to Global Critical Strike Multiplier\n{variant:4,5}{tags:critical}+(210-240)% to Global Critical Strike Multiplier\n{tags:defences}+(80-100) to Evasion Rating\n(10-15)% increased Light Radius\n{variant:1}{tags:critical}60% less Critical Strike Chance\n{variant:2}{tags:critical}50% less Critical Strike Chance\n{variant:3,4,5}{tags:critical}40% less Critical Strike Chance\n{tags:critical}Critical Strikes have Culling Strike"
         },
         {
           "slot": "Weapon 2",
@@ -7545,7 +7617,8 @@
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nLioneye's Remorse\nPinnacle Tower Shield\nItem Level: 82\nQuality: 0\nSockets: B-B-B-B-B-B\nVariant: Pre 2.6.0\nVariant: Pre 3.0.0\nVariant: Pre 3.16.0\nVariant: Pre 3.29.0\nVariant: Current\nImplicits: 1\n{variant:3,4,5}+(20-30) to maximum Life\n{variant:1,2,3}(200-250)% increased Armour\n{variant:1,2,3}20% increased Stun and Block Recovery\n{variant:4,5}(180-220)% increased Armour\n{variant:4,5}20% increased Stun and Block Recovery\n{variant:1}+(80-100) to maximum Life\n{variant:2,3,4,5}+(160-180) to maximum Life\n5% reduced Movement Speed\n{variant:1,2,3,4}-25 Physical Damage taken from Projectile Attacks\n{variant:5}-150 Physical Damage taken from Projectile Attacks\n+5% Chance to Block"
         },
         {
           "slot": "Jewel 1",
@@ -7764,6 +7837,16 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
+      ],
+      "ascendancyNodeIds": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
       ]
     },
     "endgame-pinnacle": {
@@ -9218,7 +9301,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nMarylene's Fallacy\nLapis Amulet\nItem Level: 82\nQuality: 0\nVariant: Pre 1.3.0\nVariant: Pre 2.0.0\nVariant: Pre 2.2.0\nVariant: Pre 2.6.0\nVariant: Current\nRequires Level 40\nImplicits: 1\n{tags:attribute}+(20-30) to Intelligence\n{tags:attack}+(80-120) to Accuracy Rating\n{variant:1,2,3}{tags:critical}+(140-160)% to Global Critical Strike Multiplier\n{variant:4,5}{tags:critical}+(210-240)% to Global Critical Strike Multiplier\n{tags:defences}+(80-100) to Evasion Rating\n(10-15)% increased Light Radius\n{variant:1}{tags:critical}60% less Critical Strike Chance\n{variant:2}{tags:critical}50% less Critical Strike Chance\n{variant:3,4,5}{tags:critical}40% less Critical Strike Chance\n{tags:critical}Critical Strikes have Culling Strike"
         },
         {
           "slot": "Weapon 2",
@@ -9237,7 +9321,8 @@
           ],
           "budget": "trade",
           "ilvl": 86,
-          "rarity": "UNIQUE"
+          "rarity": "UNIQUE",
+          "pobItemText": "Rarity: UNIQUE\nLioneye's Remorse\nPinnacle Tower Shield\nItem Level: 82\nQuality: 0\nSockets: B-B-B-B-B-B\nVariant: Pre 2.6.0\nVariant: Pre 3.0.0\nVariant: Pre 3.16.0\nVariant: Pre 3.29.0\nVariant: Current\nImplicits: 1\n{variant:3,4,5}+(20-30) to maximum Life\n{variant:1,2,3}(200-250)% increased Armour\n{variant:1,2,3}20% increased Stun and Block Recovery\n{variant:4,5}(180-220)% increased Armour\n{variant:4,5}20% increased Stun and Block Recovery\n{variant:1}+(80-100) to maximum Life\n{variant:2,3,4,5}+(160-180) to maximum Life\n5% reduced Movement Speed\n{variant:1,2,3,4}-25 Physical Damage taken from Projectile Attacks\n{variant:5}-150 Physical Damage taken from Projectile Attacks\n+5% Chance to Block"
         },
         {
           "slot": "Jewel 1",
@@ -9459,25 +9544,20 @@
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
         }
+      ],
+      "ascendancyNodeIds": [
+        1105,
+        14870,
+        22637,
+        25651,
+        26714,
+        34434,
+        40510,
+        44797
       ]
     }
   },
   "patch": "3.30.0",
-  "pob": {
-    "ref": "v2.69.0",
-    "checkpoint": "maps-red",
-    "code": "eJztXdty2sjWvh6eoouqqZ2pgC21zhk7f2F8TGwH40Pi3KQaqQHFQiKtFpjsmqp5h3nD_SR_dUuABKIRCTZ2xjcuW-rTWv2tbx1alnb-777ngQEmoRv4u2V5SyoD7NuB4_qd3fL11WHVLP_f29JOA9Huh_Ze5HrsztvSDv8VeHiAvd2yJZUBRaSD6c14JOWLVAa2h8LwHPXwbvkK9_oeImWAQhv7Tn1659jFJOh3kU_LoIdc_zKw7zA9IkHU3y3LZdBCvuPS3fJ54OMy6COfdnHgn6GvATkKnN2yF_mIuGHqlusntzokot27yCuDgYuHZ4GDd8v12mn9svy29NtvOw0PjTC5pIiCkCK6W64HvZbrY2e_cVkGA-RFeLcsm7op6VtQVqGkSGZ5O7_rVUCR9wP9Tt02nvTRTbiw4YGPSWd02XWx50wnkXVJuKKD48aksQIVxdyClmHoMoTWon6N7ih0beSdoXu3F_WOXXqF7rA_nRNCY2HnQ5fgJg7dkE7aG_qixvXAc2Yba4sV1elS3_U7hXvUuygIZ1pDZVHrM-SjepBqqsiiptc-wSEmA5zaDHNhj8s-TjXUtmL97WxzK3pb2rkiGANkU3eAL_vY3i3r5belHfYroATjlFUpY7M6cXbLWsac2BWpDPzAweFuWVZlTa7IhqFoFShBaFagbup6BRqarlYUyVKliqJpml5RLEvWK6pqSWZFM1UJVnRZg1pFVyxdKwPqUg_vlk8HQK7KkFvObzvXzVP-y29dSvvhm-3t4XC41Ue0G7TxvevhLTvobfdRGLoDXA3vXM-rMkG2a7Vaba9zXat_dY6b105j7-jrCOmj99q7QUjg97uTge_UarVdPsl2MsvONtPEzyoEWrJSUWTdqOiGrlYMxTQrsqQZWkVWJMmqyKqkGZVEbZoqaQuVBy3ZssYqlE1DmyhSV82xOiVF1yuqrBqwoqq6NFGwpEJY0SRTh2NlS4plVnRZNeSFileq0FyT5o9rtLt_aKLW3nf7_bU5kq5a_XPJNk-vb46vhs3A7EWh3bHMjkruelG9ZbyDUdCpR41vVnjfaB2R6MLVq8bw-Mtj7JSiWantshRTF-yZpKuZnZMNE8qT_dOgsmwXFV2Rx3up64paUQyLtVmyr4ZlJburqpZuVFQDanLOTmumoStF9htaVWVd-_0-3u9b-b4fHp8P7765XuOMHkD9yjn-QDt835uf5cbeEW6hxjtCjk8a7ZMP-59Ucvf1_tt1SyOdXnXkkG8nNfJVj77oVkh0rN6ZV_D-m3F3En08fWA8yJIiV2RZ0ipTZKiyqVZUxTIqmqEqCVBUVR-jxUggY1jKBDd8GEm1pDGGZIlxAPPQUzxBOYsq1TSkZdiSNE2uQFlRpAqUVVmpQAhNrQJ12dInyDNkdYI_KCkzKIRQy2IRqhpDpKrwn4Y1RqdisOuqrBkVRVUZRlVdn0GtbqnWYuxKmixNEKxCK4VjYxbNmpbBtGoqDM1pZKu6ZlQ0TVetimZC2ZxgXeVX0oiXc3CvxOhnPw09bQOKVdXXZQPXnYvjvcOD09uL-_bBYad52vw8ODq3P592--HxmWore2b93fvAPx191d9fm-S6PrKZjdzH3KgffiW3jbp82JQ-OlfD5kVTPr-81m8-7X_8fP1Zo8HH3tcRujvntuN0D82OYhx3-lH9Xj1vd6zosHWL6l348b12YqK7w49Tm-qr1aBTp1-RWiUDGNuWFg36hns1-EAOrBBF8u3x51t8_k2rn95dY25rg_1BrV11BprS9oM5m_ttJ46gw1hlyV_clphZcVCWgUtxj9udEccs8w053lINk8iU2fR0_IczcEVTlPVbOVQMaxVb1w0ja_GypU9jgnm7ly3NHFs_1BWjAjWdtclhAkOVniAfyKayDlZQZMYECjSsiqYYlvJzPAGVhCcybFHRNVky05xhSmsijNvalDD2beni494BPewxJ3oXHfWG9vfud_t4eHL3zbUH7xtB_2pEL07fDYcfv582z8Pr2Ll2b3W4P6QXt05MHKfnjb3DveNr-d1V_-bT0c1Qvm19vPj-2Wv6PdhF6JgFX_19pN-P9pXbZvvkvHqvvm91Qrz_SW20uh_hUSdwPDe6bBz19268oypS3w1CH-m4wZzzOywkku-KcXFsnXQXEYqpDTT4xXeq-Gv1plar_QSpGGpBUhknb49KKoquqmlmgYqS0AtUJAHHaJqWIhpLVeA62Ea1lEfkHKj9MPNA03h6_KNbrO_KLKSa2piLNN3QK5pmSXpRXpKtGXaSZEPAUZKizjOVtS6mag0zTPWhsbd3e3ApXdssxDm8zTLW7Vm75l5-e3feyYY6hyFLAw_Pozul-T34-ME7WY25jm4C5ygnBOrgek89Pe7I1X2o3tBu8P748y1PKy5uPjcH4_TS_6q7tfejT-QWRo1vhkUG1UHrfbVFdKw0SC6D3Q4crws_fUe30QyTRV-IufdldNH-0BqHSF86ZGVGY1ww5SlLXkRoM8xnwcUNDailGioFKdJazKXMuFINtUUNOWZTDfXHIF1ZgasyLzStX4J-VclUKlC1GOWujYoZ4fwAIUvSxmmZrfOxyBnqcG0Ura-Jop2Yog9PL3gl5vz7hWrGWWjzngWVN123mc1G4X4cXF7dvhuZQdX1Gu_lWujv77WyWWn_Mq7gHLFa6qF_Pfqeyk5v7j37_OORjA_g4eXn_fPeDavwHPaDzx-7Emq8-3YBeaUPHnwigzjYPJnJWj93fpiy31VNPeQVokab1tqSe3zTcVwLfjz-3D7vuyokdydRs6ndDogRmR8MyRjoX2pt8-74e--L36o6iqY31PdfvAuW4K6U4WapW5YFlJzhblleyMkz5C3LRQNcWV7IyjP0Lct6Qf6WZUNI4NvsNIEROYNiOD5WYH9cYjo-Wkj-BK7DD9nmivxxC4B91PKws1umJMJlEHoB3S3vBc4I1EgviEh8ZFebTsFGi9d2hHugE6_4DFPkIIq2TyjuhdtH7AdvfYR7zcDzXL9zhjo9VAbcfJZ14W0_kFYZ-KiXHJgkw4BknORgUiuDbxHyXDriTir5nY2_j9so8mh5VsIccbZXkucy6vcDQmuOg53JmdU-6qEOXiZe3PMI9_I7T4Xl98GkARi3SKSGm5Oa2MjHlxFZRdh0n5SM_DJIrq99P3fipYuB_hGjfuAD-edRfuihHt5HYbcgxFPtpyrhF0F8NVGI_LgKOcZeD9OfV0fdQ8Slo4LKmLSeqmJy6QH1sD0myVm-hHlnc49GmBOzv8K-Q1wvLKjFnH5TfU65ZHp3_HDHv5JD9Y1JXQ98SgLPw84-DimJbOoGfmGxF_ROWc6kAci0SORWflnfsT4c_yK-45Gd6ZP1HQ-hh4W-Q8k75_9lfYe8Pr-8Kp1c9rHnXQUU9wqzSbrLVDx-FSSX_9U-cXNST5bUwD6mBK3kEvM75-E30yARWn2eLFkjdkHb5i0zvnMiu_livS_W-8vGP5tD90OHuptwu88iLBPGWQENfx6s-5hi0nP9Qi4qv89UJTM3NhGvqnnP5P268ermXMODerwNyrVJl7dBsTcYsW5Q6s3WrtYo-POL1V-o64W6fulwfZNAeOh4fQOivcTrjxWvP4gpLwzYtbkH4jcXrdc8-ulhInYQtMGBbWOfEtdOoxBKv6Yb3KBcG32UZXNibzCC36DUBx7uYZ8i7zCwo6Xp9kTe2W5TSSd3QHJr_TI-v2D9haVeWOqXDtY3CYQHDtY3IdpLsP5YwfqDmPLCYF2f-5-wf2-wDn9VP_jIgtWG7HVN2Fm7Q2x42chuPBFY4h21zeniqcTwjyz2Qa8fDDFZZbddtnjknbLFZ8L38VA5z4c-slT1wOccgih2DtptbNNVThbmumaOFSZ3wfj2A2zjM89TXgj6F8tUHlnuQxRSTOoopK7fKSzwtFcm5eBXwWSwTVnrM8vEHhvpj5mKPZZsD_q_S4-B2SMvGOA1ZGP1wHfYCfxgBW1kumQ8cOr6E0DunofCfhf3lgo2wW2qx1Su1MVNMdQzTb3XppqFubcx98_-_67ce42087RCuw0K9pJ7z-ti7Tn4Ql2IE_InoIq1HK4tFH_RSdtTEHzFgkTSfrGoM1UJ9V-dpL8w-QuTP_fE_bGToGeQuG8S_Q-duG9CtpfE_bES9w0i9-ES98fe7WeUuD-IatKJe_x7mHwp5cbFQ_A9CHqf-BE9--128tvp-JyKf2Bl3PxtaYfLmbwNjf0-fRka-yt5EdrbUpPb-BtwVjs6qZcuR-ybQqEbYgcMucso7RO3TYdB4ICPyHdKvDOf9A2QYekiFv0NkEonvb7Hcu6Q_aFIvwPXtwlGbKg42ok9PBeajZJeCRSupMvDz9Jx1CJuCOousT1Mi67kNdQADUAv_rwPYB8gyl2CIlxCK3BGpRuEPNDEHeS5SDB98pK6N2Cvulfd-7HVqMLVdDgzli4DYmOCCYiZsrBGZPg7WwT7eBGIPxiEfDt_HdoSrQQ0tQxuwj-zL7KWRs1ZMOAZHuCfE8pdni5eHvZoqd5Frg_22K9rRowhnBz1IobSekCQB2rxHytu0DQ4XrJLpnAlxPU7cumEBD5oun5n3Wqwlk4Of2DyRAXsm1nLpJcl4QqCdrvLmOtq6HbAZd8lLgXxd8XWrQlZTKie28ag7aHwrnSGHTcZCRzyKwWXkjutmD17yEfJtJc95HmAfc9rDbOKCTOiLhsqmfgicu270PUGmKxhZjE5LvdbqrZwPm2x37LSd1hCJ-AlWcybyx2aYImvdWkOja-Zvy1I6fIS0hR6uuy6sp5uztflLBRmGD7-yN_YGnMXKybZAo5wRU3mLkLMr0u94IpLgNKKXlAWU7DIDa5BO1BMv4kf_OCP7vPc4DoWIKbd2P1dDYPqJQ18PO-GftDWCntnKObn2EP-4PqStRRxk1BM2GM3eYuHAi-5ju0S03fKSx65yKeLnKRgJbmzihk55SSPCEasZrfATa46r5hts26y1sO0OwrpGqYV8-Yq3nnVmcVk-RS8MxTz5Ua9syJm06flnRUx8z6Od1bE9Lpx76wsqSw8rHdWxGz78N5ZERPvxr2zIibox_LOipiwH807K2L6fiDvrIgZ-cG8sypm24fyzqqYNx_QO2tpmDVrzYPMxF_xEHtALtWDFvIoeMf-zMxmwOwUepoLM9gy8u5kPYosL_TmygreXDOXiwSfl0gqFImUhFAf-sgDlzbuU4JnJZpAQp7BhK4tXCCruOWuUM14vNkT-3wBFJEAYzKrd90eG2gxoYlEeW3msL-aH2mNrxdhYlUVrX15cLiRNWuiNYuDxpn1zkaNc3FjjghZhGRNYixGYYes6iJZCsSUG9kAIa8ujUFFS4aiQ5HXMFljFwVh3uKLq11Io6IodW36XiRL7nIt0XKXhLXCFcfF_hOfYs9zO5ivTCBFroJXgY4miSRZGh-vG-2FAaPJy9YtjJt_dN2zKl193eJ8MRXh7rsD18eLQlyRALnzivPAVIx7QDHx0cKDmpUnFqeA2WjziCDfpWuRV5z4ZafdQyELz9Yw65rqbavOawijhmcZWBvCoOJZBtaa0Gs8g8BaFzqLpx1Y60KH8TQDa12YiT2vwFoXJmVPNLDWhbz6HAJrXZybPbXAWhemX88psNaFOdnTDax1YSb2dANrXVzEfbDA2hAXcR8usDZWKeOuL7A2xAnMAwXWxirPe60xsLaEUcPSwNp8glGoJQwqlgbWT1IkYWwRi6Q8M5EKZHTqMxOpQEanPTORhOFKLJL-vEQyhCItS1LNFL_CzSSphjDwWp7oLRYBls5c3w38EHTRAINXUKlC7Y-FeyZnn9VgXr-JQ0wG_B962LvPXNvFvj1ir42I_-fmwRIZQ1xfF2aSMwqZzySzuSQsvZKtKpQyisH8RW9M0A_tNmZRZFh6_UqWqzL8gwvBHg2f_k_9VJp8law1MzWEZZkCmWkRxDgYeXmISYD82vwd2F22RLZ09v9yBIdh1kgeChumsKqzNMkVSW8Kclx5xrTbTIAO9nH8KgnA3hC4JEvOU8gq2aYpjO5EybGI5x4sOTaFkVucUnJmnsvK1rbcVW3LFEZmcTa53iX_dCJppiOv6_OTi-uD0hkiIw_7-D8hOESeh-xR6RT13TCvCpFeuFS6QYQ9qfQGNAgG8payNXMJbknzl-D8JT19qR4Rgn1aauJvkUtwGE8N1Iya5NJ_KeqEbxClxG1FFP_1-hWUqor0x1whZNIQ2Xd_vX5lSlUZxs1qth0RZI9AE7FXCJT-O0jWIFdgRfkr7mgTl7o28v56_UpWpaqsSzGnH3ks8AH15Da4pMS9w-As8qjb91xMpsOpFW1-MChLVagWH4z3d3CbyRQmckixHAcDFDJSScR4JUtVOUvEHB-giRw3ClNizq5Kl34HHqPm2YXUOXtPe8LZnlrRnkolRxvqst7Z5jOtkoilHnker8zzi6V8-Gvz8D91Ax-PGPqbuBeQEJcaru8j28Pgir0aJq_GnzWD3KBBBHF2SZm3DWVLzmkGrTzryNpCVrtpU8jQyAzAX0FJqkItG8zEbyabbZp9NPeSRj5AvgP2vMC-A01sBwNMRlnEv5JNqQqheHTWcMWx5Sz48wWElbEqZF2qymZOW-13QLAT2fOuNyt7Rf2rCjXQ6I5CDro4YAGUvWwFtEnQAw0SfMU2dT0MapxmUjam_VWVNWnF3q-13xPos1VzRSzAs_hItnBdUOSPcucVP1JbvC648sTiZ2iL1gVXnlZcfy1YF1x1VmtNj9CuOq8sF6iiiQqDenaO3Pye26BZIPOHCxNrdZV_G5ULlNFElcEnKVOBOpqoNPgkZSpQSBPVBp-kTAUqaaLi4JOUqcDj7qLq4BOUyRKKlFQHbwLXya8O6otZ1lz833XZF3OkVqitXh20hIWwAtXBhSLMVQfNKrQE1cHMhhSsDspSXuKrLcjVtcIlIEtYAltSHtRXLQ-yKphapDyoVWV9aXkwTye6sD6orVYQkCVhgaxIgbAAaJIC4RxoxsU_Vi5bWiF8KHzIkrhStrRGKFCALPqXxqyVLCgSKqIRJv8GN_8ozco4ED-OJSoXCohvtU1bJE3-gpdW3xYWDNe2YJGWV5RGGMoJa4k_Ks18MXF90uTUWV7KjC9lxn9JmVGW9Jc640ud8depM8qSuOBXvNAocFb5E4sLfitUGleeeZWan6DUuOq8S965V7TWuPK0qzxxKSo2Fp94_P0UOf39FPbURBlEIb7EduA78du1-RtW28gLcfLK2ksvoPxtsun3b7s0font5IW_qVbj9-yP28CcNpkvs4wbKjkNx69PHrdRcwfjL90dN9HymmAvtSI9p0UcGk3bGDltWECYlt5c1AZO21g5bRI9plrJUk4zvuMZbcvl5F24yRt5F_VJjwwL9lFSfZS8PjGg4nf7pjEFM5hSqtD8WVDlbfIsquTcbc6DlZy33bO4kvP2ewZYct5-Z5El5233LLRg3mbPYgvmmdYsuGCebc2jC-ZZ1hy6oLo6uqC2OrqgXrCPmupjrIJIJY1IaFWVn0UkzNv5OZ7L2_t8ossDwCwilTwAzCBSyeXWDCKVvL2fRaSSZ3GziFTyLG4WkUqesc0jUskztzlEsn1bFZGKtToiVWl1RKq5XLwIkWoakYpV1X8WkWoxy1fzdn8WuGq-U80BrpoHgTkXnQeBGeCquXSbAa6aZ3OzwFXzbG4WuNpCvk1pSssztzlEakW9aXrkXG8qRqRWlItTiNSKcrGW6pPLxYtQrKVRbEo_CWGtWGik5-3eLIT1fLLMgbCeZzizENbzzGYGwnqu1WTjzDxzmYWwnmcusxDWF4ajaU3lWcwchPWiBJka2ShKkCkIG0WD1RSEjaLmlYKwsVKwqmc-IPmzEDby9m4Wm0Z-aJmDTSNvA2exaeSHGRlsmnk2k8WmuTC-TCc4ecYyCzuzSIRh5lnLvLGbeRYzB2GzaASZHjk3ghRD2Cwaf6QgbBY1rxSErVzzWgTh2W-g_hyErTx0zkLYys188iBs5aFzLtmScvE5k21JuZyeTbekhQBN55NSHkJnYczOhZbjmJ23FEvo86hhPqOXisIyM3ZRXKZzeqkoMFNgZhWyldEs55cp0nCOv1_0trRTD_y22-G3T_x-NB4T-7g34lWuMvCjXguTKc3MN0xOS6ZNDTMJGna2xxPsnAcUh29rxI6_VwiOXUyCfpe9_bMK6sEA-yFQthRWwS_ltiKRH6YO7BZ9qxcEPqDDAKS-jRgCFAKXsrN5_l0lYHsYEV4RbwVhCDzXv6uAoUu7YP7kDvTiI6MRm5R2MQgpCfwOJqAfeSFr2IkQQT7F2AHjAxXWiJ22sCnmDkNAOyB8JMRtt8Jb3WHcDwET3PUBAu0gIlW2ruRRFt4n6GMfeGgURDTcAlddDHoYhRHhVWn_LtaQbOpb5h1AlJXiQQ_1Qz4-tNQtnV_uj49i-pgAyvQTj8UeSvCxB_jhQAgQCHHPtfmjM2xNbRL4_MkOtnLeLV44ZkcJoO22aTfWCHDDqY5eIdCL7C7wEGF_IoIR74V8gCIa9BB17Vmt_VEBYRCrmn3fj4vGdywEfVbL5wM42HP5Olk7votdl26B8wDg-z72Q3eAQeS73yK-HhKffDpbpRJHNTvUiw9B-a43g_ig6wx1eqjChvRBiL121WbPKM1j7g2fdaywLoNWFxGH6bOL0l3ZfrZwOyB4qjYuUBgrz6VsdRNR-XfG-J9jpHLho36HIAcne952SUiB3cX2XT9wfToGQQgUw4iPJ9jQqgUcfjDyZzw-d1DTtoahJPe3QCOivM3UpPy0-VQAs_cEmqxdAknEQEK7BOMYqcgL_E7oOmlZ2SNHFUAJ8sO224kIBmg6DYqnTY5RDhm-khnOMLFdfn55iloj4vq0O7GaRBsOYNvvBn6sSeQ4IPuZTDBk25habwvbQQ-HGetKmclWqXSG-mGplrKcua2Y6C8xs4kNxUBSoKKYyVNQDIGT3ZAhNCzQHx9Z9dB9jNeThNfqgc8pDFH2nFP8FFUsMKIJrXKrCIeoH-9n_Ck-3ugkdRaIESfEeIRXAWHBCe_A9i9WxB-xZhC3Jm6tfYKRk-CETWAHIQ1BGPRwgpFYx9lh_hMmN9kQfkCnZNTFBDOsuuEE3RT32ayJHcSGGQJEiDvAbwSs6-J4AAHHBn4OLQPXp0GGGxZwcbLAmIp5G75nLdx1E4n5MVD4wxyZUFkMkoTG2IVY-dz--x5iR6au_ydXL9uCcCrAnCuId89PuwMwRD5l67HZc0tbYPIlxhiW6Q9OjiVO9g5FBMW7m_lMYdwPgfFhHzcxkBzBcY2Mx5lg2kMjTLZAPQEonjzlR6ZP-U1cHWgFtDtlApq46S5G7P1jYBREf87ADYRdRBI00GFQTRSK-lzFNiKEe2iXJuhlb7XJjh9v4RDjuyq72YqcDqbjrWTDEjbBn8nuhJTBZPKh4bG9MQGSD2kzb8aozcEgIMAhQZ99WjKc2koYeEGVO4N2EPlsjFZIXRpRDn2cMRouBXNdNo0f3OCehDIbis0_Xj0lmC2rzZ7OYtPY7MGmIfLuOBwJZljyfb426raRTWNf5ZLJfrNOKKTVkJ3LM1JLFsOG3GbDVUM76CcLQoC9Ca7ailyP8rlB2A0izwF27DJ6nH8Q8CYuMiCxAdlexMh4q1TaC8KQ-dvJIyATDk1ikhkOVXVJMXI5VJV0mMOhDWY--YBK-d5WxNzmK9rFI6ZnpsCAkSB1ewm3Esx9Nhdr2nHECBoEEf1jCt6MPSX8w3hmCzQxN2Y2LpcItZlHimOkfhdxLkY0zQOIYB_9mUthGUMdur4TDGf4pIuYqKA1YSYexqSlZuxnB70ei1HY87cg9FBvC8x-FH7seEP3PuaasXWPNy1ZRcv1vHixBDvVHurHlsK8TGJDuBN5iGTsJY5t2V23xy_aXYz66UVMuOIwsKMQ2MhntuH6bc-1KUCux26HifBuHLEDJ8Cx4wm7gX2XXVUcNCJ_q1RqkCAsvR5nAtnQv_Qa1NlaJgHi2DWVXoMme5A3y26l1-AStTEYdtmjJb1gwHD9mpNUsqMMwYyPEX91YqlUD_ywVB1P7rj86RMeBccKLVXBOcZOmA6RHEYjpSq49IIhaGE6xNiPI182En_ujD0LUqqCg0moi32nwyJIRkCl0iVzt60Rd7sldij8v7__keGbbJzLbyj_-_sfaL7JiXFL_Ojuf3__o5hv0tFg4kfHzRvYx3T8EG8C_nrgUxJ4HnvqGYeUMFMJ4ieQ0h-2HmNu4uD-5A6Vx6npCUNMoz4nGqboHitlgMQ3xq4hz3_FoV7gM4Ibx80sReHAGCJmDmxE3ZyytXufRJnTiJAfFv3v73_0hSoypbw7s0lpiRc7C7fUi7Tc2Y5T6tLOdgPR7of2XuR6jut33pb-H1Qb7sw=",
-    "codeHash": "ea4671354596e6a48a65be0b02c27ea229c18f29f3200c34af0b9cdfd465be73",
-    "steps": [
-      "leveling-1-12",
-      "leveling-12-28",
-      "leveling-28-38",
-      "leveling-38-68",
-      "maps-white",
-      "maps-red",
-      "endgame-pinnacle"
-    ]
-  },
   "pipeline": {
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
@@ -9510,8 +9590,8 @@
       "notes": [
         "Lightning Tendrils of Eccentricity on Spell Totems is the default link; Arc stays as the four-link clear swap.",
         "Arcane Blessing and Blasphemy/Conductivity are the damage layers; Determination, granite/basalt flasks and Conviction of Power are the physical layer.",
-        "Withdrew the S+ after the gate was found measuring level-16 Awakened supports; legal caps give 295k per totem at pinnacle and 187k at red maps.",
-        "Ratings are 8 tankiness, 8 single target, 7 clear, 8 cost and 6 leveling, medal S; two cheap common-drop uniques are required at red maps and pinnacle.",
+        "Corrected Awakened support gem levels and lowered the build's rating.",
+        "Updated ratings to medal S. Two inexpensive common-drop uniques are required from red maps.",
         "The 28-38 step shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
       ],
       "seasonName": "Covens"
@@ -9701,9 +9781,9 @@
     },
     "leveling-28-38": {
       "goals": [
-        "At 38 the body link is Lightning Tendrils, Spell Totem, Added Lightning Damage, Lightning Penetration.",
-        "Gems new at 38 are Arc, Determination.",
-        "Lightning Tendrils keeps this link until 68, and the 42 points stay on the notables already chosen."
+        "Level 38 body links: Lightning Tendrils, Spell Totem, Added Lightning Damage, Lightning Penetration.",
+        "Add at 38: Arc, Determination.",
+        "Keep Lightning Tendrils's links until level 68 and retain the 42-point tree."
       ],
       "lookFor": [
         {
@@ -10036,7 +10116,7 @@
       },
       "color": "r",
       "support": true,
-      "description": "Supports any skill gem. Once this gem reaches level 2 or above, will raise the level of supported gems. Cannot support skills that don't come from gems.",
+      "description": null,
       "effect": [],
       "tags": [
         "awakened",
@@ -10230,7 +10310,7 @@
       },
       "color": "r",
       "support": true,
-      "description": "Supports any skill gem. Once this gem reaches level 2 or above, will raise the level of supported gems. Cannot support skills that don't come from gems.",
+      "description": null,
       "effect": [],
       "tags": [
         "exceptional",
@@ -10407,10 +10487,10 @@
       "qualityWorth": "optional"
     }
   },
-  "seedHash": "fa27ad34cea0",
+  "seedHash": "acd2b3189557",
   "guide": {
     "summary": {
-      "text": "Arc Totem Hierophant runs Lightning Tendrils of Eccentricity on two Spell Totems as its default clear and boss link, with Marylene's Fallacy multiplying the stronger pulse's guaranteed critical strike and Lioneye's Remorse for the armour, and keeps Arc in a four-link helmet for open layouts. The channel covers a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike), so the same link clears packs and delivers the boss hit. No expensive unique is required.",
+      "text": "Lightning Tendrils of Eccentricity is the default link for clearing and bosses. Every fifth pulse covers a wider semicircle and automatically crits. Marylene's Fallacy multiplies that hit; Lioneye's Remorse adds life and armour. Both uniques are inexpensive. Arc shares the two-totem limit, so placing it replaces a Tendrils totem. Damage shown is per totem.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10424,7 +10504,7 @@
       "factsHash": "44388466518896c9"
     },
     "leveling": {
-      "text": "Level with Rolling Magma, then self-cast Lightning Tendrils: the channel hits harder than self-cast Arc before the totem links, and it is the same skill the default link upgrades. Put the Tendrils on Spell Totem, put Arc in the helmet as a three-link alongside the totem body, transfigure a Tendrils at the Divine Font in the Merciless Labyrinth for the upgraded version, and add Faster Casting when the helmet becomes a four-link at red maps.",
+      "text": "Start with Rolling Magma, then self-cast Lightning Tendrils until Spell Totem is available. Put Arc in the helmet. Transfigure Tendrils at the Merciless Labyrinth Divine Font; add Faster Casting to Arc when the helmet has a fourth link in red maps.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10434,7 +10514,7 @@
       "factsHash": "4f53cda18c2baa0c"
     },
     "maps": {
-      "text": "It runs Concentrated Effect, so swap the support for Increased Area of Effect (or use the Arc helmet) when a pack is spread; the swap costs some damage. This is the step where the uniques arrive: Marylene's Fallacy multiplies the guaranteed critical strike on the stronger pulse into the boss hit and Lioneye's Remorse is the armour and life behind the flasks. The channel covers a semicircle in front of the totem, so the totem clears the pack it is placed in; Arc swaps into the four-link helmet when an open layout wants a chain. Blasphemy with Conductivity is the damage aura, and Determination with a Granite and a Basalt flask is the physical layer. Cap the elemental resistances and keep both Tendrils totems ahead of you; the Arc helmet shares the two-totem cap, so carrying it costs one Tendrils totem. The week-one budget covers the rares; the paste's Awakened support and Empower are trade or drop gems, and the solo-self-found substitutes cost damage, so expect less. The tree's fire and cold walkers are planner artifacts: their damage and cast-speed lines are fire/cold-scoped, so a hand-built tree should cut them for a lightning or life cluster.",
+      "text": "Swap Concentrated Effect for Increased Area of Effect or use Arc on scattered packs, at a damage cost. Equip Marylene's Fallacy and Lioneye's Remorse; cap resistances. Run Blasphemy with Conductivity and Determination, Granite and Basalt. Keep both totems ahead of you. Awakened supports and Empower cost more; use regular supports in SSF. Fire and cold walker passives offer no lightning damage or cast speed; consider a lightning or life cluster instead.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10446,7 +10526,7 @@
       "factsHash": "346a055931328a80"
     },
     "bossing": {
-      "text": "Place both Tendrils totems before the burst (they expire on a timer, so recast them before they run out) and keep Conductivity on the boss. Replace a totem after every phase that clears the arena; the stronger pulse is the damage window, so the totem has to be channelling before the boss commits to a slam. Awakened Empower in the six-link is the pinnacle damage bill; the red-map paste uses the regular support and keeps the import cheap. Awakened Elemental Focus cannot inflict ailments, so this link does not shock; the red-map link can.",
+      "text": "Place both totems before the burst and refresh them before expiry or after arena resets. Keep Conductivity on the boss. The stronger pulse needs time to channel. Regular support gems suffice for red maps; Awakened Empower is the pinnacle upgrade. Awakened Elemental Focus prevents shock.",
       "status": "signed",
       "signed": {
         "by": "maintainer",

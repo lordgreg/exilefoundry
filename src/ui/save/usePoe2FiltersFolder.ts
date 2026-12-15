@@ -47,6 +47,8 @@ export interface Poe2AutoWriteInput {
   /** The selection hash of the build the builder currently holds. */
   selection: string;
   dirty: boolean;
+  /** Allow checking changed build content even when version headers match. */
+  checkContent?: boolean;
   /**
    * Proves that a file written before snapshots existed still belongs to this
    * exact selection and My rules. Only then is it safe to rewrite unattended.
@@ -179,7 +181,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
           return;
         }
         setStatus(
-          `Restored the Path of Exile 2 folder ${stored.name}. Choose Test access to prove writing.`,
+          `Restored the Path of Exile 2 folder ${stored.name}. Browser write permission granted.`,
         );
         try {
           const listed = await listFilterFiles(stored);
@@ -398,7 +400,8 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
       }
       if (
         existing.presetVersion === input.artifact.presetVersion &&
-        existing.appVersion === input.artifact.appVersion
+        existing.appVersion === input.artifact.appVersion &&
+        !input.checkContent
       ) {
         return { ok: false, reason: 'up-to-date' };
       }
@@ -413,6 +416,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
         return { ok: false, reason: 'no-snapshot' };
       }
 
+      if (text === input.artifact.text) return { ok: false, reason: 'up-to-date' };
       const result = await write(input.artifact, existing.name);
       return result.ok
         ? { ok: true, message: result.message }

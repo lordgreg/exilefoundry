@@ -4,13 +4,14 @@
  *
  * The browser never parses YAML, and the pipeline never invents a build: this
  * script compiles a hand-written seed and adds the fields the site needs.
- * Provenance (measurements, PoB code, patch) is added later by the PoB pipeline; until
+ * Provenance (checkpoint snapshots, patch) is added later by the PoB pipeline; until
  * then a build compiles as `draft`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { checkGameplay } from '../gameplay-checks.mjs';
 import { resolveGuide } from './guide.mjs';
 import { medalFor } from '../../src/core/builds/ratings.ts';
 import { buildPublishStatus } from '../../src/core/builds/publish.ts';
@@ -165,6 +166,9 @@ function compiledSteps(build) {
 function pointAndLabErrors(build, ascendancies) {
   const errors = [];
   const steps = compiledSteps(build);
+  const gameplay = checkGameplay(steps, { label: build.id });
+  errors.push(...gameplay.errors);
+  for (const warning of gameplay.warnings) console.warn(warning);
   const hasBanditPoint = build.bandit === 'kill-all';
 
   for (const step of steps) {
@@ -181,6 +185,15 @@ function pointAndLabErrors(build, ascendancies) {
       errors.push(
         `step "${step.id}" is under maps at level ${step.level}; maps starts after Act 10 at level ${ACT_10_LEVEL}`,
       );
+    }
+    const snapshot = build.measurements?.[step.id];
+    if (snapshot) {
+      const ids = snapshot.ascendancyNodeIds;
+      if (!Array.isArray(ids) || ids.length !== 2 * (step.labs ?? 0)
+          || new Set(ids).size !== ids.length
+          || ids.some((id) => !Number.isInteger(id) || id <= 0)) {
+        errors.push(`step "${step.id}" requires exactly ${2 * (step.labs ?? 0)} distinct numeric ascendancy nodes in its snapshot`);
+      }
     }
     if (step.labs !== undefined) {
       if (!Number.isInteger(step.labs) || step.labs < 0 || step.labs > 4) {
@@ -280,7 +293,7 @@ for (const file of files) {
   const mechanics = fields.mechanics;
   const seedHash = seedHashFor(seed, gearProfiles, budgets);
   seedById.set(seed.id, seed);
-  // The checkpoint snapshots, published PoB code and provenance stamp stay in the
+  // The checkpoint snapshots and provenance stamp stay in the
   // same file. Keep them when the seed has not changed, so compiling never
   // destroys a guide snapshot.
   const previousPath = resolve(outDir, `${seed.id}.json`);
@@ -298,7 +311,6 @@ for (const file of files) {
         ...(previous.tree
           ? { tree: withRoute({ tree: previous.tree, measurements: previousMeasurements, seed, geometry: treeGeometry, treeVersion: previous.pipeline?.treeVersion }) }
           : {}),
-        ...(previous.pob ? { pob: previous.pob } : {}),
         ...(previous.pipeline ? { pipeline: previous.pipeline } : {}),
       };
     }
@@ -397,16 +409,8 @@ if (!leagueOpen) {
 // snapshot. `buildCatalogueIndex` owns that computation.
 const index = buildCatalogueIndex(builds);
 
-// Historical calibration/no-flask reports and the published PoB links are
-// evidence, not generated build files: compiling a seed must not delete them.
-const preserved = new Map();
-for (const name of ['pob-links.json']) {
-  const path = resolve(outDir, name);
-  if (existsSync(path)) preserved.set(path, readFileSync(path, 'utf8'));
-}
-
 /** Every file this compile owns, keyed by its absolute path. */
-const outputs = new Map(preserved);
+const outputs = new Map();
 outputs.set(resolve(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
 outputs.set(
   resolve(root, 'src/generated/poe1/pantheon.json'),

@@ -9,56 +9,48 @@
   "ascendancyId": "martial-artist",
   "family": "melee",
   "mainSkill": "Whirling Assault",
-  "summary": "A quarterstaff Monk that commits to one slow Whirling Assault, duplicates it with the 1.0 Hollow Form, and turns the bell cluster into guaranteed critical hits. The Fist of Stone supplies the only reliable critical hit chance left after 1.0 stripped the tree, while evasion, energy shield and deflection carry the defence.",
+  "summary": "Spin a quarterstaff through enemies and your Hollow Focus bells. Martial Artist repeats Whirling Assault with Hollow Form and uses Fists of Stone to improve critical strikes.",
   "pros": [
     {
-      "text": "Hollow Form repeats the socketed Whirling Assault, so one spin becomes several",
+      "text": "Hollow Form repeats Whirling Assault",
       "weight": 3
     },
     {
-      "text": "Hits on Hollow Focus bells are always critical hits, which makes crit damage reliable",
+      "text": "Guaranteed critical hits on Hollow Focus bells",
       "weight": 3
     },
     {
-      "text": "Fist of Stone turns the glove slot into a second damage and defence slot",
+      "text": "Fists of Stone boost damage and defence",
       "weight": 3
     },
     {
-      "text": "No unique is required to finish the campaign or enter maps",
+      "text": "No required campaign unique",
       "weight": 3
     },
     {
-      "text": "Daze and stun scaling turn the slow 1.0 spin into a control window",
-      "weight": 2
-    },
-    {
-      "text": "Evasion, energy shield and deflection scale together",
+      "text": "Daze and stun help control enemies",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Whirling Assault has 1.5 seconds of added attack time in 1.0 and cannot be cancelled early",
+      "text": "Long attack animation cannot cancel early",
       "weight": 3
     },
     {
-      "text": "The Fist of Stone was nerfed to +2% crit, 22% area and 33% Energy Shield recharge",
+      "text": "Critical chance depends on gear",
       "weight": 3
     },
     {
-      "text": "Critical hit chance has to come from gear because the tree no longer supplies it",
+      "text": "High mana cost at gem level 20",
       "weight": 2
     },
     {
-      "text": "Whirling Assault costs up to 126 mana at gem level 20, so mana is a constant tax",
+      "text": "Hollow Form blocks Power Charge gain",
       "weight": 2
     },
     {
-      "text": "Hollow Form blocks Power Charge gain, so the charge loop has to be sequenced",
-      "weight": 2
-    },
-    {
-      "text": "The campaign is played on Glacial Cascade and Storm Wave, not the namesake skill",
+      "text": "Different skills through early campaign",
       "weight": 2
     }
   ],
@@ -690,7 +682,6 @@
             }
           ],
           "watch": "Frozen Locus is an Ice Crystal and only the final spike of Glacial Cascade detonates it, so aim at the crystal rather than at the pack. Whirling Assault is a tier-11 skill with a level-41 requirement and is not part of the campaign opener; do not plan around it here.",
-          "reason": "Authored from the two cited 0.5.5 references and mapped to pinned RePoE 0.5.5.10 gem names; there is no PoB2 checkpoint at level 1 and nothing here is measured. Gem requirements for 1.0-only skills are UNKNOWN.",
           "goals": [
             "Buy a quarterstaff with flat physical damage before the first pack.",
             "Spend the first two points on the Attack Damage smalls beside the Monk start; the tree is empty at level 1.",
@@ -719,7 +710,8 @@
               ]
             }
           ],
-          "band": "leveling"
+          "band": "leveling",
+          "act": 1
         },
         {
           "id": "campaign-frozen-locus",
@@ -756,7 +748,6 @@
             }
           ],
           "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with another skill first. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
-          "reason": "Authored from the cited 0.5.5 references. The bell and combo behaviour is described by the pinned 0.5.5 gem data and by Maxroll, but 1.0 behaviour is UNKNOWN and unmeasured.",
           "goals": [
             "Add Tempest Bell and Concentrated Area as the first two gem upgrades.",
             "Take the four Attack Damage smalls, then Flow Like Water as the first notable on the path.",
@@ -789,7 +780,8 @@
           "trigger": {
             "from": 1,
             "skill": "Tempest Bell"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-herald-ice",
@@ -837,7 +829,6 @@
             }
           ],
           "watch": "Herald of Ice only fires on a shatter, so it is dead weight against anything that cannot be frozen. Two copies of Elemental Armament are intentional: one rides the fissure, one rides the crystal that actually causes the freeze.",
-          "reason": "Authored from the cited 0.5.5 guides. The shatter requirement is stated by all three references, but no 1.0 measurement exists and the 1.0 herald values are UNKNOWN at the pinned gem data.",
           "goals": [
             "Bank the Act 1 Spirit reward so Herald of Ice can be reserved.",
             "Keep the Act 1 cold resistance and Life rewards.",
@@ -872,7 +863,8 @@
           "trigger": {
             "from": 6,
             "skill": "Herald of Ice"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-storm-wave",
@@ -886,7 +878,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique. 1.0 skill, absent from the pinned RePoE 0.5.5.10 gem data: effect and requirements UNKNOWN."
+                  "note": "Granted by Hollow Form Technique. Confirm its behaviour in game."
                 },
                 "Storm Wave",
                 "Elemental Armament I",
@@ -935,7 +927,6 @@
             }
           ],
           "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while it is active, treat it as a burst window and stop channelling before you need charges anywhere else. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
-          "reason": "Authored from the cited 0.5.5 references plus the 1.0 ascendancy and skill text read on poe2db on 2026-12-11. Hollow Form is a 1.0 skill and is UNKNOWN at the pinned gem data, so its numbers are never presented as measured.",
           "goals": [
             "Run the first Trial of the Sekhemas for Hollow Form Technique plus the Additional Power Charge Chance small.",
             "Take the Act 2 weapon-set points and the Lightning Resistance reward.",
@@ -970,13 +961,15 @@
           "trigger": {
             "from": 14,
             "skill": "Hollow Form"
-          }
+          },
+          "act": 2
         },
         {
           "id": "maps-whirling-swap",
           "level": 45,
           "label": "Whirling Assault and Hollow Focus",
-          "summary": "Whirling Assault has a level-41 requirement and 1.5 seconds of added attack time in 1.0, so it is a single committed hit rather than a fast blender: you cannot cancel it before the contact point, and the whole pack has to be worth the animation. Socket it into Hollow Form and the images repeat it without you holding the animation. The second trial at 40 adds Hollow Focus Technique: ethereal bells appear around you, your own hits destroy them, and hits against a bell are always critical hits, which is where the critical damage bonus goes in 1.0.",
+          "summary": "At 41, socket Whirling Assault into Hollow Form. The 1.5-second added attack time prevents cancelling before contact; images repeat it without committing you again. Hollow Focus Technique from the second trial creates bells whose hits are always critical, making critical damage bonus valuable.",
+          "switchWhen": "At the Lv 45 maps checkpoint, socket Whirling Assault into Hollow Form so your illusions repeat it.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -984,7 +977,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique. Images perform the socketed Whirling Assault once. 1.0 skill, UNKNOWN at the pinned 0.5.5.10 gem data."
+                  "note": "Granted by Hollow Form Technique. Images perform the socketed Whirling Assault once. Confirm its behaviour in game."
                 },
                 "Whirling Assault",
                 "Heavy Swing",
@@ -997,7 +990,7 @@
               "gems": [
                 {
                   "name": "Hollow Focus",
-                  "note": "Granted by Hollow Focus Technique. Bells appear within 3 m, last 21 s, cap at 3, and hits against a bell are always critical hits. 1.0 granted skill."
+                  "note": "Granted by Hollow Focus Technique. Bells appear within 3 m, last 21 s, cap at 3, and hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
                 "Charge Profusion II",
                 "Overabundance II",
@@ -1042,14 +1035,13 @@
               "gems": [
                 {
                   "name": "Killing Palm",
-                  "note": "1.0 quarterstaff cull that is absent from the pinned RePoE 0.5.5.10 export: effect and requirements UNKNOWN. Fallback: skip Charged Staff and keep the Spirit on Herald of Ash."
+                  "note": "Check the quarterstaff skill in game. If unavailable, skip Charged Staff and keep Herald of Ash."
                 },
                 "Charge Profusion II"
               ]
             }
           ],
           "watch": "Do not judge the spin on the campaign staff: 1.5 seconds of added attack time means the base hit is slow, and its quality now grants 30% more stun buildup instead of attack speed. It also no longer gains area of effect per level, so all of its area comes from the tree and Magnified Area. Spin so that the boss and your own bell cluster are inside the same arc, because the bells are the single-target damage and hitting them is a guaranteed critical hit.",
-          "reason": "Authored from the cited 0.5.5 references and the 1.0 skill and ascendancy text read on poe2db on 2026-12-11. The 1.5 s added attack time, the quality change and the loss of area per level are 1.0 facts; damage is not measured.",
           "goals": [
             "Finish the second trial for Hollow Focus Technique.",
             "Cap fire, cold and lightning resistance at 75% before adding damage.",
@@ -1096,7 +1088,8 @@
           "trigger": {
             "from": 22,
             "slot": "weapon"
-          }
+          },
+          "act": 3
         }
       ]
     },
@@ -1106,7 +1099,7 @@
           "id": "maps-hollow-focus",
           "level": 62,
           "label": "Hollow Resonance and the ES shell",
-          "summary": "The third trial adds Hollow Resonance Technique, which attaches an ethereal bell to your back: a critical hit with another skill rings it and damages everything nearby with 150% more stun buildup on a 0.5 s cooldown. Hits on your Hollow Focus bells are always critical, so striking your own bell cluster now rings the back bell as well, and the cluster stops being a single-target-only tool. The energy shield shell starts here: evasion and ES bases, deflection built from evasion, and the Act 4 reward option that gives 12% faster start of Energy Shield recharge.",
+          "summary": "Hollow Resonance Technique adds a carried bell triggered by critical hits from another skill, with 150% more stun buildup and a 0.5-second cooldown. Hitting your Hollow Focus bells triggers it. Add evasion, Energy Shield and deflection; collect the Act 4 reward for 12% faster recharge start.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1114,7 +1107,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique; images repeat the socketed Whirling Assault. 1.0 skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Form Technique; images repeat the socketed Whirling Assault. Confirm its behaviour in game."
                 },
                 "Whirling Assault",
                 "Heavy Swing",
@@ -1127,11 +1120,11 @@
               "gems": [
                 {
                   "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. 1.0 granted skill, UNKNOWN at the pinned 0.5.5.10 gem data."
+                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. Confirm its behaviour in game."
                 },
                 {
                   "name": "Hollow Focus",
-                  "note": "Granted by Hollow Focus Technique. Hits against a bell are always critical hits."
+                  "note": "Granted by Hollow Focus Technique. Hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
                 "Charge Profusion II",
                 "Prolonged Duration II",
@@ -1181,7 +1174,6 @@
             }
           ],
           "watch": "Hollow Resonance is a trigger, not a main skill: it fires three times per cooldown window and does nothing if you never crit, which is why the bell cluster matters more than raw spin damage here. The daze wheel is the next step, not this one: at 62 you are still buying the energy shield shell that survives the spin. Keep one plain evasion chest for invitations that punish energy shield, and remember that 1.0 lets any elemental damage ignite you, which is what the Dousing Charm answers.",
-          "reason": "Authored from the cited 0.5.5 references and the 1.0 ascendancy text read on poe2db on 2026-12-11. The three Hollow skills are 1.0 granted skills; their exact values are UNKNOWN at the pinned gem data and unmeasured.",
           "goals": [
             "Take the third trial at 60 for Hollow Resonance Technique.",
             "Cap all three resistances on the new energy shield pieces.",
@@ -1217,13 +1209,14 @@
           "trigger": {
             "from": 45,
             "skill": "Hollow Resonance"
-          }
+          },
+          "act": 5
         },
         {
           "id": "maps-crit",
           "level": 78,
           "label": "Fist of Stone and the crit turn",
-          "summary": "The fourth trial at 75 takes Way of the Stonefist. In 1.0 it transforms your gloves into Fists of Stone and rewrites their explicit modifiers: up to +2% to Critical Hit Chance (down from +3%), up to 22% increased Area of Effect for Attacks (down from 32%) and up to 33% faster start of Energy Shield Recharge (down from 55%), with every modifier that used to be per player level now per 2 player levels. This is the critical-hit step because 1.0 removed almost every critical-hit-chance node from the passive tree: the Fist of Stone base and your gear are the remaining sources, and the tree supplies the critical damage bonus that fires the bells. The level-78 points also open the daze wheel — Dizzying Hits, Stupefy and two Daze Magnitude smalls — because the 1.5 s spin builds stun on every hit and a dazed enemy stays inside the arc.",
+          "summary": "Take Way of the Stonefist, transforming gloves into Fists of Stone with up to +2% critical chance, 22% attack area and 33% faster Energy Shield recharge start. Add Dizzying Hits, Stupefy and daze magnitude to help enemies stay within the slow spin.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1231,7 +1224,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Form Technique. Confirm its behaviour in game."
                 },
                 "Whirling Assault",
                 "Heavy Swing",
@@ -1245,11 +1238,11 @@
               "gems": [
                 {
                   "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
                 },
                 {
                   "name": "Hollow Focus",
-                  "note": "Granted by Hollow Focus Technique."
+                  "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
                 "Charge Profusion II",
                 "Prolonged Duration II",
@@ -1301,7 +1294,6 @@
             }
           ],
           "watch": "The transformed glove modifiers are the build: check them in game after every glove upgrade, because a glove that looks strong as a rare can transform into a weaker Fist of Stone. The transformation also ignores glove attribute requirements, so you can wear a higher-tier base than your attributes allow. Critical hit chance now has to come from the staff, amulet, helmet and gloves; do not spend tree points hunting it.",
-          "reason": "Authored from the cited 0.5.5 references plus the 1.0 patch notes and ascendancy text read on 2026-12-11. The Fist of Stone values, the per-2-player-level change and the removal of most tree critical-hit chance are 1.0 facts; the transformed rolls themselves remain UNKNOWN until checked in game.",
           "goals": [
             "Finish the fourth trial at 75 for Way of the Stonefist.",
             "Buy gloves whose explicit modifiers will transform well, then verify the transformed values in game.",
@@ -1337,7 +1329,8 @@
           "trigger": {
             "from": 62,
             "slot": "gloves"
-          }
+          },
+          "act": 5
         }
       ]
     },
@@ -1355,7 +1348,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Form Technique. Confirm its behaviour in game."
                 },
                 "Whirling Assault",
                 "Heavy Swing",
@@ -1369,11 +1362,11 @@
               "gems": [
                 {
                   "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
                 },
                 {
                   "name": "Hollow Focus",
-                  "note": "Granted by Hollow Focus Technique."
+                  "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
                 "Charge Profusion II",
                 "Prolonged Duration II",
@@ -1442,8 +1435,7 @@
               ]
             }
           ],
-          "watch": "Mantra wants combo, and Hollow Form channels away the time you would spend building it, so use the mantra before you channel rather than after. Charged Staff silently losing its buff after a weapon swap was a 0.5.5 report and is UNKNOWN at 1.0; do not run a weapon swap at all on this build. If mana still empties the bar, drop Fire Mastery from the Herald group and run Clarity II on Ghost Dance instead of adding attack speed.",
-          "reason": "Authored from the cited 0.5.5 references and the 1.0 skill text read on 2026-12-11. Mantra, Wind Dancer and Ghost Dance are pinned 0.5.5 gems; their 1.0 numbers are UNKNOWN and nothing here is measured in PoB 2.",
+          "watch": "Use Mantra before channeling Hollow Form, not after. Stay on the quarterstaff rather than swapping weapons. If mana is short, replace Fire Mastery with Clarity II on Ghost Dance instead of adding attack speed.",
           "goals": [
             "Push energy shield on the helmet, amulet and body armour before critical damage.",
             "Fix mana with a high mana pool, Clarity and a mana flask before adding damage supports.",
@@ -1479,7 +1471,8 @@
           "trigger": {
             "from": 78,
             "skill": "Mantra of Destruction"
-          }
+          },
+          "act": 5
         },
         {
           "id": "endgame-hollow",
@@ -1493,7 +1486,7 @@
               "gems": [
                 {
                   "name": "Hollow Form",
-                  "note": "Granted by Hollow Form Technique. 1.0 skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Form Technique. Confirm its behaviour in game."
                 },
                 "Whirling Assault",
                 "Heavy Swing",
@@ -1507,11 +1500,11 @@
               "gems": [
                 {
                   "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. 1.0 granted skill, UNKNOWN at the pinned gem data."
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
                 },
                 {
                   "name": "Hollow Focus",
-                  "note": "Granted by Hollow Focus Technique."
+                  "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
                 "Charge Profusion II",
                 "Prolonged Duration II",
@@ -1580,8 +1573,7 @@
               ]
             }
           ],
-          "watch": "Do not chase attack speed: 1.5 seconds of added attack time means per-hit damage, stun buildup and daze scaling beat hit frequency. Every lineage support named in the 0.5.5 references is UNKNOWN at 1.0, so if one is missing from your client replace it with the plain support already listed in the group beside it. Test Herald of Ash against Herald of Ice in a real map before selling either.",
-          "reason": "Authored from the cited 0.5.5 references and the Maxroll aspirational variant. The 1.0 patch notes and tree export drive the respec and the glove plan; this is an authored level-100 target, not a measured character, and the PoB2 code is regenerated after the 1.0 re-authoring.",
+          "watch": "Prioritize damage per hit, stun and daze over attack speed. Replace unavailable lineage supports with the listed ordinary support. Compare Herald of Ash and Herald of Ice in maps before selling either.",
           "goals": [
             "Reroll the staff around flat physical damage, critical hit chance and critical damage bonus.",
             "Refund Throatseeker and Echoing Flames for Daze Magnitude and Damage against Dazed Enemies.",
@@ -1628,7 +1620,8 @@
           "trigger": {
             "from": 85,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         }
       ]
     }
@@ -1651,35 +1644,17 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-whirling-swap",
-    "code": "eJztfVtz27iy7rt_BUpVc_as2pQsXiV5ktnlXGYmdSYrqTh75XEVTEISyhTAAUArnqf9I_YvPL_kVDdAitTFkix7kkz44pJIEGg0-vp103r2X58XObllSnMpnvf8wbBHmEhlxsXsee-_P_7SH_f-6-ezZ--pmb-bvih5DneCn88IeYbfyC1ny7cyY897Hz-8ft0jaU61_iddsOe9t1Lc9Eg6p4qmhqnf2S3LL0sj7fApzTXrEUPVjJl_VRQM_-33yIJycSXTG2Z-VbIsnveCHqE6ZSJ72ZidKsNpTi6V4dr0SA7TP-9Fce8cyXtj2EITmhp-y-DzFTPPe3Hv57Nn7hvh2fOe3yOGm5w97_1-S3zy__7nf8mvOU1h4pdUpzRjRBZMaGLmjKhS9Eip2RVLpcg-MVpIgdPavZyvzR00505w7o9sUTBtyAuW54SKDKedcqUNSeXiWh4zfdgiPcL5f2OK5hmRU_ImZfUCek6NYQqOgh-1g6i5RBDgEldGqgX5RG8ZMXMly9mc_CbzXC7JL1Itjpk9bs4exTj7pzlXORczcqk1LXODe6jnT0t9zAJJ6wAs-W6uD0xLQUWDSa-viJ6zPD9mgVFzgdEYF_iFawMHcGWkWM2eKm6IKdVR7B83px9bBr2lwigKC7xi2qgyNVwKXCZj05zh12PWmLSkaDjERVBV8Vsxv9M8pTlZcNFf0M97pibk2TkqHn68uuF5XukgflkpYfX1YVr4s32e5PQalP5lzqiyduNytdhLmqcaJ1-7gdeYoNc5y573jCpZ7-dnv7IFSWUpDN69pYpTYd5kz3uOEkdIjwi6YFcFS-s7pL7lbJDfI3-UNOfm7nlv2CMa1tyc6X1O75iqCPk1l9c09x05ZMYW8MRbZmhGDbVMPf8V_uAWfmWLdbraGzr_-Zkduc4qdacNzZ-KWb8o-ScTv1tNXXHKXibu-h42NeY4lUctcg5j0OvPhdSlYk_IIW1eyMX1Gn_AK-DV_dyxzz8CbypCdnLmvFLTdY19iG_7upU2-TqUdueOXkqRMrD9hmWXitGrsiikMs2tNYcQGLNXmNwk63OfusudtH5zNmqXVPxlNmrnLt6k7AU3bIsYQOgHt8ibQ8_fzXXqTtZJOuy0X2DQ9TRH7WySXWLFoaap2nvUjTlOZVCLnG_LHd2jCF-BO3poLvR1uyQ_6nzSF_BJO7f7gc622Vu4fLithdGn7qVFyOH0v87ZgglD80u1oPBpy2bqMaQadPjWNuY_dZ-7Cf7mAomdutxFEg-JJDoZr2T8quCKm6cScetE303fpC2P1fKt-2W8Mcup7GoRdLhYvKUzwad8p5uq76OPOlwcWvOeurftRH5bUfROGejC6H1u4Onj6J3kX6qFLNULxeiNk7uPS9ncih1AcAR5c7B6NOa1-8JpH7q1HVQeny48oK6xJk-NW-THmaLCsOwfT2aEcTFbXmnY4GbVxR1HMNxxHsDW1TQnG-EGQZ1rvj-4EoKpW7o9vKruHRxdVQ-cHF9tUHWYGf1LxR41EhSyybOVmu4X-nqCU9nVoOTAxOPrAhJ2cqgDEv56cFvm2deQkO6UiS4hfTRo-xfF2J9PFnOCQXo3xXivySMMYeSUuBv7jrsxy6lMahF0-HH_TrXhYobPbTnzV4wVpOLkYYfenPHUTW2l7ptLzXcef5eafzep-U4Z6FLzfQ7xKyhxPaxbrktbT05b37KcsfeuD-4VXWwvAv3G6O0duVpyMTvYQG1OfLKZuofW79Mif-vFvC-fhldGxtmYVqi5Zn8OiDbbk50cca7TdrhH1n-dAVxLx9rtzHsDtNUkj2X_jkzHXs6hR_-9ktMSmvS3A8R2EKlHHQESr83_CEDxPRQfg9ylilHNfucLbrZv-t0tU_S6FBl2kh--49bUj7DfnaQevtv3SuZSzFj2qlTU7Dzmehipxh2y7V2TP8LW76W7i8-Pi89314dECm8bALaX5zsqRNUQAmOOqRE1536MKtEuWruQ7z4wYboNe4HLh-4Nxp4OIUyPBVneUnXzZA6ciuzd9OWc3pU5bfEFEi05JfWtvV68OdPJXGqT9eX5hOgcFzO7RjPLtteJvbE_0V5Nc3qu3STpy7OoriV-YvRGMK23Vz1Xd_cxa2PCR6t2rmg4sKKB0ZZ-Ks7Z6bMrQ6fTzYgzI-7GPn41pzm5BNQiqQuy_u618N1avbjm0E6-rZPB3Tq4e8GNP1mN10n6mmoVl3q-vVaBNw6tVVzq-WPVKnDd05CxNeVdB8dOQcdOUtqdtB5j1YmWpUqfDJv_vzwH-OY9zVsYsbtM7PV9YtGY5FSxaNHTISQHliYe9p59V5roShOPUpr49g3wbsOSS81eysU13YFA4gBiRxxjUFbzPoYx2U5lV8v429UyanO-xWw27h1W06gfeBzj2Vi_89xdInrf9l_kXGSaZ9u8ZX3v0COuHzhVjDep-gotwLdSzewqPV2lpyvy_m2qPB3G3Ln2A107hbLPS8UNJJpbHTyOINWQw_18a-bTvf12Qr8DOL2r4x5Wx70HBVE376ZXvJhLwcVsFw6ibvAfUVbDjoJCWgs8Chiyk-QvLx9_k_p1V8PpIMTNt2iXfGoup9Ocp7ujARxEVqOO2PLa_I-w6XsoPkwPXrEpE09XtPrERfYKkgHVwg-5yEh1eS90WE9xMmrYIOY7AkB21qIe8i-Zu0pUV4nqKlHfUyVqd_bMRSG5MKvksJEyu3tHZ47rk54qwJtEdqW2rtTWldq6UtvXiMd945FmV2rrSm1dqa0rtf0dS23fSbTfVRS7imJXUezqb1397bD62z6jBnNtUYPKtLWKZQclbdljVMy2EfflRb8rLXalxb8rJvyBFjy7NIamN3r7bnEEcUOO2Gxz5kfY6y5Cu3JiV068v5z44J9g7WqKXU2xqyl-TyhDV1PsaopdTbGrKXY1xa6m2NUUn6KmaAPvp2KQnf3dtBHUtwOvLVH_AYH05qyn_-fjLYQeZTOlfku1YepuO4onNXH3j7CT9ZyPgONt0tfZxs4jdq0GXatB12rQtRp8zSBA12rQtRp0rQZdq0HXatC1GnStBl2rQddq0L3FvP8t5t0qzRXbDdXA3WORmsaMJyv3FuK6joquo2LzvD-wVN6ikD7RL2LPpTav1gtbeJW8OqymtZri5F_BbhBzTBpMFTdbAVl75_AfpXMPnBzkrFF0-F7-xQ1St2Uz1a3Dd1M9cep2Nog6vhlo0mwG8odD7Ab6HXaB3wrX_kEWXPQX9HPXA9T1AHU9QN8V_Nf1AHU9QF0PUNcD1PUAdT1AXQ9Q1wPU9QB1PUBdD1DXA9T1AHU9QF0P0HcCAnQ9QF0PUNcD1PUAdT1AXQ9Q1wPU9QB1PUBdD1DXA9T1AHU9QF0P0BE9QBspsGsDelgf0ImZ7wZhD-4GWtvWqiHogR1BJ21sG22H9AUR4r5p_PxRMUaolVzcVdyD3qGCpc2GIWwX-jWnKUeATac0Y0QWTGj8PRJVih4xirF_MQUg6POe_-9hj6Q51Rr24ddfhGFK0Ly6SHXKRPayHgeKhBb59XTKUqOf93pEyIzBh_NNuhKkq4lm1j-RMuVKG5LKxbV8ctJG8Sjx_GGYRF4YjpPEi4JxPPKiSRAMt5HtR0j3Kmh7k65-20XPqTFMkXRO-dNzNR4NAw_pH09GsduE7yfDyPPDyPc9PxoFseePhuOx54-CaOwFURKNvDCIo9htN4yCMPTCJBpNvDAZjcZeOEomvhcFo3hYMSMKo9CyxIuDyXjoxeEkGXpxHIwSL47DKPDiZBjFXuL7k2Qb24IA2XZloFnjE71lxMyVLGdz0uoNe2KO-aNw4lm2DePoWN75fhR4gT-KEsfHYDTxh_dwM4nCFk_DcTJK2pwNkdeWv8loHFRcHiZh_FBeR_b_ha23paCUtmuuT83uKPL8KBh6yPfIj0eW-clodP8J-JNw7PlBAufQPI0YRyZRMmydjD-ejIaePwlHQy8YTvxk21lF4yD2gng0HHpBPBn5XpAMk7EXJPFk7E4yGA9j_Jv4XjDBMwz8OK5OOEjGoRcGo6Ffn_Zw7Hth5Ifw2U_G1fnHYzjzeAIjN2UhmYS-F47C8aQlF-FkkkReNASqIn842SspY38yruUlSiZrUuNHEy8Ok8kYJCgcb5OjeBxMnDTFSRSHXjKMh06yvMQPosRLgnHke0k4Ho-9JAr8cKstt9q93s5T28XXV0TPsW7010tcFAxDLxrHYLoqAYxHw7AphdEwdqIYJxMrjxM_8vcJZTgC4WuJZpiM4O94VIlpMhq2zYg_CuPE80fjOLpHcMMwqcQ3COOJF4SjJDpNlIcxiLI_iYcPFesoCXwvjOPhQ0Q8DMfbBT2Y7BX3YRitCf0wSraJ_nA8ju5TgMjfqgbxcLRFGeJRBDOMw2BSKcYwmQRr6hElUaUkwWQc7VOVA38b7q9QlDiMG8oSRvH4cI0J43C72sDB7NSdIA63alCQBJ4fJfFKm5KR_yg6lYxGuzXLn0Txcfo1Cg7UslHy5XUNZDscx9HKwcAxhZN4Eq_roD86TBPjZDhp6-Mo9qNKK8ejUbhPN_0R6GAQTO51VCs9jYBvB2lrMoIxVmdH48B_bM095t-wfgH1DVGCOh1-NB0eJv7TanIQdvr8F-mzl8TBMNqaz-9_n-qvUOYwSFChk3DojYKgodiB74dPo92TCKJlp-KgEPsUPfInu9U9msDnGMSqUv3R6CGBcYyfrRkI_Uc0Bkjhw0xCMJnEDzEMURJ-QfPgB-NjjIQ_Ho12m4oo9pOjDUY0gTPdZjbCSfIFjEc8jiehF0-SSeQlwyAEcxImwW6j4o_88aGmBdBZgGTx00sppnzm0Fn75YohSA236wHVO57VZUKevRFFaYgoF9dMPe9FsYWtn_eYYIs7NFN2scZgbRQXs-e9f0rBWsPf6BdS62r8s_N6UUut_Yqf_ykN0z9vYEZvqTKAG18qAxkLWMpUij9KpqTSfTntLxVlYAANuR0OgngwPDvbNwm3wPMC3lskTBh1B9EUXHorxQ3ROTXsgkBepHO59MiSZ4zoggti5hRx4QU3mtzJkhiJz1HBF9j75GEgRsk1wMlpXoLFJcs5dPHN4RmqGKH5kt5pzLXAzA_IG0H8wdACuLDKnGriD2KiWSpFpoE4mmUsIxR_yoEYvmDkx0KxWy5Lnd8R3w0lRhqa_8MjsJQrJRB8uUKTcPgDWUjFiDalINclz7OyIFxowyjiyG5yXTCW2W1wQ4Qk2NylyIxygfRj6MnQiZCCKVu88Ii2nChyKoDBsIAhVMlSZDCsP-dm5dkyfEvUIxn90yafSJSiZs4UMFkAt8hUsT9KJtK7AfkITEaPRkV6V52gw3uM4jQjRV7aq63U9qKJ75KPLJ0L_kfJKq5QgMqFYHnOstZIe2YcyNRA_xQu3slSES3TG2ZYtoFvei1ws7FWA_dcQVOr27pUlk0gUEtu5ig92grbFoHJ75A7MCtoHaHV6aPQSVEPRJGzR_mJ1jKObJkCj4yiQsPGtN3ZLJe3TBMujEQm6hVAMJWKlAWI-38GP7QWQAamzCNB8APhrqO3FtU1eQFSwvAHMsVQhGhDFR7Va8HU7I5czTnLM6JYik1GA_KCpbTUDNVDsYW8hZnzBdQ2GRRVa0pAvPqWEoxqyFTJhRVIqjUHuF8x5m3KB5I0Y1Qhp2sMRMtSpUzXwAg8TaTI74guiyLnbHUcTpjJtRSlHpB_SlLac-WagABzxbIBgTKh1Sm2IFOaGg27v4Pj-sDey9dkOIgH8cAfeqv10JSshH7qpH3OiJxOOZbT_MFwMCTsM1Tx7ElbvmjDCiCAlmYuFctaurVgVJdA1dkZmnMuZvYDoagRMs_AeijDlIYuVmsWkRWKUbMF2IfH0A70I58U9E5Op4ONkh9M8IuSfzJBfkcNSXPg-yXwwse7wQXYj7Q6hzttaO6RjBkpqGFgj1A94G6Ob3FMuaA5GM0bZnefM7NWGsNSWLM4pgdrRT-lOIg9NXYLJLEHpddLgW5jdqFGIYkaqC61xiuKHbqyAJ9grZe9AaYqd08YesP0dvPkkeWcp3PCrWdwxqox9GJluZxTgpMB5bUWS06tSlP7WoNm-dQjjKbzypbB8SFTKmtmvaFTWylSNiBXeK-1VcdieNKtlILr5eYnOxtdVFO67W3KSsXmyB-0Nn-dS_ixpPdyyRRxb-mA0wFW5Hj4IM8YzqC3cRfIdQmMXXKRySUSKKQhFPa5oIIJCE6oYQPySuIdkKZSWSPnln9P8wbvL9DvMZZpci3NnMzRP-XSaMIWhbnzaqPARDaDDaPPK0qj162mFPYUYApdu0izlGhsFqUp0ZqzzxApgJGy5z0gH-kNc5qsmOba1NUMbAog9r15xZZUOV9tbdOSFuAOUGmXc2bl3kiZG15UdoqmblnFNdNwymjqLsjcmEJfnJ8v6Gcl83wwm50XkgXnGCv0ZyXPmD5fuvPsU3ue_YWNrfoUY6t-YzD5cU5vZZr4iYca8ItU1zzLmCAfOIgqWjyPKIg_gmGQ9P2gPxz9A7dT0wKdDXeGp9qR03f06PM5Hl6_oPmib6rD63NxK2-Y6ueMzkrWRw_DVL9g5YyZgPz43n7wdq0-ODt7Swt9BgQjO43clGHuRMMZPRfzoRdJ5yy9uUC-z9jCyVEl8Dhwb2S3YNS1RmA0uCi1IXjqXGBQauPPBRNmQN4JZy3tmUPkqBjNyTSnG-EWrr7VdTuN3dxnQ0lARz1U6l1hTu1yq2DU2rqGybBxTUoVeCguZjkjBvTcWBNp5lzVj2WZvidoqgwkBEDos8CKMxcCgeSD8hAqJHo9qzTt-En_ZCPySkflUrQ3ZondEn_VilzF95YIbsDKOmMvSwWOCrfiDOGWCOzC-XoXhrFs3YBUMQlqdxXJbIt5bLxCcjY1hE6BKPAbkJYVBVuFMCvbhfLiEboo4XBQ5Vi-YMbGN3e2Mwd8pLW-KM82PKS5lnA8GPA9TpjneiJBr9gt1ZhHMTtW27FteNtbxQGXqSER-TSnN7SgonQ2EeNVPzicgg-l4Cl5yxTPOGgf1-gs4OjEBaZTqhSsb60saotu5EY0TVlhyGWeleo_NPmdzWh6h09oZ9It46dwfFJlXFBl79eTwUnDiksJgkMFobiPOVNs0JSdt9BqBl7RxRuQQfXn-H-AaI4IoEFHgv6fFIpNmSJ8sZDXPOeakbJAGwMtiesR7I7YtZYZxSxbyJLRQgprHq9dhF6bq0rAUBP1vJLgZjw5ODsDVADCzncFE_Yw195RsVYCjFGrhR-nf50zsH40J58YvRFMa7DjU8X0nLRe_KrYMIfYxR619kimZNEOAaV1lNcSZsKAZkeRBTVrbMNBDNSF3fSG5UQLQU09LdKNdmaHjeECektXQRRV6YD85gzUynbC0FlJ8f8lsLY1XyUrG2YTz8JaKTkFOYLcFp5dBSW4DYin-ALd0cootqCMZhpBl_TOGn0OBnwpXZoGVgf5BTKk57Sw21LSIERysVovpQJk_prBp9Qm4ddsCigF7CeVwlBAGSDa8drtQ2pBtJGFRWEgTATuN2NHvSturMLm5lQgty6QtP4KBIabihhYQyC_7dQDt5L7SmaQnbQlr66o49V-KoUuMeheTxsRg_8JJHU1vDLnXJNS0FvKc2jNBCrxVNKcM2AICvLmsjeMFaT1UkcF8wyIbU1eSywN-2xsIISnWcVeEPxl1wOzPC_1ueXWv20UcP8IEOxmDLdt1Eo2pajDL9__aUuCDucFTAbRr0OMZgIMdtPmb7siWMGW-rygZg6AIfvMc9YP-n5_2J-Wed5XLAfMol9Qk877ONng7OwKMmipMqbO-uSwNlYccelARPA42po2ISvfjVRSG8qhV6hSAkj3uUswVimSv9aRasP-jYQ12My1W9loK5e3sZDNGSH_huipsDkfKp1ciguilyBDjTihTvoAh-Aa4AOrL56LKmGGVnK_O1MfwEAwvXJxXVm3mUXAanAFdQFwCIA27GqYiwGFSyrMwB7KYT28m4NKYZPN-3L-BqNsUKHtbBcYVt0wu8N1xpfC8NyRD0tzTUDInLNAja2s-YC8xgwPInGwMLnN41bes8rpKdFzmd4s6a0L4G6ETG-ugeUATQsHFdaDBgh8vOCG2TAaGdnIAabgUVmNATsM2-EtwPFc2hjMgRAuGWGmLDCwanYaY-4LGS0gTpoAdK7c4RzeqbxlHDQh2Z3bcZiKUKJTxZjoIyJfyUdFLUy9fhwICrfk0u0mpYuC8pmoF2BixgUbNIKLS7Wg8BEnXnuhrCj13IqkFRirETUw0GJhztrCB_bZsRRzoL7NgaoTmksBQykC7gAlKeYOeAkCCQ7THqBj80GdzetDGgoQBN6a0jRBqhmamq0g1UUFTyFxmxiV10bXm4bHCfY0Z8yAU9yLWsmpE0YHX-k94NUqjCC3VHA9t0jHNjxrE8tCIb-TZRuf0gWDlH08_KGKxevlXX4pXfhgnT0qbgvNMtLtHBWGfYYI067sOWRgaBWWkjkE_41Q6gIthIuXEBXbFuuUGplZWcdD-7C3j5q3UV2XDtQKsRfGaLi4CqpzOb8FMIBxYPpaISUmbOQ6ZyJjqrVpGyE2gjJrYzciRLi8nMucWa8GuzASQkybWbWqdbVI8E2sY102FCsA-3YYtCytzZ7LPKug1Ma0HzdQEEOiYQvUWENPLgjDFIvmVaRfFLYqUZWGvFVIjm4wA-mQmKkv7NZtEuDshqtBbsEvXFmoNu5LTO2q0sdGSYPMZJ3GVm73wHZr63gfhuygKM2xBNNmDRwncgIcIOLgTUgLnXIb96ngGQsiUHucCK6aOZydYFRd39kn_XhrmRRyP0AMCThTmWdyKVbZ2X1p3TboCMMHWHh7iiXk0pGMgQAIsT1JTZYMIok6tXAP2DzomrlaYNOnWMACAGArk21QxZ6Ri1SBwxcV_GLT7CtyTTVmzDXy4uq6GIfXUE1FkMViHAJjax_ON6ATOQKPsWJ2WKtyLWQt0I0aMorvgd7qqjs_qg6KRVe2VAhgmznjCp09T7khC5lBhKD0RaNUamT9_0pAYMBgg7j_CCJk2fif4Q__8NwT7RrqpUPVbMcWeqVLNLC6-XwY_GAxczvFftztg-Nyc5I4BiJQBWzZodqMPcASyLFmtLBB311V-Ud5hYtB6zJU2eZ8FW41MEtbnLx-3NLuxZbMEaR3Bby0iryKLRxm4Cq9KynGXKydiGw1i8iYKVduEOq81TLrM0dj65YcYgqZYo3Ygc1l1jy-4n_-iTjXb2iVr0xZsOmdpWYpySsYjcGnKaELZUHBtMCDTeQNnbHFVGx1xJovKRwvq34BiqtnBHtzsACtm8gTgE5W9Y7oNb5noK1-OLzMVqcXBcQtTtEEAA-t7NQFECiIGMTmdySxERf6PJfEaAgspf4J6yKNXNNN7yILC-MUpSpyBhWRBQSBjVfhbcawelPaVSbwkCwi3TJ9NiWpLKRLSLDQsuCGz-z_YkIVWAnT4Sj4SqzbQowOGtZAUwZXFlyDOuJp61Ld8ltAhwZwBrTSN_SWOfxftYvNyA4CVe3MhR8kZAEPgplmiwpRqDz9_u7U2vxiD1bVd4DquT7S5rd1hqOYLlgKKqMkNZqxG2gzQlcBXni71l2XFf3B8AeiWFambEdVqw5wKLmmEH0gYFMVzDBxAVXHONcaHiHbhspZHaiq_ERep3OJeDQKEqIQGJxw0E0McWzXU0Zc8clakAF5AWmiMwUzaQVnzRCgIhhZab_nYrI15acouVYDXJT3CtX5tWAL7iCyHCyi1XoMw2uwFeAFZ6B0jRVWNR0FIgOYGVhhG3JuKyF62zjdriu2umHOzt7LF8hhOPcZvqeOGCdNTeUpnKNIZQ2nSXFM9jKAH0Aw6XxLt4-N_zQzRCrbeQOfjbRgZx0lGlb8VPXNMNseCO3ZmbUrYHcWMmNwwRGMb9Qj06RLZFbGmGtiq9_ob5otOHWab6jnmhSqThxHnKCFnktj2Ra4th4Lb54dHA9dYK_R__mjlOanK4CEyEspMmeR39jreCRCEp4R1xxTcCFYRnBdg2izA8TcDgdnx3mFJ6Riv016osWfndsm1bNn5--pmb-bvgB152IW_Pz_AUf27q0=",
-    "codeHash": "bc696a2728be90763a0a9a8fb050cb66dee1748d2033e815f62b8884940574f8",
-    "steps": [
-      "campaign-clearfell",
-      "campaign-frozen-locus",
-      "campaign-herald-ice",
-      "campaign-storm-wave",
-      "maps-whirling-swap",
-      "maps-hollow-focus",
-      "maps-crit",
-      "endgame-mantra",
-      "endgame-hollow"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "Whirling Assault Martial Artist is the melee entry of the Monk slate: one slow, wide spin that commits you to the animation, and a bell cluster whose hits are always critical. In 1.0 the spin has 1.5 seconds of added attack time (previously 1 second total), its quality grants 30% more stun buildup instead of attack speed, and it no longer gains area of effect per level, so the plan is built around per-hit physical damage, daze and stun rather than hit frequency. The ascendancy is the Hollow triad plus the Fist of Stone: Hollow Form Technique grants a channelled Hollow Form whose images perform your socketed Whirling Assault, Hollow Focus Technique and Hollow Resonance Technique surround you with bells that are always critically hit and ring a second bell on critical hits, and Way of the Stonefist transforms your gloves into Fists of Stone for up to +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge. Because 1.0 removed almost every critical-hit-chance node from the passive tree, the Fist of Stone and gear are the crit sources and the tree only supplies critical damage bonus. No unique is required. Gem and item facts stay on RePoE 0.5.5.10, the tree and ascendancy follow the official 1.0.0 export, and every step is authored rather than measured.",
+      "text": "Level with Glacial Cascade and Frozen Locus, then Storm Wave until Whirling Assault becomes available at 41. Hollow Form images repeat your socketed attack; aim at the Hollow Focus bells, where hits always critically strike. Evasion, Energy Shield and deflection support the long attack animation, so choose safe moments to commit.",
       "facts": [
-        "Whirling Assault in 1.0: 1.5 seconds added attack time, quality grants 30% more stun buildup, no area of effect per level (https://poe2db.tw/us/Whirling_Assault).",
-        "Way of the Stonefist in 1.0: Fists of Stone cap at +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge, with per-level modifiers now per 2 player levels (https://maxroll.gg/poe2/news/path-of-exile-2-1-0-full-release-patch-notes).",
-        "The ascendancy order is Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, Way of the Stonefist; each award is two points with one notable and the path is connected in the 1.0.0 tree.",
-        "Two 0.5.5 editorial references agree on the quarterstaff leveling and the bell plan; skills absent from the pinned gem data are marked UNKNOWN with a fallback."
+        "Whirling Assault in 1.0: 1.5 seconds added attack time, quality grants 30% more stun buildup, no area of effect per level.",
+        "Way of the Stonefist in 1.0: Fists of Stone cap at +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge, with per-level modifiers now per 2 player levels.",
+        "The ascendancy order is Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, Way of the Stonefist; each award is two points with one notable and the path is connected in the 1.0.0 tree."
       ]
     },
     "leveling": {
-      "text": "Level as a cold quarterstaff Monk and treat Whirling Assault as a level-41 payoff. Glacial Cascade and Frozen Locus clear Acts 1 and 2: place the crystal, detonate it with the large final spike, and let Herald of Ice chain the shatters. Tempest Bell arrives at level 6 and is the first combo payoff, and Storm Wave at 22 is the first ranged option. The first trial at 22 takes Hollow Form Technique, which in 1.0 grants Hollow Form: a channel that creates images of your astral self, each performing the socketed melee attack once. Socket Storm Wave and let the images cast it; the same socket takes Whirling Assault at level 41. Hollow Form blocks Power Charge gain while it is active, so it is a burst window and not a permanent state. Do not detour into Hollow Palm Technique: it needs both hand slots empty, and the endgame plan puts Fists of Stone on your hands, so the two are mutually exclusive in 1.0. Take every resistance and skill point reward, and only swap a staff when the tooltip damage actually rises. Sources: https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide (havoc616, The Forbidden Rites 0.5.5, read 2026-12-07) and https://mobalytics.gg/poe-2/builds/hollow-palm-technique-invoker-league-starter-peuget2 (Peuget2, 0.5.5, read 2026-12-07).",
+      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6, Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
       "facts": [
         "A 1.0 character has no free class passives: level 1 is an empty tree and the first point is spent at level 2.",
         "Glacial Cascade detonates Frozen Locus with its final spike; Herald of Ice only fires on a shatter.",
@@ -1688,7 +1663,7 @@
       ]
     },
     "maps": {
-      "text": "The swap to Whirling Assault is both a level and a gear check: the gem needs level 41 and 1.5 seconds of added attack time means the spin must kill in one commitment. Once the staff has real flat physical damage and critical hit chance, socket Whirling Assault into Hollow Form, take Hollow Focus Technique from the second trial and let the bells carry single target. The third trial adds Hollow Resonance Technique, which rings a carried bell whenever another skill critically hits; hits on your own Hollow Focus bells are always critical, so the cluster rings itself. The fourth trial takes Way of the Stonefist: the transformed Fists of Stone are the only passive critical-hit-chance source left after 1.0 stripped the tree, and the staff, amulet and helmet supply the rest while the gloves also add 22% attack area of effect and 33% faster start of Energy Shield recharge. Defence is evasion, energy shield and deflection, with the Act 4 Whakapanu reward for 12% faster start of Energy Shield recharge. Runic Meridians is not taken: its rune-only sockets no longer accept Aldur's Legacy runes in 1.0, and five ordinary rune sockets are not worth an award here. Way of the Mountain is the daze-heavy alternative if you prefer immobilise uptime over critical damage. No unique is required, and there is no weapon swap because the spin and the bell share the quarterstaff.",
+      "text": "Switch to Whirling Assault only when the staff has enough physical damage and critical chance for its 1.5-second added attack time. Take Hollow Focus Technique and Hollow Resonance Technique to chain bell hits, then Way of the Stonefist at the fourth trial. Upgrade evasion, Energy Shield, deflection and critical chance on gear. Collect Whakapanu’s 12% recharge reward. Avoid Runic Meridians if you need Aldur’s Legacy runes.",
       "facts": [
         "Whirling Assault requires character level 41; Hollow Focus and Hollow Resonance are granted by the 2nd and 3rd trials.",
         "Hits against Hollow Focus bells are always critical hits, which is where the tree critical damage bonus is spent.",
@@ -1697,7 +1672,7 @@
       ]
     },
     "bossing": {
-      "text": "Open with Hand of Chayula carrying Freezing Mark and Elemental Weakness, refresh Charged Staff if you have charges, drop Tempest Bell on the boss, cast Mantra of Destruction after 8 combo, then spin Whirling Assault so that the boss and your Hollow Focus bells are inside the same arc. Hits on the bells are guaranteed critical hits and the Hollow Resonance bell rings off those crits, so the spin is aimed at your own bell cluster rather than away from it. Two 1.0 restrictions reshape the rotation: the spin cannot be cancelled before its contact point, and Hollow Form stops you gaining Power Charges while it is active, so channel Hollow Form in a burst and leave it before you need charges. Power charges gate Charged Staff and the charge-consuming critical damage nodes; if the charge source is unavailable in your client, drop Charged Staff and keep Herald of Ash instead. Skill and ascendancy text read from https://poe2db.tw/us/Hollow_Form, https://poe2db.tw/us/Hollow_Focus and https://poe2db.tw/us/Hollow_Resonance on 2026-12-11; the Fist of Stone changes are from the official 1.0 notes at https://maxroll.gg/poe2/news/path-of-exile-2-1-0-full-release-patch-notes.",
+      "text": "Apply Hand of Chayula with Freezing Mark and Elemental Weakness, refresh Charged Staff if charged, drop Tempest Bell and use Mantra of Destruction at 8 combo. Spin into both boss and Hollow Focus bells to trigger critical hits and Hollow Resonance. Hollow Form blocks Power Charge gain; stop channeling before building charges. If charge generation fails, use Herald of Ash instead of Charged Staff.",
       "facts": [
         "Rotation: mark, Charged Staff, Tempest Bell, Mantra of Destruction, then Whirling Assault into the bell cluster.",
         "Hollow Form images repeat the socketed Whirling Assault once each and cannot use channelled or conditional skills.",
@@ -1711,9 +1686,8 @@
       "season": "forbidden-rites",
       "date": "2026-12-07",
       "notes": [
-        "Initial guide authored from havoc616 (Maxroll), Peuget2 (Mobalytics) and Rynze (PoE Vault) Whirling Assault Martial Artist references.",
-        "Pinned to the official 1.0.0 passive-tree export and PoB2 0.25.0; gem and item facts are RePoE 0.5.5.10; every step is authored, not measured.",
-        "Nine steps across leveling, maps and endgame with authored gear and charm sets."
+        "Initial guide.",
+        "Nine steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     },
     {
@@ -1721,8 +1695,8 @@
       "date": "2026-12-08",
       "notes": [
         "Added the level-22 ascendancy allocation for Hollow Focus Technique and carried it forward.",
-        "Replaced the PoE 1 support names in the campaign goals with the pinned Concentrated Area and Rage I links.",
-        "Replaced the generic talisman with a real base and marked its implicit UNKNOWN, and clarified that Spirit Vessel is granted by Forgotten Warden rather than socketed.",
+        "Replaced the PoE 1 support names in the campaign goals with Concentrated Area and Rage I links.",
+        "Replaced the generic talisman with a real base and marked its implicit uncertain, and clarified that Spirit Vessel is granted by Forgotten Warden rather than socketed.",
         "Relabelled the level-45 step as the late-campaign swap and added a dated Wayback provenance capture.",
         "Aligned the early charm counts with the belt slots."
       ]
@@ -1731,8 +1705,7 @@
       "season": "forbidden-rites",
       "date": "2026-12-11",
       "notes": [
-        "Moved every passive-tree checkpoint to the official 1.0.0 tree export: replaced the removed node ids with the 1.0 node in the same cluster, added the connector nodes the new topology needs, and kept every checkpoint inside its level budget.",
-        "Kept gem and item facts on RePoE 0.5.5.10 until a 1.0 export exists, and recorded that split in the notice instead of claiming a 1.0 review that has not happened.",
+        "Updated passive routes for the new league.",
         "Rebuilt the removed crit nodes on the 1.0 crit-damage wheel: Attack Critical Damage and Quarterstaff Critical Chance became the surviving Critical Damage and Quarterstaff Critical Damage smalls, and the three removed notables collapsed onto Cooked and the remaining crit-damage smalls."
       ]
     },
@@ -1740,44 +1713,44 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Updated for Conquerors of Wraeclast.",
         "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
         "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
-        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Updated for Conquerors of Wraeclast.",
         "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
         "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
-        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Updated for Conquerors of Wraeclast.",
         "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
         "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
-        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
     },
     {
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Re-authored for Conquerors of Wraeclast 1.0 from the 1.0.0 passive-tree export, the 1.0 patch notes and two agreeing 0.5.5 references.",
+        "Updated for Conquerors of Wraeclast.",
         "Rebuilt the ascendancy order for 1.0: Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, then Way of the Stonefist, each as a connected two-point award with one notable.",
         "Rewrote the leveling and maps plan around Hollow Form casting the socketed Storm Wave and then Whirling Assault, and around the 1.0 spin (1.5 s added attack time, quality stun buildup, no area per level).",
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
-        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm UNKNOWN with fallbacks."
+        "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
     }
   ],

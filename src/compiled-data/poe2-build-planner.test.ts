@@ -34,6 +34,15 @@ describe('PoE 2 Build Planner export', () => {
     }
   });
 
+  it('keeps canonical weapon set slots and skill assignment interval notes', () => {
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'arc-stormweaver')!;
+    const exported = buildPoe2BuildPlannerFile(guide);
+    expect(exported.document.inventory_slots.some((item) => item.inventory_id === 'Weapon2')).toBe(true);
+    expect(exported.document.skills.some((skill) => skill.additional_text?.includes('Weapon set II'))).toBe(true);
+    const spirit = buildPoe2BuildPlannerFile(POE2_GUIDES.find((entry) => entry.id === 'minion-army-spirit-walker')!);
+    expect(spirit.document.inventory_slots.some((item) => item.inventory_id === 'Offhand2')).toBe(true);
+  });
+
   it('encodes the whole guide as level intervals, not one selected step', () => {
     const guide = POE2_GUIDES.find((entry) => entry.id === 'arc-stormweaver')!;
     const exported = buildPoe2BuildPlannerFile(guide);
@@ -101,8 +110,12 @@ describe('PoE 2 Build Planner export', () => {
   });
 
   it('uses the game BaseItemTypes gem ids, not PoB internal variant keys', () => {
-    // The pinned 0.5.5.10 gem facts still know 210 of the 1.0 names; where both
-    // extracts know a gem they must agree on the BaseItemTypes id.
+    expect(POE2_BUILD_PLANNER_DATA.source.unresolvedGems).toEqual({});
+    expect(POE2_BUILD_PLANNER_DATA.gems['Herald of Chayula']?.skill).toBe(
+      'Metadata/Items/Gem/SkillGemHeraldOfChayula',
+    );
+    // Where the committed RePoE gem facts and the pinned PoB table both know a
+    // gem they must agree on the BaseItemTypes id.
     const pinnedIds = new Map(
       Object.entries(gemFacts.gems).map(([name, gems]) => [
         name,

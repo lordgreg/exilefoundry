@@ -13,6 +13,9 @@
       "shieldTags": [
         "str_armour"
       ],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
       "gearFocus": {
         "weaponClasses": [
           "One Hand Maces",
@@ -33,6 +36,13 @@
         "dex_armour"
       ],
       "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Bows"
@@ -54,6 +64,9 @@
         "dex_armour",
         "dex_int_armour"
       ],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
       "gearFocus": {
         "weaponClasses": [
           "Spears"
@@ -77,6 +90,13 @@
       "shieldTags": [
         "int_armour"
       ],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Wands"
@@ -95,6 +115,13 @@
         "int_armour"
       ],
       "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Staves"
@@ -110,6 +137,13 @@
         "str_dex_armour"
       ],
       "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Crossbows"
@@ -125,6 +159,9 @@
         "dex_int_armour"
       ],
       "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
       "gearFocus": {
         "weaponClasses": [
           "Quarterstaves"
@@ -143,6 +180,13 @@
       "shieldTags": [
         "int_armour",
         "str_int_armour"
+      ],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
       ],
       "gearFocus": {
         "weaponClasses": [
@@ -167,8 +211,36 @@
         "str_int_armour"
       ],
       "shieldTags": [
-        "int_armour",
         "str_int_armour"
+      ],
+      "excludedBases": [
+        "Chronal Sceptre",
+        "Clasped Sceptre",
+        "Omen Sceptre",
+        "Shrine Sceptre",
+        "Stoic Sceptre",
+        "Wrath Sceptre"
+      ],
+      "excludedMagicBases": [
+        "Acrid Wand",
+        "Attuned Wand",
+        "Bone Wand",
+        "Critical Wand",
+        "Dueling Wand",
+        "Frigid Wand",
+        "Galvanic Wand",
+        "Iron Ring",
+        "Offering Wand",
+        "Primordial Wand",
+        "Searing Wand",
+        "Siphoning Wand",
+        "Torture Wand",
+        "Twisted Wand",
+        "Volatile Wand",
+        "Withered Wand"
+      ],
+      "excludedClasses": [
+        "Traps"
       ],
       "gearFocus": {
         "weaponClasses": [
@@ -176,8 +248,6 @@
           "Sceptres"
         ],
         "offhandClasses": [
-          "Foci",
-          "Tower Shields",
           "Crest Shields"
         ]
       }
@@ -191,6 +261,13 @@
         "dex_armour"
       ],
       "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [
+        "Iron Ring"
+      ],
+      "excludedClasses": [
+        "Traps"
+      ],
       "gearFocus": {
         "weaponClasses": [
           "Bows",
@@ -212,6 +289,9 @@
       "shieldTags": [
         "str_armour"
       ],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
       "gearFocus": {
         "weaponClasses": [
           "One Hand Maces",
@@ -240,6 +320,9 @@
         "dex_armour",
         "dex_int_armour"
       ],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
       "gearFocus": {
         "weaponClasses": [
           "Spears",
@@ -253,6 +336,25 @@
           "Crest Shields",
           "Targes",
           "Foci"
+        ]
+      }
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "summary": "Daggers and trap tools for the Dexterity/intelligence Shadow, the 1.0 trap archetype.",
+      "kind": "gear-focus",
+      "armourTags": [
+        "dex_int_armour"
+      ],
+      "shieldTags": [],
+      "excludedBases": [],
+      "excludedMagicBases": [],
+      "excludedClasses": [],
+      "gearFocus": {
+        "weaponClasses": [
+          "Daggers",
+          "Traps"
         ]
       }
     }
@@ -418,6 +520,34 @@
       "kind": "ascendancy",
       "characterClass": "Monk",
       "defaultFamily": "quarterstaff"
+    },
+    {
+      "id": "master-at-arms",
+      "name": "Master at Arms",
+      "kind": "ascendancy",
+      "characterClass": "Duelist",
+      "defaultFamily": "melee"
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "kind": "ascendancy",
+      "characterClass": "Duelist",
+      "defaultFamily": "melee"
+    },
+    {
+      "id": "assassin",
+      "name": "Assassin",
+      "kind": "ascendancy",
+      "characterClass": "Shadow",
+      "defaultFamily": "shadow"
+    },
+    {
+      "id": "infiltrator",
+      "name": "Infiltrator",
+      "kind": "ascendancy",
+      "characterClass": "Shadow",
+      "defaultFamily": "shadow"
     }
   ],
   "fromScratch": {
@@ -459,21 +589,47 @@
     "hideUnlisted": false,
     "priorities": [
       {
-        "id": "gold",
-        "condition": {
-          "baseTypes": [
-            "Gold"
-          ]
-        },
-        "alwaysVisible": true
-      },
-      {
         "id": "known-currency-bases",
         "condition": {
           "baseTypes": [
             "Divine Orb",
             "Exalted Orb",
             "Orb of Transmutation"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "abyss-currency-gnawed",
+        "condition": {
+          "baseTypes": [
+            "Gnawed Collarbone",
+            "Gnawed Jawbone",
+            "Gnawed Rib"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "abyss-currency-preserved",
+        "condition": {
+          "baseTypes": [
+            "Preserved Collarbone",
+            "Preserved Cranium",
+            "Preserved Jawbone",
+            "Preserved Rib",
+            "Preserved Vertebrae"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "abyss-currency-ancient",
+        "condition": {
+          "baseTypes": [
+            "Ancient Collarbone",
+            "Ancient Jawbone",
+            "Ancient Rib"
           ]
         },
         "alwaysVisible": true
@@ -540,5 +696,5 @@
     "strict": "emphasize-selected-focus",
     "uber": "strongly-emphasize-selected-focus"
   },
-  "version": "020f0dfc6f91"
+  "version": "3f17c6494b96"
 }

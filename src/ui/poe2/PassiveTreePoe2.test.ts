@@ -126,7 +126,8 @@ describe('PassiveTreePoe2', () => {
     for (const label of ['Zoom out', 'Zoom in']) {
       expect(host.querySelector(`button[aria-label="${label}"]`)).not.toBeNull();
     }
-    expect(host.querySelectorAll('button')).toHaveLength(4);
+    expect(host.querySelectorAll('button')).toHaveLength(5);
+    expect(host.textContent).toContain('changes');
     expect(svg!.querySelector('circle[fill="#e0c070"]')).not.toBeNull();
     expect(svg!.querySelector('[data-tree-surface]')).not.toBeNull();
   });

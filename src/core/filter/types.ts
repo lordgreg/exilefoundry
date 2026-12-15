@@ -20,6 +20,7 @@ export type StyleKind =
   | 's-tier'
   | 'currency-top'
   | 'currency-mid'
+  | 'abyss-currency'
   | 'card'
   | 'card-top'
   | 'gem'

@@ -9,31 +9,26 @@ ascendancyId: gladiator
 family: melee
 mainSkill: Crushing Fist
 summary: >-
-  A block tank that hits back. Retaliation skills in 3.30 cannot be used until
-  you block a hit, so the build is built around blocking: Determined Survivor
-  turns any equipped shield into a flat 50% block chance, More Than Skill makes
-  the roll lucky, and Crushing Fist - a slam with 2193% damage effectiveness at
-  gem level 20 - is the payoff. The axe and shield are rares, so nothing here
-  waits on a unique; the defence is armour, 75% block and life.
-
+  Block incoming attacks, then retaliate with a powerful Crushing Fist slam. The Gladiator's
+  shield, armour and life provide strong defences without requiring a unique item.
 dad: true
 # The Dad chip is the low-APM label, not a lower bar. Crushing Fist is a
 # cooldown skill, so the damage floors are the standard ones only if the build
 # clears them; the profile is measured, not assumed.
 
 pros:
-  - { weight: 3, text: "75% block with a rare shield" }
-  - { weight: 3, text: "No required unique" }
-  - { weight: 2, text: "Damage only needs one button" }
-  - { weight: 2, text: "Armour and life stack with the block" }
-  - { weight: 1, text: "Cheap to start: the main skill is an act 1 reward" }
+  - { weight: 3, text: "High block with a rare shield" }
+  - { weight: 3, text: "No required uniques" }
+  - { weight: 2, text: "Simple damage rotation" }
+  - { weight: 2, text: "Armour and life reinforce block" }
+  - { weight: 1, text: "Main skill available in Act 1" }
 
 cons:
-  - { weight: 3, text: "Retaliation needs a block first" }
-  - { weight: 2, text: "Cooldown-gated single target" }
+  - { weight: 3, text: "Requires a block before attacking" }
+  - { weight: 2, text: "Cooldown-limited boss damage" }
   - { weight: 2, text: "Melee range" }
-  - { weight: 2, text: "Slower clear than a hit build" }
-  - { weight: 1, text: "One-handed axe caps the damage" }
+  - { weight: 2, text: "Slower clear" }
+  - { weight: 1, text: "One-handed damage ceiling" }
 
 ratings:
   # Editorial estimates; only tankiness and cost feed the catalogue medal.
@@ -46,27 +41,29 @@ ratings:
 guide:
   summary:
     text: >-
-      Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. A rare axe,
-      a rare tower shield and the Gladiator block nodes carry it; no unique is required.
+      Determined Survivor provides fifty percent block with a shield and More Than Skill
+      makes the roll lucky. Build towards seventy-five percent block, then use each
+      successful block to open a retaliation window. Cleave and Double Strike carry the
+      campaign until Brutality and the fifth link are ready. The main skill cannot attack on
+      demand, so bosses that rarely hit you are slower.
     facts: [ mainSkill, ascendancyId ]
     signed: { by: "maintainer", at: "2026-11-29T22:46:46.430Z" }
   leveling:
     text: >-
-      Level with Cleave, because retaliation skills cannot be used until you block and the
-      shield block only exists after the normal lab. Take Determined Survivor first, then swap
-      to Crushing Fist when Brutality unlocks and the fifth link is there.
+      Level with Cleave because retaliation requires a block. Take Determined Survivor in
+      the Normal Labyrinth, then swap to Crushing Fist when Brutality and the fifth link are
+      ready.
     facts: []
   maps:
     text: >-
-      Determination and War Banner are the auras; Cast when Damage Taken carries Molten Shell
-      only. Block is the defensive layer, so hold position in packs rather than kiting: every
-      blocked hit is a Crushing Fist.
+      Run Determination and War Banner; Cast when Damage Taken triggers only Molten Shell.
+      Hold position against manageable packs so blocked hits open retaliation windows.
     facts: []
   bossing:
     text: >-
-      War of Attrition ramps while the boss is in your presence, so the fight gets easier the
-      longer it lasts. Keep Enduring Cry up and do not chase: the retaliation window is two
-      seconds after a block, and Measured Retaliation adds another two.
+      War of Attrition ramps while the boss remains nearby. Refresh Enduring Cry, avoid
+      chasing and use the retaliation window within two seconds of a block, or four with
+      Measured Retaliation.
     facts: []
 gearProfile: melee-block
 
@@ -98,13 +95,12 @@ steps:
     sub:
       - id: leveling-1-12
         level: 12
+        act: 1
         main: Cleave
         watch: >-
-          Cleave is the Duelist's first reward; buy Double Strike from Nessa and
-          use it on anything that does not die to one Cleave. Take Crushing Fist
-          as the act 1 reward anyway - the swap is at 38, and the gem levels in
-          the stash until then. Added Fire joins at 8 and Faster Attacks at the
-          same quest. Keep a mana flask; nothing leeches yet.
+          Take Cleave and buy Double Strike from Nessa for tougher enemies. Obtain Crushing
+          Fist in Act 1 and level it before the later swap. Add Added Fire and Faster
+          Attacks at level 8. Keep a mana flask.
         measure: true
         gems:
           - slot: Body Armour
@@ -144,8 +140,7 @@ steps:
         goals:
           - "Level with Cleave: retaliation skills do nothing until you block,
             so the swap waits for Determined Survivor."
-          - Take Crushing Fist as the act 1 reward and let it level in the
-            stash; it is the 33 swap, not the leveling skill.
+          - "Take Crushing Fist in Act 1 and level it before the later switch."
         lookFor:
           - slot: Weapon
             mods:
@@ -161,7 +156,7 @@ steps:
             mods:
               - Movement speed
               - Life
-            note: Movement speed is defence while leveling.
+            note: "Prioritise movement speed to dodge attacks."
         crafting:
           - slot: Weapon
             mods:
@@ -170,6 +165,7 @@ steps:
 
       - id: leveling-12-28
         level: 28
+        act: 3
         main: Double Strike
         trigger: { from: 12 }
         watch: >-
@@ -246,6 +242,7 @@ steps:
 
       - id: leveling-28-38
         level: 38
+        act: 4
         main: Double Strike
         trigger: { from: 28 }
         # The normal lab lands around 33, so a level-38 character has one lab
@@ -254,13 +251,9 @@ steps:
         points: 42
         labs: 1
         watch: >-
-          The normal lab is what turns this into a tank: Determined Survivor
-          gives fifty percent block from any equipped shield, so every blocked
-          hit opens the retaliation window. Stay on Double Strike through this
-          step anyway: a four-link Crushing Fist measures below it at this
-          level, so the swap waits for Brutality and the fifth link. Pulverise
-          is already bought and levelling. Molten Shell is self-cast until Cast
-          when Damage Taken exists.
+          Take Determined Survivor in Normal Labyrinth for fifty percent shield block. Keep
+          Double Strike until Brutality and the fifth link are ready. Level Pulverise and
+          self-cast Molten Shell until Cast when Damage Taken is available.
         measure: true
         gems:
           - slot: Body Armour
@@ -296,11 +289,9 @@ steps:
         gemQuality: 0
         enemyLevel: 28
         goals:
-          - At 38 the body link is Double Strike, Melee Physical Damage, Added Fire
-            Damage, Faster Attacks.
-          - Gems new at 38 are Determination, Molten Shell.
-          - Double Strike keeps this link until 68, and the 42 points stay on the notables
-            already chosen.
+          - "Level 38 body links: Double Strike, Melee Physical Damage, Added Fire Damage, Faster Attacks."
+          - "Add at 38: Determination, Molten Shell."
+          - "Keep Double Strike's links until level 68 and retain the 42-point tree."
         lookFor:
           - slot: Weapon
             mods:
@@ -327,16 +318,14 @@ steps:
 
       - id: leveling-38-68
         level: 68
+        act: 10
         main: Crushing Fist
         trigger: { from: 38, skill: Crushing Fist }
         watch: >-
-          Crushing Fist takes over when Brutality unlocks and the fifth link is
-          available: nothing in the link converts physical damage, so the slam
-          is pure physical. Retaliation is only usable after a block, so the
-          weapon swap and the block chance come first. War Banner replaces Blood
-          and Sand; Cast when Damage Taken carries Molten Shell, which is armour
-          as well as a shield. Take the labs as they unlock: Determined
-          Survivor, More Than Skill, then Measured Retaliation.
+          Switch to Crushing Fist with Brutality and five links after securing shield block.
+          Replace Blood and Sand with War Banner and trigger Molten Shell with Cast when
+          Damage Taken. Take Determined Survivor, More Than Skill and Measured Retaliation
+          in order.
         measure: true
         gems:
           - slot: Body Armour
@@ -437,6 +426,7 @@ steps:
     sub:
       - id: maps-white
         level: 80
+        act: 10
         main: Crushing Fist
         trigger: { from: 68, budget: ssf-start }
         watch: >-
@@ -522,14 +512,13 @@ steps:
 
       - id: maps-red
         level: 90
+        act: 10
         main: Crushing Fist
         trigger: { from: 80, link: 6 }
         watch: >-
-          The sixth link is Expert Retaliation: 78% more cooldown recovery and a
-          longer use window, which is what makes the slam available often enough
-          to matter. Twenty percent quality and capped resistances are the rest
-          of the red-map gate. Swap Expert Retaliation for Concentrated Effect
-          on a boss you can block reliably and the average hit goes up.
+          Add Expert Retaliation for 78% more cooldown recovery and a longer retaliation
+          window. Use 20% quality gems and capped resistances. Swap it for Concentrated
+          Effect on bosses you can block reliably for a larger hit.
         measure: true
         gems:
           - slot: Body Armour
@@ -618,13 +607,13 @@ steps:
     sub:
       - id: endgame-pinnacle
         level: 96
+        act: 10
         main: Crushing Fist
         trigger: { from: 90, budget: trade }
         watch: >-
-          War of Attrition is the last lab and the boss answer: 1% more damage
-          per second the rare or unique has been in your presence, to 100%. Cap
-          chaos resistance, keep Enduring Cry up, and stand still - the build
-          damages nothing while it kites.
+          Take War of Attrition last: rare and unique enemies take 1% more damage per second
+          in your presence, up to 100%. Cap chaos resistance, maintain Enduring Cry and stay
+          close when safe to trigger retaliation.
         measure: true
         gems:
           - slot: Body Armour
@@ -748,11 +737,8 @@ changelog:
   - season: covens
     date: "2026-11-29"
     notes:
-      - "First guide for the Covens league: a Gladiator block tank built around
-        the 3.30 retaliation skills."
-      - "Crushing Fist is the measured main skill from the fifth link; Cleave
-        and Double Strike carry acts 1-4 because retaliation needs a block
-        first."
+      - "First Covens guide for a Gladiator block tank using retaliation skills."
+      - "Cleave and Double Strike carry Acts 1–4; switch to Crushing Fist with the fifth link and shield block."
       - "Determined Survivor, More Than Skill, Measured Retaliation and War of
         Attrition are the four labs."
 game: poe1

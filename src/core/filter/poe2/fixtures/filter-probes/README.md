@@ -1,8 +1,10 @@
 # PoE 2 filter probes
 
 These are reproducible fixtures, not confirmed valid filters. The target
-validation reference is Steam build 26744644 (client tag 0.5.5h), paired with
-pinned RePoE export 0.5.5.10; the pairing is not a proven release equivalence.
+validation evidence was collected on Steam build 26744644 (client tag 0.5.5h),
+paired with the then-pinned RePoE export 0.5.5.10; the pairing is not a proven
+release equivalence, and current game data uses the separate pin in
+`src/core/data/poe2-facts-pin.json`.
 The 2026-12-01 manual run is recorded in
 [`../filter-syntax.md`](../filter-syntax.md).
 The `bp57-*` exact-name probes and their 2026-12-02 load results are recorded
@@ -116,8 +118,9 @@ area gates; `Hide` + `BaseType` appears elsewhere in the same filter (for
 example line 2318). That source evidence shows the forms were used in a real
 PoE 2 filter, but no target-client match is recorded for any area or stack
 rule. The exact thresholds and every expected outcome above are hypotheses;
-this probe does not establish client syntax or semantics. Do not use it to
-enable the PoE 2 Gold rules or mark them verified.
+this probe does not establish client syntax or semantics. The shipped preset
+emits these bands as a beta assumption (`src/core/filter/poe2/presets.ts`);
+run the probe before marking any of them verified.
 
 AreaLevel is not printed by the filter: derive it from the area the item
 dropped in using a cited reference, or mark that row `NOT RUN`. Exact boundary

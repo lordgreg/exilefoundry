@@ -64,6 +64,7 @@ function schemaFor(path) {
     'src/presets/poe1/viscera.yaml': 'build-poe1-viscera',
     'src/presets/poe1/quest-rewards.yaml': 'quest-rewards',
     'src/presets/poe2/quest-rewards.yaml': 'quest-rewards',
+    'src/presets/poe2/campaign-checklist.yaml': 'quest-rewards',
     'src/presets/poe1/gear/affixes.yaml': 'gear-affixes',
     'src/presets/poe1/gear/budgets.yaml': 'gear-budgets',
     'src/presets/poe1/gear/eldritch.yaml': 'gear-eldritch',

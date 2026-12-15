@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/lordgreg/exilefoundry/src/schema/guide.schema.json",
   "title": "Guide",
-  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`.",
+  "description": "One authored guide for either game. A guide owns its steps: what each step measures and what the player should do. Path of Exile 1 and 2 share the identity, step and prose shape; game-specific blocks are conditional on `game`. Path of Building codes are generated from checkpoints and never stored in guides.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -400,6 +400,31 @@
           "additionalProperties": {
             "$ref": "#/$defs/passiveNodeIds"
           }
+        },
+        "attributeOverrides": {
+          "type": "object",
+          "description": "Per-step assignments for choice nodes named Attribute (+5 to Strength, Dexterity or Intelligence). Each listed node id must also appear in that step's checkpoint.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "strength": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              },
+              "dexterity": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              },
+              "intelligence": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
         }
       }
     },
@@ -508,42 +533,6 @@
       "type": "string",
       "format": "date"
     },
-    "pob": {
-      "type": "object",
-      "description": "An exported Path of Building code for the published guide. Required for PoE 2 seeds.",
-      "additionalProperties": false,
-      "required": [
-        "ref",
-        "checkpoint",
-        "code",
-        "codeHash",
-        "steps"
-      ],
-      "properties": {
-        "ref": {
-          "type": "string",
-          "minLength": 1
-        },
-        "checkpoint": {
-          "type": "string",
-          "minLength": 1
-        },
-        "code": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codeHash": {
-          "type": "string",
-          "minLength": 1
-        },
-        "steps": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
     "sections": {
       "type": "array",
       "minItems": 1,
@@ -586,7 +575,8 @@
         "properties": {
           "slot": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Weapon 1 and Weapon 2 are set I main and offhand; Weapon 1 Swap and Weapon 2 Swap are set II main and offhand."
           },
           "base": {
             "type": "string",
@@ -705,7 +695,8 @@
       "additionalProperties": false,
       "required": [
         "id",
-        "level"
+        "level",
+        "act"
       ],
       "properties": {
         "id": {
@@ -718,6 +709,75 @@
           "minimum": 1,
           "maximum": 100,
           "description": "The level the step is read at."
+        },
+        "act": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "The campaign act this checkpoint plays in; drives which permanent rewards are shown."
+        },
+        "gameplay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "playable": {
+              "type": "boolean"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "check",
+                  "context",
+                  "status"
+                ],
+                "properties": {
+                  "check": {
+                    "enum": [
+                      "reservation",
+                      "skill-dependency",
+                      "target",
+                      "support-compatibility",
+                      "acquisition",
+                      "socket-capacity",
+                      "equipment-requirement",
+                      "respec"
+                    ]
+                  },
+                  "context": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "validated",
+                      "verified",
+                      "unknown"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "available": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "required": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "satisfied": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
         },
         "main": {
           "type": "string",
@@ -747,6 +807,11 @@
           "type": "string",
           "minLength": 8,
           "description": "Why this authored transition has no PoB measurement. Required when `measure` is not true."
+        },
+        "switchWhen": {
+          "type": "string",
+          "minLength": 20,
+          "description": "The authored condition for switching the guide's main skill at this step. Also opts the guide into the quick-start panel."
         },
         "trigger": {
           "$ref": "#/$defs/stepTrigger"
@@ -888,7 +953,18 @@
       "properties": {
         "slot": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "PoB equipment slot for the gem group; use Weapon 1 Swap or Weapon 2 Swap for set II weapon sockets."
+        },
+        "weaponSets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [1, 2]
+          },
+          "description": "PoE2 skill activation sets; omit when the assignment is unknown."
         },
         "gems": {
           "type": "array",
@@ -925,6 +1001,12 @@
                     "minimum": 0,
                     "maximum": 20,
                     "description": "PoB skill part for a multi-part skill, e.g. 2 for the Storm Burst explosion."
+                  },
+                  "skillPartCalcs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "Explicit PoB calculation part, when different from the default selected part."
                   },
                   "note": {
                     "type": "string",
@@ -1215,7 +1297,6 @@
           "steps",
           "tree",
           "ascendancyOrder",
-          "pob",
           "guide",
           "updatedAt"
         ],

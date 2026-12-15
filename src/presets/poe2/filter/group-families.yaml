@@ -1,6 +1,11 @@
 # Authored gear-focus archetypes. Every ascendancy below maps to one of these
 # families; the filter compiler validates the item classes against the PoE 2
 # registry.
+#
+# Traps are Dexterity/intelligence two-handed weapons. The ranged and caster
+# families list them in excludedClasses because none of them uses a trap tool;
+# the shadow family focuses daggers and traps, and the melee, spear,
+# quarterstaff and hybrid families leave them visible.
 schemaVersion: 1
 game: poe2
 families:
@@ -22,6 +27,11 @@ families:
     jewelTag: dexjewel
     armourTags: [dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
+    # Iron Ring's physical attack implicit does not help a ranged build that
+    # scales spell or elemental damage; normal and magic drops are noise, while
+    # a rare can still roll life and resistances.
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Bows]
     offhand:
@@ -44,6 +54,8 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour]
     shieldTags: [int_armour]
+    excludedClasses: [Traps]
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Wands]
     offhand:
@@ -55,6 +67,8 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour]
     shieldTags: []
+    excludedClasses: [Traps]
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Staves]
     offhand: null
@@ -65,6 +79,8 @@ families:
     jewelTag: strjewel
     armourTags: [str_dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Crossbows]
     offhand: null
@@ -85,6 +101,11 @@ families:
     jewelTag: intjewel
     armourTags: [int_armour, str_int_armour]
     shieldTags: [int_armour, str_int_armour]
+    excludedClasses: [Traps]
+    # Iron Ring's physical attack implicit is wasted on a caster or totem
+    # build; normal and magic drops are hidden, rare rings stay for life and
+    # resistances.
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Wands, Staves, Sceptres]
     offhand:
@@ -95,11 +116,45 @@ families:
     attributes: [int]
     jewelTag: intjewel
     armourTags: [int_armour, str_int_armour]
-    shieldTags: [int_armour, str_int_armour]
+    shieldTags: [str_int_armour]
+    excludedClasses: [Traps]
+    # The granted skill is fixed by the base. Chronal, Clasped, Omen, Shrine,
+    # Stoic and Wrath grant non-minion skills no summoner uses, so their normal,
+    # magic and rare drops are all noise; unique drops stay visible. The
+    # skill-granting wand bases stay in excludedMagicBases (normal and magic
+    # hidden, rare kept) because a rare can still roll explicit minion mods.
+    # Every skill-granting wand base is listed; Runic Fork, which grants no
+    # skill, stays visible. Iron Ring is wasted on a summoner.
+    excludedBases:
+      - Chronal Sceptre
+      - Clasped Sceptre
+      - Omen Sceptre
+      - Shrine Sceptre
+      - Stoic Sceptre
+      - Wrath Sceptre
+    excludedMagicBases:
+      - Acrid Wand
+      - Attuned Wand
+      - Bone Wand
+      - Critical Wand
+      - Dueling Wand
+      - Frigid Wand
+      - Galvanic Wand
+      - Iron Ring
+      - Offering Wand
+      - Primordial Wand
+      - Searing Wand
+      - Siphoning Wand
+      - Torture Wand
+      - Twisted Wand
+      - Volatile Wand
+      - Withered Wand
     weapon:
       itemClasses: [Wands, Sceptres]
     offhand:
-      itemClasses: [Foci, Tower Shields, Crest Shields]
+      # Crest Shield is the armour/energy-shield shield a minion build wears;
+      # Foci and Tower Shields are other builds' offhands.
+      itemClasses: [Crest Shields]
   - id: bow
     name: Bow
     summary: Bows and crossbows with quivers, mirroring the PoE 1 bow preset.
@@ -107,6 +162,8 @@ families:
     jewelTag: dexjewel
     armourTags: [dex_armour]
     shieldTags: []
+    excludedClasses: [Traps]
+    excludedMagicBases: [Iron Ring]
     weapon:
       itemClasses: [Bows, Crossbows]
     offhand:
@@ -133,3 +190,13 @@ families:
       itemClasses: [Spears, Quarterstaves, Claws, Daggers]
     offhand:
       itemClasses: [Bucklers, Tower Shields, Crest Shields, Targes, Foci]
+  - id: shadow
+    name: Shadow
+    summary: Daggers and trap tools for the Dexterity/intelligence Shadow, the 1.0 trap archetype.
+    attributes: [dex, int]
+    jewelTag: dexjewel
+    armourTags: [dex_int_armour]
+    shieldTags: []
+    weapon:
+      itemClasses: [Daggers, Traps]
+    offhand: null

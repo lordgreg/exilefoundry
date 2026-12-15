@@ -138,6 +138,46 @@ describe('parsePoe2ClipboardText', () => {
     expect(result?.diagnostics[0]?.message).toContain('not interpreted');
   });
 
+  it('accepts the reported rare Omen Sceptre capture and keeps its base and item level', () => {
+    const [result] = parsePoe2ClipboardText(
+      `Item Class: Sceptres
+Rarity: Rare
+Morbid Call
+Omen Sceptre
+--------
+Spirit: 140 (augmented)
+--------
+Requires: Level 26, 9 (augmented) Str, 20 (augmented) Int
+--------
+Item Level: 41
+--------
+Grants Skill: Level 11 Malice
+--------
+{ Prefix Modifier "Burnished" (Tier: 8) — Damage, Physical, Attack }
+Allies in your Presence deal 3(2-3) to 5(4-6) added Attack Physical Damage
+{ Prefix Modifier "Marquess'" (Tier: 5) }
+40(39-44)% increased Spirit
+{ Prefix Modifier "Buzzing" (Tier: 8) — Damage, Elemental, Lightning, Attack }
+Allies in your Presence deal 1 to 13(10-15) added Attack Lightning Damage
+{ Suffix Modifier "of the Apt" (Tier: 4) }
+20% reduced Attribute Requirements
+{ Suffix Modifier "of the Hearth" (Tier: 1) — Mana }
+18(18-22)% increased Mana Regeneration Rate
+15% increased Light Radius
+{ Suffix Modifier "of the Hydra" (Tier: 6) — Life }
+Allies in your Presence Regenerate 8.1(6.1-9) Life per second`,
+    );
+    expect(result).toMatchObject({
+      usable: true,
+      item: {
+        className: 'Sceptres',
+        rarity: 'Rare',
+        baseType: 'Omen Sceptre',
+        itemLevel: 41,
+      },
+    });
+  });
+
   it('accepts a full Magic Crossbow capture and keeps its item level', () => {
     const [result] = parsePoe2ClipboardText(
       'Item Class: Crossbows\nRarity: Magic\nFrozen Bleak Crossbow\n--------\nPhysical Damage: 27-109\nCold Damage: 33-64 (cold)\n--------\nItem Level: 77',

@@ -1,6 +1,7 @@
 import type { Build, GearItem, GemAvailability, GemGroup } from '../../core/builds/types.ts';
 import { socketLimit, splitGemLinks, type GemLinkGroup } from '../../core/builds/gems.ts';
-import Poe1ItemArt from '../assets/Poe1ItemArt.tsx';
+import ItemArtwork from '../assets/ItemArtwork.tsx';
+import { gemArtFallbackKey } from '../assets/item-art-fallback.ts';
 import SlotGlyph from '../SlotGlyph.tsx';
 import Tooltip from '../Tooltip.tsx';
 import BuildGemTooltipFacts, { type GemTooltipRole } from './BuildGemTooltipFacts.tsx';
@@ -221,9 +222,11 @@ function Socket({
           boxShadow: `inset 0 0 0 2px ${colour}, inset 0 0 0 3px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.45)`,
         }}
       >
-        <Poe1ItemArt
+        <ItemArtwork
           kind="gem"
           name={gem.name}
+          fallbackKey={gemArtFallbackKey(Boolean(gemInfo?.[gem.name]?.support || role === 'support'))}
+          compactLabel
           frames="composite"
           className="relative h-8 w-8"
         />

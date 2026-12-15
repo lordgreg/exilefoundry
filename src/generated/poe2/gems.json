@@ -198,18 +198,48 @@
         }
       }
     ],
-    "Archmage": [
+    "Archon of Chayula": [
       {
-        "name": "Archmage",
-        "id": "Metadata/Items/Gem/SkillGemArchmage",
+        "name": "Archon of Chayula",
+        "id": "Metadata/Items/Gems/SkillGemArchonOfChayula",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "buff",
+          "attack",
+          "trigger",
+          "area",
+          "sustained",
+          "physical",
+          "chaos",
+          "duration",
+          "conditional",
+          "storm"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Arctic Armour": [
+      {
+        "name": "Arctic Armour",
+        "id": "Metadata/Items/Gems/SkillGemArcticArmour",
         "kind": "skill",
         "gemType": "Skill",
         "colour": "blue",
         "attribute": "Intelligence",
         "tags": [
           "buff",
+          "spell",
           "persistent",
-          "lightning"
+          "sustained",
+          "cold",
+          "stages"
         ],
         "requirements": {
           "strength": 0,
@@ -267,6 +297,47 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Armour Demolisher II": [
+      {
+        "name": "Armour Demolisher II",
+        "id": "Metadata/Items/Gems/SupportGemDemolisherTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Ball Lightning": [
+      {
+        "name": "Ball Lightning",
+        "id": "Metadata/Items/Gems/SkillGemBallLightning",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "projectile",
+          "area",
+          "sustained",
+          "lightning",
+          "duration",
+          "chaining",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -384,6 +455,30 @@
         }
       }
     ],
+    "Blade of Night": [
+      {
+        "name": "Blade of Night",
+        "id": "Metadata/Items/Gems/SkillGemBladeOfNight",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Dexterity / Intelligence",
+        "tags": [
+          "attack",
+          "trigger",
+          "melee",
+          "strike",
+          "area",
+          "duration",
+          "remnant"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 50,
+          "intelligence": 50
+        }
+      }
+    ],
     "Blasphemy": [
       {
         "name": "Blasphemy",
@@ -463,6 +558,53 @@
         }
       }
     ],
+    "Bloodied Blade": [
+      {
+        "name": "Bloodied Blade",
+        "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "attack",
+          "sword",
+          "melee",
+          "strike",
+          "area",
+          "physical",
+          "channelling"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Bone Blast": [
+      {
+        "name": "Bone Blast",
+        "id": "Metadata/Items/Gem/SkillGemBoneBlast",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area",
+          "physical",
+          "duration",
+          "repeatable",
+          "bone"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Boneshatter": [
       {
         "name": "Boneshatter",
@@ -481,6 +623,45 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Bonestorm": [
+      {
+        "name": "Bonestorm",
+        "id": "Metadata/Items/Gem/SkillGemBonestorm",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "projectile",
+          "area",
+          "physical",
+          "channelling",
+          "bone"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Boundless Energy II": [
+      {
+        "name": "Boundless Energy II",
+        "id": "Metadata/Items/Gem/SupportGemImpetusTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -581,6 +762,48 @@
         }
       }
     ],
+    "Cadence": [
+      {
+        "name": "Cadence",
+        "id": "Metadata/Items/Gem/SupportGemCadence",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Cast on Elemental Ailment": [
+      {
+        "name": "Cast on Elemental Ailment",
+        "id": "Metadata/Items/Gems/SkillGemCastOnElementalAilment",
+        "kind": "skill",
+        "gemType": "Spirit",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "buff",
+          "persistent",
+          "trigger",
+          "lightning",
+          "cold",
+          "fire",
+          "meta"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Chain I": [
       {
         "name": "Chain I",
@@ -632,6 +855,24 @@
           "strength": 0,
           "dexterity": 60,
           "intelligence": 40
+        }
+      }
+    ],
+    "Chaos Attunement": [
+      {
+        "name": "Chaos Attunement",
+        "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "chaos"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -691,40 +932,26 @@
         }
       }
     ],
-    "Charged Shots I": [
+    "Charged Slash": [
       {
-        "name": "Charged Shots I",
-        "id": "Metadata/Items/Gem/SupportGemChargedShots",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "green",
-        "attribute": "Dexterity",
+        "name": "Charged Slash",
+        "id": "Metadata/Items/Gems/SkillGemChargedSlash",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
         "tags": [
           "attack",
-          "projectile"
+          "sword",
+          "melee",
+          "strike",
+          "projectile",
+          "area",
+          "lightning"
         ],
         "requirements": {
-          "strength": 0,
-          "dexterity": 100,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Charged Shots II": [
-      {
-        "name": "Charged Shots II",
-        "id": "Metadata/Items/Gem/SupportGemChargedShotsTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "green",
-        "attribute": "Dexterity",
-        "tags": [
-          "attack",
-          "projectile"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 100,
+          "strength": 50,
+          "dexterity": 50,
           "intelligence": 0
         }
       }
@@ -827,27 +1054,39 @@
         }
       }
     ],
-    "Cluster Trap": [
+    "Cold Attunement": [
       {
-        "name": "Cluster Trap",
-        "id": "Metadata/Items/Gems/SkillGemClusterTrap",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Dexterity / Intelligence",
+        "name": "Cold Attunement",
+        "id": "Metadata/Items/Gems/SupportGemColdInfusion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
         "tags": [
-          "attack",
-          "trigger",
-          "trap",
-          "projectile",
-          "area",
-          "physical",
-          "hazard"
+          "cold"
         ],
         "requirements": {
           "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Cold Mastery": [
+      {
+        "name": "Cold Mastery",
+        "id": "Metadata/Items/Gems/SupportGemColdMastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "cold"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -863,6 +1102,61 @@
           "buff",
           "persistent"
         ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Comet": [
+      {
+        "name": "Comet",
+        "id": "Metadata/Items/Gems/SkillGemComet",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area",
+          "cold",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Compressed Duration II": [
+      {
+        "name": "Compressed Duration II",
+        "id": "Metadata/Items/Gems/SupportGemFastForwardTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "duration"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Conceal": [
+      {
+        "name": "Conceal",
+        "id": "Metadata/Items/Gem/SupportGemConceal",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
         "requirements": {
           "strength": 0,
           "dexterity": 100,
@@ -888,28 +1182,28 @@
         }
       }
     ],
-    "Concussive Trap": [
+    "Conduit of the Stormy Seas": [
       {
-        "name": "Concussive Trap",
-        "id": "Metadata/Items/Gems/SkillGemConcussiveTrap",
+        "name": "Conduit of the Stormy Seas",
+        "id": "Metadata/Items/Gems/SkillGemBrinerotConduit",
         "kind": "skill",
         "gemType": "Skill",
         "colour": "white",
-        "attribute": "Dexterity / Intelligence",
+        "attribute": "None",
         "tags": [
           "attack",
           "trigger",
-          "trap",
+          "melee",
+          "projectile",
           "area",
+          "lightning",
           "duration",
-          "payoff",
-          "hazard",
-          "wind"
+          "chaining"
         ],
         "requirements": {
           "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
+          "dexterity": 0,
+          "intelligence": 0
         }
       }
     ],
@@ -1024,6 +1318,63 @@
         }
       }
     ],
+    "Corrosion": [
+      {
+        "name": "Corrosion",
+        "id": "Metadata/Items/Gems/SupportGemCorrosion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "physical",
+          "chaos"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Crescendo I": [
+      {
+        "name": "Crescendo I",
+        "id": "Metadata/Items/Gems/SupportGemCrescendo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "attack",
+          "melee",
+          "strike"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Culling Strike II": [
+      {
+        "name": "Culling Strike II",
+        "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Cursed Ground": [
       {
         "name": "Cursed Ground",
@@ -1068,6 +1419,43 @@
         }
       }
     ],
+    "Dagger Stab": [
+      {
+        "name": "Dagger Stab",
+        "id": "Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "attack",
+          "melee",
+          "strike",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Danse Macabre": [
+      {
+        "name": "Danse Macabre",
+        "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Dark Effigy": [
       {
         "name": "Dark Effigy",
@@ -1088,6 +1476,26 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 100
+        }
+      }
+    ],
+    "Dart Traps": [
+      {
+        "name": "Dart Traps",
+        "id": "Metadata/Items/Gems/SkillGemAscendancyDartTraps",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "attack",
+          "trigger",
+          "projectile"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
         }
       }
     ],
@@ -1205,25 +1613,6 @@
         }
       }
     ],
-    "Detonate": [
-      {
-        "name": "Detonate",
-        "id": "Metadata/Items/Gems/SkillGemDetonate",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Dexterity / Intelligence",
-        "tags": [
-          "trap",
-          "detonator"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
-        }
-      }
-    ],
     "Discipline": [
       {
         "name": "Discipline",
@@ -1309,6 +1698,26 @@
         }
       }
     ],
+    "Eclipse": [
+      {
+        "name": "Eclipse",
+        "id": "Metadata/Items/Gems/SkillGemEclipse",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Dexterity / Intelligence",
+        "tags": [
+          "spell",
+          "buff",
+          "conditional"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 50,
+          "intelligence": 50
+        }
+      }
+    ],
     "Efficiency I": [
       {
         "name": "Efficiency I",
@@ -1338,29 +1747,6 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
-        }
-      }
-    ],
-    "Electrocution Trap": [
-      {
-        "name": "Electrocution Trap",
-        "id": "Metadata/Items/Gems/SkillGemElectrocutionTrap",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Dexterity / Intelligence",
-        "tags": [
-          "attack",
-          "trigger",
-          "trap",
-          "area",
-          "lightning",
-          "hazard"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
         }
       }
     ],
@@ -1418,6 +1804,45 @@
         }
       }
     ],
+    "Elemental Conflux": [
+      {
+        "name": "Elemental Conflux",
+        "id": "Metadata/Items/Gem/SkillGemElementalConflux",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "buff",
+          "persistent",
+          "lightning",
+          "cold",
+          "fire",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Elemental Focus": [
+      {
+        "name": "Elemental Focus",
+        "id": "Metadata/Items/Gems/SupportGemElementalFocus",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Elemental Penetration": [
       {
         "name": "Elemental Penetration",
@@ -1463,6 +1888,29 @@
         }
       }
     ],
+    "Ember Fusillade": [
+      {
+        "name": "Ember Fusillade",
+        "id": "Metadata/Items/Gems/SkillGemEmberFusillade",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "projectile",
+          "area",
+          "fire",
+          "duration",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Embitter": [
       {
         "name": "Embitter",
@@ -1497,6 +1945,29 @@
         }
       }
     ],
+    "Engage": [
+      {
+        "name": "Engage",
+        "id": "Metadata/Items/Gems/SkillGemEngage",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "attack",
+          "sword",
+          "melee",
+          "strike",
+          "area",
+          "payoff"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
+          "intelligence": 0
+        }
+      }
+    ],
     "Entangle": [
       {
         "name": "Entangle",
@@ -1518,6 +1989,24 @@
           "strength": 50,
           "dexterity": 0,
           "intelligence": 50
+        }
+      }
+    ],
+    "Escalating Poison": [
+      {
+        "name": "Escalating Poison",
+        "id": "Metadata/Items/Gems/SupportGemComorbidity",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "chaos"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
         }
       }
     ],
@@ -1566,6 +2055,24 @@
         }
       }
     ],
+    "Eternal Mark": [
+      {
+        "name": "Eternal Mark",
+        "id": "Metadata/Items/Gems/SupportGemEternalMark",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "mark"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Eternal Rage": [
       {
         "name": "Eternal Rage",
@@ -1603,6 +2110,40 @@
           "strength": 0,
           "dexterity": 50,
           "intelligence": 50
+        }
+      }
+    ],
+    "Execute III": [
+      {
+        "name": "Execute III",
+        "id": "Metadata/Items/Gems/SupportGemExecuteThree",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Expanse": [
+      {
+        "name": "Expanse",
+        "id": "Metadata/Items/Gem/SupportGemExpanse",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -1830,6 +2371,24 @@
         }
       }
     ],
+    "Focused Curse": [
+      {
+        "name": "Focused Curse",
+        "id": "Metadata/Items/Gem/SupportGemFocusedCurse",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "curse"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Fork": [
       {
         "name": "Fork",
@@ -1928,6 +2487,24 @@
         }
       }
     ],
+    "Freeze": [
+      {
+        "name": "Freeze",
+        "id": "Metadata/Items/Gems/SupportGemGlaciation",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "cold"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Freezing Mark": [
       {
         "name": "Freezing Mark",
@@ -1971,31 +2548,6 @@
         }
       }
     ],
-    "Freezing Trap": [
-      {
-        "name": "Freezing Trap",
-        "id": "Metadata/Items/Gems/SkillGemFreezingTrap",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Dexterity / Intelligence",
-        "tags": [
-          "attack",
-          "trigger",
-          "trap",
-          "projectile",
-          "area",
-          "cold",
-          "hazard",
-          "fragment"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
-        }
-      }
-    ],
     "Fresh Clip": [
       {
         "name": "Fresh Clip",
@@ -2027,25 +2579,6 @@
           "duration",
           "orb",
           "remnant"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
-    "Frost Nexus": [
-      {
-        "name": "Frost Nexus",
-        "id": "Metadata/Items/Gems/SupportGemFrostNexus",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "area",
-          "cold"
         ],
         "requirements": {
           "strength": 0,
@@ -2163,6 +2696,22 @@
         }
       }
     ],
+    "Glorious Carnage": [
+      {
+        "name": "Glorious Carnage",
+        "id": "Metadata/Items/Gems/SupportGemGloriousCarnage",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Hammer of the Gods": [
       {
         "name": "Hammer of the Gods",
@@ -2213,6 +2762,24 @@
       {
         "name": "Harmonic Remnants I",
         "id": "Metadata/Items/Gem/SupportGemDissipate",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "remnant"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Harmonic Remnants II": [
+      {
+        "name": "Harmonic Remnants II",
+        "id": "Metadata/Items/Gem/SupportGemDissipateTwo",
         "kind": "support",
         "gemType": "Support",
         "colour": "blue",
@@ -2326,6 +2893,30 @@
         "requirements": {
           "strength": 50,
           "dexterity": 50,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Herald of Chayula": [
+      {
+        "name": "Herald of Chayula",
+        "id": "Metadata/Items/Gem/SkillGemHeraldOfChayula",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "buff",
+          "attack",
+          "persistent",
+          "area",
+          "chaos",
+          "herald",
+          "payoff"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -2482,6 +3073,25 @@
         }
       }
     ],
+    "Hulking Minions": [
+      {
+        "name": "Hulking Minions",
+        "id": "Metadata/Items/Gem/SupportGemEnormity",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "minion",
+          "persistent"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Ice Bite I": [
       {
         "name": "Ice Bite I",
@@ -2610,19 +3220,22 @@
         }
       }
     ],
-    "Inexorable Critical": [
+    "Impale": [
       {
-        "name": "Inexorable Critical",
-        "id": "Metadata/Items/Gems/SupportGemInevitableCritical",
+        "name": "Impale",
+        "id": "Metadata/Items/Gem/SupportGemImpale",
         "kind": "support",
         "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [],
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack",
+          "physical"
+        ],
         "requirements": {
           "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
+          "dexterity": 100,
+          "intelligence": 0
         }
       }
     ],
@@ -2685,27 +3298,6 @@
         "requirements": {
           "strength": 0,
           "dexterity": 100,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Izaro's Prototype": [
-      {
-        "name": "Izaro's Prototype",
-        "id": "Metadata/Items/Gems/SkillGemIzarosPrototype",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "None",
-        "tags": [
-          "totem",
-          "area",
-          "duration",
-          "nova"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -2773,6 +3365,22 @@
         }
       }
     ],
+    "Knockback": [
+      {
+        "name": "Knockback",
+        "id": "Metadata/Items/Gems/SupportGemBludgeon",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Kurgal's Leash": [
       {
         "name": "Kurgal's Leash",
@@ -2836,6 +3444,29 @@
         }
       }
     ],
+    "Lightning Arrow": [
+      {
+        "name": "Lightning Arrow",
+        "id": "Metadata/Items/Gems/SkillGemLightningArrow",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack",
+          "projectile",
+          "area",
+          "lightning",
+          "chaining",
+          "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Lightning Attunement": [
       {
         "name": "Lightning Attunement",
@@ -2873,6 +3504,24 @@
         }
       }
     ],
+    "Lightning Mastery": [
+      {
+        "name": "Lightning Mastery",
+        "id": "Metadata/Items/Gems/SupportGemLightningMastery",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "lightning"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Lightning Spear": [
       {
         "name": "Lightning Spear",
@@ -2895,10 +3544,32 @@
         }
       }
     ],
-    "Living Lightning I": [
+    "Living Bomb": [
       {
-        "name": "Living Lightning I",
-        "id": "Metadata/Items/Gem/SupportGemLivingLightning",
+        "name": "Living Bomb",
+        "id": "Metadata/Items/Gem/SkillGemLivingBombPlayer",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area",
+          "fire",
+          "duration",
+          "remnant"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Living Lightning II": [
+      {
+        "name": "Living Lightning II",
+        "id": "Metadata/Items/Gem/SupportGemLivingLightningTwo",
         "kind": "support",
         "gemType": "Support",
         "colour": "blue",
@@ -3046,6 +3717,24 @@
         }
       }
     ],
+    "Maim": [
+      {
+        "name": "Maim",
+        "id": "Metadata/Items/Gems/SupportGemMaim",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Malice": [
       {
         "name": "Malice",
@@ -3064,6 +3753,29 @@
           "strength": 25,
           "dexterity": 0,
           "intelligence": 75
+        }
+      }
+    ],
+    "Malignant Growth": [
+      {
+        "name": "Malignant Growth",
+        "id": "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "attack",
+          "trigger",
+          "area",
+          "physical",
+          "plant"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -3148,6 +3860,25 @@
         }
       }
     ],
+    "Mark for Death II": [
+      {
+        "name": "Mark for Death II",
+        "id": "Metadata/Items/Gem/SupportGemSingleOutTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "mark",
+          "physical"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Mark of Siphoning I": [
       {
         "name": "Mark of Siphoning I",
@@ -3181,6 +3912,24 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 100
+        }
+      }
+    ],
+    "Meat Shield I": [
+      {
+        "name": "Meat Shield I",
+        "id": "Metadata/Items/Gems/SupportGemMeatShield",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "minion"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
         }
       }
     ],
@@ -3236,6 +3985,49 @@
         ],
         "requirements": {
           "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Minion Splash II": [
+      {
+        "name": "Minion Splash II",
+        "id": "Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "attack",
+          "minion",
+          "melee",
+          "strike"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Mirage Deadeye": [
+      {
+        "name": "Mirage Deadeye",
+        "id": "Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye",
+        "kind": "skill",
+        "gemType": "Spirit",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "buff",
+          "persistent",
+          "trigger",
+          "duration",
+          "meta"
+        ],
+        "requirements": {
+          "strength": 0,
           "dexterity": 0,
           "intelligence": 0
         }
@@ -3309,28 +4101,22 @@
         }
       }
     ],
-    "Null Trap": [
+    "Mysticism II": [
       {
-        "name": "Null Trap",
-        "id": "Metadata/Items/Gems/SkillGemNullTrap",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Dexterity / Intelligence",
+        "name": "Mysticism II",
+        "id": "Metadata/Items/Gem/SupportGemMysticismTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
         "tags": [
-          "attack",
-          "trigger",
-          "trap",
-          "area",
-          "chaos",
-          "duration",
-          "remnant",
-          "hazard"
+          "buff",
+          "persistent"
         ],
         "requirements": {
           "strength": 0,
-          "dexterity": 50,
-          "intelligence": 50
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -3617,6 +4403,53 @@
         }
       }
     ],
+    "Pounce": [
+      {
+        "name": "Pounce",
+        "id": "Metadata/Items/Gems/SkillGemWolfPounce",
+        "kind": "skill",
+        "gemType": "Spirit",
+        "colour": "white",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "attack",
+          "minion",
+          "shapeshift",
+          "wolf",
+          "trigger",
+          "melee",
+          "slam",
+          "area",
+          "mark",
+          "duration",
+          "travel",
+          "meta"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Profanity": [
+      {
+        "name": "Profanity",
+        "id": "Metadata/Items/Gem/SupportGemProfanity",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "chaos"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Projected Mirage": [
       {
         "name": "Projected Mirage",
@@ -3714,10 +4547,50 @@
         }
       }
     ],
+    "Quarterstaff Strike": [
+      {
+        "name": "Quarterstaff Strike",
+        "id": "Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "attack",
+          "melee",
+          "strike",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Rage I": [
       {
         "name": "Rage I",
         "id": "Metadata/Items/Gems/SupportGemRage",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "attack",
+          "melee"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Rage II": [
+      {
+        "name": "Rage II",
+        "id": "Metadata/Items/Gems/SupportGemRageTwo",
         "kind": "support",
         "gemType": "Support",
         "colour": "red",
@@ -3745,6 +4618,22 @@
           "attack",
           "melee"
         ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Rageforged II": [
+      {
+        "name": "Rageforged II",
+        "id": "Metadata/Items/Gem/SupportGemRageforgedTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
         "requirements": {
           "strength": 100,
           "dexterity": 0,
@@ -3911,16 +4800,17 @@
         }
       }
     ],
-    "Rearm I": [
+    "Rigwald's Ferocity": [
       {
-        "name": "Rearm I",
-        "id": "Metadata/Items/Gem/SupportGemRearm",
+        "name": "Rigwald's Ferocity",
+        "id": "Metadata/Items/Gem/SupportGemRigwaldsFerocity",
         "kind": "support",
         "gemType": "Support",
         "colour": "green",
         "attribute": "Dexterity",
         "tags": [
-          "hazard"
+          "lineage",
+          "attack"
         ],
         "requirements": {
           "strength": 0,
@@ -4006,6 +4896,58 @@
         }
       }
     ],
+    "Sacrificial Lamb I": [
+      {
+        "name": "Sacrificial Lamb I",
+        "id": "Metadata/Items/Gem/SupportGemSacrificialLamb",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "minion"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Sacrificial Lamb II": [
+      {
+        "name": "Sacrificial Lamb II",
+        "id": "Metadata/Items/Gem/SupportGemSacrificialLambTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "minion"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Sacrificial Offering": [
+      {
+        "name": "Sacrificial Offering",
+        "id": "Metadata/Items/Gem/SupportGemAblation",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Scavenged Plating": [
       {
         "name": "Scavenged Plating",
@@ -4059,6 +5001,22 @@
         }
       }
     ],
+    "Second Wind III": [
+      {
+        "name": "Second Wind III",
+        "id": "Metadata/Items/Gems/SupportGemSecondWindThree",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Seismic Cry": [
       {
         "name": "Seismic Cry",
@@ -4077,6 +5035,44 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Seismic Upheaval": [
+      {
+        "name": "Seismic Upheaval",
+        "id": "Metadata/Items/Gem/SupportGemUpheavalTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Shadow Assault": [
+      {
+        "name": "Shadow Assault",
+        "id": "Metadata/Items/Gem/SkillGemShadowAssault",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Dexterity / Intelligence",
+        "tags": [
+          "attack",
+          "melee",
+          "strike",
+          "area",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 50,
+          "intelligence": 50
         }
       }
     ],
@@ -4524,6 +5520,27 @@
         }
       }
     ],
+    "Spear Stab": [
+      {
+        "name": "Spear Stab",
+        "id": "Metadata/Items/Gem/SkillGemPlayerDefaultSpear",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "attack",
+          "melee",
+          "strike",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Spear Throw": [
       {
         "name": "Spear Throw",
@@ -4540,6 +5557,61 @@
         ],
         "requirements": {
           "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Spell Cascade": [
+      {
+        "name": "Spell Cascade",
+        "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Spell Echo": [
+      {
+        "name": "Spell Echo",
+        "id": "Metadata/Items/Gems/SupportGemSpellEcho",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Steadfast I": [
+      {
+        "name": "Steadfast I",
+        "id": "Metadata/Items/Gem/SupportGemSteadfast",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "channelling"
+        ],
+        "requirements": {
+          "strength": 100,
           "dexterity": 0,
           "intelligence": 0
         }
@@ -4632,6 +5704,22 @@
         "requirements": {
           "strength": 0,
           "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Stun II": [
+      {
+        "name": "Stun II",
+        "id": "Metadata/Items/Gems/SupportGemOverpowerTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -4787,6 +5875,30 @@
         }
       }
     ],
+    "Thunderous Leap": [
+      {
+        "name": "Thunderous Leap",
+        "id": "Metadata/Items/Gem/SkillGemThunderousLeap",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack",
+          "melee",
+          "slam",
+          "area",
+          "lightning",
+          "detonator",
+          "travel"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Thunderstorm": [
       {
         "name": "Thunderstorm",
@@ -4896,6 +6008,41 @@
         }
       }
     ],
+    "Unleash": [
+      {
+        "name": "Unleash",
+        "id": "Metadata/Items/Gem/SkillGemAscendancyUnleash",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "spell",
+          "buff"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      },
+      {
+        "name": "Unleash",
+        "id": "Metadata/Items/Gems/SupportGemUnleash",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Vanguard II": [
       {
         "name": "Vanguard II",
@@ -4909,6 +6056,26 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Vilenta's Propulsion": [
+      {
+        "name": "Vilenta's Propulsion",
+        "id": "Metadata/Items/Gems/SupportGemVilentasPropulsion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "lineage",
+          "spell",
+          "projectile"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
@@ -5021,6 +6188,45 @@
         }
       }
     ],
+    "Volt": [
+      {
+        "name": "Volt",
+        "id": "Metadata/Items/Gem/SupportGemVolt",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack",
+          "projectile",
+          "lightning"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Vorana's Siege": [
+      {
+        "name": "Vorana's Siege",
+        "id": "Metadata/Items/Gem/SupportGemVoranasSiege",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "lineage",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Vulnerability": [
       {
         "name": "Vulnerability",
@@ -5041,6 +6247,30 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 100
+        }
+      }
+    ],
+    "War Banner": [
+      {
+        "name": "War Banner",
+        "id": "Metadata/Items/Gem/SkillGemWarBanner",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "banner",
+          "buff",
+          "persistent",
+          "area",
+          "aura",
+          "duration",
+          "conditional"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
+          "intelligence": 0
         }
       }
     ],
@@ -5078,6 +6308,28 @@
           "melee",
           "strike",
           "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 50,
+          "intelligence": 50
+        }
+      }
+    ],
+    "Whispers of the Damned": [
+      {
+        "name": "Whispers of the Damned",
+        "id": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Dexterity / Intelligence",
+        "tags": [
+          "warcry",
+          "area",
+          "chaos",
+          "duration",
+          "nova"
         ],
         "requirements": {
           "strength": 0,
@@ -5130,6 +6382,24 @@
         }
       }
     ],
+    "Window of Opportunity II": [
+      {
+        "name": "Window of Opportunity II",
+        "id": "Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "channelling"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Withering Presence": [
       {
         "name": "Withering Presence",
@@ -5174,6 +6444,44 @@
           "strength": 50,
           "dexterity": 50,
           "intelligence": 0
+        }
+      }
+    ],
+    "Zarokh's Refrain": [
+      {
+        "name": "Zarokh's Refrain",
+        "id": "Metadata/Items/Gem/SupportGemZarokhsRefrain",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "lineage",
+          "spell",
+          "area"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Zenith II": [
+      {
+        "name": "Zenith II",
+        "id": "Metadata/Items/Gem/SupportGemZenithTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "spell"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ]

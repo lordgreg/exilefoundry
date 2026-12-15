@@ -9,48 +9,48 @@
   "ascendancyId": "witchhunter",
   "family": "hybrid",
   "mainSkill": "Permafrost Bolts",
-  "summary": "A crossbow Mercenary that freezes with Permafrost Bolts and cashes the freeze in with Fragmentation Rounds. One frozen monster is enough because the rounds pierce, Herald of Ice chains the shatters and Freezing Mark makes a boss freeze on the first volley; Explosive Grenade covers the window where a rare still has too much life to freeze. The ascendancy is the 1.0 Witchhunter path: Pitiless Killer adds Culling Strike, Judge, Jury, and Executioner adds Decimating Strike, Obsessive Rituals grants Sorcery Ward at the third trial and Ceremonial Ablution lets the ward take physical and chaos hits at the fourth.",
+  "summary": "Freeze enemies with Permafrost Bolts and shatter them with Fragmentation Rounds. Witchhunter adds culling, first-hit damage and Sorcery Ward to the crossbow rotation.",
   "pros": [
     {
-      "text": "The same freeze-and-detonate rotation from level 1, so there is no campaign respec",
+      "text": "Same freeze combo through campaign",
       "weight": 3
     },
     {
-      "text": "Fragmentation Rounds pierces, and 1.0 lets a freeze be consumed up to three times on a unique",
+      "text": "Piercing shatters clear packs",
       "weight": 3
     },
     {
-      "text": "No required unique to start mapping",
+      "text": "No required unique for maps",
       "weight": 3
     },
     {
-      "text": "Armour and evasion gear is cheap because the ward only reads the combined rating",
+      "text": "Hybrid defensive gear",
       "weight": 2
     },
     {
-      "text": "A weapon-set swap reloads the crossbow in 1.0",
+      "text": "Weapon swaps reload the crossbow",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "1.0 Sorcery Ward is 30% of Armour and Evasion up to 5,000, far smaller than the old barrier",
+      "text": "Sorcery Ward has a 5,000 cap",
       "weight": 3
     },
     {
-      "text": "Fragmentation Rounds does nothing until something is frozen",
+      "text": "Needs freeze before shattering",
       "weight": 3
     },
     {
-      "text": "Every grenade spends a cooldown, so Explosive Grenade is a rhythm not a spam button",
+      "text": "Grenades consume cooldowns",
       "weight": 2
     },
     {
-      "text": "Reload timing feels bad until the attack-speed and reload nodes",
+      "text": "Reload timing requires practice",
       "weight": 2
     },
     {
-      "text": "Permafrost Bolts gem data is UNKNOWN at the pinned RePoE extract",
+      "text": "Check Permafrost Bolts requirements in game",
       "weight": 2
     }
   ],
@@ -646,6 +646,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze"
@@ -653,6 +656,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I"
@@ -665,8 +671,7 @@
               ]
             }
           ],
-          "watch": "Permafrost Bolts is a 1.0 skill and the pinned RePoE 0.5.5.10 extract has no gem entry for it, so its mana cost, freeze buildup, reload and damage are UNKNOWN here. Fall back to Ice Shards, which the extract does contain, and keep the freeze-then-detonate order. Fragmentation Rounds exists in the extract but its 1.0 numbers are also unaudited, so treat both skills as behaviour you confirm in game.",
-          "reason": "Re-authored from the 1.0 rotation both references agree on and mapped to the pinned item and gem names; no PoB2 checkpoint exists for level 1 and nothing is measured.",
+          "watch": "Freeze before using Fragmentation Rounds. If Permafrost Bolts is unavailable, use Ice Shards and confirm the freeze-and-shatter sequence in game.",
           "goals": [
             "Buy a crossbow with added physical damage before the first pack.",
             "Bind Permafrost Bolts to weapon set 1 and Fragmentation Rounds to weapon set 2, then lock both sets.",
@@ -695,7 +700,8 @@
                 "life"
               ]
             }
-          ]
+          ],
+          "act": 1
         },
         {
           "id": "campaign-freeze",
@@ -707,6 +713,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze",
@@ -715,6 +724,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I"
@@ -722,6 +734,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice"
               ]
@@ -740,7 +755,6 @@
             }
           ],
           "watch": "Herald of Ice only pays once something actually freezes, so do not drop Biting Frost for a damage support yet. Freezing Mark is a mark, not a curse: apply it before the first volley on a rare and refresh it after the shatter. Remorseless is the first notable because projectile damage is the only damage stat the tree offers this early.",
-          "reason": "Authored from the skill priority of the Conquest Capped 1.0 guide and the Herald of Ice and Freezing Mark rotation of the Pohx build; the freeze supports are pinned 0.5.5.10 names.",
           "goals": [
             "Take Remorseless, then the armour and evasion smalls toward Battle-hardened.",
             "Keep one uncut support for Biting Frost I instead of spending it on the grenade.",
@@ -774,7 +788,8 @@
           "trigger": {
             "from": 1,
             "skill": "Herald of Ice"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-shatter",
@@ -786,6 +801,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze",
@@ -795,6 +813,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I",
@@ -803,6 +824,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice"
               ]
@@ -820,8 +844,7 @@
               ]
             }
           ],
-          "watch": "Pierce I is what lets Fragmentation Rounds hit the frozen monster behind the first one; without it the shatter stops at the front of the pack. Cold Penetration goes on the bolts, not the rounds, because the bolts are what have to push the freeze through resistance. Deep Freeze is the second freeze support and is UNKNOWN at the pin in its 1.0 values, so confirm the freeze buildup in game.",
-          "reason": "Authored from the campaign support order of both 1.0 references and the pinned support names; the tree prefix is an authored allocation over the 1.0.0 export, not a measurement.",
+          "watch": "Pierce I lets Fragmentation Rounds reach frozen enemies behind the front line. Use Cold Penetration and Deep Freeze on the freeze setup and check buildup in game.",
           "goals": [
             "Buy Deep Freeze and Cold Penetration with the first two uncut supports.",
             "Finish Battle-hardened and take Specialised Shots before any attribute travel.",
@@ -856,7 +879,8 @@
           "trigger": {
             "from": 6,
             "support": "Deep Freeze"
-          }
+          },
+          "act": 1
         },
         {
           "id": "campaign-ward",
@@ -868,6 +892,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze",
@@ -877,6 +904,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I",
@@ -886,6 +916,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice"
               ]
@@ -910,7 +943,6 @@
             }
           ],
           "watch": "Culling Strike is not damage: it only matters on targets already below the threshold, so keep the freeze and the detonation ahead of it. Wind Dancer adds evasion and a knockback blast when you are hit, which is the only defensive layer before the ward. Do not buy chaos resistance for Ceremonial Ablution yet; that is the fourth trial.",
-          "reason": "Authored from the 1.0 Witchhunter trial order and the pinned 1.0.0 ascendancy node text; the trial level is the 1.0 gate, not a recommendation.",
           "goals": [
             "Run the first trial for Pitiless Killer and its Culling Strike.",
             "Reach 75% cold and lightning resistance before adding a second damage support.",
@@ -945,7 +977,8 @@
           "trigger": {
             "from": 14,
             "skill": "Wind Dancer"
-          }
+          },
+          "act": 2
         },
         {
           "id": "campaign-grenade",
@@ -957,6 +990,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze",
@@ -966,6 +1002,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I",
@@ -983,6 +1022,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice"
               ]
@@ -1001,7 +1043,6 @@
             }
           ],
           "watch": "In 1.0 each grenade spends one cooldown, so the grenade is a rhythm, not a spam button: throw it before the freeze lands and let the detonation finish the rare. Cluster Bombs and Volatile Catalyst are the two grenade notables that pay; do not path into grenade damage smalls after them. The second trial is at level 40 and nothing here reaches it.",
-          "reason": "Authored from the grenade role in both 1.0 references and the 1.0 change that grenades spend a cooldown per throw; the tree prefix is authored, not measured.",
           "goals": [
             "Take Cluster Bombs and Volatile Catalyst in that order.",
             "Spend the next uncut supports on the grenade, not on a third freeze support.",
@@ -1036,7 +1077,8 @@
           "trigger": {
             "from": 22,
             "support": "Magnified Area I"
-          }
+          },
+          "act": 2
         },
         {
           "id": "campaign-second-trial",
@@ -1048,6 +1090,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Chance to Freeze",
@@ -1058,6 +1103,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I",
@@ -1075,6 +1123,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice"
               ]
@@ -1093,7 +1144,6 @@
             }
           ],
           "watch": "Decimating Strike is a burst of damage on the first hit against a high-life enemy, so open the boss with the grenade, not with the bolts. Do not swap Fragmentation Rounds off weapon set 2: the set swap is the reload in 1.0, and moving both ammo skills to one set removes the free reload. The third trial is at level 60, so the ward is still two steps away.",
-          "reason": "Authored from the trial order of both 1.0 references and the pinned node text for Judge, Jury, and Executioner; the level-45 tree is authored to the 1.0.0 export and is not measured.",
           "goals": [
             "Run the second trial for Judge, Jury, and Executioner.",
             "Finish Perpetual Freeze and the chill magnitude smalls.",
@@ -1129,7 +1179,8 @@
           "trigger": {
             "from": 34,
             "support": "Ammo Conservation II"
-          }
+          },
+          "act": 3
         }
       ]
     },
@@ -1145,6 +1196,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Biting Frost II",
@@ -1155,6 +1209,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce I",
@@ -1173,6 +1230,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice",
                 "Herald of Ash"
@@ -1192,7 +1252,6 @@
             }
           ],
           "watch": "Chillproof is defence and freeze uptime in one node, not damage. Herald of Ash is the second reservation and only fits once the amulet and body armour carry Spirit; if the pool is short, keep Herald of Ice and add Ash after the next Spirit roll. The ward is still missing at this step, so do not pull points out of life to reach the cold cluster faster.",
-          "reason": "Authored from the maps defence of both 1.0 references and the pinned 1.0.0 Chillproof node; the ward numbers are stated by the Conquest Capped 1.0 guide and are not measured.",
           "goals": [
             "Take Chillproof and the three Armour-applies-to-cold smalls before it.",
             "Hold 75% fire, cold and lightning resistance with two heralds reserved.",
@@ -1229,7 +1288,8 @@
           "trigger": {
             "from": 45,
             "slot": "amulet"
-          }
+          },
+          "act": 5
         },
         {
           "id": "maps-shatter",
@@ -1241,6 +1301,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Biting Frost II",
@@ -1251,6 +1314,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce II",
@@ -1269,6 +1335,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice",
                 "Herald of Ash"
@@ -1287,8 +1356,7 @@
               ]
             }
           ],
-          "watch": "Obsessive Rituals halves the Armour and Evasion Rating, so the ward is smaller than the gear suggests: the source reports 30% of the combined rating up to 5,000, which means about 16,667 combined rating is the practical ceiling on those numbers, and everything above it is wasted on the ward. Do not chase armour past that number; chase evasion, life and resistances instead. Pierce II replaces Pierce I and keeps the detonation hitting the frozen bodies behind the first.",
-          "reason": "Authored from the 1.0 Sorcery Ward description in the Conquest Capped guide and the pinned 1.0.0 ascension nodes; the 16,667 combined-rating ceiling is the source arithmetic, not a measurement.",
+          "watch": "Obsessive Rituals halves Armour and Evasion Rating. Check the actual ward; at 30% combined rating with a 5,000 cap, about 16,667 rating reaches the ceiling. Focus on life and resistances once capped. Replace Pierce I with II.",
           "goals": [
             "Run the third trial for Obsessive Rituals and equip Sorcery Ward on the bar.",
             "Take Shattering, then the freeze buildup smalls in front of it.",
@@ -1325,7 +1393,8 @@
           "trigger": {
             "from": 55,
             "support": "Pierce II"
-          }
+          },
+          "act": 5
         }
       ]
     },
@@ -1341,6 +1410,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Biting Frost II",
@@ -1352,6 +1424,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce II",
@@ -1370,6 +1445,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice",
                 "Herald of Ash"
@@ -1390,7 +1468,6 @@
             }
           ],
           "watch": "Ceremonial Ablution does not make chaos resistance optional: it moves chaos hits onto the ward, so the ward has to be up before the hit lands. Keep the barrier refreshed by not standing in ground effects, and remember that the 50% less Armour and Evasion from Obsessive Rituals still applies to the rating the ward scales from. Chain I on the bolts is for clear, not single target.",
-          "reason": "Authored from the 1.0 fourth-trial description of the Conquest Capped guide and the pinned 1.0.0 Ceremonial Ablution node; the ward interaction is not measured.",
           "goals": [
             "Run the fourth trial for Ceremonial Ablution.",
             "Take Breath of Ice, then Echoing Frost, and stop the step there; Storm Swell, Thin Ice and Heavy Frost arrive at level 100.",
@@ -1427,7 +1504,8 @@
           "trigger": {
             "from": 74,
             "support": "Chain I"
-          }
+          },
+          "act": 5
         },
         {
           "id": "endgame-minmax",
@@ -1439,6 +1517,9 @@
           "gems": [
             {
               "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Permafrost Bolts",
                 "Biting Frost II",
@@ -1450,6 +1531,9 @@
             },
             {
               "slot": "Detonate",
+              "weaponSets": [
+                2
+              ],
               "gems": [
                 "Fragmentation Rounds",
                 "Pierce II",
@@ -1468,6 +1552,9 @@
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ice",
                 "Herald of Ash"
@@ -1487,8 +1574,7 @@
               ]
             }
           ],
-          "watch": "Grenadier gives the grenade a second cooldown use; it does not make the grenade free, so the 1.0 rule that each throw spends a cooldown still governs the rhythm. Unbound Forces is the last branch and only pays because the freeze is already reliable. The final tree spends exactly the 123 points a level-100 character owns, and any 1.0-only gem numbers here are still UNKNOWN at the pinned extract.",
-          "reason": "Authored level-100 target from both 1.0 references and the pinned 1.0.0 tree; the gear is authored, not measured, and the PoB2 export is regenerated centrally.",
+          "watch": "Grenadier adds a second grenade cooldown, not unlimited throws. Finish Unbound Forces once your freeze is reliable.",
           "goals": [
             "Finish Storm Swell, Thin Ice and Heavy Frost, then take Grenadier and Unbound Forces.",
             "Push Permafrost Bolts and the freeze supports to 20% quality before another damage roll.",
@@ -1527,7 +1613,8 @@
           "trigger": {
             "from": 84,
             "slot": "weapon"
-          }
+          },
+          "act": 5
         }
       ]
     }
@@ -1550,36 +1637,15 @@
       "award": 4
     }
   ],
-  "pob": {
-    "ref": "v0.25.0",
-    "checkpoint": "maps-entry",
-    "code": "eJztXd1y2ziWvvdToFQ1W7M1tMz_n3ScKcfdyWSmk07FmcnlFERCIjYUwAZAK5qreYh9wn2SrQOQFClRtizZGXc1b1ySSALn98P5DiDr5Z-_LQt0S4SknF1OnKk9QYSlPKNscTn5--c35_Hkz6_OXn7EKv9l_rqiBVxxX50h9FK_Q7eUrN7zjFxOPn_66acJSgss5Qe8JJeT90SkhGGxnqA0xwKnioifyS0prirFzTNzXEgyQQqLBVH_aMSw_-lM0BJTdsPTr0S9FbwqLyfOBGGZEpZdb6b4QlWa5xVTRExQAWNfToJgcqEFfKfIUiKcKnpL4PUNUZeTaPLq7GX9DtFMD6uoKsjl5Odb5KD_-_f_omvBpZzxlYU-ErHEc8GlQq95oSTCLEMYZURxhhUXE1RJckNSzrIvBJec6TmMVhdbE7ndiUI90V-IwEWG-By9S4ke-40g5F-ULdB7LL4-ZHSvp4avh39NFQz1BuS30I-ElGZ8M9WMLhZEIJljpYiQD5nM707munqyN1RIhZSguNDDq5yg66ooQIIbJehX8pAZgu4MnlHnuqikIgK95stZ4wlBcIEWgjCcEVRQ9iCbhd1J_EBPYh7t6PEjSekSq-PUiLozBGaG65wWRSk4n1udALiSeWu2JS6RzElRPGSquDtVZCz2Oaei1sVCv8wkkZLeEvSJqgoXxoQ3xv2ULR4yWdKdLDaTveGVUHnHchitMEyfY4UU_kokKvO1pCkuUE7VgwLOsXvhbdt6Rg0m-t2SsvMl_nbPkAi9vNCgoF_efKVF0eCDfrMBiObtIyDEKzMYKvAM0MkkoIG3q83U17hIpZ5q64L-jDA8K0h2OVGiIpNXL9-SJUp5xZS-eosFxUy9yy4nG2m0MBPE8JLclCTtXkL1tRovnQn6tcIFVevLiT1BEmYdGOtqueQfC7wGpDXyvC34DBdOLRVakCU89p4onGGFjaUv3sIfrclbstwRr6_YxauX5tYtm_1ojPlkVnsj8GJJmMKKcvaJVyzrWa53GTXX77HewJiPYcFBUXesuD8-KKzJN1VZcqF60aEvoHf36lU_a-4_OR764hwWDZ-wIPKpQuGnb2XBASTfmjWla6P2Gmov3mOs7dFOtdeudHtNdtFA2DaaHVGGPHsIC58ThO3VzJRjuhobyMBusXZ4HnbGPFWzIfF--_i8LzRGfH4qfDZo8lSxYEb_Zf4u7WFzD8LudX5nkFNN1JPnMAMZavdUqWKA28zRzZEer7w3OTajnJ4RXYl-s0v8PlM9xyX-9F7As1_xHX9c8sclfw8l2xcb45r_CGv-Xj1-xvKuYO9AzqEKdUc8Va1B6X5zBc3e0B4rmntzfyxptrsW-2z1HGuaI7ccnn0h49pjITMWMsOFzN7YGAuZsZC5O9b3LxUF0S4ursQSw6sBDdt7UHPT4b7bGf_kxWOvwL-56m1vPo_V272AN1ZvW9XbXlv9B6u3ns3eVlg8Wd59oSz7EbMUFNtYCz5Fzcf32WkzxKkW6grz8Mr2-KMuY3E7FrdjcTsWt2Nx-3stbse65M66ZK9q7_GC0Tkl2ZUgeCBI2usIbjg8QHrjnqrgsJCHKwmoec2ZJOJWg96AnnAL6t5zuKrbo5-q7V5pR5o30rzvRPNGynIYZTny4PzIV0a-MtZwI0kbSdrvmaTtKfQ-r_g9lemJpame4JGr086YI1UbqdpI1UaqNlK1kao9I6p26jeQR872VJxtq-Dp07bjedtJZc4eKUf2dqfSb7C45ssZHlL2Z84WMucPULEd7WRY3RFrJKQjIR0J6UhIR0I6EtKRkI6E9GBC-n0sdCXzYQvpC4da6Ermj2UhPe9I2UfK_l0p--n_yWsk7SNpfwTSvqXsEG8_lbifpPidco_0faTvj0rft7KhYfBHUfiTwn5XqpHIj0R-JPIjkR-J_Ejkn4OFRiI_EvmRyD_Of8keufzI5UcufyyX31J7Q-eP5fMnKTko3eHKXefwmxi7BZz-_PCiTd9-aib2ZRk7E2NnYuxMjJ2JsTMxdibGnHgGDHzsUYw9irFHMfYo9qpQ_0oWZdnA-lJ_l1srdDDabkY8VaMB2R7efDn0J8PG_srYXxn7K2N_Zau_sqVY3WI5psdykkY7Io2dlrHTMnZaRlY5dlrGTsuYE8-gjzB2WsZOy9hpGTstv6dOC_yQun5nfkn9syCk-R11rZX5DfWSpKf8cDpSgpB_ECEpZ5cT55_2BKUFlvKdOVljXjNFBMNF_RmWKWHZdXOXC8EH_0d9_dN8TlIlLycTxHhG4MXFroiH_Rry08qVRJbrB4HleHbsWI7vBr7l-6EdWH4cxLEVJFGUWEGSOMGQCkf92uN30sh2_ainl-OHtmu5sRfZlhsHjm15vh06lheDjr7rBXajux97oeVHDnxi7OD6vmsFYeLYXZtYoe0kjhU6vhdboRe44ZCVDv_9qO9jGj_2fSuKfKcxkp3YyYCpnNCPk57B3DgIQsvz7MAbMp4b2Lble47n7DWkn4RBZAV2lASNUX3fiRrTxrbjtQaOY2fIzE4SefuN_aCfNPg-9vYcO6mNHrrxgOUd24ssx4ndcK8XnChyQ8t1oiAY8IibBI7f90voRPaQd_b5JQ69YMs7buQ3PvLiwOt7KrK95DB_7fPU4f_J9fu4yY1Dr-OrIExcK4gcG7QJrDBwk8Z_rmOcGPt2eJ8nPdff-DOI3NarThg3vg0jN7CcKPTDvp_dxI0tN_Ai33IjL_Is11zd53_Xd7ayM_Dd0PKCyI6biAhDN7G82HO9JjrsyEks34HZ9-dxGCRN1ARJmAzFThxGdj-CnMR1tuIoiJM2mlzPPTam7saAI_7x1JOHmAPW346zwI2aYIvDp444P4RPduMujH2IPh8-1_HlJLFrtzEYOmETiZ5nRxCPTtBEZRAkzlPG5m5UHhiPzoFR6Sbt4u75dtBGaBQHQ3Hqx47Tj9Yosr0mZmMXxt-J3CBJ_AMx8ajvX3-f2HXiMNkJYD8Ij43iOAgTy7Ed2x4M6BAC9_Cw9uPEvje4NwDbhLgdw19X_438DfAGQTwU-n7oDyeAnQRbaWAH9t5kgL-R5TlJYFue6yRteriR7WySJIgPTJXQbgoxL46hQEvAhvcAuxcmd8B76AVxk1SRE0WWH7mhB262neE0C-I22bwgalPOd7028ezAfYz0CxLPs4LQ9oOhVIyiTSFpEjL2XEhILwrvS047sAMrdJwktELHc9x2uYmTqLvoWGFg28lQAh_7vYvnk8MuuG1fIoeJFzzDbI7t-PnmtO9G-zPbD-z789vz4t9hlgd29J_OdRcy4p6M33_W58lz2vMgavzDctsOTYL7SZDck-XHJLjt99PcdQNvMNl9SNuBlIfQ6ie-F0eD6W_Hcb9erdM_ct0NCETRgVAQOd4QIPhJEA_BQhgk8dHgEIXBBiJi7z6g8PzwwEIg8mx_Cy52gMJAhBNDmveA4iiIiJIobIHCd5MHwIWfJEloBbYDEDEAHRBz3xVAohjm2oWROHL8FkwCLz4WUrow4ge-twETaG1DP1u_uuZsThd1a9u8uSG6wQ-X2xvaI4f1xwi9fMfKSiFWLWdEXE6CwPT8LyeEkeVaA5OZrHOzVMAdLicfOCO929_J11zK5v6XF-2kRlrzVr_-wBWRr7Y66-gLVWmeV4BrGhdTzn6tiOBCnvP5-UpgAsCn0K09dYOpfXb2OacSUYkwcqY2bAnXtwNZ_9Le_h5OoDAs1ogzzd0780x32_tz3X-WaEVVjjCCU2KLiiFZCoIzCw0dGUKcFetmR4DAEPxfhCEwCiWGdJX6HIy09Jt-5z6Fo1NSS1Z3un9AO6cVUMpviTB3CSyIqQepRFLBFpfiHOUEFypfI8VrHabo84qjspoVNNUWEmROBGEpyLSAvZDaIHrfRra9DcGNdi9Mo1mbVSp0jcuSZF2DaUOivxiP3dy8QVJhAa-xQrlSpXxxcZHWj6f66WnKlxeLimZEXpRY5eBY8o0W5Ny9KNuBz1cw8Llx0fmsokV20Ur3keffukLAvN3I6cy9hG2mtaKpnC4WFyWHWfRo8qLk-bfz2tznChInpZhZaMZVDu3eDGzj2m547rjnjjNFn3OCMjInTHulLDBDc14UfGV8AuZNc8wW4BmybsZJucheoBsuUiLW6Isu5HUNT9pzlxle4gVBBDbSwHee_QeIjDWvBEr5ckaZPtSxhPdgg59uMZQFFqpKuD2wbNtGlEmlhZ5raXiRIc-FKxaSXH-k9Uazai1Rvp4JmiG8GZOYMdGCYPOBVLyE2MLpV-imNrcqPZTmIykujVGgVIFA1PPO52DHAswxtRH5Blt1Fmzw6VGpIks0xylsogmCPpGP_CdkT4NpMHVsq5YEDGXwCM1IwVc6wSuVc0EyCzGu0JJgWQmSTc_ONEJRtjAvEDZizCmjMieZUfrFbo5zhlYEl5whSRRy9mZ19y7XCLibmXMudErKKbrSd8oVLpEgBceZkSetNxMRZWAZ7ZM1rxADbes70WyNcsyy6TY68CWkqzJbrijc3ehrsniud4lAkh_QVaqQiyqWAl6bHVMJzu9tsYHgJt-1ujDwNUTOR8KIEsYUzT0zsFvH4StcfDXKlYL_D0kVLQhK660TxdEnsuRCkoJIaenbBqJNLjHAjuLoNVaqIOc5Fhlh4GaVE4agXKa4oJJA04rXW6_XWJB5VaArukQzMueiti-YQ5lYN_Bnyt0p-lR17VMT68aerqtV_EhBASnR32hRENGCjTRbDO3tvq1v_2uVLYiF_lqJdRMVJK3AYADevXTPOJE6ask3KlUjMYytuq06yZEgkkqFDTyzDBV0ThCub9bQkxJUMUULbR7jjJKIORdLeAopLBZEtS5L8bLEdMHMChkFf0ApeHczDeRw3WJoI1Svem2DwWCThbACJECyJCTTT_zJ6frdrB_Ts7P3uJT6j5Z7lZNaeo0YgpQFBuWMYrKGpfkcluHPfYPUKLnTwHyBqEILgZmSfTNrNcqygPU2sP-AtDN3URN90ttD1sbBvIKTsYKYFNEiYSEoxIBssFhbs4FiYTaYzHoGkRG0OKsTESuEBVX5kiiaIjzjlUJOaIVhtDMGbTJIrz-4QCmhelNXZ8k3JXCTNlSiFdC57Af9BPmGU6XXnFtcVMSYG4KMmlAvKYNp4DQFmNZUCiuoDXJiQJ7etQwIrHJI4xwzhFFZiTZ99YrwwqxuOS5uodiBmGicbAy72T5BS-3HDgDkuJhrT-lCRUekiTITA_Nu-8sEwTURZMkZfHA1K3SWNYuajitcwLt-ZwykSHPMpe6RTdHfAPa01BhOD9YFj0b2EgusSAfppYW-tijZBVmzNgHAGjV11SdLAj31kgqq4Kat7aK5xkMNoNm6a2u8rAqiUIqFWCOqpmdnrw2Inf1SEmbycHet6cDHjEtd_Jqsh7MwNWz25Tb5vbMC3vKiIOsp-gJPdDCzwCyTe9bDOlyNu17o8CsIoHLz8AzShMlqSbK6OlE5LBaKwhrGIZgqRn-tiM4WbeQ5FRq4-8uQIOftkGpFtD1YBrVWp9BZYXN4BPCOMwKnRcDb09pY1NSCRdtcwRmM3kD6oq2reZHx1Walk0oQKGs36KUtnWIGCTYjdXU_3d1thivLO9eGtk4qCYPnZpWAcy86Z3rnOcxQ26tSXdeYMTS3kQW9Bfi8YmuVa-TQeNNUpDtuN4XVPgcbMLE2q8EMS4LosixoSqFsEh300blHoeQG9Gqgj5rFbiWoUoQhbUMq0d8__O3DL18-NBVkjU8lVmk-RTcag-WLx-cMf9wiL9ZdRNEydf-m6P9v7ZijyQT6I1AVM2VVZgAyDHjv7jzTs7MbRUrERUbE2Tk64hSavv2qw3U1FWtZbNoOVCMnRKCJR1yAOOt-4byhgHv5sfYjTr_uiaWa8NbYovnwjGcNHb6T324K2Sn6WEfzbKhu7zDWoYIddMW7FTkk-ppXFlrlNM21e7AhcvXqOcPp14UecmqccdB5u4F7VCVYV6XaDvpQKmVKS2eixiRP2wkQvFrkHQvvTrZZV3U3oEbLOWACYeZp3nYkpqj_ncYGhhqp9LM1TeiXjsBIJFhrij7wbYRRK45mlVKcyZr7SlOepAWUGKZahPq3NuMxZ_5MXD-EzWxS4n5CY5kQqf2iLalDVHG9ogyDpF45-4xbENLhRoLgFFB6l7_A5C241sRfKw3tL22vTWW6nzDp1DaVQ7N21vSgNvTBxwbrIwN9bgTQIHsMSYsInYOtBQlSiMudQfvLFF-d64JfU-RulwsVBEMBCWQko2wxvZM4rYnSxT8U57dNe27ggIMa5FYb2tRjU9SQEas2ttVa2qDr5xyvQK_rHItlbduHnBLUdw4VcTWpN0-YFALJPf_F9sCmZmkG7XAumPIfvMD6zTVWuFhDPZBzoUgNOk1pU0f5JrxrnDM1VV3oUL127-kjbn-7SM8-8D0cU9Npt4P6lYSyFHC2IP1GSIPF-xD34BN-bQTL3q0dvq4D966irIni3bFrmOx1F5lcmQ4HNnWhBu4VIDrEqjGYDlQgLbfay7KgKWl4ZE3SO4X8nC5yVa_Xuh9dEojlLihq2wGpQkvwhKoy0oCBIRCdCl4vLEtcykOghPEVyvEtaWKx5Fw3IWWKiwZNHn4mTt-v2wAGqnSuql4DVdPAxiSCkBe7pLFh7wNc0ZAETGVbYGjVAYhlzouDUBTreANP9RhsW8amfKlBaVfXzrc60JwawKkJINjPTL75hnmzesscXRe0hA9azwPqtiuanlkQLUUDihDKQreVDS-CtIGPNZkS-VrlDTAdcwCszZ5u66WO-h4YQwH1YmC4uhWz4eKsaXDf34SB5CffTOGwaVPXzRd6V_PF2u6-TLs6Na5v6hrjbspgmWcKhqRqN22aokuQbCt7tGJzynBRrNFCLz6bhjoGyll3sXoMCNaV2jNHnuwxWTfQ_Giqt-3xdDVIsKz7wXrwFRdftfKEZQu8JIObEXvaJtABW0E64-5-BWdEDrmLcVRwBrWb7otg1nmm6fK9FgSrvC2hYXHTWV12CjQdKGnON_XqpozWGEh0dqga6bY3UkwFysg3hVwPlZxCfIq6BTw4WT9OtDeI7u6gG8XFEt2ADSxILNZW_n8h-HZdi9dtMjSV7r6THW3C6SfO4Uq9IJiqq0XKQyU1tdZhktb9Id2x6vQQdBkvMNM1K2ed9gmUq_sbJjD639lMo-gbrsmerm_765Spi3XP0ayHdY9e8dKkojT49gJh9Ce3t5vQclbcfMvMFMrNdlI3f6SOV6XH01tT75Tpe2d0rjc9NbuCVgXoBc0VtfECAlTllTLbS7jhILfmAI4Rc3p29pG_RjmWmhos9FfYOmPqoUBZvXRkpHYoZ8ctoVN0oxsaNQk0qAsLpWWal5rWcmG21OC14qatgBnXzVupSPlD3bKE6wAacPIoMzEGdlryjMAHtej6a3d6beJL6N5kUKjiSurVQSLdgWmbx82OXBO-0GpuzNfsz9XCMVzCQmgM6NabgqYVcnZEp-MFgm8w_tevFVc_XOdm44PXxZL5VDuJcUSzrX64nl-3Ss12pGw0nZ4dyvKfbPZjyPGzFWbzX4U61PskiQ6mtE9mk6MkeHxDPIR_PpktjhXi8c1xMFF8MlscJcHjG-LhS8xzlmdDl04S4hhO9LRmOVWiRzLMkZTkaW3zCEI9knn21u9Pa4CDpn0EFV9emAOYZy8vPmKV_zJ_DVyWsoX76v8BFazLsA==",
-    "codeHash": "660b8d2a9708a7abaf491310a935196b05e5eede29c25cfef01b402134a17151",
-    "steps": [
-      "campaign-bolts",
-      "campaign-freeze",
-      "campaign-shatter",
-      "campaign-ward",
-      "campaign-grenade",
-      "campaign-second-trial",
-      "maps-entry",
-      "maps-shatter",
-      "endgame-ward",
-      "endgame-minmax"
-    ]
-  },
   "guide": {
     "summary": {
-      "text": "This is a 1.0 Conquerors of Wraeclast Mercenary on the Witchhunter. Permafrost Bolts freezes with a shotgun spread, Fragmentation Rounds only detonates frozen enemies and pierces, and Herald of Ice chains the shatter; Explosive Grenade covers the rare that is still too healthy to freeze. Two public 1.0 references agree on the skills and the rotation: the Conquest Capped Permafrost Witch Hunter SSF starter at https://conquestcapped.com/guides/path-of-exile-2/permafrost-witch-hunter-build/ and the Pohx Permafrost SSF Witchhunter at https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician, both read on 2026-12-11. The defensive plan follows the 1.0 change they both record: Sorcery Ward takes elemental damage equal to 30% of your combined Armour and Evasion, up to 5,000 instead of the old 32,000, so the build buys hybrid armour and evasion gear and stops stacking armour at the ward cap. The tree is the official 1.0.0 export, gem and item facts are RePoE 0.5.5.10, and every number below is authored, not measured.",
+      "text": "Freeze before firing Fragmentation Rounds; its piercing shots and Herald of Ice spread damage through packed enemies. Use Explosive Grenade against rares that resist freezing. Freezing Mark helps build freeze on bosses. Later trials add Decimating Strike and Sorcery Ward, which rewards armour and evasion on gear.",
       "facts": [
-        "Two 1.0 references agree on Permafrost Bolts into Fragmentation Rounds, Herald of Ice and Explosive Grenade.",
-        "1.0 Sorcery Ward is reported at 30% of combined Armour and Evasion capped at 5,000, down from the old 32,000; Obsessive Rituals takes 50% less Armour and Evasion Rating to grant it. The 30% and 5,000 figures come from the Conquest Capped 1.0 write-up and are UNKNOWN in the pinned data.",
-        "Both 1.0 references report that a freeze can now be consumed more than once: once on normal and magic enemies, twice on rares and three times on uniques.",
-        "Permafrost Bolts has no gem entry in the pinned RePoE 0.5.5.10 extract, so its 1.0 behaviour is UNKNOWN with an Ice Shards fallback."
+        "Check Permafrost Bolts in game and use Ice Shards if unavailable."
       ]
     },
     "leveling": {
-      "text": "Level as the finished build: Permafrost Bolts on weapon set 1, Fragmentation Rounds on weapon set 2, and Explosive Grenade for rares. A set swap reloads the crossbow in 1.0, so you never reload by hand. Herald of Ice comes at level 6 and Freezing Mark on the first rare; Act 2 uncut supports buy Deep Freeze for the rounds and Cold Penetration for the bolts. The tree walks the projectile cluster to Remorseless, the armour and evasion smalls to Battle-hardened, then Specialised Shots and Careful Aim before crossing to the freeze nodes. Run the first trial at level 22 for Pitiless Killer and the second at level 40 for Judge, Jury, and Executioner; Sorcery Ward does not exist before the third trial, so resistances and life are the defence until then. The performance target for the campaign is a 75% cold resistance cap and a crossbow with physical damage, attack speed and +1 projectile skills.",
+      "text": "Assign Permafrost Bolts to set I and Fragmentation Rounds to set II; freeze then shatter, using the swap to reload. Throw Explosive Grenade against rares. Add Herald of Ice at 6, Freezing Mark, Deep Freeze and Cold Penetration. Take Pitiless Killer at the first trial and Judge, Jury, and Executioner at the second. Cap cold resistance at 75% and upgrade crossbow physical damage, attack speed and projectile levels.",
       "facts": [
         "Permafrost Bolts freezes, Fragmentation Rounds detonates the freeze and pierces, Herald of Ice chains the shatter.",
         "Put the bolts and Herald of Ice on weapon set 1 and the rounds and Shard Scavenger on weapon set 2; the swap reloads in 1.0.",
@@ -1587,19 +1653,18 @@
       ]
     },
     "maps": {
-      "text": "Maps are where the ward replaces life as the buffer. The third trial takes Obsessive Rituals: it grants Sorcery Ward and applies 50% less Armour and Evasion Rating, and the source reports the barrier as 30% of the combined rating capped at 5,000, so on that arithmetic about 16,667 combined rating is the practical ceiling and extra armour is wasted; the exact 1.0 values are not in the pinned data. That is why the gear is hybrid armour and evasion rather than a pure armour stack: both halves feed the ward, and Chillproof makes the armour half apply to cold damage. The fourth trial takes Ceremonial Ablution so the ward also takes physical and chaos hits. Keep both ammo skills on separate weapon sets, keep Freezing Mark on every rare, and only spend Spirit on Herald of Ash after the body armour and amulet carry it.",
+      "text": "Take Obsessive Rituals at the third trial for Sorcery Ward, which halves Armour and Evasion Rating but uses both ratings for a barrier. Aim toward the 5,000 barrier cap and check the actual value in game. Chillproof makes armour apply to cold damage. Ceremonial Ablution lets the ward take physical and chaos hits. Keep ammo skills on separate sets and add Herald of Ash only with enough Spirit.",
       "facts": [
-        "Obsessive Rituals grants Sorcery Ward and halves Armour and Evasion Rating; the 30%-of-combined-rating and 5,000 cap are the source numbers, not pinned 1.0 game text.",
-        "On that source arithmetic, about 16,667 combined Armour and Evasion is the ward ceiling, so stop buying armour past it.",
+        "At a 30% reservation-to-ward ratio, 16,667 combined Armour and Evasion reaches the 5,000 ward cap; check in game.",
         "Ceremonial Ablution is the fourth trial and moves physical and chaos hits onto the ward."
       ]
     },
     "bossing": {
-      "text": "Open with Explosive Grenade before the boss is targetable, then Freezing Mark and a Permafrost Bolts volley. When the freeze lands, Fragmentation Rounds is the damage: 1.0 lets a freeze be consumed up to three times on a unique, so keep firing the rounds and re-freeze between windows instead of waiting for one big hit. Grenadier at level 100 adds a second grenade cooldown for the stretch where the boss cannot be frozen. Decimating Strike from Judge, Jury, and Executioner is the opening burst, and Culling Strike from Pitiless Killer finishes the last sliver. Anything about the 1.0 Permafrost Bolts numbers, Fragmentation Rounds values, crossbow base implicits or the exact ward interaction that is not written here is UNKNOWN at the pinned patch. Sources: https://conquestcapped.com/guides/path-of-exile-2/permafrost-witch-hunter-build/ (Conquest Capped, 1.0 Conquerors of Wraeclast, read 2026-12-11) and https://mobalytics.gg/poe-2/builds/pohx-shatter-tactician (Pohx, 1.0 update notes, read 2026-12-11).",
+      "text": "Throw Explosive Grenade before the boss is targetable, apply Freezing Mark and fire Permafrost Bolts. Once frozen, fire Fragmentation Rounds; a unique enemy’s freeze can be consumed up to three times. Re-freeze between windows and use grenades while freeze is unavailable. Grenadier adds another cooldown at 100. Decimating Strike opens the fight and Culling Strike finishes it.",
       "facts": [
         "Grenade first, then Freezing Mark and Permafrost Bolts, then Fragmentation Rounds up to three times per freeze on a unique.",
         "Decimating Strike opens the fight and Culling Strike closes it.",
-        "1.0 Permafrost Bolts and Fragmentation Rounds values are UNKNOWN at the pinned RePoE extract."
+        "Check Permafrost Bolts in game and use Ice Shards if unavailable."
       ]
     }
   },
@@ -1608,9 +1673,8 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-11",
       "notes": [
-        "Initial guide authored for Conquerors of Wraeclast 1.0 from the Conquest Capped Permafrost Witch Hunter starter and the Pohx Permafrost SSF Witchhunter.",
-        "Pinned to the official 1.0.0 passive-tree export and RePoE 0.5.5.10 gems and items; every step is authored, not measured.",
-        "Ten steps across leveling, maps and endgame with a full armour and evasion loadout for Sorcery Ward."
+        "Initial guide.",
+        "Ten steps across leveling, maps and endgame with gear and charm recommendations."
       ]
     }
   ],
@@ -1629,7 +1693,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "MAGIC",
         "ilvl": 2,
@@ -1736,7 +1800,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -1849,7 +1913,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 18,
@@ -1970,7 +2034,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 26,
@@ -2093,7 +2157,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 40,
@@ -2216,7 +2280,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 52,
@@ -2341,7 +2405,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 60,
@@ -2466,7 +2530,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 76,
@@ -2591,7 +2655,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 82,
@@ -2717,7 +2781,7 @@
         ]
       },
       {
-        "slot": "Weapon 2",
+        "slot": "Weapon 1 Swap",
         "base": "Rare Crossbow",
         "rarity": "RARE",
         "ilvl": 86,

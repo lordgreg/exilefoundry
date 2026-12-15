@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SITE_NAME, SITE_ORIGIN } from '../core/site.ts';
 import { ForeignBackupError } from './file-system.ts';
+import { hashText } from './snapshot.ts';
 import {
   isOwnedBuildFile,
   isOwnedBuildName,
+  managedBuildStatus,
+  removeManagedBuildFile,
   parseBuildFile,
   validateBuildArtifact,
   writeBuildFile,
@@ -46,6 +49,7 @@ function directory(files: Map<string, string>) {
       }
       return fileHandle(name, files);
     },
+    async removeEntry(name: string) { files.delete(name); },
   } as unknown as FileSystemDirectoryHandle;
 }
 
@@ -131,5 +135,53 @@ describe('Build Planner files', () => {
     await expect(
       writeBuildFile(directory(withForeignBackup), OWNED, buildText('next')),
     ).rejects.toBeInstanceOf(ForeignBackupError);
+  });
+});
+
+describe('managed Build Planner file clearing', () => {
+  const saved = buildText('saved');
+  const latest = buildText('latest');
+  const snapshot = { fileName: OWNED, textHash: hashText(saved) };
+
+  it('distinguishes a verified outdated export from an unverified or edited one', () => {
+    expect(managedBuildStatus(OWNED, null, latest, snapshot)).toBe('not-saved');
+    expect(managedBuildStatus(OWNED, saved, saved, snapshot)).toBe('current');
+    expect(managedBuildStatus(OWNED, saved, latest, snapshot)).toBe('outdated');
+    expect(managedBuildStatus(OWNED, saved, saved, null)).toBe('problem');
+    expect(managedBuildStatus(OWNED, buildText('edited'), latest, snapshot)).toBe('problem');
+  });
+
+  it('clears only the confirmed managed file and keeps its backup', async () => {
+    const files = new Map([[OWNED, saved], [`${OWNED}.bak`, 'keep']]);
+    let cleared = false;
+    await removeManagedBuildFile(directory(files), OWNED, latest,
+      async () => snapshot, async () => { cleared = true; });
+    expect(files.has(OWNED)).toBe(false);
+    expect(files.get(`${OWNED}.bak`)).toBe('keep');
+    expect(cleared).toBe(true);
+  });
+
+  it('does not remove an externally edited, untracked or different-guide file', async () => {
+    const different = saved.replace('game=poe2', 'game=poe2#build=other');
+    for (const [current, recorded] of [
+      [saved, null],
+      [buildText('edited'), snapshot],
+      [different, { fileName: OWNED, textHash: hashText(different) }],
+    ] as const) {
+      const files = new Map([[OWNED, current]]);
+      await expect(removeManagedBuildFile(directory(files), OWNED, latest,
+        async () => recorded, async () => { throw new Error('must not clear'); })).rejects.toThrow('not removed');
+      expect(files.get(OWNED)).toBe(current);
+    }
+  });
+
+  it('does not recreate a removed file or overwrite an edit after an automatic check', async () => {
+    const files = new Map<string, string>();
+    const handle = directory(files);
+    await expect(writeBuildFile(handle, OWNED, latest, saved)).rejects.toThrow('not overwritten');
+    expect(files.has(OWNED)).toBe(false);
+    files.set(OWNED, 'changed');
+    await expect(writeBuildFile(handle, OWNED, latest, saved)).rejects.toThrow('not overwritten');
+    expect(files.get(OWNED)).toBe('changed');
   });
 });

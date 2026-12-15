@@ -11,7 +11,7 @@ import {
   editorialDigestFor,
 } from '../../src/core/builds/catalogue-digest.ts';
 
-const NON_BUILD_FILES = new Set(['index.json', 'pob-links.json']);
+const NON_BUILD_FILES = new Set(['index.json']);
 
 /** A Tanky note is only honest when the published tankiness rating earns it. */
 export const TANKY_MIN = 8;
@@ -102,6 +102,18 @@ export function chipsFor(build) {
   return chips;
 }
 
+/** Small discovery projection; the wizard never downloads full guide bodies. */
+function wizardProjection(build) {
+  const firstStep = build.steps?.find((root) => root.id === 'leveling')?.sub[0];
+  return firstStep ? {
+    wizard: {
+      firstStepId: firstStep.id,
+      tags: build.gemInfo?.[build.mainSkill]?.tags ?? [],
+      ...(build.cons?.[0] ? { tradeoff: build.cons[0].text } : {}),
+    },
+  } : {};
+}
+
 /**
  * The index for a set of compiled builds. `editorialHash` keeps the catalogue
  * version sensitive to ratings/guide edits that no longer move `seedHash`.
@@ -137,6 +149,7 @@ export function buildCatalogueIndex(builds) {
       ...(build.season ? { season: build.season } : {}),
       ...(build.meta ? { meta: true } : {}),
       chips: chipsFor(build),
+      ...wizardProjection(build),
       ...(build.filter ? { filter: build.filter } : {}),
     })),
   };

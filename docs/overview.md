@@ -6,7 +6,7 @@ The site is static, account-free, and runs entirely in your browser with no runt
 
 ## Who ExileFoundry is for
 
-- **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, and next actions, copy a Path of Building code (or open the one-click `pobb.in` link), and launch a build-specific loot filter.
+- **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, and next actions, generate and copy a Path of Building code, and launch a build-specific loot filter.
 - **Players who only want a fast loot filter** — pick a skill family, an ascendancy, or one of our builds, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
 - **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and compiled build data are committed for independent inspection.
 
@@ -17,7 +17,7 @@ Technical validation in ExileFoundry is a reproducible check, not a gameplay end
 1. **Seed compilation** — a hand-curated YAML seed defines the build's skills, passive tree, gear budget, and ordered step plan.
 2. **Technical validation** — allocations, points, requirements, skills/supports, configuration, and data bindings must be valid.
 3. **Guide compilation** — the authored snapshots and prose are resolved into the committed build JSON.
-4. **Published PoB code** — the committed Path of Building code represents the guide's selected step.
+4. **On-demand PoB code** — the browser generates a full progression import from the current guide, with the level-1 opening tree, skill and item sets selected by default.
 
 Guide snapshots describe the authored configuration. They do not prove a build is strongest, fastest, or most enjoyable; editorial context is separate in build ratings.
 
@@ -32,7 +32,7 @@ Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `EST
 - **Path of Exile 1** is live for both build guides and build-specific loot filters.
 - **Path of Exile 2** is live for build guides and a beta filter builder. The
   guides use the official `1.0.0` passive tree, while gem and item facts stay
-  on the pinned RePoE `0.5.5.10` data until a 1.0 export exists. The filter
+  on the pinned RePoE `1.0.0.2.4` export. The filter
   builder compiles on the beta capability channel, where every rule whose
   client behaviour is not verified carries a visible assumption instead of
   silent confidence.

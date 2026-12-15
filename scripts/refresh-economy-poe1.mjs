@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 import { refreshPoe1Economy } from './economy-poe1.mjs';
+import { createMarketReport, writeMarketReport } from './economy-report.mjs';
+
+const report = createMarketReport('poe1');
 
 try {
-  const result = await refreshPoe1Economy();
+  const result = await refreshPoe1Economy({ report });
   const tiers = result.snapshot.tiers;
   const count = (values, tier) => Object.values(values).filter((value) => value === tier).length;
   if (!result.changed) {
@@ -22,4 +25,6 @@ try {
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
+} finally {
+  await writeMarketReport(report);
 }
