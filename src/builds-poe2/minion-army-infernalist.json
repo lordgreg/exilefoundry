@@ -577,6 +577,224 @@
         39470,
         17754
       ]
+    },
+    "attributeOverrides": {
+      "campaign-command": {},
+      "campaign-spirits": {},
+      "campaign-arsonist": {
+        "strength": [
+          39037,
+          57710
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783
+        ]
+      },
+      "campaign-offering": {
+        "strength": [
+          39037,
+          57710
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733
+        ]
+      },
+      "maps-spectre": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          50423,
+          38856,
+          49357
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          50423,
+          38856,
+          49357,
+          32194,
+          28002,
+          49938,
+          55933,
+          22558,
+          51052
+        ]
+      },
+      "maps-atlas": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          31238
+        ],
+        "dexterity": [
+          48552,
+          44495
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          50423,
+          38856,
+          49357,
+          32194,
+          28002,
+          49938,
+          55933,
+          22558,
+          51052,
+          50104,
+          30494,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611
+        ]
+      },
+      "endgame-es": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          31238,
+          39710,
+          51821,
+          20115
+        ],
+        "dexterity": [
+          48552,
+          44495
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          50423,
+          38856,
+          49357,
+          32194,
+          28002,
+          49938,
+          55933,
+          22558,
+          51052,
+          50104,
+          30494,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611,
+          49734,
+          38707,
+          47263,
+          10100,
+          23307,
+          59945,
+          11672
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          31238,
+          39710,
+          51821,
+          20115,
+          22616
+        ],
+        "dexterity": [
+          48552,
+          44495
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          50423,
+          38856,
+          49357,
+          32194,
+          28002,
+          49938,
+          55933,
+          22558,
+          51052,
+          50104,
+          30494,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611,
+          49734,
+          38707,
+          47263,
+          10100,
+          23307,
+          59945,
+          11672,
+          17468,
+          53405,
+          27373,
+          16725,
+          36629,
+          33722,
+          4140
+        ]
+      }
     }
   },
   "steps": {
@@ -657,9 +875,9 @@
         },
         {
           "id": "campaign-spirits",
-          "level": 6,
+          "level": 10,
           "label": "Raging Spirits off Volcano",
-          "summary": "The Act 1 Spirit reward from the King in the Mists in Freythorn buys Raging Spirits, which live on the Sorceress tab. Every Volcano cast now spawns two of them, and ten Burning Spirits on a boss is more damage than anything else available in Act 1. If Freythorn is still ahead of you, the step starts when the Spirit gem drops, not at the level.",
+          "summary": "Raging Spirits unlocks at level 10 from an Uncut Spirit Gem (Level 4); the King in the Mists +30 Spirit from Freythorn reserves it. Every Volcano cast now spawns two spirits, and ten Burning Spirits on a boss is the Act 1 single-target boost. If no Uncut Spirit Gem (Level 4) has dropped yet, delay the swap until one drops; its base drops from level 11.",
           "main": "Raging Spirits",
           "gems": [
             {
@@ -697,9 +915,9 @@
               ]
             }
           ],
-          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Take the first Spirit reward that allows the buff.",
+          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Reserve it with the +30 Spirit from the King in the Mists in Freythorn, and keep a Strength suffix on a ring so Volcano stays usable at this level.",
           "goals": [
-            "Bank the Act 1 Spirit reward for Raging Spirits, not for a second Skeletal Warrior.",
+            "Use the Act 1 King in the Mists +30 Spirit to reserve Raging Spirits, not more Skeletal Warriors.",
             "Take Pure Energy and Dampening Shield so the Energy Shield pool is real before Act 2.",
             "Check the vendor sceptres every level; minion levels are the whole build."
           ],
@@ -780,11 +998,11 @@
               ]
             }
           ],
-          "watch": "Do not swap too early: keep Sniper Commands for rares until four Arsonists fit.",
+          "watch": "Do not swap too early: keep Sniper Commands for rares until four Arsonists fit. Keep the Strength suffix on the amulet.",
           "goals": [
             "Spend the first Lesser Jeweller's Orb on the Arsonist and the second on Raging Spirits.",
             "Take Emboldening Lead, then Necrotised Flesh so the army survives Act 3.",
-            "Level the Spirit gem from the Lost City side quest into Raging Spirits."
+            "Assign the new Attribute nodes as two Strength and three Intelligence, and keep the Strength suffix on the amulet."
           ],
           "lookFor": [
             {
@@ -801,7 +1019,7 @@
                 "energy shield",
                 "Spirit"
               ],
-              "note": "Enfolding Dawn is aspirational at this level: no checkpoint equips it and its 1.0 availability here is UNKNOWN. A rare energy shield chest with Spirit is the fallback."
+              "note": "Enfolding Dawn is listed in the pinned 1.0 unique table, but its stats and required level are not recorded there. No checkpoint equips it; use a rare Energy Shield chest with Spirit as the reliable option."
             },
             {
               "slot": "belt",
@@ -814,16 +1032,16 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 6,
+            "from": 10,
             "skill": "Skeletal Arsonist"
           },
           "act": 1
         },
         {
           "id": "campaign-offering",
-          "level": 22,
-          "label": "Clerics, curses and Pain Offering",
-          "summary": "Acts 3 and 4 add the support layer: Elemental Weakness under Blasphemy, a Skeletal Cleric that heals the army, and Pain Offering for rares and bosses. The first trial opens at level 22, but this plan spends the first two ascendancy points one step later, at the Utzaal spectre swap: the Infernalist tree gives the army nothing until Vassal of K'Tash and Loyal Hellhound.",
+          "level": 26,
+          "label": "Blasphemy, Pain Offering and curses",
+          "summary": "At level 26 the support layer comes online: Elemental Weakness under Blasphemy and Pain Offering for rares and bosses. The first trial opens at level 22, but this plan spends the first two ascendancy points one step later, at the Utzaal spectre swap: the Infernalist tree gives the army nothing until Vassal of K'Tash and Loyal Hellhound. Skeletal Cleric waits for level 52.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
@@ -833,13 +1051,6 @@
                 "Minion Splash I",
                 "Infernal Legion I",
                 "Minion Mastery"
-              ]
-            },
-            {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II"
               ]
             },
             {
@@ -870,7 +1081,7 @@
               ]
             }
           ],
-          "watch": "Blasphemy is what makes the curse free to keep up. Without it you are recasting Elemental Weakness by hand on every pack and losing the Offering window on bosses. The tree is trimmed to the legal budget here; later steps add Growing Swarm, Relentless Fallen and Restless Dead.",
+          "watch": "Blasphemy is what makes the curse free to keep up. Without it you are recasting Elemental Weakness by hand on every pack and losing the Offering window on bosses. Keep seven Attribute nodes on Intelligence and two on Strength for the Effigial shield; later steps add Growing Swarm, Relentless Fallen and Restless Dead.",
           "goals": [
             "Take Crystalline Flesh, Growing Swarm, Relentless Fallen and Restless Dead in that order.",
             "Cap fire, cold and lightning resistance before buying any damage gear.",
@@ -912,7 +1123,7 @@
           "id": "maps-spectre",
           "level": 31,
           "label": "Demon Magus, spectres and the Hound",
-          "summary": "In Utzaal, optionally bind Vaal Guard bombers. Take Vassal of K’Tash for Demon Magus, a reviving minion that casts socketed spells. At the second trial take Loyal Hellhound, whose Command charges and explodes rather than acting as a companion tank.",
+          "summary": "In Utzaal, optionally bind Vaal Guard bombers. Take Vassal of K'Tash for Demon Magus, a reviving minion that casts socketed spells. Demon Magus starts with Firebolt and adds Firestorm at level 41. At the second trial take Loyal Hellhound, whose Command charges and explodes rather than acting as a companion tank.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -928,7 +1139,6 @@
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
                 "Firebolt"
               ]
             },
@@ -957,24 +1167,17 @@
               ]
             },
             {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II"
-              ]
-            },
-            {
               "slot": "Offering",
               "gems": [
                 "Pain Offering"
               ]
             }
           ],
-          "watch": "Identify the Vaal Guard bomber by its bomb-throwing animation, not its name or Spirit cost. Keep Arsonists if the spectre cannot fit. Shield block applies only on the sceptre-and-shield set. Demon Magus may need level 52; keep Arsonists until it can be summoned and check its Spirit cost and socket rules.",
+          "watch": "Identify the Vaal Guard bomber by its bomb-throwing animation, not its name or Spirit cost. Keep Arsonists if the spectre cannot fit. Shield block applies only on the sceptre-and-shield set. Demon Magus is granted by Vassal of K'Tash from the first trial; socket Firebolt now and add Firestorm at level 41. Confirm Demon Magus's Spirit cost and socket rules in game before adding more reservations.",
           "goals": [
             "Bind the bomb Vaal Guard, then confirm the Spirit reservation before adding anything else.",
-            "Run the first trial for Vassal of K'Tash and socket a fire spell into the Demon Magus.",
-            "Wear the Dousing Charm from this level on: in 1.0 any elemental damage can ignite you."
+            "Run the first trial for Vassal of K'Tash and socket Firebolt into the Demon Magus.",
+            "Move the Dousing Charm in at level 32; in 1.0 any elemental damage can ignite you."
           ],
           "lookFor": [
             {
@@ -1000,7 +1203,7 @@
                 "movement speed",
                 "energy shield"
               ],
-              "note": "Optional unique. Its 1.0 availability and values are UNKNOWN at the pin; rare Energy Shield boots are the fallback."
+              "note": "Optional unique listed in the pinned 1.0 item table; its stats and required level are not recorded there, so rare Energy Shield boots are the reliable fallback."
             },
             {
               "slot": "body armour",
@@ -1009,12 +1212,12 @@
                 "energy shield",
                 "Spirit"
               ],
-              "note": "Optional unique from level 36. 1.0 availability and stats are UNKNOWN at the pin, so do not buy it blind; a rare Energy Shield chest with Spirit is the fallback."
+              "note": "Optional unique listed in the pinned 1.0 item table; its stats and required level are not recorded there, so do not buy it blind. A rare Energy Shield chest with Spirit is the fallback."
             }
           ],
           "band": "leveling",
           "trigger": {
-            "from": 22,
+            "from": 26,
             "skill": "Bind Spectre"
           },
           "act": 2
@@ -1023,7 +1226,7 @@
           "id": "maps-entry",
           "level": 45,
           "label": "Loyal Hellhound and a real Spirit pool",
-          "summary": "The second trial at level 40 buys Loyal Hellhound, and Spirit on the amulet and body armour decides how many spectres and Clerics you field. The 1.0 Hound charges and explodes on command, so use it as a fire cooldown on rares and let the Arsonists hold the screen. Buy Spirit before damage on every sceptre upgrade.",
+          "summary": "The second trial at level 40 buys Loyal Hellhound, and Spirit on the amulet and body armour decides how many spectres and other minions you field. The 1.0 Hound charges and explodes on command, so use it as a fire cooldown on rares and let the Arsonists hold the screen. Buy Spirit before damage on every sceptre upgrade.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1068,14 +1271,6 @@
                 "Elemental Weakness",
                 "Blasphemy",
                 "Rapid Casting II"
-              ]
-            },
-            {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II",
-                "Minion Mastery"
               ]
             },
             {
@@ -1132,7 +1327,7 @@
           "id": "maps-atlas",
           "level": 62,
           "label": "Altered Flesh, Beidat's Will and the third trial",
-          "summary": "Refund Loyal Hellhound for Altered Flesh and Beidat’s Will. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat’s Will reserves a third of life for +1 Spirit per 25 maximum Life. Add Skeletal Storm Mages for shock and exposure; sceptre-granted Malice applies Critical Weakness.",
+          "summary": "Refund Loyal Hellhound for Altered Flesh and Beidat’s Will. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat’s Will reserves a third of life for +1 Spirit per 25 maximum Life. Add Skeletal Storm Mages for shock and exposure, and add the Skeletal Cleric that unlocks at level 52; sceptre-granted Malice applies Critical Weakness.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1202,7 +1397,7 @@
           "goals": [
             "Run the third trial and refund the Hellhound before spending the two new points.",
             "Take Altered Flesh, then Beidat's Will, and only then add the Storm Mage shock package.",
-            "Reach 75% fire resistance with the Dousing Charm equipped before adding a second Cleric."
+            "Reach 75% fire resistance with the Dousing Charm equipped before adding the Skeletal Cleric."
           ],
           "lookFor": [
             {
@@ -1314,7 +1509,7 @@
           "watch": "Raise Shield is only worth a slot while the tower shield is in the active weapon set, and the second set carries the shield instead of a second sceptre. Swap sets deliberately, not by accident. Re-taking the Hound costs two points and loses nothing: the fourth trial repeats a notable the third trial refunded.",
           "goals": [
             "Take Melding, Heavy Buffer and the block cluster before any further minion damage.",
-            "Hold 75% fire resistance with two life reservations active.",
+            "Hold 75% fire resistance with Beidat's Will's life reservation active.",
             "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping."
           ],
           "lookFor": [
@@ -1493,15 +1688,15 @@
       ]
     },
     "leveling": {
-      "text": "Ignite with Volcano, then Command the Skeletal Sniper’s gas arrow; use Unearth on corpses. Take Act 1 Spirit for Raging Spirits and enable it in the Skills panel. Add Minion Splash I and Infernal Legion I, then switch to Arsonists when four fit. Add Cleric, Blasphemy and Pain Offering. Bind Vaal Guard bombers near the end of Act 3 or keep Arsonists. Take Vassal of K’Tash when ready and Loyal Hellhound at 40.",
+      "text": "Ignite with Volcano, then Command the Skeletal Sniper’s gas arrow; use Unearth on corpses. Cut Raging Spirits at level 10, reserve it with the Act 1 Spirit reward and enable it in the Skills panel. Add Minion Splash I and Infernal Legion I, then switch to Arsonists when four fit. Blasphemy and Pain Offering arrive at 26; use Firebolt in Demon Magus until Firestorm at 41 and add Skeletal Cleric at 52. Bind Vaal Guard bombers near the end of Act 3 or keep Arsonists. Take Vassal of K’Tash when ready and Loyal Hellhound at 40. Keep most Attribute nodes on Intelligence with enough Strength for Volcano, Malice and tower shields.",
       "facts": [
         "Volcano ignites, the Sniper Command detonates, Unearth adds constructs.",
-        "Raging Spirits must be enabled in the skills panel, and the Spirit reward is 0.5.5 quest data.",
+        "Raging Spirits unlocks at level 10 (Uncut Spirit Gem Level 4 drops at level 11) and must be enabled in the Skills panel; the King in the Mists reward is +30 Spirit in 1.0.",
         "Swap to Arsonists at four minions, not on the first gem drop; run the first trial at the spectre swap rather than at level 22."
       ]
     },
     "maps": {
-      "text": "Bind the Vaal Guard bomber in Utzaal or keep Arsonists if spectres reduce performance. Refund Loyal Hellhound at the third trial for Altered Flesh and Beidat’s Will, then re-take it at the fourth. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat’s Will reserves one-third of life. Buy Spirit before damage and check Demon Magus socket and reservation rules.",
+      "text": "Bind the Vaal Guard bomber in Utzaal or keep Arsonists if spectres reduce performance. Refund Loyal Hellhound at the third trial for Altered Flesh and Beidat’s Will, then re-take it at the fourth. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat’s Will reserves one-third of life. Buy Spirit before damage and confirm Demon Magus's Spirit cost and socket rules in game. Keep two Attribute nodes on Dexterity for green supports and enough Strength for Malice and tower shields, with the rest mostly on Intelligence.",
       "facts": [
         "Bind the Vaal Guard bomber by its throw animation, not its name or Spirit cost.",
         "Altered Flesh converts 15% of physical taken and 20% of cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
@@ -1513,7 +1708,7 @@
       "facts": [
         "Volcano to ten spirits, then curse, Offering and Command.",
         "The 1.0 Hound is a fire cooldown with a Command, not a Companion tank.",
-        "0.5.5-only spectre, Demon Magus and Genesis details are uncertain at 1.0."
+        "Vaal Guard spectre behaviour, Demon Magus Spirit cost and socket rules, and Genesis modifier tiers are not recorded in the pinned 1.0 data; confirm them in game."
       ]
     }
   },
@@ -1558,9 +1753,18 @@
       "notes": [
         "Added the tower shield to the early sceptre checkpoints so the off hand appears before maps."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Aligned gem and gear timing with pinned RePoE 1.0.0.2.4 drop levels: Raging Spirits from level 10, Blasphemy from level 26, Skeletal Cleric from level 52, Firestorm from level 41, and legal tower-shield and charm bases.",
+        "Removed the level-1 charm and replaced unavailable or nonexistent charm bases with 1.0 bases; removed early Skeletal Cleric groups until level 52 and corrected the single life reservation wording.",
+        "Assigned Attribute choices and added low-level Strength suffixes so active gem and tower-shield requirements are met; refreshed 1.0 unique and pin caveats."
+      ]
     }
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-command": [
       {
@@ -1738,7 +1942,7 @@
         "budget": "authored",
         "mods": [
           "+18% to Cold Resistance",
-          "+15 to maximum Mana"
+          "+8 to Strength"
         ]
       }
     ],
@@ -1757,7 +1961,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Barricade Tower Shield",
+        "base": "Braced Tower Shield",
         "mods": [
           "16% increased Block chance",
           "+40 to maximum Life",
@@ -1833,7 +2037,8 @@
         "budget": "authored",
         "mods": [
           "+20 to Spirit",
-          "+1 to Level of all Minion Skills"
+          "+1 to Level of all Minion Skills",
+          "+10 to Strength"
         ]
       },
       {
@@ -1964,7 +2169,8 @@
         "budget": "authored",
         "mods": [
           "+25% to Fire Resistance",
-          "+30 to maximum Life"
+          "+30 to maximum Life",
+          "+15 to Strength"
         ]
       },
       {
@@ -2607,37 +2813,26 @@
     ]
   },
   "charms": {
-    "campaign-command": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
+    "campaign-command": [],
     "campaign-spirits": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Frozen"
+          "Used when you take Cold damage from a Hit"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2654,12 +2849,12 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2676,12 +2871,12 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       },
       {
@@ -2698,12 +2893,12 @@
     "maps-spectre": [
       {
         "slot": "Charm 1",
-        "base": "Dousing Charm",
+        "base": "Silver Charm",
         "rarity": "MAGIC",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when you are affected by a Slow"
         ]
       },
       {
@@ -2718,12 +2913,12 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2750,12 +2945,12 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
