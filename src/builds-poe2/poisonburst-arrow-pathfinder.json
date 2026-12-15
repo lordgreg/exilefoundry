@@ -1510,7 +1510,7 @@
           "id": "maps-hybrid",
           "level": 64,
           "label": "Kite Runner, Enhanced Reflexes and the second trial",
-          "summary": "The bow and evasion tree fills in: Kite Runner adds movement, projectile speed and damage, Enhanced Reflexes adds evasion and deflection, Staggering Palm adds physical damage, and Beastial Skin doubles the evasion from your body armour. The second trial adds Skill Speed and Relentless Pursuit; Ghost Dance, Wind Dancer and Clarity I come online once the Spirit pool covers them.",
+          "summary": "The bow and evasion tree fills in: Kite Runner adds movement, projectile speed and damage, Enhanced Reflexes adds evasion, 8% increased Dexterity and Deflection equal to 5% of Evasion Rating, Staggering Palm adds physical damage, and Beastial Skin gives 100% increased Evasion Rating from your equipped body armour. The second trial adds Skill Speed and Relentless Pursuit; Ghost Dance, Wind Dancer and Clarity I come online once the Spirit pool covers them.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
@@ -1576,7 +1576,7 @@
               ]
             }
           ],
-          "watch": "Kite Runner adds projectile speed and damage, Staggering Palm adds physical damage, and Enhanced Reflexes and Beastial Skin turn evasion into deflection and more body-armour evasion. Gas Arrow now carries Persistent Ground II and Encroaching Ground so the cloud grows and lasts longer; keep Concentrated Area on Toxic Growth, not on Gas Arrow. Long Fuse II and Heft are tier-5 supports that make Toxic Growth's detonation hit harder. Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer cost 30 Spirit each, and Clarity I adds 10 to Wind Dancer for 130 Spirit required; Act 1 +30, Act 3 +30, Act 5 Kriar Village +40 and amulet +50 give 150 Spirit, so Kriar Village is required (110 without it). Clear, Gas Arrow and Toxic Growth each use four supports: Greater Jeweller's Orb (drops from level 45) supplies the fourth socket; without it drop Fork from Clear, Encroaching Ground from Gas Arrow or Heft from Toxic Growth. A fifth support needs a Perfect Jeweller's Orb from level 65.",
+          "watch": "Kite Runner adds projectile speed and damage, Staggering Palm adds physical damage, Enhanced Reflexes adds evasion, 8% increased Dexterity and Deflection equal to 5% of Evasion Rating, and Beastial Skin gives 100% increased Evasion Rating from your equipped body armour. Gas Arrow now carries Persistent Ground II and Encroaching Ground so the cloud grows and lasts longer; keep Concentrated Area on Toxic Growth, not on Gas Arrow. Long Fuse II and Heft are tier-5 supports that make Toxic Growth's detonation hit harder. Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer cost 30 Spirit each, and Clarity I adds 10 to Wind Dancer for 130 Spirit required; Act 1 +30, Act 3 +30, Act 5 Kriar Village +40 and amulet +50 give 150 Spirit, so Kriar Village is required (110 without it). Clear, Gas Arrow and Toxic Growth each use four supports: Greater Jeweller's Orb (drops from level 45) supplies the fourth socket; without it drop Fork from Clear, Encroaching Ground from Gas Arrow or Heft from Toxic Growth. A fifth support needs a Perfect Jeweller's Orb from level 65.",
           "goals": [
             "Take Kite Runner, Enhanced Reflexes, Staggering Palm and Beastial Skin.",
             "Run the second trial and take Skill Speed plus Relentless Pursuit.",
@@ -1683,7 +1683,7 @@
           "id": "maps-ailment",
           "level": 80,
           "label": "Mindful Awareness, Fast Acting Toxins and the third trial",
-          "summary": "Flow Like Water adds 8% skill speed plus Dexterity and Intelligence, Mindful Awareness layers evasion and Energy Shield together, and Fast Acting Toxins makes damaging ailments deal damage faster. The third trial adds the second Skill Speed node and Running Assault, so slows and movement penalties cost less of your poison window. Add Chaos Mastery to Plague Bearer, and add Withering Presence as a separate boss aura if the Spirit pool fits.",
+          "summary": "Flow Like Water adds 8% skill speed plus Dexterity and Intelligence, Mindful Awareness layers evasion and Energy Shield together, and Fast Acting Toxins makes damaging ailments deal damage faster. The third trial adds the second Skill Speed node and Running Assault, so slows and movement penalties cost less of your poison window. Add Chaos Mastery to Plague Bearer, and add Withering Presence if the Spirit pool fits; it periodically Withers enemies in your Presence.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
@@ -1757,7 +1757,7 @@
               ]
             }
           ],
-          "watch": "Mindful Awareness adds 24% evasion and 24% maximum Energy Shield, not a pure Energy Shield conversion; it gives Ghost Dance a pool to restore. Fast Acting Toxins makes damaging ailments deal damage faster, so short poisons finish sooner without reducing total damage. Chaos Mastery supports only Plague Bearer here. Spirit required is 160 (Herald of Plague, Plague Bearer, Ghost Dance, Wind Dancer and Withering Presence at 30 each, plus Clarity I at 10); Act 1 +30, Act 3 +30 and Act 5 Kriar Village +40 give 100, so body-armour +30 and amulet +50 Spirit are required for 180 available. Gas Arrow's fifth support needs a Perfect Jeweller's Orb (drops from level 65); without it drop Prolonged Duration II and keep four supports. Clear and Toxic Growth four-support links need a Greater Jeweller's Orb (drops from level 45).",
+          "watch": "Mindful Awareness adds 24% evasion and 24% maximum Energy Shield, not a pure Energy Shield conversion; it gives Ghost Dance a pool to restore. Fast Acting Toxins makes damaging ailments deal damage faster, so short poisons finish sooner without reducing total damage. Chaos Mastery supports only Plague Bearer here, while Withering Presence periodically Withers enemies in your Presence for its 30 Spirit. Spirit required is 160 (Herald of Plague, Plague Bearer, Ghost Dance, Wind Dancer and Withering Presence at 30 each, plus Clarity I at 10); Act 1 +30, Act 3 +30 and Act 5 Kriar Village +40 give 100, so body-armour +30 and amulet +50 Spirit are required for 180 available. Gas Arrow's fifth support needs a Perfect Jeweller's Orb (drops from level 65); without it drop Prolonged Duration II and keep four supports. Clear and Toxic Growth four-support links need a Greater Jeweller's Orb (drops from level 45).",
           "goals": [
             "Take Flow Like Water, Mindful Awareness and Fast Acting Toxins.",
             "Run the third trial and take the second Skill Speed node plus Running Assault.",
@@ -1846,7 +1846,7 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Withering Presence requires Spirit; Chaos Mastery only supports Plague Bearer.",
+                "context": "Withering Presence periodically Withers enemies in your Presence and requires Spirit; Chaos Mastery only supports Plague Bearer.",
                 "status": "inferred",
                 "satisfied": true,
                 "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
@@ -2283,7 +2283,7 @@
       ]
     },
     "maps": {
-      "text": "Clear with Poisonburst Arrow, Herald of Plague, Bursting Plague and Fork. Add Building Toxins and Low Tolerance, then Gas Arrow's persistent ground cloud for Necrotic Poison, Toxic Growth with Long Fuse II and Heft, and Vine Arrow for slows. Use Plague Bearer and Withering Presence for bosses; Chaos Mastery supports only Plague Bearer. Reserve Spirit carefully: Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer each cost 30, and Clarity I adds 10 to Wind Dancer. All links use one weapon set; the 24 weapon-set passive points are unspent.",
+      "text": "Clear with Poisonburst Arrow, Herald of Plague, Bursting Plague and Fork. Add Building Toxins and Low Tolerance, then Gas Arrow's persistent ground cloud for Necrotic Poison, Toxic Growth with Long Fuse II and Heft, and Vine Arrow for slows. Keep Plague Bearer for stored poison and Withering Presence to Wither enemies in your Presence; Chaos Mastery supports only Plague Bearer. Reserve Spirit carefully: Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer each cost 30, and Clarity I adds 10 to Wind Dancer. All links use one weapon set; the 24 weapon-set passive points are unspent.",
       "facts": [
         "Herald of Plague spreads poison only when a poisoned enemy dies; Bursting Plague makes enemies poisoned by the linked skill gain Plague and explode on death.",
         "Overwhelming Toxicity halves the four-second poison duration; Lasting Toxins and Escalating Toxins offset it, while Building Toxins trades 20% duration for a poison stack.",
@@ -2295,7 +2295,7 @@
       ]
     },
     "bossing": {
-      "text": "Open with Poisonburst Arrow on fresh targets so Low Tolerance boosts the first poison, place Gas Arrow's cloud under the boss for Necrotic Poison, and stack poisons with Poisonburst Arrow while Toxic Growth pustules grow and detonate. Poison the pustules with Poisonburst Arrow to speed their detonation. Use Plague Bearer's stored poison nova and Withering Presence for chaos damage; Herald of Plague does nothing against a lone boss until adds die. Keep attacking to refresh short poisons and check Spirit before adding reservations.",
+      "text": "Open with Poisonburst Arrow on fresh targets so Low Tolerance boosts the first poison, place Gas Arrow's cloud under the boss for Necrotic Poison, and stack poisons with Poisonburst Arrow while Toxic Growth pustules grow and detonate. Poison the pustules with Poisonburst Arrow to speed their detonation. Use Plague Bearer's stored poison nova and Withering Presence's periodic Wither aura on bosses; Herald of Plague does nothing against a lone boss until adds die. Keep attacking to refresh short poisons and check Spirit before adding reservations.",
       "facts": [
         "Low Tolerance only increases poison magnitude on targets that are not poisoned yet, so the first Poisonburst Arrow or Gas Arrow poison is the strongest application.",
         "Toxic Growth pustules detonate faster and more violently when poisoned; Long Fuse II raises detonation time and damage, and Heft raises physical hit damage.",
@@ -2342,7 +2342,8 @@
         "Fixed gem acquisition tiers and progression: early steps use tier-1/2 supports and Plague Bearer, while Herald of Plague, Deadly Poison II, Magnified Area II, Long Fuse II and Heft arrive later; removed Despair from the core links and added per-step Jeweller's Orb socket fallbacks.",
         "Adjusted ascendancy order to Poison Effect plus Overwhelming Toxicity, Skill Speed plus Relentless Pursuit, second Skill Speed plus Running Assault, then Evasion plus Sustainable Practices.",
         "Fixed gear base drop/required levels, capped amulet Spirit at +50 with body-armour Spirit for late reservations, replaced illegal ring mana-on-kill and belt charm-slot mods, added legal attribute suffixes, reassigned Attribute tree nodes, and verified attributes against PoB2 requirements.",
-        "Updated cover artwork and added the inferred/not-playtested disclosure plus per-step structured gameplay facts."
+        "Updated cover artwork and added the inferred/not-playtested disclosure plus per-step structured gameplay facts.",
+        "Fixed late body-armour rare affix caps: removed the flat Evasion prefix and raised increased Evasion within the pinned top tier (105/108/110%), kept +30 Spirit and life; replaced the hidden Veridical Chain amulet base with Stellar Amulet; refined inferred-step notice and Withering Presence/Enhanced Reflexes/Beastial Skin copy."
       ]
     }
   ],
@@ -2840,7 +2841,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
@@ -2969,7 +2970,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
@@ -3040,8 +3041,7 @@
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "240 to Evasion Rating",
-          "80% increased Evasion Rating",
+          "105% increased Evasion Rating",
           "+105 to maximum Life",
           "+35% to Lightning Resistance",
           "+30 to Spirit"
@@ -3099,7 +3099,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -3170,8 +3170,7 @@
         "ilvl": 92,
         "budget": "authored",
         "mods": [
-          "270 to Evasion Rating",
-          "90% increased Evasion Rating",
+          "108% increased Evasion Rating",
           "+115 to maximum Life",
           "+38% to Lightning Resistance",
           "+30 to Spirit"
@@ -3229,7 +3228,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 92,
         "budget": "authored",
@@ -3301,8 +3300,7 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "300 to Evasion Rating",
-          "100% increased Evasion Rating",
+          "110% increased Evasion Rating",
           "+125 to maximum Life",
           "+40% to Lightning Resistance",
           "+30 to Spirit"
@@ -3361,7 +3359,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -3605,5 +3603,5 @@
       }
     ]
   },
-  "notice": "Not yet playtested. Levels 1-20 and the level-100 target are inferred from nearby reference profiles (levels 26, 54, 89 and 96; exact-level anchors 64 and 80; mode and variant unknown). The owner-supplied offline profiles imported 2026-12-15 are observed configurations, not proof of performance."
+  "notice": "Not yet playtested. Campaign steps levels 1-23, maps-entry at level 52, endgame-crit at level 90 and the level-100 target are inferred from nearby reference anchors (levels 26, 54, 89 and 96); levels 64 and 80 are exact-level observations but remain unvalidated. Mode and variant are unknown. The owner-supplied offline profiles imported 2026-12-15 are observed configurations, not proof of performance."
 }
