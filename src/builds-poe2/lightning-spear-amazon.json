@@ -1358,7 +1358,7 @@
             "Finish the Trial of the Sekhemas at 22 and take Predatory Instinct.",
             "Take the Valley of the Titans reward: +1 Charm Slot plus one of the two offered charm-charge or mana-flask recovery bonuses.",
             "Keep Frost Bomb at a low level so its Intelligence requirement does not eat gear budget.",
-            "Add six Intelligence and two Dexterity Attribute nodes: Frost Bomb at gem level 7 needs 41 Int, level-7 spear gems need 41 Dex, and Winged Spear needs 12 Str."
+            "Add six Intelligence and two Dexterity Attribute nodes: Frost Bomb at gem level 7 needs 41 Int, level-7 spear gems need 41 Dex, Winged Spear needs 12 Str and three red supports need 15 Str; the Ring 1 +12 Strength suffix covers it."
           ],
           "lookFor": [
             {
@@ -1440,9 +1440,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Totals 12 Str / 55 Dex / 42 Int with attributeOverrides [1 Str, 2 Dex, 7 Int cumulative nodes] meet Winged Spear 12 Str/25 Dex, level-7 spear gems 41 Dex, Frost Bomb level 7 41 Int and all equipped base requirements.",
+                "context": "Totals 24 Str / 55 Dex / 42 Int with attributeOverrides [1 Str, 2 Dex, 7 Int cumulative nodes] and Ring 1 +12 Strength meet Winged Spear 12 Str/25 Dex, three red support gems 15 Str, level-7 spear gems 41 Dex, Frost Bomb level 7 41 Int and all equipped base requirements.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 gem weights and PoB2 v0.26.0 Bases/CalcTools.getGemStatRequirement; Huntress base plus fixed passives, gear suffixes and attributeOverrides. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 gem weights/items and PoB2 v0.26.0 Bases/CalcTools.getGemStatRequirement including +5 per matching-colour support gem; Huntress base, fixed passives, Ring 1 Strength suffix (Strength2 level 11, ilvl 25) and attributeOverrides. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml.",
                 "satisfied": true
               },
               {
@@ -2644,7 +2644,7 @@
       ]
     },
     "bossing": {
-      "text": "Apply Frost Bomb, lodge Storm Lances, then detonate with Explosive Spear. Parry and Disengage for Frenzy Charges; Sniper’s Mark activates on the next critical hit to grant a Frenzy Charge, and Mark of Siphoning leeches mana from attack hits on the marked enemy. Keep a mana flask for long fights. Penetrate adds physical damage equal to a quarter of weapon accuracy. Use Lightning Spear if the boss moves away from lodged lances.",
+      "text": "Apply Frost Bomb, lodge Storm Lances, then detonate with Explosive Spear. Parry and Disengage for Frenzy Charges; Sniper\u2019s Mark activates on the next critical hit to grant a Frenzy Charge, and Mark of Siphoning leeches mana from attack hits on the marked enemy. Keep a mana flask for long fights. Penetrate adds physical damage equal to a quarter of weapon accuracy. Use Lightning Spear if the boss moves away from lodged lances.",
       "facts": [
         "Boss order: Storm Lance, Explosive Spear detonations, repeat.",
         "Storm Lance consumes a Frenzy Charge to zap faster, shorten its duration and detonate automatically; Explosive Spear consumes one to explode immediately.",
@@ -3028,7 +3028,8 @@
         "budget": "authored",
         "mods": [
           "Adds 3 to 6 Physical Damage to Attacks",
-          "+15% to Lightning Resistance"
+          "+15% to Lightning Resistance",
+          "+12 to Strength"
         ]
       },
       {
