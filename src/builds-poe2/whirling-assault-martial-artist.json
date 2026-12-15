@@ -46,7 +46,7 @@
       "weight": 2
     },
     {
-      "text": "Hollow Form blocks Power Charge gain",
+      "text": "Cannot gain Power Charges while using Hollow Form",
       "weight": 2
     },
     {
@@ -650,6 +650,174 @@
         52295,
         39595
       ]
+    },
+    "attributeOverrides": {
+      "campaign-herald-ice": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647
+        ]
+      },
+      "campaign-storm-wave": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647
+        ]
+      },
+      "maps-whirling-swap": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746,
+          32701,
+          26598,
+          35901
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647,
+          63888
+        ]
+      },
+      "maps-hollow-focus": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746,
+          32701,
+          26598,
+          35901,
+          16387
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647,
+          63888,
+          16705,
+          31950,
+          8569,
+          58329
+        ]
+      },
+      "maps-crit": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746,
+          32701,
+          26598,
+          35901,
+          16387,
+          14658,
+          12253,
+          41017,
+          14262
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647,
+          63888,
+          16705,
+          31950,
+          8569,
+          58329,
+          15671,
+          48773,
+          51741,
+          57821,
+          31765
+        ]
+      },
+      "endgame-mantra": {
+        "strength": [],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746,
+          32701,
+          26598,
+          35901,
+          16387,
+          14658,
+          12253,
+          41017,
+          14262
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647,
+          63888,
+          16705,
+          31950,
+          8569,
+          58329,
+          15671,
+          48773,
+          51741,
+          57821,
+          31765
+        ]
+      },
+      "endgame-hollow": {
+        "strength": [
+          722
+        ],
+        "dexterity": [
+          61196,
+          56045,
+          43691,
+          21746,
+          32701,
+          26598,
+          35901,
+          16387,
+          14658,
+          12253,
+          41017,
+          14262
+        ],
+        "intelligence": [
+          11604,
+          17088,
+          24647,
+          63888,
+          16705,
+          31950,
+          8569,
+          58329,
+          15671,
+          48773,
+          51741,
+          57821,
+          31765,
+          15775
+        ]
+      }
     }
   },
   "steps": {
@@ -711,13 +879,73 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "No persistent Spirit-reserving skill is authored at level 1.",
+                "status": "inferred",
+                "source": "No persistent skill is listed; no numeric Spirit reservation is claimed."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step campaign-clearfell / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Glacial Cascade is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step campaign-clearfell / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step campaign-clearfell / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 0 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step campaign-clearfell / gems and supports",
+                "status": "inferred",
+                "source": "Glacial Cascade, Frozen Locus and Frost Bomb are level-1 skills (pinned RePoE 1.0.0.2.4 gems.json). No supports or charms are authored at level 1.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step campaign-clearfell / support sockets",
+                "status": "inferred",
+                "source": "No supports at level 1; fresh gems have two support sockets, but none are needed.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step campaign-clearfell / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import: Str/Dex/Int 7/11/11 versus requirement 0/0/0; Wrapped Quarterstaff, Shabby Hood, Leather Vest, Suede Bracers, Rawhide Boots, Iron Ring and Linen Belt are legal level-1 bases. No attribute choice nodes at level 1.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step campaign-clearfell / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-frozen-locus",
           "level": 6,
           "label": "Tempest Bell and the first combo",
-          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: strike with Glacial Cascade until the combo is full, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
+          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: build Combo with basic Quarterstaff Strikes, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
           "main": "Glacial Cascade",
           "gems": [
             {
@@ -747,7 +975,7 @@
               ]
             }
           ],
-          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with another skill first. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
+          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with a Strike skill first; use basic Quarterstaff Strikes. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
           "goals": [
             "Add Tempest Bell and Concentrated Area as the first two gem upgrades.",
             "Take the four Attack Damage smalls, then Flow Like Water as the first notable on the path.",
@@ -781,7 +1009,67 @@
             "from": 1,
             "skill": "Tempest Bell"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "No persistent Spirit-reserving skill is authored at level 6.",
+                "status": "inferred",
+                "source": "No persistent Spirit reservation is listed at this checkpoint."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step campaign-frozen-locus / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Glacial Cascade is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step campaign-frozen-locus / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step campaign-frozen-locus / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 1 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step campaign-frozen-locus / gems and supports",
+                "status": "inferred",
+                "source": "Tempest Bell unlocks at level 6 (Tier 3); Concentrated Area and Ice Bite I are Tier 1 supports available by level 6. No charm base drops by level 6, so charm slots stay empty.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step campaign-frozen-locus / support sockets",
+                "status": "inferred",
+                "source": "Highest authored link uses one support, within a fresh gem's two support sockets.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step campaign-frozen-locus / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import: Str/Dex/Int 7/26/16 versus requirement 0/9/14; Long Quarterstaff, Shabby Hood, Leather Vest, Suede Bracers, Rawhide Boots, Iron Rings, Azure Amulet and Linen Belt are legal at level 6. No attribute choice nodes at level 6.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step campaign-frozen-locus / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-herald-ice",
@@ -795,7 +1083,6 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Rage I",
                 "Elemental Armament I"
               ]
             },
@@ -832,7 +1119,8 @@
           "goals": [
             "Bank the Act 1 Spirit reward so Herald of Ice can be reserved.",
             "Keep the Act 1 cold resistance and Life rewards.",
-            "Only swap the staff when the tooltip damage actually rises."
+            "Only swap the staff when the tooltip damage actually rises.",
+            "Keep Clear Glacial Cascade at two supports until a Lesser Jeweller's Orb (drop 25) adds a third socket."
           ],
           "lookFor": [
             {
@@ -864,13 +1152,73 @@
             "from": 6,
             "skill": "Herald of Ice"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Herald of Ice reserves 30 Spirit in pinned PoB2; confirm available quest Spirit in the Skills panel.",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 spiritReservationFlat for Herald of Ice is 30; available quest Spirit is not asserted here."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step campaign-herald-ice / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Glacial Cascade is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step campaign-herald-ice / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step campaign-herald-ice / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 2 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step campaign-herald-ice / gems and supports",
+                "status": "inferred",
+                "source": "Rage I was removed from Clear Glacial Cascade at level 14 so every fresh gem uses two supports or fewer. Armour Break II is Tier 0 and its acquisition is UNVERIFIED; fallback: use unsupported Frost Bomb until it is owned.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step campaign-herald-ice / support sockets",
+                "status": "inferred",
+                "source": "Fresh gems have two support sockets; Glacial Cascade and Frozen Locus use two supports and no Jeweller's Orb is needed. Lesser Jeweller's Orb drops at level 25 for a third support socket.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step campaign-herald-ice / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (5 choices: 3 Int, 2 Dex): Str/Dex/Int 20/41/31 versus requirement 15/21/28; Gothic Quarterstaff, Felt Cap, Pathfinder Coat, Firm Bracers, Laced Boots, Iron Rings, Amber Amulet and Wide Belt are legal at level 14. Glacial Cascade, Frozen Locus, Herald of Ice and Tempest Bell are capped by character level 14 at gem level 5; Frost Bomb is level 5.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step campaign-herald-ice / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-storm-wave",
           "level": 22,
           "label": "Storm Wave through Hollow Form",
-          "summary": "Storm Wave unlocks at 22, and the first trial at 22 gives Hollow Form Technique: in 1.0 that grants Hollow Form, a channelled skill that creates fleeting images of your astral self, each of which performs the socketed melee attack once before it vanishes. Socket Storm Wave and the images cast it for you. Hollow Form spends 80% of the socketed skill cost and consumes a Power Charge to create two extra images, and 1.0 adds a hard restriction: you cannot gain Power Charges while using it.",
+          "summary": "Storm Wave unlocks at 22, and the first trial at 22 gives Hollow Form Technique: in 1.0 that grants Hollow Form, a channelled skill that creates fleeting images of your astral self, each of which performs the socketed melee attack once before it vanishes. Socket Storm Wave and the images cast it for you. Each image repeats the socketed melee attack once and pays 80% of that skill's mana cost; consuming a Power Charge creates two extra images. Hollow Form also prevents Power Charge gain while used.",
           "main": "Storm Wave",
           "gems": [
             {
@@ -926,7 +1274,7 @@
               ]
             }
           ],
-          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while it is active, treat it as a burst window and stop channelling before you need charges anywhere else. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
+          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while you use it, treat it as a burst window and stop channelling before you need charges anywhere else. Storm Wave, Glacial Cascade and the images are not Strikes, so build Combo for Tempest Bell with basic Quarterstaff Strikes. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
           "goals": [
             "Run the first Trial of the Sekhemas for Hollow Form Technique plus the Additional Power Charge Chance small.",
             "Take the Act 2 weapon-set points and the Lightning Resistance reward.",
@@ -962,14 +1310,74 @@
             "from": 14,
             "skill": "Hollow Form"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Herald of Ice reserves 30 Spirit in pinned PoB2; confirm available quest Spirit in the Skills panel.",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 spiritReservationFlat for Herald of Ice is 30; available quest Spirit is not asserted here."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step campaign-storm-wave / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Storm Wave is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step campaign-storm-wave / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step campaign-storm-wave / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 2 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step campaign-storm-wave / gems and supports",
+                "status": "inferred",
+                "source": "Storm Wave unlocks at level 22 (Tier 7); Herald of Ice, Innervate, Deep Freeze and Elemental Armament I are available by level 22. Hollow Form is granted by the first trial at level 22.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step campaign-storm-wave / support sockets",
+                "status": "inferred",
+                "source": "Highest authored link uses two supports, within a fresh gem's two sockets; no Jeweller's Orb is required at level 22.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step campaign-storm-wave / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides: Str/Dex/Int 35/51/61 versus requirement 5/30/41; Crescent Quarterstaff, Lace Hood, Shrouded Vest, Bound Bracers, Embossed Boots, Iron Rings, Amber Amulet and Long Belt are legal at level 22. Storm Wave, Glacial Cascade, Frozen Locus, Wave of Frost, Herald of Ice and Tempest Bell are gem level 7; Frost Bomb is gem level 7.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step campaign-storm-wave / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-whirling-swap",
           "level": 45,
           "label": "Whirling Assault and Hollow Focus",
           "summary": "At 41, socket Whirling Assault into Hollow Form. The 1.5-second added attack time prevents cancelling before contact; images repeat it without committing you again. Hollow Focus Technique from the second trial creates bells whose hits are always critical, making critical damage bonus valuable.",
-          "switchWhen": "At the Lv 45 maps checkpoint, socket Whirling Assault into Hollow Form so your illusions repeat it.",
+          "switchWhen": "At the Lv 45 Act 3 checkpoint, socket Whirling Assault into Hollow Form so your illusions repeat it.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -986,13 +1394,13 @@
               ]
             },
             {
-              "slot": "Bells (granted)",
+              "slot": "Hollow Focus (granted)",
               "gems": [
                 {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Bells appear within 3 m, last 21 s, cap at 3, and hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area I",
                 "Overabundance II",
                 "Prolonged Duration II"
               ]
@@ -1001,32 +1409,32 @@
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Embitter",
                 "Heavy Swing",
-                "Heft"
+                "Prolonged Duration II"
               ]
             },
             {
               "slot": "Mark",
               "gems": [
                 "Hand of Chayula",
-                "Freezing Mark",
-                "Elemental Weakness"
+                "Freezing Mark"
               ]
             },
             {
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Innervate",
-                "Embitter"
+                "Prolonged Duration II"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash",
+                {
+                  "name": "Herald of Ash",
+                  "maxLevel": 5
+                },
                 "Magnified Area II"
               ]
             },
@@ -1037,14 +1445,26 @@
                   "name": "Killing Palm",
                   "note": "Check the quarterstaff skill in game. If unavailable, skip Charged Staff and keep Herald of Ash."
                 },
-                "Charge Profusion II"
+                "Innervate"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                {
+                  "name": "Elemental Weakness",
+                  "maxLevel": 7
+                }
               ]
             }
           ],
-          "watch": "Do not judge the spin on the campaign staff: 1.5 seconds of added attack time means the base hit is slow, and its quality now grants 30% more stun buildup instead of attack speed. It also no longer gains area of effect per level, so all of its area comes from the tree and Magnified Area. Spin so that the boss and your own bell cluster are inside the same arc, because the bells are the single-target damage and hitting them is a guaranteed critical hit.",
+          "watch": "Do not judge the spin on the campaign staff: 1.5 seconds of added attack time means the base hit is slow, and its quality now grants 30% more stun buildup instead of attack speed. It also no longer gains area of effect per level, so all of its area comes from the tree and Magnified Area. Spin so that the boss and your own bell cluster are inside the same arc, because the bells are the single-target damage and hitting them is a guaranteed critical hit. If Hollow Focus or Hand of Chayula Spirit reservations overflow the Skills panel, add Spirit on gear or drop Herald of Ash.",
           "goals": [
             "Finish the second trial for Hollow Focus Technique.",
+            "Assign the 11 Attribute choice nodes as 4 Intelligence and 7 Dexterity; keep Herald of Ash at gem level 5 and Elemental Weakness at gem level 7.",
+            "Use Prolonged Duration II on Tempest Bell and Innervate on Killing Palm until level 55, when Tier 5 supports Heft and Charge Profusion II become available.",
             "Cap fire, cold and lightning resistance at 75% before adding damage.",
+            "Cast Elemental Weakness separately; Hand of Chayula triggers Freezing Mark only. Confirm Hollow Focus and Hand of Chayula Spirit costs in the Skills panel.",
             "Buy a quarterstaff with flat physical damage, critical hit chance and melee gem levels, then socket Whirling Assault into Hollow Form."
           ],
           "lookFor": [
@@ -1089,7 +1509,67 @@
             "from": 22,
             "slot": "weapon"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Hollow Focus (HasReservation) and Hand of Chayula (Spirit gem) have no numeric Spirit reservation field in pinned PoB2; Herald of Ash is 30 Spirit. Treat their combined cost as UNKNOWN until confirmed in the Skills panel.",
+                "status": "unknown",
+                "source": "Fallback: add Spirit on gear or drop Herald of Ash. Pinned PoB2 v0.26.0 skills expose no spiritReservationFlat for Hollow Focus or Hand of Chayula; do not assume zero."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step maps-whirling-swap / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Whirling Assault is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step maps-whirling-swap / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step maps-whirling-swap / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 3 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step maps-whirling-swap / gems and supports",
+                "status": "inferred",
+                "source": "Support tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Heft and Charge Profusion II are Tier 5 and deferred to level 62+; Tempest Bell uses Tier 3 Prolonged Duration II and Killing Palm uses Tier 1 Innervate until level 55. Armour Break II remains Tier 0 with UNVERIFIED acquisition and unsupported fallback.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step maps-whirling-swap / support sockets",
+                "status": "inferred",
+                "source": "Highest authored links use three supports; this needs a Lesser Jeweller's Orb (drop level 25), available by level 45. Keep the prior two-support link until the orb is owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step maps-whirling-swap / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (11 choices: 4 Int, 7 Dex): Str/Dex/Int 30/56/41 versus requirement 30/54/41. Legal lower-requirement bases: Slicing Quarterstaff, Hunter Hood, Scout's Vest, Bandage Wraps, Wayfarer Shoes, Double Belt. Herald of Ash maxLevel 5 and Elemental Weakness maxLevel 7 keep their requirements within the totals; other active gems are gem level 11.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step maps-whirling-swap / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1116,26 +1596,31 @@
               ]
             },
             {
-              "slot": "Bells (granted)",
+              "slot": "Hollow Focus (granted)",
               "gems": [
-                {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. Confirm its behaviour in game."
-                },
                 {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
+              ]
+            },
+            {
+              "slot": "Hollow Resonance (granted)",
+              "gems": [
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. Confirm its behaviour in game."
+                }
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
                 "Overabundance II",
                 "Heft"
               ]
@@ -1144,9 +1629,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Innervate"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1160,7 +1643,10 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash",
+                {
+                  "name": "Herald of Ash",
+                  "maxLevel": 5
+                },
                 "Magnified Area II",
                 "Swift Affliction II"
               ]
@@ -1168,14 +1654,28 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                {
+                  "name": "Wind Dancer",
+                  "maxLevel": 9
+                }
+              ]
+            },
+            {
+              "slot": "Charge source",
+              "gems": [
+                {
+                  "name": "Killing Palm",
+                  "note": "Quarterstaff cull that grants Power Charges for Charged Staff."
+                },
+                "Charge Profusion II"
               ]
             }
           ],
           "watch": "Hollow Resonance is a trigger, not a main skill: it fires three times per cooldown window and does nothing if you never crit, which is why the bell cluster matters more than raw spin damage here. The daze wheel is the next step, not this one: at 62 you are still buying the energy shield shell that survives the spin. Keep one plain evasion chest for invitations that punish energy shield, and remember that 1.0 lets any elemental damage ignite you, which is what the Dousing Charm answers.",
           "goals": [
             "Take the third trial at 60 for Hollow Resonance Technique.",
+            "Keep 8 Intelligence and 8 Dexterity Attribute choices (add 4 Intelligence and 1 Dexterity); keep Herald of Ash at gem level 5 and Wind Dancer at gem level 9.",
+            "Confirm Hollow Focus and Hand of Chayula Spirit costs in the Skills panel; if Spirit is short, drop Wind Dancer or add Spirit gear.",
             "Cap all three resistances on the new energy shield pieces.",
             "Take the Act 4 Whakapanu reward for 12% faster start of Energy Shield recharge."
           ],
@@ -1210,7 +1710,67 @@
             "from": 45,
             "skill": "Hollow Resonance"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Hollow Focus and Hand of Chayula Spirit costs are UNKNOWN in pinned PoB2; Wind Dancer (30), Herald of Ash (30), and other listed reservations are known but no exact total is asserted.",
+                "status": "unknown",
+                "source": "Fallback: add Spirit on gear or drop Wind Dancer. Confirm Hollow Focus, Hand of Chayula and total reserved Spirit in the in-game Skills panel; missing numeric fields are not treated as zero."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step maps-hollow-focus / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Whirling Assault is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step maps-hollow-focus / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step maps-hollow-focus / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 3 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step maps-hollow-focus / gems and supports",
+                "status": "inferred",
+                "source": "Heft and Charge Profusion II are Tier 5 and legal from Uncut Support Gem (Level 5) drop level 55; they enter the Lv 62 loadout (Tempest Bell uses Heft; Killing Palm uses Charge Profusion II). Blindside is Tier 0 with UNVERIFIED acquisition; fallback: use unsupported Hollow Focus or an owned ordinary support. Active skills Hand of Chayula, Charged Staff and Wind Dancer are available by level 62.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step maps-hollow-focus / support sockets",
+                "status": "inferred",
+                "source": "Highest authored links use three supports; Lesser Jeweller's Orb drops at level 25 and is available by level 62. Keep two-support links until the orb is owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step maps-hollow-focus / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (16 choices: 8 Int, 8 Dex): Str/Dex/Int 30/61/61 versus requirement 28/59/58. Legal lower-requirement bases: Barrier Quarterstaff, Gold Circlet, Serpentscale Coat, Utility Wraps, Bladed Shoes, Fine Belt. Herald of Ash maxLevel 5 and Wind Dancer maxLevel 9; other active gems are gem level 14.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step maps-hollow-focus / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-crit",
@@ -1234,26 +1794,32 @@
               ]
             },
             {
-              "slot": "Bells (granted)",
+              "slot": "Hollow Focus (granted)",
               "gems": [
-                {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
                 {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
+              ]
+            },
+            {
+              "slot": "Hollow Resonance (granted)",
+              "gems": [
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                }
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1263,9 +1829,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1280,22 +1844,38 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash",
+                {
+                  "name": "Herald of Ash",
+                  "maxLevel": 5
+                },
                 "Magnified Area II",
-                "Rapid Attacks II"
+                "Swift Affliction II"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                {
+                  "name": "Wind Dancer",
+                  "maxLevel": 11
+                }
+              ]
+            },
+            {
+              "slot": "Charge source",
+              "gems": [
+                {
+                  "name": "Killing Palm",
+                  "note": "Quarterstaff cull that grants Power Charges for Charged Staff."
+                },
+                "Charge Profusion II"
               ]
             }
           ],
           "watch": "The transformed glove modifiers are the build: check them in game after every glove upgrade, because a glove that looks strong as a rare can transform into a weaker Fist of Stone. The transformation also ignores glove attribute requirements, so you can wear a higher-tier base than your attributes allow. Critical hit chance now has to come from the staff, amulet, helmet and gloves; do not spend tree points hunting it.",
           "goals": [
             "Finish the fourth trial at 75 for Way of the Stonefist.",
+            "Keep 13 Intelligence and 12 Dexterity Attribute choices (add 5 Intelligence and 4 Dexterity); keep Herald of Ash at gem level 5 and Wind Dancer at gem level 11.",
             "Buy gloves whose explicit modifiers will transform well, then verify the transformed values in game.",
             "Move critical hit chance onto the staff, amulet and helmet, and spend the level-78 points on Critical Mastery and the daze wheel."
           ],
@@ -1330,7 +1910,67 @@
             "from": 62,
             "slot": "gloves"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Hollow Focus and Hand of Chayula Spirit costs are UNKNOWN in pinned PoB2; Wind Dancer (30) and Herald of Ash (30) are known but no exact total is asserted.",
+                "status": "unknown",
+                "source": "Fallback: add Spirit on gear or drop Wind Dancer. Confirm Hollow Focus, Hand of Chayula and total reserved Spirit in the in-game Skills panel."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step maps-crit / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Whirling Assault is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step maps-crit / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step maps-crit / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 5 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step maps-crit / gems and supports",
+                "status": "inferred",
+                "source": "All Tier 1-5 supports are available by level 78; Tier 0 Blindside and Pinpoint Critical have UNVERIFIED acquisition—use an owned ordinary support or the unsupported skill until owned. Greater Jeweller's Orb drops at level 45 and Perfect Jeweller's Orb at level 65.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step maps-crit / support sockets",
+                "status": "inferred",
+                "source": "Tempest Bell uses five supports, requiring a Perfect Jeweller's Orb (drop level 65), available by level 78; four-support Hollow Form uses a Greater Jeweller's Orb (drop 45). Keep the prior links until those orbs are owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step maps-crit / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (25 choices: 13 Int, 12 Dex): Str/Dex/Int 30/81/86 versus requirement 28/81/86. Legal lower-requirement bases: Bladed Quarterstaff, Magus Tiara, Hunting Coat, War Wraps, Quickslip Shoes, Fine Belt. Herald of Ash maxLevel 5 and Wind Dancer maxLevel 11; other active gems are gem level 18.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step maps-crit / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1340,7 +1980,7 @@
           "id": "endgame-mantra",
           "level": 85,
           "label": "Mantra of Destruction and deflection",
-          "summary": "Mantra of Destruction needs 8 combo and empowers your next quarterstaff attack with roughly 60% of its damage as chaos; kills with the empowered hit leave purple flames. Wind Dancer and Ghost Dance carry the defence, deflection turns evasion into a flat mitigation layer, and the 33% faster start of Energy Shield recharge from the Fist of Stone is what makes one missed spin survivable. Mana is the real limit: Whirling Assault costs up to 126 mana at gem level 20.",
+          "summary": "Mantra of Destruction needs 8 combo and empowers your next quarterstaff attack; 10 Purple Flames are required for the full 70% damage gained as chaos (7% each). Kills with the empowered attack grant Purple Flames for a duration. Wind Dancer and Ghost Dance carry the defence, deflection turns evasion into a flat mitigation layer, and the 33% faster start of Energy Shield recharge from the Fist of Stone is what makes one missed spin survivable. Mana is the real limit: Whirling Assault's base cost is 126 mana at gem level 20, but the supported link costs about 283 mana at Lv 85 and 305 mana at Lv 100.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1358,35 +1998,39 @@
               ]
             },
             {
-              "slot": "Bells (granted)",
+              "slot": "Hollow Focus (granted)",
               "gems": [
-                {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
                 {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
+              ]
+            },
+            {
+              "slot": "Hollow Resonance (granted)",
+              "gems": [
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                }
               ]
             },
             {
               "slot": "Mantra",
               "gems": [
                 "Mantra of Destruction",
-                "Chaos Mastery",
-                "Prolonged Duration II",
-                "Charge Profusion II"
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1396,9 +2040,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1413,7 +2055,10 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash",
+                {
+                  "name": "Herald of Ash",
+                  "maxLevel": 9
+                },
                 "Magnified Area II",
                 "Swift Affliction II",
                 "Fire Mastery"
@@ -1422,8 +2067,10 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                {
+                  "name": "Wind Dancer",
+                  "maxLevel": 11
+                }
               ]
             },
             {
@@ -1433,11 +2080,22 @@
                 "Clarity I",
                 "Vitality I"
               ]
+            },
+            {
+              "slot": "Charge source",
+              "gems": [
+                {
+                  "name": "Killing Palm",
+                  "note": "Quarterstaff cull that grants Power Charges for Charged Staff."
+                },
+                "Charge Profusion II"
+              ]
             }
           ],
-          "watch": "Use Mantra before channeling Hollow Form, not after. Stay on the quarterstaff rather than swapping weapons. If mana is short, replace Fire Mastery with Clarity II on Ghost Dance instead of adding attack speed.",
+          "watch": "Use Mantra before channeling Hollow Form, not after. Stay on the quarterstaff rather than swapping weapons. If mana is short, use a mana flask or drop Vitality I; do not upgrade Clarity I to Clarity II until the Lv 100 +50 Spirit amulet is equipped, and confirm the unverified Hollow Focus and Hand of Chayula Spirit costs in the Skills panel.",
           "goals": [
             "Push energy shield on the helmet, amulet and body armour before critical damage.",
+            "Keep 13 Intelligence and 12 Dexterity Attribute choices; keep Herald of Ash at gem level 9 and Wind Dancer at gem level 11.",
             "Fix mana with a high mana pool, Clarity and a mana flask before adding damage supports.",
             "Keep a second chest with more life and less energy shield for boss invitations."
           ],
@@ -1472,7 +2130,67 @@
             "from": 78,
             "skill": "Mantra of Destruction"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Hollow Focus and Hand of Chayula Spirit costs are UNKNOWN in pinned PoB2; Herald of Ash 30, Wind Dancer 30, Ghost Dance 30, Clarity I 10 and Vitality I 20 are known but no exact legal total is asserted.",
+                "status": "unknown",
+                "source": "Fallback: add Spirit on gear or drop Wind Dancer/Herald of Ash; do not upgrade Clarity I to Clarity II at Lv 85. Confirm all reservations in the in-game Skills panel."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step endgame-mantra / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Whirling Assault is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step endgame-mantra / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step endgame-mantra / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 5 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step endgame-mantra / gems and supports",
+                "status": "inferred",
+                "source": "All Tier 1-5 supports are available by level 85; Tier 0 Blindside and Pinpoint Critical remain UNVERIFIED in acquisition with ordinary/unsupported fallback. Amulet Spirit suffix uses pinned legal tier (+35, level 25 tier).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step endgame-mantra / support sockets",
+                "status": "inferred",
+                "source": "Highest authored links use five supports; Perfect Jeweller's Orb (drop level 65) is available by level 85. Keep prior links until the orb is owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step endgame-mantra / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (25 choices: 13 Int, 12 Dex): Str/Dex/Int 60/81/86 versus requirement 57/81/86. Legal lower-requirement bases: Bladed Quarterstaff, Magus Tiara, Hunting Coat, War Wraps, Daggerfoot Shoes, Fine Belt. Herald of Ash maxLevel 9 and Wind Dancer maxLevel 11; other active gems are gem level 19.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step endgame-mantra / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-hollow",
@@ -1496,35 +2214,39 @@
               ]
             },
             {
-              "slot": "Bells (granted)",
+              "slot": "Hollow Focus (granted)",
               "gems": [
-                {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
                 {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
+              ]
+            },
+            {
+              "slot": "Hollow Resonance (granted)",
+              "gems": [
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                }
               ]
             },
             {
               "slot": "Mantra",
               "gems": [
                 "Mantra of Destruction",
-                "Chaos Mastery",
-                "Prolonged Duration II",
-                "Charge Profusion II"
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1534,9 +2256,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1551,7 +2271,10 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Ash",
+                {
+                  "name": "Herald of Ash",
+                  "maxLevel": 10
+                },
                 "Magnified Area II",
                 "Swift Affliction II",
                 "Fire Mastery"
@@ -1560,8 +2283,10 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                {
+                  "name": "Wind Dancer",
+                  "maxLevel": 17
+                }
               ]
             },
             {
@@ -1571,12 +2296,23 @@
                 "Clarity II",
                 "Vitality II"
               ]
+            },
+            {
+              "slot": "Charge source",
+              "gems": [
+                {
+                  "name": "Killing Palm",
+                  "note": "Quarterstaff cull that grants Power Charges for Charged Staff."
+                },
+                "Charge Profusion II"
+              ]
             }
           ],
-          "watch": "Prioritize damage per hit, stun and daze over attack speed. Replace unavailable lineage supports with the listed ordinary support. Compare Herald of Ash and Herald of Ice in maps before selling either.",
+          "watch": "Prioritize damage per hit, stun and daze over attack speed. Tier 0 supports (Armour Break II, Blindside, Pinpoint Critical) have unverified acquisition; keep the unsupported skill or use an owned ordinary support until they are acquired. If the Skills panel shows the unverified Hollow Focus or Hand of Chayula reservations overflow, drop Wind Dancer or Herald of Ash or add Spirit gear. Compare Herald of Ash and Herald of Ice in maps before selling either.",
           "goals": [
             "Reroll the staff around flat physical damage, critical hit chance and critical damage bonus.",
             "Refund Throatseeker and Echoing Flames for Daze Magnitude and Damage against Dazed Enemies.",
+            "Assign the two new Attribute choice nodes one to Strength and one to Intelligence (1 Strength, 12 Dexterity, 14 Intelligence total); keep Herald of Ash at gem level 10 and Wind Dancer at gem level 17.",
             "Keep a second chest and amulet for invitations that want life instead of energy shield."
           ],
           "lookFor": [
@@ -1621,7 +2357,67 @@
             "from": 85,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Hollow Focus and Hand of Chayula Spirit costs are UNKNOWN in pinned PoB2; Herald of Ash 30, Wind Dancer 30, Ghost Dance 30, Clarity II 20 and Vitality II 40 are known but no exact legal total is asserted.",
+                "status": "unknown",
+                "source": "Fallback: add Spirit on gear, drop Wind Dancer/Herald of Ash, or keep Clarity I/Vitality I. Confirm all reservations in the in-game Skills panel."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "step endgame-hollow / main skill and weapon dependency",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gems.json and PoB2 v0.26.0: Whirling Assault is supported on the quarterstaff weapon set; granted ascendancy skills (Hollow Form, Hollow Focus, Hollow Resonance) use their tree-granted sources. Owner-authored guide in repo; inferred progression, not observed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "step endgame-hollow / clear and boss targets",
+                "status": "inferred",
+                "source": "No minion, corpse or flask-target prerequisite is authored; Tempest Bell requires Combo built by Strikes and Hollow Focus bells are targetable Hit objects. Pinned PoB2 v0.26.0 skill data; inferred progression, not playtested.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "step endgame-hollow / linked supports",
+                "status": "inferred",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 5 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "step endgame-hollow / gems and supports",
+                "status": "inferred",
+                "source": "All Tier 1-5 supports are available by level 100; Tier 0 Blindside and Pinpoint Critical have UNVERIFIED acquisition—keep an owned ordinary support or the unsupported skill as fallback. Amulet Spirit suffix +50 is pinned Tier 5 (level 54 tier).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "step endgame-hollow / support sockets",
+                "status": "inferred",
+                "source": "Highest authored links use five supports; Perfect Jeweller's Orb (drop level 65) is available by level 100. Keep prior links until the orb is owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "step endgame-hollow / attributes and gear",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 headless import with attributeOverrides (27 choices: 1 Str, 12 Dex, 14 Int): Str/Dex/Int 70/131/91 versus requirement 65/126/91. Bases: Sinister Quarterstaff, Skycrown Tiara, Exquisite Vest, War Wraps, Daggerfoot Shoes, Fine Belt. Herald of Ash maxLevel 10 and Wind Dancer maxLevel 17; other active gems are gem level 20. Supported Whirling Assault mana cost is 305 in PoB (base 126).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "step endgame-hollow / tree and attribute state",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and attributeOverrides checks; connected checkpoint within the earned point budget. Attribute choice assignments are cumulative across steps.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1650,16 +2446,18 @@
       "facts": [
         "Whirling Assault in 1.0: 1.5 seconds added attack time, quality grants 30% more stun buildup, no area of effect per level.",
         "Way of the Stonefist in 1.0: Fists of Stone cap at +2% critical hit chance, 22% increased attack area of effect and 33% faster start of Energy Shield recharge, with per-level modifiers now per 2 player levels.",
-        "The ascendancy order is Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, Way of the Stonefist; each award is two points with one notable and the path is connected in the 1.0.0 tree."
+        "The ascendancy order is Hollow Form Technique, Hollow Focus Technique, Hollow Resonance Technique, Way of the Stonefist; each award is two points with one notable and the path is connected in the 1.0.0 tree.",
+        "Hollow Focus and Hand of Chayula have no numeric Spirit reservation in pinned PoB2 v0.26.0; treat their Spirit costs as UNKNOWN until confirmed in the in-game Skills panel."
       ]
     },
     "leveling": {
-      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6, Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
+      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6 (build Combo with basic Quarterstaff Strikes), Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
       "facts": [
         "A 1.0 character has no free class passives: level 1 is an empty tree and the first point is spent at level 2.",
         "Glacial Cascade detonates Frozen Locus with its final spike; Herald of Ice only fires on a shatter.",
         "Storm Wave and Whirling Assault are socketed into Hollow Form, whose images repeat the socketed attack.",
-        "Hollow Palm Technique and Way of the Stonefist cannot be combined, because Fist of Stone occupies the glove slots."
+        "Hollow Palm Technique and Way of the Stonefist cannot be combined, because Fist of Stone occupies the glove slots.",
+        "Fresh skill gems have two support sockets; add a third only after a Lesser Jeweller's Orb (drop level 25), a fourth after a Greater Jeweller's Orb (45), and a fifth after a Perfect Jeweller's Orb (65). Keep the previous links until the orb is owned."
       ]
     },
     "maps": {
@@ -1668,13 +2466,15 @@
         "Whirling Assault requires character level 41; Hollow Focus and Hollow Resonance are granted by the 2nd and 3rd trials.",
         "Hits against Hollow Focus bells are always critical hits, which is where the tree critical damage bonus is spent.",
         "The 1.0 Fist of Stone values are +2% critical hit chance, 22% increased attack area of effect and 33% faster Energy Shield recharge.",
-        "Critical hit chance has to come from gear and the Fist of Stone, because 1.0 removed almost all of it from the passive tree."
+        "Critical hit chance has to come from gear and the Fist of Stone, because 1.0 removed almost all of it from the passive tree.",
+        "Support gem tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Tier 0 supports (Armour Break II, Blindside, Pinpoint Critical) have unverified acquisition; use an owned ordinary support or the unsupported skill as fallback.",
+        "Hollow Focus and Hand of Chayula reserve Spirit, but pinned PoB2 exposes no numeric cost for either; treat both as UNKNOWN until confirmed in the in-game Skills panel. Fallback: add Spirit on gear or drop Wind Dancer/Herald of Ash."
       ]
     },
     "bossing": {
-      "text": "Apply Hand of Chayula with Freezing Mark and Elemental Weakness, refresh Charged Staff if charged, drop Tempest Bell and use Mantra of Destruction at 8 combo. Spin into both boss and Hollow Focus bells to trigger critical hits and Hollow Resonance. Hollow Form blocks Power Charge gain; stop channeling before building charges. If charge generation fails, use Herald of Ash instead of Charged Staff.",
+      "text": "At Lv 45 apply Hand of Chayula with Freezing Mark and cast Elemental Weakness separately; from Lv 62 Hand of Chayula carries Freezing Mark with Mark of Siphoning II, adding Charged Mark at Lv 78. Refresh Charged Staff if charged, drop Tempest Bell, and use Mantra of Destruction at 8 combo. Spin into the boss and Hollow Focus bells to trigger critical hits and Hollow Resonance. Hollow Form blocks Power Charge gain while channelled; stop channeling before building charges. If charge generation fails, use Herald of Ash instead of Charged Staff; confirm the unverified Hollow Focus and Hand of Chayula Spirit costs in the Skills panel.",
       "facts": [
-        "Rotation: mark, Charged Staff, Tempest Bell, Mantra of Destruction, then Whirling Assault into the bell cluster.",
+        "Rotation: apply Hand of Chayula marks (Elemental Weakness self-cast at Lv 45; Mark of Siphoning II from Lv 62 and Charged Mark from Lv 78), refresh Charged Staff, drop Tempest Bell, use Mantra of Destruction at 8 combo, then Whirling Assault into the bell cluster.",
         "Hollow Form images repeat the socketed Whirling Assault once each and cannot use channelled or conditional skills.",
         "Hollow Resonance rings on a critical hit with another skill, so bell hits trigger it; it has a 0.5 s cooldown and 3 uses.",
         "Whirling Assault cannot be cancelled before its contact point, so defensive timing matters more than attack speed."
@@ -1719,14 +2519,24 @@
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
         "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Aligned gear bases, affix tiers, charms, Attribute choices and gem levels with pinned 1.0 data and checkpoint requirements, including a legal +50 Spirit endgame amulet.",
+        "Reworked Tempest Bell, Charged Staff and Hollow Focus support links; gated early supports and sockets by acquisition level and Jeweller’s Orbs, with Charge Profusion II on Killing Palm from level 62.",
+        "Separated Hollow Focus and Hollow Resonance granted slots and the Hand of Chayula mark from self-cast Elemental Weakness; aligned the boss rotation, Whirling Assault mana, Clarity swap and Mantra of Destruction mechanics.",
+        "Documented Tempest Bell Combo, Hollow Form and charge behavior, with Hollow Focus and Hand of Chayula Spirit reservations still unknown pending in-game confirmation."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-clearfell": [
       {
         "slot": "Weapon 1",
-        "base": "Long Quarterstaff",
+        "base": "Wrapped Quarterstaff",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1737,7 +2547,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1759,7 +2569,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Suede Bracers",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1797,9 +2607,9 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+15 to maximum Life",
-          "Has 1 Charm Slot"
-        ]
+          "+15 to maximum Life"
+        ],
+        "note": "Belt base implicit rolls 1 Charm Slot."
       }
     ],
     "campaign-frozen-locus": [
@@ -1816,7 +2626,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1838,7 +2648,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Suede Bracers",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1882,7 +2692,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Amber Amulet",
+        "base": "Azure Amulet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1893,15 +2703,15 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
-          "Has 2 Charm Slots",
           "+12% to Lightning Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 2 Charm Slots."
       }
     ],
     "campaign-herald-ice": [
@@ -1919,7 +2729,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Felt Cap",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1931,7 +2741,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Corsair Coat",
+        "base": "Pathfinder Coat",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1943,7 +2753,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Firm Bracers",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1955,7 +2765,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Leatherplate Boots",
+        "base": "Laced Boots",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1999,21 +2809,21 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
-          "Has 2 Charm Slots",
           "+18% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 2 Charm Slots."
       }
     ],
     "campaign-storm-wave": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Crescent Quarterstaff",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2025,7 +2835,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Lace Hood",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2037,7 +2847,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Corsair Coat",
+        "base": "Shrouded Vest",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2049,7 +2859,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Bound Bracers",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2061,7 +2871,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Leatherplate Boots",
+        "base": "Embossed Boots",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2107,21 +2917,21 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
           "+50 to maximum Life",
-          "Has 2 Charm Slots",
           "+25% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 2 Charm Slots."
       }
     ],
     "maps-whirling-swap": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Slicing Quarterstaff",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2146,7 +2956,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Exquisite Vest",
+        "base": "Scout's Vest",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2159,7 +2969,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "War Wraps",
+        "base": "Bandage Wraps",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2172,7 +2982,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Wayfarer Shoes",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2218,21 +3028,21 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Double Belt",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "Has 2 Charm Slots",
           "+35% to Lightning Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 2 Charm Slots."
       }
     ],
     "maps-hollow-focus": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Barrier Quarterstaff",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2245,7 +3055,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Gold Circlet",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2258,7 +3068,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Exquisite Vest",
+        "base": "Serpentscale Coat",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2271,7 +3081,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "War Wraps",
+        "base": "Utility Wraps",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2284,7 +3094,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Bladed Shoes",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2339,15 +3149,15 @@
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
-          "Has 3 Charm Slots",
           "+38% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 3 Charm Slots."
       }
     ],
     "maps-crit": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Bladed Quarterstaff",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2360,7 +3170,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Magus Tiara",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2374,7 +3184,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Exquisite Vest",
+        "base": "Hunting Coat",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2401,7 +3211,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Quickslip Shoes",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2446,7 +3256,7 @@
           "+3 to Level of all Melee Skills",
           "35% increased maximum Energy Shield",
           "32% increased Critical Hit Chance",
-          "+20 to Spirit"
+          "+30 to Spirit"
         ]
       },
       {
@@ -2457,15 +3267,15 @@
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "Has 3 Charm Slots",
           "+40% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolls 3 Charm Slots."
       }
     ],
     "endgame-mantra": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Bladed Quarterstaff",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2479,7 +3289,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Magus Tiara",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2492,7 +3302,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Exquisite Vest",
+        "base": "Hunting Coat",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2565,7 +3375,7 @@
           "+3 to Level of all Melee Skills",
           "+40% increased maximum Energy Shield",
           "32% increased Critical Hit Chance",
-          "+25 to Spirit"
+          "+35 to Spirit"
         ]
       },
       {
@@ -2576,10 +3386,10 @@
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "Has 3 Charm Slots",
           "+42% to Cold Resistance",
           "+30 to Strength"
-        ]
+        ],
+        "note": "Belt base implicit rolls 3 Charm Slots."
       }
     ],
     "endgame-hollow": [
@@ -2599,7 +3409,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Skycrown Tiara",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2687,7 +3497,7 @@
           "+3 to Level of all Melee Skills",
           "+45% increased maximum Energy Shield",
           "35% increased Critical Hit Chance",
-          "+30 to Spirit"
+          "+50 to Spirit"
         ]
       },
       {
@@ -2698,49 +3508,17 @@
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
-          "Has 3 Charm Slots",
           "+45% to Cold Resistance",
           "+35 to Strength",
           "20% increased Charm Charges gained"
-        ]
+        ],
+        "note": "Belt base implicit rolls 3 Charm Slots."
       }
     ]
   },
   "charms": {
-    "campaign-clearfell": [
-      {
-        "slot": "Charm 1",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      }
-    ],
-    "campaign-frozen-locus": [
-      {
-        "slot": "Charm 1",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Frozen"
-        ]
-      }
-    ],
+    "campaign-clearfell": [],
+    "campaign-frozen-locus": [],
     "campaign-herald-ice": [
       {
         "slot": "Charm 1",
@@ -2935,5 +3713,6 @@
         ]
       }
     ]
-  }
+  },
+  "notice": "Not yet playtested. Progression is inferred from the owner-authored guide in this repository and pinned RePoE 1.0.0.2.4 items/gems, the official 1.0.0 passive tree and PoB2 v0.26.0 runtime data; no local external evidence or observed character snapshots back these checkpoints. Hollow Focus and Hand of Chayula Spirit reservations are UNKNOWN in pinned data—confirm both in the in-game Skills panel before committing to reservations."
 }
