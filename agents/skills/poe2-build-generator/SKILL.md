@@ -46,6 +46,10 @@ reviewed, rights-cleared derived summaries may be committed.
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
 Write all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
+For `changelog`, update the existing entry for the same date and season instead
+of appending a new one. Summarize the final player-visible changes; leave
+internal correction logs in the review record. Run `npm run builds:verify:poe2`
+to catch duplicate date/season entries before delivery.
 
 ## Inputs
 
