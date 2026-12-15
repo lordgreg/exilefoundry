@@ -2125,7 +2125,7 @@
       "notes": [
         "Fixed pinned 1.0 support links: replaced Minion Splash I with Muster (and Ignite I in the endgame Arsonist link) and replaced Loyalty on the Hound with Minion Mastery; removed Hound from Lv31 and introduced it at Lv45 after the second trial.",
         "Added legal Spirit gear and explicit ledgers: 130 Spirit covers Raging Spirits + two Snipers at Lv10, 176 covers one Arsonist + two Snipers + Raging Spirits at Lv14, 218 covers two Arsonists + Raging Spirits + Blasphemy at Lv26, 216 covers two Arsonists + Vaal Guard + Blasphemy at Lv31, 262 covers three Arsonists at Lv45, 304 covers three Arsonists + utilities at Lv62, 353 covers four Arsonists + utilities at Lv85 and 357 covers them at Lv100.",
-        "Named legal bases matching authored Strength and Intelligence (Rattling/Lupine/Ochre/Devotional/Omen Sceptres; Splintered/Painted/Braced/Effigial/Rampart/Stone/Royal Tower Shields; legal Energy Shield armour, belt and amulet bases); fixed Magic affix pairs (opening sceptres now use one prefix and one suffix) and made campaign-spirits Ring 2 RARE; replaced illegal ring Spirit mods and fake charm-slot mods with belt base implicit rolls plus the Act 2 Valley of the Titans +1 Charm Slot reward; the pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not claimed as a normal roll; kept every authored affix within its legal tier for the item level and rarity, including campaign-arsonist using one charm until the Valley of the Titans reward.",
+        "Named legal bases matching authored Strength and Intelligence (Rattling/Lupine/Ochre/Devotional/Omen Sceptres; Splintered/Painted/Braced/Effigial/Rampart/Stone/Royal Tower Shields; legal Energy Shield armour, belt and amulet bases); fixed Magic affix pairs (opening sceptres and campaign-spirits Ring 2 use one prefix and one suffix); replaced illegal ring Spirit mods and fake charm-slot mods with belt base implicit rolls plus the Act 2 Valley of the Titans +1 Charm Slot reward; the pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not claimed as a normal roll; kept every authored affix within its legal tier for the item level and rarity, including campaign-arsonist using one charm until the Valley of the Titans reward.",
         "Moved the Lesser Jeweller's Orb instruction to Lv26, split Demon Magus to one spell plus the meta gem, removed the socketed Malice gem in favour of the Omen Sceptre implicit, rewrote bossing to the endgame loadout, aligned act metadata and tree goals, explained unknown gold respec costs, and qualified Loyal Pack, Cleric timing and unknown Hound/Demon Magus/Malice Spirit costs.",
         "Kept availability wording precise: Raging Spirits requires character level 10 (base drop level 11), Blasphemy level 26 (drop level 27), Skeletal Cleric level 52 (drop level 53) and Firestorm level 41 (drop level 42)."
       ]
@@ -2137,7 +2137,8 @@
         "Included Pure Energy's +10 Intelligence in every equipment-requirement total, corrected base and active-gem requirement wording, and removed the false level-1 Dexterity requirement at campaign-command.",
         "Removed the zero-weight Has +1 Charm Slot suffix from belts; three-charm steps now rely on an authored 2-slot belt base implicit roll plus the Act 2 Valley of the Titans +1 Charm Slot reward.",
         "Clarified that Profane Commander, Beidat's Will and Self Sacrificing are allocated where shown while the conservative Spirit ledgers do not apply their effects, including Blasphemy at base 60 versus about 75 under Self Sacrificing; added explicit drop priorities for unknown Hound, Demon Magus and Malice costs.",
-        "Gated both five-gem Bind Spectre and Arsonist links on Greater Jeweller's Orbs (Lv45/Lv62) with four-gem fallbacks, added the maps-entry socket gate/fallback, replaced the Genesis mod placeholder with pinned target notes, added endgame Strength Attribute instructions for Royal Tower Shield's 91 Strength, and qualified the optional Bind Spectre swap with the Arsonist-only fallback and freed 50 Spirit."
+        "Gated both five-gem Bind Spectre and Arsonist links on Greater Jeweller's Orbs (Lv45/Lv62) with four-gem fallbacks, added the maps-entry socket gate/fallback, replaced the Genesis mod placeholder with pinned target notes, added endgame Strength Attribute instructions for Royal Tower Shield's 91 Strength, and qualified the optional Bind Spectre swap with the Arsonist-only fallback and freed 50 Spirit.",
+        "Kept campaign-spirits Ring 2 a legal MAGIC life/Strength ring so all opening campaign gear stays NORMAL/MAGIC."
       ]
     }
   ],
@@ -2314,11 +2315,10 @@
       {
         "slot": "Ring 2",
         "base": "Iron Ring",
-        "rarity": "RARE",
+        "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+8% to Cold Resistance",
           "+8 to Strength",
           "+18 to maximum Life"
         ]
