@@ -9,7 +9,7 @@
   "ascendancyId": "master-at-arms",
   "family": "melee",
   "mainSkill": "Cyclone",
-  "summary": "Spin through packs with a sword and shield, then swap to a two-handed axe for Worldcutter. Master at Arms provides weapon masteries and flexible passive allocations.",
+  "summary": "Spin through packs with dual one-hand swords, then swap to a two-hand sword for Worldcutter. Master at Arms adds weapon masteries and flexible weapon-set allocations.",
   "pros": [
     {
       "text": "Attack while moving with Cyclone",
@@ -38,19 +38,19 @@
       "weight": 3
     },
     {
+      "text": "Not yet playtested in game",
+      "weight": 3
+    },
+    {
       "text": "Melee range exposes you to ground effects",
       "weight": 3
     },
     {
-      "text": "Needs two upgraded weapons",
+      "text": "Needs three upgraded swords",
       "weight": 2
     },
     {
       "text": "Trinity needs balanced elements",
-      "weight": 2
-    },
-    {
-      "text": "Warband selection needs checking",
       "weight": 2
     }
   ],
@@ -639,6 +639,271 @@
         32805,
         49122
       ]
+    },
+    "attributeOverrides": {
+      "campaign-onehand": {
+        "strength": [
+          42350,
+          61438
+        ],
+        "dexterity": [
+          28510,
+          45969
+        ],
+        "intelligence": [
+          25374,
+          16168
+        ]
+      },
+      "campaign-fire": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755
+        ]
+      },
+      "campaign-trinity": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109,
+          28370,
+          53589,
+          48670,
+          51299
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635,
+          14340,
+          26786,
+          42250,
+          16484
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755,
+          18923,
+          61976,
+          7526,
+          43044,
+          24922,
+          34201
+        ]
+      },
+      "maps-cyclone": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109,
+          28370,
+          53589,
+          48670,
+          51299
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635,
+          14340,
+          26786,
+          42250,
+          16484,
+          35265,
+          31903
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755,
+          18923,
+          61976,
+          7526,
+          43044,
+          24922,
+          34201,
+          37258
+        ]
+      },
+      "maps-herald": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109,
+          28370,
+          53589,
+          48670,
+          51299,
+          17118,
+          38814
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635,
+          14340,
+          26786,
+          42250,
+          16484,
+          35265,
+          31903,
+          11825,
+          54984,
+          34015,
+          48116
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755,
+          18923,
+          61976,
+          7526,
+          43044,
+          24922,
+          34201,
+          37258,
+          2582,
+          38876,
+          61490,
+          8600,
+          27439,
+          22975,
+          16845
+        ]
+      },
+      "endgame-echo": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109,
+          28370,
+          53589,
+          48670,
+          51299,
+          17118,
+          38814,
+          52298
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635,
+          14340,
+          26786,
+          42250,
+          16484,
+          35265,
+          31903,
+          11825,
+          54984,
+          34015,
+          48116,
+          4527,
+          59945
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755,
+          18923,
+          61976,
+          7526,
+          43044,
+          24922,
+          34201,
+          37258,
+          2582,
+          38876,
+          61490,
+          8600,
+          27439,
+          22975,
+          16845,
+          23307,
+          63114
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          42350,
+          61438,
+          49657,
+          58109,
+          28370,
+          53589,
+          48670,
+          51299,
+          17118,
+          38814,
+          52298,
+          57703
+        ],
+        "dexterity": [
+          28510,
+          45969,
+          63526,
+          48635,
+          14340,
+          26786,
+          42250,
+          16484,
+          35265,
+          31903,
+          11825,
+          54984,
+          34015,
+          48116,
+          4527,
+          59945,
+          54811
+        ],
+        "intelligence": [
+          25374,
+          16168,
+          21755,
+          18923,
+          61976,
+          7526,
+          43044,
+          24922,
+          34201,
+          37258,
+          2582,
+          38876,
+          61490,
+          8600,
+          27439,
+          22975,
+          16845,
+          23307,
+          63114,
+          16725,
+          27373
+        ]
+      }
     }
   },
   "steps": {
@@ -647,22 +912,28 @@
         {
           "id": "campaign-spin",
           "level": 1,
-          "label": "Whirling Assault and a one-hand sword",
-          "summary": "Begin with Whirling Assault, using Rolling Slam to prime enemies and Boneshatter to detonate them. Keep the sword and shield setup available for Cyclone later.",
-          "main": "Whirling Assault",
+          "label": "Charged Slash and a one-hand sword",
+          "summary": "Start with Charged Slash for lightning sword clear and Bloodied Blade for physical single-target hits. Keep a two-hand sword on weapon set II for Engage and Parry with the off-hand sword on set I. Buy level-1 sword and support gems before the first pack.",
+          "main": "Charged Slash",
           "gems": [
             {
-              "slot": "Spin",
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Whirling Assault",
+                "Charged Slash",
                 "Rapid Attacks I"
               ]
             },
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Boneshatter",
-                "Heavy Swing"
+                "Bloodied Blade",
+                "Brutality I"
               ]
             },
             {
@@ -671,21 +942,27 @@
                 2
               ],
               "gems": [
-                "Rolling Slam"
+                "Engage"
               ]
             },
             {
               "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Parry"
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             }
           ],
-          "watch": "Read the Primed for Stun marker before Boneshatter. Confirm skill weapon requirements and do not switch to Cyclone before it is available.",
+          "watch": "Parry with the off-hand sword on set I, then swap to the two-hand sword and use Engage on the Parried target for a Frenzy Charge. Both sets need a sword: dual one-hand swords on set I, a two-hand sword on set II.",
           "goals": [
-            "Buy Whirling Assault and Boneshatter before the first pack.",
-            "Take the highest physical damage one-hand sword the Act 1 vendor offers.",
-            "Keep Cyclone out of the bar until its requirement is confirmed."
+            "Buy Charged Slash, Bloodied Blade and Brutality I before the first pack.",
+            "Equip two one-hand swords on set I and a two-hand sword on set II.",
+            "Use Charged Slash for packs and Bloodied Blade for single targets."
           ],
           "lookFor": [
             {
@@ -699,8 +976,9 @@
             {
               "slot": "offhand",
               "mods": [
-                "block chance",
-                "life"
+                "added physical damage",
+                "increased attack speed",
+                "attributes"
               ]
             },
             {
@@ -712,28 +990,105 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 1",
+                "status": "validated",
+                "source": "No persistent skill is socketed on weapon set 1 in this checkpoint; quest Spirit is not available yet and authored gear lists no Spirit mods. Pinned quest rewards: src/presets/poe2/quest-rewards.yaml.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: no persistent skill at level 1",
+                "status": "validated",
+                "source": "No persistent skill is socketed on weapon set II in this checkpoint.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash and Bloodied Blade require a one- or two-hand sword; Engage requires a one- or two-hand sword; ParrySword requires dual-wielded swords",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements; authored gear has two Shortswords on set I and a Corroded Longsword on set II.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Parry applies Parried; Engage consumes Parried on an enemy to grant a Frenzy Charge; basic clear and single-target attacks need no charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills ChannelledBloodiedBladePlayer, ChargedSlashPlayer, EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Charged Slash + Rapid Attacks I (Attack); Bloodied Blade + Brutality I (Hit, physical)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json).",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "all level-1 gems and gear bases are available at character level 1",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 dropLevel 1 for Charged Slash, Bloodied Blade, Engage, Parry, Rapid Attacks I, Brutality I, Shortsword, Corroded Longsword, Rusted Greathelm, Chain Mail, Torn Gloves, Rawhide Boots, Linen Belt, Crimson Amulet and Iron Ring (src/generated/poe2/items.json).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gems have two support sockets; all level-1 links use at most one support",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json lists Lesser/Greater/Perfect Jeweller's Orbs at drop levels 25/45/65.",
+                "available": 2,
+                "required": 1
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "level-1 gems need no attributes; character has 16 Str/16 Dex/7 Int including the authored +5 Str/+5 Dex amulet and meets every equipped base",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes (11 Str/11 Dex/7 Int) and Data/Bases sword, helmet, body, gloves, boots, belt, amulet and ring requirement tables; authored +5 Str/+5 Dex Crimson Amulet. Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; level 1 has an empty tree",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point budget, connectivity and ordered tree delta checks.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-area",
           "level": 6,
           "label": "Attack speed and the area cluster",
-          "summary": "The first five points walk out of the Duelist start through Armour and Evasion and two Attack Speed nodes, then take one Projectile Damage connector on the way to Remorseless. That connector is the cheapest travel into the attack cluster, not a plan: the next step spends everything on area and melee notables.",
-          "main": "Whirling Assault",
+          "summary": "The first five points walk out of the Duelist start through Armour and Evasion and two Attack Speed nodes, then take one Projectile Damage connector toward Remorseless. Add Magnified Area I to Charged Slash and keep Herald of Ash out until its drop level 11.",
+          "main": "Charged Slash",
           "gems": [
             {
-              "slot": "Spin",
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Whirling Assault",
+                "Charged Slash",
                 "Rapid Attacks I",
                 "Magnified Area I"
               ]
             },
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Boneshatter",
-                "Heavy Swing"
+                "Bloodied Blade",
+                "Brutality I"
               ]
             },
             {
@@ -742,27 +1097,27 @@
                 2
               ],
               "gems": [
-                "Rolling Slam"
-              ]
-            },
-            {
-              "slot": "Herald",
-              "gems": [
-                "Herald of Ash"
+                "Engage"
               ]
             },
             {
               "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Parry"
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             }
           ],
-          "watch": "Use Herald of Ash until Herald of Blood is available. Wait for Trinity’s requirements before adding it.",
+          "watch": "Herald of Ash is drop level 11 (about level 10); keep it off the bar until it drops or an Uncut Spirit Gem can cut it. Charged Slash and Bloodied Blade remain the only damage skills needed in Act 1.",
           "goals": [
-            "Take Armour and Evasion, Attack Speed and Attack Speed first.",
-            "Buy Magnified Area I from the Act 1 uncut supports.",
-            "Keep one uncut support for the two-hand set."
+            "Take Armour and Evasion and both Attack Speed nodes first.",
+            "Buy Magnified Area I and socket it in Charged Slash.",
+            "Upgrade both one-hand swords and the two-hand sword as you find them."
           ],
           "lookFor": [
             {
@@ -794,28 +1149,104 @@
             "from": 1,
             "skill": "Magnified Area I"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 6",
+                "status": "validated",
+                "source": "No persistent skill is socketed on weapon set 1 in this checkpoint; quest Spirit is not available yet and authored gear lists no Spirit mods. Pinned quest rewards: src/presets/poe2/quest-rewards.yaml.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: no persistent skill at level 6",
+                "status": "validated",
+                "source": "No persistent skill is socketed on weapon set II in this checkpoint; Herald of Ash has drop level 11.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "sword attacks use dual one-hand swords on set I (Broadsword, Shortsword) and a two-hand sword on set II (Bastard Sword)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and authored gear bases.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Parry applies Parried; Engage consumes Parried for a Frenzy Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Charged Slash + Rapid Attacks I + Magnified Area I (Attack, Area); Bloodied Blade + Brutality I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 6",
+                "status": "validated",
+                "source": "Pinned RePoE drop levels: Charged Slash 1, Bloodied Blade 1, Engage 1, Parry 1, Rapid Attacks I 1, Magnified Area I 1, Brutality I 1, Broadsword 5, Bastard Sword 5, Brimmed Helm 5, Ringmail Gauntlets 6, Mail Sabatons 6, Ruby Charm 5, Sapphire Charm 5; Herald of Ash drop 11 is not yet legal.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gems have two support sockets; Charged Slash uses two supports, other links use one or none",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json lists Jeweller's Orbs at drop levels 25/45/65.",
+                "available": 2,
+                "required": 2
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "level-6 sword gems need 9 Str/Dex; gear bases need up to 7 Str/Dex; character has 19 Str/19 Dex/7 Int",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement formula, TreeData/1_0 Duelist base attributes, Data/Bases requirement tables; authored +8 Str and +8 Dex amulet. Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the connected level-6 tree extends the empty level-1 tree",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point budget, connectivity and ordered tree delta checks.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-onehand",
           "level": 14,
           "label": "Remorseless, Volatile Catalyst and Devastation",
-          "summary": "Act 2 finishes the area package: Remorseless adds stun buildup in melee range, Volatile Catalyst adds area and cooldown recovery, and Devastation is the first real damage notable at 15% attack area damage and 12% area. The one-hand sword and the two-hand axe both grow in this act, because the swap is part of the build from now on.",
-          "main": "Whirling Assault",
+          "summary": "Act 2 finishes the area package: Remorseless adds stun buildup in melee range, Volatile Catalyst adds area and cooldown recovery, and Devastation is the first real damage notable at 15% attack area damage and 12% area. Add Herald of Ash once it drops; both sword sets grow in this act.",
+          "main": "Charged Slash",
           "gems": [
             {
-              "slot": "Spin",
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Whirling Assault",
-                "Rapid Attacks II",
+                "Charged Slash",
+                "Rapid Attacks I",
                 "Magnified Area I"
               ]
             },
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Boneshatter",
-                "Heavy Swing",
+                "Bloodied Blade",
                 "Brutality I"
               ]
             },
@@ -825,28 +1256,38 @@
                 2
               ],
               "gems": [
-                "Rolling Slam",
+                "Engage",
                 "Magnified Area I"
               ]
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Herald of Ash"
               ]
             },
             {
               "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam"
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             }
           ],
-          "watch": "Keep physical-only Brutality I on Boneshatter, never the elemental link. Use Elemental Armament II if Trinity is unavailable or incompatible.",
+          "watch": "Herald of Ash is legal at 14 and reserves 30 Spirit from the Act 1 Freythorn reward. Keep Rapid Attacks I and Magnified Area I: tier-4 and tier-3 supports are still above this level. Parry then Engage supplies a Frenzy Charge.",
           "goals": [
             "Finish Remorseless, Volatile Catalyst and Devastation in that order.",
-            "Cap fire and cold resistance before buying damage on the sword.",
-            "Keep the two-hand axe within a few item levels of the sword."
+            "Cap fire and cold resistance before buying damage on the swords.",
+            "Reach 28 Strength for Herald of Ash and 17 Dexterity for sword gems."
           ],
           "lookFor": [
             {
@@ -868,7 +1309,6 @@
             {
               "slot": "belt",
               "mods": [
-                "charm slots",
                 "life",
                 "resistances"
               ]
@@ -877,31 +1317,107 @@
           "band": "leveling",
           "trigger": {
             "from": 6,
-            "skill": "Brutality I"
+            "skill": "Herald of Ash"
           },
-          "act": 1
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer spiritReservationFlat 30; Act 1 Freythorn +30 Spirit at level band 12-27 in src/presets/poe2/quest-rewards.yaml; authored gear lists no Spirit.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer spiritReservationFlat 30; Act 1 Freythorn +30 Spirit; Herald of Ash is assigned to weapon sets 1 and 2.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash, Bloodied Blade, Engage and ParrySword need swords; Herald of Ash needs any martial weapon; set I holds Sanctuary Sword + Broadsword and set II Vampiric Longsword",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and Data/Skills HeraldOfAshPlayer weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Herald of Ash triggers on overkill with non-Herald attacks; Parry then Engage builds a Frenzy Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills HeraldOfAshPlayer, EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Charged Slash + Rapid Attacks I + Magnified Area I; Bloodied Blade + Brutality I; Engage + Magnified Area I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Herald of Ash and all level-14 gear bases are legal; higher-tier supports and mobility gems are not",
+                "status": "validated",
+                "source": "Pinned RePoE drop levels: Herald of Ash 11, Sanctuary Sword 10, Broadsword 5, Vampiric Longsword 9, Guarded Helm 11, Rogue Armour 11, Wide Belt 14, Amber Amulet 8, Thawing Charm 12, Stone Charm 8; Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33, Leap Slam 23 and Whirling Assault 42 are not yet legal.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gems have two support sockets; Charged Slash uses two supports, Engage one; no Jeweller's Orb is needed",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "available": 2,
+                "required": 2
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Dex/Str 17 sword gems, Str 28 Herald of Ash; character has 41 Str/31 Dex/17 Int and meets all gear bases",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes, Data/Bases requirement tables, gem requirement scaling; authored +10 Str/+10 Dex Amber Amulet, +10 Str two-hand sword and six Attribute nodes (2 Str, 2 Dex, 2 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the connected level-14 checkpoint extends the level-6 allocations",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and connectivity checks.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-fire",
           "level": 26,
           "label": "Heavy Weaponry and the first trial",
-          "summary": "Take Heavy Weaponry and Coated Arms for melee damage, attributes and ailments. Run the first trial for Lessons in War and choose the appropriate Warband skill.",
-          "main": "Whirling Assault",
+          "summary": "Take Heavy Weaponry and Coated Arms for melee damage, attributes and ailments, then run the first trial at level 22 for Lessons in War. Buy Elemental Armament I and a Lesser Jeweller's Orb for Charged Slash's third support; skip Trinity and mobility gems until later.",
+          "main": "Charged Slash",
           "gems": [
             {
-              "slot": "Spin",
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Whirling Assault",
-                "Rapid Attacks II",
-                "Magnified Area II",
+                "Charged Slash",
+                "Rapid Attacks I",
+                "Magnified Area I",
                 "Elemental Armament I"
               ]
             },
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Boneshatter",
-                "Heavy Swing",
+                "Bloodied Blade",
                 "Brutality I"
               ]
             },
@@ -911,28 +1427,38 @@
                 2
               ],
               "gems": [
-                "Rolling Slam",
+                "Engage",
                 "Magnified Area I"
               ]
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Herald of Ash"
               ]
             },
             {
-              "slot": "Mobility",
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam"
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             }
           ],
-          "watch": "Choose the Cyclone Warband if offered or the two-hand option otherwise. If Master at Arms is unavailable, Knight with Glorious Entrance and Honourbound is an alternative.",
+          "watch": "A Lesser Jeweller's Orb (drop level 25) opens the third support socket for Charged Slash. Keep Rapid Attacks I and Magnified Area I: Rapid Attacks II (drop level 45) and Magnified Area II (drop level 33) are not legal yet.",
           "goals": [
-            "Run the first trial and take Lessons in War.",
+            "Run the first trial at level 22 and take Lessons in War.",
             "Take Heavy Weaponry, then Coated Arms.",
-            "Put Elemental Armament I on the spin before any physical support."
+            "Socket Elemental Armament I on Charged Slash once the Lesser Jeweller's Orb is available."
           ],
           "lookFor": [
             {
@@ -965,19 +1491,93 @@
             "from": 14,
             "skill": "Elemental Armament I"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit +12 Spirit; total 42 available.",
+                "available": 42,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit +12 Spirit; total 42 available.",
+                "available": 42,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "sword attacks use dual one-hand swords on set I (Charred Shortsword, Scimitar) and a two-hand sword on set II (Ritual Sword); Herald of Ash needs any martial weapon",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and HeraldOfAshPlayer weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Herald of Ash needs overkill; Parry then Engage produces a Frenzy Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills HeraldOfAshPlayer, EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Charged Slash + Rapid Attacks I + Magnified Area I + Elemental Armament I; Bloodied Blade + Brutality I; Engage + Magnified Area I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "all level-26 gems, supports and gear bases are available; higher-tier supports are not yet legal",
+                "status": "validated",
+                "source": "Pinned RePoE drop/required levels: Lesser Jeweller's Orb 25, Charred Shortsword 22, Scimitar 16, Ritual Sword 23, Cowled Helm 26, Cloaked Mail 26, Plate Belt 24, Stellar Amulet 24, Thawing Charm 12, Stone Charm 8; Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33 and Trinity/Berserk 59 are not yet legal.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Charged Slash uses three supports, requiring the Lesser Jeweller's Orb (drop level 25); other links use one support or none",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65.",
+                "available": 3,
+                "required": 3
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "sword gems need 28 Str/Dex and Herald of Ash needs 48 Str; character has 58 Str/43 Dex/22 Int and meets gear bases",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +12 Str/+12 Dex Stellar Amulet, +15 Str two-hand sword and 11 Attribute nodes (4 Str, 4 Dex, 3 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the connected level-26 checkpoint extends the level-14 allocations",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and connectivity checks.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-trinity",
           "level": 44,
           "label": "Catalysis, Overwhelm and Manifold Master",
-          "summary": "Act 3 and 4 finish the template: Colossal Weapon and Overwhelm on the two-hand side, Blazing Arms for fire and attack damage, and Catalysis for 20% increased elemental damage with attacks. The second trial at level 40 buys Manifold Master, which adds a weapon set, grants a free weapon mastery for each set and converts six passive points into weapon-set points.",
-          "main": "Whirling Assault",
+          "summary": "Act 3 and 4 finish the template: Colossal Weapon and Overwhelm on the two-hand side, Blazing Arms for fire and attack damage, and Catalysis for 20% increased elemental damage with attacks. At the level-40 trial take Manifold Master for an extra weapon set, free weapon masteries and six converted weapon-set points.",
+          "main": "Charged Slash",
           "gems": [
             {
-              "slot": "Spin",
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Whirling Assault",
+                "Charged Slash",
                 "Rapid Attacks II",
                 "Magnified Area II",
                 "Elemental Armament II",
@@ -986,8 +1586,11 @@
             },
             {
               "slot": "Single target",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Boneshatter",
+                "Bloodied Blade",
                 "Heavy Swing",
                 "Brutality II"
               ]
@@ -998,29 +1601,39 @@
                 2
               ],
               "gems": [
-                "Rolling Slam",
+                "Engage",
                 "Magnified Area I",
                 "Fire Penetration II"
               ]
             },
             {
               "slot": "Herald",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Herald of Ash"
               ]
             },
             {
-              "slot": "Mobility",
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam"
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             }
           ],
-          "watch": "Assign Manifold Master’s six converted points to the two-hand cluster. Keep two elements and Herald of Ash until Trinity is ready.",
+          "watch": "Heavy Swing and Rapid Attacks II are tier-4 supports (drop level 45) and the fourth support needs a Greater Jeweller's Orb (drop level 45); until both are owned keep the three-support Charged Slash link and Brutality I on Bloodied Blade. Trinity and Berserk are drop level 59 and stay off the bar until level 58 and the level-70 checkpoint.",
           "goals": [
-            "Run the second trial and take Manifold Master.",
+            "Run the second trial at level 40 and take Manifold Master.",
             "Take Colossal Weapon, Overwhelm, Blazing Arms and Catalysis.",
-            "Assign the free weapon masteries to the one-hand and two-hand sets."
+            "Assign the free weapon masteries to the dual-sword and two-hand-sword sets, and raise Dexterity for the level 44 sword bases."
           ],
           "lookFor": [
             {
@@ -1034,9 +1647,9 @@
             {
               "slot": "offhand",
               "mods": [
-                "block chance",
-                "life",
-                "resistance"
+                "added elemental damage",
+                "increased attack speed",
+                "attributes"
               ]
             },
             {
@@ -1053,7 +1666,78 @@
             "from": 26,
             "skill": "Fire Attunement"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored Solar Amulet explicit +15 Spirit; Herald Reservation node 22188 is not allocated yet; total 75 available.",
+                "available": 75,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Ash",
+                "status": "validated",
+                "source": "Same ledger as set 1: Herald of Ash 30 Spirit, 75 explicit/quest Spirit available, Herald Reservation node not yet allocated.",
+                "available": 75,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Charged Slash, Bloodied Blade, Engage and ParrySword use dual one-hand swords on set I (Slaughter Blade, Treasured Blade) and a two-hand sword on set II (Saw Blade); Herald of Ash uses any martial weapon",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and HeraldOfAshPlayer weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Herald of Ash triggers on overkill; Parry then Engage supplies a Frenzy Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills HeraldOfAshPlayer, EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Charged Slash + Rapid Attacks II + Magnified Area II + Elemental Armament II + Fire Attunement; Bloodied Blade + Heavy Swing + Brutality II; Engage + Magnified Area I + Fire Penetration II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags; duplicate supports across groups need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "level-44 gems, supports, Greater Jeweller's Orb and gear bases are available; Trinity/Berserk drop level 59 is not yet legal",
+                "status": "validated",
+                "source": "Pinned RePoE/PoB2: Rapid Attacks II and Heavy Swing are Tier 4 supports (Uncut Support Gem Level 4 drop level 45), Magnified Area II Tier 3 drop 33, Elemental Armament II Tier 2 drop 16, Brutality II Tier 2 drop 16, Greater Jeweller's Orb drop 45; bases Slaughter Blade req33, Treasured Blade req37, Saw Blade req37, Shielded Helm req33, Scale Mail req37, Doubled Gauntlets req33, Stacked Sabatons req33, Mail Belt req40, Solar Amulet req30; all legal at 44.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Charged Slash uses four supports and requires the Greater Jeweller's Orb (drop level 45); Bloodied Blade and Engage use two supports each",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65.",
+                "available": 4,
+                "required": 4
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "sword gems need 41 Str/Dex, Herald of Ash 74 Str; character has 86 Str/66 Dex/52 Int and meets all gear bases",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +15 Str/+15 Dex Solar Amulet, +20 Str two-hand sword and 25 Attribute nodes (8 Str, 8 Dex, 9 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the level-44 checkpoint extends the level-26 tree and adds Manifold Master plus the Passive Points ascendancy node at the level-40 trial gate",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1062,9 +1746,9 @@
         {
           "id": "maps-cyclone",
           "level": 56,
-          "label": "Cyclone, Trinity and the two-hand set",
-          "summary": "Maps is where the 1.0 skills arrive: Cyclone on the one-hand set, Trinity in the link, and Worldcutter on the two-hand set. Versatile Arms, Greatsword and Press the Advantage finish the weapon-set side, so both sets have a real notable package. If Cyclone's live requirement is higher than this level, stay on Whirling Assault with the same supports and swap the moment it unlocks.",
-          "switchWhen": "Aim for the Lv 56 maps checkpoint. If you can't use Cyclone yet, keep Whirling Assault with the same supports.",
+          "label": "Cyclone and the two-hand sword set",
+          "summary": "Cyclone (drop level 23) replaces Charged Slash on the dual-sword set and Worldcutter (drop level 42) takes the two-hand sword set. Versatile Arms, Greatsword and Press the Advantage finish the weapon-set side. Herald of Blood is legal here; Trinity and Berserk are drop level 59 and wait for the next checkpoint.",
+          "switchWhen": "Aim for the Lv 56 maps checkpoint. If Cyclone is not socketed yet, keep Charged Slash with the same supports and swap when it is ready.",
           "main": "Cyclone",
           "gems": [
             {
@@ -1074,7 +1758,6 @@
               ],
               "gems": [
                 "Cyclone",
-                "Trinity",
                 "Rapid Attacks II",
                 "Magnified Area II",
                 "Elemental Armament II",
@@ -1087,7 +1770,7 @@
                 1
               ],
               "gems": [
-                "Boneshatter",
+                "Bloodied Blade",
                 "Heavy Swing",
                 "Brutality II"
               ]
@@ -1109,8 +1792,29 @@
                 2
               ],
               "gems": [
-                "Earthshatter",
+                "Bloodied Blade",
                 "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Two-hand utility",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Engage"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             },
             {
@@ -1122,25 +1826,13 @@
               "gems": [
                 "Herald of Blood"
               ]
-            },
-            {
-              "slot": "Buff",
-              "gems": [
-                "Berserk"
-              ]
-            },
-            {
-              "slot": "Mobility",
-              "gems": [
-                "Leap Slam"
-              ]
             }
           ],
-          "watch": "Confirm availability and weapon requirements. Fall back to Whirling Assault, Earthshatter, Elemental Armament II and Herald of Ash if the new gems do not fit. Fire and Lightning Attunement are alternatives for the elemental link.",
+          "watch": "Equip a two-hand sword on set II for Worldcutter and keep two one-hand swords on set I for Cyclone. Trinity and Berserk are drop level 59, so Herald of Blood (30 Spirit) is the only reservation here. Keep fire, lightning and cold damage on rings, gloves and weapons for later Trinity; duplicate supports need separate gem copies.",
           "goals": [
-            "Confirm Cyclone's requirement, then move it to the one-hand set.",
-            "Socket Trinity and keep two elements active on the spin.",
-            "Buy a two-hand axe with the Worldcutter set in mind, not a second sword."
+            "Move Cyclone to weapon set I and Worldcutter to weapon set II.",
+            "Buy a two-hand sword with physical damage for Worldcutter.",
+            "Keep Herald of Blood reserved and wait for level 58 to add Trinity and Berserk."
           ],
           "lookFor": [
             {
@@ -1173,13 +1865,84 @@
             "from": 44,
             "skill": "Cyclone"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Blood",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 HeraldOfBloodPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored Solar Amulet explicit +20 Spirit; total 80 available; Trinity and Berserk drop level 59 are not listed.",
+                "available": 80,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Blood",
+                "status": "validated",
+                "source": "Same ledger as set 1: Herald of Blood 30 Spirit, 80 explicit/quest Spirit available, no Trinity or Berserk yet.",
+                "available": 80,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Cyclone requires dual one-hand swords or a two-hand sword; set I has Runic Shortsword + Kopis; Worldcutter requires a two-hand sword; set II has Twilight Longsword; other sword skills use One Hand or Two Hand Sword",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and Data/Skills CyclonePlayer/WorldcutterPlayer weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Parry applies Parried and Engage consumes it for a Frenzy Charge; Cyclone and Worldcutter need no target prerequisite",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills CyclonePlayer, WorldcutterPlayer, EngagePlayer and ParrySwordPlayer descriptions.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Cyclone + Rapid Attacks II + Magnified Area II + Elemental Armament II + Fire Attunement; Worldcutter + Heavy Swing + Magnified Area I; Bloodied Blade + Heavy Swing + Brutality II; fallback Bloodied Blade + Magnified Area I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Cyclone, Worldcutter, Herald of Blood, all supports and gear bases are legal at level 56; Trinity and Berserk are not",
+                "status": "validated",
+                "source": "Pinned RePoE drop levels: Cyclone 23, Worldcutter 42, Herald of Blood 11, Bloodied Blade 1, Engage 1, Parry 1, Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33, Elemental Armament II 16, Greater Jeweller's Orb 45; bases Runic Shortsword req48, Kopis req51, Twilight Longsword req54, Decorated Helm req54, Lamellar Mail req54, Captain Gauntlets req51, Goldwork Sabatons req51, Utility Belt req55; Trinity and Berserk drop 59 are not yet legal.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Cyclone uses four supports (Greater Jeweller's Orb, drop level 45); Worldcutter and single-target links use two or three supports",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "available": 4,
+                "required": 4
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "sword gems and Herald of Blood need 51 Str/Dex; character has 112 Str/97 Dex/57 Int and meets every gear base",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +18 Str/+18 Dex Solar Amulet, +25 Str two-hand sword, +18 Str/Dex helmet and 28 Attribute nodes (8 Str, 10 Dex, 10 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the connected level-56 checkpoint extends the level-44 tree and keeps the four-point ascendancy allocation",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and ascension checks.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-herald",
           "level": 70,
-          "label": "Herald of Blood, Doomsayer and the third trial",
-          "summary": "The third trial at level 60 buys Weapon Mastery: Conviction and Weapon Mastery: Consideration: physical hits are lucky, final strikes repeat, and the second notable adds 15% block and 10% Spirit. Doomsayer and Agonising Calamity make the herald worth its reservation, and Exposed to the Inferno adds fire penetration for the elemental half of Trinity.",
+          "label": "Trinity, Herald of Blood and the third trial",
+          "summary": "The third trial at level 60 adds Weapon Mastery: Conviction and Consideration: physical hits are lucky, final strikes repeat, and Consideration adds 15% block and 10% increased Spirit. Trinity (drop level 59) and Berserk are legal from level 58; reserve Herald of Blood, Trinity and Berserk within the 165 Spirit budget and keep three elements on the clearing set.",
           "main": "Cyclone",
           "gems": [
             {
@@ -1189,7 +1952,6 @@
               ],
               "gems": [
                 "Cyclone",
-                "Trinity",
                 "Rapid Attacks II",
                 "Magnified Area II",
                 "Elemental Armament II",
@@ -1202,7 +1964,7 @@
                 1
               ],
               "gems": [
-                "Boneshatter",
+                "Bloodied Blade",
                 "Heavy Swing",
                 "Brutality II",
                 "Close Combat I"
@@ -1226,8 +1988,29 @@
                 2
               ],
               "gems": [
-                "Earthshatter",
+                "Bloodied Blade",
                 "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Two-hand utility",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Engage"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             },
             {
@@ -1241,23 +2024,31 @@
               ]
             },
             {
-              "slot": "Buff",
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Berserk"
+                "Trinity"
               ]
             },
             {
-              "slot": "Mobility",
+              "slot": "Buff",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Leap Slam"
+                "Berserk"
               ]
             }
           ],
-          "watch": "Agonising Calamity adds 40% physical damage while affected by Herald of Blood. Keep Herald of Ash if the reservation does not fit. Conviction rewards physical hits on the axe set.",
+          "watch": "At level 70 you have 165 Spirit (100 quest, 50 explicit gear, 10% increased from Consideration) against 158 reserved: Herald of Blood 28 (30 with the 6% Herald reservation efficiency node), Trinity 100 and Berserk 30. Drop Berserk first if Spirit is short. Keep fire, cold and lightning damage on Cyclone before relying on Trinity.",
           "goals": [
-            "Run the third trial for Conviction and Consideration.",
+            "Run the third trial at level 60 for Conviction and Consideration.",
             "Take Exposed to the Inferno, Doomsayer and Agonising Calamity.",
-            "Keep 75% fire and lightning resistance with the herald reserved."
+            "Add a cold-damage roll on a ring so Cyclone deals fire, cold and lightning for Trinity."
           ],
           "lookFor": [
             {
@@ -1283,14 +2074,93 @@
                 "life",
                 "resistances"
               ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added cold damage to attacks",
+                "resistance",
+                "life"
+              ]
             }
           ],
           "band": "maps",
           "trigger": {
             "from": 56,
-            "skill": "Herald of Blood"
+            "skill": "Trinity"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Quest Spirit 100 (Act 1 +30, Act 3 +30, Interlude Kriar Village +40; quest-rewards.yaml) + explicit gear Spirit 50 (Solar Amulet +25, Heroic Armour +25) = 150; 10% increased Spirit from Consideration node 18262 = 165. Herald of Blood 30 Spirit with 6% increased Reservation Efficiency of Herald Skills (tree node 22188) rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
+                "available": 165,
+                "required": 158
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 165 available against 158 required.",
+                "available": 165,
+                "required": 158
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Cyclone uses dual one-hand swords (Gothic Sword, Dark Blade); Worldcutter uses the two-hand sword (Hungering Longsword); Trinity and Berserk have no weapon requirement; Herald of Blood needs any martial weapon",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and Data/Skills weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Trinity builds Fire/Cold/Lightning Affinity from elemental hits; authored gear adds fire and lightning on weapons/gloves and cold on Ring 2; Parry then Engage supplies a Frenzy Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 TrinityPlayer description, EngagePlayer and ParrySwordPlayer descriptions; authored gear mods.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Cyclone + Rapid Attacks II + Magnified Area II + Elemental Armament II + Fire Attunement; Bloodied Blade + Heavy Swing + Brutality II + Close Combat I; Worldcutter + Heavy Swing + Magnified Area I + Fire Penetration II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Trinity, Berserk, Close Combat I, Fire Penetration II and all level-70 gear bases are legal",
+                "status": "validated",
+                "source": "Pinned RePoE/PoB2: Trinity and Berserk drop 59; Close Combat I Tier 3 support drop 33; Fire Penetration II drop 1; gear bases Gothic Sword req61, Dark Blade req63, Hungering Longsword req67, Gallant Helm req61, Heroic Armour req61, Ornate Gauntlets req61, Bold Sabatons req61, Utility Belt req55, Solar Amulet req30; Silver Charm drop 10.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Cyclone uses four supports (Greater Jeweller's Orb drop 45); single target and Worldcutter use three supports (Lesser Jeweller's Orb drop 25); all links fit the five-support maximum",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "available": 5,
+                "required": 4
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Berserk needs 116 Str at gem level 16; sword/Trinity gems need up to 64 Str/Dex/Int; character has 135 Str/125 Dex/92 Int and meets every gear base",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +22 Str/+22 Dex Solar Amulet, +30 Str two-hand sword, +22 Str/Dex helmet and 41 Attribute nodes (10 Str, 14 Dex, 17 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the level-70 checkpoint extends the level-56 tree and adds Conviction and Consideration within the six-point level-60 trial gate",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1300,7 +2170,7 @@
           "id": "endgame-echo",
           "level": 86,
           "label": "Echoing Strikes and the fourth award",
-          "summary": "The fourth trial at level 75 buys Weapon Mastery: Ruin and Weapon Mastery: Pinpoint: strikes splash, glory is generated on kill and the movement penalty while attacking drops. Unbending, Feel no Pain and Battle-hardened turn the armour and evasion travel into a real life and stun pool, and Echoing Strikes joins the spin if its 1.0 behaviour matches the name.",
+          "summary": "The fourth trial at level 75 adds Weapon Mastery: Ruin and Weapon Mastery: Pinpoint: strikes splash, glory is generated on kill and the movement penalty while attacking drops. Unbending, Feel no Pain and Battle-hardened turn the armour and evasion travel into life and stun defence. Echoing Strikes joins as its own buff: Parry, Engage for a Frenzy Charge, then Echoing Strikes before a Strike.",
           "main": "Cyclone",
           "gems": [
             {
@@ -1310,11 +2180,10 @@
               ],
               "gems": [
                 "Cyclone",
-                "Trinity",
-                "Echoing Strikes",
                 "Rapid Attacks II",
                 "Magnified Area II",
-                "Elemental Armament II"
+                "Elemental Armament II",
+                "Fire Attunement"
               ]
             },
             {
@@ -1323,7 +2192,7 @@
                 1
               ],
               "gems": [
-                "Boneshatter",
+                "Bloodied Blade",
                 "Heavy Swing",
                 "Brutality II",
                 "Close Combat I"
@@ -1347,8 +2216,29 @@
                 2
               ],
               "gems": [
-                "Earthshatter",
+                "Bloodied Blade",
                 "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Two-hand utility",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Engage"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             },
             {
@@ -1362,23 +2252,41 @@
               ]
             },
             {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Trinity"
+              ]
+            },
+            {
               "slot": "Buff",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Berserk"
               ]
             },
             {
-              "slot": "Mobility",
+              "slot": "Buff — Echoing Strikes",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Leap Slam"
+                "Echoing Strikes"
               ]
             }
           ],
-          "watch": "Use Elemental Armament III if Echoing Strikes is unavailable or incompatible. Ruin’s splash still improves nearby coverage.",
+          "watch": "Echoing Strikes needs at least one Frenzy Charge: Parry with the sword, swap to the two-hand sword and Engage the Parried target, then use Echoing Strikes before Worldcutter. Ruin's splash still improves nearby coverage. If Echoing Strikes does not fit, use Elemental Confluence on Cyclone.",
           "goals": [
-            "Run the fourth trial for Ruin and Pinpoint.",
+            "Run the fourth trial at level 75 for Ruin and Pinpoint.",
             "Take Unbending, Feel no Pain and Battle-hardened.",
-            "Test Echoing Strikes against Elemental Armament III before committing quality."
+            "Test the Parry -> Engage -> Echoing Strikes -> Worldcutter boss window."
           ],
           "lookFor": [
             {
@@ -1412,13 +2320,84 @@
             "from": 70,
             "skill": "Echoing Strikes"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Quest Spirit 100 + explicit gear Spirit 55 (Solar Amulet +30, Dastard Armour +25) = 155; 10% increased Spirit from Consideration node 18262 floors to 170. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
+                "available": 170,
+                "required": 158
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 170 available against 158 required.",
+                "available": 170,
+                "required": 158
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Cyclone uses dual one-hand swords (Sabre, Kalguuran Shortsword); Worldcutter uses the two-hand sword (Tyrant Blade); Echoing Strikes requires a one- or two-hand sword",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and Data/Skills weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Echoing Strikes requires and consumes at least one Frenzy Charge; Parry then Engage on the Parried target grants one; Trinity needs fire, cold and lightning hits",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 EchoingStrikesPlayer, EngagePlayer, ParrySwordPlayer and TrinityPlayer descriptions; authored cold ring mod.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Cyclone + Rapid Attacks II + Magnified Area II + Elemental Armament II + Fire Attunement; single target adds Close Combat I; Worldcutter + Heavy Swing + Magnified Area I + Fire Penetration II; Echoing Strikes is unsupported",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Echoing Strikes and all level-86 gear bases are legal",
+                "status": "validated",
+                "source": "Pinned RePoE/PoB2: Echoing Strikes drop 32; bases Sabre req71, Kalguuran Shortsword req73, Tyrant Blade req78, Dastard Armour req65, Cryptic Helm req70, Steelmail Gauntlets req65, Noble Sabatons req70, Fine Belt req62, Solar Amulet req30; Silver Charm drop 10.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Cyclone uses four supports, single target and Worldcutter use three; all links fit available sockets",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "available": 5,
+                "required": 4
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Berserk needs 147 Str at gem level 19; sword/Trinity gems need 80; character has 152 Str/167 Dex/102 Int and meets every gear base",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +25 Str/+25 Dex Solar Amulet, +35 Str two-hand sword, +26 Str/Dex helmet, +25 Dex main sword and 46 Attribute nodes (11 Str, 16 Dex, 19 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the level-86 checkpoint extends the level-70 tree and adds Ruin and Pinpoint within the eight-point level-75 trial gate",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The level-100 target is the same shell at the top of its range: a high elemental one-hand sword, a high physical two-hand axe, quality on the 1.0 skill gems, and the last melee and area notables (Crushing Verdict, Smash, Reaving). The eight ascendancy points are fixed, so the gain is gem quality, weapon rolls and the weapon-set masteries, not another notable.",
+          "summary": "The level-100 target is the same shell at the top of its range: two high elemental one-hand swords, a high physical two-hand sword, quality on the 1.0 gems, and the last melee and area notables (Crushing Verdict, Smash, Reaving). The eight ascendancy points are fixed, so the gain is gem quality, weapon rolls and weapon-set masteries, not another notable.",
           "main": "Cyclone",
           "gems": [
             {
@@ -1428,9 +2407,8 @@
               ],
               "gems": [
                 "Cyclone",
-                "Trinity",
-                "Echoing Strikes",
                 "Rapid Attacks II",
+                "Magnified Area II",
                 "Elemental Armament II",
                 "Elemental Penetration"
               ]
@@ -1441,7 +2419,7 @@
                 1
               ],
               "gems": [
-                "Boneshatter",
+                "Bloodied Blade",
                 "Heavy Swing",
                 "Brutality II",
                 "Close Combat I"
@@ -1465,9 +2443,30 @@
                 2
               ],
               "gems": [
-                "Earthshatter",
+                "Bloodied Blade",
                 "Magnified Area I",
                 "Heavy Swing"
+              ]
+            },
+            {
+              "slot": "Two-hand utility",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Engage"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                {
+                  "name": "Parry",
+                  "variant": "ParrySword"
+                }
               ]
             },
             {
@@ -1481,23 +2480,41 @@
               ]
             },
             {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Trinity"
+              ]
+            },
+            {
               "slot": "Buff",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
                 "Berserk"
               ]
             },
             {
-              "slot": "Mobility",
+              "slot": "Buff — Echoing Strikes",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Leap Slam"
+                "Echoing Strikes"
               ]
             }
           ],
-          "watch": "Upgrade quality one gem at a time and verify the effect before spending more. Changing weapon class requires refunding a whole passive branch, not just one node.",
+          "watch": "Upgrade quality one gem at a time and verify the effect before spending more. Changing weapon class requires refunding a whole passive branch, not just one node. Keep 157 Strength for level-20 Berserk and 86 Dexterity and Intelligence for Trinity.",
           "goals": [
             "Finish Crushing Verdict, Smash and Reaving.",
             "Push Cyclone, Trinity and Echoing Strikes quality one gem at a time.",
-            "Recraft the one-hand sword for elemental damage and the two-hand axe for physical."
+            "Recraft the one-hand swords for elemental damage and the two-hand sword for physical."
           ],
           "lookFor": [
             {
@@ -1531,7 +2548,78 @@
             "from": 86,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Quest Spirit 100 + explicit gear Spirit 65 (Solar Amulet +35, Thane Mail +30) = 165; 10% increased Spirit from Consideration node 18262 floors to 181. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
+                "available": 181,
+                "required": 158
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
+                "status": "validated",
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 181 available against 158 required.",
+                "available": 181,
+                "required": 158
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Cyclone uses dual one-hand swords (Imperial Sword, Molten Shortsword); Worldcutter uses the two-hand sword (Primordial Blade); Echoing Strikes requires a sword",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Gems.lua weaponRequirements and Data/Skills weaponTypes.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Echoing Strikes requires and consumes at least one Frenzy Charge; Parry then Engage grants one; Trinity needs fire, cold and lightning hits",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 EchoingStrikesPlayer, EngagePlayer, ParrySwordPlayer and TrinityPlayer descriptions; authored cold ring mod.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Cyclone + Rapid Attacks II + Magnified Area II + Elemental Armament II + Elemental Penetration; single target adds Close Combat I; Worldcutter + Heavy Swing + Magnified Area II + Fire Penetration II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "all level-100 gems, supports and level-90 item bases are legal",
+                "status": "validated",
+                "source": "Pinned RePoE/PoB2: Elemental Penetration dropLevel 1; bases Imperial Sword req78, Molten Shortsword req79, Primordial Blade req90, Gladiatorial Helm req80, Thane Mail req80, Blacksteel Gauntlets req80, Blacksteel Sabatons req80, Fine Belt req62, Solar Amulet req30; item levels 90 meet all base requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Cyclone uses four supports, single target and Worldcutter use three; all links fit available sockets",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "available": 5,
+                "required": 4
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Berserk needs 157 Str at gem level 20; sword/Trinity gems need 86 Str/Dex/Int; character has 169 Str/184 Dex/112 Int and meets every level-90 gear base",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +28 Str/+28 Dex Solar Amulet, +40 Str two-hand sword, +30 Str/Dex helmet, +30 Dex main sword and 50 Attribute nodes (12 Str, 17 Dex, 21 Int). Base implicits are not counted.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the level-100 checkpoint extends the level-86 tree and keeps the eight-point ascendancy allocation",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and ascendancy checks.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1564,32 +2652,34 @@
   ],
   "guide": {
     "summary": {
-      "text": "Level with the melee fallback skills until the endgame gems are available. Trinity balances elemental damage on the clearing set, while Worldcutter focuses on physical single-target damage. Manifold Master grants another weapon set and converts six passive points to weapon-set points. Keep both weapons upgraded and check the new skills before switching.",
+      "text": "Start with Charged Slash and Bloodied Blade on dual one-hand swords, then move to Cyclone when it drops. Weapon set II holds a two-hand sword for Engage and later Worldcutter. Herald of Blood, Trinity and Berserk arrive in maps; Manifold Master adds a weapon set, free weapon masteries and six converted weapon-set points.",
       "facts": [
-        "Confirm Cyclone, Worldcutter, Trinity and Herald of Blood before switching; retain fallback gems.",
-        "Manifold Master adds a weapon set, one free weapon mastery per set, and converts six passive points into weapon-set points."
+        "Charged Slash, Bloodied Blade and Engage are level-1 sword gems; Cyclone drops from level 23 and Worldcutter from level 42.",
+        "Parry then Engage grants a Frenzy Charge; Echoing Strikes spends Frenzy Charges to echo the next Strike."
       ]
     },
     "leveling": {
-      "text": "Level with Whirling Assault, Rolling Slam and Boneshatter, using Leap Slam for movement. Take area damage, then Heavy Weaponry and Coated Arms. Run the first trial at 26 for Lessons in War and second at 44 for Manifold Master. Upgrade a one-hand sword and two-handed axe; cap fire and cold resistance. Keep physical-only supports off the elemental link and confirm weapon compatibility before switching.",
+      "text": "Level with Charged Slash for packs and Bloodied Blade for single targets on dual one-hand swords; keep a two-hand sword on set II for Engage. Run the first trial at level 22 and the second at 40. Add Herald of Ash at 14, upgrade links as support tiers and Jeweller's Orbs unlock, and cap fire and cold resistance. Keep Strength and Dexterity high enough for your sword bases and gem levels.",
       "facts": [
-        "First trial at 26 for Lessons in War, second at 44 for Manifold Master."
+        "First trial gate is level 22 and second is level 40; the level-26 and level-44 checkpoints hold Lessons in War and Manifold Master.",
+        "Herald of Ash drops from level 11; Rapid Attacks II and Heavy Swing are tier-4 supports (drop level 45); Magnified Area II is tier 3 (drop level 33)."
       ]
     },
     "maps": {
-      "text": "Use Cyclone with Trinity, Rapid Attacks and Elemental Armament on the sword set; Worldcutter with Heavy Swing and Fire Penetration on the axe set. Keep Earthshatter if Worldcutter is unavailable, and Herald of Ash if Herald of Blood is unavailable. At the third trial take Conviction and Consideration for damage, block and Spirit. Upgrade elemental sword damage and physical axe damage together.",
+      "text": "Use Cyclone with Rapid Attacks II, Magnified Area II, Elemental Armament II and Fire Attunement on the dual-sword set; use Worldcutter with Heavy Swing, Magnified Area and Fire Penetration on the two-hand sword set. Herald of Blood is live at 56; add Trinity and Berserk at 70 once drop level 59 and the Spirit budget allow. Parry then Engage builds a Frenzy Charge for Echoing Strikes.",
       "facts": [
-        "Confirm Cyclone, Worldcutter, Trinity and Herald of Blood before switching; retain fallback gems.",
+        "Cyclone requires dual one-hand swords or a two-hand sword; Worldcutter requires a two-hand sword.",
+        "Trinity and Berserk are drop level 59; at level 70 Herald of Blood (28), Trinity (100) and Berserk (30) reserve 158 of 165 Spirit.",
         "Agonising Calamity grants 40% increased physical damage while affected by Herald of Blood.",
-        "Weapon Mastery: Consideration supplies 15% block and 10% Spirit from the third trial."
+        "Weapon Mastery: Consideration supplies 15% block and 10% increased Spirit from the third trial."
       ]
     },
     "bossing": {
-      "text": "Open with Cyclone to build Trinity and apply elemental penetration, then swap to Worldcutter and Boneshatter when the boss is primed. Use Berserk during burst windows, Leap Slam out of ground effects and re-enable reservations if needed. Conviction and Ruin improve the axe window; stay on the shield set when survival matters.",
+      "text": "Open with Parry then Engage to gain a Frenzy Charge, use Echoing Strikes before a Worldcutter window, and swap to Cyclone to build Trinity and apply elemental penetration. Keep Berserk active only when its Life cost is safe, move out of ground effects, and stay on the dual-sword set when mobility matters.",
       "facts": [
-        "Swap sets for single target rather than gem-swapping in a fight.",
-        "Conviction and Ruin are the damage awards; Consideration and Pinpoint add block, Spirit and movement.",
-        "All 1.0-only skill numbers, the Warband mapping and Knight's exact values are uncertain."
+        "Swap sets rather than gem-swapping in a fight; Echoing Strikes requires at least one Frenzy Charge.",
+        "Conviction and Ruin are the damage awards; Consideration and Pinpoint add block, Spirit and reduced movement penalty while attacking.",
+        "Not yet playtested in game; verify Trinity resonance, Echoing Strikes and Berserk behaviour before committing."
       ]
     }
   },
@@ -1609,14 +2699,24 @@
       "notes": [
         "Added the missing shield in the sword set so the off hand matches the guide summary and gear targets."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Corrected gem and support acquisition to pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 data: removed Whirling Assault, Boneshatter, Rolling Slam, Leap Slam and Earthshatter; added legal sword skills (Charged Slash, Bloodied Blade, Engage, ParrySword); moved Herald of Ash to 14 and Trinity and Berserk to 70; staggered support tiers and Jeweller's Orb gates.",
+        "Reworked both weapon sets to legal swords: set I now holds two one-hand swords for Cyclone and set II a two-hand sword for Worldcutter; replaced tower shields, offhand gear, charms and generic bases with legal bases and updated the copy.",
+        "Added attribute overrides, player-facing attribute targets, a per-set Spirit ledger for Herald of Blood, Trinity and Berserk, and structured gameplay facts.",
+        "Kept the existing guide instead of replacing it: no compatible local evidence was available for a physical Cyclone replacement, so replacement remains blocked; the guide is still not playtested."
+      ]
     }
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-spin": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Shortsword",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1626,8 +2726,19 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Shortsword",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "6% increased Attack Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Corroded Longsword",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1637,19 +2748,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Splintered Tower Shield",
-        "mods": [
-          "10% increased Block chance",
-          "+15 to maximum Life"
-        ],
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Rusted Greathelm",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1660,7 +2760,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Chain Mail",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1670,8 +2770,18 @@
         ]
       },
       {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life"
+        ]
+      },
+      {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Rawhide Boots",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1681,8 +2791,30 @@
         ]
       },
       {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ],
+        "note": "Base implicit supplies charm slots; no charm is equipped at level 1."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+5 to Strength",
+          "+5 to Dexterity"
+        ]
+      },
+      {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1695,7 +2827,7 @@
     "campaign-area": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Broadsword",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1705,8 +2837,19 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Shortsword",
+        "mods": [
+          "Adds 4 to 8 Physical Damage",
+          "6% increased Attack Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Bastard Sword",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1716,19 +2859,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Painted Tower Shield",
-        "mods": [
-          "12% increased Block chance",
-          "+25 to maximum Life"
-        ],
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Brimmed Helm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1739,7 +2871,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Chain Mail",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1750,7 +2882,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Ringmail Gauntlets",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1761,7 +2893,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Mail Sabatons",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1772,18 +2904,19 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Rawhide Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
           "+15% to Fire Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 2 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Crimson Amulet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1794,7 +2927,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1805,7 +2938,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1818,7 +2951,7 @@
     "campaign-onehand": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Sanctuary Sword",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1829,8 +2962,20 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Broadsword",
+        "mods": [
+          "Adds 10 to 16 Physical Damage",
+          "20% increased Physical Damage",
+          "8% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 16,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Vampiric Longsword",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1841,21 +2986,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Barricade Tower Shield",
-        "mods": [
-          "15% increased Block chance",
-          "+35 to maximum Life",
-          "+15% to Fire Resistance",
-          "+15% to Cold Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 16,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Guarded Helm",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1867,7 +2999,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Rogue Armour",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1879,7 +3011,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Ringmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1891,7 +3023,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Mail Sabatons",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1902,19 +3034,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
-          "Has 2 Charm Slots",
+          "+15% to Cold Resistance",
           "+15% to Fire Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 2 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Amber Amulet",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1926,7 +3059,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1937,7 +3070,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1950,7 +3083,7 @@
     "campaign-fire": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Charred Shortsword",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -1962,8 +3095,20 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Scimitar",
+        "mods": [
+          "Adds 14 to 22 Physical Damage",
+          "24% increased Physical Damage",
+          "8% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 30,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Ritual Sword",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -1974,21 +3119,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Rampart Tower Shield",
-        "mods": [
-          "18% increased Block chance",
-          "+50 to maximum Life",
-          "+20% to Fire Resistance",
-          "+20% to Cold Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 30,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Cowled Helm",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2000,7 +3132,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Cloaked Mail",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2012,7 +3144,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Ringmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2024,7 +3156,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Mail Sabatons",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2036,19 +3168,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Plate Belt",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "Has 2 Charm Slots",
+          "+15% to Lightning Resistance",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 2 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2060,7 +3193,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2072,7 +3205,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 30,
         "budget": "authored",
@@ -2086,7 +3219,7 @@
     "campaign-trinity": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Slaughter Blade",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2099,8 +3232,21 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Treasured Blade",
+        "mods": [
+          "Adds 22 to 34 Physical Damage",
+          "Adds 8 to 16 Fire Damage",
+          "30% increased Physical Damage",
+          "10% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 48,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Saw Blade",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2112,21 +3258,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Metalworked Tower Shield",
-        "mods": [
-          "20% increased Block chance",
-          "+65 to maximum Life",
-          "+25% to Fire Resistance",
-          "+25% to Cold Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 48,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Shielded Helm",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2138,7 +3271,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Scale Mail",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2150,7 +3283,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Doubled Gauntlets",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2162,7 +3295,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Stacked Sabatons",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2174,19 +3307,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Mail Belt",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "Has 2 Charm Slots",
+          "+20% to Lightning Resistance",
           "+25% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 3 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Solar Amulet",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2199,7 +3333,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2211,7 +3345,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 48,
         "budget": "authored",
@@ -2225,7 +3359,7 @@
     "maps-cyclone": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Runic Shortsword",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2238,8 +3372,21 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Kopis",
+        "mods": [
+          "Adds 30 to 48 Physical Damage",
+          "Adds 12 to 24 Fire Damage",
+          "Adds 4 to 40 Lightning Damage",
+          "12% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 60,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Twilight Longsword",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2251,21 +3398,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Noble Tower Shield",
-        "mods": [
-          "22% increased Block chance",
-          "+75 to maximum Life",
-          "+28% to Fire Resistance",
-          "+28% to Cold Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 60,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Decorated Helm",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2278,7 +3412,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Lamellar Mail",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2290,7 +3424,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Captain Gauntlets",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2302,7 +3436,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Goldwork Sabatons",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2314,19 +3448,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Utility Belt",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "Has 2 Charm Slots",
+          "+20% to Fire Resistance",
           "+28% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 3 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Solar Amulet",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2339,7 +3474,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2351,7 +3486,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
@@ -2365,7 +3500,7 @@
     "maps-herald": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Gothic Sword",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2378,8 +3513,21 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Dark Blade",
+        "mods": [
+          "Adds 40 to 64 Physical Damage",
+          "Adds 16 to 30 Fire Damage",
+          "Adds 6 to 52 Lightning Damage",
+          "13% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 74,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Hungering Longsword",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2391,21 +3539,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Fortress Tower Shield",
-        "mods": [
-          "25% increased Block chance",
-          "+90 to maximum Life",
-          "+30% to Cold Resistance",
-          "+30% to Lightning Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 74,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Gallant Helm",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2418,7 +3553,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Heroic Armour",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2426,12 +3561,12 @@
           "+140 to maximum Life",
           "+40% to Lightning Resistance",
           "45% increased Armour and Evasion Rating",
-          "+20 to Spirit"
+          "+25 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Ornate Gauntlets",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2443,7 +3578,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Bold Sabatons",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2455,19 +3590,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Utility Belt",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "Has 3 Charm Slots",
+          "+25% to Fire Resistance",
           "+30% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 3 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Solar Amulet",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2480,7 +3616,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
@@ -2492,12 +3628,12 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 26 Lightning Damage to Attacks",
+          "Adds 8 to 26 Cold Damage to Attacks",
           "+34% to Lightning Resistance",
           "+45 to maximum Life"
         ]
@@ -2506,7 +3642,7 @@
     "endgame-echo": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Sabre",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2520,8 +3656,21 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Kalguuran Shortsword",
+        "mods": [
+          "Adds 48 to 76 Physical Damage",
+          "Adds 20 to 36 Fire Damage",
+          "Adds 8 to 68 Lightning Damage",
+          "14% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Tyrant Blade",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2534,21 +3683,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Tawhoan Tower Shield",
-        "mods": [
-          "28% increased Block chance",
-          "+105 to maximum Life",
-          "+33% to Cold Resistance",
-          "+33% to Lightning Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Cryptic Helm",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2561,7 +3697,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Dastard Armour",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2574,7 +3710,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Steelmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2586,7 +3722,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Noble Sabatons",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2599,19 +3735,20 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+115 to maximum Life",
-          "Has 3 Charm Slots",
+          "+25% to Fire Resistance",
           "+32% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 3 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Solar Amulet",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2624,7 +3761,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2636,12 +3773,12 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 32 Lightning Damage to Attacks",
+          "Adds 10 to 32 Cold Damage to Attacks",
           "+36% to Lightning Resistance",
           "+50 to maximum Life"
         ]
@@ -2650,7 +3787,7 @@
     "endgame-minmax": [
       {
         "slot": "Weapon 1",
-        "base": "Rare One Hand Sword",
+        "base": "Imperial Sword",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2665,8 +3802,21 @@
         ]
       },
       {
+        "slot": "Weapon 2",
+        "base": "Molten Shortsword",
+        "mods": [
+          "Adds 56 to 88 Physical Damage",
+          "Adds 24 to 42 Fire Damage",
+          "Adds 10 to 80 Lightning Damage",
+          "15% increased Attack Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored"
+      },
+      {
         "slot": "Weapon 1 Swap",
-        "base": "Rare Two Hand Axe",
+        "base": "Primordial Blade",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2679,21 +3829,8 @@
         ]
       },
       {
-        "slot": "Weapon 2",
-        "base": "Tawhoan Tower Shield",
-        "mods": [
-          "30% increased Block chance",
-          "+115 to maximum Life",
-          "+35% to Cold Resistance",
-          "+35% to Lightning Resistance"
-        ],
-        "rarity": "RARE",
-        "ilvl": 90,
-        "budget": "authored"
-      },
-      {
         "slot": "Helmet",
-        "base": "Rare Armour and Evasion Helmet",
+        "base": "Gladiatorial Helm",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2706,7 +3843,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour and Evasion Body Armour",
+        "base": "Thane Mail",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2719,7 +3856,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour and Evasion Gloves",
+        "base": "Blacksteel Gauntlets",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2732,7 +3869,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour and Evasion Boots",
+        "base": "Blacksteel Sabatons",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2745,20 +3882,22 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
         "mods": [
           "+125 to maximum Life",
-          "Has 3 Charm Slots",
+          "+30% to Cold Resistance",
           "+35% to Cold Resistance",
-          "12% increased Charm Charges gained"
-        ]
+          "12% increased Charm Charges gained",
+          "+35% to Fire Resistance"
+        ],
+        "note": "Base implicit supplies 3 Charm Slots."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Solar Amulet",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2771,7 +3910,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2784,12 +3923,12 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 38 Lightning Damage to Attacks",
+          "Adds 12 to 38 Cold Damage to Attacks",
           "+38% to Lightning Resistance",
           "+55 to maximum Life",
           "+12% to Elemental Damage with Attacks"
@@ -2798,37 +3937,25 @@
     ]
   },
   "charms": {
-    "campaign-spin": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
     "campaign-area": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
+        "base": "Ruby Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Frozen"
+          "Used when you take Fire damage from a Hit"
         ]
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Stunned"
+          "Used when you take Cold damage from a Hit"
         ]
       }
     ],
@@ -2873,16 +4000,6 @@
         "budget": "authored",
         "mods": [
           "Used when you become Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
-        "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 30,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
         ]
       }
     ],
