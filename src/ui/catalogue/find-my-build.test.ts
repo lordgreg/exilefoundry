@@ -30,7 +30,7 @@ describe('Find my build catalogue', () => {
     for (const [style, skill, id] of [
       ['traps', 'Dart Traps', 'infiltrator-traps'],
       ['melee', 'Charged Slash', 'charged-slash-master-of-arms'],
-      ['melee', 'Cyclone', 'trinity-cyclone-master-at-arms'],
+      ['melee', 'Cyclone', 'cyclone-master-at-arms'],
       ['minions', 'Wild Protector', 'minion-army-spirit-walker'],
     ] as const) {
       expect(availablePreferences(candidates, style)).toContain(skill);

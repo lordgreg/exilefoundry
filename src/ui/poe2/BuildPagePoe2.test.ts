@@ -67,6 +67,7 @@ describe('PoE 2 guide route', () => {
       ]),
     );
     for (const retired of [
+      'trinity-cyclone-master-at-arms',
       'boneshatter-titan',
       'grim-pillars-spell-totem-oracle',
       'minion-army-lich',
@@ -77,6 +78,7 @@ describe('PoE 2 guide route', () => {
       expect(ids, retired).not.toContain(retired);
     }
     expect(guide?.id).toBe('minion-army-infernalist');
+    expect(getPoe2Guide('trinity-cyclone-master-at-arms')?.id).toBe('cyclone-master-at-arms');
     expect(getPoe2Guide('boneshatter-titan')?.id).toBe('sunder-titan');
     expect(guide?.name).toBe('Minion Army Infernalist');
     expect(guide?.tree.targets.length).toBeGreaterThan(0);
