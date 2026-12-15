@@ -909,7 +909,7 @@
           "band": "leveling",
           "label": "Crossbow, Permafrost Bolts and Fragmentation Rounds",
           "main": "Permafrost Bolts",
-          "summary": "A Mercenary starts with a crossbow, so the opener is already the finished rotation: Permafrost Bolts freezes a pack and Fragmentation Rounds explodes frozen targets. Fragmentation Rounds already pierces and never freezes; keep both skills on weapon set I and add cold supports as uncut support gems drop.",
+          "summary": "A Mercenary starts with a crossbow, so the opener is already the finished rotation: Permafrost Bolts freezes a pack and Fragmentation Rounds explodes frozen targets. Fragmentation Rounds already pierces and has no built-in Freeze; keep both skills on weapon set I and add cold supports as uncut support gems drop.",
           "gems": [
             {
               "slot": "Freeze",
@@ -967,7 +967,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 1",
                 "status": "validated",
-                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 0,
                 "required": 0
               },
@@ -975,7 +975,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 1",
                 "status": "validated",
-                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 0,
                 "required": 0
               },
@@ -997,14 +997,14 @@
                 "check": "support-compatibility",
                 "context": "2 skill groups with at most 0 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 1",
                 "status": "validated",
-                "source": "poe2db.tw/us/Permafrost_Bolts and Fragmentation_Rounds: Tier 1, level 1, crossbow; Uncut Support Gem base dropLevel 4 (items.json) so no support is assumed at level 1.",
+                "source": "poe2db 1.0.0 Permafrost Bolts and Fragmentation Rounds: Tier 1, level 1, crossbow; pinned items.json Uncut Support Gem (Level 1) has dropLevel 1, so tier-1 supports can drop from level 1, but this guide assumes none before level 6. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -1060,7 +1060,7 @@
               ]
             }
           ],
-          "watch": "Tier-1 supports come from uncut support gems (base drop level 4). Do not put Herald of Ice or Freezing Mark on the bar before their gem-level requirements; freeze buildup from Permafrost Bolts carries these early packs.",
+          "watch": "Tier-1 supports come from Uncut Support Gem (Level 1) (drop level 1). Do not put Herald of Ice or Freezing Mark on the bar before their gem-level requirements; freeze buildup from Permafrost Bolts carries these early packs.",
           "goals": [
             "Take Remorseless for projectile damage.",
             "Add Cold Attunement to Permafrost Bolts and Concentrated Area to Fragmentation Rounds.",
@@ -1103,7 +1103,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 6",
                 "status": "validated",
-                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 0,
                 "required": 0
               },
@@ -1111,7 +1111,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 6",
                 "status": "validated",
-                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 0,
                 "required": 0
               },
@@ -1133,21 +1133,21 @@
                 "check": "support-compatibility",
                 "context": "2 skill groups with at most 1 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 6",
                 "status": "validated",
-                "source": "poe2db.tw/us/Cold_Attunement and Concentrated_Area: Tier 1 supports; items.json Uncut Support Gem dropLevel 4.",
+                "source": "poe2db 1.0.0 Cold Attunement and Concentrated Area: Tier 1 supports; pinned items.json Uncut Support Gem (Level 1) dropLevel 1. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "target support sockets at level 6",
                 "status": "validated",
-                "source": "Fresh gems have two support sockets; every group uses one support (Uncut Support Gem base dropLevel 4).",
+                "source": "Fresh gems have two support sockets; every group uses one support (Uncut Support Gem (Level 1) dropLevel 1); one Jeweller's Orb is needed per active skill and duplicate support gems need separate copies.",
                 "satisfied": true
               },
               {
@@ -1252,7 +1252,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 14",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 30,
                 "required": 30
               },
@@ -1260,7 +1260,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 14",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 30,
                 "required": 0
               },
@@ -1282,14 +1282,14 @@
                 "check": "support-compatibility",
                 "context": "3 skill groups with at most 2 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 14",
                 "status": "validated",
-                "source": "poe2db.tw/us/Herald_of_Ice: Tier 4, character level 10, 30 Spirit; Elemental Armament I and Magnified Area I are Tier 1 supports; Act 1 Freythorn +30 Spirit (quest-rewards.yaml).",
+                "source": "poe2db 1.0.0 Herald of Ice: Tier 4, character level 10, 30 Spirit, 17 Dex/Int at gem level 5; Elemental Armament I and Magnified Area I are Tier 1 supports (Uncut Support Gem (Level 1), dropLevel 1); Act 1 Freythorn +30 Spirit (src/presets/poe2/quest-rewards.yaml). Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -1413,7 +1413,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 22",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 30,
                 "required": 30
               },
@@ -1421,7 +1421,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 22",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 30,
                 "required": 0
               },
@@ -1443,14 +1443,14 @@
                 "check": "support-compatibility",
                 "context": "4 skill groups with at most 2 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 22",
                 "status": "validated",
-                "source": "poe2db.tw/us/Freezing_Mark: Tier 7, character level 22, 24 Dex/Int, mana cost only; Elemental Armament II is Tier 2 (item level 16); Prolonged Duration I is Tier 1; first trial gate is level 22.",
+                "source": "poe2db.tw/us/Freezing_Mark: Tier 7, character level 22, 24 Dex/Int, mana cost only; Elemental Armament II is Tier 2 (item level 16); Prolonged Duration I is Tier 1; first trial gate is level 22. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -1601,7 +1601,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 34",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 60,
                 "required": 60
               },
@@ -1609,7 +1609,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 34",
                 "status": "validated",
-                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 60,
                 "required": 0
               },
@@ -1631,14 +1631,14 @@
                 "check": "support-compatibility",
                 "context": "6 skill groups with at most 3 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 34",
                 "status": "validated",
-                "source": "poe2db.tw/us/Oil_Grenade: Tier 9, character level 31, 32 Str/Dex; Shard_Scavenger: Tier 8, character level 26, 30 Spirit, crossbow; Ice Bite II, Deliberation, Elemental Focus, Eternal Mark, Magnified Area II and Prolonged Duration II are Tier 3 (item level 33); Potent Exposure is Tier 2 (item level 16).",
+                "source": "poe2db.tw/us/Oil_Grenade: Tier 9, character level 31, 32 Str/Dex; Shard_Scavenger: Tier 8, character level 26, 30 Spirit, crossbow; Ice Bite II, Deliberation, Elemental Focus, Eternal Mark, Magnified Area II and Prolonged Duration II are Tier 3 (item level 33); Potent Exposure is Tier 2 (item level 16). Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -1671,7 +1671,7 @@
           "band": "leveling",
           "label": "Second trial, Zealous Inquisition and tier-4 links",
           "main": "Permafrost Bolts",
-          "summary": "The second trial at level 40 adds Zealous Inquisition, whose on-kill explosions clear packs beside Pitiless Killer. Greater Jeweller's Orbs open four-support links: Ricochet II chains Permafrost Bolts off terrain, Deliberation and Elemental Focus raise Fragmentation Rounds damage, and the herald gains full area and cold supports.",
+          "summary": "The second trial at level 40 adds Zealous Inquisition, whose 10% on-kill explosion chance (doubled against Undead and Demons) clears packs beside Pitiless Killer. Greater Jeweller's Orbs open four-support links: Ricochet II chains Permafrost Bolts off terrain, Deliberation and Elemental Focus raise Fragmentation Rounds damage, and the herald gains full area and cold supports.",
           "gems": [
             {
               "slot": "Freeze",
@@ -1750,7 +1750,7 @@
           "watch": "Fragmentation Rounds consumes one Freeze per hit and already pierces, so never spend a support socket on Pierce. Ricochet II needs item level 45 supports; keep Cold Attunement until one drops, and keep Chaos Resistance positive for maps.",
           "goals": [
             "Run the second trial for Zealous Inquisition.",
-            "Finish Reusable Ammunition, Forces of Nature, Full Salvo, Giantslayer, Spray and Pray and Efficient Loading.",
+            "Finish Reusable Ammunition, Forces of Nature, Full Salvo, Giantslayer and Spray and Pray.",
             "Keep 75% fire, cold and lightning resistance while upgrading the crossbow toward Blackfire."
           ],
           "lookFor": [
@@ -1793,7 +1793,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 52",
                 "status": "validated",
-                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 90,
                 "required": 60
               },
@@ -1801,7 +1801,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 52",
                 "status": "validated",
-                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 90,
                 "required": 0
               },
@@ -1823,14 +1823,14 @@
                 "check": "support-compatibility",
                 "context": "6 skill groups with at most 4 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 52",
                 "status": "validated",
-                "source": "poe2db.tw/us/Ricochet_II: Tier 4 (item level 45); tier-2/3 supports listed at level 34 remain valid; second trial gate is level 40.",
+                "source": "poe2db 1.0.0 Ricochet II: Tier 4 (item level 45); tier-2/3 supports listed at level 34 remain valid; second trial gate is level 40. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -1999,7 +1999,7 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit at level 55",
                 "status": "validated",
-                "source": "Act 1 + Act 3 rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit and Act 3 Azak Bog +30 Spirit give 60, plus +30 Spirit on body armour gives 90; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 90,
                 "required": 90
               },
@@ -2007,7 +2007,7 @@
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit at level 55",
                 "status": "validated",
-                "source": "Act 1 + Act 3 rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30 Spirit and Act 3 Azak Bog +30 Spirit give 60, plus +30 Spirit on body armour gives 90; no set II reservation is listed at this step (Herald of Ice, Herald of Ash and Shard Scavenger are on set I). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 90,
                 "required": 0
               },
@@ -2029,14 +2029,14 @@
                 "check": "support-compatibility",
                 "context": "7 skill groups with at most 4 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 55",
                 "status": "validated",
-                "source": "poe2db.tw/us/Herald_of_Ash: Tier 4, character level 10, 30 Spirit; Magnified Area II is Tier 3 (item level 33); no new skill tier is needed.",
+                "source": "poe2db 1.0.0 Herald of Ash: Tier 4, character level 10, 30 Spirit; Magnified Area II is Tier 3 (item level 33); no new skill tier is needed. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -2169,7 +2169,7 @@
               ]
             }
           ],
-          "watch": "Sorcery Ward recharges after damage stops; about 16,667 combined Armour and Evasion Rating reaches the 5,000 cap after the 50% less penalty, so stop buying armour once capped. Ceremonial Ablution waits for the fourth trial at level 75; Charged Mark needs item level 55 supports.",
+          "watch": "Sorcery Ward recharges after damage stops; about 16,667 combined Armour and Evasion Rating reaches the 5,000 cap after the 50% less penalty, so stop buying armour once capped. Ceremonial Ablution waits for the fourth trial at level 75; Charged Mark needs item level 55 supports. Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the Skills panel and drop Herald of Ash or add Spirit gear if it reserves Spirit.",
           "goals": [
             "Run the third trial for Obsessive Rituals and put Sorcery Ward on the bar.",
             "Finish Catalysis, Maiming Strike, Prolonged Assault, Fearful Paralysis, Stand and Deliver and Harness the Elements.",
@@ -2213,17 +2213,17 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit at level 74",
+                "context": "weapon set 1 / known Spirit at level 74 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "Act 1, Act 3 and Interlude rewards give 100, plus +60 gear Spirit gives 160; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90; Sorcery Ward and Freezing Mark reserve 0. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Act 1 Freythorn +30, Act 3 Azak Bog +30 and Interlude Kriar Village +40 give 100 campaign Spirit; +60 gear Spirit gives 160. Known persistent reservations: Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 = 90. Sorcery Ward's Spirit reservation is UNKNOWN, not zero and excluded from the 90; confirm it in the in-game Skills panel and drop Herald of Ash or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
                 "required": 90
               },
               {
                 "check": "reservation",
-                "context": "weapon set 2 / Spirit at level 74",
+                "context": "weapon set 2 / known Spirit at level 74 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "Act 1, Act 3 and Interlude rewards give 100, plus +60 gear Spirit gives 160; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90; Sorcery Ward and Freezing Mark reserve 0. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "100 campaign Spirit (Act 1 Freythorn 30 + Act 3 Azak Bog 30 + Interlude Kriar Village 40) plus +60 gear Spirit gives 160. No known Herald, Shard Scavenger or Eternal Rage reservation is on set II at this step; Freezing Mark and Sorcery Ward are assigned to both sets; Sorcery Ward's Spirit reservation is UNKNOWN, not zero. Confirm it in the in-game Skills panel and drop Herald of Ash or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
                 "required": 0
               },
@@ -2245,14 +2245,14 @@
                 "check": "support-compatibility",
                 "context": "8 skill groups with at most 5 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 74",
                 "status": "validated",
-                "source": "poe2db.tw/us/Charged_Mark, Fire_Mastery and Close_Combat_II: Tier 5 (item level 55); Freeze is Tier 2 (item level 16); third trial gate is level 60; Sorcery Ward is granted by Obsessive Rituals.",
+                "source": "poe2db 1.0.0 Charged Mark, Fire Mastery and Close Combat II: Tier 5 (item level 55); Freeze is Tier 2 (item level 16); third trial gate is level 60; Sorcery Ward is granted by Obsessive Rituals. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -2275,6 +2275,12 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
                 "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon sets 1 and 2 / Sorcery Ward Spirit reservation at level 74 (UNKNOWN)",
+                "status": "unknown",
+                "source": "poe2db 1.0.0 Sorcery Ward page lists no Reservation field and offline PoB profiles do not expose an explicit reservation value; a missing field is UNKNOWN, not zero. Confirm the actual value in the in-game Skills panel; if it reserves Spirit, drop Herald of Ash or add Spirit gear."
               }
             ]
           }
@@ -2289,7 +2295,7 @@
           "band": "endgame",
           "label": "Fourth trial, Ceremonial Ablution and Eternal Rage",
           "main": "Permafrost Bolts",
-          "summary": "Ceremonial Ablution at the fourth trial lets Sorcery Ward absorb physical and chaos hits as well as elemental ones. Eternal Rage reserves 100 Spirit to regenerate Rage, and Rageforged II turns that Rage into 35% more damage on Fragmentation Rounds. Primal Sundering and Acceleration finish the core endgame path.",
+          "summary": "Ceremonial Ablution at the fourth trial lets Sorcery Ward absorb physical and chaos hits as well as elemental ones. Fire Mastery on Sorcery Ward adds +1 gem level and shortens its recharge. Eternal Rage reserves 100 Spirit; with Herald of Ice and Shard Scavenger the known total is 160 Spirit, while Sorcery Ward's reservation stays UNKNOWN.",
           "gems": [
             {
               "slot": "Freeze",
@@ -2389,10 +2395,11 @@
               ]
             }
           ],
-          "watch": "Eternal Rage must be active in both weapon sets; with Herald of Ice and Shard Scavenger the build needs 160 Spirit, covered by the three campaign rewards and +60 gear Spirit. Rageforged II spends 10 Rage for 35% more damage only when Rage is available and has a 30% chance to skip the spend.",
+          "watch": "Eternal Rage must be active in both weapon sets. Known reservations are 160 Spirit on set I (Eternal Rage 100 + Herald of Ice 30 + Shard Scavenger 30) and 100 on set II; they need Act 1 Freythorn 30, Act 3 Azak Bog 30 and Interlude Kriar Village 40 plus +60 gear Spirit. Sorcery Ward's Spirit cost is UNKNOWN, not zero: confirm it in the Skills panel; if it reserves Spirit, drop Shard Scavenger or Herald of Ice or add gear Spirit. Rageforged II is an authored level-85 choice seen in sparse earlier samples at levels 71 and 82 and commonly from level 86 onward; it spends 10 Rage for 35% more damage when Rage is available (30% chance to skip the spend).",
           "goals": [
             "Run the fourth trial for Ceremonial Ablution.",
-            "Swap Deliberation for Rageforged II on Fragmentation Rounds and add Eternal Rage; drop Herald of Ash to fit 160 Spirit.",
+            "Swap Deliberation for Rageforged II on Fragmentation Rounds and add Eternal Rage; drop Herald of Ash to make room for Eternal Rage.",
+            "Confirm Sorcery Ward in the Skills panel and add Spirit gear or drop Shard Scavenger or Herald of Ice if it reserves Spirit.",
             "Take Primal Sundering and Acceleration while keeping Sorcery Ward fed with life, Evasion, Deflection and capped resistances."
           ],
           "lookFor": [
@@ -2433,19 +2440,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit at level 85",
+                "context": "weapon set 1 / known Spirit at level 85 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Known persistent reservations: Eternal Rage 100 (both weapon sets) + Herald of Ice 30 + Shard Scavenger 30 = 160. 100 campaign Spirit comes from Act 1 Freythorn +30, Act 3 Azak Bog +30 and Interlude Kriar Village +40, and +60 gear Spirit gives 160, covering only the known 160; Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the in-game Skills panel and drop Shard Scavenger or Herald of Ice or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
                 "required": 160
               },
               {
                 "check": "reservation",
-                "context": "weapon set 2 / Spirit at level 85",
+                "context": "weapon set 2 / known Spirit at level 85 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Weapon set II carries only Eternal Rage 100 (it must be active in both weapon sets); Herald of Ice and Shard Scavenger are on set I. Act 1 Freythorn 30 + Act 3 Azak Bog 30 + Interlude Kriar Village 40 plus +60 gear Spirit gives 160 available, leaving 60 for any other set II cost; Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the in-game Skills panel and drop Shard Scavenger or Herald of Ice or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
-                "required": 160
+                "required": 100
               },
               {
                 "check": "skill-dependency",
@@ -2465,14 +2472,14 @@
                 "check": "support-compatibility",
                 "context": "8 skill groups with at most 5 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 85",
                 "status": "validated",
-                "source": "poe2db.tw/us/Eternal_Rage: Tier 14, character level 58, 103 Str at gem level 14, 100 Spirit, must be active in both weapon sets; Rageforged II is Tier 5 (item level 55); fourth trial gate is level 75.",
+                "source": "poe2db 1.0.0 Eternal Rage: Tier 14, character level 58, 103 Str at gem level 14, 100 Spirit, must be active in both weapon sets; Rageforged II is Tier 5 (item level 55), an authored level-85 choice seen in sparse earlier samples at levels 71 and 82 and commonly from level 86 onward (7/9 at level 93); fourth trial gate is level 75. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -2495,6 +2502,12 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
                 "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon sets 1 and 2 / Sorcery Ward Spirit reservation at level 85 (UNKNOWN)",
+                "status": "unknown",
+                "source": "poe2db 1.0.0 Sorcery Ward page lists no Reservation field and offline PoB profiles do not expose an explicit reservation value; a missing field is UNKNOWN, not zero. Confirm the actual value in the in-game Skills panel; fallback: drop Shard Scavenger or Herald of Ice, or add Spirit gear."
               }
             ]
           }
@@ -2505,7 +2518,7 @@
           "band": "endgame",
           "label": "Level 100 min-max",
           "main": "Permafrost Bolts",
-          "summary": "Finish the tree with Efficient Loading, Escape Velocity, Emboldened Avatar and Deep Freeze for reloads, movement, freeze reliability and cold resistance shred. Push weapon quality and gem quality to 20%, keep Spirit at 160 for Eternal Rage, Herald of Ice and Shard Scavenger, and stop stacking Armour and Evasion once the ward cap is reached.",
+          "summary": "Finish the tree with Efficient Loading, Escape Velocity, Emboldened Avatar and Deep Freeze for reloads, movement, freeze reliability and cold resistance shred. Plan 160 Spirit for Eternal Rage, Herald of Ice and Shard Scavenger; Sorcery Ward's Spirit cost is UNKNOWN, so confirm it in the Skills panel and add Spirit gear or drop a reservation if needed. Stop stacking Armour and Evasion once the 5,000 ward cap is reached.",
           "gems": [
             {
               "slot": "Freeze",
@@ -2605,11 +2618,11 @@
               ]
             }
           ],
-          "watch": "The level-100 tree spends all 123 points. Deep Freeze lowers Cold Resistance only on enemies you have frozen, while Emboldened Avatar adds freeze buildup and shock chance. Keep 20% quality on Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Oil Grenade before chasing extra damage rolls.",
+          "watch": "The level-100 tree spends all 123 points. Deep Freeze lowers Cold Resistance only on enemies you have frozen, while Emboldened Avatar adds freeze buildup and shock chance. Keep 20% quality on Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Oil Grenade before chasing extra damage rolls. Sorcery Ward's Spirit reservation is UNKNOWN, not zero: confirm it in the Skills panel and add Spirit gear or drop Shard Scavenger or Herald of Ice before finalizing gear.",
           "goals": [
             "Finish Efficient Loading, Escape Velocity, Emboldened Avatar and Deep Freeze.",
             "Push Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Oil Grenade to 20% quality.",
-            "Keep combined Armour and Evasion Rating near 16,667 for the 5,000 ward cap and invest remaining gear in life, Evasion, Deflection and resistances."
+            "Keep combined Armour and Evasion Rating near 16,667 for the 5,000 ward cap, confirm Sorcery Ward's Spirit cost in the Skills panel, and invest remaining gear in life, Evasion, Deflection and resistances."
           ],
           "lookFor": [
             {
@@ -2651,19 +2664,19 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit at level 100",
+                "context": "weapon set 1 / known Spirit at level 100 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Known persistent reservations: Eternal Rage 100 (both weapon sets) + Herald of Ice 30 + Shard Scavenger 30 = 160. 100 campaign Spirit comes from Act 1 Freythorn +30, Act 3 Azak Bog +30 and Interlude Kriar Village +40, and +60 gear Spirit gives 160, covering only the known 160; Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the in-game Skills panel and drop Shard Scavenger or Herald of Ice or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
                 "required": 160
               },
               {
                 "check": "reservation",
-                "context": "weapon set 2 / Spirit at level 100",
+                "context": "weapon set 2 / known Spirit at level 100 (Sorcery Ward UNKNOWN)",
                 "status": "validated",
-                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "source": "Weapon set II carries only Eternal Rage 100 (it must be active in both weapon sets); Herald of Ice and Shard Scavenger are on set I. Act 1 Freythorn 30 + Act 3 Azak Bog 30 + Interlude Kriar Village 40 plus +60 gear Spirit gives 160 available, leaving 60 for any other set II cost; Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the in-game Skills panel and drop Shard Scavenger or Herald of Ice or add Spirit gear if it reserves Spirit. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db 1.0.0 gem pages (Herald of Ice, Herald of Ash, Shard Scavenger, Eternal Rage); missing reservation fields stay UNKNOWN, never zero.",
                 "available": 160,
-                "required": 160
+                "required": 100
               },
               {
                 "check": "skill-dependency",
@@ -2683,14 +2696,14 @@
                 "check": "support-compatibility",
                 "context": "8 skill groups with at most 5 supports each",
                 "status": "validated",
-                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "source": "poe2db 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags; each duplicate support requires a separate gem copy, and each active skill needs its own Jeweller's Orb.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 100",
                 "status": "validated",
-                "source": "No new gem names; all supports remain Tier 2-5 and item level 55 or below; 20% quality is an authored target applied with Gemcutter's Prisms.",
+                "source": "No new gem names; all supports remain Tier 2-5 and item level 55 or below; 20% quality is an authored target applied with Gemcutter's Prisms. Reference provenance: 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown; no historical external archive or ladder snapshot was inspected.",
                 "satisfied": true
               },
               {
@@ -2713,6 +2726,12 @@
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
                 "satisfied": true
+              },
+              {
+                "check": "reservation",
+                "context": "weapon sets 1 and 2 / Sorcery Ward Spirit reservation at level 100 (UNKNOWN)",
+                "status": "unknown",
+                "source": "poe2db 1.0.0 Sorcery Ward page lists no Reservation field and offline PoB profiles do not expose an explicit reservation value; a missing field is UNKNOWN, not zero. Confirm the actual value in the in-game Skills panel; fallback: drop Shard Scavenger or Herald of Ice, or add Spirit gear."
               }
             ]
           }
@@ -2746,24 +2765,25 @@
         "Freezes can be consumed once on Normal and Magic enemies, twice on Rares and three times on Uniques.",
         "Shard Scavenger reloads the crossbow and restores a grenade cooldown when Fragmentation Rounds consumes Freeze, but can only trigger once every few seconds.",
         "Keep Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Shard Scavenger on weapon set I; Freezing Mark and Eternal Rage on both sets.",
-        "Obsessive Rituals grants Sorcery Ward and 50% less Armour and Evasion Rating; the barrier takes elemental damage up to 30% of that rating, capped at 5,000."
+        "Obsessive Rituals grants Sorcery Ward and 50% less Armour and Evasion Rating; the barrier takes elemental damage up to 30% of that rating, capped at 5,000. Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the Skills panel.",
+        "Provenance: observed reference targets are 76 owner-supplied offline PoB Mercenary/Witchhunter profiles imported 2026-12-15 for patch 1.0.0 / league conquerors-of-wraeclast; profile mode, variant and source metadata are unknown. Gem, item and tree facts use pinned RePoE 1.0.0.2.4, the official 1.0.0 passive-tree export and PoB2 v0.26.0; no historical external archive or ladder snapshot was inspected."
       ]
     },
     "leveling": {
       "text": "Open with Permafrost Bolts and Fragmentation Rounds. Add Cold Attunement and Concentrated Area from tier-1 supports, Herald of Ice at level 10 with the Act 1 Spirit reward, Freezing Mark at 22 and the first trial for Pitiless Killer. At 31 add Oil Grenade for exposure; Shard Scavenger at 26 reloads the crossbow. Take Zealous Inquisition at the second trial and cap resistances.",
       "facts": [
         "Herald of Ice needs level 10 (Tier 4) and 30 Spirit; Freezing Mark needs level 22 (Tier 7) and 24 Dex/Int; Oil Grenade needs level 31 (Tier 9); Shard Scavenger needs level 26 (Tier 8) and 30 Spirit.",
-        "Fresh gems start with two support sockets; Lesser, Greater and Perfect Jeweller's Orbs add a third, fourth and fifth (drop levels 25, 45 and 65).",
-        "Tier-1 supports are available from level 4; tier-2 needs item level 16, tier-3 item level 33, tier-4 item level 45 and tier-5 item level 55.",
-        "First trial is level 22 and second is level 40; Pitiless Killer grants Culling Strike and Zealous Inquisition explodes killed enemies."
+        "Fresh gems start with two support sockets; each active skill needs its own Lesser, Greater and Perfect Jeweller's Orb to add a third, fourth and fifth socket (drop levels 25, 45 and 65), and separate support gems need duplicate copies for each skill.",
+        "Tier-1 supports come from Uncut Support Gem (Level 1), drop level 1; tier-2 needs item level 16, tier-3 item level 33, tier-4 item level 45 and tier-5 item level 55.",
+        "First trial is level 22 and second is level 40; Pitiless Killer grants Culling Strike and Zealous Inquisition gives a 10% chance for killed enemies to explode, doubled against Undead and Demons."
       ]
     },
     "maps": {
-      "text": "Maps start at level 55 with Herald of Ash and 90 Spirit reserved once the Act 1 and Act 3 rewards and gear cover it. At the third trial (level 60) take Obsessive Rituals for Sorcery Ward; its barrier uses 30% of Armour and Evasion Rating up to 5,000, and the 50% less penalty already shows on your sheet, so about 16,667 rating reaches the cap. Cap resistances and throw Oil Grenade before freezes.",
+      "text": "Maps start at level 55 with Herald of Ash and 90 Spirit reserved once the Act 1 Freythorn and Act 3 Azak Bog rewards plus body-armour Spirit cover it. At the third trial (level 60) take Obsessive Rituals for Sorcery Ward; its barrier uses 30% of Armour and Evasion Rating up to 5,000, and the 50% less penalty already shows on your sheet, so about 16,667 rating reaches the cap. Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the Skills panel. Cap resistances and throw Oil Grenade before freezes.",
       "facts": [
-        "Sorcery Ward barrier takes elemental damage equal to 30% of Armour and Evasion Rating, capped at 5,000; Obsessive Rituals imposes 50% less Armour and Evasion Rating.",
-        "Ceremonial Ablution is the fourth trial at level 75 and lets Sorcery Ward take Physical and Chaos damage.",
-        "Eternal Rage costs 100 Spirit and must be active in both weapon sets; with Herald of Ice (30) and Shard Scavenger (30) the build needs 160 Spirit.",
+        "Sorcery Ward barrier takes elemental damage equal to 30% of Armour and Evasion Rating, capped at 5,000; Obsessive Rituals imposes 50% less Armour and Evasion Rating. Sorcery Ward's Spirit reservation is UNKNOWN, not zero; confirm it in the Skills panel.",
+        "Ceremonial Ablution is the fourth trial at level 75 and lets Sorcery Ward take Physical and Chaos damage. Fire Mastery on Sorcery Ward adds +1 gem level and shortens its recharge delay.",
+        "Eternal Rage costs 100 Spirit and must be active in both weapon sets; with Herald of Ice (30) and Shard Scavenger (30) the known cost is 160 Spirit on weapon set I and 100 on set II. Act 1 Freythorn (30), Act 3 Azak Bog (30) and Interlude Kriar Village (40) give 100 campaign Spirit, and +60 gear Spirit covers the known 160; Sorcery Ward's Spirit cost is UNKNOWN, not zero, so confirm it in the Skills panel and add Spirit gear or drop Shard Scavenger or Herald of Ice if needed.",
         "At level 74 and above keep six-link Permafrost Bolts and Fragmentation Rounds with five supports each; 20% quality is a final target."
       ]
     },
@@ -2772,7 +2792,7 @@
       "facts": [
         "Unique enemy freezes can be consumed three times and Rare enemy freezes twice; the mark is consumed when it activates unless Eternal Mark is linked.",
         "Oil Grenade applies -30% Elemental Exposure (about -39% with Potent Exposure) for six seconds and slows by 40%.",
-        "Pitiless Killer provides Culling Strike; Zealous Inquisition explodes killed enemies and helps clear packs.",
+        "Pitiless Killer provides Culling Strike; Zealous Inquisition gives a 10% chance for killed enemies to explode, doubled against Undead and Demons.",
         "Herald of Ice explodes only when a frozen enemy is shattered by a non-Herald attack hit."
       ]
     }
