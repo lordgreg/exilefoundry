@@ -1035,7 +1035,7 @@
                 "check": "acquisition",
                 "context": "all level-1 gems and gear bases are available at character level 1",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 dropLevel 1 for Charged Slash, Bloodied Blade, Engage, Parry, Rapid Attacks I, Brutality I, Shortsword, Corroded Longsword, Rusted Greathelm, Chain Mail, Torn Gloves, Rawhide Boots, Linen Belt, Crimson Amulet and Iron Ring (src/generated/poe2/items.json).",
+                "source": "Pinned RePoE 1.0.0.2.4 dropLevel 1 for Charged Slash, Bloodied Blade, Engage, Parry, Rapid Attacks I, Brutality I, Shortsword, Corroded Longsword, Rusted Greathelm, Chain Mail, Torn Gloves, Rawhide Boots, Linen Belt, Crimson Amulet and Iron Ring (src/generated/poe2/items.json); support tiers are Tier 1 at drop level 1.",
                 "satisfied": true
               },
               {
@@ -1048,9 +1048,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "level-1 gems need no attributes; character has 16 Str/16 Dex/7 Int including the authored +5 Str/+5 Dex amulet and meets every equipped base",
+                "context": "level-1 gems need no attributes; character has at least 15 Str/15 Dex/11 Int from Duelist base and the +4 all Attributes amulet; every equipped base has no attribute requirement",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes (11 Str/11 Dex/7 Int) and Data/Bases sword, helmet, body, gloves, boots, belt, amulet and ring requirement tables; authored +5 Str/+5 Dex Crimson Amulet. Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes (11 Str/11 Dex/7 Int) and Data/Bases requirement tables; authored +4 to all Attributes amulet. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1113,7 +1113,7 @@
               ]
             }
           ],
-          "watch": "Herald of Ash is drop level 11 (about level 10); keep it off the bar until it drops or an Uncut Spirit Gem can cut it. Charged Slash and Bloodied Blade remain the only damage skills needed in Act 1.",
+          "watch": "Herald of Ash has drop level 11 (usable from level 11); keep it off the bar until it drops or an Uncut Spirit Gem can cut it. Charged Slash and Bloodied Blade remain the only damage skills needed in Act 1.",
           "goals": [
             "Take Armour and Evasion and both Attack Speed nodes first.",
             "Buy Magnified Area I and socket it in Charged Slash.",
@@ -1207,9 +1207,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "level-6 sword gems need 9 Str/Dex; gear bases need up to 7 Str/Dex; character has 19 Str/19 Dex/7 Int",
+                "context": "level-6 sword gems need 9 Str/Dex; character has at least 15 Str/15 Dex/11 Int from Duelist base and the +4 all Attributes amulet; gear bases need at most 9 Str/9 Dex",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement formula, TreeData/1_0 Duelist base attributes, Data/Bases requirement tables; authored +8 Str and +8 Dex amulet. Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement formula, TreeData/1_0 Duelist base attributes and Data/Bases requirement tables; authored +4 to all Attributes amulet. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1283,7 +1283,7 @@
               ]
             }
           ],
-          "watch": "Herald of Ash is legal at 14 and reserves 30 Spirit from the Act 1 Freythorn reward. Keep Rapid Attacks I and Magnified Area I: tier-4 and tier-3 supports are still above this level. Parry then Engage supplies a Frenzy Charge.",
+          "watch": "Herald of Ash is legal at 14 and reserves 30 Spirit from the Act 1 Freythorn reward. Keep Rapid Attacks I and Magnified Area I: tier-4 and tier-3 supports are still above this level. Parry then Engage builds a Frenzy Charge for Echoing Strikes later.",
           "goals": [
             "Finish Remorseless, Volatile Catalyst and Devastation in that order.",
             "Cap fire and cold resistance before buying damage on the swords.",
@@ -1364,7 +1364,7 @@
                 "check": "acquisition",
                 "context": "Herald of Ash and all level-14 gear bases are legal; higher-tier supports and mobility gems are not",
                 "status": "validated",
-                "source": "Pinned RePoE drop levels: Herald of Ash 11, Sanctuary Sword 10, Broadsword 5, Vampiric Longsword 9, Guarded Helm 11, Rogue Armour 11, Wide Belt 14, Amber Amulet 8, Thawing Charm 12, Stone Charm 8; Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33, Leap Slam 23 and Whirling Assault 42 are not yet legal.",
+                "source": "Pinned RePoE drop levels: Herald of Ash 11, Sanctuary Sword 10, Broadsword 5, Vampiric Longsword 9, Guarded Helm 11, Rogue Armour 11, Wide Belt 14, Amber Amulet 8, Thawing Charm 12, Stone Charm 8; all other gems and supports are Tier 1/drop level 1; Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33, Leap Slam 23 and Whirling Assault 42 are not yet legal.",
                 "satisfied": true
               },
               {
@@ -1377,9 +1377,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Dex/Str 17 sword gems, Str 28 Herald of Ash; character has 41 Str/31 Dex/17 Int and meets all gear bases",
+                "context": "Dex/Str 17 sword gems and Str 28 Herald of Ash; character has at least 57 Str/45 Dex/17 Int from Duelist base, non-weapon gear and Attribute nodes (2 Str, 2 Dex, 2 Int) and meets all gear bases",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes, Data/Bases requirement tables, gem requirement scaling; authored +10 Str/+10 Dex Amber Amulet, +10 Str two-hand sword and six Attribute nodes (2 Str, 2 Dex, 2 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 TreeData/1_0 Duelist base attributes, Data/Bases requirement tables and gem requirement scaling; authored +12 Str/+12 Dex Amber Amulet, +12 Str gloves, +12 Str/+12 Dex rings and six Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1454,9 +1454,9 @@
               ]
             }
           ],
-          "watch": "A Lesser Jeweller's Orb (drop level 25) opens the third support socket for Charged Slash. Keep Rapid Attacks I and Magnified Area I: Rapid Attacks II (drop level 45) and Magnified Area II (drop level 33) are not legal yet.",
+          "watch": "A Lesser Jeweller's Orb (drop level 25) opens the third support socket for Charged Slash. Keep Rapid Attacks I and Magnified Area I: Rapid Attacks II, Heavy Swing and the Greater Jeweller's Orb (drop level 45) are not legal yet. Leave the Lessons in War warband skill choice unspent; no pinned 1.0 warband choice list is available.",
           "goals": [
-            "Run the first trial at level 22 and take Lessons in War.",
+            "Run the first trial at level 22 and take Lessons in War; leave the warband selection unspent until verified in game.",
             "Take Heavy Weaponry, then Coated Arms.",
             "Socket Elemental Armament I on Charged Slash once the Lesser Jeweller's Orb is available."
           ],
@@ -1499,16 +1499,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Ash",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit +12 Spirit; total 42 available.",
-                "available": 42,
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit IncreasedSpirit2 +37 Spirit (level 25, ilvl 30); total at least 67 available; base implicits are not counted.",
+                "available": 67,
                 "required": 30
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Ash",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit +12 Spirit; total 42 available.",
-                "available": 42,
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; Act 1 Freythorn +30 Spirit; authored Stellar Amulet explicit IncreasedSpirit2 +37 Spirit (level 25, ilvl 30); total at least 67 available; base implicits are not counted.",
+                "available": 67,
                 "required": 30
               },
               {
@@ -1534,9 +1534,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "all level-26 gems, supports and gear bases are available; higher-tier supports are not yet legal",
+                "context": "all level-26 gems, supports (up to Tier 1) and gear bases are available; higher-tier supports are not yet legal",
                 "status": "validated",
-                "source": "Pinned RePoE drop/required levels: Lesser Jeweller's Orb 25, Charred Shortsword 22, Scimitar 16, Ritual Sword 23, Cowled Helm 26, Cloaked Mail 26, Plate Belt 24, Stellar Amulet 24, Thawing Charm 12, Stone Charm 8; Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33 and Trinity/Berserk 59 are not yet legal.",
+                "source": "Pinned RePoE drop/required levels: Lesser Jeweller's Orb 25, Charred Shortsword 22, Scimitar 16, Ritual Sword 23, Cowled Helm 26, Cloaked Mail 26, Plate Belt 24, Stellar Amulet 24, Thawing Charm 12, Stone Charm 8; all gems and supports used are drop/Tier 1 except Lesser Jeweller's Orb (drop 25); Rapid Attacks II and Heavy Swing Tier 4 drop 45, Magnified Area II Tier 3 drop 33, Greater Jeweller's Orb drop 45, and Trinity/Berserk drop 59 are not yet legal.",
                 "satisfied": true
               },
               {
@@ -1549,9 +1549,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "sword gems need 28 Str/Dex and Herald of Ash needs 48 Str; character has 58 Str/43 Dex/22 Int and meets gear bases",
+                "context": "sword gems need 28 Str/Dex and Herald of Ash needs 48 Str; character has at least 111 Str/63 Dex/22 Int from Duelist base, non-weapon gear and Attribute nodes (4 Str, 4 Dex, 3 Int) and meets all gear bases",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +12 Str/+12 Dex Stellar Amulet, +15 Str two-hand sword and 11 Attribute nodes (4 Str, 4 Dex, 3 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+16 Str helmet/gloves/belt/rings, +16 Str/+16 Dex Stellar Amulet) and 11 Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1568,7 +1568,7 @@
           "id": "campaign-trinity",
           "level": 44,
           "label": "Catalysis, Overwhelm and Manifold Master",
-          "summary": "Act 3 and 4 finish the template: Colossal Weapon and Overwhelm on the two-hand side, Blazing Arms for fire and attack damage, and Catalysis for 20% increased elemental damage with attacks. At the level-40 trial take Manifold Master for an extra weapon set, free weapon masteries and six converted weapon-set points.",
+          "summary": "Act 3 finishes the template: Colossal Weapon and Overwhelm on the two-hand side, Blazing Arms for fire and attack damage, and Catalysis for 20% increased elemental damage with attacks. At the level-40 trial take Manifold Master for an extra weapon set, free weapon masteries and six converted weapon-set points.",
           "main": "Charged Slash",
           "gems": [
             {
@@ -1578,10 +1578,9 @@
               ],
               "gems": [
                 "Charged Slash",
-                "Rapid Attacks II",
+                "Rapid Attacks I",
                 "Magnified Area II",
-                "Elemental Armament II",
-                "Fire Attunement"
+                "Elemental Armament II"
               ]
             },
             {
@@ -1591,7 +1590,6 @@
               ],
               "gems": [
                 "Bloodied Blade",
-                "Heavy Swing",
                 "Brutality II"
               ]
             },
@@ -1629,11 +1627,11 @@
               ]
             }
           ],
-          "watch": "Heavy Swing and Rapid Attacks II are tier-4 supports (drop level 45) and the fourth support needs a Greater Jeweller's Orb (drop level 45); until both are owned keep the three-support Charged Slash link and Brutality I on Bloodied Blade. Trinity and Berserk are drop level 59 and stay off the bar until level 58 and the level-70 checkpoint.",
+          "watch": "Clear uses Rapid Attacks I, Magnified Area II (Tier 3, drop 33) and Elemental Armament II (Tier 2, drop 16), so it has three supports and needs a Lesser Jeweller's Orb (drop 25). Rapid Attacks II and Heavy Swing are Tier 4 (drop 45) and the Greater Jeweller's Orb is also drop 45, so both wait for the Lv 56 checkpoint. Manifold Master's six converted points are the Two Handed Damage cluster nodes 14997, 47856, 32561, 51825, 9164 and 25513 for weapon set II; its two free weapon masteries are left unspent. Trinity and Berserk have drop level 59 and stay off the bar until level 59 and the level-70 checkpoint.",
           "goals": [
             "Run the second trial at level 40 and take Manifold Master.",
             "Take Colossal Weapon, Overwhelm, Blazing Arms and Catalysis.",
-            "Assign the free weapon masteries to the dual-sword and two-hand-sword sets, and raise Dexterity for the level 44 sword bases."
+            "Leave the free weapon masteries unspent until the in-game choices are verified; keep Dexterity high enough for the level-44 sword bases."
           ],
           "lookFor": [
             {
@@ -1664,7 +1662,7 @@
           "band": "leveling",
           "trigger": {
             "from": 26,
-            "skill": "Fire Attunement"
+            "skill": "Elemental Armament II"
           },
           "act": 3,
           "gameplay": {
@@ -1674,16 +1672,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Ash",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored Solar Amulet explicit +15 Spirit; Herald Reservation node 22188 is not allocated yet; total 75 available.",
-                "available": 75,
+                "source": "Pinned PoB2 v0.26.0 HeraldOfAshPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored explicit gear Spirit 92 (Scale Mail +46, Solar Amulet +46; IncreasedSpirit4 level 46); total at least 152 available; Herald Reservation node 22188 is not allocated yet; base implicits are not counted.",
+                "available": 152,
                 "required": 30
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Ash",
                 "status": "validated",
-                "source": "Same ledger as set 1: Herald of Ash 30 Spirit, 75 explicit/quest Spirit available, Herald Reservation node not yet allocated.",
-                "available": 75,
+                "source": "Same ledger as set 1: Herald of Ash 30 Spirit, at least 152 explicit/quest Spirit available, Herald Reservation node not yet allocated; base implicits are not counted.",
+                "available": 152,
                 "required": 30
               },
               {
@@ -1702,31 +1700,31 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Charged Slash + Rapid Attacks II + Magnified Area II + Elemental Armament II + Fire Attunement; Bloodied Blade + Heavy Swing + Brutality II; Engage + Magnified Area I + Fire Penetration II",
+                "context": "Charged Slash + Rapid Attacks I + Magnified Area II + Elemental Armament II; Bloodied Blade + Brutality II; Engage + Magnified Area I + Fire Penetration II",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 support requireSkillTypes and RePoE gem tags; duplicate supports across groups need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "level-44 gems, supports, Greater Jeweller's Orb and gear bases are available; Trinity/Berserk drop level 59 is not yet legal",
+                "context": "level-44 gems, supports up to Tier 3, Lesser Jeweller's Orb and gear bases are legal; Tier 4 supports, Greater Jeweller's Orb and Trinity/Berserk are not",
                 "status": "validated",
-                "source": "Pinned RePoE/PoB2: Rapid Attacks II and Heavy Swing are Tier 4 supports (Uncut Support Gem Level 4 drop level 45), Magnified Area II Tier 3 drop 33, Elemental Armament II Tier 2 drop 16, Brutality II Tier 2 drop 16, Greater Jeweller's Orb drop 45; bases Slaughter Blade req33, Treasured Blade req37, Saw Blade req37, Shielded Helm req33, Scale Mail req37, Doubled Gauntlets req33, Stacked Sabatons req33, Mail Belt req40, Solar Amulet req30; all legal at 44.",
+                "source": "Pinned RePoE/PoB2: Magnified Area II is Tier 3 drop 33; Elemental Armament II and Brutality II are Tier 2 drop 16; Rapid Attacks I and Fire Penetration II are drop 1; Lesser Jeweller's Orb drop 25; bases Slaughter Blade req33, Treasured Blade req37, Saw Blade req37, Shielded Helm req33, Scale Mail req37, Doubled Gauntlets req33, Stacked Sabatons req33, Mail Belt req40, Solar Amulet req30; all legal at 44. Rapid Attacks II and Heavy Swing Tier 4 drop 45, Greater Jeweller's Orb drop 45, and Trinity/Berserk drop 59 are not yet legal.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Charged Slash uses four supports and requires the Greater Jeweller's Orb (drop level 45); Bloodied Blade and Engage use two supports each",
+                "context": "Charged Slash uses three supports and requires the Lesser Jeweller's Orb (drop level 25); Bloodied Blade uses one support; Engage uses two supports",
                 "status": "inferred",
-                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65.",
-                "available": 4,
-                "required": 4
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. At level 44 the Greater Jeweller's Orb (drop 45) is not legal yet, so the fourth support socket is unavailable.",
+                "available": 3,
+                "required": 3
               },
               {
                 "check": "equipment-requirement",
-                "context": "sword gems need 41 Str/Dex, Herald of Ash 74 Str; character has 86 Str/66 Dex/52 Int and meets all gear bases",
+                "context": "sword gems need 41 Str/Dex and Herald of Ash 74 Str; character has at least 123 Str/99 Dex/52 Int from Duelist base, non-weapon gear and Attribute nodes (8 Str, 8 Dex, 9 Int) and meets all gear bases",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +15 Str/+15 Dex Solar Amulet, +20 Str two-hand sword and 25 Attribute nodes (8 Str, 8 Dex, 9 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+24 Str/+24 Dex amulet, +24 Str gloves, +24 Str/+24 Dex rings) and 25 Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1734,6 +1732,13 @@
                 "context": "no respec; the level-44 checkpoint extends the level-26 tree and adds Manifold Master plus the Passive Points ascendancy node at the level-40 trial gate",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points: nodes 14997, 47856, 32561, 51825, 9164 and 25513 (Two Handed Damage / Overwhelm cluster for set II) are designated weapon-set nodes. The 55-entry checkpoint (54 tree passives plus the class-start placeholder) leaves 48 normal tree passives against a post-conversion normal budget of 49; the Passive Points ascendancy node 34463 adds one more normal point and is left unspent.",
+                "status": "validated",
+                "source": "Pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\" and node 34463 \"Grants 1 Passive Skill Point\" (src/generated/poe2/tree-geometry.json); scripts/builds-poe2/verify.mjs point budget and ordered tree checks.",
                 "satisfied": true
               }
             ]
@@ -1747,7 +1752,7 @@
           "id": "maps-cyclone",
           "level": 56,
           "label": "Cyclone and the two-hand sword set",
-          "summary": "Cyclone (drop level 23) replaces Charged Slash on the dual-sword set and Worldcutter (drop level 42) takes the two-hand sword set. Versatile Arms, Greatsword and Press the Advantage finish the weapon-set side. Herald of Blood is legal here; Trinity and Berserk are drop level 59 and wait for the next checkpoint.",
+          "summary": "Cyclone (drop level 23) replaces Charged Slash on the dual-sword set and Worldcutter (drop level 42) takes the two-hand sword set. Versatile Arms, Greatsword and Press the Advantage finish the weapon-set side. Herald of Blood is legal here; Trinity and Berserk have drop level 59 and wait for the level-70 checkpoint.",
           "switchWhen": "Aim for the Lv 56 maps checkpoint. If Cyclone is not socketed yet, keep Charged Slash with the same supports and swap when it is ready.",
           "main": "Cyclone",
           "gems": [
@@ -1828,11 +1833,11 @@
               ]
             }
           ],
-          "watch": "Equip a two-hand sword on set II for Worldcutter and keep two one-hand swords on set I for Cyclone. Trinity and Berserk are drop level 59, so Herald of Blood (30 Spirit) is the only reservation here. Keep fire, lightning and cold damage on rings, gloves and weapons for later Trinity; duplicate supports need separate gem copies.",
+          "watch": "Equip a two-hand sword on set II for Worldcutter and keep two one-hand swords on set I for Cyclone. Trinity and Berserk have drop level 59 (usable from level 59), so Herald of Blood (30 Spirit) is the only reservation here. Keep fire, cold and lightning damage on rings, gloves and weapons for later Trinity; duplicate supports need separate gem copies.",
           "goals": [
             "Move Cyclone to weapon set I and Worldcutter to weapon set II.",
             "Buy a two-hand sword with physical damage for Worldcutter.",
-            "Keep Herald of Blood reserved and wait for level 58 to add Trinity and Berserk."
+            "Keep Herald of Blood reserved and wait for level 59 and the level-70 checkpoint to add Trinity and Berserk."
           ],
           "lookFor": [
             {
@@ -1873,16 +1878,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Blood",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 HeraldOfBloodPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored Solar Amulet explicit +20 Spirit; total 80 available; Trinity and Berserk drop level 59 are not listed.",
-                "available": 80,
+                "source": "Pinned PoB2 v0.26.0 HeraldOfBloodPlayer 30 Spirit; quest Spirit 60 (Act 1 +30, Act 3 Azak Bog +30); authored explicit gear Spirit 103 (Lamellar Mail +53, Solar Amulet +50); total at least 163 available; Trinity and Berserk drop level 59 are not listed; base implicits are not counted.",
+                "available": 163,
                 "required": 30
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Blood",
                 "status": "validated",
-                "source": "Same ledger as set 1: Herald of Blood 30 Spirit, 80 explicit/quest Spirit available, no Trinity or Berserk yet.",
-                "available": 80,
+                "source": "Same ledger as set 1: Herald of Blood 30 Spirit, at least 163 explicit/quest Spirit available, no Trinity or Berserk yet; base implicits are not counted.",
+                "available": 163,
                 "required": 30
               },
               {
@@ -1908,24 +1913,24 @@
               },
               {
                 "check": "acquisition",
-                "context": "Cyclone, Worldcutter, Herald of Blood, all supports and gear bases are legal at level 56; Trinity and Berserk are not",
+                "context": "Cyclone, Worldcutter, Herald of Blood, all supports up to Tier 4, Greater Jeweller's Orb and gear bases are legal at level 56; Trinity and Berserk drop level 59 are not",
                 "status": "validated",
-                "source": "Pinned RePoE drop levels: Cyclone 23, Worldcutter 42, Herald of Blood 11, Bloodied Blade 1, Engage 1, Parry 1, Rapid Attacks II 45, Heavy Swing 45, Magnified Area II 33, Elemental Armament II 16, Greater Jeweller's Orb 45; bases Runic Shortsword req48, Kopis req51, Twilight Longsword req54, Decorated Helm req54, Lamellar Mail req54, Captain Gauntlets req51, Goldwork Sabatons req51, Utility Belt req55; Trinity and Berserk drop 59 are not yet legal.",
+                "source": "Pinned RePoE/PoB2 drop levels: Cyclone 23, Worldcutter 42, Herald of Blood 11, Bloodied Blade 1, Engage 1, Parry 1, Rapid Attacks II Tier 4 drop 45, Heavy Swing Tier 4 drop 45, Magnified Area II Tier 3 drop 33, Elemental Armament II Tier 2 drop 16, Fire Penetration II drop 1, Greater Jeweller's Orb drop 45; bases Runic Shortsword req48, Kopis req51, Twilight Longsword req54, Decorated Helm req54, Lamellar Mail req54, Captain Gauntlets req51, Goldwork Sabatons req51, Utility Belt req55; Trinity and Berserk drop 59 are not yet legal.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "Cyclone uses four supports (Greater Jeweller's Orb, drop level 45); Worldcutter and single-target links use two or three supports",
                 "status": "inferred",
-                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. At level 56 the Greater orb (drop 45) is legal and the Perfect orb (drop 65) is not yet legal.",
                 "available": 4,
                 "required": 4
               },
               {
                 "check": "equipment-requirement",
-                "context": "sword gems and Herald of Blood need 51 Str/Dex; character has 112 Str/97 Dex/57 Int and meets every gear base",
+                "context": "sword gems and Herald of Blood need 51 Str/Dex; character has at least 150 Str/133 Dex/75 Int from Duelist base, non-weapon gear and Attribute nodes (8 Str, 10 Dex, 10 Int) and meets every gear base",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +18 Str/+18 Dex Solar Amulet, +25 Str two-hand sword, +18 Str/Dex helmet and 28 Attribute nodes (8 Str, 10 Dex, 10 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+27 Str/+27 Dex amulet, +27 Str gloves, +27 Str/+27 Dex rings, +18 all Attributes amulet) and 28 Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -1933,6 +1938,13 @@
                 "context": "no respec; the connected level-56 checkpoint extends the level-44 tree and keeps the four-point ascendancy allocation",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and ascension checks.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points: nodes 14997, 47856, 32561, 51825, 9164 and 25513 (Two Handed Damage / Overwhelm cluster for set II) are designated weapon-set nodes. The 71-entry checkpoint (70 tree passives plus the class-start placeholder) leaves 64 normal tree passives against a post-conversion normal budget of 65; the Passive Points ascendancy node 34463 adds one more normal point and is left unspent.",
+                "status": "validated",
+                "source": "Pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\" and node 34463 \"Grants 1 Passive Skill Point\" (src/generated/poe2/tree-geometry.json); scripts/builds-poe2/verify.mjs point budget and ordered tree checks.",
                 "satisfied": true
               }
             ]
@@ -1942,7 +1954,7 @@
           "id": "maps-herald",
           "level": 70,
           "label": "Trinity, Herald of Blood and the third trial",
-          "summary": "The third trial at level 60 adds Weapon Mastery: Conviction and Consideration: physical hits are lucky, final strikes repeat, and Consideration adds 15% block and 10% increased Spirit. Trinity (drop level 59) and Berserk are legal from level 58; reserve Herald of Blood, Trinity and Berserk within the 165 Spirit budget and keep three elements on the clearing set.",
+          "summary": "The third trial at level 60 adds Weapon Mastery: Conviction and Consideration: physical hits are lucky, final strikes repeat, and Consideration adds 15% block and 10% increased Spirit. Trinity and Berserk have drop level 59 and are usable from level 59; reserve Herald of Blood, Trinity and Berserk within the 226 Spirit budget and keep three elements on the clearing set.",
           "main": "Cyclone",
           "gems": [
             {
@@ -2044,11 +2056,11 @@
               ]
             }
           ],
-          "watch": "At level 70 you have 165 Spirit (100 quest, 50 explicit gear, 10% increased from Consideration) against 158 reserved: Herald of Blood 28 (30 with the 6% Herald reservation efficiency node), Trinity 100 and Berserk 30. Drop Berserk first if Spirit is short. Keep fire, cold and lightning damage on Cyclone before relying on Trinity.",
+          "watch": "At level 70 you have 226 Spirit (100 quest, 106 explicit gear, 10% increased from Consideration) against 158 reserved: Herald of Blood 28 (30 with the 6% Herald reservation efficiency node), Trinity 100 and Berserk 30. Drop Berserk first if Spirit is short. Keep fire, cold and lightning damage on Cyclone before relying on Trinity.",
           "goals": [
             "Run the third trial at level 60 for Conviction and Consideration.",
             "Take Exposed to the Inferno, Doomsayer and Agonising Calamity.",
-            "Add a cold-damage roll on a ring so Cyclone deals fire, cold and lightning for Trinity."
+            "Add fire, cold and lightning damage on gear so Cyclone can build Trinity resonance."
           ],
           "lookFor": [
             {
@@ -2097,16 +2109,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Quest Spirit 100 (Act 1 +30, Act 3 +30, Interlude Kriar Village +40; quest-rewards.yaml) + explicit gear Spirit 50 (Solar Amulet +25, Heroic Armour +25) = 150; 10% increased Spirit from Consideration node 18262 = 165. Herald of Blood 30 Spirit with 6% increased Reservation Efficiency of Herald Skills (tree node 22188) rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
-                "available": 165,
+                "source": "Quest Spirit 100 (Act 1 +30, Act 3 +30, Interlude Kriar Village +40; quest-rewards.yaml) + authored explicit gear Spirit 106 (Heroic Armour +56, Solar Amulet +50) = 206; 10% increased Spirit from Consideration node 18262 floors to 226. Herald of Blood 30 Spirit with 6% increased Reservation Efficiency of Herald Skills (tree node 22188) rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values); base implicits are not counted.",
+                "available": 226,
                 "required": 158
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 165 available against 158 required.",
-                "available": 165,
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; at least 226 available against 158 required; base implicits are not counted.",
+                "available": 226,
                 "required": 158
               },
               {
@@ -2132,24 +2144,24 @@
               },
               {
                 "check": "acquisition",
-                "context": "Trinity, Berserk, Close Combat I, Fire Penetration II and all level-70 gear bases are legal",
+                "context": "Trinity, Berserk, Close Combat I, Fire Penetration II, Perfect Jeweller's Orb and all level-70 gear bases are legal",
                 "status": "validated",
-                "source": "Pinned RePoE/PoB2: Trinity and Berserk drop 59; Close Combat I Tier 3 support drop 33; Fire Penetration II drop 1; gear bases Gothic Sword req61, Dark Blade req63, Hungering Longsword req67, Gallant Helm req61, Heroic Armour req61, Ornate Gauntlets req61, Bold Sabatons req61, Utility Belt req55, Solar Amulet req30; Silver Charm drop 10.",
+                "source": "Pinned RePoE/PoB2: Trinity and Berserk drop 59; Close Combat I Tier 3 drop 33; Fire Penetration II drop 1; Perfect Jeweller's Orb drop 65; gear bases Gothic Sword req61, Dark Blade req63, Hungering Longsword req67, Gallant Helm req61, Heroic Armour req61, Ornate Gauntlets req61, Bold Sabatons req61, Utility Belt req55, Solar Amulet req30; Silver Charm drop 10.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "Cyclone uses four supports (Greater Jeweller's Orb drop 45); single target and Worldcutter use three supports (Lesser Jeweller's Orb drop 25); all links fit the five-support maximum",
                 "status": "inferred",
-                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The Perfect orb is legal at this level; the authored links use four supports or fewer.",
                 "available": 5,
                 "required": 4
               },
               {
                 "check": "equipment-requirement",
-                "context": "Berserk needs 116 Str at gem level 16; sword/Trinity gems need up to 64 Str/Dex/Int; character has 135 Str/125 Dex/92 Int and meets every gear base",
+                "context": "Berserk needs 116 Str at gem level 16; sword/Trinity gems need up to 64 Str/Dex/Int; character has at least 180 Str/167 Dex/112 Int from Duelist base, non-weapon gear and Attribute nodes (10 Str, 14 Dex, 17 Int) and meets every gear base",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +22 Str/+22 Dex Solar Amulet, +30 Str two-hand sword, +22 Str/Dex helmet and 41 Attribute nodes (10 Str, 14 Dex, 17 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+33 Str/+33 Dex amulet, +33 Str gloves, +33 Str/+33 Dex rings, +20 all Attributes amulet) and 41 Attribute nodes; the helmet carries only life, local Armour/Evasion and resistances. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -2157,6 +2169,13 @@
                 "context": "no respec; the level-70 checkpoint extends the level-56 tree and adds Conviction and Consideration within the six-point level-60 trial gate",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points: nodes 14997, 47856, 32561, 51825, 9164 and 25513 (Two Handed Damage / Overwhelm cluster for set II) are designated weapon-set nodes. The 93-entry checkpoint (92 tree passives plus the class-start placeholder) leaves 86 normal tree passives against a post-conversion normal budget of 87; the Passive Points ascendancy node 34463 adds one more normal point and is left unspent.",
+                "status": "validated",
+                "source": "Pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\" and node 34463 \"Grants 1 Passive Skill Point\" (src/generated/poe2/tree-geometry.json); scripts/builds-poe2/verify.mjs point budget and ordered tree checks.",
                 "satisfied": true
               }
             ]
@@ -2282,7 +2301,7 @@
               ]
             }
           ],
-          "watch": "Echoing Strikes needs at least one Frenzy Charge: Parry with the sword, swap to the two-hand sword and Engage the Parried target, then use Echoing Strikes before Worldcutter. Ruin's splash still improves nearby coverage. If Echoing Strikes does not fit, use Elemental Confluence on Cyclone.",
+          "watch": "Echoing Strikes needs at least one Frenzy Charge: Parry with the sword, swap to the two-hand sword and Engage the Parried target, then use Echoing Strikes before Worldcutter. Ruin's splash still improves nearby coverage. If Echoing Strikes does not fit, leave it unslotted and keep the four-support Cyclone link.",
           "goals": [
             "Run the fourth trial at level 75 for Ruin and Pinpoint.",
             "Take Unbending, Feel no Pain and Battle-hardened.",
@@ -2328,16 +2347,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Quest Spirit 100 + explicit gear Spirit 55 (Solar Amulet +30, Dastard Armour +25) = 155; 10% increased Spirit from Consideration node 18262 floors to 170. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
-                "available": 170,
+                "source": "Quest Spirit 100 + authored explicit gear Spirit 111 (Dastard Armour +61, Solar Amulet +50) = 211; 10% increased Spirit from Consideration node 18262 floors to 232. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values); base implicits are not counted.",
+                "available": 232,
                 "required": 158
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 170 available against 158 required.",
-                "available": 170,
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; at least 232 available against 158 required; base implicits are not counted.",
+                "available": 232,
                 "required": 158
               },
               {
@@ -2363,24 +2382,24 @@
               },
               {
                 "check": "acquisition",
-                "context": "Echoing Strikes and all level-86 gear bases are legal",
+                "context": "Echoing Strikes, Perfect Jeweller's Orb and all level-86 gear bases are legal",
                 "status": "validated",
-                "source": "Pinned RePoE/PoB2: Echoing Strikes drop 32; bases Sabre req71, Kalguuran Shortsword req73, Tyrant Blade req78, Dastard Armour req65, Cryptic Helm req70, Steelmail Gauntlets req65, Noble Sabatons req70, Fine Belt req62, Solar Amulet req30; Silver Charm drop 10.",
+                "source": "Pinned RePoE/PoB2: Echoing Strikes drop 32; Perfect Jeweller's Orb drop 65; bases Sabre req71, Kalguuran Shortsword req73, Tyrant Blade req78, Dastard Armour req65, Cryptic Helm req70, Steelmail Gauntlets req65, Noble Sabatons req70, Fine Belt req62, Solar Amulet req30; Silver Charm drop 10.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "Cyclone uses four supports, single target and Worldcutter use three; all links fit available sockets",
                 "status": "inferred",
-                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The Perfect orb is legal at this level; the authored links use four supports or fewer.",
                 "available": 5,
                 "required": 4
               },
               {
                 "check": "equipment-requirement",
-                "context": "Berserk needs 147 Str at gem level 19; sword/Trinity gems need 80; character has 152 Str/167 Dex/102 Int and meets every gear base",
+                "context": "Berserk needs 147 Str at gem level 19; sword/Trinity gems need 80 Str/Dex/Int; character has at least 189 Str/181 Dex/126 Int from Duelist base, non-weapon gear and Attribute nodes (11 Str, 16 Dex, 19 Int) and meets every gear base",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +25 Str/+25 Dex Solar Amulet, +35 Str two-hand sword, +26 Str/Dex helmet, +25 Dex main sword and 46 Attribute nodes (11 Str, 16 Dex, 19 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+33 Str/+33 Dex/+24 all Attributes amulet, +33 Str gloves, +33 Str/+33 Dex rings) and 46 Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -2388,6 +2407,13 @@
                 "context": "no respec; the level-86 checkpoint extends the level-70 tree and adds Ruin and Pinpoint within the eight-point level-75 trial gate",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget, ascendancy connectivity and trial gates.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points: nodes 14997, 47856, 32561, 51825, 9164 and 25513 (Two Handed Damage / Overwhelm cluster for set II) are designated weapon-set nodes. The 109-entry checkpoint (108 tree passives plus the class-start placeholder) leaves 102 normal tree passives against a post-conversion normal budget of 103; the Passive Points ascendancy node 34463 adds one more normal point and is left unspent.",
+                "status": "validated",
+                "source": "Pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\" and node 34463 \"Grants 1 Passive Skill Point\" (src/generated/poe2/tree-geometry.json); scripts/builds-poe2/verify.mjs point budget and ordered tree checks.",
                 "satisfied": true
               }
             ]
@@ -2556,16 +2582,16 @@
                 "check": "reservation",
                 "context": "weapon set 1 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Quest Spirit 100 + explicit gear Spirit 65 (Solar Amulet +35, Thane Mail +30) = 165; 10% increased Spirit from Consideration node 18262 floors to 181. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values).",
-                "available": 181,
+                "source": "Quest Spirit 100 + authored explicit gear Spirit 111 (Thane Mail +61, Solar Amulet +50) = 211; 10% increased Spirit from Consideration node 18262 floors to 232. Herald of Blood 30/1.06 rounds to 28; Trinity 100; Berserk 30; required 158 (pinned PoB2 v0.26.0 spiritReservationFlat values); base implicits are not counted.",
+                "available": 232,
                 "required": 158
               },
               {
                 "check": "reservation",
                 "context": "weapon set 2 / Spirit: Herald of Blood + Trinity + Berserk",
                 "status": "validated",
-                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; 181 available against 158 required.",
-                "available": 181,
+                "source": "Same ledger as set 1: all three persistent skills are assigned to weapon sets 1 and 2; at least 232 available against 158 required; base implicits are not counted.",
+                "available": 232,
                 "required": 158
               },
               {
@@ -2591,24 +2617,24 @@
               },
               {
                 "check": "acquisition",
-                "context": "all level-100 gems, supports and level-90 item bases are legal",
+                "context": "all level-100 gems, supports, Perfect Jeweller's Orb and level-90 item bases are legal",
                 "status": "validated",
-                "source": "Pinned RePoE/PoB2: Elemental Penetration dropLevel 1; bases Imperial Sword req78, Molten Shortsword req79, Primordial Blade req90, Gladiatorial Helm req80, Thane Mail req80, Blacksteel Gauntlets req80, Blacksteel Sabatons req80, Fine Belt req62, Solar Amulet req30; item levels 90 meet all base requirements.",
+                "source": "Pinned RePoE/PoB2: Elemental Penetration dropLevel 1; Perfect Jeweller's Orb drop 65; bases Imperial Sword req78, Molten Shortsword req79, Primordial Blade req90, Gladiatorial Helm req80, Thane Mail req80, Blacksteel Gauntlets req80, Blacksteel Sabatons req80, Fine Belt req62, Solar Amulet req30; item levels 90 meet all base requirements.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "Cyclone uses four supports, single target and Worldcutter use three; all links fit available sockets",
                 "status": "inferred",
-                "source": "PoE2 1.0 gem socket rule; pinned items.json Jeweller's Orb drop levels 25/45/65.",
+                "source": "PoE2 1.0 gem socket rule; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The Perfect orb is legal at this level; the authored links use four supports or fewer.",
                 "available": 5,
                 "required": 4
               },
               {
                 "check": "equipment-requirement",
-                "context": "Berserk needs 157 Str at gem level 20; sword/Trinity gems need 86 Str/Dex/Int; character has 169 Str/184 Dex/112 Int and meets every level-90 gear base",
+                "context": "Berserk needs 157 Str at gem level 20; sword/Trinity gems need 86 Str/Dex/Int; character has at least 194 Str/186 Dex/136 Int from Duelist base, non-weapon gear and Attribute nodes (12 Str, 17 Dex, 21 Int) and meets every level-90 gear base",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes and Data/Bases requirements; authored +28 Str/+28 Dex Solar Amulet, +40 Str two-hand sword, +30 Str/Dex helmet, +30 Dex main sword and 50 Attribute nodes (12 Str, 17 Dex, 21 Int). Base implicits are not counted.",
+                "source": "Pinned PoB2 v0.26.0 gem requirement scaling, Duelist base attributes, Data/Bases requirements and ModItem affix levels/weights; authored legal rare mods (+33 Str/+33 Dex/+24 all Attributes amulet, +33 Str gloves, +33 Str/+33 Dex rings) and 50 Attribute nodes. Base implicits are not counted.",
                 "satisfied": true
               },
               {
@@ -2616,6 +2642,13 @@
                 "context": "no respec; the level-100 checkpoint extends the level-86 tree and keeps the eight-point ascendancy allocation",
                 "status": "validated",
                 "source": "scripts/builds-poe2/verify.mjs ordered tree delta, point budget and ascendancy checks.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Manifold Master converts six normal points to weapon-set points: nodes 14997, 47856, 32561, 51825, 9164 and 25513 (Two Handed Damage / Overwhelm cluster for set II) are designated weapon-set nodes. The 123-entry checkpoint (122 tree passives plus the class-start placeholder) leaves 116 normal tree passives against a post-conversion normal budget of 117; the Passive Points ascendancy node 34463 adds one more normal point and is left unspent.",
+                "status": "validated",
+                "source": "Pinned tree node 50042 \"6 Passive Skill Points become Weapon Set Skill Points\" and node 34463 \"Grants 1 Passive Skill Point\" (src/generated/poe2/tree-geometry.json); scripts/builds-poe2/verify.mjs point budget and ordered tree checks.",
                 "satisfied": true
               }
             ]
@@ -2654,28 +2687,31 @@
     "summary": {
       "text": "Start with Charged Slash and Bloodied Blade on dual one-hand swords, then move to Cyclone when it drops. Weapon set II holds a two-hand sword for Engage and later Worldcutter. Herald of Blood, Trinity and Berserk arrive in maps; Manifold Master adds a weapon set, free weapon masteries and six converted weapon-set points.",
       "facts": [
-        "Charged Slash, Bloodied Blade and Engage are level-1 sword gems; Cyclone drops from level 23 and Worldcutter from level 42.",
-        "Parry then Engage grants a Frenzy Charge; Echoing Strikes spends Frenzy Charges to echo the next Strike."
+        "Charged Slash, Bloodied Blade and Engage are level-1 sword gems; Cyclone has drop level 23 and Worldcutter drop level 42.",
+        "Parry then Engage grants a Frenzy Charge; Echoing Strikes spends Frenzy Charges to echo the next Strike.",
+        "Manifold Master converts the six Two Handed Damage cluster nodes into weapon-set points for set II; its two free weapon masteries are left unspent.",
+        "Lessons in War's warband selection is left unspent: no pinned 1.0 warband choice list is available."
       ]
     },
     "leveling": {
       "text": "Level with Charged Slash for packs and Bloodied Blade for single targets on dual one-hand swords; keep a two-hand sword on set II for Engage. Run the first trial at level 22 and the second at 40. Add Herald of Ash at 14, upgrade links as support tiers and Jeweller's Orbs unlock, and cap fire and cold resistance. Keep Strength and Dexterity high enough for your sword bases and gem levels.",
       "facts": [
         "First trial gate is level 22 and second is level 40; the level-26 and level-44 checkpoints hold Lessons in War and Manifold Master.",
-        "Herald of Ash drops from level 11; Rapid Attacks II and Heavy Swing are tier-4 supports (drop level 45); Magnified Area II is tier 3 (drop level 33)."
+        "Herald of Ash has drop level 11; Rapid Attacks II and Heavy Swing are tier-4 supports (drop level 45); Magnified Area II is tier 3 (drop level 33).",
+        "Leave the Lessons in War warband skill choice unspent until the in-game list is verified; do not rely on a warband-granted passive."
       ]
     },
     "maps": {
-      "text": "Use Cyclone with Rapid Attacks II, Magnified Area II, Elemental Armament II and Fire Attunement on the dual-sword set; use Worldcutter with Heavy Swing, Magnified Area and Fire Penetration on the two-hand sword set. Herald of Blood is live at 56; add Trinity and Berserk at 70 once drop level 59 and the Spirit budget allow. Parry then Engage builds a Frenzy Charge for Echoing Strikes.",
+      "text": "Use Cyclone with Rapid Attacks II, Magnified Area II, Elemental Armament II and Fire Attunement on the dual-sword set; use Worldcutter with Heavy Swing, Magnified Area and Fire Penetration on the two-hand sword set. Herald of Blood is live at 56; add Trinity and Berserk at 70 once level 59 and the Spirit budget allow. Parry then Engage builds a Frenzy Charge for Echoing Strikes once it is learned at 86.",
       "facts": [
         "Cyclone requires dual one-hand swords or a two-hand sword; Worldcutter requires a two-hand sword.",
-        "Trinity and Berserk are drop level 59; at level 70 Herald of Blood (28), Trinity (100) and Berserk (30) reserve 158 of 165 Spirit.",
+        "Trinity and Berserk have drop level 59 and are usable from level 59; at level 70 Herald of Blood (28), Trinity (100) and Berserk (30) reserve 158 of 226 Spirit.",
         "Agonising Calamity grants 40% increased physical damage while affected by Herald of Blood.",
         "Weapon Mastery: Consideration supplies 15% block and 10% increased Spirit from the third trial."
       ]
     },
     "bossing": {
-      "text": "Open with Parry then Engage to gain a Frenzy Charge, use Echoing Strikes before a Worldcutter window, and swap to Cyclone to build Trinity and apply elemental penetration. Keep Berserk active only when its Life cost is safe, move out of ground effects, and stay on the dual-sword set when mobility matters.",
+      "text": "From level 86, open with Parry, swap to weapon set II and Engage the Parried target for a Frenzy Charge, then cast Echoing Strikes before a Worldcutter window. Swap to Cyclone to build Trinity and apply elemental penetration. Keep Berserk active only when its Life cost is safe, move out of ground effects, and stay on the dual-sword set when mobility matters.",
       "facts": [
         "Swap sets rather than gem-swapping in a fight; Echoing Strikes requires at least one Frenzy Charge.",
         "Conviction and Ruin are the damage awards; Consideration and Pinpoint add block, Spirit and reduced movement penalty while attacking.",
@@ -2689,7 +2725,7 @@
       "date": "2026-12-11",
       "notes": [
         "New guide for Conquerors of Wraeclast 1.0: Duelist Master at Arms with Cyclone on a one-hand set and Worldcutter on a two-hand set.",
-        "Updated the ascendancy as Lessons in War, Manifold Master, then Weapon Mastery: Conviction and Consideration, then Ruin and Pinpoint, with Knight documented as the fallback.",
+        "Updated the ascendancy as Lessons in War, Manifold Master, then Weapon Mastery: Conviction and Consideration, then Ruin and Pinpoint.",
         "Updated passive routes for the new league."
       ]
     },
@@ -2709,6 +2745,16 @@
         "Added attribute overrides, player-facing attribute targets, a per-set Spirit ledger for Herald of Blood, Trinity and Berserk, and structured gameplay facts.",
         "Kept the existing guide instead of replacing it: no compatible local evidence was available for a physical Cyclone replacement, so replacement remains blocked; the guide is still not playtested."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Made the level-44 checkpoint legal with a three-support Charged Slash link, a one-support Bloodied Blade link, a Lesser Jeweller's Orb gate and a corrected acquisition/socket ledger; Tier-4 supports and the Greater Jeweller's Orb are deferred to level 56.",
+        "Documented Manifold Master's six converted weapon-set nodes (14997, 47856, 32561, 51825, 9164, 25513), left its two free weapon masteries unspent, and left the Lessons in War warband selection unspent; removed the stale off-guide ascendancy fallback note.",
+        "Re-derived every gear modifier from pinned PoB2 v0.26.0 ModItem.lua tiers, ranges, weights, item levels and Magic/Rare caps; recomputed attributes, attributeOverrides and per-weapon-set Spirit ledgers for the legal gear.",
+        "Fixed level-59 drop wording, Act 3 wording at level 44, Parry/Engage/Echoing Strikes timing, the unsupported fallback and added a top-level notice recording the BLOCKED replacement, inferred progression and pinned-data provenance."
+      ]
     }
   ],
   "updatedAt": "2026-12-15",
@@ -2721,16 +2767,16 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "Adds 4 to 8 Physical Damage",
-          "10% increased Physical Damage"
+          "Adds 2 to 5 Physical Damage",
+          "7% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Shortsword",
         "mods": [
-          "Adds 3 to 6 Physical Damage",
-          "6% increased Attack Speed"
+          "49% increased Physical Damage",
+          "7% increased Attack Speed"
         ],
         "rarity": "MAGIC",
         "ilvl": 3,
@@ -2743,8 +2789,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 14 Physical Damage",
-          "10% increased Physical Damage"
+          "Adds 3 to 7 Physical Damage",
+          "7% increased Attack Speed"
         ]
       },
       {
@@ -2754,7 +2800,7 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+15 to maximum Life",
+          "+19 to maximum Life",
           "+10% to Cold Resistance"
         ]
       },
@@ -2765,8 +2811,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+20 to maximum Life",
-          "15% increased Armour and Evasion Rating"
+          "+19 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2776,7 +2822,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+10 to maximum Life"
+          "+19 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2787,7 +2834,7 @@
         "budget": "authored",
         "mods": [
           "10% increased Movement Speed",
-          "+10 to maximum Life"
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2797,7 +2844,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+15 to maximum Life"
+          "+19 to maximum Life",
+          "+10% to Cold Resistance"
         ],
         "note": "Base implicit supplies charm slots; no charm is equipped at level 1."
       },
@@ -2808,8 +2856,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+5 to Strength",
-          "+5 to Dexterity"
+          "+19 to maximum Life",
+          "+4 to all Attributes"
         ]
       },
       {
@@ -2819,8 +2867,8 @@
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+10% to Fire Resistance",
-          "+8 to maximum Life"
+          "+19 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       }
     ],
@@ -2832,16 +2880,16 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 12 Physical Damage",
-          "15% increased Physical Damage"
+          "Adds 6 to 11 Physical Damage",
+          "7% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Shortsword",
         "mods": [
-          "Adds 4 to 8 Physical Damage",
-          "6% increased Attack Speed"
+          "64% increased Physical Damage",
+          "7% increased Attack Speed"
         ],
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -2854,8 +2902,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 20 Physical Damage",
-          "15% increased Physical Damage"
+          "Adds 8 to 14 Physical Damage",
+          "7% increased Attack Speed"
         ]
       },
       {
@@ -2865,8 +2913,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+25 to maximum Life",
-          "+14% to Cold Resistance"
+          "+29 to maximum Life",
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2876,8 +2924,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+35 to maximum Life",
-          "18% increased Armour and Evasion Rating"
+          "+29 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2887,8 +2935,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 5 Fire Damage to Attacks",
-          "+20 to maximum Life"
+          "Adds 5 to 9 Fire damage to Attacks",
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2898,8 +2946,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "15% increased Movement Speed",
-          "+20 to maximum Life"
+          "10% increased Movement Speed",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2909,8 +2957,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+30 to maximum Life",
-          "+15% to Fire Resistance"
+          "+29 to maximum Life",
+          "+10% to Cold Resistance"
         ],
         "note": "Base implicit supplies 2 Charm Slots."
       },
@@ -2921,8 +2969,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+8 to Strength",
-          "+8 to Dexterity"
+          "+29 to maximum Life",
+          "+4 to all Attributes"
         ]
       },
       {
@@ -2932,8 +2980,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+16% to Fire Resistance",
-          "+15 to maximum Life"
+          "+29 to maximum Life",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2943,8 +2991,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+16% to Cold Resistance",
-          "+15 to maximum Life"
+          "Adds 3 to 6 Physical Damage to Attacks",
+          "+10% to Cold Resistance"
         ]
       }
     ],
@@ -2956,18 +3004,24 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 18 Physical Damage",
-          "22% increased Physical Damage",
-          "8% increased Attack Speed"
+          "84% increased Physical Damage",
+          "Adds 9 to 16 Physical Damage",
+          "Adds 11 to 19 Fire Damage",
+          "10% increased Attack Speed",
+          "+12 to Strength",
+          "+12 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Broadsword",
         "mods": [
-          "Adds 10 to 16 Physical Damage",
-          "20% increased Physical Damage",
-          "8% increased Attack Speed"
+          "84% increased Physical Damage",
+          "Adds 9 to 16 Cold Damage",
+          "Adds 9 to 16 Physical Damage",
+          "10% increased Attack Speed",
+          "+12 to Strength",
+          "+12 to Dexterity"
         ],
         "rarity": "RARE",
         "ilvl": 16,
@@ -2980,9 +3034,12 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 32 Physical Damage",
-          "24% increased Physical Damage",
-          "+10 to Strength"
+          "84% increased Physical Damage",
+          "Adds 11 to 21 Physical Damage",
+          "Adds 16 to 26 Fire Damage",
+          "10% increased Attack Speed",
+          "+12 to Strength",
+          "+11% to Critical Damage Bonus"
         ]
       },
       {
@@ -2992,9 +3049,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+40 to maximum Life",
-          "+20% to Cold Resistance",
-          "20% increased Armour and Evasion Rating"
+          "+39 to maximum Life",
+          "42% increased Armour and Evasion",
+          "+15% to Cold Resistance",
+          "+15% to Fire Resistance",
+          "+15% to Lightning Resistance"
         ]
       },
       {
@@ -3004,9 +3063,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+55 to maximum Life",
-          "+25% to Lightning Resistance",
-          "25% increased Armour and Evasion Rating"
+          "+39 to maximum Life",
+          "42% increased Armour and Evasion",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance",
+          "+15% to Lightning Resistance"
         ]
       },
       {
@@ -3016,9 +3077,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "Adds 3 to 7 Fire Damage to Attacks",
-          "+30 to maximum Life",
-          "8% increased Attack Speed"
+          "+39 to maximum Life",
+          "Adds 8 to 13 Fire damage to Attacks",
+          "7% increased Attack Speed",
+          "+15% to Cold Resistance",
+          "+12 to Strength"
         ]
       },
       {
@@ -3028,8 +3091,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "20% increased Movement Speed",
-          "+30 to maximum Life"
+          "15% increased Movement Speed",
+          "+39 to maximum Life",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance",
+          "+49 to Stun Threshold"
         ]
       },
       {
@@ -3039,9 +3105,10 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+40 to maximum Life",
+          "+39 to maximum Life",
+          "+15% to Fire Resistance",
           "+15% to Cold Resistance",
-          "+15% to Fire Resistance"
+          "16% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 2 Charm Slots."
       },
@@ -3052,9 +3119,10 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+10 to Strength",
-          "+10 to Dexterity",
-          "+20% to Cold Resistance"
+          "+39 to maximum Life",
+          "+12 to Strength",
+          "+12 to Dexterity",
+          "+15% to Cold Resistance"
         ]
       },
       {
@@ -3064,8 +3132,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+22% to Fire Resistance",
-          "+22 to maximum Life"
+          "+39 to maximum Life",
+          "Adds 8 to 13 Fire damage to Attacks",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance",
+          "+12 to Strength"
         ]
       },
       {
@@ -3075,8 +3146,11 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+22% to Lightning Resistance",
-          "+22 to maximum Life"
+          "+39 to maximum Life",
+          "Adds 6 to 11 Cold damage to Attacks",
+          "+15% to Lightning Resistance",
+          "+15% to Cold Resistance",
+          "+12 to Dexterity"
         ]
       }
     ],
@@ -3088,19 +3162,24 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 24 Physical Damage",
-          "Adds 5 to 10 Fire Damage",
-          "28% increased Physical Damage",
-          "9% increased Attack Speed"
+          "84% increased Physical Damage",
+          "Adds 9 to 16 Physical Damage",
+          "Adds 11 to 19 Fire Damage",
+          "16% increased Attack Speed",
+          "+16 to Strength",
+          "+16 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Scimitar",
         "mods": [
-          "Adds 14 to 22 Physical Damage",
-          "24% increased Physical Damage",
-          "8% increased Attack Speed"
+          "84% increased Physical Damage",
+          "Adds 9 to 16 Physical Damage",
+          "Adds 2 to 30 Lightning Damage",
+          "16% increased Attack Speed",
+          "+16 to Strength",
+          "+16 to Dexterity"
         ],
         "rarity": "RARE",
         "ilvl": 30,
@@ -3113,9 +3192,12 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "Adds 32 to 48 Physical Damage",
-          "30% increased Physical Damage",
-          "+15 to Strength"
+          "84% increased Physical Damage",
+          "Adds 11 to 21 Physical Damage",
+          "Adds 13 to 22 Cold Damage",
+          "16% increased Attack Speed",
+          "+16 to Strength",
+          "+16% to Critical Damage Bonus"
         ]
       },
       {
@@ -3125,9 +3207,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "+55 to maximum Life",
-          "+25% to Cold Resistance",
-          "25% increased Armour and Evasion Rating"
+          "+59 to maximum Life",
+          "42% increased Armour and Evasion",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance",
+          "+16 to Strength"
         ]
       },
       {
@@ -3137,9 +3221,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "+75 to maximum Life",
-          "+30% to Lightning Resistance",
-          "30% increased Armour and Evasion Rating"
+          "+59 to maximum Life",
+          "42% increased Armour and Evasion",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance"
         ]
       },
       {
@@ -3149,9 +3235,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "Adds 5 to 11 Fire Damage to Attacks",
-          "+40 to maximum Life",
-          "9% increased Attack Speed"
+          "+59 to maximum Life",
+          "Adds 8 to 13 Fire damage to Attacks",
+          "10% increased Attack Speed",
+          "+20% to Cold Resistance",
+          "+16 to Strength"
         ]
       },
       {
@@ -3161,9 +3249,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
-          "+40 to maximum Life",
-          "+20% to Fire Resistance"
+          "15% increased Movement Speed",
+          "+59 to maximum Life",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+97 to Stun Threshold"
         ]
       },
       {
@@ -3173,9 +3263,10 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "+55 to maximum Life",
-          "+15% to Lightning Resistance",
-          "+20% to Cold Resistance"
+          "+59 to maximum Life",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+16 to Strength"
         ],
         "note": "Base implicit supplies 2 Charm Slots."
       },
@@ -3186,9 +3277,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "+12 to Strength",
-          "+12 to Dexterity",
-          "+12 to Spirit"
+          "+59 to maximum Life",
+          "+37 to Spirit",
+          "+16 to Strength",
+          "+16 to Dexterity",
+          "+20% to Lightning Resistance"
         ]
       },
       {
@@ -3198,9 +3291,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "Adds 4 to 8 Fire Damage to Attacks",
-          "+25% to Fire Resistance",
-          "+28 to maximum Life"
+          "+59 to maximum Life",
+          "Adds 8 to 13 Fire damage to Attacks",
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+16 to Strength"
         ]
       },
       {
@@ -3210,9 +3305,11 @@
         "ilvl": 30,
         "budget": "authored",
         "mods": [
-          "Adds 2 to 8 Lightning Damage to Attacks",
-          "+25% to Lightning Resistance",
-          "+28 to maximum Life"
+          "+59 to maximum Life",
+          "Adds 1 to 22 Lightning damage to Attacks",
+          "+20% to Lightning Resistance",
+          "+20% to Cold Resistance",
+          "+16 to Dexterity"
         ]
       }
     ],
@@ -3224,21 +3321,24 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 34 Physical Damage",
-          "Adds 8 to 16 Fire Damage",
-          "20% increased Elemental Damage with Attacks",
-          "35% increased Physical Damage",
-          "10% increased Attack Speed"
+          "134% increased Physical Damage",
+          "Adds 15 to 26 Physical Damage",
+          "72% increased Elemental Damage with Attacks",
+          "22% increased Attack Speed",
+          "+24 to Strength",
+          "+24 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Treasured Blade",
         "mods": [
-          "Adds 22 to 34 Physical Damage",
-          "Adds 8 to 16 Fire Damage",
-          "30% increased Physical Damage",
-          "10% increased Attack Speed"
+          "134% increased Physical Damage",
+          "Adds 24 to 37 Fire Damage",
+          "Adds 20 to 32 Cold Damage",
+          "22% increased Attack Speed",
+          "+19% to Critical Damage Bonus",
+          "+24 to Dexterity"
         ],
         "rarity": "RARE",
         "ilvl": 48,
@@ -3251,10 +3351,12 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "Adds 50 to 76 Physical Damage",
-          "40% increased Physical Damage",
-          "+20 to Strength",
-          "10% increased Attack Speed"
+          "134% increased Physical Damage",
+          "Adds 20 to 34 Physical Damage",
+          "Adds 34 to 52 Fire Damage",
+          "22% increased Attack Speed",
+          "+24 to Strength",
+          "+19% to Critical Damage Bonus"
         ]
       },
       {
@@ -3264,9 +3366,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "+75 to maximum Life",
-          "+30% to Cold Resistance",
-          "30% increased Armour and Evasion Rating"
+          "+119 to maximum Life",
+          "67% increased Armour and Evasion",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
         ]
       },
       {
@@ -3276,9 +3380,12 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "+100 to maximum Life",
-          "+35% to Lightning Resistance",
-          "35% increased Armour and Evasion Rating"
+          "+119 to maximum Life",
+          "67% increased Armour and Evasion",
+          "+46 to Spirit",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
         ]
       },
       {
@@ -3288,9 +3395,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 16 Fire Damage to Attacks",
-          "+55 to maximum Life",
-          "10% increased Attack Speed"
+          "+119 to maximum Life",
+          "Adds 13 to 20 Fire damage to Attacks",
+          "13% increased Attack Speed",
+          "+25% to Cold Resistance",
+          "+24 to Strength"
         ]
       },
       {
@@ -3300,9 +3409,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
-          "+55 to maximum Life",
-          "+25% to Fire Resistance"
+          "25% increased Movement Speed",
+          "+119 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+163 to Stun Threshold"
         ]
       },
       {
@@ -3312,9 +3423,10 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "+70 to maximum Life",
-          "+20% to Lightning Resistance",
-          "+25% to Cold Resistance"
+          "+119 to maximum Life",
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "28% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 3 Charm Slots."
       },
@@ -3325,10 +3437,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "+15 to Strength",
-          "+15 to Dexterity",
-          "+15 to Spirit",
-          "+28% to Lightning Resistance"
+          "+119 to maximum Life",
+          "+46 to Spirit",
+          "+24 to Strength",
+          "+24 to Dexterity",
+          "+25% to Lightning Resistance"
         ]
       },
       {
@@ -3338,9 +3451,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 12 Fire Damage to Attacks",
+          "+119 to maximum Life",
+          "Adds 13 to 20 Fire damage to Attacks",
           "+30% to Fire Resistance",
-          "+35 to maximum Life"
+          "+25% to Cold Resistance",
+          "+24 to Strength"
         ]
       },
       {
@@ -3350,9 +3465,11 @@
         "ilvl": 48,
         "budget": "authored",
         "mods": [
-          "Adds 4 to 14 Lightning Damage to Attacks",
-          "+30% to Lightning Resistance",
-          "+35 to maximum Life"
+          "+119 to maximum Life",
+          "Adds 1 to 32 Lightning damage to Attacks",
+          "+25% to Lightning Resistance",
+          "+25% to Cold Resistance",
+          "+24 to Dexterity"
         ]
       }
     ],
@@ -3364,21 +3481,24 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 28 to 46 Physical Damage",
-          "Adds 12 to 24 Fire Damage",
-          "Adds 4 to 40 Lightning Damage",
-          "25% increased Elemental Damage with Attacks",
-          "12% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 24 to 42 Physical Damage",
+          "86% increased Elemental Damage with Attacks",
+          "25% increased Attack Speed",
+          "+27 to Strength",
+          "+27 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Kopis",
         "mods": [
-          "Adds 30 to 48 Physical Damage",
-          "Adds 12 to 24 Fire Damage",
-          "Adds 4 to 40 Lightning Damage",
-          "12% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 44 to 71 Fire Damage",
+          "Adds 6 to 107 Lightning Damage",
+          "25% increased Attack Speed",
+          "+22% to Critical Damage Bonus",
+          "+27 to Dexterity"
         ],
         "rarity": "RARE",
         "ilvl": 60,
@@ -3391,10 +3511,12 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 70 to 110 Physical Damage",
-          "50% increased Physical Damage",
-          "+25 to Strength",
-          "11% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 32 to 54 Physical Damage",
+          "Adds 64 to 98 Fire Damage",
+          "25% increased Attack Speed",
+          "+27 to Strength",
+          "+22% to Critical Damage Bonus"
         ]
       },
       {
@@ -3404,10 +3526,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+90 to maximum Life",
-          "+32% to Cold Resistance",
-          "35% increased Armour and Evasion Rating",
-          "+18 to Strength and Dexterity"
+          "+159 to maximum Life",
+          "91% increased Armour and Evasion",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
         ]
       },
       {
@@ -3417,9 +3540,12 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+120 to maximum Life",
-          "+38% to Lightning Resistance",
-          "40% increased Armour and Evasion Rating"
+          "+159 to maximum Life",
+          "91% increased Armour and Evasion",
+          "+53 to Spirit",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
         ]
       },
       {
@@ -3429,9 +3555,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 22 Fire Damage to Attacks",
-          "+65 to maximum Life",
-          "11% increased Attack Speed"
+          "+159 to maximum Life",
+          "Adds 2 to 47 Lightning damage to Attacks",
+          "16% increased Attack Speed",
+          "+27 to Strength",
+          "+35% to Cold Resistance"
         ]
       },
       {
@@ -3441,9 +3569,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
-          "+65 to maximum Life",
-          "+28% to Fire Resistance"
+          "25% increased Movement Speed",
+          "+159 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+206 to Stun Threshold"
         ]
       },
       {
@@ -3453,9 +3583,10 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+85 to maximum Life",
-          "+20% to Fire Resistance",
-          "+28% to Cold Resistance"
+          "+159 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "28% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 3 Charm Slots."
       },
@@ -3466,10 +3597,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+18 to Strength",
-          "+18 to Dexterity",
-          "+20 to Spirit",
-          "+30% to Lightning Resistance"
+          "+159 to maximum Life",
+          "+50 to Spirit",
+          "+27 to Strength",
+          "+27 to Dexterity",
+          "+18 to all Attributes"
         ]
       },
       {
@@ -3479,9 +3611,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 16 Fire Damage to Attacks",
-          "+32% to Fire Resistance",
-          "+40 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 19 to 32 Fire damage to Attacks",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+27 to Strength"
         ]
       },
       {
@@ -3491,9 +3625,11 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 6 to 20 Lightning Damage to Attacks",
-          "+32% to Lightning Resistance",
-          "+40 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 15 to 24 Cold damage to Attacks",
+          "+35% to Lightning Resistance",
+          "+35% to Cold Resistance",
+          "+27 to Dexterity"
         ]
       }
     ],
@@ -3505,21 +3641,24 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 36 to 60 Physical Damage",
-          "Adds 16 to 30 Fire Damage",
-          "Adds 6 to 52 Lightning Damage",
-          "30% increased Elemental Damage with Attacks",
-          "13% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 31 to 53 Physical Damage",
+          "86% increased Elemental Damage with Attacks",
+          "25% increased Attack Speed",
+          "+33 to Strength",
+          "+33 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Dark Blade",
         "mods": [
-          "Adds 40 to 64 Physical Damage",
-          "Adds 16 to 30 Fire Damage",
-          "Adds 6 to 52 Lightning Damage",
-          "13% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 59 to 97 Fire Damage",
+          "Adds 53 to 80 Cold Damage",
+          "25% increased Attack Speed",
+          "+33 to Strength",
+          "+25% to Critical Damage Bonus"
         ],
         "rarity": "RARE",
         "ilvl": 74,
@@ -3532,10 +3671,12 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 90 to 140 Physical Damage",
-          "60% increased Physical Damage",
-          "+30 to Strength",
-          "12% increased Attack Speed"
+          "154% increased Physical Damage",
+          "Adds 41 to 69 Physical Damage",
+          "Adds 89 to 137 Fire Damage",
+          "25% increased Attack Speed",
+          "+33 to Strength",
+          "+25% to Critical Damage Bonus"
         ]
       },
       {
@@ -3545,10 +3686,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "+105 to maximum Life",
-          "+35% to Cold Resistance",
-          "40% increased Armour and Evasion Rating",
-          "+22 to Strength and Dexterity"
+          "+179 to maximum Life",
+          "100% increased Armour and Evasion",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
         ]
       },
       {
@@ -3558,10 +3700,12 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "+140 to maximum Life",
-          "+40% to Lightning Resistance",
-          "45% increased Armour and Evasion Rating",
-          "+25 to Spirit"
+          "+199 to maximum Life",
+          "100% increased Armour and Evasion",
+          "+56 to Spirit",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
         ]
       },
       {
@@ -3571,9 +3715,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 16 to 28 Fire Damage to Attacks",
-          "+80 to maximum Life",
-          "12% increased Attack Speed"
+          "+159 to maximum Life",
+          "Adds 3 to 59 Lightning damage to Attacks",
+          "16% increased Attack Speed",
+          "+33 to Strength",
+          "+40% to Cold Resistance"
         ]
       },
       {
@@ -3583,9 +3729,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "35% increased Movement Speed",
-          "+80 to maximum Life",
-          "+30% to Fire Resistance"
+          "30% increased Movement Speed",
+          "+159 to maximum Life",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+304 to Stun Threshold"
         ]
       },
       {
@@ -3595,9 +3743,10 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "+100 to maximum Life",
-          "+25% to Fire Resistance",
-          "+30% to Cold Resistance"
+          "+179 to maximum Life",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "34% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 3 Charm Slots."
       },
@@ -3608,10 +3757,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "+22 to Strength",
-          "+22 to Dexterity",
-          "+25 to Spirit",
-          "+32% to Lightning Resistance"
+          "+159 to maximum Life",
+          "+50 to Spirit",
+          "+33 to Strength",
+          "+33 to Dexterity",
+          "+20 to all Attributes"
         ]
       },
       {
@@ -3621,9 +3771,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 20 Fire Damage to Attacks",
-          "+34% to Fire Resistance",
-          "+45 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 24 to 36 Fire damage to Attacks",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+33 to Strength"
         ]
       },
       {
@@ -3633,9 +3785,11 @@
         "ilvl": 74,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 26 Cold Damage to Attacks",
-          "+34% to Lightning Resistance",
-          "+45 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 20 to 31 Cold damage to Attacks",
+          "+40% to Lightning Resistance",
+          "+40% to Cold Resistance",
+          "+33 to Dexterity"
         ]
       }
     ],
@@ -3647,22 +3801,24 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 45 to 75 Physical Damage",
-          "Adds 20 to 38 Fire Damage",
-          "Adds 8 to 68 Lightning Damage",
-          "35% increased Elemental Damage with Attacks",
-          "14% increased Attack Speed",
-          "+25 to Dexterity"
+          "179% increased Physical Damage",
+          "Adds 39 to 66 Physical Damage",
+          "100% increased Elemental Damage with Attacks",
+          "28% increased Attack Speed",
+          "+33 to Strength",
+          "+33 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Kalguuran Shortsword",
         "mods": [
-          "Adds 48 to 76 Physical Damage",
-          "Adds 20 to 36 Fire Damage",
-          "Adds 8 to 68 Lightning Damage",
-          "14% increased Attack Speed"
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "Adds 81 to 123 Cold Damage",
+          "28% increased Attack Speed",
+          "66% increased Critical Hit Chance",
+          "+25% to Critical Damage Bonus"
         ],
         "rarity": "RARE",
         "ilvl": 86,
@@ -3675,11 +3831,12 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 115 to 180 Physical Damage",
-          "70% increased Physical Damage",
-          "+35 to Strength",
-          "13% increased Attack Speed",
-          "+20% to Critical Damage Bonus"
+          "179% increased Physical Damage",
+          "Adds 51 to 86 Physical Damage",
+          "Adds 143 to 216 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Strength",
+          "+25% to Critical Damage Bonus"
         ]
       },
       {
@@ -3689,10 +3846,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+120 to maximum Life",
-          "+38% to Cold Resistance",
-          "45% increased Armour and Evasion Rating",
-          "+26 to Strength and Dexterity"
+          "+179 to maximum Life",
+          "100% increased Armour and Evasion",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3702,10 +3860,12 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+160 to maximum Life",
-          "+42% to Lightning Resistance",
-          "50% increased Armour and Evasion Rating",
-          "+25 to Spirit"
+          "+250 to maximum Life",
+          "110% increased Armour and Evasion",
+          "+61 to Spirit",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3715,9 +3875,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 20 to 34 Fire Damage to Attacks",
-          "+95 to maximum Life",
-          "13% increased Attack Speed"
+          "+159 to maximum Life",
+          "Adds 4 to 71 Lightning damage to Attacks",
+          "16% increased Attack Speed",
+          "+33 to Strength",
+          "+45% to Cold Resistance"
         ]
       },
       {
@@ -3728,9 +3890,10 @@
         "budget": "authored",
         "mods": [
           "35% increased Movement Speed",
-          "+95 to maximum Life",
-          "+34% to Fire Resistance",
-          "+30% to Stun Threshold"
+          "+159 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+352 to Stun Threshold"
         ]
       },
       {
@@ -3740,9 +3903,10 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+115 to maximum Life",
-          "+25% to Fire Resistance",
-          "+32% to Cold Resistance"
+          "+179 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "40% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 3 Charm Slots."
       },
@@ -3753,10 +3917,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+25 to Strength",
-          "+25 to Dexterity",
-          "+30 to Spirit",
-          "+35% to Lightning Resistance"
+          "+159 to maximum Life",
+          "+50 to Spirit",
+          "+33 to Strength",
+          "+33 to Dexterity",
+          "+24 to all Attributes"
         ]
       },
       {
@@ -3766,9 +3931,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 24 Fire Damage to Attacks",
-          "+36% to Fire Resistance",
-          "+50 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+33 to Strength"
         ]
       },
       {
@@ -3778,9 +3945,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 10 to 32 Cold Damage to Attacks",
-          "+36% to Lightning Resistance",
-          "+50 to maximum Life"
+          "+139 to maximum Life",
+          "Adds 24 to 37 Cold damage to Attacks",
+          "+45% to Lightning Resistance",
+          "+45% to Cold Resistance",
+          "+33 to Dexterity"
         ]
       }
     ],
@@ -3792,23 +3961,24 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 55 to 90 Physical Damage",
-          "Adds 25 to 46 Fire Damage",
-          "Adds 10 to 82 Lightning Damage",
-          "40% increased Elemental Damage with Attacks",
-          "15% increased Attack Speed",
-          "+30 to Dexterity",
-          "+1.2 to Critical Hit Chance"
+          "179% increased Physical Damage",
+          "Adds 39 to 66 Physical Damage",
+          "100% increased Elemental Damage with Attacks",
+          "28% increased Attack Speed",
+          "+33 to Strength",
+          "+33 to Dexterity"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Molten Shortsword",
         "mods": [
-          "Adds 56 to 88 Physical Damage",
-          "Adds 24 to 42 Fire Damage",
-          "Adds 10 to 80 Lightning Damage",
-          "15% increased Attack Speed"
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "Adds 81 to 123 Cold Damage",
+          "28% increased Attack Speed",
+          "66% increased Critical Hit Chance",
+          "+25% to Critical Damage Bonus"
         ],
         "rarity": "RARE",
         "ilvl": 90,
@@ -3821,10 +3991,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 140 to 215 Physical Damage",
-          "80% increased Physical Damage",
-          "+40 to Strength",
-          "14% increased Attack Speed",
+          "179% increased Physical Damage",
+          "Adds 51 to 86 Physical Damage",
+          "Adds 143 to 216 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Strength",
           "+25% to Critical Damage Bonus"
         ]
       },
@@ -3835,10 +4006,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "+130 to maximum Life",
-          "+40% to Cold Resistance",
-          "50% increased Armour and Evasion Rating",
-          "+30 to Strength and Dexterity"
+          "+179 to maximum Life",
+          "100% increased Armour and Evasion",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3848,10 +4020,12 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "+175 to maximum Life",
-          "+45% to Lightning Resistance",
-          "55% increased Armour and Evasion Rating",
-          "+30 to Spirit"
+          "+250 to maximum Life",
+          "110% increased Armour and Evasion",
+          "+61 to Spirit",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3861,10 +4035,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 24 to 40 Fire Damage to Attacks",
-          "+105 to maximum Life",
-          "14% increased Attack Speed",
-          "Adds 8 to 20 Lightning Damage to Attacks"
+          "+159 to maximum Life",
+          "Adds 4 to 71 Lightning damage to Attacks",
+          "16% increased Attack Speed",
+          "+33 to Strength",
+          "+45% to Cold Resistance"
         ]
       },
       {
@@ -3875,9 +4050,10 @@
         "budget": "authored",
         "mods": [
           "35% increased Movement Speed",
-          "+105 to maximum Life",
-          "+36% to Fire Resistance",
-          "+35% to Stun Threshold"
+          "+159 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+352 to Stun Threshold"
         ]
       },
       {
@@ -3887,11 +4063,10 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "+125 to maximum Life",
-          "+30% to Cold Resistance",
-          "+35% to Cold Resistance",
-          "12% increased Charm Charges gained",
-          "+35% to Fire Resistance"
+          "+179 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "40% increased Charm Charges gained"
         ],
         "note": "Base implicit supplies 3 Charm Slots."
       },
@@ -3902,10 +4077,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "+28 to Strength",
-          "+28 to Dexterity",
-          "+35 to Spirit",
-          "+38% to Lightning Resistance"
+          "+159 to maximum Life",
+          "+50 to Spirit",
+          "+33 to Strength",
+          "+33 to Dexterity",
+          "+24 to all Attributes"
         ]
       },
       {
@@ -3915,10 +4091,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 14 to 28 Fire Damage to Attacks",
-          "+38% to Fire Resistance",
-          "+55 to maximum Life",
-          "+12% to Elemental Damage with Attacks"
+          "+139 to maximum Life",
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+33 to Strength"
         ]
       },
       {
@@ -3928,10 +4105,11 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 38 Cold Damage to Attacks",
-          "+38% to Lightning Resistance",
-          "+55 to maximum Life",
-          "+12% to Elemental Damage with Attacks"
+          "+139 to maximum Life",
+          "Adds 24 to 37 Cold damage to Attacks",
+          "+45% to Lightning Resistance",
+          "+45% to Cold Resistance",
+          "+33 to Dexterity"
         ]
       }
     ]
@@ -4163,5 +4341,6 @@
         ]
       }
     ]
-  }
+  },
+  "notice": "Replacement is BLOCKED: no compatible local evidence exists for a physical Cyclone Master at Arms variant. This is the owner-authored guide corrected against pinned RePoE 1.0.0.2.4, the official 1.0.0 passive-tree export and PoB2 v0.26.0; progression is inferred, not playtested, and no external URLs are fabricated."
 }
