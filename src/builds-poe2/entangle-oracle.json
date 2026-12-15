@@ -9,7 +9,7 @@
   "ascendancyId": "oracle",
   "family": "caster",
   "mainSkill": "Entangle",
-  "summary": "Entangle and Thrashing Vines scale physical spell crits with Oracle Forced Outcome and Wildsurge Incantation. Thunderstorm Overgrows the vines, Accelerated Growth detonates them, and Cast on Critical automates the storm late.",
+  "summary": "Entangle and Thrashing Vines scale physical spell crits with Oracle Forced Outcome and Wildsurge Incantation. Thunderstorm Overgrows the vines, Accelerated Growth triggers explosive blooming flowers, and Cast on Critical automates the storm late.",
   "pros": [
     {
       "text": "Wildsurge Incantation boosts Entangle, Thrashing Vines and Thunderstorm",
@@ -1095,7 +1095,69 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: no persistent skill at level 1",
+                "status": "validated",
+                "source": "Authored level-1 skill group lists only Entangle; no persistent skill is socketed. src/presets/poe2/quest-rewards.yaml has no Spirit reward before Act 1 Freythorn.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 1: Druid starts with Volcano on a Voltaic Staff; Entangle is a self-cast physical plant spell with no weapon or minion dependency.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 1: Entangle conjures a ground fissure that crawls forward and attaches Slowing vines to nearby enemies; no minion, offering or corpse target is required.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 1: Single Entangle active skill with no supports.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 1: Entangle is Tier 1 and usable at character level 1; Volcano is the Druid starting skill on the Voltaic Staff. Uncut skill gems are common early rewards, not guaranteed at level 1.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 1: no supports socketed",
+                "status": "validated",
+                "source": "No support gem is socketed; a fresh gem needs no Jeweller's Orb. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 1: Fresh Druid starts at 11 Strength, 7 Dexterity and 11 Intelligence with a Voltaic Staff and Changeling Talisman; authored level-1 bases have drop level <=2 (Voltaic Staff 2; Twig Circlet, Tattered Robe, Straw Sandals, Azure Amulet and Iron Ring 1) and Entangle at gem level 1 needs 4 Strength and 4 Intelligence.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-1 checkpoint is empty with 0/0 passive points and 0 ascendancy points; no respec is needed.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-attributes",
@@ -1145,13 +1207,75 @@
             "from": 1,
             "skill": "Entangle"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: no persistent skill at level 7",
+                "status": "validated",
+                "source": "Only Entangle is listed; no persistent skill is socketed and the Act 1 Freythorn Spirit reward is not part of this checkpoint.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 7: Only Entangle is active; it is a self-cast physical plant spell with no weapon or minion dependency. Attribute passives cover rising Strength and Intelligence requirements as the gem levels.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 7: Entangle targets ground or enemies along its forward fissure and attaches Slowing vines; no minion, offering or corpse target is required.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 7: Entangle is unsupported at this checkpoint.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 7: Entangle is already available at character level 1; no additional active gem or support is required at level 7. Sapphire Charm base drop level 5 is legal at item level 7.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 7: no supports socketed",
+                "status": "validated",
+                "source": "No support gem is socketed; fresh gems have two support sockets and no Jeweller's Orb is needed. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 7: Authored level-7 bases have drop level <=7 (Voltaic Staff 2, Twig Circlet/Tattered Robe/Torn Gloves/Straw Sandals/Linen Belt/Azure Amulet/Iron Ring/Dusk Ring 1, Sapphire Charm 5). Three Attribute overrides are assigned Strength and two Intelligence, giving 26 Strength and 21 Intelligence with the Druid base; Entangle's requirement scales with gem level. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-7 tree uses 6/6 passive points in one connected corridor allocation; no ascendancy points and no refunds are needed.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-wildsurge",
           "level": 14,
           "label": "Wildsurge Incantation",
-          "summary": "The corridor reaches Wildsurge Incantation at level 14. Storm and Plant spells deal 50% more damage, cost 50% less and last 75% less; Thunderstorm unlocks at 14 to Drench packs and Overgrow your vines, while Mana Remnants returns mana from kills. Add Prolonged Duration I to offset the shortened duration.",
+          "summary": "The corridor reaches Wildsurge Incantation at level 14. Storm and Plant spells deal 50% more damage, cost 50% less and last 75% less; Thunderstorm unlocks at 14 to Drench packs and Overgrow your vines, while Mana Remnants can spawn mana remnants from enemies affected by Elemental Ailments, not every kill. Add Prolonged Duration I to offset the shortened duration.",
           "main": "Entangle",
           "gems": [
             {
@@ -1174,7 +1298,7 @@
               ]
             }
           ],
-          "watch": "Wildsurge cuts duration by 75%, so socket Prolonged Duration I on Entangle immediately. Activate Mana Remnants only after the Act 1 Freythorn Spirit reward gives 30 Spirit; until then keep it off. Thunderstorm needs character level 14.",
+          "watch": "Wildsurge cuts duration by 75%, so socket Prolonged Duration I on Entangle immediately. Activate Mana Remnants only after the Act 1 Freythorn Spirit reward gives 30 Spirit; until then keep it off. Thunderstorm needs character level 14. Mana Remnants only creates remnants from elemental-ailment-affected kills or critical hits on such enemies, so Thunderstorm Drench/Shock helps it trigger.",
           "goals": [
             "Allocate Wildsurge Incantation and add Prolonged Duration I to Entangle.",
             "Take Thunderstorm at level 14; it Drenches enemies and makes Entangle's plant vines Overgrown.",
@@ -1211,7 +1335,69 @@
             "from": 7,
             "skill": "Wildsurge Incantation"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Mana Remnants 30 Spirit; Act 1 Freythorn +30 expected",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 ManaRemnantsPlayer spiritReservationFlat 30; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30. Quest completion and activation are authored targets, not observed; leave Mana Remnants off until the reward is taken.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 14: Wildsurge Incantation changes Storm and Plant spells in the tree. Entangle and Thunderstorm are self-cast spells; Prolonged Duration I requires a Duration skill and supports Entangle. Mana Remnants is a persistent Spirit buff; no active skill depends on a weapon skill or minion.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 14: Thunderstorm targets an area, Drenches enemies and makes Plants in it Overgrown. Mana Remnants spawns remnants only from enemies affected by Elemental Ailments (kills have a chance; critical hits every few seconds), not from generic kills. No minion or offering prerequisite is required.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 14: Entangle + Prolonged Duration I (Duration support); Thunderstorm and Mana Remnants are unsupported.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 14: At level 14 Thunderstorm (Tier 5, drop level 15), Mana Remnants (Tier 4, drop level 11) and Prolonged Duration I (Tier 1) are all within pinned character-level/tier requirements. Uncut support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 14: Entangle uses 1 support; Thunderstorm and Mana Remnants use 0",
+                "status": "validated",
+                "source": "Fresh gems have two support sockets; one support on Entangle fits without a Jeweller's Orb. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 14: Authored level-14 bases have drop level <=14 (Druidic Staff 11, Wicker Tiara 10, Hexer's Robe 11, Sombre Gloves 12, Wrapped Sandals 11, Linen Belt 1, Lunar Amulet 14, Ruby Ring 8, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Attribute choices are Strength and seven Intelligence, giving 51 Strength and 46 Intelligence with the Druid base, covering level-14 spell requirements. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-14 tree uses 17/17 passive points cumulatively by connected additions; no ascendancy points and no refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-area",
@@ -1242,7 +1428,7 @@
               ]
             }
           ],
-          "watch": "The first trial at level 22 gives two points: take the Passive Point then The Unseen Path, which opens the Oracle-only passives in the Druid tree. Keep Prolonged Duration I on Entangle and add Accelerated Growth only because Thunderstorm is available to Overgrow plants; it does nothing on fresh vines.",
+          "watch": "The first trial at level 22 gives two points: take the Passive Point then The Unseen Path, which opens the Oracle-only passives in the Druid tree. Keep Prolonged Duration I on Entangle and add Accelerated Growth because Thunderstorm rain or Boundless Growth's 20% chance makes plants Overgrown, triggering its explosive blooming flower; fresh vines do nothing.",
           "goals": [
             "Run the first trial at level 22 and take the Passive Point and The Unseen Path.",
             "Take Relentless Vindicator, Lasting Incantations and the shared Druid spine, then add Dangerous Blossom and Return to Nature for physical and plant damage.",
@@ -1279,7 +1465,69 @@
             "from": 14,
             "skill": "Lasting Incantations"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Mana Remnants 30 Spirit; no other reservation",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 ManaRemnantsPlayer spiritReservationFlat 30; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30. Authored progression target, not observed.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 28: Accelerated Growth supports Plant skills and triggers its explosive blooming flower only when a supported plant Overgrows; Entangle is a Plant skill and Thunderstorm can Overgrow it. Prolonged Duration I and Magnified Area I support duration/area properties; no minion or weapon skill dependency.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 28: Entangle and Thunderstorm target ground/enemy areas; Accelerated Growth triggers on Overgrown plants from Thunderstorm rain; Mana Remnants requires enemies affected by Elemental Ailments, not generic kills. No minion, offering or corpse target is required.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 28: Entangle + Prolonged Duration I (Duration) + Accelerated Growth (Plant); Thunderstorm + Magnified Area I (Area); Mana Remnants unsupported.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 28: By level 28 Accelerated Growth (Tier 2, item level 16) and Magnified Area I (Tier 1) are available; Entangle, Thunderstorm, Mana Remnants and Prolonged Duration I were available earlier. Support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 28: Entangle uses 2 supports; Thunderstorm uses 1; Mana Remnants uses 0",
+                "status": "validated",
+                "source": "Fresh gems have two support sockets; Entangle's two supports fit without a Jeweller's Orb. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 28: Authored level-28 bases have drop level <=28 (Chiming Staff 25, Chain Tiara 26, Keth Raiment 28, Jewelled Gloves 26, Lattice Sandals 16, Long Belt 20, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Silver Charm 10). Eight Strength and eight Intelligence Attribute choices give 51/51 with the Druid base, covering Entangle and Thunderstorm gem-level requirements. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-28 tree uses 35/35 passive points; first trial at level 22 adds 2/8 ascendancy points [Passive Point, The Unseen Path] connected to the Oracle start. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-duration",
@@ -1319,7 +1567,7 @@
               ]
             }
           ],
-          "watch": "Thrashing Vines needs character level 31; cast it on rares and bosses while Entangle covers clear. Swap the Mana Remnants reservation for Blasphemy with Temporal Chains once you have 60 Spirit from Act 1 and Act 3; keep Mana Remnants until the curse pair and Spirit are ready.",
+          "watch": "Thrashing Vines needs character level 31; cast it on rares and bosses while Entangle covers clear. Swap the Mana Remnants reservation for Blasphemy with Temporal Chains once you have 60 Spirit from Act 1 and Act 3; keep Mana Remnants until the curse pair and Spirit are ready. Boundless Growth's 20% immediate Overgrow can trigger Accelerated Growth's explosive blooming flower before Thunderstorm lands.",
           "goals": [
             "Add Thrashing Vines for single target once you reach level 31.",
             "Take Boundless Growth and Constricting along the plant branch.",
@@ -1356,7 +1604,69 @@
             "from": 28,
             "skill": "Thrashing Vines"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Blasphemy with Temporal Chains 60 Spirit (Mana Remnants switched off); Act 1 Freythorn +30 and Act 3 Azak Bog +30",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 Blasphemy 60 Spirit per socketed curse and Temporal Chains no reservation; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30 and Act 3 Azak Bog +30. Authored quest/loadout assumption; if the Act 3 reward is not yet taken, keep Mana Remnants 30 instead and delay the curse pair.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 36: Considered Casting requires a self-cast Spell that Hits; Zenith I requires a Spell that deals damage and is not used by Minions; Thrashing Vines is a self-cast physical Plant spell; Blasphemy turns the socketed Temporal Chains curse into an aura. Wildsurge applies to the Storm/Plant spells.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 36: Thrashing Vines targets an area and hits nearby enemies; Blasphemy + Temporal Chains applies a slowing curse aura around the player; Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; no minion/offering prerequisite is required.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 36: Entangle + Prolonged Duration I + Accelerated Growth + Considered Casting; Thunderstorm + Magnified Area I + Zenith I; Thrashing Vines unsupported; Blasphemy meta + Temporal Chains curse.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 36: By level 36 Thrashing Vines (Tier 9, drop level 32; character level 31), Blasphemy (Tier 8, drop level 27; character level 26), Temporal Chains (Tier 7, drop level 23; character level 22), Considered Casting (Tier 2, item level 16) and Zenith I (Tier 1) are available. Uncut support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 36: Entangle uses 3 supports; Thunderstorm uses 2; Thrashing Vines uses 0; Blasphemy sockets one curse gem",
+                "status": "inferred",
+                "source": "Entangle's third support needs a Lesser Jeweller's Orb (pinned items.json drop level 25), an authored drop target; Thunderstorm and the Blasphemy meta gem fit fresh two-socket gems. Keep Entangle at two supports until the orb drops. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 36: Authored level-36 bases have drop level <=36 (Chiming Staff 25, Feathered Tiara 33, Votive Raiment 33, Intricate Gloves 33, Feathered Sandals 33, Ornate Belt 31, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32). Nine Strength and eight Intelligence Attribute choices give 56/51 with the Druid base, covering level-36 spell requirements; authored target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-36 tree uses 43/43 passive points cumulatively; ascendancy stays at 2/8 points from the level-22 first trial. No passive or ascendancy refunds; the Mana Remnants to Blasphemy change is a gem loadout swap, not a tree respec.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-repulsion",
@@ -1438,7 +1748,69 @@
             "from": 36,
             "skill": "Forced Outcome"
           },
-          "act": 4
+          "act": 4,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Blasphemy with Temporal Chains 60 Spirit; Act 1 Freythorn +30 and Act 3 Azak Bog +30",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 Blasphemy 60 Spirit per socketed curse and Temporal Chains no reservation; src/presets/poe2/quest-rewards.yaml Act 1 +30 and Act 3 +30. Authored progression target, not observed.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 45: Prolonged Duration II supports Duration skills (Entangle and Thunderstorm); Zenith II supports damaging Spells not used by Minions; Considered Casting requires self-cast Spells that Hit; Concentrated Area requires an Area skill; Accelerated Growth requires Plant skills; Blasphemy requires a socketed curse. All active skills are self-cast with no minion dependency.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 45: Entangle, Thunderstorm and Thrashing Vines target enemies/ground areas; Accelerated Growth triggers on Overgrown plants (Thunderstorm rain or Boundless Growth); Blasphemy + Temporal Chains applies a nearby curse aura; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 45: Entangle + Prolonged Duration II + Accelerated Growth + Zenith II + Considered Casting; Thunderstorm + Magnified Area II + Prolonged Duration II + Zenith II; Thrashing Vines + Concentrated Area + Accelerated Growth + Zenith II; Blasphemy meta + Temporal Chains.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 45: By level 45 the Tier 3 supports Prolonged Duration II, Zenith II and Magnified Area II (item level 33) are available alongside Concentrated Area (Tier 1) and Accelerated Growth (Tier 2); active gems were available earlier. Uncut support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 45: Entangle uses 4 supports; Thunderstorm and Thrashing Vines use 3 each; Blasphemy sockets one curse gem",
+                "status": "inferred",
+                "source": "Entangle's fourth support needs a Greater Jeweller's Orb (pinned items.json drop level 45), an authored target; Thunderstorm and Thrashing Vines need a Lesser Orb (drop level 25) for three supports. Keep a three-support Entangle until the Greater Orb is owned. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 45: Authored level-45 bases have drop level <=45 (Rending Staff 33, Druidic Circlet 45, Altar Robe 40, Ominous Gloves 45, Flax Sandals 45, Double Belt 44, Stellar Amulet 25, Topaz Ring 16, Iron Ring 1; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Eleven Strength and eleven Intelligence Attribute choices give 66/66 with the Druid base; authored target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-45 tree uses 56/56 passive points cumulatively; ascendancy rises to 4/8 points at the level-40 second trial by adding Critical Damage Bonus on You and The Lesser Harm to the connected Oracle allocation. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1448,7 +1820,7 @@
           "id": "maps-entry",
           "level": 52,
           "label": "Desensitisation, Heavy Buffer and the first maps",
-          "summary": "The first maps points add Desensitisation and Heavy Buffer, extending critical damage while starting the Energy Shield shell. Arcane Nature and Aspiring Genius already feed Arcane Surge from critical hits, and Prolonged Duration II keeps Thunderstorm and curses up while Blasphemy with Temporal Chains handles safety.",
+          "summary": "The first maps points add Desensitisation and Heavy Buffer, extending critical damage while starting the Energy Shield shell. Arcane Nature and Aspiring Genius already feed Arcane Surge from critical hits, and Prolonged Duration II keeps Entangle and Thunderstorm up while Blasphemy with Temporal Chains handles safety.",
           "main": "Entangle",
           "gems": [
             {
@@ -1526,13 +1898,75 @@
             "from": 45,
             "skill": "Desensitisation"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Blasphemy with Temporal Chains 60 Spirit; Act 1 Freythorn +30 and Act 3 Azak Bog +30",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 Blasphemy 60 Spirit per socketed curse and Temporal Chains no reservation; src/presets/poe2/quest-rewards.yaml Act 1 +30 and Act 3 +30. Authored progression target, not observed; Storm and Mana Remnants are not active reservations here.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 52: Rapid Casting II requires a Spell without Instant/FixedCastTime exclusions; Prolonged Duration II requires Duration; Zenith II requires damaging Spells not used by Minions; Considered Casting requires self-cast Spells that Hit; Blasphemy turns Temporal Chains into an aura. No active skill depends on a minion or weapon skill.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 52: Entangle and Thunderstorm target ground/enemy areas; Thrashing Vines targets an area and hits nearby enemies; Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; Blasphemy + Temporal Chains curses nearby enemies; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 52: Entangle + Prolonged Duration II + Accelerated Growth + Zenith II + Considered Casting; Thunderstorm + Magnified Area II + Prolonged Duration II + Zenith II + Rapid Casting II; Thrashing Vines + Concentrated Area + Accelerated Growth + Zenith II + Rapid Casting II; Blasphemy meta + Temporal Chains.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 52: By level 52 Rapid Casting II (Tier 4, item level 45) is available; all earlier supports are available and active gems were acquired earlier. Uncut support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 52: Entangle, Thunderstorm and Thrashing Vines each use 4 supports; Blasphemy sockets one curse gem",
+                "status": "inferred",
+                "source": "Each four-support link needs a Greater Jeweller's Orb (pinned items.json drop level 45), an authored target. Keep three-support fallback links until the orbs are owned. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 52: Authored level-52 bases have drop level <=52 (Roaring Staff 49, Jade Tiara 50, Cursespeaker's Robe 48, Embellished Gloves 51, Bangled Sandals 51, Mail Belt 40, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Stone Charm 8). Twelve Strength and twelve Intelligence Attribute choices give 71/71 with the Druid base; authored target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-52 tree uses 67/67 passive points cumulatively; ascendancy remains 4/8 points from the level-40 second trial. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-lightning",
           "level": 62,
           "label": "Cut to the Bone and the third trial",
-          "summary": "Ten points add Cut to the Bone with physical and spell critical damage nodes, boosting critical spell damage and Impale magnitude. The third trial at level 60 adds Critical Hit Chance and Forced Outcome so your hits reroll until they crit, with 30% less critical damage bonus per failed roll.",
+          "summary": "Ten points add Cut to the Bone with physical and spell critical damage nodes, boosting critical spell damage. The third trial at level 60 adds Critical Hit Chance and Forced Outcome so your hits reroll until they crit, losing 50% less Critical Damage Bonus on each missed reroll (additive, so repeated misses stack until the crit succeeds).",
           "main": "Entangle",
           "gems": [
             {
@@ -1573,7 +2007,7 @@
               ]
             }
           ],
-          "watch": "The level-60 third trial adds Critical Hit Chance and Forced Outcome, making every plant hit a reliable critical strike for Forced Outcome. Heft (tier 5, item level 55) replaces Zenith II on Thrashing Vines and raises its maximum physical hit. Keep Blasphemy with Temporal Chains until the level-75 switch.",
+          "watch": "The level-60 third trial adds Critical Hit Chance and Forced Outcome, making plant hits reliable critical strikes; each missed reroll subtracts another 50% less Critical Damage Bonus additively until the crit succeeds. Heft (tier 5, item level 55) replaces Zenith II on Thrashing Vines and raises its maximum physical hit. Keep Blasphemy with Temporal Chains until the level-75 switch.",
           "goals": [
             "Run the third trial at level 60 and add Critical Hit Chance and Forced Outcome.",
             "Swap Heft onto Thrashing Vines as tier-5 supports (item level 55) become available.",
@@ -1610,7 +2044,69 @@
             "from": 52,
             "skill": "The Unseen Path"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Blasphemy with Temporal Chains 60 Spirit; Act 1 Freythorn +30 and Act 3 Azak Bog +30",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 Blasphemy 60 Spirit per socketed curse and Temporal Chains no reservation; src/presets/poe2/quest-rewards.yaml Act 1 +30 and Act 3 +30. Authored progression target, not observed; Mana Remnants is not active here.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 62: Heft supports damaging Skills and increases maximum Physical Damage of Hits; Thrashing Vines is a physical Plant spell; Prolonged Duration II supports Entangle and Thunderstorm; Zenith II supports damaging Spells not used by Minions; Considered Casting requires self-cast Spells that Hit; Blasphemy requires Temporal Chains. No minion or weapon-skill dependency.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 62: Entangle, Thunderstorm and Thrashing Vines target enemies/ground areas; Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; Blasphemy + Temporal Chains slows nearby enemies; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 62: Entangle + Prolonged Duration II + Accelerated Growth + Zenith II + Considered Casting; Thunderstorm + Magnified Area II + Prolonged Duration II + Zenith II + Rapid Casting II; Thrashing Vines + Concentrated Area + Heft + Accelerated Growth + Rapid Casting II; Blasphemy meta + Temporal Chains.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 62: By level 62 Heft (Tier 5, item level 55) is available; all earlier supports are available and active gems were acquired earlier. Uncut support drops are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 62: Entangle, Thunderstorm and Thrashing Vines each use 4 supports; Blasphemy sockets one curse gem",
+                "status": "inferred",
+                "source": "Each four-support link needs a Greater Jeweller's Orb (pinned items.json drop level 45), an authored target; keep three-support fallbacks until the orbs are owned. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 62: Authored level-62 bases have drop level <=62 (Paralysing Staff 54, Magus Tiara 61, Havoc Raiment 61, Adorned Gloves 61, Dunerunner Sandals 59, Heavy Belt 50, Stellar Amulet 25, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fourteen Strength and fourteen Intelligence Attribute choices give 81/81 with the Druid base; authored target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-62 tree uses 77/77 passive points cumulatively; ascendancy rises to 6/8 points at the level-60 third trial by adding Critical Hit Chance and Forced Outcome to the connected Oracle allocation. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-es",
@@ -1669,11 +2165,13 @@
               ]
             }
           ],
-          "watch": "The level-75 fourth trial finishes the Oracle tree: add the second Passive Point and Entwined Realities. Cast on Critical reserves 100 Spirit and Mana Remnants adds 30; a Solar Amulet's Spirit implicit plus a +Spirit roll covers the extra 30. With a Perfect Jeweller's Orb, replace Prolonged Duration II on Entangle with Physical Mastery and Rapid Casting II.",
+          "watch": "The level-75 fourth trial finishes the Oracle tree: add the second Passive Point and Entwined Realities. Cast on Critical reserves 100 Spirit and Mana Remnants adds 30; full ledger: 100 quest Spirit is Act 1 Freythorn +30, Act 3 Azak Bog +30 and Act 5 Kriar Village +40, and a Solar Amulet's +10 to +15 implicit plus the authored +25 explicit roll adds at least 35. If the Interlude is skipped, only 60 quest Spirit plus gear is available: keep Cast on Critical and Mana Remnants offline and stay on the level-62 manual Thunderstorm/Blasphemy setup until Kriar Village and Spirit gear reach 130; with 100 quest Spirit but no amulet roll, run Cast on Critical alone and leave Mana Remnants off. With two Perfect Jeweller's Orbs (item level 65), give both Entangle and Thrashing Vines five supports; until you own both, keep one link at four supports (for example keep Prolonged Duration II or omit a support). The Cast on Critical meta group sockets Thunderstorm plus four supports into its five sockets, needing a third Perfect Jeweller's Orb, or drop one support such as Magnified Area II; fresh meta gems have two sockets.",
           "goals": [
             "Run the fourth trial at level 75 and take the second Passive Point and Entwined Realities.",
             "Socket Thunderstorm into Cast on Critical with Boundless Energy II, Energy Retention, Efficiency II and Magnified Area II; keep self-cast Vulnerability instead of Blasphemy.",
             "Equip Nightscale or rare Energy Shield gloves and a +Spirit Solar Amulet, then bring Mana Remnants, Harmonic Remnants II and Remnant Potency online.",
+            "Use two Perfect Jeweller's Orbs for five supports each on Entangle and Thrashing Vines, plus a third Perfect Orb for the five-socket Cast on Critical meta link; keep four-support fallbacks until the orbs are owned.",
+            "If the Interlude is skipped or the +Spirit roll is missing, keep Cast on Critical and Mana Remnants offline and stay on the manual Thunderstorm setup until the 130 Spirit total is reachable.",
             "Reach 75% elemental and 60% chaos resistance with the Energy Shield chest equipped."
           ],
           "lookFor": [
@@ -1710,7 +2208,69 @@
             "from": 62,
             "skill": "Entwined Realities"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Cast on Critical 100 + Mana Remnants 30 = 130 required; 135 available = 100 quest (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) + Solar Amulet implicit +10 minimum + authored +25 explicit Spirit",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 CastOnCrit spiritReservationFlat 100 and ManaRemnantsPlayer 30, with no reservation multiplier added by its support gems in pinned data; src/presets/poe2/quest-rewards.yaml Spirit rewards 30+30+40. Authored Solar Amulet target rolls add at least 35 Spirit (not observed). Fallback if Interlude is skipped: only 60 quest Spirit + 35 gear = 95, below 130; keep Cast on Critical and Mana Remnants offline and stay on the level-62 manual Thunderstorm/Blasphemy setup until Kriar Village and gear reach 130. With 100 quest Spirit and no +Spirit roll, Cast on Critical alone (100) fits and Mana Remnants stays off.",
+                "available": 135,
+                "required": 130
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 75: Entangle and Thrashing Vines are self-cast physical Plant spells with crit chance; their critical hits feed Cast on Critical, which triggers the socketed Thunderstorm. Physical Mastery supports Physical skills; Accelerated Growth supports Plant skills; Considered Casting requires self-cast Spells that Hit; Boundless Energy II and Energy Retention support the meta skill; Efficiency II cannot support Spirit-reserving Cast on Critical and applies to Thunderstorm; Magnified Area II supports Area skills; Heightened Curse supports Vulnerability; Harmonic Remnants II and Remnant Potency support Mana Remnants. No minion or offering prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 75: Entangle, Thunderstorm and Thrashing Vines target enemies/ground areas; Cast on Critical triggers Thunderstorm when critical hits build Energy; Vulnerability curses enemies; Mana Remnants spawns remnants from enemies affected by Elemental Ailments (not generic kills); Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 75: Entangle + Accelerated Growth + Zenith II + Considered Casting + Physical Mastery + Rapid Casting II; Thrashing Vines + Concentrated Area + Heft + Considered Casting + Rapid Casting II + Physical Mastery; Cast on Critical meta + Thunderstorm socketed spell with Boundless Energy II and Energy Retention on the meta and Efficiency II and Magnified Area II on Thunderstorm; Vulnerability + Heightened Curse + Magnified Area II; Mana Remnants + Harmonic Remnants II + Remnant Potency. All support require/exclude rules from pinned PoB2 Gems.lua are respected.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 75: By level 75 Cast on Critical (Tier 14, drop level 59; character level 58 and 100 Intelligence), Physical Mastery (Tier 5, item level 55), Heightened Curse (Tier 5, item level 55), Boundless Energy II (Tier 4, item level 45), Energy Retention (Tier 3, item level 33), Efficiency II (Tier 4, item level 45), Magnified Area II (Tier 3, item level 33), Harmonic Remnants II (Tier 3, item level 33) and Remnant Potency (Tier 3, item level 33) are available. Uncut support drops and meta gem acquisition are not guaranteed.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 75: Entangle and Thrashing Vines each use 5 supports; Cast on Critical meta sockets Thunderstorm plus 4 supports (5 socketed gems); Curse and Mana groups use 2 supports each",
+                "status": "inferred",
+                "source": "Each five-support six-link needs a Perfect Jeweller's Orb (pinned items.json drop level 65): two Perfect Orbs cover Entangle and Thrashing Vines, and a third Perfect Orb is needed to place Thunderstorm plus four supports inside the Cast on Critical meta gem (fresh gems/meta have two sockets). Keep one link or the meta group at four supports (or drop Magnified Area II) until the third orb is owned; the two-support Curse and Mana groups fit fresh gems. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 75: Authored level-75 gear bases have drop level <=75 (Sanctified Staff 58, Skycrown Tiara 65, Vile Robe 65, Nightscale unique ilvl75, Bound Sandals 65, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; Thawing Charm 12, Dousing Charm 32, Silver Charm 10). Fifteen Strength and fifteen Intelligence Attribute choices give 86/86 with the Druid base plus +20 Strength on Ring 1 and +20 Intelligence on the helmet, +25 on the amulet and +16 on Nightscale. Nightscale rolls stay within pinned PoB2 v0.26.0 ranges (60-100% ES, 30-40% Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance, 100% critical-recent mana regeneration and the no-crit regeneration lock); authored Siren's Scales Level 11 is a conservative observed minimum (observed items 11-18, grant line omitted from pinned unique text). Solar Amulet implicit is +(10-15) Spirit plus authored +25 explicit Spirit. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-75 tree uses 98/98 passive points cumulatively; ascendancy reaches 8/8 points at the level-75 fourth trial by adding the second Passive Point and Entwined Realities to the connected Oracle allocation. No passive or ascendancy refunds; trial gates 22/40/60/75 are satisfied.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1773,7 +2333,7 @@
               ]
             }
           ],
-          "watch": "Entangle crits trigger Cast on Critical, so critical chance and critical damage bonus scale both the plants and the automated storm. Keep Mana Remnants active only with enough Spirit gear for the 130 total; both Thunderstorm and the curse need separate support copies. Nightscale and Energy Shield bases turn the Energy Shield passives on.",
+          "watch": "Entangle crits trigger Cast on Critical, so critical chance and critical damage bonus scale both the plants and the automated storm. Keep Mana Remnants active only with the full 130 Spirit ledger (100 quest Spirit from Act 1 Freythorn, Act 3 Azak Bog and Act 5 Kriar Village plus at least 30 from the Solar Amulet and +Spirit roll); without it keep Cast on Critical and Mana Remnants offline and use manual Thunderstorm. Shared supports need separate gem copies, and Nightscale and Energy Shield bases turn the Energy Shield passives on.",
           "goals": [
             "Take Repulsion, Radial Force and Shredding Force with the area and spell critical damage nodes.",
             "Keep critical hit chance and critical damage bonus balanced against Energy Shield and resistance gear.",
@@ -1813,13 +2373,75 @@
             "from": 75,
             "skill": "Repulsion"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Cast on Critical 100 + Mana Remnants 30 = 130 required; 140 available = 100 quest (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) + Solar Amulet implicit +10 minimum + authored +30 explicit Spirit",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 CastOnCrit spiritReservationFlat 100 and ManaRemnantsPlayer 30; src/presets/poe2/quest-rewards.yaml Spirit rewards 30+30+40; authored Solar Amulet target rolls add at least 40 Spirit (not observed). Fallback if Interlude is skipped: 60 quest Spirit + 40 gear = 100, below 130; keep Cast on Critical and Mana Remnants offline until Kriar Village and gear reach 130. With 100 quest Spirit and no +Spirit roll, Cast on Critical alone fits and Mana Remnants stays off.",
+                "available": 140,
+                "required": 130
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 85: Same active and meta dependencies as level 75: physical Plant crits from Entangle and Thrashing Vines feed Cast on Critical, which triggers socketed Thunderstorm; Physical Mastery supports Physical skills; Accelerated Growth supports Plant skills; Considered Casting requires self-cast Spells that Hit; Boundless Energy II and Energy Retention support Cast on Critical; Efficiency II and Magnified Area II support Thunderstorm; Heightened Curse supports Vulnerability; Remnant supports support Mana Remnants. No minion or offering prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 85: Entangle, Thunderstorm and Thrashing Vines target enemies/ground areas; Cast on Critical triggers Thunderstorm on critical hits; Vulnerability curses enemies; Mana Remnants requires enemies affected by Elemental Ailments (not generic kills); Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 85: Entangle + Accelerated Growth + Zenith II + Considered Casting + Physical Mastery + Rapid Casting II; Thrashing Vines + Concentrated Area + Heft + Considered Casting + Rapid Casting II + Physical Mastery; Cast on Critical meta + Thunderstorm with Boundless Energy II, Energy Retention, Efficiency II and Magnified Area II; Vulnerability + Heightened Curse + Magnified Area II; Mana Remnants + Harmonic Remnants II + Remnant Potency. Support compatibility matches pinned PoB2 Gems.lua require/exclude rules.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 85: All level-85 gems and supports were available by level 75; Cast on Critical requires character level 58 and 100 Intelligence, and the Tier 5 supports require item level 55. No new gem is introduced at level 85.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 85: Entangle and Thrashing Vines each use 5 supports; Cast on Critical meta sockets Thunderstorm plus 4 supports; Curse and Mana groups use 2 supports each",
+                "status": "inferred",
+                "source": "Two Perfect Jeweller's Orbs (pinned items.json drop level 65) cover Entangle and Thrashing Vines, and a third Perfect Orb is needed for the five-socket Cast on Critical meta group; keep four-support fallbacks until owned. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 85: Authored level-85 bases have drop level <=85 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl85, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Seventeen Strength and seventeen Intelligence choices give 96/96 with the Druid base plus gear Intelligence and Strength. Nightscale ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28%, 100% critical-recent mana regeneration and the no-crit lock are within pinned PoB2 v0.26.0 ranges; Siren's Scales Level 11 is a conservative observed minimum. Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-85 tree uses 108/108 passive points cumulatively; ascendancy stays 8/8 points from the level-75 fourth trial. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The last points add Touch of the Grave, Crypt Keeper and Might of the Ossuary with Pin Buildup and damage against Pinned enemies. Physical spell critical hits build Pin, Ossification adds extra physical damage against Pinned targets, and Might of the Ossuary makes hits ignore their physical damage reduction. Finish 20% quality on both six-links and upgrade the staff and amulet spell levels.",
+          "summary": "The last points add Touch of the Grave, Crypt Keeper and Might of the Ossuary with Pin Buildup and damage against Pinned enemies. Physical spell critical hits build Pin, Ossification adds extra physical damage against Pinned targets, and Might of the Ossuary makes hits ignore their physical damage reduction. The level-100 tree uses 121 of 123 available passive points, leaving 2 unspent. Finish 20% quality on both six-links and upgrade the staff and amulet spell levels.",
           "main": "Entangle",
           "gems": [
             {
@@ -1873,11 +2495,12 @@
               ]
             }
           ],
-          "watch": "Prioritize the Pin cluster for bosses: Touch of the Grave makes physical spell critical hits build Pin, Crypt Keeper supplies Defiler, and Might of the Ossuary ignores physical damage reduction on Pinned enemies. Keep the Solar Amulet +Spirit roll so Cast on Critical and Mana Remnants stay active; a rare staff with physical spell levels and cast speed beats a small damage roll.",
+          "watch": "Prioritize the Pin cluster for bosses: Touch of the Grave makes physical spell critical hits build Pin, Crypt Keeper supplies Defiler, and Might of the Ossuary ignores physical damage reduction on Pinned enemies. The checkpoint uses 121 of 123 passive points (2 unspent) with no respec. Keep the Solar Amulet +Spirit roll so Cast on Critical and Mana Remnants stay active; a rare staff with physical spell levels and cast speed beats a small damage roll.",
           "goals": [
             "Take Touch of the Grave, Crypt Keeper and Might of the Ossuary with the Pin Buildup and Pinned damage nodes.",
             "Finish 20% quality on Entangle and Thrashing Vines, then upgrade the staff and amulet spell levels.",
-            "Re-check resistance caps and keep at least 130 Spirit with the Solar Amulet and +Spirit roll."
+            "Re-check resistance caps and keep at least 130 Spirit with the Solar Amulet and +Spirit roll.",
+            "The level-100 tree spends 121 of 123 passive points, leaving 2 unspent; keep them unspent or spend them only on a verified upgrade."
           ],
           "lookFor": [
             {
@@ -1912,7 +2535,69 @@
             "from": 85,
             "skill": "Touch of the Grave"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "single authored weapon set / Spirit: Cast on Critical 100 + Mana Remnants 30 = 130 required; 140 available = 100 quest (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) + Solar Amulet implicit +10 minimum + authored +30 explicit Spirit",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 CastOnCrit spiritReservationFlat 100 and ManaRemnantsPlayer 30; src/presets/poe2/quest-rewards.yaml Spirit rewards 30+30+40; authored Solar Amulet target rolls add at least 40 Spirit (not observed). Fallback if Interlude is skipped: 60 quest Spirit + 40 gear = 100, below 130; keep Cast on Critical and Mana Remnants offline until Kriar Village and gear reach 130. With 100 quest Spirit and no +Spirit roll, Cast on Critical alone fits and Mana Remnants stays off.",
+                "available": 140,
+                "required": 130
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Level 100: Same core dependencies as level 85, plus Abundant Remnants II supports Mana Remnants (a Remnant skill). Physical spell critical hits from Entangle/Thrashing Vines trigger Cast on Critical and build Pin for Touch of the Grave; Crypt Keeper supplies Defiler and Might of the Ossuary works against Pinned enemies. No minion or offering prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json); 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Level 100: Entangle, Thrashing Vines and Thunderstorm target enemies/ground areas; Cast on Critical triggers Thunderstorm on critical hits; Vulnerability curses enemies; Mana Remnants spawns remnants from enemies affected by Elemental Ailments (not generic kills); Accelerated Growth triggers on Overgrown plants from Thunderstorm rain or Boundless Growth; Pin effects target enemies hit by physical spell critical hits; no minion/offering/corpse prerequisite.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions for Entangle, Thrashing Vines, Thunderstorm, Mana Remnants, Accelerated Growth, Blasphemy and curses; Pinned PoB2 v0.26.0 source and RePoE 1.0.0.2.4 committed facts (src/generated/poe2/gems.json, items.json, tree-geometry.json).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Level 100: Entangle + Accelerated Growth + Zenith II + Considered Casting + Physical Mastery + Rapid Casting II; Thrashing Vines + Concentrated Area + Heft + Considered Casting + Rapid Casting II + Physical Mastery; Cast on Critical meta + Thunderstorm with Boundless Energy II, Energy Retention, Efficiency II and Magnified Area II; Vulnerability + Heightened Curse + Magnified Area II; Mana Remnants + Harmonic Remnants II + Remnant Potency + Abundant Remnants II. All links respect pinned PoB2 support types and exclusions.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua support require/exclude types and RePoE tags; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) cross-check of common links.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Level 100: Abundant Remnants II (Tier 4, item level 45) is available by level 100; every other gem and support was available by level 75. Uncut support drops remain unguaranteed targets.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua Tier/drop data, RePoE 1.0.0.2.4 items.json drop levels, repo support-tier thresholds (Tier 2=item level 16, Tier 3=33, Tier 4=45, Tier 5=55) and src/presets/poe2/quest-rewards.yaml; gem drops are targets, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Level 100: Entangle and Thrashing Vines each use 5 supports; Cast on Critical meta sockets Thunderstorm plus 4 supports; Curse uses 2 supports; Mana Remnants uses 3 supports",
+                "status": "inferred",
+                "source": "Entangle, Thrashing Vines and the Cast on Critical meta group each need a Perfect Jeweller's Orb (pinned items.json drop level 65), three total; Mana Remnants's third support needs a Lesser Jeweller's Orb (drop level 25). Keep four-support and two-support fallbacks until owned. Pinned items.json Jeweller's Orb drop levels 25/45/65; fresh gems have two support sockets and the orbs raise them to 3/4/5. Authored link targets are not observed drops. 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) shows authored gem/generic socket patterns only, not proof of orb ownership.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Level 100: Authored level-100 bases have drop level <=100 (Reflecting Staff 70, Sorcerous Tiara 70, Vile Robe 65, Nightscale unique ilvl100, Sandsworn Sandals 75, Fine Belt 61, Solar Amulet 30, Topaz Ring 16, Prismatic Ring 35; charms drop level <=32). Twenty Strength and nineteen Intelligence choices give 111/106 with the Druid base plus gear Intelligence and Strength. Nightscale rolls are within pinned PoB2 v0.26.0 ranges: ES 90% (60-100), Critical Hit Chance 40% (capped from 45 to the pinned 30-40 range), Intelligence +20 (10-20), Cold Resistance +30% (20-30), 100% critical-recent mana regeneration and the no-crit lock; Siren's Scales Level 11 is a conservative observed minimum from observed grants 11-18 (grant line omitted from pinned unique text). Solar Amulet implicit +(10-15) Spirit plus authored +30 explicit Spirit supports the 130 Spirit plan. Authored gear is a target, not observed.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json base drop levels and PoB2 v0.26.0 base/unique data; pinned tree attribute overrides and authored guide gear targets; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) for observed Nightscale grant-level range. Gear target is authored, not measured.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Level-100 tree uses 121/123 passive points, leaving 2 unspent; all checkpoints are cumulative connected allocations and ascendancy remains 8/8 points. No passive or ascendancy refunds.",
+                "status": "validated",
+                "source": "Pinned tree geometry, src/presets/poe2/quest-rewards.yaml and Pinned 1.0 tree src/generated/poe2/tree-geometry.json and scripts/builds-poe2/verify.mjs validate cumulative connected checkpoints, point budgets and trial gates; 2026-12-15 owner-supplied offline profiles imported under .cache/evidence/poe2/entangle-oracle (local, raw codes not committed) has no historical progression records.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1937,15 +2622,16 @@
   ],
   "guide": {
     "summary": {
-      "text": "Entangle sends a physical fissure through a pack and leaves Slowing vines behind; Thunderstorm Drenches enemies and makes those vines Overgrown, and Accelerated Growth turns them into explosions. Take Wildsurge Incantation early, add physical critical support and Oracle Forced Outcome, then socket Thunderstorm in Cast on Critical so your Entangle crits trigger the storm automatically. Keep Intelligence and Spirit high for the endgame links.",
+      "text": "Entangle sends a physical fissure through a pack and leaves Slowing vines behind; Thunderstorm Drenches enemies and makes those vines Overgrown, and Accelerated Growth triggers explosive blooming flowers from Overgrown plants. Take Wildsurge Incantation early, add physical critical support and Oracle Forced Outcome, then socket Thunderstorm in Cast on Critical so your Entangle crits trigger the storm automatically. Keep Intelligence and Spirit high for the endgame links.",
       "facts": [
         "Wildsurge Incantation is the only passive keystone allocated.",
-        "Cast on Critical reserves 100 Spirit and Mana Remnants reserves 30 Spirit; a Solar Amulet and a +Spirit roll cover the extra 30.",
-        "The final Oracle allocation is Passive Point, The Unseen Path, Critical Damage Bonus on You, The Lesser Harm, Critical Hit Chance, Forced Outcome, Passive Point and Entwined Realities."
+        "Cast on Critical reserves 100 Spirit and Mana Remnants reserves 30 Spirit; 100 quest Spirit is Act 1 Freythorn +30, Act 3 Azak Bog +30 and Act 5 Kriar Village +40, while the Solar Amulet implicit plus a +Spirit roll adds at least the remaining 30. If the Interlude is skipped, keep both reservations offline until Kriar Village or gear Spirit reaches 130.",
+        "The final Oracle allocation is Passive Point, The Unseen Path, Critical Damage Bonus on You, The Lesser Harm, Critical Hit Chance, Forced Outcome, Passive Point and Entwined Realities.",
+        "Progression at levels 1-29, 45, 52, 62, 75 and 100 is inferred; only levels 36 and 85 have exact 2026-12-15 samples, the level-85 sample includes one excluded Spell Totem variant, cohort mode/variant metadata is unknown, and the build is not yet playtested."
       ]
     },
     "leveling": {
-      "text": "Start with Entangle from your first Uncut Skill Gem; Thunderstorm arrives at level 14 and Thrashing Vines at 31. Follow the corridor to Wildsurge Incantation at 14, then take Relentless Vindicator, Lasting Incantations and the plant clusters. Run the first trial at 22 for the Passive Point and The Unseen Path, swap Mana Remnants for Blasphemy with Temporal Chains once you have 60 Spirit, and add Critical Damage Bonus on You and The Lesser Harm at the level-40 trial.",
+      "text": "The Druid starts with Volcano on a Voltaic Staff; cut Entangle from your first Uncut Skill Gem. Thunderstorm arrives at level 14 and Thrashing Vines at 31. Follow the corridor to Wildsurge Incantation at 14, then take Relentless Vindicator, Lasting Incantations and the plant clusters. Run the first trial at 22 for the Passive Point and The Unseen Path, swap Mana Remnants for Blasphemy with Temporal Chains once you have 60 Spirit, and add Critical Damage Bonus on You and The Lesser Harm at the level-40 trial.",
       "facts": [
         "Wildsurge Incantation is allocated at level 14 and cuts Entangle and Thunderstorm duration by 75%.",
         "The level-22 first trial takes the Passive Point and The Unseen Path; the level-40 second trial adds Critical Damage Bonus on You and The Lesser Harm.",
@@ -1953,18 +2639,19 @@
       ]
     },
     "maps": {
-      "text": "Enter maps with Lasting Incantations, Dangerous Blossom, Constricting and Return to Nature. Take Critical Hit Chance and Forced Outcome at 60, then at 75 add the second passive point and Entwined Realities, move Thunderstorm into Cast on Critical and add Mana Remnants using a +Spirit Solar Amulet. Bring Heavy Buffer, Enhanced Barrier and Illuminated Crown online as Energy Shield gear replaces campaign rares.",
+      "text": "Enter maps with Lasting Incantations, Dangerous Blossom, Constricting and Return to Nature. Take Critical Hit Chance and Forced Outcome at 60, then at 75 add the second passive point and Entwined Realities, move Thunderstorm into Cast on Critical and add Mana Remnants using a +Spirit Solar Amulet. The 130 Spirit plan needs 100 quest Spirit (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) plus at least 30 from gear; if the Interlude is skipped, keep Cast on Critical and Mana Remnants offline and stay on manual Thunderstorm until Kriar Village or enough Spirit gear reaches 130.",
       "facts": [
-        "Cast on Critical needs character level 58 and 100 Intelligence, and reserves 100 Spirit; Mana Remnants adds 30 Spirit.",
+        "Cast on Critical needs character level 58 and 100 Intelligence and reserves 100 Spirit; Mana Remnants adds 30 Spirit. The 130 total uses 100 quest Spirit (Act 1 Freythorn +30, Act 3 Azak Bog +30, Act 5 Kriar Village +40) and a Solar Amulet implicit plus a +Spirit roll; if the Interlude is skipped, keep Cast on Critical and Mana Remnants offline until Kriar Village or gear Spirit reaches 130. With 100 quest Spirit and no +Spirit roll, run Cast on Critical alone and leave Mana Remnants off.",
         "The level-60 third trial adds Critical Hit Chance and Forced Outcome; the level-75 fourth trial adds the second Passive Point and Entwined Realities.",
-        "Nightscale grants Siren's Scales, a persistent buff that drains mana to reduce Physical and Cold hit damage taken."
+        "Nightscale grants Siren's Scales (observed 2026-12-15 Nightscale items grant Level 11-18 Siren's Scales; the pinned PoB2 unique text omits the grant line, so authored Level 11 is a conservative observed minimum), a persistent buff that drains mana to reduce Physical and Cold hit damage taken.",
+        "Entangle and Thrashing Vines each need five supports and a Perfect Jeweller's Orb (drop level 65) at level 75; the Cast on Critical meta group sockets Thunderstorm plus four supports into its five sockets, requiring a third Perfect Jeweller's Orb or dropping one support."
       ]
     },
     "bossing": {
-      "text": "Curse the boss with Vulnerability, then alternate Thrashing Vines and Entangle while your critical hits trigger Thunderstorm through Cast on Critical. The storm keeps the boss Drenched and the vines Overgrown for Accelerated Growth explosions. Refresh Entangle often because Wildsurge cuts its duration, and stay at staff range to dodge.",
+      "text": "Curse the boss with Vulnerability, then alternate Thrashing Vines and Entangle while your critical hits trigger Thunderstorm through Cast on Critical. The storm keeps the boss Drenched and the vines Overgrown, and Accelerated Growth triggers explosive blooming flowers from Overgrown plants. Refresh Entangle often because Wildsurge cuts its duration, and stay at staff range to dodge.",
       "facts": [
         "Curse with Vulnerability, then alternate Thrashing Vines and Entangle; Cast on Critical triggers Thunderstorm from those critical hits.",
-        "Accelerated Growth only detonates plants after Thunderstorm has made them Overgrown.",
+        "Accelerated Growth triggers an explosive blooming flower when a supported Plant skill Overgrows, whether from Thunderstorm's rain or Boundless Growth's 20% immediate Overgrow chance; it does nothing on fresh plants.",
         "Not yet playtested; exact 1.0 vine limits and unique rolls remain unverified."
       ]
     }
@@ -1982,10 +2669,11 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-15",
       "notes": [
-        "Updated from the 2026-12-15 1.0 Druid Oracle evidence batch (65 profiles, levels 30-96; exact anchors at levels 36 and 85): physical critical Entangle and Thrashing Vines with Wildsurge Incantation and Oracle Forced Outcome replace the legacy lightning-storm setup.",
-        "Reworked the passive checkpoints into one connected 121-point tree covering Relentless Vindicator, Lasting Incantations, plant and physical clusters, Arcane Surge, Energy Shield and the Pin package; aligned ascendancy awards to The Unseen Path, The Lesser Harm, Forced Outcome and Entwined Realities and recorded attribute choices.",
-        "Added legal campaign gem timing (Thunderstorm 14, Thrashing Vines 31, Mana Remnants 10, Blasphemy 26), support tier and socket progression, Cast on Critical with Mana Remnants at 75+ on an explicit 130 Spirit budget, 1.0 support upgrades (removed Prolonged Duration III, elemental and Herald gems), real gear bases with a Solar Amulet + Spirit roll, Nightscale at 75+, and legal charm levels.",
-        "Validated with yaml:validate, builds:verify:poe2 and the pinned PoB2 live-export check; exact progression steps remain inferred and untested in game."
+        "Updated from the 2026-12-15 1.0 Druid Oracle evidence batch (65 profiles, levels 30-96): physical critical Entangle and Thrashing Vines with Wildsurge Incantation and Oracle Forced Outcome replace the legacy lightning-storm setup.",
+        "Evidence coverage: exact guide-level observations exist only at level 36 (1 sample) and level 85 (3 profiles, including 1 Spell Totem variant). Levels 1-29, 45, 52, 62, 75 and 100 are inferred from nearby anchors (28 to 30, 45 to 48, 52 to 54, 62 to 65, 75 to 73/77, 100 to 96). Cohort source/mode/variant/snapshot metadata is unknown; two totem profiles were excluded from build reasoning, and no single exact-level-85 non-totem profile shows Cast on Critical and Forced Outcome together.",
+        "Reworked the passive checkpoints into one connected 121-point tree covering Relentless Vindicator, Lasting Incantations, plant and physical clusters, Arcane Surge, Energy Shield and the Pin package; aligned ascendancy awards to The Unseen Path, The Lesser Harm, Forced Outcome and Entwined Realities and recorded attribute choices. The level-100 tree uses 121 of 123 points (2 unspent).",
+        "Added legal campaign gem timing (Thunderstorm 14, Thrashing Vines 31, Mana Remnants 10, Blasphemy 26), support tier and socket progression, Cast on Critical with Mana Remnants at 75+ on an explicit 130 Spirit ledger (100 quest Spirit = Act 1 Freythorn 30 + Act 3 Azak Bog 30 + Act 5 Kriar Village 40 plus Solar Amulet implicit and +Spirit roll, with fallback when the Interlude is skipped), 1.0 support upgrades (removed Prolonged Duration III, elemental and Herald gems), real gear bases with a Solar Amulet + Spirit roll, Nightscale at 75+, and legal charm levels.",
+        "Review corrections: Forced Outcome missed-reroll penalty is 50% less Critical Damage Bonus per reroll (additive, pinned PoB2 inevitableCritDamageBonusPerReroll=-50); Nightscale critical chance capped within the pinned 30-40% range with pinned/observed provenance for Siren's Scales grant level; Prolonged Duration II, Accelerated Growth flower trigger, Mana Remnants elemental-ailment condition, Druid Volcano/Voltaic Staff start and unused Impale line corrected; two Perfect Jeweller's Orbs are disclosed for Entangle and Thrashing Vines at 75 plus a third for the five-socket Cast on Critical meta group with four-support fallbacks; added structured gameplay facts to all 11 steps and a player-facing inference notice; structural checks passed (yaml:validate, builds:verify:poe2, pinned PoB2 live export) and the build remains untested in game."
       ]
     }
   ],
@@ -2865,14 +3553,15 @@
         "ilvl": 75,
         "budget": "authored",
         "mods": [
-          "Grants Skill: Level 13 Siren's Scales",
+          "Grants Skill: Level 11 Siren's Scales",
           "70% increased Energy Shield",
           "38% increased Critical Hit Chance",
           "+16 to Intelligence",
           "+26% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; grants Siren's Scales. Rare Energy Shield gloves with life, critical hit chance and resistances are the fallback."
+        "note": "Pauascale Gloves unique; authored rolls stay within pinned PoB2 v0.26.0 ranges ((60-100)% Energy Shield, (30-40)% increased Critical Hit Chance, +(10-20) Intelligence, +(20-30)% Cold Resistance) and match the pinned 100% Mana Regeneration Rate after a Critical Hit plus the no-crit lock. Pinned unique text omits the Siren's Scales grant line; observed 2026-12-15 Nightscale items grant Level 11-18, so authored Level 11 is a conservative observed minimum. Rare Energy Shield gloves with life, critical hit chance and resistances are the fallback."
       },
       {
         "slot": "Boots",
@@ -2990,14 +3679,15 @@
         "ilvl": 85,
         "budget": "authored",
         "mods": [
-          "Grants Skill: Level 13 Siren's Scales",
+          "Grants Skill: Level 11 Siren's Scales",
           "80% increased Energy Shield",
           "40% increased Critical Hit Chance",
           "+18 to Intelligence",
           "+28% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; grants Siren's Scales and mana regeneration after critical hits."
+        "note": "Pauascale Gloves unique; authored ES 80%, Critical Hit Chance 40%, Intelligence +18, Cold Resistance +28% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges and the no-crit regeneration lock is included. Siren's Scales Level 11 is an authored conservative minimum from observed grants of Level 11-18 (the pinned unique text omits the grant line)."
       },
       {
         "slot": "Boots",
@@ -3118,14 +3808,15 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "Grants Skill: Level 13 Siren's Scales",
+          "Grants Skill: Level 11 Siren's Scales",
           "90% increased Energy Shield",
-          "45% increased Critical Hit Chance",
+          "40% increased Critical Hit Chance",
           "+20 to Intelligence",
           "+30% to Cold Resistance",
-          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
+          "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently",
+          "Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"
         ],
-        "note": "Pauascale Gloves unique; grants Siren's Scales and mana regeneration after critical hits."
+        "note": "Pauascale Gloves unique; authored ES 90%, Critical Hit Chance 40% (capped to the pinned 30-40% range), Intelligence +20, Cold Resistance +30% and 100% critical-recent mana regeneration stay within pinned PoB2 v0.26.0 ranges and the no-crit regeneration lock is included. Siren's Scales Level 11 is an authored conservative minimum from observed grants of Level 11-18 (the pinned unique text omits the grant line)."
       },
       {
         "slot": "Boots",
@@ -3472,5 +4163,6 @@
         ]
       }
     ]
-  }
+  },
+  "notice": "Not yet playtested. Exact 2026-12-15 observations exist only at level 36 (1 sample) and level 85 (3 profiles, including 1 Spell Totem variant); levels 1-29, 45, 52, 62, 75 and 100 are inferred from nearby anchors (28 to 30, 45 to 48, 52 to 54, 62 to 65, 75 to 73/77, 100 to 96). Cohort source/mode/variant/snapshot metadata is unknown, two totem profiles were excluded from build reasoning, and no single exact-85 non-totem profile shows Cast on Critical and Forced Outcome together."
 }
