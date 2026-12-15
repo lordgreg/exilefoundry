@@ -711,14 +711,14 @@
               {
                 "check": "support-compatibility",
                 "context": "Spark + Rapid Casting I; Frost Bomb + Magnified Area I",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 1",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us/Spark, Frost_Bomb and Flame_Wall: tier 1, usable at level 1; poe2db.tw/us/Rapid_Casting_I and Magnified_Area_I: tier 1 supports (read 2026-12-14). No charm base drops before level 5.",
                 "satisfied": true
               },
@@ -839,14 +839,14 @@
               {
                 "check": "support-compatibility",
                 "context": "Spark + Rapid Casting I + Controlled Destruction; Frost Bomb + Magnified Area I",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 6",
-                "status": "inferred",
+                "status": "validated",
                 "source": "Spark, Frost Bomb and Flame Wall are tier 1 level-1 gems; Controlled Destruction, Rapid Casting I and Magnified Area I are tier 1 supports. Orb of Storms and Arc require level 14 and are intentionally not used yet (poe2db.tw/us pages, read 2026-12-14). Sapphire Charm base dropLevel 5; Thawing Charm base dropLevel 12.",
                 "satisfied": true
               },
@@ -887,8 +887,7 @@
               "gems": [
                 "Arc",
                 "Controlled Destruction",
-                "Unleash",
-                "Rapid Casting I"
+                "Unleash"
               ]
             },
             {
@@ -906,7 +905,7 @@
               ]
             }
           ],
-          "watch": "Orb of Storms expires after six bolts or 12 seconds and leaves a Lightning Infusion Remnant; collect it from any distance, then cast Arc for 100% more damage and extra chains. Until Siphon Elements at level 55, orb expiry is the only infusion source. Uninfused Arc still clears packs; place two orbs before a boss if Overabundance I is socketed and stand inside them.",
+          "watch": "Orb of Storms expires after six bolts or its duration ends (12-second base, cut to 6 seconds by Overabundance I) and leaves a Lightning Infusion Remnant; collect it from any distance, then cast Arc for 100% more damage and extra chains. Until Siphon Elements at level 55, orb expiry is the only infusion source. Arc runs two supports on a fresh gem; add a third only with a Lesser Jeweller's Orb from level 25. Uninfused Arc still clears packs; place two orbs before a boss if Overabundance I is socketed and stand inside them.",
           "goals": [
             "Level Arc and Orb of Storms together; do not let the orb gem fall behind.",
             "Swap the Act 1 wand for a staff or wand with + to Level of all Lightning Skills and Cast Speed.",
@@ -970,23 +969,23 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Arc + Controlled Destruction + Unleash + Rapid Casting I; Orb of Storms + Overabundance I",
-                "status": "inferred",
+                "context": "Arc + Controlled Destruction and Unleash (two supports, fitting a fresh gem); Orb of Storms + Overabundance I; Frost Bomb + Magnified Area I",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 14",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us/Arc and Orb_of_Storms: tier 5, character level 14 (read 2026-12-14); items.json base dropLevel 15. Controlled Destruction, Unleash, Rapid Casting I and Overabundance I are tier 1 supports; Considered Casting is tier 2 item level 16 and waits for the next step. Thawing Charm base dropLevel 12 and Stone Charm base dropLevel 8 are legal at level 14.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links are target socket counts; minimum functioning links are the active skills alone",
+                "context": "fresh gems have two support sockets; Arc uses two supports, Orb and Frost Bomb one each",
                 "status": "inferred",
-                "source": "Each listed group has one active skill plus at most five supports; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13). Minimum working links are the active skills alone; keep the prior link until a support or orb is owned.",
                 "satisfied": true
               },
               {
@@ -1018,9 +1017,7 @@
               "gems": [
                 "Arc",
                 "Controlled Destruction",
-                "Unleash",
-                "Considered Casting",
-                "Rapid Casting I"
+                "Unleash"
               ]
             },
             {
@@ -1028,8 +1025,7 @@
               "gems": [
                 "Orb of Storms",
                 "Overabundance I",
-                "Unleash",
-                "Considered Casting"
+                "Unleash"
               ]
             },
             {
@@ -1063,7 +1059,7 @@
               ]
             }
           ],
-          "watch": "Pre-cast Elemental Weakness: its base 1.5-second delay is reduced by Focused Curse. Stand inside Mana Tempest while spending mana and drop the tempest before Arc if mana runs dry. Orb expiry remains the only Lightning Infusion source until Siphon Elements at 55. Mana Remnants uses the Act 1 +30 Spirit; shared supports need separate copies.",
+          "watch": "Pre-cast Elemental Weakness: its base 1.5-second delay is reduced by Focused Curse. Stand inside Mana Tempest while spending mana and drop the tempest before Arc if mana runs dry. Orb expiry remains the only Lightning Infusion source until Siphon Elements at 55. Mana Remnants uses the Act 1 +30 Spirit; all links stay at two supports or fewer on fresh gems, and shared supports need separate copies.",
           "goals": [
             "Take the infusion smalls and Empowering Infusions; they scale Arc after consuming Lightning Infusion.",
             "Finish the Trial of the Sekhemas once the Act 2 boss is down; the first trial gate is level 22.",
@@ -1126,23 +1122,23 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "six links: Arc with four supports, Orb with three, Mana Tempest with Efficiency I and Arcane Surge, Elemental Weakness with Focused Curse, Frost Bomb with Magnified Area I and Potent Exposure, Mana Remnants with Harmonic Remnants I",
-                "status": "inferred",
+                "context": "six links, each with at most two supports: Arc + Controlled Destruction and Unleash; Orb + Overabundance I and Unleash; Mana Tempest + Efficiency I and Arcane Surge; Elemental Weakness + Focused Curse; Frost Bomb + Magnified Area I and Potent Exposure; Mana Remnants + Harmonic Remnants I",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 22",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us/Mana_Tempest and Elemental_Weakness: tier 7, character level 22; Mana_Remnants: level 10, 30 Spirit (read 2026-12-14). Considered Casting, Focused Curse, Potent Exposure and Harmonic Remnants I are tier 2 item-level-16 supports; Heightened Curse is tier 5 item level 55 and is not used yet; tier 1 supports are available earlier.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links are target socket counts; minimum functioning links are the active skills alone",
+                "context": "fresh gems have two support sockets; every group uses two supports or fewer, so no Jeweller's Orb is needed at level 22",
                 "status": "inferred",
-                "source": "Each listed group has one active skill plus at most five supports; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Authored links stay within two supports per active gem; supports are uncut drops or vendor items, not guaranteed. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -1178,8 +1174,7 @@
                 "Arc",
                 "Controlled Destruction",
                 "Unleash",
-                "Considered Casting",
-                "Rapid Casting I"
+                "Considered Casting"
               ]
             },
             {
@@ -1187,8 +1182,7 @@
               "gems": [
                 "Orb of Storms",
                 "Overabundance I",
-                "Unleash",
-                "Considered Casting"
+                "Unleash"
               ]
             },
             {
@@ -1230,11 +1224,11 @@
               ]
             }
           ],
-          "watch": "Take Constant Gale at the first trial. Socket Sigil of Power on weapon set II, cast it on rares and bosses, then swap back to set I before Arc; Sigil costs no Spirit and Mana Remnants stays active in both sets. Mana Tempest no longer needs Arcane Surge once Constant Gale supplies it.",
+          "watch": "Take Constant Gale at the first trial. Socket Sigil of Power on weapon set II, cast it on rares and bosses, then swap back to set I before Arc; Sigil costs no Spirit and Mana Remnants stays active in both sets. Mana Tempest no longer needs Arcane Surge once Constant Gale supplies it. Use a Lesser Jeweller's Orb (level 25) for Arc's third support; keep Arc at two supports until it is owned, and leave Orb at two supports.",
           "goals": [
             "Take Constant Gale as the first ascendancy award.",
             "Put Sigil of Power in weapon set II, swap back to set I for Arc, and keep a caster staff there for stats.",
-            "Take Overexposure, Stripped Defences, Stormbreaker and Pure Energy for exposure and shock scaling."
+            "Use a Lesser Jeweller's Orb (level 25) for Arc's third support, then take Overexposure, Stripped Defences, Stormbreaker and Pure Energy."
           ],
           "lookFor": [
             {
@@ -1294,23 +1288,23 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "six links: Arc with four supports, Orb with three, Mana Tempest with Efficiency I, Sigil of Power unsupported, Elemental Weakness with Focused Curse, Frost Bomb with two supports, Mana Remnants with Harmonic Remnants I; Arcane Surge is removed from Mana Tempest once Constant Gale grants it permanently",
-                "status": "inferred",
+                "context": "Arc + Controlled Destruction, Unleash and Considered Casting (three supports, requiring a Lesser Jeweller's Orb); Orb + Overabundance I and Unleash; Mana Tempest + Efficiency I; Sigil of Power unsupported; Elemental Weakness + Focused Curse; Frost Bomb + Magnified Area I and Potent Exposure; Mana Remnants + Harmonic Remnants I; Arcane Surge is removed from Mana Tempest once Constant Gale grants it permanently",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 31",
-                "status": "inferred",
+                "status": "validated",
                 "source": "Sigil of Power is a level-1 spell gem; tier 1 and 2 supports used here are available by level 31; Heightened Curse and Long Fuse II are tier 5 item level 55 supports and are not used. Arcane Surge is valid on Mana Tempest before Constant Gale but is redundant from this step onward (poe2db.tw/us/Sigil_of_Power, Heightened_Curse, Long_Fuse_II and Arcane_Surge, read 2026-12-14; PoB2 v0.26.0 support types).",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "authored links are target socket counts; minimum functioning links are the active skills alone",
+                "context": "fresh gems have two support sockets; Arc uses three supports (Lesser Jeweller's Orb, drop level 25), Orb and Frost Bomb use two, and all other groups use one or fewer",
                 "status": "inferred",
-                "source": "Each listed group has one active skill plus at most five supports; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Keep Arc at two supports until the Lesser Orb is owned. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -1413,10 +1407,10 @@
               ]
             }
           ],
-          "watch": "Reserve Mana Remnants and Siphon Elements (60 Spirit). Cast Sigil on weapon set II, swap back to set I for Arc and Mana Tempest, and use separate support copies. Pre-cast Elemental Weakness on Cursed Ground; its base 1.5-second delay is reduced by Focused Curse. Upgrade Arc first, then Orb; leave six-links for later.",
+          "watch": "Reserve Mana Remnants and Siphon Elements (60 Spirit). Cast Sigil on weapon set II, swap back to set I for Arc and Mana Tempest, and use separate support copies. Pre-cast Elemental Weakness on Cursed Ground; its base 1.5-second delay is reduced by Focused Curse. A Greater Jeweller's Orb (level 45) enables Arc's fourth support; keep Arc at three or fewer until it is owned, then upgrade Orb with a Lesser Orb.",
           "goals": [
             "Reserve Mana Remnants and Siphon Elements (60 Spirit total) and keep Harmonic Remnants on both.",
-            "Upgrade Arc to five gems first, then Orb; keep Frost Bomb, Sigil and curse at four gems or fewer for now.",
+            "Use a Greater Jeweller's Orb (level 45) for Arc's fourth support first, then a Lesser Orb for Orb's third support; keep other groups small until later.",
             "Take Strike Twice at the level-40 trial; keep shock magnitude from the tree and gems.",
             "Cap fire, cold and lightning resistances before buying damage mods."
           ],
@@ -1488,22 +1482,22 @@
               {
                 "check": "support-compatibility",
                 "context": "Arc + Controlled Destruction, Unleash, Considered Casting and Zenith II; Orb + Overabundance II, Unleash and Considered Casting; Mana Tempest + Efficiency II; Sigil + Prolonged Duration II and Magnified Area II; Elemental Weakness + Focused Curse and Cursed Ground; Frost Bomb + Potent Exposure, Cooldown Recovery II and Magnified Area II; separate Mana Remnants and Siphon Elements links with Harmonic Remnants II",
-                "status": "inferred",
+                "status": "validated",
                 "source": "poe2db.tw/us support pages and pinned src/generated/poe2/gems.json (read 2026-12-14): one active skill plus at most five supports per group; duplicate supports need separate gem copies.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 55",
-                "status": "inferred",
+                "status": "validated",
                 "source": "Siphon Elements needs character level 26 (dropLevel 27); Archmage needs level 58 (dropLevel 59) and is not used. Tier 3 supports (Zenith II, Prolonged Duration II, Magnified Area II, Harmonic Remnants II, Cursed Ground) require item level 33; tier 4 supports (Overabundance II, Efficiency II, Cooldown Recovery II) require item level 45; all are available at level 55. Heightened Curse (tier 5 item level 55) and Spell Cascade are deferred to level 70+ to keep early link counts small (poe2db.tw/us pages and pinned items.json, read 2026-12-14).",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "target sockets: Arc 5, Orb 4, Mana Tempest 2, Sigil 3, Elemental Weakness 3, Frost Bomb 4, Mana Remnants and Siphon Elements 2 each; upgrade Arc before the other groups",
+                "context": "target sockets: Arc 5 gems (4 supports, Greater Jeweller's Orb drop level 45), Orb and Frost Bomb 4 gems (3 supports, Lesser drop level 25), Mana Tempest 2, Sigil 3, Elemental Weakness 3, Mana Remnants and Siphon Elements 2 each; no Perfect orb needed",
                 "status": "inferred",
-                "source": "Authored links target these socket counts; each group has one active skill plus its listed supports. Minimum working links are the active skills alone; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Keep prior links until the orbs and supports are owned; minimum working links are the active skills alone. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -1527,7 +1521,7 @@
           "id": "maps-atlas",
           "level": 70,
           "label": "Elemental Conflux and the Spark links",
-          "summary": "Add Elemental Conflux and Cold Mastery: Conflux grants more damage of a randomly chosen element that can repeat or change, and Cold Mastery raises its level. Add Spark for dense packs and take Shaper of Storms at the third trial so Comet's cold hits and Spark's lightning hits contribute to Shock Chance. Skip Chaos Inoculation; take the fourth trial at level 75.",
+          "summary": "Add Elemental Conflux and Cold Mastery: Conflux grants more damage of a randomly chosen element that can repeat or change, and Cold Mastery raises its level. Add Spark for dense packs and take Shaper of Storms at the third trial so all hit damage contributes to Shock Chance. Skip Chaos Inoculation; take the fourth trial at level 75.",
           "main": "Arc",
           "gems": [
             {
@@ -1625,11 +1619,11 @@
               ]
             }
           ],
-          "watch": "Elemental Conflux reserves 60 Spirit; Mana Remnants and Siphon Elements bring the total to 120. If you cannot reach 120 Spirit, disable Elemental Conflux and keep the 60-Spirit Mana Remnants + Siphon Elements pair. Cast Sigil on set II and swap to set I. Zenith II wants you above 90% maximum Mana; Deliberation slows movement while casting. No Chaos Inoculation.",
+          "watch": "Elemental Conflux reserves 60 Spirit; Mana Remnants and Siphon Elements bring the total to 120. If you cannot reach 120 Spirit, disable Elemental Conflux and keep the 60-Spirit Mana Remnants + Siphon Elements pair. Cast Sigil on set II and swap to set I. Zenith II wants you above 90% maximum Mana. No Chaos Inoculation.",
           "goals": [
             "Take Shaper of Storms at the third trial (level 60): all hit damage contributes to Shock Chance.",
             "Add Elemental Conflux with Cold Mastery, then Heightened Curse; if total Spirit is below 120, disable Elemental Conflux and keep Mana Remnants + Siphon Elements.",
-            "Upgrade Arc first, then Spark and Orb; keep Mana Tempest, Sigil and curse links small until the primary links are socketed."
+            "Upgrade Arc first, then Spark and Orb with Greater Jeweller's Orbs; keep Mana Tempest, Sigil and curse links small until the primary links are socketed."
           ],
           "lookFor": [
             {
@@ -1699,22 +1693,22 @@
               {
                 "check": "support-compatibility",
                 "context": "Arc + Controlled Destruction, Unleash, Considered Casting and Zenith II; Spark + Controlled Destruction, Unleash, Considered Casting and Pierce II; Orb + Overabundance II, Unleash, Considered Casting and Efficiency II; Mana Tempest + Efficiency II and Cooldown Recovery II; Sigil + Prolonged Duration II and Magnified Area II; Elemental Weakness + Heightened Curse, Focused Curse and Cursed Ground; Frost Bomb + Potent Exposure, Cooldown Recovery II and Magnified Area II; separate Mana Remnants and Siphon Elements links with Harmonic Remnants II; Elemental Conflux + Cold Mastery",
-                "status": "inferred",
+                "status": "validated",
                 "source": "Validated every active/support pair against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags; Cold Mastery requires Cold and accepts Elemental Conflux (Cold type, 40 levels, not SingleLevelSkill), Harmonic Remnants II requires GeneratesRemnants (true on both Mana Remnants and Siphon Elements), and Arcane Surge was removed from Mana Tempest after Constant Gale.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 70",
-                "status": "inferred",
+                "status": "validated",
                 "source": "Elemental Conflux needs character level 58 (dropLevel 59) and Cold Mastery is tier 5 item level 55; Heightened Curse is tier 5 item level 55; Spark is level 1; Pierce II is tier 3 item level 33; Rapid Casting II and Cooldown Recovery II are tier 4 item level 45; Lightning Exposure is tier 4 item level 45 (poe2db.tw/us and items.json, read 2026-12-14).",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "target sockets: Arc and Spark 5 each, Orb 5, Mana Tempest 3, Sigil 3, Elemental Weakness 4, Frost Bomb 4, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; no six-links yet",
+                "context": "target sockets: Arc and Spark 5 gems (4 supports each), Orb 5 (4 supports), Mana Tempest 3, Sigil 3, Elemental Weakness 4, Frost Bomb 4, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; Greater Jeweller's Orbs cover the four-support links and no Perfect orb is needed yet",
                 "status": "inferred",
-                "source": "Authored links target these socket counts; upgrade Arc first, then Spark and Orb. Minimum working links are the active skills alone; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Keep prior links until the orbs and supports are owned; minimum working links are the active skills alone. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -1742,7 +1736,7 @@
           "id": "endgame-archon",
           "level": 85,
           "label": "Comet, Refracted Infusion and the fourth trial",
-          "summary": "Comet joins the rotation on weapon set II with a cold swap staff. Arc consumes Lightning Infusions, Spark consumes Cold Infusions and Comet consumes Fire Infusions; Refracted Infusion from the level-75 trial grants another element when you collect an infusion, and Siphon Elements plus Orb expiry keep them supplied. Upgrade the main staff to all-spell-skill levels.",
+          "summary": "Comet joins the rotation on weapon set II with a cold swap staff and Zarokh's Refrain. Arc consumes Lightning Infusions, Spark consumes Cold Infusions and Comet consumes Fire Infusions; Refracted Infusion grants another element when you collect an infusion, supplying Fire for Comet because this shell does not reliably Ignite. Siphon Elements and Orb expiry keep infusions coming. Upgrade the main staff to all-spell-skill levels.",
           "main": "Arc",
           "gems": [
             {
@@ -1779,7 +1773,7 @@
               ],
               "gems": [
                 "Comet",
-                "Controlled Destruction",
+                "Zarokh's Refrain",
                 "Considered Casting",
                 "Zenith II",
                 "Rapid Casting II"
@@ -1804,7 +1798,7 @@
               ]
             },
             {
-              "slot": "Sigil (Weapon Set 2)",
+              "slot": "Sigil (Chiming Staff)",
               "weaponSets": [
                 2
               ],
@@ -1857,11 +1851,12 @@
               ]
             }
           ],
-          "watch": "Pre-place Orb of Storms, cast Frost Bomb and Elemental Weakness, cast Sigil and Comet on set II, then swap to set I for Mana Tempest, Arc and Spark. Comet works without Fire Infusion; Refracted Infusion supplies one from other infusions for the larger blast. Take Refracted Infusion at the level-75 trial. Mana Remnants is mainly clear sustain; carry mana flasks for bosses.",
+          "watch": "Pre-place Orb of Storms, cast Frost Bomb and Elemental Weakness, cast Mana Tempest, then cast Sigil and Comet on set II inside the storm, and swap to set I for Arc and Spark. Comet works without Fire Infusion; Refracted Infusion supplies one from other infusions for the larger blast. Take Refracted Infusion at the level-75 trial. Use a Perfect Jeweller's Orb (level 65) for Arc's fifth support before adding other six-links; Deliberation slows movement while casting, so drop it on movement-heavy maps. The Chiming Staff grants Sigil of Power, so keep its supports on that granted skill.",
           "goals": [
             "Take Refracted Infusion at the fourth trial (level 75).",
-            "Make Arc your first six-link; bring Spark to Pierce III and Comet to five gems before adding more supports.",
-            "Use weapon-set points: set I for Cold and Lightning Damage, Efficient Killing, Affliction Enforcer, Elemental Ailment Chance, Mana on Kill and Shock Effect; set II for Thin Ice, Endless Blizzard, Harsh Winter, Freeze Buildup, Glaciation, Climate Change and Inescapable Cold."
+            "Use a Perfect Jeweller's Orb (level 65) to make Arc the first six-link; bring Spark to Pierce III and Comet to five gems before adding more supports.",
+            "Add Zarokh's Refrain to Comet for triple echoes and a 5-second cooldown, matching the observed Comet link.",
+            "Optional manual weapon-set passives (not included in the build import): set I lightning/shock/mana, set II cold/freeze for Comet on the cold swap staff; exact 24-point node lists are in the 2026-12-15 changelog."
           ],
           "lookFor": [
             {
@@ -1938,23 +1933,23 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Arc + Controlled Destruction, Unleash, Considered Casting, Zenith II and Deliberation; Spark + Controlled Destruction, Unleash, Considered Casting and Pierce III; Comet + Controlled Destruction, Considered Casting, Zenith II and Rapid Casting II; Orb + Overabundance II, Unleash, Considered Casting and Efficiency II; Mana Tempest + Efficiency II and Cooldown Recovery II; Sigil + Prolonged Duration II, Magnified Area II and Rapid Casting II; Elemental Weakness + Heightened Curse, Focused Curse, Cursed Ground and Magnified Area II; Frost Bomb + Potent Exposure, Cooldown Recovery II, Magnified Area II and Spell Cascade; separate Mana Remnants and Siphon Elements links with Harmonic Remnants II; Elemental Conflux + Cold Mastery",
-                "status": "inferred",
-                "source": "Validated every active/support pair against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags; Cold Mastery supports Elemental Conflux (Cold type, 40 levels), Harmonic Remnants II supports Mana Remnants and Siphon Elements (GeneratesRemnants), Deliberation supports Arc (UsableWhileMoving), and Arcane Surge is not used after Constant Gale.",
+                "context": "Arc + Controlled Destruction, Unleash, Considered Casting, Zenith II and Deliberation; Spark + Controlled Destruction, Unleash, Considered Casting and Pierce III; Comet + Zarokh's Refrain, Considered Casting, Zenith II and Rapid Casting II; Orb + Overabundance II, Unleash, Considered Casting and Efficiency II; Mana Tempest + Efficiency II and Cooldown Recovery II; Chiming Staff Sigil of Power + Prolonged Duration II, Magnified Area II and Rapid Casting II; Elemental Weakness + Heightened Curse, Focused Curse, Cursed Ground and Magnified Area II; Frost Bomb + Potent Exposure, Cooldown Recovery II, Magnified Area II and Spell Cascade; separate Mana Remnants and Siphon Elements links with Harmonic Remnants II; Elemental Conflux + Cold Mastery",
+                "status": "validated",
+                "source": "Validated every active/support pair against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags; Zarokh's Refrain requires Cascadable and adds a 5-second cooldown to Comet, Cold Mastery supports Elemental Conflux (Cold type, 40 levels), Harmonic Remnants II supports Mana Remnants and Siphon Elements (GeneratesRemnants), Deliberation supports Arc (UsableWhileMoving), and Arcane Surge is not used after Constant Gale.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 85",
-                "status": "inferred",
-                "source": "Comet needs character level 41 (dropLevel 42); Pierce III and Lightning Mastery are tier 5 item level 55; Rapid Casting II and Cooldown Recovery II are tier 4 item level 45; Concentrated Area and Spell Cascade are tier 1; Heightened Curse is tier 5 item level 55; Elemental Conflux needs level 58 and Cold Mastery is tier 5 item level 55 (poe2db.tw/us and items.json, read 2026-12-14).",
+                "status": "validated",
+                "source": "Comet needs character level 41 (dropLevel 42); Zarokh's Refrain needs item level 65 (dropLevel 65) and changes Comet to a 5-second cooldown with three echoes; Pierce III and Lightning Mastery are tier 5 item level 55; Rapid Casting II and Cooldown Recovery II are tier 4 item level 45; Concentrated Area and Spell Cascade are tier 1; Heightened Curse is tier 5 item level 55; Elemental Conflux needs level 58 and Cold Mastery is tier 5 item level 55 (poe2db.tw/us and items.json, read 2026-12-14; PoB2 v0.26.0 support types). From level 85 the Chiming Staff grants Sigil of Power; keep the supports on the granted skill.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "target sockets: Arc 6, Spark 5, Comet 5, Orb 5, Mana Tempest 3, Sigil 4, Elemental Weakness 5, Frost Bomb 5, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; only Arc is a six-link here",
+                "context": "target sockets: Arc 6 gems (5 supports, Perfect Jeweller's Orb drop level 65), Spark 5, Comet 5 and Orb 5 (4 supports each, Greater Jeweller's Orb drop level 45), Mana Tempest 3, Sigil 4, Elemental Weakness 5, Frost Bomb 5, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; only Arc is a six-link here",
                 "status": "inferred",
-                "source": "Authored links target these socket counts; make Arc the first six-link, then bring Spark and Comet to five gems. Final Spark, Comet and Orb six-links are level-100 targets.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Make Arc the first six-link only when the Perfect Orb is owned; keep Spark, Comet and Orb at four supports and finish their six-links at level 100. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -2016,7 +2011,7 @@
               ],
               "gems": [
                 "Comet",
-                "Controlled Destruction",
+                "Zarokh's Refrain",
                 "Considered Casting",
                 "Zenith II",
                 "Rapid Casting II",
@@ -2043,7 +2038,7 @@
               ]
             },
             {
-              "slot": "Sigil (Weapon Set 2)",
+              "slot": "Sigil (Chiming Staff)",
               "weaponSets": [
                 2
               ],
@@ -2096,7 +2091,7 @@
               ]
             }
           ],
-          "watch": "Prioritize Arc quality and + to Level of all Spell Skills; finish Spark, Comet and Orb six-links only after the core links work. Keep capped resistances and enough Spirit for Mana Remnants, Siphon Elements and Elemental Conflux; this route does not use Chaos Inoculation.",
+          "watch": "Prioritize Arc quality and + to Level of all Spell Skills; finish Spark, Comet and Orb six-links with Perfect Jeweller's Orbs only after the core links work. Keep capped resistances and enough Spirit for Mana Remnants, Siphon Elements and Elemental Conflux; this route does not use Chaos Inoculation. The cold Chiming Staff grants Sigil of Power, so its supports stay on the granted skill.",
           "goals": [
             "Push 20% quality on Arc, Orb of Storms, Spark and Comet with Gemcutter's Prisms.",
             "Upgrade the main staff to +4 to Level of all Spell Skills with extra lightning damage and cast speed, and keep the cold swap staff on weapon set II.",
@@ -2179,23 +2174,23 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "same links as level 85 with Spark adding Lightning Mastery, Comet adding Concentrated Area and Orb adding Lightning Exposure; 20% quality on active gems; Heightened Curse stays in the Elemental Weakness link; duplicate support copies are required",
-                "status": "inferred",
-                "source": "Validated every active/support pair against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags; Lightning Mastery requires Lightning (Spark), Concentrated Area requires Area (Comet), Lightning Exposure requires Hit (Orb), Cold Mastery supports Elemental Conflux, and Harmonic Remnants II supports both persistent remnant skills.",
+                "context": "same links as level 85 with Spark adding Lightning Mastery, Comet adding Concentrated Area and Orb adding Lightning Exposure; Comet keeps Zarokh's Refrain; 20% quality on active gems; Heightened Curse stays in the Elemental Weakness link; duplicate support copies are required",
+                "status": "validated",
+                "source": "Validated every active/support pair against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags; Lightning Mastery requires Lightning (Spark), Concentrated Area requires Area (Comet), Lightning Exposure requires Hit (Orb), Zarokh's Refrain requires Cascadable (Comet), Cold Mastery supports Elemental Conflux, and Harmonic Remnants II supports both persistent remnant skills.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "gems and supports available at character level 100",
-                "status": "inferred",
-                "source": "No new gem names at level 100; 20% quality is an authored target applied with Gemcutter's Prisms. All supports are tier 1-5 and item level 55 or below, including Heightened Curse, Concentrated Area, Lightning Mastery and Lightning Exposure (poe2db.tw/us and items.json, read 2026-12-14).",
+                "status": "validated",
+                "source": "No new gem names at level 100; 20% quality is an authored target applied with Gemcutter's Prisms. All supports are tier 1-5 and item level 65 or below, including Heightened Curse, Concentrated Area, Lightning Mastery, Lightning Exposure and Zarokh's Refrain; Perfect Jeweller's Orbs (drop level 65) finish the final three six-links (poe2db.tw/us and items.json, read 2026-12-14). The cold Chiming Staff grants Sigil of Power; supports stay on the granted skill.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "final target sockets: Arc 6, Spark 6, Comet 6, Orb 6, Mana Tempest 3, Sigil 4, Elemental Weakness 5, Frost Bomb 5, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; finish Spark, Comet and Orb six-links last",
+                "context": "final target sockets: Arc 6, Spark 6, Comet 6, Orb 6 (5 supports each, Perfect Jeweller's Orb drop level 65), Mana Tempest 3, Sigil 4, Elemental Weakness 5, Frost Bomb 5, Mana Remnants and Siphon Elements 2 each, Elemental Conflux 2; finish Spark, Comet and Orb six-links last",
                 "status": "inferred",
-                "source": "Authored links target these socket counts; Arc is the first six-link at level 85 and the remaining three six-links are level-100 targets. Minimum working links are the active skills alone; supports are uncut drops or vendor items, not guaranteed.",
+                "source": "A fresh skill gem has two support sockets; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five (pinned items.json drop levels 25, 45 and 65). Arc is the first six-link at level 85 and the remaining three six-links are level-100 targets; keep prior links until each Perfect Orb is owned. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "satisfied": true
               },
               {
@@ -2241,6 +2236,7 @@
       "text": "Open with Orb of Storms, then clear packs with Spark or Arc and burst bosses with Comet on weapon set II. Arc consumes Lightning Infusions, Spark consumes Cold Infusions and Comet consumes Fire Infusions when available; Siphon Elements and Refracted Infusion keep elements supplied. Mana Remnants, Mana Tempest and Elemental Conflux scale the rotation, while Frost Bomb and Elemental Weakness cut resistances.",
       "facts": [
         "Orb of Storms and Arc both need level 14; Spark carries levels 1-13.",
+        "Fresh gems have two support sockets; Lesser, Greater and Perfect Jeweller's Orbs add a third, fourth and fifth (drop levels 25, 45 and 65).",
         "Mana Remnants and Siphon Elements reserve 30 Spirit each; Elemental Conflux reserves 60 Spirit.",
         "Keep Arc, Spark and Comet leveled together; swap between them instead of relying on Arc alone.",
         "Archmage needs level 58 and 100 Spirit; this route skips it for Mana Remnants, Siphon Elements and Elemental Conflux.",
@@ -2253,7 +2249,7 @@
         "Orb of Storms and Arc are Tier 5 gems and need character level 14, not level 6.",
         "Mana Tempest and Elemental Weakness are Tier 7 and need level 22; Mana Remnants needs level 10 and reserves 30 Spirit.",
         "First trial gate is level 22 and second is 40; Constant Gale grants Arcane Surge and Strike Twice adds the second Shock.",
-        "Levels 1-35 are inferred; supplied exports start at level 36."
+        "Fresh gems have two support sockets; keep old links until a Lesser, Greater or Perfect Jeweller's Orb (drop levels 25, 45 and 65) is owned."
       ]
     },
     "maps": {
@@ -2261,19 +2257,21 @@
       "facts": [
         "Mana Remnants 30 + Siphon Elements 30 + Elemental Conflux 60 reserve 120 Spirit in both weapon sets; the three quests give 100 and only +20 more from gear is needed. Harmonic Remnants II and Cold Mastery add no Spirit reservation and Sigil of Power costs 0.",
         "If total Spirit is below 120, disable Elemental Conflux and keep Mana Remnants + Siphon Elements (60); at exactly 100 Spirit, Mana Remnants + Elemental Conflux (90) works if you drop Siphon Elements.",
-        "Shaper of Storms lets Comet's cold hits and Spark's lightning hits contribute to Shock Chance.",
+        "Shaper of Storms lets later Comet cold hits and Spark lightning hits contribute to Shock Chance.",
         "Elemental Conflux needs level 58 and grants more damage of a randomly chosen element; Archmage also needs level 58 and reserves 100 Spirit, so this route skips it.",
         "Third trial gate is level 60 and fourth is 75; the tree advances by added points only, with no respec.",
-        "Weapon-set points are optional but meaningful: set I adds remaining lightning, shock and mana nodes for Arc and Spark; set II adds cold and freeze nodes for Comet when using the cold swap staff."
+        "Weapon-set passives are optional and manual: the build import does not carry them. Spend set I on lightning, shock and mana nodes for Arc and Spark, and set II on cold/freeze nodes for Comet on the cold swap staff; Sigil stays on set II for the Chiming Staff and rotation, not for the weapon-set passives.",
+        "Many midgame Sorceress builds use Ember Fusillade as the main skill before Comet; this guide keeps Arc and Spark instead and adds Comet at level 85."
       ]
     },
     "bossing": {
-      "text": "Pre-place Orbs of Storms, then Frost Bomb and Elemental Weakness on Cursed Ground. On weapon set II cast Sigil of Power and Comet; swap to set I for Mana Tempest, Arc and Spark. Arc consumes Lightning Infusions, Spark Cold Infusions and Comet Fire Infusions; Orb expiry and Siphon Elements supply infusions, and Refracted Infusion adds another. Carry mana flasks: Mana Remnants is mainly clear sustain, not reliable boss recovery.",
+      "text": "Pre-place Orbs of Storms, then cast Frost Bomb, Elemental Weakness on Cursed Ground and Mana Tempest. On weapon set II cast Sigil of Power and Comet inside the storm, then swap to set I for Arc and Spark. Arc consumes Lightning Infusions, Spark Cold Infusions and Comet Fire Infusions; Orb expiry and Siphon Elements supply infusions, and Refracted Infusion adds another. Carry mana flasks: Mana Remnants is mainly clear sustain, not reliable boss recovery.",
       "facts": [
-        "Boss order: Orbs of Storms, Frost Bomb, Elemental Weakness, Sigil of Power and Comet on weapon set II, swap to set I, Mana Tempest, then Arc and Spark.",
-        "Orb of Storms expires after six bolts or 12 seconds into a Lightning Infusion Remnant; Arc consumes it for 100% more damage and additional chains. Comet consumes Fire Infusion when available for a larger blast.",
-        "Elemental Weakness has a 1.5-second base delay reduced by Focused Curse; Siphon Elements spawns infusion remnants on Shock, Freeze or Ignite.",
-        "Arc, Spark and Comet use Controlled Destruction and cannot crit; Orb of Storms keeps 10% base crit for Mana Remnants, but Mana Remnants is mainly clear sustain, so carry mana flasks for bosses.",
+        "Boss order: Orbs of Storms, Frost Bomb, Elemental Weakness, Mana Tempest, then Sigil of Power and Comet on weapon set II, swap to weapon set I for Arc and Spark.",
+        "Orb of Storms expires after six bolts or its duration ends (12-second base, reduced to 6 or 7.2 seconds by Overabundance I/II); Arc consumes the Lightning Infusion for 100% more damage and additional chains. Comet consumes Fire Infusion when available, mainly supplied by Refracted Infusion because the build does not reliably Ignite.",
+        "Elemental Weakness has a 1.5-second base delay reduced by Focused Curse; Siphon Elements spawns infusion remnants on Shock, Freeze or Ignite, while Orb expiry is the reliable Lightning Infusion fallback.",
+        "Arc and Spark use Controlled Destruction and cannot crit; Orb of Storms keeps 10% base crit, and Comet uses Zarokh's Refrain instead of Controlled Destruction but gains a 5-second cooldown. Mana Remnants' critical spawn also needs an elemental ailment on the target and has a 2-second cooldown, so carry mana flasks and treat Mana Remnants as clear sustain.",
+        "From level 85 the cold Chiming Staff on weapon set II grants Sigil of Power; keep supports on that granted skill instead of socketing a separate Sigil gem in the endgame.",
         "No DPS measurement or playtest is claimed."
       ]
     }
@@ -2328,13 +2326,14 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-15",
       "notes": [
-        "Focused gameplay review of the 26-profile self-cast cohort: Arc appears in 26/26 exports but is the PoB main group in only 6/26 (Spark 1/26, Comet 8/26, Ember Fusillade 10/26, Lightning Warp 1/26). Arc links use Controlled Destruction 24/26, Considered Casting 21/26, Unleash 19/26, Zenith II 13/26, Deliberation 10/26 and Lightning Mastery 8/26; Spark appears in 20/26, Comet 9/26 and Orb of Storms 26/26. Guide copy now treats Arc as the shared lightning skill alongside Spark clear and Comet boss burst.",
-        "Validated all 161 active-skill/support links against pinned PoB2 v0.26.0 skill-type eligibility and RePoE 1.0.0.2.4 tags: Cold Mastery legally supports Elemental Conflux (Cold, 40 levels), Harmonic Remnants II supports both Mana Remnants and Siphon Elements (GeneratesRemnants), and Arcane Surge is removed from Mana Tempest after Constant Gale because it is redundant.",
-        "Mana sustain corrected: Orb of Storms keeps 10% base crit and is never given Controlled Destruction, while Arc, Spark and Comet cannot crit; two orbs give roughly a 72% chance of one crit per 12-hit cycle with a 2-second remnant cooldown, so Mana Remnants is clear sustain and not reliable boss recovery. The guide now directs boss mana to flasks, Sigil of Power (0 Spirit/Mana cost) and Mana Tempest Efficiency II.",
-        "Spirit ledger recalculated for both weapon sets with support modifiers: Mana Remnants 30 + Siphon Elements 30 + Elemental Conflux 60 = 120; Harmonic Remnants II and Cold Mastery add no reservation and Sigil of Power costs 0. Fallback below 120: disable Elemental Conflux and keep Mana Remnants + Siphon Elements (60); at exactly 100 Spirit, Mana Remnants + Elemental Conflux (90) fits if Siphon Elements is dropped.",
-        "Socket priority revised so maps does not require several six-links: level 55 Arc 5 / Orb 4, level 70 Arc 5 / Spark 5 / Orb 5, level 85 Arc 6 with Spark 5 / Comet 5 / Orb 5, and level 100 finishes Spark, Comet and Orb six-links. Arc is the first six-link.",
-        "Weapon-set points investigated: 16/26 self-cast exports, including 11/13 at level 80+, spend 12-24 points per set (22-24 at high level). Set I adds remaining lightning/shock/mana nodes (Cold and Lightning Damage, Efficient Killing, Affliction Enforcer, Elemental Ailment Chance, Mana on Kill, Shock Effect and Mana Regeneration); set II adds cold/freeze nodes (Thin Ice, Endless Blizzard, Harsh Winter, Freeze Buildup, Glaciation, Climate Change, Inescapable Cold) paired with a cold swap staff. Comet and Sigil are now bound to weapon set II with an authored cold Chiming Staff, with Arc and Spark on set I; cover art, checkpoint IDs and the normal passive checkpoints are unchanged.",
-        "Merged PR #434 authored guides without overwriting them and regenerated shared RePoE 1.0.0.2.4 / PoB2 v0.26.0 derived gems, Build Planner, filter and icon metadata from the combined catalogue."
+        "Focused gameplay review of the 26-profile self-cast cohort: Arc appears in 26/26 exports but is the PoB main group in only 6/26 (Spark 1/26, Comet 8/26, Ember Fusillade 10/26, Lightning Warp 1/26). Arc links use Controlled Destruction 24/26, Considered Casting 21/26, Unleash 19/26, Zenith II 13/26, Deliberation 10/26 and Lightning Mastery 8/26; Spark appears in 20/26, Comet 9/26 and Orb of Storms 26/26. The guide remains the Arc/Spark/Comet variant and notes Ember Fusillade as the common midgame alternative.",
+        "Validated all 140 active-skill/support link occurrences (43 unique pairs) against pinned PoB2 v0.26.0 skill types and RePoE 1.0.0.2.4 tags: Cold Mastery legally supports Elemental Conflux (Cold, 40 levels, not SingleLevelSkill), Harmonic Remnants II supports both Mana Remnants and Siphon Elements (GeneratesRemnants), Zarokh's Refrain supports Comet (Cascadable) and adds a 5-second cooldown, and Arcane Surge is removed from Mana Tempest after Constant Gale because it is redundant.",
+        "Socket ladder corrected for fresh gems (two support sockets; Lesser/Greater/Perfect Jeweller's Orbs at drop levels 25/45/65 add the third/fourth/fifth): level 14 and 22 links use at most two supports per gem; level 31 Arc uses three supports with a Lesser Orb; level 55 Arc uses four with a Greater Orb; level 70 caps at four; level 85 only Arc uses a Perfect Orb for five supports; level 100 finishes Spark, Comet and Orb six-links. Each step keeps its prior links until the orb and supports are owned.",
+        "Boss rotation corrected so Mana Tempest is cast before Sigil of Power and Comet on weapon set II; Comet now uses the observed Zarokh's Refrain link instead of Controlled Destruction. Chiming Staff on weapon set II grants Sigil of Power from level 85, so supports stay on the granted skill and the separate Sigil gem note applies only to the earlier staff steps. Orb of Storms duration is 12 seconds base, cut to 6 seconds by Overabundance I or 7.2 seconds by Overabundance II.",
+        "Mana sustain corrected: Arc and Spark cannot crit under Controlled Destruction; Orb of Storms keeps 10% base crit, and Comet without Controlled Destruction still has only a 5-second cooldown and 13% base crit. Mana Remnants' critical spawn also requires an elemental ailment on the target and has a 2-second cooldown, so Mana Remnants is clear sustain, not reliable boss recovery. Siphon Elements covers Shock/Freeze/ignite branches, but this shell does not reliably Ignite; Comet's Fire Infusion mainly comes from Refracted Infusion. Boss mana still relies on flasks, Sigil of Power and Mana Tempest Efficiency II.",
+        "Spirit ledger recalculated for both weapon sets with support modifiers: Mana Remnants 30 + Siphon Elements 30 + Elemental Conflux 60 = 120; Harmonic Remnants II, Cold Mastery and Sigil supports add no reservation and Sigil of Power costs 0. Fallback below 120: disable Elemental Conflux and keep Mana Remnants + Siphon Elements (60); at exactly 100 Spirit, Mana Remnants + Elemental Conflux (90) fits if Siphon Elements is dropped.",
+        "Weapon-set points investigated: 16/26 self-cast exports spend weapon-set points (5-24 points per set; 11/13 at level 80+ spend 12-24, typically 22-24 at high level). These are manual allocations and are not represented in the PoB2 export or Build Planner. A connected 24-point example anchored to the level-100 normal tree: set I (21 observed nodes plus connected fill nodes 25363, 29391 and 9426): 94 Efficient Killing, 116 Insightfulness, 4850 Shock Effect and Mana Regeneration, 6715 Energy Shield and Mana Regeneration, 7405 Shock Effect and Mana Regeneration, 9426 Spell Damage and Mana Flask Recovery, 15083 Power Conduction, 17044 Cold and Lightning Damage, 22271 Shock Chance, 22359 Elemental Damage, 23764 Alternating Current, 23907 Ice Storm, 25363 Stun and Ailment Threshold from Energy Shield, 29391 Infused Spell Damage, 34531 Hallowed, 35503 Shock Effect and Mana Regeneration, 38068 Elemental Ailment Chance, 41372 Energy Shield and Mana Regeneration, 51335 Affliction Enforcer, 52229 Secrets of the Orb, 52241 Mana on Kill, 55554 Shock Chance, 58115 Mana on Kill, 58362 Elemental Ailment Chance; set II (24 observed nodes): 558 Fire Damage, 968 Fire Damage and Area, 3025 Attribute, 3128 Cast Speed with Cold Skills, 4627 Climate Change, 6752 Fire Damage, 6950 Exposure Effect, 7378 Fire Damage, 11366 Volcanic Skin, 13748 Elemental Damage, 19722 Thin Ice, 19955 Endless Blizzard, 23091 Fire Damage, 23450 Fire Damage, 26331 Harsh Winter, 36782 Freeze Buildup, 39515 Fire Damage, 41972 Glaciation, 45885 Attribute, 47270 Inescapable Cold, 49804 Exposure Effect, 52799 Freeze Buildup, 55572 Cold and Fire Damage, 57626 Cold and Fire Damage. Set II cold/freeze nodes benefit Comet on the cold swap staff; Sigil of Power stays on set II for the Chiming Staff/rotation rather than weapon-set passives. The most frequent observed notables are Thin Ice, Endless Blizzard, Harsh Winter, Glaciation, Climate Change, Cold and Fire Damage and Inescapable Cold on set II, and Affliction Enforcer, Elemental Ailment Chance, Efficient Killing, Shock Effect and Mana Regeneration, Mana on Kill and Cold and Lightning Damage on set I.",
+        "Merged PR #434 authored guides without overwriting them and regenerated shared RePoE 1.0.0.2.4 / PoB2 v0.26.0 derived gems, Build Planner, filter and icon metadata from the combined catalogue; cover art, checkpoint IDs and normal passive checkpoints are unchanged."
       ]
     }
   ],
@@ -3158,7 +3157,8 @@
         ],
         "rarity": "RARE",
         "ilvl": 88,
-        "budget": "authored"
+        "budget": "authored",
+        "note": "Chiming Staff grants Sigil of Power; supports stay on the granted skill."
       },
       {
         "slot": "Helmet",
@@ -3284,7 +3284,8 @@
         ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored"
+        "budget": "authored",
+        "note": "Chiming Staff grants Sigil of Power; supports stay on the granted skill."
       },
       {
         "slot": "Helmet",
