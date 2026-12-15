@@ -177,6 +177,35 @@
         }
       }
     },
+    "funRatings": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Ten editorial 1–10 fun-factor ratings used by the Find my build fun-factor picker.",
+      "required": [
+        "smash",
+        "boom",
+        "survive",
+        "combo",
+        "active",
+        "flow",
+        "mastery",
+        "spectacle",
+        "progression",
+        "variety"
+      ],
+      "properties": {
+        "smash": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "boom": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "survive": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "combo": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "active": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "flow": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "mastery": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "spectacle": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "progression": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "variety": { "type": "integer", "minimum": 1, "maximum": 10 }
+      }
+    },
     "dad": {
       "type": "boolean",
       "description": "Tanky, low-APM, forgiving build, tagged Dad in the catalogue."

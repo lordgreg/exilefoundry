@@ -1,10 +1,19 @@
 import type { GameId } from '../../core/games/types.ts';
-import type { BuildRatings } from '../../core/builds/ratings.ts';
+import {
+  FUN_FACTORS,
+  FUN_FACTOR_IDS,
+  type BuildRatings,
+  type FunFactor,
+  type FunFactorId,
+  type FunRatings,
+} from '../../core/builds/ratings.ts';
+export { FUN_FACTORS, FUN_FACTOR_IDS };
+export type { FunFactor, FunFactorId, FunRatings };
 import { titleCase } from '../poe2/guide-chips.ts';
 
 export const PLAYSTYLES = {
   melee: { label: 'Melee', description: 'Get close and hit hard' },
-  spells: { label: 'Spellcasting', description: 'Cast spells to control the fight' },
+  spells: { label: 'Caster', description: 'Cast spells to control the fight' },
   ranged: { label: 'Ranged attacks', description: 'Fight from a distance' },
   minions: { label: 'Minions', description: 'Let summons do the damage' },
   dot: { label: 'Damage over time', description: 'Apply damage that keeps ticking' },
@@ -30,7 +39,11 @@ export interface WizardGuide {
   firstStepId?: string;
   tradeoff?: string;
   ratings?: BuildRatings;
+  /** Ten 1–10 fun-factor ratings used by the PoE 2 wizard picker. */
+  funRatings?: FunRatings;
 }
+
+export const MIN_FUN_FACTORS = 3;
 
 export interface Candidate {
   guide: WizardGuide;
@@ -87,6 +100,40 @@ export function availablePlaystyles(candidates: readonly Candidate[]): Playstyle
 export function availablePreferences(candidates: readonly Candidate[], style: Playstyle): string[] {
   return [...new Set(candidates.filter(candidate => candidate.playstyles.includes(style))
     .flatMap(candidate => candidate.preferences))].sort((a, b) => a.localeCompare(b));
+}
+
+
+/** Average 1–10 match across the fun factors the player picked. */
+export function funMatchScore(
+  candidate: Pick<Candidate, 'guide'>,
+  factors: readonly FunFactorId[],
+): number | undefined {
+  const ratings = candidate.guide.funRatings;
+  if (!ratings || factors.length === 0) return undefined;
+  const total = factors.reduce((sum, id) => sum + ratings[id], 0);
+  return Math.round((total / factors.length) * 100) / 100;
+}
+
+/** Filter by optional playstyle, then rank by the selected fun factors.
+ * Ties fall back to the existing editorial ratings and stable name order. */
+export function rankCandidatesByFun(
+  candidates: readonly Candidate[],
+  style: Playstyle | undefined,
+  factors: readonly FunFactorId[],
+): Candidate[] {
+  return candidates
+    .filter(candidate => !style || candidate.playstyles.includes(style))
+    .sort((a, b) => {
+      const scoreA = funMatchScore(a, factors) ?? -1;
+      const scoreB = funMatchScore(b, factors) ?? -1;
+      const ratings = (candidate: Candidate) => candidate.guide.ratings;
+      return scoreB - scoreA
+        || (ratings(b)?.leveling ?? 0) - (ratings(a)?.leveling ?? 0)
+        || (ratings(b)?.cost ?? 0) - (ratings(a)?.cost ?? 0)
+        || (ratings(b)?.tankiness ?? 0) - (ratings(a)?.tankiness ?? 0)
+        || a.guide.name.localeCompare(b.guide.name)
+        || a.guide.id.localeCompare(b.guide.id);
+    });
 }
 
 /** Exact preference matches first; the existing editorial ratings break ties.

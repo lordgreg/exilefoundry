@@ -147,6 +147,7 @@ export function buildCatalogueIndex(builds) {
       ...(build.pipeline?.checkedAt ? { verifiedAt: build.pipeline.checkedAt } : {}),
       ...(build.stale ? { stale: build.stale } : {}),
       ...(build.ratings ? { ratings: build.ratings } : {}),
+      ...(build.funRatings ? { funRatings: build.funRatings } : {}),
       ...(build.medal ? { medal: build.medal } : {}),
       ...(build.season ? { season: build.season } : {}),
       ...(build.meta ? { meta: true } : {}),

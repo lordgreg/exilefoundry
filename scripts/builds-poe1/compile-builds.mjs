@@ -319,6 +319,7 @@ for (const file of files) {
     ...fields.mechanics,
     ...carried,
     ratings: fields.ratings,
+    ...(fields.funRatings ? { funRatings: fields.funRatings } : {}),
     filter: fields.filter,
     ...(carried.measurements ? {} : { status: 'draft' }),
     season: fields.season,
