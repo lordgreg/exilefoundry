@@ -750,7 +750,7 @@
               ]
             }
           ],
-          "watch": "Do not spend the first Uncut Skill Gem on a support. Lightning Spear at level 5 is the clear skill for the rest of the campaign, and the 1.0 spear changes assume you are throwing it, not swinging.",
+          "watch": "Do not spend the first Uncut Skill Gem on a support. Lightning Spear at level 6 is the clear skill for the rest of the campaign, and the 1.0 spear changes assume you are throwing it, not swinging.",
           "goals": [
             "Buy the fastest spear the vendor offers; attack speed beats flat damage while Explosive Spear is the only attack.",
             "Block with Parry and follow with Disengage before the empowered Explosive Spear, not after it.",
@@ -787,7 +787,7 @@
           "level": 12,
           "label": "Lightning Spear clear and the charge loop",
           "summary": "Lightning Spear takes over clear: the spear bursts on impact and the secondary bolts cover the pack. Lightning Attunement makes the lightning damage on your spear, rings and gloves scale the hit, while Explosive Spear stays the single-target detonator. Parry into Disengage still pays for the empowered Explosive Spear, and one low-level Frost Bomb applies exposure.",
-          "switchWhen": "Lightning Spear is a Tier 3 gem from level 5; the Lv 12 step is the planned checkpoint, and Explosive Spear stays the boss detonator.",
+          "switchWhen": "Lightning Spear is a Tier 3 gem from level 6; the Lv 12 step is the planned checkpoint, and Explosive Spear stays the boss detonator.",
           "main": "Lightning Spear",
           "gems": [
             {
@@ -1369,10 +1369,10 @@
               ]
             }
           ],
-          "watch": "Mirage Archer needs the Spirit total to reach 120 (+20 on gear); if it does not fit, keep Ghost Dance and drop the archer. Ghost Dance only recovers energy shield when the character has some, so the energy shield helmet is not optional any more.",
+          "watch": "Projected Mirage reserves 60 Spirit on top of Herald of Thunder, Wind Dancer and Ghost Dance (150 total). With the +45 Spirit amulet you have 145 here, so leave Projected Mirage unreserved until you add 5 Spirit or upgrade the amulet at 85. Ghost Dance only recovers energy shield when the character has some, so the energy shield helmet is not optional any more.",
           "goals": [
             "Take the fourth trial award back into In for the Kill at 75.",
-            "Reach 120 Spirit with +20 on gear before reserving Mirage Archer.",
+            "Reach 150 Spirit before reserving Projected Mirage; the +45 amulet here leaves you 5 short.",
             "Keep rarity and damage out of the helmet until the energy shield roll is there."
           ],
           "lookFor": [
@@ -1696,13 +1696,13 @@
         "Lightning Spear clears; Storm Lance plus Explosive Spear is the boss rotation.",
         "Weapon accuracy is a damage stat because of Penetrate, not only a hit-chance stat.",
         "1.0 spear movement penalty is 50% (was 70%); the doubled-charge-benefit chance is 10% (was 20%).",
-        "PoExile quotes Predatory Instinct at 50% more damage against an Open Weakness"
+        "Predatory Instinct adds 25% more damage against enemies with an Open Weakness."
       ]
     },
     "leveling": {
       "text": "Start with Explosive Spear and Spear Throw. Parry then Disengage to gain a Frenzy Charge for Explosive Spear. Switch clear to Lightning Spear from the Tier 3 gem and link Lightning Attunement. Add Storm Lance near the first trial. Take Predatory Instinct, then In for the Kill; the third trial refunds the latter for Critical Strike and Penetrate. Keep Frost Bomb low level and buy accuracy on the spear.",
       "facts": [
-        "Lightning Spear is a Tier 3 gem cut from an Uncut Skill Gem and is the clear skill from level 5.",
+        "Lightning Spear is a Tier 3 gem cut from an Uncut Skill Gem and is the clear skill from level 6.",
         "Storm Lance then Explosive Spear detonations is the boss loop; 1.0 buffed both the Frenzy Charged attack and the detonation.",
         "In for the Kill is taken at the second trial and refunded at the third for Critical Strike and Penetrate, then re-taken with the fourth award."
       ]
@@ -1758,9 +1758,19 @@
       "notes": [
         "Added the rare buckler fallback to both spear sets so each one-handed set has its authored off hand."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Corrected Lightning Spear's unlock level to 6 (Tier 3, drop level 7).",
+        "Replaced the level-12 Winged Spear (drop level 16) with a Hunting Spear (drop level 10).",
+        "Corrected the Predatory Instinct damage fact to the pinned 1.0 tree value of 25% more damage against an Open Weakness.",
+        "Corrected the Spirit reservation guidance: Projected Mirage brings the full setup to 150 Spirit, and the level-75 amulet provides 145; adjusted amulet Spirit rolls to the pinned affix range."
+      ]
     }
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-spear": [
       {
@@ -1852,7 +1862,7 @@
     "campaign-lightning": [
       {
         "slot": "Weapon 1",
-        "base": "Winged Spear",
+        "base": "Hunting Spear",
         "rarity": "MAGIC",
         "ilvl": 12,
         "budget": "authored",
@@ -1863,7 +1873,7 @@
       },
       {
         "slot": "Weapon 1 Swap",
-        "base": "Winged Spear",
+        "base": "Hunting Spear",
         "rarity": "MAGIC",
         "ilvl": 12,
         "budget": "authored",
@@ -2107,7 +2117,7 @@
         "ilvl": 25,
         "budget": "authored",
         "mods": [
-          "+20 to Spirit",
+          "+30 to Spirit",
           "+10 to Dexterity"
         ]
       },
@@ -2251,7 +2261,7 @@
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "+25 to Spirit",
+          "+30 to Spirit",
           "+15 to Dexterity"
         ]
       },
@@ -3001,7 +3011,7 @@
         "budget": "authored",
         "mods": [
           "+3 to Level of all Projectile Skills",
-          "+55 to Spirit",
+          "+50 to Spirit",
           "+220 to Accuracy Rating"
         ]
       },
