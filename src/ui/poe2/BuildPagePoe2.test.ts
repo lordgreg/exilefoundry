@@ -112,7 +112,7 @@ describe('PoE 2 guide route', () => {
 
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
     const guide = renderGuide();
-    expect(guide).toContain('Clerics, curses and Pain Offering');
+    expect(guide).toContain('Second Arsonist, Blasphemy and curses');
     expect(guide).toContain('id="tree"');
     expect(guide).toContain('id="gear"');
     expect(guide).toContain('id="ascendancy"');
@@ -198,6 +198,11 @@ describe('PoE 2 guide route', () => {
   it('keeps charm item levels inside the authored progression window', () => {
     for (const [stepId, charms] of Object.entries(charmsByStep)) {
       expect(levelByStep.has(stepId), stepId).toBe(true);
+      // The level-1 character has no belt or charm slot yet.
+      if (stepId === 'campaign-command') {
+        expect(charms).toEqual([]);
+        continue;
+      }
       expect(charms.length, stepId).toBeGreaterThan(0);
       const gearIlvls = new Set((gearByStep[stepId] ?? []).map((item) => item.ilvl));
       for (const charm of charms) {

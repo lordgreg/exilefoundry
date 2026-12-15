@@ -9,6 +9,7 @@ import {
   pageGame,
   gameSelectionDestination,
   sharedNavHref,
+  tierListPageHref,
 } from './site-header-navigation.ts';
 
 describe('site header game selection', () => {
@@ -33,11 +34,15 @@ describe('site header game selection', () => {
     );
     expect(gameSelectionDestination('poe1', 'filter')).toBe('./filter.html');
     expect(gameSelectionDestination('poe1', 'demo')).toBe('./filter-simulator.html');
+    expect(gameSelectionDestination('poe1', 'tier-list')).toBe('./tier-list.html?game=poe1');
+    expect(gameSelectionDestination('poe2', 'tier-list')).toBe('./tier-list.html?game=poe2');
   });
 
   it('keeps shared navigation game-aware', () => {
     expect(sharedNavHref('builds', 'poe1')).toBe('./builds.html?game=poe1');
     expect(sharedNavHref('builds', 'poe2')).toBe('./builds.html?game=poe2');
+    expect(tierListPageHref('poe1')).toBe('./tier-list.html?game=poe1');
+    expect(tierListPageHref('poe2')).toBe('./tier-list.html?game=poe2');
     expect(sharedNavHref('filter', 'poe1')).toBe('./filter.html');
     expect(sharedNavHref('filter', 'poe2')).toBe(
       './filter.html?game=poe2',
@@ -71,6 +76,21 @@ describe('site header game selection', () => {
     expect(markup.indexOf('aria-label="Game selection"')).toBeLessThan(
       markup.indexOf('aria-label="Site"'),
     );
+    expect(markup).toContain('href="./tier-list.html?game=poe1"');
+    expect(markup).toContain('>Tier List</a>');
+  });
+
+  it('marks Tier List as its own destination instead of highlighting Builds', () => {
+    const markup = renderToStaticMarkup(
+      createElement(SiteHeader, { active: 'tier-list', game: 'poe2' }),
+    );
+    const openingTag = (href: string) => {
+      const hrefIndex = markup.indexOf(`href="${href}"`);
+      expect(hrefIndex).toBeGreaterThan(-1);
+      return markup.slice(markup.lastIndexOf('<a', hrefIndex), markup.indexOf('>', hrefIndex) + 1);
+    };
+    expect(openingTag('./tier-list.html?game=poe2')).toContain('aria-current="page"');
+    expect(openingTag('./builds.html?game=poe2')).not.toContain('aria-current');
   });
 
   it('always exposes the PoE 2 filter, demo and audit navigation', () => {

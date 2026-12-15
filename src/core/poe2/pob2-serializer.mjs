@@ -5,7 +5,6 @@ const GEM_ALIASES = {
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
-  'Mark for Death I': 'Mark for Death',
   'Skeletal Arsonist Minion': 'Skeletal Arsonist',
   'Skeletal Cleric Minion': 'Skeletal Cleric',
   'Skeletal Reaver Minion': 'Skeletal Reaver',

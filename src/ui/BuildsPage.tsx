@@ -33,12 +33,14 @@ import {
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',
-  newest: 'Newest',
+  created: 'Created',
+  newest: 'Last updated',
 };
 
 const SORT_TITLE: Record<CatalogueSort, string> = {
   tier: 'Order by the editorial medal, S+ at the top.',
-  newest: 'Order by the most recent update, newest first.',
+  created: 'Order by when each guide was first published.',
+  newest: 'Order by when each guide was last updated.',
 };
 
 /** One catalogue entry, normalized from either game's data source. */
@@ -104,6 +106,8 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     chips: build.chips,
     medal: presentableMedal(build, build.medal),
     verifiedAt: build.verifiedAt,
+    createdAt: build.createdAt,
+    updatedAt: build.updatedAt,
     seasonId: build.season?.id,
     seasonName: build.season?.name,
     image: `./builds/${build.id}.webp`,
@@ -123,11 +127,8 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
-    // PoE 2 guides have no PoB checkpoints; the authored update date is the
-    // catalogue's "newest" key so both games share one ordering control. The
-    // first changelog entry carries the authored-on date for same-day ties.
-    verifiedAt: guide.updatedAt,
     createdAt: guide.changelog?.[0]?.date,
+    updatedAt: guide.updatedAt,
     seasonId: guide.season,
     seasonName: guide.season ? titleCase(guide.season) : undefined,
     image: `./builds/${guide.id}.webp`,

@@ -3,7 +3,7 @@ import type { GameId } from '../core/games/types.ts';
 import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
 import { guideChips, titleCase } from './poe2/guide-chips.ts';
-import { buildsPageHref, filterToolHref } from './site-header-navigation.ts';
+import { buildsPageHref, filterToolHref, tierListPageHref } from './site-header-navigation.ts';
 
 export interface SearchPage {
   id: string;
@@ -32,6 +32,13 @@ const SEARCH_PAGE_DEFINITIONS: SearchPageDefinition[] = [
     description: 'Every published build',
     keywords: ['builds', 'catalogue', 'home', 'guides'],
     href: buildsPageHref,
+  },
+  {
+    id: 'tier-list',
+    title: 'Build tier list',
+    description: 'League start, endgame and SSF rankings',
+    keywords: ['tier list', 'tierlist', 'ranking', 'league start', 'endgame', 'ssf', 'bosskiller'],
+    href: tierListPageHref,
   },
   {
     id: 'filter',

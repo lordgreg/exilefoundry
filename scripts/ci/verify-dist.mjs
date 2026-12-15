@@ -15,6 +15,7 @@ const FILES = [
   'index.html',
   'build.html',
   'builds.html',
+  'tier-list.html',
   'quest-checklist.html',
   'find-my-build.html',
   'filter.html',

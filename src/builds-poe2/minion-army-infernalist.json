@@ -28,7 +28,7 @@
       "weight": 2
     },
     {
-      "text": "Spectre swap is optional",
+      "text": "Optional spectre swap; Arsonist-only fallback frees 50 Spirit",
       "weight": 2
     }
   ],
@@ -577,6 +577,224 @@
         39470,
         17754
       ]
+    },
+    "attributeOverrides": {
+      "campaign-command": {},
+      "campaign-spirits": {},
+      "campaign-arsonist": {
+        "strength": [
+          39037,
+          57710
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783
+        ]
+      },
+      "campaign-offering": {
+        "strength": [
+          39037,
+          57710
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733
+        ]
+      },
+      "maps-spectre": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          50423
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          38856,
+          49357
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          50423,
+          32194,
+          28002
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          38856,
+          49357,
+          49938,
+          55933,
+          22558,
+          51052
+        ]
+      },
+      "maps-atlas": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          50423,
+          32194,
+          28002,
+          31238,
+          48552,
+          44495
+        ],
+        "dexterity": [
+          50104,
+          30494
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          38856,
+          49357,
+          49938,
+          55933,
+          22558,
+          51052,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611
+        ]
+      },
+      "endgame-es": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          50423,
+          32194,
+          28002,
+          31238,
+          48552,
+          44495,
+          39710
+        ],
+        "dexterity": [
+          50104,
+          30494
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          38856,
+          49357,
+          49938,
+          55933,
+          22558,
+          51052,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611,
+          51821,
+          20115,
+          49734,
+          38707,
+          47263,
+          10100,
+          23307,
+          59945,
+          11672
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          39037,
+          57710,
+          1433,
+          15782,
+          50423,
+          32194,
+          28002,
+          31238,
+          48552,
+          44495,
+          39710,
+          22616,
+          17468,
+          53405,
+          27373,
+          16725,
+          36629
+        ],
+        "dexterity": [
+          50104,
+          30494
+        ],
+        "intelligence": [
+          4456,
+          34058,
+          40783,
+          59376,
+          46358,
+          30979,
+          44733,
+          38856,
+          49357,
+          49938,
+          55933,
+          22558,
+          51052,
+          11741,
+          39131,
+          47931,
+          32474,
+          29611,
+          51821,
+          20115,
+          49734,
+          38707,
+          47263,
+          10100,
+          23307,
+          59945,
+          11672,
+          33722,
+          4140
+        ]
+      }
     }
   },
   "steps": {
@@ -633,7 +851,7 @@
               "slot": "sceptre",
               "mods": [
                 "+1 to Level of all Minion Skills",
-                "increased Spirit"
+                "Minions have increased maximum Life"
               ]
             },
             {
@@ -653,13 +871,48 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "100 Spirit (100 sceptre base; no quest Spirit) covers one Skeletal Sniper level 1 (90); no other persistent reservation.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalSnipersPlayer level 1 spiritReservationFlat 90; pinned RePoE sceptre base 100 Spirit; campaign-command Rattling Sceptre uses legal Magic affixes (+1 to Level of all Minion Skills prefix, Minions have 25% increased maximum Life suffix) with no local increased Spirit; quest Spirit 0 before Act 1 reward.",
+                "satisfied": true,
+                "available": 100,
+                "required": 90
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Skeletal Sniper + Multishot I; Volcano + Ignite I; no incompatible support links.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 7 / Dex 7 / Int 15 meet authored base and active-gem requirements (Rattling Sceptre, Splintered Tower Shield, Twig Circlet, Tattered Robe, Straw Sandals and Iron Ring require no attributes at level 1; active gems at skill level 1 require no attributes); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-spirits",
-          "level": 6,
+          "level": 10,
           "label": "Raging Spirits off Volcano",
-          "summary": "The Act 1 Spirit reward from the King in the Mists in Freythorn buys Raging Spirits, which live on the Sorceress tab. Every Volcano cast now spawns two of them, and ten Burning Spirits on a boss is more damage than anything else available in Act 1. If Freythorn is still ahead of you, the step starts when the Spirit gem drops, not at the level.",
+          "summary": "Raging Spirits becomes usable at character level 10 (its base and Uncut Spirit Gem Level 4 drop at level 11); the King in the Mists +30 Spirit from Freythorn reserves it. Every Volcano cast now spawns two spirits, and ten Burning Spirits on a boss is the Act 1 single-target boost. With 130 Spirit from the sceptre base and Act 1 reward, Raging Spirits (30) and two Snipers (82) fit; delay the swap if no Uncut Spirit Gem (Level 4) has dropped.",
           "main": "Raging Spirits",
           "gems": [
             {
@@ -697,10 +950,10 @@
               ]
             }
           ],
-          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Take the first Spirit reward that allows the buff.",
+          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Reserve it with the +30 Spirit from the King in the Mists in Freythorn; two Snipers and Raging Spirits fit 130 Spirit, but a third Sniper does not. The belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans reward adds +1 Charm Slot for the second at Lv26. Keep four of the nine available passive points unspent at Lv10 for the Lv14 Dampening Shield route, and keep the Strength suffix on Ring 2 so Volcano stays usable.",
           "goals": [
-            "Bank the Act 1 Spirit reward for Raging Spirits, not for a second Skeletal Warrior.",
-            "Take Pure Energy and Dampening Shield so the Energy Shield pool is real before Act 2.",
+            "Use the Act 1 King in the Mists +30 Spirit to reserve Raging Spirits, not extra Snipers.",
+            "Take Pure Energy; bank the four unspent points for Dampening Shield at Lv14.",
             "Check the vendor sceptres every level; minion levels are the whole build."
           ],
           "lookFor": [
@@ -708,7 +961,7 @@
               "slot": "sceptre",
               "mods": [
                 "+1 to Level of all Minion Skills",
-                "increased Spirit"
+                "Minions have increased maximum Life"
               ]
             },
             {
@@ -722,9 +975,9 @@
             {
               "slot": "amulet",
               "mods": [
-                "Spirit",
                 "attributes",
-                "life"
+                "life",
+                "resistance"
               ]
             }
           ],
@@ -733,22 +986,65 @@
             "from": 1,
             "skill": "Raging Spirits"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "130 Spirit (100 sceptre base + 30 Act 1 King in the Mists) covers Raging Spirits 30 + two Skeletal Snipers level 4 at 41 each (82) = 112; a third Sniper (41) does not fit. Four of nine passive points remain unspent.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 RagingSpiritsPlayer 30 and SummonSkeletalSnipersPlayer level 4 41; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn +30 Spirit; campaign-spirits Rattling Sceptre uses legal Magic affixes (+1 to Level of all Minion Skills prefix, Minions have 25% increased maximum Life suffix) and base 100 Spirit; no invalid +15 Spirit amulet remains.",
+                "satisfied": true,
+                "available": 130,
+                "required": 112
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Raging Spirits + Fire Attunement; Skeletal Sniper + Multishot I and Last Gasp.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 15 / Dex 7 / Int 33 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Painted Tower Shield 11 Strength; Feathered Robe 11 Intelligence; active gems need Str 13 / Int 21); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-arsonist",
           "level": 14,
-          "label": "Skeletal Arsonists and splash",
-          "summary": "Add Minion Splash I and Infernal Legion I. Switch from Snipers only once four Arsonists fit. Enfolding Dawn is optional; use rare Energy Shield armour with Spirit otherwise.",
-          "switchWhen": "At the Lv 14 Act 2 checkpoint: swap only once four Skeletal Arsonists fit and Minion Splash I with Infernal Legion I are socketed.",
+          "label": "One Arsonist beside two Snipers",
+          "summary": "At Lv14 add one Skeletal Arsonist (47 Spirit) beside two Skeletal Snipers (74) and Raging Spirits (30) = 151 of 176 Spirit. Support it with Infernal Legion I and Muster; Minion Splash I does not support 1.0 Arsonists because it requires Strike. Keep the Snipers for rares, bind Pain Offering from Lv14, and treat Enfolding Dawn as optional with a rare Energy Shield chest with Spirit as the reliable target.",
+          "switchWhen": "At the Lv 14 Act 2 checkpoint add one Skeletal Arsonist beside two Skeletal Snipers; keep Sniper Commands until more Spirit supports a larger Arsonist group.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
-                "Infernal Legion I"
+                "Infernal Legion I",
+                "Muster"
+              ]
+            },
+            {
+              "slot": "Snipers",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Multishot I",
+                "Last Gasp"
               ]
             },
             {
@@ -767,6 +1063,12 @@
               ]
             },
             {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
               "slot": "Debuff",
               "gems": [
                 "Frost Bomb",
@@ -780,11 +1082,11 @@
               ]
             }
           ],
-          "watch": "Do not swap too early: keep Sniper Commands for rares until four Arsonists fit.",
+          "watch": "Keep the two Snipers for rare Commands; do not add a second Arsonist until Lv26. The belt base implicit supplies one charm here; complete the Act 2 Valley of the Titans +1 Charm Slot reward before adding the second charm at Lv26. Keep the +30-Spirit amulet and its Strength suffix; Pain Offering is usable now.",
           "goals": [
-            "Spend the first Lesser Jeweller's Orb on the Arsonist and the second on Raging Spirits.",
-            "Take Emboldening Lead, then Necrotised Flesh so the army survives Act 3.",
-            "Level the Spirit gem from the Lost City side quest into Raging Spirits."
+            "Add one Skeletal Arsonist beside two Snipers and keep the army inside the 176 Spirit pool.",
+            "Bind Pain Offering for rares; take Emboldening Lead and the Minion Life and Minion Revive Speed node.",
+            "Assign two Attribute nodes to Strength and three to Intelligence; keep the Strength suffix on the amulet."
           ],
           "lookFor": [
             {
@@ -801,7 +1103,7 @@
                 "energy shield",
                 "Spirit"
               ],
-              "note": "Enfolding Dawn is aspirational at this level: no checkpoint equips it and its 1.0 availability here is UNKNOWN. A rare energy shield chest with Spirit is the fallback."
+              "note": "Enfolding Dawn is listed in the pinned 1.0 unique table, but its stats and required level are not recorded there. No checkpoint equips it; use a rare Energy Shield chest with Spirit as the reliable option."
             },
             {
               "slot": "belt",
@@ -814,32 +1116,60 @@
           ],
           "band": "leveling",
           "trigger": {
-            "from": 6,
+            "from": 10,
             "skill": "Skeletal Arsonist"
           },
-          "act": 1
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "176 Spirit (100 x 1.16 local Spirit + 30 amulet + 30 Act 1) covers Raging Spirits 30 + two Snipers level 5 at 37 each (74) + one Arsonist level 5 at 47 = 151; four Arsonists at 47 each would need 188 before Raging Spirits and do not fit.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 5 47, SummonSkeletalSnipersPlayer level 5 37, RagingSpiritsPlayer 30; quest Act 1 +30; authored Lupine Sceptre 16% increased Spirit and Lunar Amulet +30 Spirit (affix level 16 <= ilvl 19).",
+                "satisfied": true,
+                "available": 176,
+                "required": 151
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Arsonist + Infernal Legion I and Muster (Minion Splash I removed: requires Strike, Arsonist has none); Sniper + Multishot I and Last Gasp; Raging Spirits + Fire Attunement and Minion Mastery.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 27 / Dex 7 / Int 40 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Lupine Sceptre 24 Int; Braced Tower Shield 19 Str; Wicker Tiara 17 Int; Hexer's Robe 21 Int; Sombre Gloves 17 Int; Wrapped Sandals 17 Int; active gems need Str 17 / Int 28); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-offering",
-          "level": 22,
-          "label": "Clerics, curses and Pain Offering",
-          "summary": "Acts 3 and 4 add the support layer: Elemental Weakness under Blasphemy, a Skeletal Cleric that heals the army, and Pain Offering for rares and bosses. The first trial opens at level 22, but this plan spends the first two ascendancy points one step later, at the Utzaal spectre swap: the Infernalist tree gives the army nothing until Vassal of K'Tash and Loyal Hellhound.",
+          "level": 26,
+          "label": "Second Arsonist, Blasphemy and curses",
+          "summary": "At Lv26 add a second Skeletal Arsonist and bring Blasphemy online. With legal +34 Spirit body and amulet rolls, 218 Spirit covers two Arsonists (88), Raging Spirits (30) and Blasphemy (60) = 178; four Arsonists would need 266 and do not fit. Blasphemy reserves 60 Spirit to turn Elemental Weakness into an aura. Pain Offering is already usable from Lv14; Skeletal Cleric unlocks at Lv52 and is first shown at the Lv62 checkpoint.",
           "main": "Skeletal Arsonist",
           "gems": [
             {
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery"
-              ]
-            },
-            {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II"
               ]
             },
             {
@@ -870,11 +1200,12 @@
               ]
             }
           ],
-          "watch": "Blasphemy is what makes the curse free to keep up. Without it you are recasting Elemental Weakness by hand on every pack and losing the Offering window on bosses. The tree is trimmed to the legal budget here; later steps add Growing Swarm, Relentless Fallen and Restless Dead.",
+          "watch": "Blasphemy costs 60 Spirit and is not free; it saves recasting Elemental Weakness on every pack. Use a Lesser Jeweller's Orb (drop level 25) for the Arsonist's third support socket; keep the two-support Infernal Legion I and Muster link until the orb is owned. Cap resistances before buying damage gear. Keep seven Attribute nodes on Intelligence and two on Strength for the Effigial shield, and finish the Act 2 Valley of the Titans +1 Charm Slot reward so the belt base implicit plus the reward supports two charms.",
           "goals": [
-            "Take Crystalline Flesh, Growing Swarm, Relentless Fallen and Restless Dead in that order.",
+            "Use a Lesser Jeweller's Orb on the Arsonist for the third support socket; keep Infernal Legion I and Muster until then.",
+            "Take Crystalline Flesh and the Minion Revive Speed nodes; Relentless Fallen comes at Lv45, Growing Swarm at Lv62 and Restless Dead at Lv85.",
             "Cap fire, cold and lightning resistance before buying any damage gear.",
-            "Run the first trial once the spectre swap is ready, not at level 22 for its own sake."
+            "Run the first trial once the Utzaal spectre swap is ready, not at Lv22 for its own sake."
           ],
           "lookFor": [
             {
@@ -904,15 +1235,50 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Pain Offering"
+            "skill": "Blasphemy"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "218 Spirit (100 x 1.20 local Spirit + 34 body + 34 amulet + 30 Act 1) covers two Arsonists level 8 at 44 each (88) + Raging Spirits 30 + Blasphemy 60 = 178; four Arsonists (176) + Raging Spirits 30 + Blasphemy 60 = 266 does not fit.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 8 44, RagingSpiritsPlayer 30, Blasphemy constant 60 Spirit per socketed curse; quest Act 1 +30; authored Ochre Sceptre 20% increased Spirit, Silk Robe +34 Spirit and Stellar Amulet +34 Spirit (Baronness affix level 25 <= ilvl 27).",
+                "satisfied": true,
+                "available": 218,
+                "required": 178
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Arsonist + Infernal Legion I, Muster and Minion Mastery; Elemental Weakness + Blasphemy meta; no Minion Splash.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 32 / Dex 7 / Int 60 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Ochre Sceptre 40 Int; Effigial Tower Shield 32 Str; Chain Tiara 38 Int; Silk Robe 37 Int; Jewelled Gloves 34 Int; Lattice Sandals 23 Int; active gems need Int 48); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-spectre",
           "level": 31,
-          "label": "Demon Magus, spectres and the Hound",
-          "summary": "In Utzaal, optionally bind Vaal Guard bombers. Take Vassal of K’Tash for Demon Magus, a reviving minion that casts socketed spells. At the second trial take Loyal Hellhound, whose Command charges and explodes rather than acting as a companion tank.",
+          "label": "Demon Magus, spectres and Arsonists",
+          "summary": "Binding a Vaal Guard spectre is optional: skipping it frees the 50-Spirit reservation for a third Arsonist (44 at level 9) or other costs. If bound, the pinned mortar bomber reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62). Using the conservative 216-Spirit floor (the allocated Profane Commander 4% increased Spirit and Act 3 Ignagduk +30 add headroom), two Arsonists (88) + the spectre (50) + Blasphemy (60) = 198, leaving 18; drop Raging Spirits from the Lv26 setup to make room. Take Vassal of K'Tash for Demon Magus, which casts socketed Firebolt until Firestorm opens at Lv41.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -928,7 +1294,6 @@
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
                 "Firebolt"
               ]
             },
@@ -936,17 +1301,9 @@
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery"
-              ]
-            },
-            {
-              "slot": "Hound",
-              "gems": [
-                "Summon Infernal Hound",
-                "Loyalty",
-                "Fire Exposure"
               ]
             },
             {
@@ -957,24 +1314,17 @@
               ]
             },
             {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II"
-              ]
-            },
-            {
               "slot": "Offering",
               "gems": [
                 "Pain Offering"
               ]
             }
           ],
-          "watch": "Identify the Vaal Guard bomber by its bomb-throwing animation, not its name or Spirit cost. Keep Arsonists if the spectre cannot fit. Shield block applies only on the sceptre-and-shield set. Demon Magus may need level 52; keep Arsonists until it can be summoned and check its Spirit cost and socket rules.",
+          "watch": "Bind the bomb-throwing Vaal Guard and confirm its Spirit cost; the 50-Spirit mortar variant fits the conservative 216-Spirit ledger (53/62 variants reach 201/210 and also fit). Keep two Arsonists with the spectre and drop Raging Spirits; if you skip Bind Spectre, stay Arsonist-only with a third Arsonist (44) plus Blasphemy inside 216 Spirit. Use a Lesser Jeweller's Orb for Bind Spectre's third support socket. Demon Magus starts with Firebolt and swaps to Firestorm at Lv41. The authored set keeps the sceptre in Weapon 1 and tower shield in Weapon 2; shield block applies while that shield is equipped. Refund Minion Offence Mastery (one passive point) for the Presence/Command path; the gold respec cost is UNKNOWN in the pinned 1.0 data. Confirm Demon Magus's Spirit cost and socket rules in game; if confirmed costs exceed the headroom, drop one Arsonist (44) first, then the spectre, keeping Blasphemy.",
           "goals": [
-            "Bind the bomb Vaal Guard, then confirm the Spirit reservation before adding anything else.",
-            "Run the first trial for Vassal of K'Tash and socket a fire spell into the Demon Magus.",
-            "Wear the Dousing Charm from this level on: in 1.0 any elemental damage can ignite you."
+            "Bind the bomb Vaal Guard and confirm its Spirit reservation; keep two Arsonists inside 216 Spirit.",
+            "Run the first trial for Vassal of K'Tash and socket Firebolt into the Demon Magus; Firestorm waits for level 41.",
+            "Move the Dousing Charm in at level 32; in 1.0 any elemental damage can ignite you."
           ],
           "lookFor": [
             {
@@ -991,7 +1341,8 @@
                 "block chance",
                 "% of armour also applies to elemental damage",
                 "life"
-              ]
+              ],
+              "note": "Effigial Tower Shield needs 32 Strength; the authored five Strength Attribute nodes provide exactly 32. The authored set keeps the sceptre in Weapon 1 and shield in Weapon 2."
             },
             {
               "slot": "boots",
@@ -1000,7 +1351,7 @@
                 "movement speed",
                 "energy shield"
               ],
-              "note": "Optional unique. Its 1.0 availability and values are UNKNOWN at the pin; rare Energy Shield boots are the fallback."
+              "note": "Optional unique listed in the pinned 1.0 item table; its stats and required level are not recorded there, so rare Energy Shield boots are the reliable fallback."
             },
             {
               "slot": "body armour",
@@ -1009,29 +1360,62 @@
                 "energy shield",
                 "Spirit"
               ],
-              "note": "Optional unique from level 36. 1.0 availability and stats are UNKNOWN at the pin, so do not buy it blind; a rare Energy Shield chest with Spirit is the fallback."
+              "note": "Optional unique listed in the pinned 1.0 item table; its stats and required level are not recorded there, so do not buy it blind. A rare Energy Shield chest with Spirit is the fallback."
             }
           ],
           "band": "leveling",
           "trigger": {
-            "from": 22,
+            "from": 26,
             "skill": "Bind Spectre"
           },
-          "act": 2
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "216 Spirit (100 x 1.26 local Spirit + 30 body + 30 amulet + 30 Act 1 counted; the allocated Profane Commander's +4% increased Spirit and the Act 3 Ignagduk +30 are not applied) covers two Arsonists level 9 at 44 each (88) + one Vaal Guard mortar spectre 50 + Blasphemy 60 = 198 (a 53/62-cost Vaal Guard reaches 201/210). Raging Spirits is dropped; Loyal Hellhound is not in this Lv31 loadout. This is a conservative ledger: Profane Commander is allocated, but its Spirit increase is not applied here, and the Act 3 Ignagduk +30 is omitted; both add headroom. If confirmed Demon Magus or Vaal Guard costs exceed that headroom, drop one Arsonist (44) first, then the spectre, keeping Blasphemy.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 9 44, Blasphemy 60, Spectres.lua VaalGuardMortarLiving spectreReservation 50 (other Vaal Guard 53/62); quest Act 1 +30; authored Ochre Sceptre 26% increased Spirit, Keth Raiment +30 Spirit, Stellar Amulet +30 Spirit; illegal ring Spirit mod removed.",
+                "satisfied": true,
+                "available": 216,
+                "required": 198
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Bind Spectre + Multishot II, Fire Attunement and Elemental Armament II; Arsonist + Infernal Legion I, Muster and Minion Mastery; Demon Magus meta + Firebolt; no Loyalty/Hound link.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Refund Minion Offence Mastery (1 passive point) to take the Presence/Command path; the gold respec cost is UNKNOWN in pinned 1.0 data.",
+                "status": "unknown",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; gold refund costs are not recorded in the pinned PoE 2 data."
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 32 / Dex 7 / Int 70 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Ochre Sceptre 40 Int; Effigial Tower Shield 32 Str; Chain Tiara 38 Int; Keth Raiment 47 Int; Jewelled Gloves 34 Int; Silk Slippers 38 Int; active gems need Int 57); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-entry",
           "level": 45,
           "label": "Loyal Hellhound and a real Spirit pool",
-          "summary": "The second trial at level 40 buys Loyal Hellhound, and Spirit on the amulet and body armour decides how many spectres and Clerics you field. The 1.0 Hound charges and explodes on command, so use it as a fire cooldown on rares and let the Arsonists hold the screen. Buy Spirit before damage on every sceptre upgrade.",
+          "summary": "The second trial at level 40 buys Loyal Hellhound; Loyalty cannot support it in 1.0 because the Hound has no Companion tag, so use Minion Mastery. At Lv45 with the conservative 262-Spirit ledger, three Arsonists (126) + the Vaal Guard spectre (50) + Blasphemy (60) = 236; with the spectre included, four Arsonists need 278 and wait for later Spirit; skipping Bind Spectre frees its 50 Spirit so four Arsonists plus Blasphemy (228) fit at Lv45. The five-gem spectre link is gated on a Greater Jeweller's Orb (drop level 45); until one is owned, keep the four-gem spectre link (with a Lesser Jeweller's Orb) without Elemental Armament II. Swap Demon Magus from Firebolt to Firestorm now that level 41 is reached. Buy Spirit before damage on every sceptre upgrade.",
           "main": "Bind Spectre",
           "gems": [
             {
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
-                "Firebolt"
+                "Firestorm"
               ]
             },
             {
@@ -1048,8 +1432,8 @@
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery"
               ]
             },
@@ -1057,7 +1441,7 @@
               "slot": "Hound",
               "gems": [
                 "Summon Infernal Hound",
-                "Loyalty",
+                "Minion Mastery",
                 "Fire Exposure",
                 "Elemental Army"
               ]
@@ -1071,25 +1455,17 @@
               ]
             },
             {
-              "slot": "Cleric",
-              "gems": [
-                "Skeletal Cleric Minion",
-                "Meat Shield II",
-                "Minion Mastery"
-              ]
-            },
-            {
               "slot": "Offering",
               "gems": [
                 "Pain Offering"
               ]
             }
           ],
-          "watch": "Altered Flesh is deliberately not taken yet: the third trial refunds the Hound to pay for it, so do not buy chaos resistance for a chaos conversion the 1.0 node no longer has. If Loyalty turns out not to apply to the 1.0 Hound, which is no longer a Companion, swap that socket for Minion Mastery and keep the rest of the link.",
+          "watch": "Refund Presence Area (two nodes) and Profane Commander (one node) for the Minion Life, Necrotised Flesh, Relentless Fallen and Command cooldown nodes; the gold respec cost is UNKNOWN in pinned 1.0 data. Altered Flesh is not taken yet: the third trial refunds the Hound and the Minion Life ascendancy node to pay for it. Loyalty does not support the 1.0 Hound (requires Companion); keep Minion Mastery, Fire Exposure and Elemental Army. The Ornate Belt base implicit must roll 2 Charm Slots; with the Act 2 Valley of the Titans +1 reward that is three charms. The five-gem Bind Spectre link needs a Greater Jeweller's Orb (drop level 45); until one drops, run the four-gem spectre link with a Lesser Jeweller's Orb and without Elemental Armament II, and use Lesser Jeweller's Orbs for the four-gem Arsonist and Hound links. The Hound and Demon Magus have no pinned 1.0 Spirit costs and are excluded from the conservative 26-Spirit headroom; if their confirmed costs exceed it, drop the Hound first, then one Arsonist (42), keeping the spectre and Blasphemy; confirm both in game.",
           "goals": [
             "Reach 75% fire, cold and lightning resistance before buying any damage roll.",
             "Put Gemcutter's Prisms into the spectre and Arsonist gems, in that order.",
-            "Move Splintering Force, Comradery and Mentorship onto the tree; every Command the army has gains from them."
+            "Take Necrotised Flesh, Relentless Fallen, Armed Force, Comradery and Mentorship on the tree."
           ],
           "lookFor": [
             {
@@ -1122,7 +1498,41 @@
             "from": 31,
             "slot": "amulet"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "262 Spirit (100 x 1.30 local Spirit + 36 body + 36 amulet + 60 Act 1 and Act 3) covers three Arsonists level 11 at 42 each (126) + Vaal Guard spectre 50 + Blasphemy 60 = 236 (53/62 spectre reaches 239/248). Four Arsonists need 278 and do not fit. The unknown Hound and Demon Magus costs are excluded; if they exceed the 26-Spirit headroom, drop the Hound first, then one Arsonist (42), keeping the spectre and Blasphemy.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 11 42, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); src/presets/poe2/quest-rewards.yaml Act 1 +30 and Act 3 +30; authored Devotional Sceptre 30% increased Spirit, Elementalist Robe +36 Spirit and Stellar Amulet +36 Spirit; ring Spirit mod removed.",
+                "satisfied": true,
+                "available": 262,
+                "required": 236
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Bind Spectre + Feeding Frenzy II, Multishot II, Fire Attunement and Elemental Armament II; Arsonist + Infernal Legion I, Muster and Minion Mastery; Hound + Minion Mastery, Fire Exposure and Elemental Army (Loyalty removed: requires Companion); Elemental Weakness + Blasphemy + Rapid Casting II.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Refund Presence Area (2 nodes) and Profane Commander (1 node) for Minion Life, Necrotised Flesh, Relentless Fallen and Command cooldown nodes; the gold respec cost is UNKNOWN in pinned 1.0 data.",
+                "status": "unknown",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; gold refund costs are not recorded in the pinned PoE 2 data."
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 42 / Dex 7 / Int 90 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Devotional Sceptre 26 Str / 63 Int; Rampart Tower Shield 42 Str; Elementalist Robe 72 Int; Druidic Circlet 64 Int; Ominous Gloves 56 Int; Flax Sandals 60 Int; active gems need Int 74); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1132,15 +1542,14 @@
           "id": "maps-atlas",
           "level": 62,
           "label": "Altered Flesh, Beidat's Will and the third trial",
-          "summary": "Refund Loyal Hellhound for Altered Flesh and Beidat’s Will. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat’s Will reserves a third of life for +1 Spirit per 25 maximum Life. Add Skeletal Storm Mages for shock and exposure; sceptre-granted Malice applies Critical Weakness.",
+          "summary": "Refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in the pinned 1.0 data. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat's Will reserves a third of life for +1 Spirit per 25 maximum Life. With the conservative 304-Spirit ledger, three Arsonists (120), a 50-Spirit Vaal Guard, Storm Mage (40), Cleric (21) and Blasphemy (60) reserve 291; four Arsonists need 331 with the spectre included; skipping Bind Spectre frees 50 Spirit and lets a fourth Arsonist replace it (160 + 40 + 21 + 60 = 281). Skeletal Cleric unlocks at Lv52 and first appears at this Lv62 checkpoint; Omen Sceptre grants Malice as its base implicit.",
           "main": "Bind Spectre",
           "gems": [
             {
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
-                "Firebolt"
+                "Firestorm"
               ]
             },
             {
@@ -1157,10 +1566,10 @@
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery",
-                "Muster"
+                "Ignite I"
               ]
             },
             {
@@ -1185,7 +1594,7 @@
               "slot": "Hound",
               "gems": [
                 "Summon Infernal Hound",
-                "Loyalty",
+                "Minion Mastery",
                 "Fire Exposure",
                 "Elemental Army"
               ]
@@ -1196,22 +1605,29 @@
                 "Elemental Weakness",
                 "Blasphemy"
               ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
             }
           ],
-          "watch": "Beidat’s Will reserves 33% of life. Do not take it with a small life pool and uncapped fire resistance. Altered Flesh shifts damage to fire; keep chaos resistance for general safety. Muster rewards varied reviving minions.",
+          "watch": "Beidat's Will reserves 33% life; keep life and capped fire resistance. Both five-gem links (Bind Spectre and Arsonist) need Greater Jeweller's Orbs (drop level 45; two orbs total), and each four-gem link (Storm Mage, Cleric, Hound) needs a Lesser Jeweller's Orb; keep the four-gem spectre link without Elemental Armament II and the four-gem Arsonist link without Ignite I until the Greater orbs are owned. Muster rewards varied reviving undead minions. Hound, Demon Magus and Omen Sceptre's Malice have no pinned 1.0 Spirit costs and are excluded as UNKNOWN; this conservative 304-Spirit ledger also leaves the allocated Beidat's Will Spirit from maximum Life and the Act 5 Interlude +40 out. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (21), then one Arsonist (40), keeping the spectre, Storm Mage and Blasphemy; confirm costs in game. Keep ten Strength, two Dexterity and eighteen Intelligence Attribute nodes for the Stone Tower Shield, green supports and gems.",
           "goals": [
-            "Run the third trial and refund the Hellhound before spending the two new points.",
-            "Take Altered Flesh, then Beidat's Will, and only then add the Storm Mage shock package.",
-            "Reach 75% fire resistance with the Dousing Charm equipped before adding a second Cleric."
+            "Run the third trial, refund Loyal Hellhound and the Minion Life ascendancy node, and take Altered Flesh then Beidat's Will.",
+            "Take Growing Swarm and Lord of Horrors, then add the Storm Mage shock package.",
+            "Reach 75% fire resistance with the Dousing Charm equipped before relying on Skeletal Cleric, which requires level 52 and first appears at this Lv62 checkpoint.",
+            "Use Greater Jeweller's Orbs for the five-gem Bind Spectre and Arsonist links; keep the four-gem spectre (without Elemental Armament II) and Arsonist (without Ignite I) links until owned."
           ],
           "lookFor": [
             {
               "slot": "sceptre",
               "mods": [
                 "+2 to Level of all Minion Skills",
-                "increased Spirit",
-                "grants Malice"
-              ]
+                "increased Spirit"
+              ],
+              "note": "Use an Omen Sceptre base for its Malice implicit; Malice is not an explicit modifier."
             },
             {
               "slot": "helmet",
@@ -1224,9 +1640,9 @@
             {
               "slot": "ring",
               "mods": [
-                "Spirit",
+                "life",
                 "chaos resistance",
-                "life"
+                "elemental resistance"
               ]
             }
           ],
@@ -1235,7 +1651,41 @@
             "from": 45,
             "slot": "body"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "304 Spirit (100 x 1.38 local Spirit + 56 body + 50 amulet + 60 Act 1 and Act 3) covers three Arsonists level 14 at 40 each (120) + Vaal Guard spectre 50 + Storm Mage level 14 40 + Cleric level 14 21 + Blasphemy 60 = 291 (53/62 spectre reaches 294/303). Four Arsonists need 331. Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Beidat's Will is allocated, but its Spirit from maximum Life is not applied here, and the Act 5 Interlude +40 Spirit is not counted; both add headroom. If the confirmed Hound, Demon Magus and Malice costs exceed the 13-Spirit headroom, drop the Hound first, then the Cleric (21), then one Arsonist (40), keeping the spectre, Storm Mage and Blasphemy.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 14 40, SummonSkeletalStormMagesPlayer level 14 40, SummonSkeletalClericsPlayer level 14 21, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3 60; authored Omen Sceptre 38% increased Spirit, Ceremonial Robe +56 Spirit (affix level 65 <= ilvl 67), Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
+                "satisfied": true,
+                "available": 304,
+                "required": 291
+              },
+              {
+                "check": "support-compatibility",
+                "context": "All links pass pinned PoB2 type checks: Arsonist + Infernal Legion I, Muster, Minion Mastery and Ignite I; Hound + Minion Mastery, Fire Exposure and Elemental Army; Cleric + Meat Shield II, Minion Mastery and Last Gasp; Storm Mage + Shock, Lightning Exposure and Rapid Casting II; Blasphemy meta links Elemental Weakness.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "Refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold ascendancy respec cost is UNKNOWN in pinned 1.0 data.",
+                "status": "unknown",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy delta check; gold refund costs are not recorded in the pinned PoE 2 data."
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 57 / Dex 17 / Int 115 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Stone Tower Shield 52 Str; Magus Tiara 86 Int; Ceremonial Robe 98 Int; Adorned Gloves 76 Int; Elaborate Sandals 81 Int; active gems need Int 103; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1245,15 +1695,14 @@
           "id": "endgame-es",
           "level": 85,
           "label": "Block, ES recovery and the fourth award",
-          "summary": "The defensive shell arrives: a tower shield in the second weapon set with Raise Shield, block notables and Energy Shield recovery behind them. The fourth trial re-takes Loyal Hellhound, so the finished eight points are Vassal of K'Tash, Altered Flesh, Beidat's Will and the Hound. Loyal Pack is the 1.0 alternative if you would rather run three hounds; this plan spends the last pair on the single Hound it refunded.",
+          "summary": "The defensive shell arrives: Stone Tower Shield in Weapon 2 with its Raise Shield implicit, block notables and Energy Shield recovery behind them; the authored gear is this single sceptre-and-shield set. The fourth trial re-takes Loyal Hellhound and the Minion Life node, so the finished eight points are Vassal of K'Tash, Altered Flesh, Beidat's Will, the Hound and the small minion/life nodes. With the conservative 353-Spirit ledger, four Arsonists (156), the 50-Spirit Vaal Guard, Storm Mage (39), Cleric (20) and Blasphemy (60) reserve 325; this is the first step where four Arsonists with the utilities fit. Loyal Pack is not a like-for-like swap: it needs a four-point path and displaces another branch.",
           "main": "Bind Spectre",
           "gems": [
             {
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
-                "Firebolt"
+                "Firestorm"
               ]
             },
             {
@@ -1270,10 +1719,10 @@
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery",
-                "Muster"
+                "Ignite I"
               ]
             },
             {
@@ -1298,24 +1747,37 @@
               "slot": "Hound",
               "gems": [
                 "Summon Infernal Hound",
-                "Loyalty",
+                "Minion Mastery",
                 "Fire Exposure",
                 "Elemental Army"
               ]
             },
             {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
               "slot": "Guard",
               "gems": [
-                "Raise Shield",
-                "Malice"
+                "Raise Shield"
               ]
             }
           ],
-          "watch": "Raise Shield is only worth a slot while the tower shield is in the active weapon set, and the second set carries the shield instead of a second sceptre. Swap sets deliberately, not by accident. Re-taking the Hound costs two points and loses nothing: the fourth trial repeats a notable the third trial refunded.",
+          "watch": "Re-taking the Hound costs two points at the fourth trial; confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game because they have no pinned 1.0 values and are excluded from the conservative 353-Spirit ledger. That ledger does not apply the allocated Profane Commander +4% increased Spirit, Beidat's Will Spirit from maximum Life, or Self Sacrificing (40% increased minion reservation efficiency and 20% reduced non-minion reservation efficiency, which raises Blasphemy from 60 to about 75). If confirmed unknowns exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy. Both five-gem links (Bind Spectre and Arsonist) need Greater Jeweller's Orbs and each four-gem link needs a Lesser Jeweller's Orb; keep the previous links until owned. Keep the tower shield in Weapon 2 for Raise Shield; no second weapon set is authored. Keep eleven Strength, two Dexterity and twenty-seven Intelligence Attribute nodes (Str 62 / Dex 17 / Int 160 including Pure Energy); plan six more Strength nodes for Royal Tower Shield's 91 Strength at Lv100. Loyal Pack is not a like-for-like swap: its four-point path displaces another branch.",
           "goals": [
-            "Take Melding, Heavy Buffer and the block cluster before any further minion damage.",
-            "Hold 75% fire resistance with two life reservations active.",
-            "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping."
+            "Take Restless Dead, Melding, Heavy Buffer and the block cluster before any further minion damage.",
+            "Hold 75% fire resistance with Beidat's Will's life reservation active.",
+            "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping.",
+            "Keep eleven Strength Attribute nodes (Str 62) for the Stone Tower Shield, then plan six more Strength nodes to reach Royal Tower Shield's 91 Strength at Lv100."
           ],
           "lookFor": [
             {
@@ -1324,7 +1786,8 @@
                 "block chance",
                 "% of armour also applies to elemental damage",
                 "life"
-              ]
+              ],
+              "note": "Stone Tower Shield needs 52 Strength; eleven Strength Attribute nodes provide 62."
             },
             {
               "slot": "body armour",
@@ -1348,21 +1811,55 @@
             "from": 62,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "353 Spirit (100 x 1.42 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 19 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 19 39 + Cleric level 19 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). This is the first step where four Arsonists with the utilities fit. Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Profane Commander, Beidat's Will and Self Sacrificing are allocated, but their reservation effects are not applied here; Blasphemy is charged at base 60 rather than about 75 from Self Sacrificing's 20% reduced non-minion reservation efficiency, its 40% increased minion reservation efficiency is not applied, and Beidat's Will Spirit from maximum Life is not counted. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 19 39, SummonSkeletalStormMagesPlayer level 19 39, SummonSkeletalClericsPlayer level 19 20, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3+Interlude 100; authored Omen Sceptre 42% increased Spirit, Vile Robe +61 Spirit, Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
+                "satisfied": true,
+                "available": 353,
+                "required": 325
+              },
+              {
+                "check": "support-compatibility",
+                "context": "All links pass pinned PoB2 type checks: four-Arsonist link (Infernal Legion I, Muster, Minion Mastery, Ignite I), Hound (Minion Mastery, Fire Exposure, Elemental Army), Cleric (Meat Shield II, Minion Mastery, Last Gasp), Storm Mage (Shock, Lightning Exposure, Rapid Casting II), Blasphemy meta + Elemental Weakness, single-active Guard Raise Shield.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 62 / Dex 17 / Int 160 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Stone Tower Shield 52 Str; Ancestral Tiara 115 Int; Vile Robe 121 Int; Vaal Gloves 94 Int; Sandsworn Sandals 101 Int; active gems need Int 147; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The level-100 target is the same shell at the top of its range: a +3 minion sceptre with Spirit, a 20% quality spectre gem, quality supports and the last minion-life, revive-speed and block clusters. The eight ascendancy points are fixed, so the gain is gem quality and gear, not another notable. It is a different character from the starter loadout, not a bigger version of it.",
+          "summary": "The level-100 target is the same shell at the top of its range: a +3 minion Omen Sceptre with Spirit and its Malice implicit, a 20% quality spectre gem, quality supports and the last block, Stun Threshold, Sentinels and Holy Protector clusters. The eight ascendancy points are fixed, so the gain is gem quality and gear, not another notable. It is a different character from the starter loadout, not a bigger version of it.",
           "main": "Bind Spectre",
           "gems": [
             {
               "slot": "Magus",
               "gems": [
                 "Demon Magus",
-                "Firestorm",
-                "Firebolt"
+                "Firestorm"
               ]
             },
             {
@@ -1380,10 +1877,10 @@
               "slot": "Army",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Minion Splash I",
                 "Infernal Legion I",
+                "Muster",
                 "Minion Mastery",
-                "Muster"
+                "Ignite I"
               ]
             },
             {
@@ -1408,24 +1905,37 @@
               "slot": "Hound",
               "gems": [
                 "Summon Infernal Hound",
-                "Loyalty",
+                "Minion Mastery",
                 "Fire Exposure",
                 "Elemental Army"
               ]
             },
             {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Blasphemy"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering"
+              ]
+            },
+            {
               "slot": "Guard",
               "gems": [
-                "Raise Shield",
-                "Malice"
+                "Raise Shield"
               ]
             }
           ],
-          "watch": "If Minion Mastery does not increase Bind Spectre’s level, use Elemental Army instead. More spectres cost Spirit that could otherwise go toward Energy Shield gear. Check Genesis minion modifier tiers before crafting.",
+          "watch": "Bind Spectre is optional: skipping it frees its 50-Spirit reservation for the unknown Hound, Demon Magus and Malice costs or other reservations, with an Arsonist-only fallback losing the spectre's utility. If Minion Mastery does not increase Bind Spectre's level, use Elemental Army instead. The six-gem Bind Spectre link needs a Perfect Jeweller's Orb (drop level 65) after its five-gem Greater Jeweller's Orb; the five-gem Arsonist link needs a Greater Jeweller's Orb (drop level 45), and each four-gem link needs a Lesser Jeweller's Orb; keep the previous shorter links until owned. Hound, Demon Magus and Omen Sceptre Malice Spirit costs remain UNKNOWN in pinned 1.0 data; the conservative 357-Spirit ledger covers four Arsonists, a 50-Spirit Vaal Guard, Storm Mage, Cleric and Blasphemy at 325 but does not apply the allocated Profane Commander +4% increased Spirit, Beidat's Will Spirit from maximum Life, or Self Sacrificing (40% increased minion reservation efficiency and 20% reduced non-minion reservation efficiency, which raises Blasphemy from 60 to about 75). If confirmed unknowns exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy. Take six more Strength Attribute nodes (17 total; Str 92 including Pure Energy) to meet Royal Tower Shield's 91 Strength, with two Dexterity and twenty-nine Intelligence nodes (Int 170). Genesis crafted modifier tiers and availability are UNKNOWN; confirm before crafting.",
           "goals": [
-            "Finish the block and minion-life cluster with Defender's Resolve and Holy Protector.",
+            "Finish the block cluster with Defender's Resolve, Sentinels and Holy Protector.",
             "Push Bind Spectre and the spectre supports to 20% quality before buying another damage roll.",
-            "Recraft the ring and belt with Genesis minion modifiers, one slot at a time."
+            "Take six more Strength Attribute nodes (17 total; Str 92 including Pure Energy) to meet Royal Tower Shield's 91 Strength, plus two Intelligence nodes (29 total; Int 170).",
+            "Recraft the ring and belt with Genesis minion modifiers (tiers and availability UNKNOWN in pinned 1.0 data), one slot at a time."
           ],
           "lookFor": [
             {
@@ -1434,15 +1944,17 @@
                 "+3 to Level of all Minion Skills",
                 "increased Spirit",
                 "allies in your presence deal increased damage"
-              ]
+              ],
+              "note": "Use an Omen Sceptre base for its Malice implicit; no explicit Malice modifier is needed."
             },
             {
               "slot": "ring",
               "mods": [
-                "Genesis minion modifier",
-                "Spirit",
+                "Minions have increased Skill Speed with Command Skills (Genesis crafted)",
+                "life",
                 "fire resistance"
-              ]
+              ],
+              "note": "Pinned Genesis ring target: 'Minions have (20-30)% increased Skill Speed with Command Skills'; tiers and availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis affix is authored."
             },
             {
               "slot": "jewels",
@@ -1458,7 +1970,42 @@
             "from": 85,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "357 Spirit (100 x 1.46 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 20 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 20 39 + Cleric level 20 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Profane Commander, Beidat's Will and Self Sacrificing are allocated, but their reservation effects are not applied here; Blasphemy is charged at base 60 rather than about 75 from Self Sacrificing's 20% reduced non-minion reservation efficiency, its 40% increased minion reservation efficiency is not applied, and Beidat's Will Spirit from maximum Life is not counted. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 20 39, SummonSkeletalStormMagesPlayer level 20 39, SummonSkeletalClericsPlayer level 20 20, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3+Interlude 100; authored Omen Sceptre 46% increased Spirit, Flowing Raiment +61 Spirit, Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
+                "satisfied": true,
+                "available": 357,
+                "required": 325
+              },
+              {
+                "check": "support-compatibility",
+                "context": "All links pass pinned PoB2 type checks: six-gem Bind Spectre link (Feeding Frenzy II, Multishot II, Fire Attunement, Elemental Armament II, Minion Mastery), five-gem Arsonist link (Infernal Legion I, Muster, Minion Mastery, Ignite I), Hound, Cleric, Storm Mage, Blasphemy meta + Elemental Weakness and single-active Guard Raise Shield.",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Data/Skills requireSkillTypes/excludeSkillTypes and skillTypes checked with CalcTools.doesTypeExpressionMatch; Minion Splash I requires CreatesMinion AND Strike (Arsonist lacks Strike); Loyalty requires Companion (Hound lacks Companion); Demon Magus uses SupportDemonMagusPlayer (Spell).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "No passive or ascendancy respec at this step; points are added within the earned budget.",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attributed totals Str 92 / Dex 17 / Int 170 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Royal Tower Shield 91 Str; Ancestral Tiara 115 Int; Flowing Raiment 121 Int; Sirenscale Gloves 101 Int; Sekhema Sandals 108 Int; active gems need Int 157; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1487,33 +2034,37 @@
   ],
   "guide": {
     "summary": {
-      "text": "Start with Volcano and Skeletal Sniper gas arrows before switching to Skeletal Arsonists. Vaal Guard spectres can take over later, but stay with Arsonists if performance suffers. Vassal of K’Tash adds a Demon Magus using socketed spells. Seek minion levels on a sceptre and improve Energy Shield, armour and block.",
+      "text": "Start with Volcano and Skeletal Sniper gas arrows before switching to Skeletal Arsonists. Vaal Guard spectres can take over later, but stay with Arsonists if performance suffers; skipping Bind Spectre frees its 50-Spirit reservation for another Arsonist or other costs. Vassal of K'Tash adds a Demon Magus using socketed spells. Seek minion levels on a sceptre and improve Energy Shield, armour and block.",
       "facts": [
         "The 1.0.0 Infernalist adds Vassal of K'Tash (Demon Magus) and Loyal Pack, removes Bringer of Flame, Grinning Immolation and Seething Body, turns Altered Flesh into fire conversion and raises the Beidat reservations to 33% of life."
       ]
     },
     "leveling": {
-      "text": "Ignite with Volcano, then Command the Skeletal Sniper’s gas arrow; use Unearth on corpses. Take Act 1 Spirit for Raging Spirits and enable it in the Skills panel. Add Minion Splash I and Infernal Legion I, then switch to Arsonists when four fit. Add Cleric, Blasphemy and Pain Offering. Bind Vaal Guard bombers near the end of Act 3 or keep Arsonists. Take Vassal of K’Tash when ready and Loyal Hellhound at 40.",
+      "text": "Start with Volcano and Skeletal Sniper gas arrows; use Unearth on corpses. Cut Raging Spirits at Lv10 with the Act 1 Spirit reward and enable it in the Skills panel. At Lv14 add one Skeletal Arsonist beside two Snipers with Infernal Legion I and Muster; bind Pain Offering for rares. At Lv26 add a second Arsonist, bring Blasphemy online (60 Spirit) and use a Lesser Jeweller's Orb for the Arsonist's third support; four Arsonists wait for later Spirit. Bind a Vaal Guard spectre in Utzaal at Lv31 and drop Raging Spirits to fit it; take Loyal Hellhound at Lv45 (Minion Mastery replaces incompatible Loyalty), and note Skeletal Cleric requires Lv52 and first appears at Lv62. Keep Attribute nodes mostly on Intelligence with enough Strength for tower shields and two Dexterity for green supports.",
       "facts": [
         "Volcano ignites, the Sniper Command detonates, Unearth adds constructs.",
-        "Raging Spirits must be enabled in the skills panel, and the Spirit reward is 0.5.5 quest data.",
-        "Swap to Arsonists at four minions, not on the first gem drop; run the first trial at the spectre swap rather than at level 22."
+        "Raging Spirits requires character level 10 (its base and Uncut Spirit Gem Level 4 drop at level 11) and must be enabled in the Skills panel; the King in the Mists reward is +30 Spirit in 1.0.",
+        "Arsonist counts follow the authored Spirit ledger: one at Lv14, two at Lv26-31, three at Lv45-62 and four from Lv85; Minion Splash I and Loyalty are incompatible in pinned 1.0 and Muster/Minion Mastery are used instead.",
+        "Pain Offering is usable from Lv14; Blasphemy requires Lv26 and reserves 60 Spirit; Skeletal Cleric requires Lv52 and first appears at the Lv62 checkpoint."
       ]
     },
     "maps": {
-      "text": "Bind the Vaal Guard bomber in Utzaal or keep Arsonists if spectres reduce performance. Refund Loyal Hellhound at the third trial for Altered Flesh and Beidat’s Will, then re-take it at the fourth. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat’s Will reserves one-third of life. Buy Spirit before damage and check Demon Magus socket and reservation rules.",
+      "text": "At Lv45 take Loyal Hellhound from the second trial; Loyalty cannot support it in 1.0 because it requires Companion, so use Minion Mastery. At that step the five-gem Bind Spectre link needs a Greater Jeweller's Orb (drop level 45); from Lv62 the five-gem Arsonist link needs a second Greater Jeweller's Orb. Four-gem links need Lesser Jeweller's Orbs, and the six-gem Spectre link at Lv100 needs a Perfect Jeweller's Orb (drop level 65); keep shorter links until the orbs are owned. At Lv62 refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in pinned data. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat's Will reserves one-third of life. Omen Sceptre grants Malice as its base implicit, not an explicit modifier. Confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game; they are excluded from the Spirit ledgers.",
       "facts": [
-        "Bind the Vaal Guard bomber by its throw animation, not its name or Spirit cost.",
-        "Altered Flesh converts 15% of physical taken and 20% of cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
-        "The third trial refunds Loyal Hellhound; the fourth re-takes it, so the final eight points hold one Hound."
+        "Bind the Vaal Guard bomber in Utzaal; the pinned mortar variant reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62). Bind Spectre is optional: skipping it frees that reservation for another Arsonist or other costs, with the Arsonist-only loadout as the fallback.",
+        "Altered Flesh converts 15% physical taken and 20% cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
+        "The third trial refunds Loyal Hellhound and the Minion Life ascendancy node; the fourth re-takes them, so the final eight-point allocation holds one Hound.",
+        "Loyalty cannot support the 1.0 Hound because it requires Companion; Minion Mastery is the replacement support.",
+        "Omen Sceptre grants Malice as a base implicit; no explicit Malice modifier is authored."
       ]
     },
     "bossing": {
-      "text": "Build ten Raging Spirits with Volcano, position Demon Magus on the boss, apply Frost Bomb and Elemental Weakness, then use Pain Offering. Refresh Volcano and Commands while the army attacks. Command the Hellhound explosion and expect it to die. Keep enemies within range of the minions; confined arenas help the army stay together.",
+      "text": "Start on the boss with Raise Shield from the equipped tower shield, place Pain Offering on a Skeleton, and keep the army inside your Presence. Blasphemy keeps Elemental Weakness applied; Demon Magus casts Firestorm; the Storm Mage applies Shock and Lightning Exposure; four Arsonists with Infernal Legion, Muster, Minion Mastery and Ignite I provide the main damage and detonation Commands; the Cleric heals and revives; Command the Hellhound to charge and explode. Refresh Pain Offering and Commands. Volcano, Frost Bomb, Unearth and Raging Spirits are leveling-only skills and are not in the Lv85/Lv100 loadouts.",
       "facts": [
-        "Volcano to ten spirits, then curse, Offering and Command.",
+        "Endgame rotation: Raise Shield, Pain Offering on a Skeleton, Firestorm from Demon Magus, Storm Mage Shock/Lightning Exposure, Arsonist Commands and the Hellhound Command; Blasphemy applies Elemental Weakness.",
         "The 1.0 Hound is a fire cooldown with a Command, not a Companion tank.",
-        "0.5.5-only spectre, Demon Magus and Genesis details are uncertain at 1.0."
+        "Vaal Guard spectre behaviour, Hound, Demon Magus and Omen Sceptre Malice Spirit reservations, and Genesis modifier tiers are not recorded in the pinned 1.0 data; confirm them in game and never assume a missing reservation is zero.",
+        "Volcano, Frost Bomb, Unearth and Raging Spirits are leveling-only skills and are not present in the endgame loadouts."
       ]
     }
   },
@@ -1532,7 +2083,7 @@
       "notes": [
         "Moved maps-spectre into the leveling root: the Vaal Guard swap is Act 3 campaign content, not a maps step.",
         "Reworded the spectre goals so At your Command is attributed to the level 45 tree and identified the Vaal Guard bomber by animation instead of Spirit cost.",
-        "Clarified that Weapon 2 models the tower shield on the second weapon set and that Enfolding Dawn is aspirational.",
+        "Clarified that Weapon 2 models the tower shield and that Enfolding Dawn is aspirational.",
         "Trimmed the Lv62 tree by one point, deferring Self Sacrificing to the level 85 step, and cleaned the dangling punctuation in the bossing section."
       ]
     },
@@ -1558,28 +2109,39 @@
       "notes": [
         "Added the tower shield to the early sceptre checkpoints so the off hand appears before maps."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Aligned campaign unlocks with pinned 1.0 data: Raging Spirits at 10, Blasphemy at 26, Firestorm at 41, Skeletal Cleric from level 62 and the Hound from level 45 after the second trial.",
+        "Reworked minion support links, Demon Magus and bossing; gated larger Arsonist and Bind Spectre links behind Jeweller’s Orbs with four-gem fallbacks.",
+        "Authored legal sceptres, tower shields, armour, attributes and affixes for every checkpoint; opening gear remains Normal or Magic with legal affix pairs. Charm capacity uses belt base implicits and the Valley of the Titans reward.",
+        "Documented conservative Spirit budgets and drop priorities for unknown Hound, Demon Magus and Malice costs, including the Arsonist-only fallback and the effects excluded from the ledger.",
+        "Clarified ascendancy and respec guidance, the Omen Sceptre’s Malice implicit, gem and equipment requirements, and endgame Royal Tower Shield attribute needs."
+      ]
     }
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-command": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Rattling Sceptre",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
-          "10% increased Spirit"
+          "Minions have 25% increased maximum Life"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Splintered Tower Shield",
         "mods": [
-          "10% increased Block chance",
-          "+15 to maximum Life"
+          "15% increased Block chance",
+          "+8% to Cold Resistance"
         ],
         "rarity": "MAGIC",
         "ilvl": 3,
@@ -1587,67 +2149,67 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Twig Circlet",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+20 to maximum Life",
-          "+14% to Cold Resistance"
+          "+15 to maximum Life",
+          "+8% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Tattered Robe",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+25 to maximum Life",
-          "15% increased Energy Shield"
+          "+15 to maximum Life",
+          "+8% to Lightning Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Straw Sandals",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
         "mods": [
           "10% increased Movement Speed",
-          "+15 to maximum Life"
+          "+8% to Fire Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
         "mods": [
-          "+12% to Fire Resistance",
-          "Adds 1 to 2 Fire Damage to Attacks"
+          "+8% to Fire Resistance",
+          "Adds 1 to 3 Fire damage to Attacks"
         ]
       }
     ],
     "campaign-spirits": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Rattling Sceptre",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
-          "12% increased Spirit"
+          "Minions have 25% increased maximum Life"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Painted Tower Shield",
         "mods": [
-          "12% increased Block chance",
-          "+25 to maximum Life"
+          "15% increased Block chance",
+          "+8% to Cold Resistance"
         ],
         "rarity": "MAGIC",
         "ilvl": 8,
@@ -1655,114 +2217,114 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Twig Circlet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+32 to maximum Life",
-          "18% increased Energy Shield"
+          "+18 to maximum Life",
+          "+8% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Feathered Robe",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+40 to maximum Life",
-          "+18% to Lightning Resistance"
+          "+18 to maximum Life",
+          "+8% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Torn Gloves",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+25 to maximum Life",
-          "+15% to Fire Resistance"
+          "+18 to maximum Life",
+          "+8% to Fire Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Straw Sandals",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "15% increased Movement Speed",
-          "+25 to maximum Life"
+          "10% increased Movement Speed",
+          "+8% to Cold Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+30 to maximum Life",
-          "+15% to Cold Resistance"
-        ]
+          "+18 to maximum Life",
+          "+8% to Cold Resistance"
+        ],
+        "note": "Belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans +1 Charm Slot reward adds the second at Lv26."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Lapis Amulet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+15 to Spirit",
-          "+12 to Intelligence"
+          "+8 to Intelligence"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+18% to Fire Resistance",
-          "+20 to maximum Life"
+          "+8% to Fire Resistance",
+          "+18 to maximum Life"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+18% to Cold Resistance",
-          "+15 to maximum Mana"
+          "+8 to Strength",
+          "+18 to maximum Life"
         ]
       }
     ],
     "campaign-arsonist": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Lupine Sceptre",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
           "16% increased Spirit",
-          "+30 to maximum Mana"
+          "+23 to maximum Mana"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Barricade Tower Shield",
+        "base": "Braced Tower Shield",
         "mods": [
           "16% increased Block chance",
-          "+40 to maximum Life",
-          "+12% of Armour also applies to Elemental Damage",
-          "+20% to Cold Resistance"
+          "+39 to maximum Life",
+          "+14% of Armour also applies to Elemental Damage",
+          "+15% to Cold Resistance"
         ],
         "rarity": "RARE",
         "ilvl": 19,
@@ -1770,91 +2332,93 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Wicker Tiara",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+45 to maximum Life",
+          "+39 to maximum Life",
           "24% increased Energy Shield",
-          "+20% to Cold Resistance"
+          "+15% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Hexer's Robe",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+60 to maximum Life",
-          "+24% to Lightning Resistance",
+          "+39 to maximum Life",
+          "+15% to Lightning Resistance",
           "24% increased Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Sombre Gloves",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
           "+35 to maximum Life",
-          "+20% to Fire Resistance"
+          "+15% to Fire Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Wrapped Sandals",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "20% increased Movement Speed",
+          "15% increased Movement Speed",
           "+35 to maximum Life"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+45 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+39 to maximum Life",
+          "+15% to Cold Resistance"
+        ],
+        "note": "Belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans +1 Charm Slot reward adds the second at Lv26."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Lunar Amulet",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+20 to Spirit",
-          "+1 to Level of all Minion Skills"
+          "+30 to Spirit",
+          "+1 to Level of all Minion Skills",
+          "+10 to Strength"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+22% to Fire Resistance",
+          "+15% to Fire Resistance",
           "+25 to maximum Life"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
         "mods": [
-          "+22% to Lightning Resistance",
+          "+15% to Lightning Resistance",
           "+25 to maximum Life"
         ]
       }
@@ -1862,14 +2426,14 @@
     "campaign-offering": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Ochre Sceptre",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
           "20% increased Spirit",
-          "Allies in your Presence deal 15% increased Damage"
+          "Allies in your Presence deal 25% increased Damage"
         ]
       },
       {
@@ -1879,7 +2443,7 @@
           "18% increased Block chance",
           "+50 to maximum Life",
           "+18% of Armour also applies to Elemental Damage",
-          "+25% to Cold Resistance"
+          "+20% to Cold Resistance"
         ],
         "rarity": "RARE",
         "ilvl": 27,
@@ -1887,94 +2451,95 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Chain Tiara",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
           "+1 to Level of all Minion Skills",
           "30% increased Energy Shield",
-          "+28% to Cold Resistance"
+          "+20% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Silk Robe",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "+80 to maximum Life",
-          "+30% to Lightning Resistance",
-          "+20 to Spirit"
+          "+59 to maximum Life",
+          "+20% to Lightning Resistance",
+          "+34 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Jewelled Gloves",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
           "+45 to maximum Life",
-          "+25% to Fire Resistance"
+          "+20% to Fire Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Lattice Sandals",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
+          "15% increased Movement Speed",
           "+45 to maximum Life",
-          "+25% to Chaos Resistance"
+          "+7% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Plate Belt",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "Has 2 Charm Slots",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit plus the Act 2 Valley of the Titans +1 Charm Slot reward support two charms."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "+25 to Spirit",
+          "+34 to Spirit",
           "+1 to Level of all Minion Skills",
-          "+25% to Chaos Resistance"
+          "+7% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "+25% to Fire Resistance",
-          "+30 to maximum Life"
+          "+20% to Fire Resistance",
+          "+30 to maximum Life",
+          "+15 to Strength"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "+25% to Lightning Resistance",
+          "+20% to Lightning Resistance",
           "+30 to maximum Life"
         ]
       }
@@ -1982,19 +2547,19 @@
     "maps-spectre": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Ochre Sceptre",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
           "26% increased Spirit",
-          "Allies in your Presence deal 20% increased Damage"
+          "Allies in your Presence deal 25% increased Damage"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Tower Shield",
+        "base": "Effigial Tower Shield",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
@@ -2006,95 +2571,95 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Chain Tiara",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "+2 to Level of all Minion Skills",
+          "+1 to Level of all Minion Skills",
           "32% increased Energy Shield",
-          "+30% to Cold Resistance"
+          "+20% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Keth Raiment",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "+95 to maximum Life",
+          "+79 to maximum Life",
           "+30 to Spirit",
-          "+32% to Lightning Resistance"
+          "+20% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Jewelled Gloves",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "+28% to Fire Resistance"
+          "+25% to Fire Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Silk Slippers",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "20% increased Movement Speed",
           "+55 to maximum Life",
-          "+25% to Chaos Resistance"
+          "+11% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Ornate Belt",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
           "+65 to maximum Life",
-          "Has 2 Charm Slots",
-          "+25% to Cold Resistance"
-        ]
+          "+20% to Cold Resistance"
+        ],
+        "note": "Belt base implicit plus the Act 2 Valley of the Titans +1 Charm Slot reward support two charms."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
           "+30 to Spirit",
           "+1 to Level of all Minion Skills",
-          "+25% to Chaos Resistance"
+          "+11% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "+30% to Fire Resistance",
+          "+20% to Fire Resistance",
           "+35 to maximum Life",
-          "+12 to Spirit"
+          "+10% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "+30% to Lightning Resistance",
+          "+20% to Lightning Resistance",
           "+35 to maximum Life"
         ]
       }
@@ -2102,7 +2667,7 @@
     "maps-entry": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Devotional Sceptre",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2114,7 +2679,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Tower Shield",
+        "base": "Rampart Tower Shield",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2122,124 +2687,123 @@
           "23% increased Block chance",
           "+70 to maximum Life",
           "+25% of Armour also applies to Elemental Damage",
-          "+35% to Lightning Resistance"
+          "+30% to Lightning Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Druidic Circlet",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
           "35% increased Energy Shield",
-          "+32% to Cold Resistance",
-          "+20% to Chaos Resistance"
+          "+30% to Cold Resistance",
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Elementalist Robe",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
           "+36 to Spirit",
-          "+34% to Lightning Resistance"
+          "+30% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Ominous Gloves",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+65 to maximum Life",
           "+30% to Fire Resistance",
-          "+22% to Chaos Resistance"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Flax Sandals",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "25% increased Movement Speed",
           "+65 to maximum Life",
-          "+25% to Chaos Resistance"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Ornate Belt",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+75 to maximum Life",
-          "Has 2 Charm Slots",
           "+28% to Cold Resistance"
-        ]
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
           "+36 to Spirit",
           "+1 to Level of all Minion Skills",
-          "+28% to Chaos Resistance"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "+32% to Fire Resistance",
+          "+30% to Fire Resistance",
           "+40 to maximum Life",
-          "+14 to Spirit"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "+32% to Lightning Resistance",
+          "+30% to Lightning Resistance",
           "+40 to maximum Life",
-          "+20% to Chaos Resistance"
+          "+15% to Chaos Resistance"
         ]
       }
     ],
     "maps-atlas": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Omen Sceptre",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Minion Skills",
           "38% increased Spirit",
-          "Allies in your Presence deal 30% increased Damage",
-          "Grants Skill: Level 17 Malice"
+          "Allies in your Presence deal 30% increased Damage"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Tower Shield",
+        "base": "Stone Tower Shield",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2247,12 +2811,12 @@
           "25% increased Block chance",
           "+80 to maximum Life",
           "+28% of Armour also applies to Elemental Damage",
-          "+38% to Lightning Resistance"
+          "+35% to Lightning Resistance"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Magus Tiara",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2260,112 +2824,111 @@
           "+2 to Level of all Minion Skills",
           "38% increased Energy Shield",
           "+35% to Cold Resistance",
-          "+22% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Ceremonial Robe",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+120 to maximum Life",
-          "+40 to Spirit",
+          "+56 to Spirit",
           "+35% to Lightning Resistance",
           "38% increased Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Adorned Gloves",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+75 to maximum Life",
           "+32% to Fire Resistance",
-          "+25% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Elaborate Sandals",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+75 to maximum Life",
-          "+28% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Ornate Belt",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "Has 2 Charm Slots",
           "+30% to Cold Resistance"
-        ]
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
-          "+42 to Spirit",
+          "+50 to Spirit",
           "+2 to Level of all Minion Skills",
-          "+30% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+34% to Fire Resistance",
           "+45 to maximum Life",
-          "+16 to Spirit"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
         "mods": [
           "+34% to Lightning Resistance",
           "+45 to maximum Life",
-          "+22% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       }
     ],
     "endgame-es": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Omen Sceptre",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Minion Skills",
           "42% increased Spirit",
-          "Allies in your Presence deal 35% increased Damage",
-          "Grants Skill: Level 18 Malice"
+          "Allies in your Presence deal 35% increased Damage"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Tower Shield",
+        "base": "Stone Tower Shield",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2378,7 +2941,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Ancestral Tiara",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2391,80 +2954,80 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Vile Robe",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+130 to maximum Life",
-          "+45 to Spirit",
+          "+61 to Spirit",
           "+38% to Lightning Resistance",
           "42% increased Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Vaal Gloves",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
           "+35% to Fire Resistance",
-          "+28% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Sandsworn Sandals",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
           "+85 to maximum Life",
-          "+30% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Ornate Belt",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
-          "Has 3 Charm Slots",
           "+32% to Cold Resistance"
-        ]
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+48 to Spirit",
+          "+50 to Spirit",
           "+2 to Level of all Minion Skills",
-          "+32% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+36% to Fire Resistance",
           "+50 to maximum Life",
-          "+18 to Spirit"
+          "+15% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2478,7 +3041,7 @@
     "endgame-minmax": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Sceptre",
+        "base": "Omen Sceptre",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2486,13 +3049,12 @@
           "+3 to Level of all Minion Skills",
           "46% increased Spirit",
           "Allies in your Presence deal 40% increased Damage",
-          "Allies in your Presence have 15% increased Cast Speed",
-          "Grants Skill: Level 18 Malice"
+          "Allies in your Presence have 15% increased Cast Speed"
         ]
       },
       {
         "slot": "Weapon 2",
-        "base": "Rare Tower Shield",
+        "base": "Royal Tower Shield",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2505,7 +3067,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Energy Shield Helmet",
+        "base": "Ancestral Tiara",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2513,131 +3075,108 @@
           "+2 to Level of all Minion Skills",
           "44% increased Energy Shield",
           "+40% to Cold Resistance",
-          "+28% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Energy Shield Body Armour",
+        "base": "Flowing Raiment",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+140 to maximum Life",
-          "+50 to Spirit",
+          "+61 to Spirit",
           "+40% to Lightning Resistance",
           "46% increased Energy Shield"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Rare Energy Shield Gloves",
+        "base": "Sirenscale Gloves",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
           "+38% to Fire Resistance",
-          "+30% to Chaos Resistance",
-          "20% increased Cast Speed"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Rare Energy Shield Boots",
+        "base": "Sekhema Sandals",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "35% increased Movement Speed",
           "+95 to maximum Life",
-          "+32% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Utility Belt",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+105 to maximum Life",
-          "Has 3 Charm Slots",
-          "+34% to Cold Resistance",
-          "Genesis minion damage modifier"
-        ]
+          "+34% to Cold Resistance"
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed. Genesis target: pinned GenesisTreeBeltMinionDamagePerDifferentCommandSkillUsedLast15SecondsCrafted template is '(7-12)% increased Minion Damage per different Command Skill used in the past 15 seconds'; tier and crafting availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis mod is authored."
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+52 to Spirit",
+          "+50 to Spirit",
           "+2 to Level of all Minion Skills",
-          "+34% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Genesis minion damage modifier",
           "+38% to Fire Resistance",
           "+55 to maximum Life",
-          "+20 to Spirit"
-        ]
+          "+15% to Chaos Resistance"
+        ],
+        "note": "Genesis target: pinned GenesisTreeRingCommandSkillSpeedCrafted template is 'Minions have (20-30)% increased Skill Speed with Command Skills'; tier and crafting availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis mod is authored."
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+38% to Lightning Resistance",
           "+55 to maximum Life",
-          "+28% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       }
     ]
   },
   "charms": {
-    "campaign-command": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
+    "campaign-command": [],
     "campaign-spirits": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Stun Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
+          "Used when you take Cold damage from a Hit"
         ]
       }
     ],
@@ -2650,16 +3189,6 @@
         "budget": "authored",
         "mods": [
           "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Stun Charm",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
         ]
       }
     ],
@@ -2676,38 +3205,18 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 27,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
-        "base": "Antidote Charm",
-        "rarity": "MAGIC",
-        "ilvl": 27,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Poisoned"
+          "Used when you become Stunned"
         ]
       }
     ],
     "maps-spectre": [
       {
         "slot": "Charm 1",
-        "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 36,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
-      },
-      {
-        "slot": "Charm 2",
         "base": "Thawing Charm",
         "rarity": "MAGIC",
         "ilvl": 36,
@@ -2717,13 +3226,13 @@
         ]
       },
       {
-        "slot": "Charm 3",
-        "base": "Stun Charm",
+        "slot": "Charm 2",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 36,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2750,12 +3259,12 @@
       },
       {
         "slot": "Charm 3",
-        "base": "Stun Charm",
+        "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 50,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],

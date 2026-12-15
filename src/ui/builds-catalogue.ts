@@ -12,7 +12,7 @@ import { readMigratedItem, writeItem } from './legacy-storage.ts';
 export const CATALOGUE_VIEWS = ['cards', 'list'] as const;
 export type CatalogueView = (typeof CATALOGUE_VIEWS)[number];
 
-export const CATALOGUE_SORTS = ['tier', 'newest'] as const;
+export const CATALOGUE_SORTS = ['tier', 'created', 'newest'] as const;
 export type CatalogueSort = (typeof CATALOGUE_SORTS)[number];
 
 export type SortDirection = 'asc' | 'desc';
@@ -105,8 +105,10 @@ export interface CatalogueEntry {
   chips?: BuildChip[];
   medal?: BuildMedal;
   verifiedAt?: string;
-  /** First authored date; breaks a same-day update tie in the newest sort. */
+  /** First authored guide date. */
   createdAt?: string;
+  /** Most recent authored guide update, independent of verification. */
+  updatedAt?: string;
   /** The league the guide was authored or last updated for. */
   seasonId?: string;
   seasonName?: string;
@@ -133,7 +135,7 @@ export function latestCatalogueSeason(
     )
     .sort(
       (a, b) =>
-        newestKey(b).localeCompare(newestKey(a)) ||
+        seasonDate(b).localeCompare(seasonDate(a)) ||
         a.name.localeCompare(b.name),
     )
     .map((build) => ({ id: build.seasonId, name: build.seasonName }))[0];
@@ -185,8 +187,8 @@ export function filterBuilds<T extends CatalogueEntry>(builds: readonly T[], sta
   });
 }
 
-function newestKey(build: CatalogueEntry): string {
-  return build.verifiedAt ?? build.createdAt ?? '';
+function seasonDate(build: CatalogueEntry): string {
+  return build.verifiedAt ?? build.updatedAt ?? build.createdAt ?? '';
 }
 
 function nameOrder(a: CatalogueEntry, b: CatalogueEntry): number {
@@ -211,19 +213,22 @@ export function sortBuilds<T extends CatalogueEntry>(
   sort: CatalogueSort,
   direction: SortDirection,
 ): T[] {
+  const dateFor = (build: CatalogueEntry) =>
+    sort === 'created' ? build.createdAt : build.updatedAt ?? build.createdAt;
   const sorted = [...builds];
   sorted.sort((a, b) => {
     if (sort === 'tier') {
       const rank = compareValues(MEDAL_RANK[a.medal ?? 'C'] ?? 0, MEDAL_RANK[b.medal ?? 'C'] ?? 0, direction);
       return rank === 0 ? nameOrder(a, b) : rank;
     }
-    // A build that has never been verified stays last in both directions; an
-    // empty key is "unknown", not "the oldest".
-    if (!newestKey(a) && !newestKey(b)) return nameOrder(a, b);
-    if (!newestKey(a)) return 1;
-    if (!newestKey(b)) return -1;
-    const newest = compareValues(newestKey(a), newestKey(b), direction);
-    if (newest !== 0) return newest;
+    const aDate = dateFor(a);
+    const bDate = dateFor(b);
+    // Unknown dates stay last regardless of direction.
+    if (!aDate) return bDate ? 1 : nameOrder(a, b);
+    if (!bDate) return -1;
+    const dateOrder = compareValues(aDate, bDate, direction);
+    if (dateOrder !== 0) return dateOrder;
+    if (sort === 'created') return nameOrder(a, b);
     // Guides updated on the same day keep a stable, meaningful order: the one
     // authored first is older, and the two directions then differ.
     const created = compareValues(a.createdAt ?? '', b.createdAt ?? '', direction);
@@ -232,9 +237,10 @@ export function sortBuilds<T extends CatalogueEntry>(
   return sorted;
 }
 
-/** Readable direction label; tier is best-first, newest is recent-first. */
+/** Readable direction label for the selected sort. */
 export function directionLabel(sort: CatalogueSort, direction: SortDirection): string {
-  if (sort === 'newest') return direction === 'desc' ? 'Newest first' : 'Oldest first';
+  if (sort === 'created') return direction === 'desc' ? 'Newest guides first' : 'Oldest guides first';
+  if (sort === 'newest') return direction === 'desc' ? 'Most recently updated first' : 'Least recently updated first';
   return direction === 'desc' ? 'Best tier first' : 'Lowest tier first';
 }
 
