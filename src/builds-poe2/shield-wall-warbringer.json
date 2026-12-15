@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "game": "poe2",
   "season": "conquerors-of-wraeclast",
+  "notice": "Not yet playtested. Levels 1-22 are inferred from pinned data and 73 owner-supplied offline Warrior/Warbringer profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast; profile mode, variant and source unknown). The only exact-level anchor is level 90 (6 profiles); nearby anchors are 31↔30/32, 62↔59, 78↔81 and 100↔97. Trees show normal passives only; 24 weapon-set points are intentionally unspent and weapon set II has no gear or skills. Sources are pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0; no external archive was inspected and no source URL is fabricated.",
   "id": "shield-wall-warbringer",
   "name": "Shield Wall Warbringer",
   "className": "Warrior",
@@ -1068,7 +1069,7 @@
                 "check": "equipment-requirement",
                 "context": "Warrior starts 15 Strength / 7 Dexterity / 7 Intelligence; only Strength Attribute nodes are used later; level-1 bases have no attribute requirement",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -1212,7 +1213,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 40 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; Smithing Hammer needs 11 Strength and Painted Tower Shield 11 Strength; no charms",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -1229,7 +1230,7 @@
           "id": "campaign-break",
           "level": 14,
           "label": "Smash, Reverberating Impact and Herald of Ash",
-          "summary": "Smash and Reverberating Impact add melee damage, attack area and stronger armour break once you have a break source. Herald of Ash unlocks at 10 and turns overkill into an ignite that helps clear. Upgrade to a Slim Mace and Braced Tower Shield.",
+          "summary": "Smash adds 20% increased Melee Damage unconditionally and 40% against Heavy Stunned enemies, while Reverberating Impact breaks 25% increased Armour and adds 12% increased Area of Effect for Attacks. Herald of Ash unlocks at 10 and turns overkill into an ignite that helps clear. Upgrade to a Slim Mace and Braced Tower Shield.",
           "main": "Rolling Slam",
           "gems": [
             {
@@ -1281,7 +1282,7 @@
               ]
             }
           ],
-          "watch": "Herald of Ash reserves 30 Spirit and only triggers when a non-Herald attack sufficiently overkills; the Act 1 Freythorn Spirit reward covers it. Smash only pays on heavy-stunned enemies, so keep Rolling Slam stun buildup. Reverberating Impact strengthens armour break, but the break itself arrives with Anvil’s Weight at 45.",
+          "watch": "Herald of Ash reserves 30 Spirit and only triggers when a non-Herald attack sufficiently overkills; the Act 1 Freythorn Spirit reward covers it. Smash grants 20% increased Melee Damage unconditionally and 40% against Heavy Stunned enemies, so keep Rolling Slam stun buildup. Reverberating Impact breaks 25% increased Armour and adds 12% increased Area of Effect for Attacks, but the break itself arrives with Anvil’s Weight at 45.",
           "goals": [
             "Take Smash, then Reverberating Impact.",
             "Activate Herald of Ash with the Act 1 Spirit reward.",
@@ -1338,9 +1339,9 @@
               },
               {
                 "check": "target",
-                "context": "Herald of Ash triggers on overkill from non-Herald attacks; Infernal Cry needs enemies in range and combusts destabilised enemies on death; Smash applies only to heavy-stunned enemies",
+                "context": "Herald of Ash triggers on overkill from non-Herald attacks; Infernal Cry needs enemies in range and combusts destabilised enemies on death; Smash grants 20% increased Melee Damage and 40% increased Melee Damage against Heavy Stunned enemies; Reverberating Impact breaks 25% increased Armour and adds 12% increased Area of Effect for Attacks",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour. Smash and Reverberating Impact values come from pinned official tree-geometry.json nodes (Smash: 20% increased Melee Damage, 40% increased Melee Damage against Heavy Stunned enemies; Reverberating Impact: Break 25% increased Armour, 12% increased Area of Effect for Attacks).",
                 "satisfied": true
               },
               {
@@ -1368,7 +1369,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 83 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods and +8 Strength amulet; highest base requirement is 21 Strength (Slim Mace/Iron Cuirass); belt has 2 charm slots for Stone and Thawing Charms",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -1535,7 +1536,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 105 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; highest base requirement is 41 Strength (Warpick); both charms have legal drop levels for level 22",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -1708,7 +1709,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "Sunder and Fortifying Cry unlock at level 31; Magnified Area I, Concentrated Area, Fire Attunement, Brutality I and Tireless are tier-1 supports; Brutality II and Raging Cry are tier-2 (item level 16); no tier-3 support is used yet; Plated Mace (26), Rampart Tower Shield (28), Spired Greathelm (27), Steel Plate (27), Bolstered Mitts (27), Trimmed Greaves (27), Ornate Belt (31) and Stellar Amulet (24) are legal; Antidote Charm drops at 24 and uses the Act 2 +1 charm slot",
+                "context": "Sunder and Fortifying Cry unlock at level 31; Magnified Area I, Concentrated Area, Fire Attunement, Brutality I and Tireless are tier-1 supports; Brutality II and Raging Cry are tier-2 (item level 16); no tier-3 support is used yet; Plated Mace (26), Rampart Tower Shield (28), Spired Greathelm (27), Steel Plate (27), Bolstered Mitts (27), Trimmed Greaves (27), Ornate Belt (31) and Stellar Amulet (drop 25, requires 24) are legal; Antidote Charm drops at 24 and uses the Act 2 +1 charm slot",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
                 "satisfied": true
@@ -1724,7 +1725,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 142 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; highest base requirement is 48 Strength (Plated Mace); all three charms are legal at level 31 with 2 belt slots plus the Act 2 quest charm slot",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -1927,7 +1928,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 175 Strength / 12 Dexterity / 12 Intelligence with Strength choices and authored gear mods; highest base requirement is 80 Strength (Morning Star); three charms fit 2 belt slots plus the Act 2 quest slot",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -2123,7 +2124,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "Tier-4 supports (item level 45) Rapid Attacks II and Heavy Swing and tier-5 supports (item level 55) Rage III and Heft are legal; Greater Jeweller's Orb (drop 45) opens the fourth support socket; Bandit Mace (59), Goldworked Tower Shield (61), Guardian Greathelm (61), Glorious Plate (61), Destroyer Mitts (61), Totemic Greaves (61), Fine Belt (61) and Scarlet Pendant (60) are legal",
+                "context": "Tier-4 supports (item level 45) Rapid Attacks II and Heavy Swing and tier-5 supports (item level 55) Rage III and Heft are legal; Greater Jeweller's Orb (drop 45) opens the fourth support socket; Bandit Mace (59), Goldworked Tower Shield (61), Guardian Greathelm (61), Glorious Plate (61), Destroyer Mitts (61), Totemic Greaves (61), Fine Belt (drop 61, requires 62) and Scarlet Pendant (60) are legal",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
                 "satisfied": true
@@ -2139,7 +2140,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 241 Strength / 12 Dexterity / 12 Intelligence with Strength choices and authored gear mods; highest base requirement is 113 Strength (Glorious Plate); three charms fit the 3-slot belt",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -2280,7 +2281,7 @@
               "mods": [
                 "armour",
                 "life",
-                "block chance"
+                "resistance"
               ]
             },
             {
@@ -2332,7 +2333,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "Ahn's Citadel and Kaom's Madness require level 65 and drop level 65; Perfect Jeweller's Orb (drop 65) opens the fifth support socket; Crown Mace (72), Fortress Tower Shield (70), Warmonger Greathelm (65), Ornate Plate (70), Ornate Mitts (70), Ornate Greaves (70), Loaded Belt (65) and Scarlet Pendant (60) are legal",
+                "context": "Ahn's Citadel and Kaom's Madness require level 65 and drop level 65; Perfect Jeweller's Orb (drop 65) opens the fifth support socket; Crown Mace (72), Fortress Tower Shield (70), Warmonger Greathelm (65), Ornate Plate (70), Ornate Mitts (70), Ornate Greaves (70), Loaded Belt (drop 60, requires 65) and Scarlet Pendant (60) are legal",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
                 "satisfied": true
@@ -2348,7 +2349,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 302 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 149 Strength (Crown Mace); three charms fit the 3-slot belt",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -2484,7 +2485,7 @@
               "mods": [
                 "armour",
                 "block chance",
-                "maximum block chance",
+                "chance to block",
                 "life"
               ]
             },
@@ -2546,7 +2547,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "All gems and supports are available by level 90; Strife Pick (78), Vaal Tower Shield (75), Masked Greathelm (70), Soldier Cuirass (65), Massive Mitts (80), Vaal Greaves (75), Loaded Belt (65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases",
+                "context": "All gems and supports are available by level 90; Strife Pick (78), Vaal Tower Shield (75), Masked Greathelm (70), Soldier Cuirass (65), Massive Mitts (80), Vaal Greaves (75), Loaded Belt (drop 60, requires 65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
                 "satisfied": true
@@ -2562,7 +2563,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 326 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 163 Strength (Strife Pick)",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -2579,7 +2580,7 @@
           "id": "endgame-minmax",
           "level": 100,
           "label": "Voll’s Protection and the armour wall",
-          "summary": "The level-100 target finishes the armour-applies-to-elemental line with Prism Guard, Heatproof, Towering Shield and Voll’s Protection, and upgrades to a Fortified Hammer and Warlord Cuirass. Voll’s Protection turns 15% of armour into elemental mitigation and pays life and energy shield on block. Thrillsteel is optional; a rare armour helmet with life, block chance and chaos resistance is the fallback.",
+          "summary": "The level-100 target finishes the armour-applies-to-elemental line with Prism Guard, Heatproof, Towering Shield and Voll’s Protection, and upgrades to a Fortified Hammer and Warlord Cuirass. Voll’s Protection turns 15% of armour into elemental mitigation and pays life and energy shield on block. Thrillsteel is optional; a rare armour helmet with life, armour and chaos resistance is the fallback.",
           "main": "Shield Wall",
           "gems": [
             {
@@ -2695,16 +2696,16 @@
                 "Thrillsteel",
                 "armour",
                 "life",
-                "block chance"
+                "chaos resistance"
               ],
-              "note": "Optional unique. Its 1.0 rolls and availability are UNKNOWN at the pin; a rare armour helmet with life, block chance and chaos resistance is the fallback."
+              "note": "Optional unique. Its 1.0 rolls and availability are UNKNOWN at the pin; a rare armour helmet with life, armour and chaos resistance is the fallback."
             },
             {
               "slot": "offhand",
               "mods": [
                 "maximum armour",
                 "block chance",
-                "maximum block chance",
+                "chance to block",
                 "armour also applies to elemental damage"
               ]
             },
@@ -2757,7 +2758,7 @@
               },
               {
                 "check": "acquisition",
-                "context": "All gems and supports are available by level 100; Fortified Hammer (79), Tawhoan Tower Shield (80), Imperial Greathelm (80), Warlord Cuirass (80), Massive Mitts (80), Tasalian Greaves (80), Loaded Belt (65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases; Thrillsteel is optional",
+                "context": "All gems and supports are available by level 100; Fortified Hammer (79), Tawhoan Tower Shield (80), Imperial Greathelm (80), Warlord Cuirass (80), Massive Mitts (80), Tasalian Greaves (80), Loaded Belt (drop 60, requires 65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases; Thrillsteel is optional",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
                 "satisfied": true
@@ -2773,7 +2774,7 @@
                 "check": "equipment-requirement",
                 "context": "Attribute totals 337 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 163 Strength (Fortified Hammer); three charms fit the 3-slot belt",
                 "status": "inferred",
-                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets. Authored affixes were checked against pinned PoB2 v0.26.0 ModItem.lua for slot weight, affix level <= item level and roll range: Normal items have no explicit mods, Magic items use at most one prefix and one suffix, and Rares at most three of each; belt Charm Slots come from the base implicit. Provenance is pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 plus owner-supplied offline profiles; no external archive was inspected.",
                 "satisfied": true
               },
               {
@@ -2809,12 +2810,15 @@
   ],
   "guide": {
     "summary": {
-      "text": "Plant Shield Wall with a tower shield, then shatter it with Fortifying Cry, Infernal Cry or Shield Charge for double damage. Shield armour scales both the wall and Shield Wave, while Fire Attunement and Herald of Ash add fire damage. Anvil’s Weight and Imploding Impacts break armour for single target, and Warcaller’s Bellow keeps warcries off cooldown.",
+      "text": "Plant Shield Wall with a tower shield, then shatter it with Fortifying Cry, Infernal Cry or Shield Charge for double damage. Shield armour scales both the wall and Shield Wave, while Fire Attunement and Herald of Ash add fire damage. Anvil’s Weight and Imploding Impacts break armour for single target, and Warcaller’s Bellow keeps warcries off cooldown. Carry a mana flask and a life flask: the authored tree and gear have no mana leech or mana regeneration, life recovery relies on flasks, Relentless regeneration and life gained on Block at 90+, and Shield Charge drains mana per minute while channelling.",
       "facts": [
         "Shield Wall requires level 22 and an Armoured Shield; your Slams, Warcries and Shield Charge shatter its segments for 100% more damage when your skills destroy them, while something else destroying them within 0.5 seconds cuts damage by 80%. Quality raises the shatter damage.",
         "Shield Wall, Shield Wave and Shield Charge add physical damage per 15 armour on the equipped shield, so shield armour is the damage stat.",
         "Ahn's Citadel and Kaom's Madness are level-65 lineage supports; Ahn's re-lays walls along a fissure with 65% increased wall length, while Kaom's adds three fissures to Sunder with 20% less damage, 20% less skill speed and 30% less area.",
-        "No unique is required; Thrillsteel is optional and its 1.0 values are uncertain in game."
+        "No unique is required; Thrillsteel is optional and its 1.0 values are uncertain in game.",
+        "Provenance: 73 owner-supplied offline Warrior/Warbringer profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, levels 30-97; profile mode, variant and source unknown) supply the level-90 anchor and nearby anchors 31↔30/32, 62↔59, 78↔81 and 100↔97; levels 1-22 are inferred. Affixes, bases, gems and tree nodes were checked against pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0; no external archive was inspected and no source URL is fabricated.",
+        "Mana: Herald of Ash and Scavenged Plating reserve Spirit rather than mana. Active skills spend mana, Efficiency I cuts its supported skill's cost by 30% (pinned PoB2 v0.26.0; it cannot support Spirit-reserving skills), and Shield Charge drains mana per minute while channelling. The authored tree and gear have no mana leech or mana regeneration mods, so carry a mana flask and avoid unnecessary wall recasts.",
+        "Life: carry a life flask. Relentless regenerates 0.5% of maximum Life per second from level 31, Vigilance adds 10 Life gained when you Block at 90, and Voll's Protection adds 10 Life and 10 Energy Shield when you Block at 100. Scavenged Plating grants armour and thorns, and Fortifying Cry's Guard and Encase in Jade prevent damage rather than restore Life."
       ]
     },
     "leveling": {
@@ -2839,7 +2843,7 @@
       "text": "Break armour with Anvil’s Weight, then place Shield Wall and shatter it with Fortifying Cry, Infernal Cry or Shield Charge. Fortifying Cry grants Guard and triggers Shield Wave on your shield attacks, while Warcaller’s Bellow makes warcries ignore cooldown and turns corpses into physical explosions. Use Sunder on fully broken targets and Encase in Jade before heavy hits.",
       "facts": [
         "Break the armour first, then place the wall; Imploding Impacts pays on fully broken targets.",
-        "Fortifying Cry grants Guard and triggers Shield Wave when your shield attacks deal damage; no other Guard source is in the loadout.",
+        "Fortifying Cry grants Guard and triggers Shield Wave when your shield attacks deal damage; before level 90 it is the only Guard source in the loadout, and at 90 Jade Heritage adds Encase in Jade, which consumes all Jade for Guard based on maximum Life and blocks Jade gain while Guard is active.",
         "Shield Wall and Shield Wave scale from the off-hand shield's physical damage and shield armour, not your mace.",
         "Jade stack cap and Thrillsteel's 1.0 rolls are uncertain in game."
       ]
@@ -2859,11 +2863,15 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-15",
       "notes": [
-        "Re-authored against the 2026-12-15 local evidence batch (73 Warrior/Warbringer profiles, levels 30-97; exact-level anchors at 30-35, 54-59, 81-97 and 6 profiles at level 90). The level-90 allocation uses the observed six-node core (Warcry Speed, Warcaller's Bellow, Armour Break, Anvil's Weight, second Armour Break, Imploding Impacts) plus Armour and Jade Heritage; earlier steps are inferred progression from those anchors.",
+        "Re-authored against 73 owner-supplied offline Warrior/Warbringer profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast; levels 30-97; profile mode, variant and source unknown; no external archive inspected). Levels 1-22 are inferred. The only exact-level anchor is level 90 (6 profiles); nearby anchors are 31↔30/32, 62↔59, 78↔81 and 100↔97. At level 90, Warcry Speed, Warcaller's Bellow, Armour Break and Anvil's Weight appear in 6/6 profiles, and a second Armour Break plus Imploding Impacts in 5/6; the authored core adds Armour and Jade Heritage, and earlier steps are inferred progression from those anchors.",
         "Corrected gem and support timing: Infernal Cry moves to 6, Herald of Ash to 14, Fortifying Cry and Sunder to 31; tier-2 supports start at level 22/16, tier-3 at 45/33, tier-4 at 62/45 and tier-5 at 62/55; tier-6/Perfect sockets start at 78/65. Removed unusable support links (Armour Break on Sunder, Armour Demolisher without a break source, Second Wind on Leap Slam, Vanguard II on Leap Slam, Cooldown Recovery on warcries, Fortress with Ahn's Citadel, Purity of Fire from a mace build).",
         "Reworked ascendancy to Warcry Speed + Warcaller's Bellow (22), Armour Break + Anvil's Weight (45), second Armour Break + Imploding Impacts (62), then Armour + Jade Heritage (90); removed the Answered Call/totem detour and refund. Warcaller's Bellow replaces cooldown recovery supports with damage supports.",
         "Replaced invalid early gear bases and charms, moved all rare bases to legal pinned base types with matching level and Strength requirements, added explicit Strength attribute choices, replaced three dead Endurance Charge conditional nodes with Armour and shield block nodes, assigned every skill group to weapon set I, recalculated Spirit (Herald of Ash + Scavenged Plating = 60 of 100), and added structured gameplay facts per step.",
-        "Replaced the cover art with the supplied Warbringer shield-wall artwork."
+        "Replaced the cover art with the supplied Warbringer shield-wall artwork.",
+        "Audited every authored gear affix and lookFor against pinned PoB2 v0.26.0 ModItem.lua and Bases. Normal items now have no explicit mods; each Magic item uses at most one prefix and one suffix and each Rare at most three of each. All affix levels, slot weights and roll ranges are legal: helmet Block chance is replaced with flat Armour, shield maximum Block chance is replaced with the pinned Essence suffix +8% Chance to Block (AdditionalShieldBlockChance4, level 82), Armour-applies-to-elemental uses legal 31/37/43/50% tiers, and all Life, resistance, movement speed, block chance, attack speed, added and increased physical damage values sit inside legal tiers. Belt charm slots moved from explicit mods to the base implicit, with a note recording rolled slots (2 for campaign-sunder/campaign-guard plus the Act 2 quest slot; 3 from maps onward).",
+        "Corrected base-level citation drift: Stellar Amulet drops at 25 and requires 24; Fine Belt drops at 61 and requires 62; Loaded Belt drops at 60 and requires 65. All skills remain on weapon set I; the 24 weapon-set points are intentionally unspent and weapon set II has no gear or skills.",
+        "Corrected Smash and Reverberating Impact wording to the pinned tree stats (Smash: 20% increased Melee Damage, 40% against Heavy Stunned enemies; Reverberating Impact: Break 25% increased Armour, 12% increased Area of Effect for Attacks) and scoped the no-other-Guard-source statement below level 90 ahead of Encase in Jade. Added mana and life sustain guidance from pinned costs, Efficiency I (-30% cost), Relentless, Vigilance, Voll's Protection and flask use, and documented provenance from pinned RePoE, the official 1.0.0 tree and PoB2 v0.26.0 without an external archive or fabricated source URL.",
+        "Playtest status: not yet playtested; no DPS measurement is claimed."
       ]
     }
   ],
@@ -2876,9 +2884,7 @@
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
-        "mods": [
-          "increased Physical Damage"
-        ]
+        "mods": []
       },
       {
         "slot": "Weapon 2",
@@ -2886,9 +2892,7 @@
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
-        "mods": [
-          "increased Armour"
-        ]
+        "mods": []
       },
       {
         "slot": "Helmet",
@@ -2896,9 +2900,7 @@
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
-        "mods": [
-          "increased Armour"
-        ]
+        "mods": []
       },
       {
         "slot": "Body Armour",
@@ -2906,9 +2908,7 @@
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
-        "mods": [
-          "increased Armour"
-        ]
+        "mods": []
       },
       {
         "slot": "Boots",
@@ -2916,9 +2916,7 @@
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
-        "mods": [
-          "10% increased Movement Speed"
-        ]
+        "mods": []
       }
     ],
     "campaign-cry": [
@@ -2929,8 +2927,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Adds 3 to 6 Physical Damage",
-          "increased Physical Damage"
+          "Adds 4 to 8 Physical Damage",
+          "7% increased Attack Speed"
         ]
       },
       {
@@ -2940,8 +2938,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+12 to maximum Life"
+          "26% increased Armour",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2962,8 +2960,8 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+25 to maximum Life"
+          "26% increased Armour",
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2985,7 +2983,7 @@
         "budget": "authored",
         "mods": [
           "10% increased Movement Speed",
-          "+15 to maximum Life"
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2996,7 +2994,8 @@
         "budget": "authored",
         "mods": [
           "+25 to maximum Life"
-        ]
+        ],
+        "note": "Belt base implicit provides Charm Slots; none equipped yet."
       },
       {
         "slot": "Ring 1",
@@ -3005,7 +3004,7 @@
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+12% to Lightning Resistance",
+          "+10% to Lightning Resistance",
           "+12 to maximum Life"
         ]
       }
@@ -3019,7 +3018,7 @@
         "budget": "authored",
         "mods": [
           "Adds 6 to 11 Physical Damage",
-          "increased Physical Damage"
+          "84% increased Physical Damage"
         ]
       },
       {
@@ -3029,8 +3028,8 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "42% increased Armour",
+          "19% increased Block chance",
           "+25 to maximum Life"
         ]
       },
@@ -3042,7 +3041,7 @@
         "budget": "authored",
         "mods": [
           "+30 to maximum Life",
-          "increased Armour",
+          "42% increased Armour",
           "+12% to Cold Resistance"
         ]
       },
@@ -3053,8 +3052,8 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+45 to maximum Life"
+          "42% increased Armour",
+          "+39 to maximum Life"
         ]
       },
       {
@@ -3086,9 +3085,9 @@
         "ilvl": 16,
         "budget": "authored",
         "mods": [
-          "+35 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+35 to maximum Life"
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots for the Stone and Thawing Charms."
       },
       {
         "slot": "Amulet",
@@ -3133,7 +3132,7 @@
         "budget": "authored",
         "mods": [
           "Adds 8 to 14 Physical Damage",
-          "increased Physical Damage",
+          "84% increased Physical Damage",
           "+1 to Level of all Melee Skills"
         ]
       },
@@ -3144,8 +3143,8 @@
         "ilvl": 24,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "42% increased Armour",
+          "19% increased Block chance",
           "+35 to maximum Life"
         ]
       },
@@ -3157,8 +3156,8 @@
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
-          "increased Armour",
-          "+16% to Cold Resistance"
+          "42% increased Armour",
+          "+15% to Cold Resistance"
         ]
       },
       {
@@ -3168,9 +3167,9 @@
         "ilvl": 24,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+60 to maximum Life",
-          "+16% to Lightning Resistance"
+          "42% increased Armour",
+          "+59 to maximum Life",
+          "+15% to Lightning Resistance"
         ]
       },
       {
@@ -3191,7 +3190,7 @@
         "ilvl": 24,
         "budget": "authored",
         "mods": [
-          "20% increased Movement Speed",
+          "15% increased Movement Speed",
           "+35 to maximum Life"
         ]
       },
@@ -3202,9 +3201,9 @@
         "ilvl": 24,
         "budget": "authored",
         "mods": [
-          "+45 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+45 to maximum Life"
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots for the Stone and Thawing Charms."
       },
       {
         "slot": "Amulet",
@@ -3224,7 +3223,7 @@
         "ilvl": 24,
         "budget": "authored",
         "mods": [
-          "+18% to Lightning Resistance",
+          "+15% to Lightning Resistance",
           "+22 to maximum Life"
         ]
       },
@@ -3249,7 +3248,7 @@
         "budget": "authored",
         "mods": [
           "Adds 11 to 19 Physical Damage",
-          "increased Physical Damage",
+          "109% increased Physical Damage",
           "+1 to Level of all Melee Skills"
         ]
       },
@@ -3260,8 +3259,8 @@
         "ilvl": 33,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "42% increased Armour",
+          "24% increased Block chance",
           "+45 to maximum Life"
         ]
       },
@@ -3273,7 +3272,7 @@
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "increased Armour",
+          "42% increased Armour",
           "+20% to Cold Resistance"
         ]
       },
@@ -3284,8 +3283,8 @@
         "ilvl": 33,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+80 to maximum Life",
+          "42% increased Armour",
+          "+79 to maximum Life",
           "+20% to Lightning Resistance"
         ]
       },
@@ -3307,7 +3306,7 @@
         "ilvl": 33,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
+          "20% increased Movement Speed",
           "+45 to maximum Life"
         ]
       },
@@ -3319,9 +3318,9 @@
         "budget": "authored",
         "mods": [
           "+55 to maximum Life",
-          "Has 2 Charm Slots",
           "+18% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots; the Act 2 quest adds the third charm slot."
       },
       {
         "slot": "Amulet",
@@ -3341,7 +3340,7 @@
         "ilvl": 33,
         "budget": "authored",
         "mods": [
-          "+22% to Lightning Resistance",
+          "+20% to Lightning Resistance",
           "+28 to maximum Life"
         ]
       },
@@ -3352,7 +3351,7 @@
         "ilvl": 33,
         "budget": "authored",
         "mods": [
-          "+22% to Fire Resistance",
+          "+20% to Fire Resistance",
           "+28 to maximum Life"
         ]
       }
@@ -3365,8 +3364,8 @@
         "ilvl": 45,
         "budget": "authored",
         "mods": [
-          "Adds 15 to 26 Physical Damage",
-          "increased Physical Damage",
+          "Adds 12 to 21 Physical Damage",
+          "109% increased Physical Damage",
           "+2 to Level of all Melee Skills"
         ]
       },
@@ -3377,10 +3376,10 @@
         "ilvl": 45,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "55% increased Armour",
+          "24% increased Block chance",
           "+60 to maximum Life",
-          "+8% of Armour also applies to Elemental Damage"
+          "+31% of Armour also applies to Elemental Damage"
         ]
       },
       {
@@ -3391,7 +3390,7 @@
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "increased Armour",
+          "55% increased Armour",
           "+25% to Cold Resistance"
         ]
       },
@@ -3402,8 +3401,8 @@
         "ilvl": 45,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "+100 to maximum Life",
+          "55% increased Armour",
+          "+99 to maximum Life",
           "+25% to Lightning Resistance"
         ]
       },
@@ -3425,7 +3424,7 @@
         "ilvl": 45,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
+          "20% increased Movement Speed",
           "+55 to maximum Life"
         ]
       },
@@ -3437,9 +3436,9 @@
         "budget": "authored",
         "mods": [
           "+65 to maximum Life",
-          "Has 2 Charm Slots",
           "+22% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 2 Charm Slots; the Act 2 quest adds the third charm slot."
       },
       {
         "slot": "Amulet",
@@ -3484,7 +3483,7 @@
         "budget": "authored",
         "mods": [
           "Adds 22 to 38 Physical Damage",
-          "increased Physical Damage",
+          "154% increased Physical Damage",
           "+2 to Level of all Melee Skills",
           "+18 to Strength"
         ]
@@ -3496,10 +3495,10 @@
         "ilvl": 62,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "91% increased Armour",
+          "24% increased Block chance",
           "+80 to maximum Life",
-          "+12% of Armour also applies to Elemental Damage"
+          "+37% of Armour also applies to Elemental Damage"
         ]
       },
       {
@@ -3510,8 +3509,8 @@
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "increased Armour",
-          "increased Block chance"
+          "91% increased Armour",
+          "+221 to Armour"
         ]
       },
       {
@@ -3521,9 +3520,9 @@
         "ilvl": 62,
         "budget": "authored",
         "mods": [
-          "increased Armour",
+          "91% increased Armour",
           "+115 to maximum Life",
-          "+38% to Lightning Resistance"
+          "+35% to Lightning Resistance"
         ]
       },
       {
@@ -3544,7 +3543,7 @@
         "ilvl": 62,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "25% increased Movement Speed",
           "+65 to maximum Life"
         ]
       },
@@ -3556,9 +3555,9 @@
         "budget": "authored",
         "mods": [
           "+75 to maximum Life",
-          "Has 3 Charm Slots",
           "+26% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 3 Charm Slots."
       },
       {
         "slot": "Amulet",
@@ -3569,7 +3568,7 @@
         "mods": [
           "+18 to Strength",
           "+2 to Level of all Melee Skills",
-          "+25% to Chaos Resistance"
+          "+19% to Chaos Resistance"
         ]
       },
       {
@@ -3606,7 +3605,7 @@
         "budget": "authored",
         "mods": [
           "Adds 28 to 46 Physical Damage",
-          "increased Physical Damage",
+          "169% increased Physical Damage",
           "+3 to Level of all Melee Skills",
           "+22 to Strength"
         ]
@@ -3618,10 +3617,10 @@
         "ilvl": 78,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "110% increased Armour",
+          "30% increased Block chance",
           "+95 to maximum Life",
-          "+16% of Armour also applies to Elemental Damage"
+          "+43% of Armour also applies to Elemental Damage"
         ]
       },
       {
@@ -3632,8 +3631,8 @@
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
-          "increased Armour",
-          "increased Block chance"
+          "100% increased Armour",
+          "+277 to Armour"
         ]
       },
       {
@@ -3643,9 +3642,9 @@
         "ilvl": 78,
         "budget": "authored",
         "mods": [
-          "increased Armour",
+          "110% increased Armour",
           "+130 to maximum Life",
-          "+42% to Lightning Resistance"
+          "+40% to Lightning Resistance"
         ]
       },
       {
@@ -3679,9 +3678,9 @@
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "Has 3 Charm Slots",
           "+28% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 3 Charm Slots."
       },
       {
         "slot": "Amulet",
@@ -3692,7 +3691,7 @@
         "mods": [
           "+20 to Strength",
           "+2 to Level of all Melee Skills",
-          "+28% to Chaos Resistance"
+          "+23% to Chaos Resistance"
         ]
       },
       {
@@ -3729,10 +3728,10 @@
         "budget": "authored",
         "mods": [
           "Adds 34 to 55 Physical Damage",
-          "increased Physical Damage",
+          "179% increased Physical Damage",
           "+3 to Level of all Melee Skills",
           "+24 to Strength",
-          "increased Attack Speed"
+          "28% increased Attack Speed"
         ]
       },
       {
@@ -3742,12 +3741,13 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "110% increased Armour",
+          "30% increased Block chance",
           "+105 to maximum Life",
-          "+20% of Armour also applies to Elemental Damage",
-          "+3% to maximum Block chance"
-        ]
+          "+50% of Armour also applies to Elemental Damage",
+          "+8% Chance to Block"
+        ],
+        "note": "+8% Chance to Block is the pinned Essence suffix AdditionalShieldBlockChance4 (level 82); tree Vigilance adds +2% to maximum Block chance."
       },
       {
         "slot": "Helmet",
@@ -3757,9 +3757,9 @@
         "budget": "authored",
         "mods": [
           "+105 to maximum Life",
-          "increased Armour",
-          "increased Block chance",
-          "+30% to Chaos Resistance"
+          "100% increased Armour",
+          "+310 to Armour",
+          "+27% to Chaos Resistance"
         ]
       },
       {
@@ -3769,7 +3769,7 @@
         "ilvl": 90,
         "budget": "authored",
         "mods": [
-          "increased Armour",
+          "110% increased Armour",
           "+145 to maximum Life",
           "+45% to Lightning Resistance"
         ]
@@ -3806,9 +3806,9 @@
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
-          "Has 3 Charm Slots",
           "+30% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 3 Charm Slots."
       },
       {
         "slot": "Amulet",
@@ -3819,7 +3819,7 @@
         "mods": [
           "+22 to Strength",
           "+3 to Level of all Melee Skills",
-          "+30% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
@@ -3855,11 +3855,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 42 to 68 Physical Damage",
-          "increased Physical Damage",
+          "Adds 39 to 66 Physical Damage",
+          "179% increased Physical Damage",
           "+4 to Level of all Melee Skills",
           "+28 to Strength",
-          "increased Attack Speed"
+          "28% increased Attack Speed"
         ]
       },
       {
@@ -3869,12 +3869,13 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "increased Armour",
-          "increased Block chance",
+          "110% increased Armour",
+          "30% increased Block chance",
           "+115 to maximum Life",
-          "+22% of Armour also applies to Elemental Damage",
-          "+4% to maximum Block chance"
-        ]
+          "+50% of Armour also applies to Elemental Damage",
+          "+8% Chance to Block"
+        ],
+        "note": "+8% Chance to Block is the pinned Essence suffix AdditionalShieldBlockChance4 (level 82); tree Vigilance adds +2% to maximum Block chance."
       },
       {
         "slot": "Helmet",
@@ -3884,9 +3885,9 @@
         "budget": "authored",
         "mods": [
           "+115 to maximum Life",
-          "increased Armour",
-          "increased Block chance",
-          "+34% to Chaos Resistance"
+          "100% increased Armour",
+          "+310 to Armour",
+          "+27% to Chaos Resistance"
         ]
       },
       {
@@ -3896,9 +3897,9 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "increased Armour",
+          "110% increased Armour",
           "+160 to maximum Life",
-          "+48% to Lightning Resistance"
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3910,7 +3911,7 @@
         "mods": [
           "+95 to maximum Life",
           "+38% to Fire Resistance",
-          "+28% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
@@ -3933,10 +3934,10 @@
         "budget": "authored",
         "mods": [
           "+105 to maximum Life",
-          "Has 3 Charm Slots",
           "+32% to Cold Resistance",
           "+30% to Fire Resistance"
-        ]
+        ],
+        "note": "Belt base implicit rolled 3 Charm Slots."
       },
       {
         "slot": "Amulet",
@@ -3947,7 +3948,7 @@
         "mods": [
           "+24 to Strength",
           "+3 to Level of all Melee Skills",
-          "+32% to Chaos Resistance"
+          "+27% to Chaos Resistance"
         ]
       },
       {
