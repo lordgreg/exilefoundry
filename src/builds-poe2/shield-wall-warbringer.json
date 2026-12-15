@@ -9,7 +9,7 @@
   "ascendancyId": "warbringer",
   "family": "melee",
   "mainSkill": "Shield Wall",
-  "summary": "Create walls with a tower shield and shatter them using slams and warcries. Shield armour scales your damage as well as defence, while Warbringer improves armour break.",
+  "summary": "Create walls with a tower shield and shatter them with slams, warcries or Shield Charge. Shield armour scales damage and defence, while Warbringer improves armour break.",
   "pros": [
     {
       "text": "Shield armour scales damage and defence",
@@ -50,7 +50,7 @@
       "weight": 2
     },
     {
-      "text": "Campaign totem layer is temporary",
+      "text": "Enemies can destroy walls early",
       "weight": 2
     }
   ],
@@ -209,7 +209,7 @@
         13474,
         41657,
         46023,
-        1865,
+        6529,
         20350,
         22616,
         28510,
@@ -267,7 +267,7 @@
         13474,
         41657,
         46023,
-        1865,
+        6529,
         20350,
         22616,
         28510,
@@ -282,13 +282,13 @@
         45992,
         36163,
         14654,
-        15494,
+        39517,
         47006,
         51052,
         57703,
         17029,
         27950,
-        43584,
+        31609,
         57552,
         30390,
         38130,
@@ -346,7 +346,7 @@
         13474,
         41657,
         46023,
-        1865,
+        6529,
         20350,
         22616,
         28510,
@@ -361,13 +361,13 @@
         45992,
         36163,
         14654,
-        15494,
+        39517,
         47006,
         51052,
         57703,
         17029,
         27950,
-        43584,
+        31609,
         57552,
         30390,
         38130,
@@ -449,7 +449,7 @@
         13474,
         41657,
         46023,
-        1865,
+        6529,
         20350,
         22616,
         28510,
@@ -464,13 +464,13 @@
         45992,
         36163,
         14654,
-        15494,
+        39517,
         47006,
         51052,
         57703,
         17029,
         27950,
-        43584,
+        31609,
         57552,
         30390,
         38130,
@@ -564,7 +564,7 @@
         13474,
         41657,
         46023,
-        1865,
+        6529,
         20350,
         22616,
         28510,
@@ -579,13 +579,13 @@
         45992,
         36163,
         14654,
-        15494,
+        39517,
         47006,
         51052,
         57703,
         17029,
         27950,
-        43584,
+        31609,
         57552,
         30390,
         38130,
@@ -649,34 +649,34 @@
     },
     "ascendancyAllocations": {
       "campaign-shieldwall": [
-        39365,
-        39411
-      ],
-      "campaign-sunder": [
-        39365,
-        39411
-      ],
-      "campaign-guard": [
-        39365,
-        39411,
         1994,
         47097
       ],
-      "maps-entry": [
-        39365,
-        39411,
+      "campaign-sunder": [
+        1994,
+        47097
+      ],
+      "campaign-guard": [
         1994,
         47097,
         38769,
         58704
       ],
-      "maps-armour": [
-        39365,
-        39411,
+      "maps-entry": [
         1994,
         47097,
         38769,
-        58704
+        58704,
+        49380,
+        36659
+      ],
+      "maps-armour": [
+        1994,
+        47097,
+        38769,
+        58704,
+        49380,
+        36659
       ],
       "endgame-imploding": [
         1994,
@@ -698,6 +698,263 @@
         18585,
         6127
       ]
+    },
+    "attributeOverrides": {
+      "campaign-cry": {
+        "strength": [
+          13397,
+          1207,
+          38323
+        ]
+      },
+      "campaign-break": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629
+        ]
+      },
+      "campaign-shieldwall": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570
+        ]
+      },
+      "campaign-sunder": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921
+        ]
+      },
+      "campaign-guard": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921,
+          22616,
+          28510,
+          48305,
+          54811
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921,
+          22616,
+          28510,
+          48305,
+          54811,
+          14654,
+          51052,
+          57703,
+          16845,
+          22558,
+          58295
+        ]
+      },
+      "maps-armour": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921,
+          22616,
+          28510,
+          48305,
+          54811,
+          14654,
+          51052,
+          57703,
+          16845,
+          22558,
+          58295,
+          22975,
+          47263,
+          52298,
+          63114,
+          4527,
+          18448,
+          21387,
+          27439,
+          38707
+        ]
+      },
+      "endgame-imploding": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921,
+          22616,
+          28510,
+          48305,
+          54811,
+          14654,
+          51052,
+          57703,
+          16845,
+          22558,
+          58295,
+          22975,
+          47263,
+          52298,
+          63114,
+          4527,
+          18448,
+          21387,
+          27439,
+          38707,
+          49734,
+          59945,
+          20115
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          13397,
+          1207,
+          38323,
+          6015,
+          22928,
+          27373,
+          35426,
+          8406,
+          16725,
+          36629,
+          44659,
+          54232,
+          41031,
+          23570,
+          16168,
+          25374,
+          45969,
+          48631,
+          51921,
+          22616,
+          28510,
+          48305,
+          54811,
+          14654,
+          51052,
+          57703,
+          16845,
+          22558,
+          58295,
+          22975,
+          47263,
+          52298,
+          63114,
+          4527,
+          18448,
+          21387,
+          27439,
+          38707,
+          49734,
+          59945,
+          20115,
+          51821
+        ]
+      }
     }
   },
   "steps": {
@@ -707,11 +964,14 @@
           "id": "campaign-wall",
           "level": 1,
           "label": "Rolling Slam behind a tower shield",
-          "summary": "The opener is a normal mace Warrior: Rolling Slam for packs, Mace Strike while it is on cooldown, and Infernal Cry to empower the next melee attacks with extra fire damage. Nothing here is the build yet. The one decision that matters is the off hand: Shield Wall and Fortifying Cry both require an Armoured Shield, so pick up a tower shield from the first drop and keep it equipped instead of chasing a second weapon.",
+          "summary": "Start as a mace Warrior with Rolling Slam for packs and Mace Strike between cooldowns. Equip a tower shield immediately: Shield Wall, Fortifying Cry and Shield Charge all require an Armoured Shield.",
           "main": "Rolling Slam",
           "gems": [
             {
               "slot": "Opener",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Rolling Slam",
                 "Brutality I"
@@ -719,22 +979,19 @@
             },
             {
               "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Mace Strike"
               ]
-            },
-            {
-              "slot": "Warcry",
-              "gems": [
-                "Infernal Cry"
-              ]
             }
           ],
-          "watch": "Level 1 grants no passive point, so the checkpoint is empty on purpose and the first point goes in at level 2. Keep the tower shield even while it is a white item: the wall skills will not socket without an Armoured Shield, and the off-hand armour is a direct damage stat for Shield Wall later on. Do not level Infernal Cry past the socket you can support; its empowered attacks are a bonus this early, not the clear.",
+          "watch": "Level 1 grants no passive point, so the checkpoint is empty and the first point is spent at level 2. Keep the tower shield in weapon set I beside your mace even while it is white; it is the requirement for the shield skills and the damage stat for Shield Wall later.",
           "goals": [
             "Equip any tower shield before the first pack; the shield is the build, not the mace.",
             "Spend the level-2 point on Melee Damage, then walk the attribute chain toward Brutal.",
-            "Buy Shield Charge as soon as the first uncut support gem is sold."
+            "Add Shield Charge and Infernal Cry at level 6; keep both on weapon set I."
           ],
           "lookFor": [
             {
@@ -760,30 +1017,101 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 1; first Spirit reward is Act 1 Freythorn",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Rolling Slam and Mace Strike require the One Hand Mace in Weapon 1; no Armoured Shield skill is socketed yet",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "enemies hit by Rolling Slam and Mace Strike; no minion, corpse or offering prerequisite",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Rolling Slam + Brutality I (Rolling Slam is a hitting melee attack; 1 support, fresh gem cap 2)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Rolling Slam (level 1) and Mace Strike (level 1); Brutality I is a tier-1 support; Wooden Club, Splintered Tower Shield, Rusted Greathelm, Rusted Cuirass and Rough Greaves are level-1 bases; no charm base drops before Stone Charm at level 8",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gem cap 2 supports: Rolling Slam uses 1; Mace Strike uses 0",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Warrior starts 15 Strength / 7 Dexterity / 7 Intelligence; only Strength Attribute nodes are used later; level-1 bases have no attribute requirement",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "level-1 tree is empty; no respec or ascendancy points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-cry",
           "level": 6,
-          "label": "Shield Charge and the warcry habit",
-          "summary": "Shield Charge turns the shield into the movement skill and teaches the pattern the build keeps: a shield attack that also breaks the wall. Infernal Cry now empowers several attacks because it grants one per 10 enemy Power in range, and Raging Cry extends what the warcry does. Herald of Ash is the first Spirit reservation and turns overkill damage into a burn that helps the clear while the mace is still weak.",
+          "label": "Shield Charge and Infernal Cry",
+          "summary": "Shield Charge unlocks at 6 and turns the shield into your movement skill; it also shatters your own Shield Wall segments later. Infernal Cry empowers up to five melee attacks from nearby enemy Power and makes destabilised enemies combust on death.",
           "main": "Rolling Slam",
           "gems": [
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Raging Cry"
+                "Tireless"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Charge"
               ]
             },
             {
               "slot": "Opener",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Rolling Slam",
                 "Brutality I"
@@ -791,22 +1119,19 @@
             },
             {
               "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Mace Strike"
               ]
-            },
-            {
-              "slot": "Spirit",
-              "gems": [
-                "Herald of Ash"
-              ]
             }
           ],
-          "watch": "Shield Charge is a travel skill, not a damage skill: use it to enter a pack, then warcry so the empowered swings carry the fight. If the mana bar empties, drop the Raging Cry socket before the Herald of Ash reservation, because the Spirit reservation is what keeps the clear honest in Act 1. The five points here are the shortest legal run to Brutal: one Melee Damage node, three attribute nodes and the notable itself.",
+          "watch": "Shield Charge is movement, not your damage skill: charge into a pack, then use Infernal Cry before Rolling Slam. Herald of Ash unlocks at level 10, so stay unreserved for now. The five points here are the shortest legal run to Brutal: one Melee Damage node, three Attribute nodes chosen for Strength, and the notable.",
           "goals": [
             "Run Shield Charge into every pack before the first warcry, not after it.",
-            "Take Melee Damage, then the attribute chain that ends on Brutal.",
-            "Reserve Herald of Ash and keep the Act 1 Spirit reward unspent until the wall exists."
+            "Take Melee Damage, then the Strength attribute chain that ends on Brutal.",
+            "Add Shield Charge and Infernal Cry now; save Herald of Ash for level 10."
           ],
           "lookFor": [
             {
@@ -836,53 +1161,130 @@
             "from": 1,
             "skill": "Shield Charge"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 6; Herald of Ash requires level 10",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Charge requires the Armoured Shield in Weapon 2; Rolling Slam and Mace Strike require the One Hand Mace in Weapon 1; Infernal Cry has no weapon requirement",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Shield Charge hits enemies along its path; Infernal Cry needs enemies in range to empower attacks and makes destabilised enemies combust on death",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Infernal Cry + Tireless (both warcry/empower); Rolling Slam + Brutality I (melee attack hit)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Infernal Cry and Shield Charge unlock at level 6; Tireless and Brutality I are tier-1 supports; Smithing Hammer (level 0, drop 4) and Painted Tower Shield (level 6) are legal; no charm is available before Stone Charm at level 8 and Thawing Charm at level 12",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gem cap 2 supports: Infernal Cry uses 1, Rolling Slam uses 1",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 40 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; Smithing Hammer needs 11 Strength and Painted Tower Shield 11 Strength; no charms",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 5 normal nodes; no respec or ascendancy points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-break",
           "level": 14,
-          "label": "Smash, Reverberating Impact and the first armour break",
-          "summary": "Two notables arrive at 14. Smash raises melee damage and gives 40% more of it against heavy-stunned enemies, while Reverberating Impact breaks 25% more armour and adds attack area, which is the first real payoff for hitting things with a shield in the off hand. Armour Demolisher I goes onto the slam so the first hit already breaks armour, because Sunder and Anvil's Weight both pay out on targets whose armour is gone. The tower shield is upgraded to a Braced base at this level and starts carrying life as well as armour.",
+          "label": "Smash, Reverberating Impact and Herald of Ash",
+          "summary": "Smash and Reverberating Impact add melee damage, attack area and stronger armour break once you have a break source. Herald of Ash unlocks at 10 and turns overkill into an ignite that helps clear. Upgrade to a Slim Mace and Braced Tower Shield.",
           "main": "Rolling Slam",
           "gems": [
             {
               "slot": "Opener",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Rolling Slam",
                 "Brutality I",
-                "Armour Demolisher I"
+                "Magnified Area I"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Raging Cry"
+                "Tireless"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Charge"
               ]
             },
             {
-              "slot": "Default attack",
-              "gems": [
-                "Mace Strike"
-              ]
-            },
-            {
               "slot": "Spirit",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ash"
               ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
+              ]
             }
           ],
-          "watch": "Armour Demolisher I is there for the break, not for the damage number: it is what lets the level-22 wall and the level-31 Sunder find a target that is already broken. Smash only pays on heavy-stunned enemies, so keep the stun buildup from Brutal and do not skip the attribute nodes that carry Strength. Keep the belt at two charm slots from here on.",
+          "watch": "Herald of Ash reserves 30 Spirit and only triggers when a non-Herald attack sufficiently overkills; the Act 1 Freythorn Spirit reward covers it. Smash only pays on heavy-stunned enemies, so keep Rolling Slam stun buildup. Reverberating Impact strengthens armour break, but the break itself arrives with Anvil’s Weight at 45.",
           "goals": [
             "Take Smash, then Reverberating Impact.",
-            "Put Armour Demolisher I on the slam that hits first in every pack.",
+            "Activate Herald of Ash with the Act 1 Spirit reward.",
             "Cap fire and cold resistance before buying any damage roll."
           ],
           "lookFor": [
@@ -913,58 +1315,143 @@
           "band": "leveling",
           "trigger": {
             "from": 6,
-            "support": "Armour Demolisher I"
+            "support": "Magnified Area I"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 = 30 required; Act 1 Freythorn grants 30 Spirit",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Charge requires the Armoured Shield in Weapon 2; Rolling Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; Infernal Cry has no weapon requirement",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Herald of Ash triggers on overkill from non-Herald attacks; Infernal Cry needs enemies in range and combusts destabilised enemies on death; Smash applies only to heavy-stunned enemies",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Rolling Slam + Brutality I + Magnified Area I (hitting melee attack with area); Infernal Cry + Tireless (empowering warcry)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Herald of Ash unlocks at level 10; Magnified Area I, Brutality I and Tireless are tier-1 supports; Slim Mace (level 10), Braced Tower Shield (level 12), Soldier Greathelm (12), Iron Cuirass (11), Riveted Mitts (11), Iron Greaves (11), Wide Belt (14) and Lunar Amulet (14) are legal; Stone Charm drops at 8 and Thawing Charm at 12",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gem cap 2 supports: Rolling Slam uses 2, Infernal Cry uses 1",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 83 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods and +8 Strength amulet; highest base requirement is 21 Strength (Slim Mace/Iron Cuirass); belt has 2 charm slots for Stone and Thawing Charms",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 12 normal nodes; no respec or ascendancy points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-shieldwall",
           "level": 22,
-          "label": "Shield Wall and Answered Call",
-          "summary": "Shield Wall unlocks at 22. Break it with your own warcry, slam or Shield Charge for 100% more explosion damage. Take Answered Call for Ancestral Spirits from totems. Shield Wall and Shield Wave gain damage per 15 shield armour; upgrade to a high-armour Barricade shield.",
-          "switchWhen": "At the Lv 22 checkpoint, switch once you can use Shield Wall. Plant it, then shatter it with Shield Charge, a slam or a warcry.",
+          "label": "Shield Wall and Warcaller’s Bellow",
+          "summary": "Shield Wall unlocks at 22 and requires an Armoured Shield. Plant it and shatter it with your own slams, warcries or Shield Charge for double explosion damage. Fire Attunement adds fire damage to the wall, and the first trial takes Warcry Speed plus Warcaller’s Bellow so warcries ignore cooldowns and explode corpses.",
+          "switchWhen": "At the Lv 22 checkpoint, switch once Shield Wall, Fire Attunement and Rapid Attacks I are ready; keep Rolling Slam until then.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
-                "Brutality II",
-                "Fortress I",
-                "Skittering Stone I"
+                "Fire Attunement",
+                "Rapid Attacks I"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Raging Cry"
+                "Raging Cry",
+                "Tireless"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Shield Charge",
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
                 "Leap Slam"
               ]
             },
             {
               "slot": "Spirit",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ash"
               ]
             },
             {
               "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Mace Strike"
               ]
             }
           ],
-          "watch": "Only your own skills get the doubled explosion, so never let enemies chew through the wall: place it, then break it yourself within a second. The limit is two active walls with a six-second duration, so a wall that is not shattered is wasted mana. Fortifying Cry is still four levels away; until then Shield Charge and Infernal Cry are the detonators. Run the first trial as soon as it opens and take Answered Call first, because the campaign is where the Ancestral Spirits totem actually earns its slot.",
+          "watch": "Fortifying Cry and Sunder unlock at 31, nine levels from here. Keep every skill on weapon set I, the only set with the tower shield; Shield Wall, Fortifying Cry and Shield Charge cannot be used on a set without an Armoured Shield. Place the wall, then break it yourself: enemies destroying it within 0.5 seconds cut its damage by 80%.",
           "goals": [
-            "Finish the first trial and take Answered Call before buying any wall support.",
-            "Keep one totem down so Ancestral Spirits keeps triggering while the wall is rebuilt.",
+            "Run the first trial and take Warcry Speed, then Warcaller’s Bellow.",
+            "Use Fire Attunement and Rapid Attacks I on Shield Wall; add area support at 31.",
             "Upgrade to the highest-armour tower shield you can wear; armour on the shield is wall damage."
           ],
           "lookFor": [
@@ -997,64 +1484,162 @@
             "from": 14,
             "skill": "Shield Wall"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 = 30 required; Acts 1 grants 30 Spirit before Act 3 gives the next 30",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall and Shield Charge require the Armoured Shield in Weapon 2; Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; Infernal Cry has no weapon requirement; all skills are assigned to weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Shield Wall creates up to 2 destructible segments; your Slams, Warcries and Shield Charge shatter them, dealing 100% more damage when your skills destroy them and 80% less if something else destroys them within 0.5 seconds",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Fire Attunement + Rapid Attacks I (hitting area attack); Infernal Cry + Raging Cry + Tireless (warcry that empowers other skills)",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Shield Wall and Leap Slam unlock at level 22; Raging Cry is a tier-2 support (item level 16); Fire Attunement, Rapid Attacks I, Brutality I and Tireless are tier-1; Warpick (level 22), Barricade Tower Shield (16), Wrapped Greathelm (16), Maraketh Cuirass (20), Tempered Mitts (16), Bronze Greaves (16), Long Belt (20) and Bloodstone Amulet (18) are legal; charms are Thawing (12) and Stone (8) in 2 belt slots",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "fresh gem cap 2 supports: Shield Wall uses 2, Infernal Cry uses 2, other links use 1 or 0",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 105 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; highest base requirement is 41 Strength (Warpick); both charms have legal drop levels for level 22",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 8 normal nodes; first trial adds Warcry Speed and Warcaller's Bellow (2 points at level 22); no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-sunder",
           "level": 31,
           "label": "Sunder, Fortifying Cry and Shield Wave",
-          "summary": "Level 31 is the real fork in the build. Sunder becomes the slam that leaves a fissure and, in 1.0, applies Sundered Armour to anything whose armour is fully broken. Fortifying Cry grants Guard and triggers Shield Wave whenever your shield attacks deal damage, and Shield Wave scales off the same shield armour as the wall, so the two skills share one gear stat. The tree picks up Relentless for armour, life regeneration and Strength, Sturdy Metal for 80% increased armour from the body armour, and Defender's Resolve for the first 12% of block.",
+          "summary": "Sunder and Fortifying Cry both unlock at 31. Fortifying Cry grants Guard and triggers Shield Wave when your shield attacks deal damage; Shield Wave and Shield Wall share shield armour scaling. Sunder leaves a fissure and applies Sundered Armour to fully broken targets, but it cannot break armour itself.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
-                "Brutality II",
-                "Fortress I",
-                "Skittering Stone I"
+                "Fire Attunement",
+                "Rapid Attacks I",
+                "Magnified Area I"
               ]
             },
             {
               "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Sunder",
-                "Armour Break II",
-                "Heavy Swing"
+                "Brutality II",
+                "Concentrated Area"
               ]
             },
             {
               "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Fortifying Cry",
-                "Cooldown Recovery I"
+                "Fire Attunement"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Raging Cry"
+                "Raging Cry",
+                "Tireless"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam",
-                "Magnified Area II"
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Leap Slam"
               ]
             },
             {
               "slot": "Spirit",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Herald of Ash"
               ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
+              ]
             }
           ],
-          "watch": "Sunder cannot break armour itself, so the order is wall or mace hit until the armour bar is empty, then Sunder, then the Shield Wave from Fortifying Cry. Fortifying Cry has an eight-second cooldown that can be paid with an Endurance Charge; this guide does not build charge generation, so treat the bypass as a bonus and plan around the cooldown. Both the wall and Shield Wave are off-hand physical damage, so a stronger mace does less for them than a higher-armour shield does.",
+          "watch": "Warcaller’s Bellow stops warcries expending their cooldown, so cast speed is the limit on Fortifying Cry. Use Fortifying Cry before a shield attack: it grants Guard, shatters walls as a warcry and triggers Shield Wave on the next shield attack that deals damage. Sunder does not break armour; use it for fissure damage until Anvil’s Weight at 45.",
           "goals": [
-            "Bind Fortifying Cry and Infernal Cry to the weapon set that holds the shield.",
-            "Take Sturdy Metal and Reverberating Impact before any fire notable.",
+            "Bind Shield Wall, Fortifying Cry and Shield Charge to weapon set I; keep the tower shield there.",
+            "Add Fortifying Cry and Sunder; do not plan around Sunder breaking armour before 45.",
             "Keep a second, higher-armour tower shield in the stash for the level-45 swap."
           ],
           "lookFor": [
@@ -1088,66 +1673,175 @@
             "from": 22,
             "skill": "Sunder"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 = 30 required; Act 3 Spirit arrives at level 44, so only the Act 1 30 Spirit is available here",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; Infernal Cry has no weapon requirement; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Fortifying Cry grants Guard and triggers Shield Wave after damaging Shield Attacks; Sunder cannot break armour itself and only applies Sundered Armour to fully broken targets; Shield Wall segments are shattered by your Warcries, Slams and Shield Charge",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Fire Attunement + Rapid Attacks I + Magnified Area I; Sunder + Brutality II + Concentrated Area; Fortifying Cry + Fire Attunement; Infernal Cry + Raging Cry + Tireless",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Sunder and Fortifying Cry unlock at level 31; Magnified Area I, Concentrated Area, Fire Attunement, Brutality I and Tireless are tier-1 supports; Brutality II and Raging Cry are tier-2 (item level 16); no tier-3 support is used yet; Plated Mace (26), Rampart Tower Shield (28), Spired Greathelm (27), Steel Plate (27), Bolstered Mitts (27), Trimmed Greaves (27), Ornate Belt (31) and Stellar Amulet (24) are legal; Antidote Charm drops at 24 and uses the Act 2 +1 charm slot",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Lesser Jeweller's Orb (drop level 25) raises the cap to 3 supports: Shield Wall uses 3, Sunder 2, Fortifying Cry 1, Infernal Cry 2",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 142 Strength / 7 Dexterity / 7 Intelligence with Strength choices and authored gear mods; highest base requirement is 48 Strength (Plated Mace); all three charms are legal at level 31 with 2 belt slots plus the Act 2 quest charm slot",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 13 normal nodes; ascendancy remains the 2-point Warcry Speed/Warcaller's Bellow allocation; no respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-guard",
           "level": 45,
-          "label": "Warcaller's Bellow and the second award",
-          "summary": "Warcaller’s Bellow removes warcry cooldown costs and explodes corpses for 25% of life. Add Burn Away, Burning Strikes (12% physical as extra fire) and Battle-hardened. Support Shield Wall with Fortress II and Skittering Stone II, add Scavenged Plating and buy a shield with life and elemental armour.",
+          "label": "Anvil’s Weight, Scavenged Plating and support upgrades",
+          "summary": "The second trial at 40 adds Armour Break and Anvil’s Weight, which breaks armour equal to 10% of hit damage and turns on Scavenged Plating stacks. Tier-3 supports unlock at item level 33, so Prolonged Duration II and Magnified Area II become legal here. Upgrade to a Morning Star, Aged Tower Shield and real armour bases.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
-                "Brutality II",
-                "Fortress II",
-                "Skittering Stone II"
-              ]
-            },
-            {
-              "slot": "Fissure",
-              "gems": [
-                "Sunder",
-                "Armour Break III",
-                "Heavy Swing"
-              ]
-            },
-            {
-              "slot": "Guard",
-              "gems": [
-                "Fortifying Cry",
-                "Prolonged Duration II",
-                "Cooldown Recovery I"
-              ]
-            },
-            {
-              "slot": "Warcry",
-              "gems": [
-                "Infernal Cry",
-                "Raging Cry"
-              ]
-            },
-            {
-              "slot": "Mobility",
-              "gems": [
-                "Leap Slam",
+                "Fire Attunement",
+                "Rapid Attacks I",
                 "Magnified Area II"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Herald of Ash",
+                "Sunder",
+                "Brutality II",
+                "Concentrated Area",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Fortifying Cry",
+                "Fire Attunement",
+                "Raging Cry",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Efficiency I"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Plating",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
                 "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
               ]
             }
           ],
-          "watch": "Warcaller's Bellow removes the cooldown cost but not the animation, so do not stand in the wall while warcrying; the wall is what you break, not what you hide behind. The corpse explosion is physical, which means the armour break from Sunder also raises it. If survivability is the problem in Act 4 and the Interlude, buy armour and life on the body armour before the third award.",
+          "watch": "Warcaller’s Bellow already ignores warcry cooldowns, so do not socket Cooldown Recovery on the warcries. Scavenged Plating only builds stacks when you fully break armour, which Anvil’s Weight now supplies; keep both active. Tier-3 supports need item level 33 and are available here; tier-4 and tier-5 supports wait for maps.",
           "goals": [
-            "Run the second trial and take Warcaller's Bellow.",
-            "Keep both warcries on the shield set so the corpse explosion and the wall share one empowerment.",
+            "Run the second trial at 40 or later and take Armour Break, then Anvil’s Weight.",
+            "Add Scavenged Plating and keep Herald of Ash running; both 30-Spirit buffs fit the 60 quest Spirit.",
             "Cap all three elemental resistances at 75% before the third trial."
           ],
           "lookFor": [
@@ -1182,7 +1876,69 @@
             "from": 31,
             "slot": "body"
           },
-          "act": 3
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 = 60; Act 1 30 + Act 3 30 quest Spirit = 60",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; Infernal Cry and Scavenged Plating have no weapon requirement; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Anvil's Weight breaks armour equal to 10% of hit damage; Fully Breaking Armour grants Scavenged Plating stacks; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Sunder applies Sundered Armour only on fully broken targets",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Fire Attunement + Rapid Attacks I + Magnified Area II; Sunder + Brutality II + Concentrated Area + Prolonged Duration II; Fortifying Cry + Fire Attunement + Raging Cry + Prolonged Duration II; Infernal Cry + Raging Cry + Tireless + Efficiency I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier-3 supports (item level 33) Magnified Area II and Prolonged Duration II are now legal; Raging Cry is tier 2 (16) and Efficiency I is tier 1; Scavenged Plating unlocks at level 10; Morning Star (45), Aged Tower Shield (45), Commander Greathelm (45), Juggernaut Plate (45), Detailed Mitts (45), Plated Greaves (45), Double Belt (44), Gold Amulet (35) and Dousing Charm (32) are legal",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Lesser Jeweller's Orb cap 3 supports: each link uses at most 3 supports (Shield Wall, Sunder, Guard, Warcry)",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 175 Strength / 12 Dexterity / 12 Intelligence with Strength choices and authored gear mods; highest base requirement is 80 Strength (Morning Star); three charms fit 2 belt slots plus the Act 2 quest slot",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 18 normal nodes; second trial at level 40 adds Armour Break and Anvil's Weight (4 points); no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1191,63 +1947,113 @@
         {
           "id": "maps-entry",
           "level": 62,
-          "label": "Anvil's Weight and the third award",
-          "summary": "The third trial buys Anvil's Weight, which breaks armour equal to 10% of the hit damage dealt, and that is the moment the build stops relying on Armour Demolisher alone. Maps also bring the first real shield: a Goldworked or Blacksteel base with life, block and the elemental armour modifier. Ahn's Citadel and Kaom's Madness both require level 65, so the lineage supports are bought here and socketed one step later; until then the wall and the fissure run on their normal supports.",
+          "label": "Imploding Impacts and the third trial",
+          "summary": "The third trial at 60 adds the second Armour Break node and Imploding Impacts, letting Anvil’s Weight break armour below zero and making fully broken armour increase all damage taken from hits. Maps gear brings a Goldworked Tower Shield and tier-4/5 supports: add Heavy Swing to Shield Wall and Rage III to Sunder.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
-                "Brutality II",
-                "Fortress II",
-                "Skittering Stone II",
-                "Vanguard II"
+                "Fire Attunement",
+                "Rapid Attacks II",
+                "Magnified Area II",
+                "Heavy Swing"
               ]
             },
             {
               "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Sunder",
-                "Armour Break III",
-                "Heavy Swing",
-                "Magnified Area II"
+                "Brutality II",
+                "Concentrated Area",
+                "Prolonged Duration II",
+                "Rage III"
               ]
             },
             {
               "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Fortifying Cry",
+                "Fire Attunement",
+                "Raging Cry",
                 "Prolonged Duration II",
-                "Cooldown Recovery II"
+                "Heft"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Raging Cry"
+                "Raging Cry",
+                "Tireless",
+                "Efficiency I",
+                "Magnified Area II"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Herald of Ash",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Plating",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
                 "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
               ]
             }
           ],
-          "watch": "Anvil's Weight breaks armour from every hit, but only hits that land count, so accuracy and attack speed matter more than a bigger tooltip. The break also feeds Sunder's Sundered Armour, which is the single-target plan until Imploding Impacts. Do not socket Ahn's Citadel at level 62: the gem is level 65, and a red socket is wasted until then.",
+          "watch": "The third trial takes the second Armour Break node and Imploding Impacts, completing six ascendancy points. Tier-4 supports need item level 45 and tier-5 supports item level 55, so Heavy Swing, Rapid Attacks II, Rage III and Heft are legal here. Keep the fifth support slot for Ahn’s Citadel and Kaom’s Madness at 78 with Perfect Jeweller’s Orbs.",
           "goals": [
-            "Run the third trial at level 60 or later and take Anvil's Weight.",
-            "Buy Ahn's Citadel and Kaom's Madness now, socket them at 65.",
-            "Hold 75% in all three elemental resistances with two Spirit reservations running."
+            "Run the third trial at 60 or later and take the second Armour Break node, then Imploding Impacts.",
+            "Upgrade to a Goldworked Tower Shield and add Heavy Swing, Rage III and Heft with Greater Jeweller’s Orbs.",
+            "Hold 75% in all three elemental resistances with both 30-Spirit buffs running."
           ],
           "lookFor": [
             {
@@ -1282,70 +2088,182 @@
             "from": 45,
             "slot": "body"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 = 60; Acts 1 and 3 give 60 Spirit before the Interlude reward at level 64",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; Infernal Cry and Scavenged Plating have no weapon requirement; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Imploding Impacts lets armour break continue below 0 and makes fully broken armour increase all damage taken from hits; Scavenged Plating gains stacks on Fully Breaking Armour; Fortifying Cry triggers Shield Wave on damaging Shield Attacks",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Fire Attunement + Rapid Attacks II + Magnified Area II + Heavy Swing; Sunder + Brutality II + Concentrated Area + Prolonged Duration II + Rage III; Fortifying Cry + Fire Attunement + Raging Cry + Prolonged Duration II + Heft; Infernal Cry + Raging Cry + Tireless + Efficiency I + Magnified Area II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Tier-4 supports (item level 45) Rapid Attacks II and Heavy Swing and tier-5 supports (item level 55) Rage III and Heft are legal; Greater Jeweller's Orb (drop 45) opens the fourth support socket; Bandit Mace (59), Goldworked Tower Shield (61), Guardian Greathelm (61), Glorious Plate (61), Destroyer Mitts (61), Totemic Greaves (61), Fine Belt (61) and Scarlet Pendant (60) are legal",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Greater Jeweller's Orb cap 4 supports: each link uses at most 4 supports",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 241 Strength / 12 Dexterity / 12 Intelligence with Strength choices and authored gear mods; highest base requirement is 113 Strength (Glorious Plate); three charms fit the 3-slot belt",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 21 normal nodes; third trial at level 60 adds the second Armour Break node and Imploding Impacts (6 points); no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-armour",
           "level": 78,
-          "label": "Ahn's Citadel and Kaom's Madness",
-          "summary": "Both lineage supports go in at level 65 and are socketed from this step on. Ahn's Citadel re-lays Shield Wall along a fissure and adds 65% wall length, so one cast covers a whole corridor. Kaom's Madness gives Sunder three additional fissures at the cost of 20% damage, 20% skill speed and 30% area, which is a clear-speed trade rather than a damage gain. The tree finishes the warcry cluster with Bolstering Yell and Admonisher and picks up Devoted Protector for armour-applies-to-elemental.",
+          "label": "Ahn’s Citadel and Kaom’s Madness",
+          "summary": "Socket Ahn’s Citadel on Shield Wall and Kaom’s Madness on Sunder. Ahn’s re-lays walls along a fissure and increases wall length by 65%; Kaom’s adds three fissures to Sunder at 20% less damage, 20% less skill speed and 30% less area. Upgrade to a Crown Mace and Fortress Tower Shield, and use Perfect Jeweller’s Orbs for the fifth support slot.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
                 "Ahn's Citadel",
-                "Brutality II",
-                "Fortress II",
-                "Skittering Stone II"
-              ]
-            },
-            {
-              "slot": "Fissure",
-              "gems": [
-                "Sunder",
-                "Kaom's Madness",
-                "Armour Break III",
+                "Fire Attunement",
+                "Rapid Attacks II",
+                "Magnified Area II",
                 "Heavy Swing"
               ]
             },
             {
+              "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Sunder",
+                "Kaom's Madness",
+                "Brutality II",
+                "Concentrated Area",
+                "Prolonged Duration II",
+                "Rage III"
+              ]
+            },
+            {
               "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Fortifying Cry",
+                "Fire Attunement",
+                "Raging Cry",
                 "Prolonged Duration II",
-                "Cooldown Recovery II",
-                "Raging Cry"
+                "Heft"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Efficiency I",
                 "Magnified Area II"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam",
-                "Vanguard II"
+                "Shield Charge"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Herald of Ash",
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Plating",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
                 "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
               ]
             }
           ],
-          "watch": "Ahn's Citadel changes the wall into a fissure line, so aim it down a lane instead of across one. Kaom's Madness is a clear tool: if a boss is the problem, swap it for a damage support and keep the fissure. Both lineage supports are drop-only and account-bound to the league they dropped in, so a fresh character should price them before planning around them; the fallback is the same loadout without either support.",
+          "watch": "Ahn’s Citadel turns Shield Wall into a fissure line, so aim it down a lane; never link Fortress I or II with Ahn’s Citadel because both are in the Fortress support category. Kaom’s Madness is a clear tool: swap it for a damage support on single-target fights. Both lineage supports need level 65 and are drop-only; the fallback is the same links without either. Save the fourth trial’s two points for level 90.",
           "goals": [
-            "Socket Ahn's Citadel on Shield Wall and Kaom's Madness on Sunder at level 65.",
+            "Socket Ahn’s Citadel on Shield Wall and Kaom’s Madness on Sunder once you have them.",
             "Take Bolstering Yell, Admonisher and Devoted Protector in that order.",
-            "Keep a damage support in the stash for boss invitations if Kaom's Madness feels slow."
+            "Keep a spare damage support in the stash for invitations if Kaom’s Madness feels slow."
           ],
           "lookFor": [
             {
@@ -1370,7 +2288,7 @@
               "mods": [
                 "life",
                 "charm slots",
-                "warcry cooldown recovery"
+                "resistance"
               ]
             }
           ],
@@ -1379,7 +2297,69 @@
             "from": 62,
             "skill": "Kaom's Madness"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 = 60 required; Acts 1-3 and the Interlude give 100 quest Spirit",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 100,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Ahn's Citadel requires a wall skill and adds CreatesFissure; Kaom's Madness requires a fissure skill; Fortifying Cry triggers Shield Wave; Anvil's Weight and Imploding Impacts handle armour break",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Ahn's Citadel + Fire Attunement + Rapid Attacks II + Magnified Area II + Heavy Swing; Sunder + Kaom's Madness + Brutality II + Concentrated Area + Prolonged Duration II + Rage III; Fortifying Cry + Fire Attunement + Raging Cry + Prolonged Duration II + Heft; Infernal Cry + Raging Cry + Tireless + Efficiency I + Magnified Area II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Ahn's Citadel and Kaom's Madness require level 65 and drop level 65; Perfect Jeweller's Orb (drop 65) opens the fifth support socket; Crown Mace (72), Fortress Tower Shield (70), Warmonger Greathelm (65), Ornate Plate (70), Ornate Mitts (70), Ornate Greaves (70), Loaded Belt (65) and Scarlet Pendant (60) are legal",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Perfect Jeweller's Orb cap 5 supports: Shield Wall and Sunder use 5 supports; other links use 4 or fewer",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 302 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 149 Strength (Crown Mace); three charms fit the 3-slot belt",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 24 normal nodes; ascendancy holds 6 points and intentionally banks the fourth trial's 2 points for level 90; no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1388,66 +2368,114 @@
         {
           "id": "endgame-imploding",
           "level": 90,
-          "label": "Imploding Impacts, Jade Heritage and the refund",
-          "summary": "Refund Answered Call and its connector for Imploding Impacts and Jade Heritage. Imploding Impacts makes fully broken armour amplify hits and allows negative armour. Jade Heritage adds Jade stacks and Encase in Jade for defence. Start the elemental armour and shield block clusters.",
+          "label": "Jade Heritage, armour break and shield block",
+          "summary": "Take the fourth trial’s two points for Armour and Jade Heritage, completing the eight-point ascendancy. Jade Heritage gains Jade each second and grants Encase in Jade, which consumes the stacks for Guard based on maximum Life. Finish the shield block and fully broken armour clusters.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
                 "Ahn's Citadel",
-                "Brutality II",
-                "Fortress II",
-                "Skittering Stone II",
-                "Vanguard II"
+                "Fire Attunement",
+                "Rapid Attacks II",
+                "Magnified Area II",
+                "Heavy Swing"
               ]
             },
             {
               "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Sunder",
                 "Kaom's Madness",
-                "Armour Break III",
-                "Heavy Swing",
-                "Armour Demolisher I"
+                "Brutality II",
+                "Concentrated Area",
+                "Prolonged Duration II",
+                "Rage III"
               ]
             },
             {
               "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Fortifying Cry",
+                "Fire Attunement",
+                "Raging Cry",
                 "Prolonged Duration II",
-                "Cooldown Recovery II",
-                "Raging Cry"
+                "Heft"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Magnified Area II",
-                "Efficiency I"
+                "Raging Cry",
+                "Tireless",
+                "Efficiency I",
+                "Magnified Area II"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Shield Charge"
+              ]
+            },
+            {
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Leap Slam"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Herald of Ash",
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Plating",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
                 "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
               ]
             }
           ],
-          "watch": "Refund the totem pair before spending the new points, or the trial will not fit eight. Imploding Impacts only pays on a target that is fully broken, so the rotation is Sunder until the bar is empty, then the wall and the warcries; on trash the corpse explosion from Warcaller's Bellow is faster. Jade Heritage is a slow stack, so do not judge it from one pack. The ascendancy is final from here.",
+          "watch": "Imploding Impacts only pays on a target whose armour is fully broken or below zero, so break armour with Anvil’s Weight before placing the wall on rares. Jade Heritage is a slow stack and Encase in Jade blocks further Jade gain while Guard lasts, so spend stacks when a hit is coming. Every shield skill stays on weapon set I.",
           "goals": [
-            "Refund Answered Call and Totem Life, then take Imploding Impacts and Jade Heritage.",
-            "Take Pile On, Vigilance and the shield block nodes before more warcry points.",
+            "Take the fourth trial points for Armour and Jade Heritage to finish the eight-point ascendancy.",
+            "Take Unbending, Mauling Stuns, Vigilance and Pile On before more warcry points.",
             "Break the armour before you place the wall on any rare; the explosion inherits the break."
           ],
           "lookFor": [
@@ -1483,74 +2511,182 @@
             "from": 78,
             "slot": "helmet"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 = 60 required; 100 quest Spirit available",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 100,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Imploding Impacts pays on fully broken or negative armour; Encase in Jade consumes all Jade for Guard based on maximum Life and blocks Jade gain while Guard is active; Scavenged Plating stacks on full armour breaks",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Ahn's Citadel + Fire Attunement + Rapid Attacks II + Magnified Area II + Heavy Swing; Sunder + Kaom's Madness + Brutality II + Concentrated Area + Prolonged Duration II + Rage III; Fortifying Cry + Fire Attunement + Raging Cry + Prolonged Duration II + Heft; Infernal Cry + Raging Cry + Tireless + Efficiency I + Magnified Area II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "All gems and supports are available by level 90; Strife Pick (78), Vaal Tower Shield (75), Masked Greathelm (70), Soldier Cuirass (65), Massive Mitts (80), Vaal Greaves (75), Loaded Belt (65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Perfect Jeweller's Orb cap 5 supports: Shield Wall and Sunder use 5 supports; other links use 4 or fewer",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 326 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 163 Strength (Strife Pick)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 12 normal nodes; fourth trial adds Armour and Jade Heritage (8 points at level 90); no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Voll's Protection and the armour wall",
-          "summary": "The level-100 target finishes the armour-applies-to-elemental line with Prism Guard and Voll's Protection, adds Towering Shield and Heatproof, and swaps the weapon for the best one-hand mace the budget allows. Voll's Protection turns 15% of armour into elemental mitigation and pays life and energy shield on block, which is the layer that makes the wall safe to stand next to. Thrillsteel is the only unique worth naming and stays optional: a rare armour helmet with life, block chance and chaos resistance is the fallback.",
+          "label": "Voll’s Protection and the armour wall",
+          "summary": "The level-100 target finishes the armour-applies-to-elemental line with Prism Guard, Heatproof, Towering Shield and Voll’s Protection, and upgrades to a Fortified Hammer and Warlord Cuirass. Voll’s Protection turns 15% of armour into elemental mitigation and pays life and energy shield on block. Thrillsteel is optional; a rare armour helmet with life, block chance and chaos resistance is the fallback.",
           "main": "Shield Wall",
           "gems": [
             {
               "slot": "Wall",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Shield Wall",
                 "Ahn's Citadel",
-                "Brutality II",
-                "Fortress II",
-                "Skittering Stone II",
-                "Vanguard II"
+                "Fire Attunement",
+                "Rapid Attacks II",
+                "Magnified Area II",
+                "Heavy Swing"
               ]
             },
             {
               "slot": "Fissure",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Sunder",
                 "Kaom's Madness",
-                "Armour Break III",
-                "Heavy Swing",
-                "Armour Demolisher I"
+                "Brutality II",
+                "Concentrated Area",
+                "Prolonged Duration II",
+                "Rage III"
               ]
             },
             {
               "slot": "Guard",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Fortifying Cry",
+                "Fire Attunement",
+                "Raging Cry",
                 "Prolonged Duration II",
-                "Cooldown Recovery II",
-                "Raging Cry"
+                "Heft"
               ]
             },
             {
               "slot": "Warcry",
+              "weaponSets": [
+                1
+              ],
               "gems": [
                 "Infernal Cry",
-                "Magnified Area II",
-                "Efficiency I"
+                "Raging Cry",
+                "Tireless",
+                "Efficiency I",
+                "Magnified Area II"
               ]
             },
             {
               "slot": "Mobility",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Leap Slam",
-                "Second Wind I"
+                "Shield Charge"
               ]
             },
             {
-              "slot": "Spirit",
+              "slot": "Leap",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Herald of Ash",
-                "Scavenged Plating",
-                "Purity of Fire"
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Plating",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Mace Strike"
               ]
             }
           ],
-          "watch": "Endgame damage comes from fully broken armour and a high-armour shield, not raw mace damage. Check Thrillsteel’s rolls before buying. The last two points are normal passives; the ascendancy is complete at 90.",
+          "watch": "Endgame damage comes from fully broken armour and a high-armour shield, not mace damage. Check Thrillsteel’s rolls before buying it. The last ten points are normal passives; the ascendancy is complete at 90.",
           "goals": [
-            "Finish Prism Guard, Towering Shield, Heatproof and Voll's Protection.",
-            "Quality Shield Wall and Ahn's Citadel before buying another damage roll; quality raises the shatter damage.",
-            "Keep chaos resistance above 0% and all three elemental resistances at 75% with Purity of Fire running."
+            "Finish Prism Guard, Towering Shield, Heatproof and Voll’s Protection.",
+            "Quality Shield Wall and Ahn’s Citadel before buying another damage roll; quality raises the shatter damage.",
+            "Keep chaos resistance above 0% and all three elemental resistances at 75%."
           ],
           "lookFor": [
             {
@@ -1586,27 +2722,85 @@
             "from": 90,
             "slot": "helmet"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 = 60 required; 100 quest Spirit available; no other reservation",
+                "status": "validated",
+                "source": "Pinned src/presets/poe2/quest-rewards.yaml Spirit rewards (Act 1 Freythorn +30, Act 3 The Azak Bog +30, Interlude Kriar Village +40) and pinned PoB2 v0.26.0 spiritReservationFlat: Herald of Ash 30, Scavenged Plating 30; authored support gems add no Spirit reservation. Only weapon set I is authored.",
+                "available": 100,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Shield Wall, Fortifying Cry and Shield Charge require the Armoured Shield in Weapon 2; Sunder, Leap Slam and Mace Strike require the One Hand Mace in Weapon 1; Herald of Ash requires a martial weapon; all skills are on weapon set I",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and skill records: Shield Wall, Fortifying Cry and Shield Charge require Armoured Shield; Rolling Slam, Sunder, Leap Slam and Mace Strike require One Hand Mace; Herald of Ash requires any martial weapon; Infernal Cry and Scavenged Plating list no weapon requirement. Authored gear has a one-hand mace in Weapon 1 and a tower shield in Weapon 2.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Imploding Impacts pays on fully broken or negative armour; Encase in Jade consumes Jade for Guard; Scavenged Plating stacks on full armour breaks; Voll's Protection recovers life and energy shield on block",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill descriptions and stats: Shield Wall makes 2 destructible segments shattered by your Slams, Warcries and Shield Charge; Fortifying Cry triggers Shield Wave on damaging Shield Attacks; Anvil's Weight breaks armour from hits and Imploding Impacts allows armour below 0; Scavenged Plating gains stacks on Fully Breaking Armour.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Shield Wall + Ahn's Citadel + Fire Attunement + Rapid Attacks II + Magnified Area II + Heavy Swing; Sunder + Kaom's Madness + Brutality II + Concentrated Area + Prolonged Duration II + Rage III; Fortifying Cry + Fire Attunement + Raging Cry + Prolonged Duration II + Heft; Infernal Cry + Raging Cry + Tireless + Efficiency I + Magnified Area II",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 support requireSkillTypes/excludeSkillTypes/gemFamily and skill types: every link has one active skill, each support matches the active skill tags, and no link repeats a support category.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "All gems and supports are available by level 100; Fortified Hammer (79), Tawhoan Tower Shield (80), Imperial Greathelm (80), Warlord Cuirass (80), Massive Mitts (80), Tasalian Greaves (80), Loaded Belt (65), Scarlet Pendant (60) and Prismatic Ring (35) are legal bases; Thrillsteel is optional",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tier/level requirements, pinned src/generated/poe2/items.json Uncut Support Gem drop levels (tier 1 drop 1, tier 2 drop 16, tier 3 drop 33, tier 4 drop 45, tier 5 drop 55; lineage drop 65), and pinned PoB2 v0.26.0 base requirement levels for the authored bases.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Perfect Jeweller's Orb cap 5 supports: Shield Wall and Sunder use 5 supports; other links use 4 or fewer",
+                "status": "inferred",
+                "source": "PoE2 1.0 gem sockets: a fresh skill gem has 2 support sockets; Lesser, Greater and Perfect Jeweller's Orbs (pinned items.json drop levels 25, 45, 65) add the third, fourth and fifth. Authored links fit the cap at this level.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute totals 337 Strength / 12 Dexterity / 17 Intelligence with Strength choices and authored gear mods; highest base requirement is 163 Strength (Fortified Hammer); three charms fit the 3-slot belt",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 class base attributes (Warrior 15 Strength / 7 Dexterity / 7 Intelligence), pinned tree-geometry Attribute nodes (+5 each, assigned Strength), pinned base requirement levels and active gem attribute thresholds; authored gear mods are targets.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree prefix adds 10 normal nodes; ascendancy remains 8 points; no passive respec",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered connected-tree and ascendancy checks; checkpoints add nodes cumulatively and every ascendancy allocation is connected within the earned trial budget.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
   },
   "ascendancyOrder": [
     {
-      "node": "answered-call",
+      "node": "warcallers-bellow",
       "award": 1
     },
     {
-      "node": "warcallers-bellow",
+      "node": "anvils-weight",
       "award": 2
     },
     {
-      "node": "anvils-weight",
-      "award": 3
-    },
-    {
       "node": "imploding-impacts",
-      "award": 4
+      "award": 3
     },
     {
       "node": "jade-heritage",
@@ -1615,38 +2809,38 @@
   ],
   "guide": {
     "summary": {
-      "text": "Your own skills deal 100% more damage when breaking Shield Wall segments. Use Shield Charge or warcries to detonate them and Sunder for fissures against tougher targets. Ahn’s Citadel reshapes your wall, while Fortifying Cry triggers Shield Wave. Later ascendancy choices focus on armour break and Jade Heritage.",
+      "text": "Plant Shield Wall with a tower shield, then shatter it with Fortifying Cry, Infernal Cry or Shield Charge for double damage. Shield armour scales both the wall and Shield Wave, while Fire Attunement and Herald of Ash add fire damage. Anvil’s Weight and Imploding Impacts break armour for single target, and Warcaller’s Bellow keeps warcries off cooldown.",
       "facts": [
-        "Shield Wall requires level 22 and an Armoured Shield, and deals 100% more damage when your own skills destroy the segments; quality adds more of the same shatter damage.",
-        "Both Shield Wall and Shield Wave add physical damage per 15 armour on the equipped shield, so shield armour is the damage stat.",
-        "Ahn's Citadel and Kaom's Madness are level-65 lineage supports; Ahn's re-lays walls along a fissure, Kaom's adds three fissures to Sunder with 20% less damage, 20% less skill speed and 30% less area.",
+        "Shield Wall requires level 22 and an Armoured Shield; your Slams, Warcries and Shield Charge shatter its segments for 100% more damage when your skills destroy them, while something else destroying them within 0.5 seconds cuts damage by 80%. Quality raises the shatter damage.",
+        "Shield Wall, Shield Wave and Shield Charge add physical damage per 15 armour on the equipped shield, so shield armour is the damage stat.",
+        "Ahn's Citadel and Kaom's Madness are level-65 lineage supports; Ahn's re-lays walls along a fissure with 65% increased wall length, while Kaom's adds three fissures to Sunder with 20% less damage, 20% less skill speed and 30% less area.",
         "No unique is required; Thrillsteel is optional and its 1.0 values are uncertain in game."
       ]
     },
     "leveling": {
-      "text": "Use Rolling Slam, Shield Charge and Infernal Cry with an armoured shield. At 22 add Shield Wall and Answered Call for Ancestral Spirits. At 31 break armour with the slam, then use Sunder, Fortifying Cry and Infernal Cry to shatter remaining walls. Take Warcaller’s Bellow at the second trial. Prioritize resistances, life and shield armour before mace damage.",
+      "text": "Use Rolling Slam and Mace Strike behind a tower shield, adding Shield Charge and Infernal Cry at 6 and Herald of Ash at 14. At 22 switch to Shield Wall with Fire Attunement and Rapid Attacks I, and take Warcry Speed then Warcaller’s Bellow at the first trial. At 31 add Sunder, Fortifying Cry and Shield Wave; take Armour Break and Anvil’s Weight at 40, then Scavenged Plating. Keep resistances, life and shield armour ahead of mace damage.",
       "facts": [
         "Level 1 has no passive point, so the first checkpoint is empty and the first allocation happens at level 2.",
-        "Shield Wall unlocks at 22 and needs the Armoured Shield tag; keep a tower shield equipped from level 1.",
-        "Armour first, then life, then resistances; mace damage is the last upgrade because the wall scales from the shield.",
-        "The first two trials are level 22 and 40; this plan takes Answered Call and then Warcaller's Bellow."
+        "Shield Wall unlocks at 22 and needs an Armoured Shield; Fortifying Cry and Shield Charge also require it, so keep a tower shield in weapon set I.",
+        "Armour first, then life, then resistances; mace damage is the last upgrade because Shield Wall and Shield Wave scale from the shield.",
+        "The first two trials are level 22 and 40; this plan takes Warcry Speed with Warcaller’s Bellow, then Armour Break with Anvil’s Weight."
       ]
     },
     "maps": {
-      "text": "Take Anvil’s Weight at the third trial and upgrade to a Goldworked or Blacksteel tower shield. Equip Ahn’s Citadel and Kaom’s Madness from level 65: the former extends the wall down a lane, the latter spreads Sunder but sacrifices single-target damage. Keep a damage support for invitations. Finish the warcry cluster and armour-applies-to-elemental nodes.",
+      "text": "Take the third trial at 60 for the second Armour Break node and Imploding Impacts, and add Ahn’s Citadel and Kaom’s Madness when you reach level 65. Upgrade to a Goldworked then Fortress tower shield, add tier-4 and tier-5 supports as they drop, and finish the warcry and armour-applies-to-elemental nodes. Save the fourth trial points for Armour and Jade Heritage at 90.",
       "facts": [
-        "Anvil's Weight breaks armour equal to 10% of the hit damage, so attack speed and accuracy outrank tooltip damage.",
-        "Ahn's Citadel and Kaom's Madness are level 65 and drop-only; the fallback is the same loadout without either support.",
+        "Anvil's Weight breaks armour equal to 10% of the hit damage dealt; Imploding Impacts lets that break continue below zero and makes fully broken armour increase all damage taken from hits.",
+        "Ahn's Citadel and Kaom's Madness require level 65 and are drop-only; the fallback is the same loadout without either support.",
         "Kaom's Madness costs 20% damage, 20% skill speed and 30% area on the linked skill.",
-        "Armour-applies-to-elemental nodes are the elemental defence; resistances are capped first, then converted."
+        "Armour-applies-to-elemental nodes are the elemental defence; cap resistances first, then convert armour."
       ]
     },
     "bossing": {
-      "text": "Break armour, place Shield Wall beside the boss and shatter with Fortifying Cry or Shield Charge. Maintain armour break with Anvil’s Weight and Imploding Impacts. Use Guard from Fortifying Cry before a slam wind-up. Warcaller’s Bellow removes warcry cooldown costs and corpse explosions help with adds. Late bosses need more shield armour and gem levels.",
+      "text": "Break armour with Anvil’s Weight, then place Shield Wall and shatter it with Fortifying Cry, Infernal Cry or Shield Charge. Fortifying Cry grants Guard and triggers Shield Wave on your shield attacks, while Warcaller’s Bellow makes warcries ignore cooldown and turns corpses into physical explosions. Use Sunder on fully broken targets and Encase in Jade before heavy hits.",
       "facts": [
         "Break the armour first, then place the wall; Imploding Impacts pays on fully broken targets.",
-        "Fortifying Cry is the only Guard source and Shield Wave is triggered by shield attacks that deal damage.",
-        "The wall explosion scales from off-hand physical damage and shield armour, so the build has weak very-late scaling.",
+        "Fortifying Cry grants Guard and triggers Shield Wave when your shield attacks deal damage; no other Guard source is in the loadout.",
+        "Shield Wall and Shield Wave scale from the off-hand shield's physical damage and shield armour, not your mace.",
         "Jade stack cap and Thrillsteel's 1.0 rolls are uncertain in game."
       ]
     }
@@ -1660,9 +2854,20 @@
         "Updated the Warbringer order Answered Call, Warcaller's Bellow, Anvil's Weight, then Imploding Impacts and Jade Heritage at the fourth trial; the Answered Call pair is refunded because the fifth notable does not fit the eight-point budget.",
         "Built ten steps over three roots on the official 1.0.0 passive tree, ending on a level-100 armour-applies-to-elemental and block target distinct from the starter gear."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Re-authored against the 2026-12-15 local evidence batch (73 Warrior/Warbringer profiles, levels 30-97; exact-level anchors at 30-35, 54-59, 81-97 and 6 profiles at level 90). The level-90 allocation uses the observed six-node core (Warcry Speed, Warcaller's Bellow, Armour Break, Anvil's Weight, second Armour Break, Imploding Impacts) plus Armour and Jade Heritage; earlier steps are inferred progression from those anchors.",
+        "Corrected gem and support timing: Infernal Cry moves to 6, Herald of Ash to 14, Fortifying Cry and Sunder to 31; tier-2 supports start at level 22/16, tier-3 at 45/33, tier-4 at 62/45 and tier-5 at 62/55; tier-6/Perfect sockets start at 78/65. Removed unusable support links (Armour Break on Sunder, Armour Demolisher without a break source, Second Wind on Leap Slam, Vanguard II on Leap Slam, Cooldown Recovery on warcries, Fortress with Ahn's Citadel, Purity of Fire from a mace build).",
+        "Reworked ascendancy to Warcry Speed + Warcaller's Bellow (22), Armour Break + Anvil's Weight (45), second Armour Break + Imploding Impacts (62), then Armour + Jade Heritage (90); removed the Answered Call/totem detour and refund. Warcaller's Bellow replaces cooldown recovery supports with damage supports.",
+        "Replaced invalid early gear bases and charms, moved all rare bases to legal pinned base types with matching level and Strength requirements, added explicit Strength attribute choices, replaced three dead Endurance Charge conditional nodes with Armour and shield block nodes, assigned every skill group to weapon set I, recalculated Spirit (Herald of Ash + Scavenged Plating = 60 of 100), and added structured gameplay facts per step.",
+        "Replaced the cover art with the supplied Warbringer shield-wall artwork."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-wall": [
       {
@@ -1697,7 +2902,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Chain Mail",
+        "base": "Rusted Cuirass",
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
@@ -1719,7 +2924,7 @@
     "campaign-cry": [
       {
         "slot": "Weapon 1",
-        "base": "Slim Mace",
+        "base": "Smithing Hammer",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1741,7 +2946,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Rusted Greathelm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1752,7 +2957,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Fur Plate",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1763,7 +2968,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Stocky Mitts",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1774,7 +2979,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Rough Greaves",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1785,7 +2990,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1795,7 +3000,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1808,7 +3013,7 @@
     "campaign-break": [
       {
         "slot": "Weapon 1",
-        "base": "Spiked Club",
+        "base": "Slim Mace",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1831,7 +3036,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Soldier Greathelm",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1843,7 +3048,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Iron Cuirass",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1854,7 +3059,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Riveted Mitts",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1865,7 +3070,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Iron Greaves",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1876,7 +3081,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1887,7 +3092,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Lunar Amulet",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1898,7 +3103,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1909,7 +3114,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 16,
         "budget": "authored",
@@ -1946,7 +3151,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Wrapped Greathelm",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -1958,7 +3163,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Maraketh Cuirass",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -1970,7 +3175,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Tempered Mitts",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -1981,7 +3186,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Bronze Greaves",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -1992,7 +3197,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -2003,7 +3208,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Bloodstone Amulet",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -2014,7 +3219,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -2025,7 +3230,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 24,
         "budget": "authored",
@@ -2038,7 +3243,7 @@
     "campaign-sunder": [
       {
         "slot": "Weapon 1",
-        "base": "Brigand Mace",
+        "base": "Plated Mace",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2062,7 +3267,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Spired Greathelm",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2074,7 +3279,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Steel Plate",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2086,7 +3291,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Bolstered Mitts",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2097,7 +3302,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Trimmed Greaves",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2108,7 +3313,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Ornate Belt",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2120,7 +3325,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2131,7 +3336,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2142,7 +3347,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 33,
         "budget": "authored",
@@ -2180,7 +3385,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Commander Greathelm",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2192,7 +3397,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Juggernaut Plate",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2204,7 +3409,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Detailed Mitts",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2215,7 +3420,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Plated Greaves",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2226,7 +3431,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Double Belt",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2238,7 +3443,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Gold Amulet",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2249,7 +3454,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2260,7 +3465,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 45,
         "budget": "authored",
@@ -2299,7 +3504,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Guardian Greathelm",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2311,7 +3516,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Glorious Plate",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2323,7 +3528,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Destroyer Mitts",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2334,7 +3539,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Totemic Greaves",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2345,7 +3550,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Fine Belt",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2357,7 +3562,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2369,7 +3574,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2381,7 +3586,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Iron Ring",
         "rarity": "RARE",
         "ilvl": 62,
         "budget": "authored",
@@ -2421,7 +3626,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Warmonger Greathelm",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2433,7 +3638,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Ornate Plate",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2445,7 +3650,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Ornate Mitts",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2456,7 +3661,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Ornate Greaves",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2468,7 +3673,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2480,7 +3685,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2492,7 +3697,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2504,7 +3709,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 78,
         "budget": "authored",
@@ -2546,7 +3751,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Masked Greathelm",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2559,7 +3764,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Soldier Cuirass",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2571,7 +3776,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Massive Mitts",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2583,7 +3788,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Vaal Greaves",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2595,7 +3800,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2607,7 +3812,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2619,7 +3824,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2631,7 +3836,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 90,
         "budget": "authored",
@@ -2673,7 +3878,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Rare Armour Helmet",
+        "base": "Imperial Greathelm",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2686,7 +3891,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Rare Armour Body Armour",
+        "base": "Warlord Cuirass",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2698,7 +3903,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Rare Armour Gloves",
+        "base": "Massive Mitts",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2710,7 +3915,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Rare Armour Boots",
+        "base": "Tasalian Greaves",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2722,7 +3927,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2730,12 +3935,12 @@
           "+105 to maximum Life",
           "Has 3 Charm Slots",
           "+32% to Cold Resistance",
-          "increased Warcry Cooldown Recovery Rate"
+          "+30% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2747,7 +3952,7 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2759,7 +3964,7 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Iron Ring",
+        "base": "Prismatic Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
@@ -2772,40 +3977,8 @@
     ]
   },
   "charms": {
-    "campaign-wall": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 1,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
-    "campaign-cry": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
-      }
-    ],
+    "campaign-wall": [],
+    "campaign-cry": [],
     "campaign-break": [
       {
         "slot": "Charm 1",
@@ -2847,16 +4020,6 @@
         "budget": "authored",
         "mods": [
           "Used when you are Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
-        "base": "Antidote Charm",
-        "rarity": "MAGIC",
-        "ilvl": 24,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Poisoned"
         ]
       }
     ],
