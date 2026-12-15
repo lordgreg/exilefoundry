@@ -2,20 +2,20 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 1.2.0 — 2026-12-15
 
-Cumulative pull-request previews
+Twenty-two PoE 2 1.0 guides, shared build tools and cleaner filters
 
-- **Multiple PRs can share the preview.** `dev-preview` rebuilds from current
-  `develop`, merges eligible labelled PRs in ascending PR-number order, and
-  skips conflicts with actionable, deduplicated comments. The combined preview
-  is validated before publication, preserving the last good deployment on
-  validation failure. Its banner lists the deployed SHA, included PRs and
-  conflicting PRs on one horizontally scrollable line.
-
-- **Legacy entry pages redirect instead of returning 404.** `/poe2-builds.html`
-  forwards to the PoE 2 catalogue and `/tests.html` forwards to the behaviour
-  audit, matching the existing `/poe2-filter.html` and `/demo.html` aliases.
+- **Seven new PoE 2 guides join the catalogue, taking it to 22.** Charged Slash Master of Arms, Infiltrator Traps, Orb of Storms Stormweaver, Ravenous Swarm Infernalist, Spark Stormweaver, Assassin Shroud and Herald of Chayula Acolyte of Chayula arrive with authored checkpoints, gear and cover art. Ice Shot Deadeye is updated from new evidence, Arc Stormweaver is reconciled with 1.0 evidence, and Essence Drain Lich and Minion Army Spirit Walker are reworked for 1.0 gem tiers and Spirit budgets. Every guide is checked against the pinned official 1.0 tree, RePoE 1.0.0.2.4 and PoB2 v0.26.0; unknown facts stay marked UNVERIFIED, and the owner-confirmed in-game 0 base Spirit reservation for Herald of Chayula is recorded separately from extracted data.
+- **Build guides are shorter, more practical and easier to scan.** All 25 PoE 1 and 22 PoE 2 guides have concise summaries, trade-offs and checkpoint advice; Quick Start, main-skill switch cues, compact checkpoint priorities, act-scoped campaign rewards and passive-tree focus show the next decision directly in the guide.
+- **Dual weapon sets are first-class in guides and exports.** Authored main/off-hand sets, skill activation sets and shared equipment are visible in the compact Roman-numeral inventory controls and exported to PoB2; PoE 1 alternate slots and socketed links are preserved.
+- **PoB share codes and Build Planner files are generated on demand.** PoE 1 and PoE 2 guides no longer ship stored `.pob` blocks; exports carry legal per-step gem levels, quality, base implicits, attribute choices and weapon-set restrictions, with pinned PoB1/PoB2 importer validation.
+- **Find My Build comes to both games.** The shared wizard recommends a catalogue build from playstyle preferences, explains the trade-off and links to the first checkpoint; recommendations stay catalogue-driven.
+- **Filter Builder improvements.** The Wizard is now FilterBuilder, saved filters show clear selection badges, the simulator offers a sample filter on first visit, and build guides can write both a build-specific and recommended loot filter file.
+- **PoE 2 1.0 filter rules follow the reviewed data.** Duelist and Shadow ascendancies, build families and trap families are authored for 1.0; minion presets hide talismans, skill-granting wands and non-minion sceptre rares; rare Omen Sceptres and sceptre clipboard captures are handled; gold and abyss desecration currency styling is refined.
+- **Unified official artwork for both games.** PoE 1 and PoE 2 item bases, uniques, skill gems and support gems use the shared verified official-art pipeline with category-matched AI fallbacks for upstream omissions; the header uses official game logos.
+- **One upstream synchronization pipeline.** The daily refresh now checks RePoE, GGG exports, PoB1, PoB2 and both poe.ninja economies in isolated source transactions, proves candidate upgrades where safe, labels review-gated movements and reports outcomes; a repository-scoped GitHub App publishes automation PRs. PoE 2 economy league resolution is automatic.
+- **Cumulative development previews.** `dev-preview` now merges all eligible labelled PRs in ascending order with conflict reporting and validation before publication; legacy `/poe2-builds.html` and `/tests.html` URLs redirect to their current pages.
 
 ## 1.1.0 — 2026-12-12
 
