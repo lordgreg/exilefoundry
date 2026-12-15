@@ -36,6 +36,7 @@ function build(
     medal?: BuildIndexEntry['medal'];
     chips?: BuildChip[];
     verifiedAt?: string;
+    updatedAt?: string;
     createdAt?: string;
     name?: string;
     seasonId?: string;
@@ -55,6 +56,7 @@ function build(
     medal: options.medal,
     chips: options.chips ?? [{ label: 'SSF', kind: 'ssf' }],
     verifiedAt: options.verifiedAt,
+    updatedAt: options.updatedAt,
     createdAt: options.createdAt,
     seasonId: options.seasonId,
     seasonName: options.seasonName,
@@ -236,19 +238,19 @@ describe('catalogue order', () => {
       name: 'Alpha',
       class: 'Witch',
       medal: 'B',
-      verifiedAt: '2026-11-26T18:00:00.000Z',
+      updatedAt: '2026-11-26T18:00:00.000Z',
     }),
     build('b', {
       name: 'Bravo',
       class: 'Templar',
       medal: 'S',
-      verifiedAt: '2026-11-26T19:00:00.000Z',
+      updatedAt: '2026-11-26T19:00:00.000Z',
     }),
     build('c', {
       name: 'Charlie',
       class: 'Ranger',
       medal: 'A',
-      verifiedAt: '2026-11-26T17:00:00.000Z',
+      updatedAt: '2026-11-26T17:00:00.000Z',
     }),
   ];
 
@@ -257,7 +259,7 @@ describe('catalogue order', () => {
     expect(sortBuilds(builds, 'tier', 'asc').map((b) => b.id)).toEqual(['a', 'c', 'b']);
   });
 
-  it('orders by verification date and keeps unknown dates last in both directions', () => {
+  it('orders by authored update date and keeps unknown dates last in both directions', () => {
     const unknown = build('d', { name: 'Delta' });
     expect(sortBuilds([...builds, unknown], 'newest', 'desc').map((b) => b.id)).toEqual([
       'b',
@@ -273,9 +275,23 @@ describe('catalogue order', () => {
     ]);
   });
 
+  it('distinguishes publication from guide updates without using verification dates', () => {
+    const older = build('older', {
+      createdAt: '2026-12-07', updatedAt: '2026-12-15', verifiedAt: '2026-12-07',
+    });
+    const newer = build('newer', {
+      createdAt: '2026-12-11', updatedAt: '2026-12-11', verifiedAt: '2026-12-16',
+    });
+    const unknown = build('unknown', { verifiedAt: '2026-12-17' });
+    const entries = [older, newer, unknown];
+    expect(sortBuilds(entries, 'created', 'desc').map((b) => b.id)).toEqual(['newer', 'older', 'unknown']);
+    expect(sortBuilds(entries, 'created', 'asc').map((b) => b.id)).toEqual(['older', 'newer', 'unknown']);
+    expect(sortBuilds(entries, 'newest', 'desc').map((b) => b.id)).toEqual(['older', 'newer', 'unknown']);
+  });
+
   it('breaks a same-day update tie by the authored date, so both directions differ', () => {
-    const older = build('older', { name: 'Zulu', verifiedAt: '2026-12-11', createdAt: '2026-12-07' });
-    const newer = build('newer', { name: 'Alpha', verifiedAt: '2026-12-11', createdAt: '2026-12-11' });
+    const older = build('older', { name: 'Zulu', updatedAt: '2026-12-11', createdAt: '2026-12-07' });
+    const newer = build('newer', { name: 'Alpha', updatedAt: '2026-12-11', createdAt: '2026-12-11' });
     expect(sortBuilds([older, newer], 'newest', 'desc').map((b) => b.id)).toEqual(['newer', 'older']);
     expect(sortBuilds([older, newer], 'newest', 'asc').map((b) => b.id)).toEqual(['older', 'newer']);
   });

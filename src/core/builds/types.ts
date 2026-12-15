@@ -116,11 +116,10 @@ export interface BuildIndexEntry {
   meta?: boolean;
   /** Checkpoint-band gear budget overrides, e.g. maps-red -> trade. */
   budgetOverrides?: Record<string, string>;
-  /**
-   * When Path of Building last verified this build. The catalogue's "newest"
-   * sort uses it: a build is new to the reader when its numbers were re-proven,
-   * not when its slug was added to an alphabetical file listing.
-   */
+  /** First and most recent authored changelog dates, respectively. */
+  createdAt?: string;
+  updatedAt?: string;
+  /** When Path of Building last verified this build. */
   verifiedAt?: string;
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
