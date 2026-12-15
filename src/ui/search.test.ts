@@ -106,6 +106,7 @@ describe('site search', () => {
     const pages = searchPages('poe2');
     const href = (id: string) => pages.find((page) => page.id === id)?.href;
     expect(href('builds')).toBe(buildsPageHref('poe2'));
+    expect(href('tier-list')).toBe('./tier-list.html?game=poe2');
     expect(href('filter')).toBe('./filter.html?game=poe2');
     expect(href('demo')).toBe('./filter-simulator.html#game=poe2');
     expect(href('tests')).toBe('./filter-audit.html#game=poe2');
