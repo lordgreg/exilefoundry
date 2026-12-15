@@ -46,7 +46,7 @@
       "weight": 2
     },
     {
-      "text": "Hollow Form blocks Power Charge gain",
+      "text": "Cannot gain Power Charges while using Hollow Form",
       "weight": 2
     },
     {
@@ -717,7 +717,7 @@
           "id": "campaign-frozen-locus",
           "level": 6,
           "label": "Tempest Bell and the first combo",
-          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: strike with Glacial Cascade until the combo is full, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
+          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: build Combo with basic Quarterstaff Strikes, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
           "main": "Glacial Cascade",
           "gems": [
             {
@@ -747,7 +747,7 @@
               ]
             }
           ],
-          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with another skill first. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
+          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with a Strike skill first; use basic Quarterstaff Strikes. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
           "goals": [
             "Add Tempest Bell and Concentrated Area as the first two gem upgrades.",
             "Take the four Attack Damage smalls, then Flow Like Water as the first notable on the path.",
@@ -926,7 +926,7 @@
               ]
             }
           ],
-          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while it is active, treat it as a burst window and stop channelling before you need charges anywhere else. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
+          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while you use it, treat it as a burst window and stop channelling before you need charges anywhere else. Storm Wave, Glacial Cascade and the images are not Strikes, so build Combo for Tempest Bell with basic Quarterstaff Strikes. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
           "goals": [
             "Run the first Trial of the Sekhemas for Hollow Form Technique plus the Additional Power Charge Chance small.",
             "Take the Act 2 weapon-set points and the Lightning Resistance reward.",
@@ -992,7 +992,7 @@
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Bells appear within 3 m, last 21 s, cap at 3, and hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                "Magnified Area I",
                 "Overabundance II",
                 "Prolonged Duration II"
               ]
@@ -1001,7 +1001,7 @@
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Embitter",
                 "Heavy Swing",
                 "Heft"
               ]
@@ -1018,9 +1018,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Innervate",
-                "Embitter"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1119,14 +1117,14 @@
               "slot": "Bells (granted)",
               "gems": [
                 {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. Confirm its behaviour in game."
-                },
-                {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Hits against a bell are always critical hits. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. A critical hit with another skill rings a carried bell for area damage, 0.5 s cooldown, 3 uses. Confirm its behaviour in game."
+                },
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
               ]
@@ -1135,7 +1133,7 @@
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
                 "Overabundance II",
                 "Heft"
               ]
@@ -1144,9 +1142,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Innervate"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1168,8 +1164,7 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                "Wind Dancer"
               ]
             }
           ],
@@ -1237,14 +1232,14 @@
               "slot": "Bells (granted)",
               "gems": [
                 {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
-                {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                },
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
               ]
@@ -1253,7 +1248,8 @@
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1263,9 +1259,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1282,14 +1276,13 @@
               "gems": [
                 "Herald of Ash",
                 "Magnified Area II",
-                "Rapid Attacks II"
+                "Swift Affliction II"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                "Wind Dancer"
               ]
             }
           ],
@@ -1340,7 +1333,7 @@
           "id": "endgame-mantra",
           "level": 85,
           "label": "Mantra of Destruction and deflection",
-          "summary": "Mantra of Destruction needs 8 combo and empowers your next quarterstaff attack with roughly 60% of its damage as chaos; kills with the empowered hit leave purple flames. Wind Dancer and Ghost Dance carry the defence, deflection turns evasion into a flat mitigation layer, and the 33% faster start of Energy Shield recharge from the Fist of Stone is what makes one missed spin survivable. Mana is the real limit: Whirling Assault costs up to 126 mana at gem level 20.",
+          "summary": "Mantra of Destruction needs 8 combo and empowers your next quarterstaff attack with roughly 70% of its damage as chaos; kills with the empowered hit leave purple flames. Wind Dancer and Ghost Dance carry the defence, deflection turns evasion into a flat mitigation layer, and the 33% faster start of Energy Shield recharge from the Fist of Stone is what makes one missed spin survivable. Mana is the real limit: Whirling Assault costs up to 126 mana at gem level 20.",
           "main": "Whirling Assault",
           "gems": [
             {
@@ -1361,14 +1354,14 @@
               "slot": "Bells (granted)",
               "gems": [
                 {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
-                {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                },
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
               ]
@@ -1377,16 +1370,15 @@
               "slot": "Mantra",
               "gems": [
                 "Mantra of Destruction",
-                "Chaos Mastery",
-                "Prolonged Duration II",
-                "Charge Profusion II"
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1396,9 +1388,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1422,8 +1412,7 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                "Wind Dancer"
               ]
             },
             {
@@ -1499,14 +1488,14 @@
               "slot": "Bells (granted)",
               "gems": [
                 {
-                  "name": "Hollow Resonance",
-                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
-                },
-                {
                   "name": "Hollow Focus",
                   "note": "Granted by Hollow Focus Technique. Confirm its behaviour in game."
                 },
-                "Charge Profusion II",
+                {
+                  "name": "Hollow Resonance",
+                  "note": "Granted by Hollow Resonance Technique. Confirm its behaviour in game."
+                },
+                "Magnified Area II",
                 "Prolonged Duration II",
                 "Blindside"
               ]
@@ -1515,16 +1504,15 @@
               "slot": "Mantra",
               "gems": [
                 "Mantra of Destruction",
-                "Chaos Mastery",
-                "Prolonged Duration II",
-                "Charge Profusion II"
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Bell",
               "gems": [
                 "Tempest Bell",
-                "Ancestral Call II",
+                "Blazing Critical",
+                "Shock Conduction I",
                 "Overabundance II",
                 "Heft",
                 "Close Combat II"
@@ -1534,9 +1522,7 @@
               "slot": "Charges",
               "gems": [
                 "Charged Staff",
-                "Prolonged Duration II",
-                "Blazing Critical",
-                "Shock Conduction I"
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1560,8 +1546,7 @@
             {
               "slot": "Defence",
               "gems": [
-                "Wind Dancer",
-                "Blindside"
+                "Wind Dancer"
               ]
             },
             {
@@ -1654,7 +1639,7 @@
       ]
     },
     "leveling": {
-      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6, Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
+      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6 (build Combo with basic Quarterstaff Strikes), Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
       "facts": [
         "A 1.0 character has no free class passives: level 1 is an empty tree and the first point is spent at level 2.",
         "Glacial Cascade detonates Frozen Locus with its final spike; Herald of Ice only fires on a shatter.",
@@ -1672,7 +1657,7 @@
       ]
     },
     "bossing": {
-      "text": "Apply Hand of Chayula with Freezing Mark and Elemental Weakness, refresh Charged Staff if charged, drop Tempest Bell and use Mantra of Destruction at 8 combo. Spin into both boss and Hollow Focus bells to trigger critical hits and Hollow Resonance. Hollow Form blocks Power Charge gain; stop channeling before building charges. If charge generation fails, use Herald of Ash instead of Charged Staff.",
+      "text": "Apply Hand of Chayula with Freezing Mark and Elemental Weakness, refresh Charged Staff if charged, drop Tempest Bell and use Mantra of Destruction at 8 combo. Spin into both boss and Hollow Focus bells to trigger critical hits and Hollow Resonance. Hollow Form blocks Power Charge gain while channelled; stop channeling before building charges. If charge generation fails, use Herald of Ash instead of Charged Staff.",
       "facts": [
         "Rotation: mark, Charged Staff, Tempest Bell, Mantra of Destruction, then Whirling Assault into the bell cluster.",
         "Hollow Form images repeat the socketed Whirling Assault once each and cannot use channelled or conditional skills.",
@@ -1752,14 +1737,24 @@
         "Recorded the 1.0 Fist of Stone values (+2% critical hit chance, 22% attack area, 33% faster Energy Shield recharge, per 2 player levels) and moved critical hit chance onto gear.",
         "Refunded Throatseeker and Echoing Flames at level 100 for Daze Magnitude and Damage against Dazed Enemies, and marked Hollow Form, Hollow Resonance and Killing Palm uncertain with fallbacks."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Replaced gear bases above each checkpoint dropLevel with legal lower-tier bases and removed early charms whose base drops later; Quarterstaff bases remain Quarterstaff and keep their slot defence profiles and item levels.",
+        "Corrected pinned-data gem links: Tempest Bell drops incompatible Ancestral Call II; Hollow Focus uses Magnified Area instead of Charge Profusion II; moved Embitter, Blazing Critical and Shock Conduction I from Charged Staff to Tempest Bell, and removed unsupported Wind Dancer, Herald of Ash and Mantra of Destruction links.",
+        "Clarified that Tempest Bell Combo is built with basic Quarterstaff Strikes, Hollow Form blocks Power Charge gain only while used, and Mantra of Destruction grants roughly 70% damage as chaos.",
+        "Raised the level-100 amulet to +50 Spirit to sustain Herald of Ash, Wind Dancer, Ghost Dance, Clarity II and Vitality II."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-clearfell": [
       {
         "slot": "Weapon 1",
-        "base": "Long Quarterstaff",
+        "base": "Wrapped Quarterstaff",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1770,7 +1765,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1792,7 +1787,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Suede Bracers",
         "rarity": "MAGIC",
         "ilvl": 3,
         "budget": "authored",
@@ -1849,7 +1844,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1871,7 +1866,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Suede Bracers",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1915,7 +1910,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Amber Amulet",
+        "base": "Azure Amulet",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1926,7 +1921,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1952,7 +1947,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Felt Cap",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1964,7 +1959,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Corsair Coat",
+        "base": "Pathfinder Coat",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1976,7 +1971,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Firm Bracers",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -1988,7 +1983,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Leatherplate Boots",
+        "base": "Laced Boots",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -2032,7 +2027,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 19,
         "budget": "authored",
@@ -2046,7 +2041,7 @@
     "campaign-storm-wave": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Crescent Quarterstaff",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2058,7 +2053,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Lace Hood",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2070,7 +2065,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Corsair Coat",
+        "base": "Shrouded Vest",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2082,7 +2077,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "Leather Bracers",
+        "base": "Bound Bracers",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2094,7 +2089,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Leatherplate Boots",
+        "base": "Embossed Boots",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2140,7 +2135,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
         "ilvl": 27,
         "budget": "authored",
@@ -2154,7 +2149,7 @@
     "maps-whirling-swap": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Hefty Quarterstaff",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2179,7 +2174,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Exquisite Vest",
+        "base": "Corsair Vest",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2192,7 +2187,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "War Wraps",
+        "base": "Bandage Wraps",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2205,7 +2200,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Wayfarer Shoes",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2251,7 +2246,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Fine Belt",
+        "base": "Double Belt",
         "rarity": "RARE",
         "ilvl": 50,
         "budget": "authored",
@@ -2265,7 +2260,7 @@
     "maps-hollow-focus": [
       {
         "slot": "Weapon 1",
-        "base": "Sinister Quarterstaff",
+        "base": "Guardian Quarterstaff",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2278,7 +2273,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Sorcerous Tiara",
+        "base": "Magus Tiara",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2304,7 +2299,7 @@
       },
       {
         "slot": "Gloves",
-        "base": "War Wraps",
+        "base": "Utility Wraps",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2317,7 +2312,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Bladed Shoes",
         "rarity": "RARE",
         "ilvl": 67,
         "budget": "authored",
@@ -2434,7 +2429,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Daggerfoot Shoes",
+        "base": "Quickslip Shoes",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
@@ -2720,7 +2715,7 @@
           "+3 to Level of all Melee Skills",
           "+45% increased maximum Energy Shield",
           "35% increased Critical Hit Chance",
-          "+30 to Spirit"
+          "+50 to Spirit"
         ]
       },
       {
@@ -2740,40 +2735,8 @@
     ]
   },
   "charms": {
-    "campaign-clearfell": [
-      {
-        "slot": "Charm 1",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      }
-    ],
-    "campaign-frozen-locus": [
-      {
-        "slot": "Charm 1",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Frozen"
-        ]
-      }
-    ],
+    "campaign-clearfell": [],
+    "campaign-frozen-locus": [],
     "campaign-herald-ice": [
       {
         "slot": "Charm 1",
