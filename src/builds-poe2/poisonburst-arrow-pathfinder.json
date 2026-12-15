@@ -9,18 +9,18 @@
   "ascendancyId": "pathfinder",
   "family": "bow",
   "mainSkill": "Poisonburst Arrow",
-  "summary": "Fire poison arrows into packs and spread their damage with Herald of Plague. Pathfinder doubles poison capacity, while Toxic Growth and Plague Bearer help against bosses.",
+  "summary": "Fire Poisonburst Arrow into packs and spread poison with Herald of Plague and Bursting Plague. Pathfinder doubles the poison limit while halving duration, so keep firing on bosses with Toxic Growth and Gas Arrow.",
   "pros": [
     {
       "text": "Poison from the first pack",
       "weight": 3
     },
     {
-      "text": "Herald spreads poisons",
+      "text": "Stacking Toxins and Overwhelming Toxicity scale boss poisons",
       "weight": 3
     },
     {
-      "text": "Plague Bearer stores damage",
+      "text": "Herald of Plague and Bursting Plague spread clear",
       "weight": 3
     },
     {
@@ -28,7 +28,7 @@
       "weight": 2
     },
     {
-      "text": "Evasion and Ghost Dance defence",
+      "text": "Evasion, Ghost Dance and Spectral Ward defence",
       "weight": 2
     }
   ],
@@ -38,7 +38,7 @@
       "weight": 3
     },
     {
-      "text": "Mana sustain limits attacks",
+      "text": "Mana sustain limits sustained attacks",
       "weight": 3
     },
     {
@@ -46,11 +46,11 @@
       "weight": 2
     },
     {
-      "text": "Small Energy Shield pool",
+      "text": "Herald of Plague spreads only on kill",
       "weight": 2
     },
     {
-      "text": "Plague Bearer timing and cost uncertain",
+      "text": "Small Energy Shield pool",
       "weight": 2
     }
   ],
@@ -63,6 +63,7 @@
   },
   "tree": {
     "targets": [
+      "Targets can be affected by +1 of your Poisons at the same time",
       "increased Magnitude of Poison you inflict",
       "increased Poison Duration",
       "increased Projectile Damage",
@@ -81,553 +82,553 @@
       ],
       "campaign-poison": [
         4083,
-        6772,
-        6951,
-        16460,
+        13783,
         18548,
+        19808,
+        22795,
         28050,
         28992,
+        30695,
         33815,
         35234,
         35644,
         35660,
-        35901,
+        42781,
         43677,
         56651,
         60505,
-        63888,
         65009
       ],
       "campaign-trial": [
         4083,
-        6772,
         6951,
-        14658,
-        16460,
+        13783,
+        17854,
         18548,
-        22517,
+        19808,
+        22795,
         23608,
-        26598,
+        24401,
         28050,
         28992,
-        29517,
-        32701,
-        32896,
+        30695,
         33815,
         35234,
         35644,
         35660,
         35901,
-        42959,
+        42781,
         43677,
         56651,
         60505,
         61741,
+        62464,
+        63759,
         63888,
         65009
       ],
       "maps-entry": [
+        1723,
+        2134,
         4083,
-        4844,
+        6030,
         6078,
-        6772,
         6951,
-        10909,
-        11826,
+        9703,
+        11882,
+        12078,
         12253,
-        12498,
+        13783,
         14262,
         14267,
         14658,
         15671,
-        16460,
-        16489,
-        17726,
+        15986,
+        17854,
         18548,
-        18818,
-        21280,
-        21314,
+        19808,
+        20916,
+        21746,
         22517,
         22795,
         23608,
+        24401,
         26598,
         28050,
-        28556,
         28976,
         28992,
         29458,
         29517,
-        30341,
+        30695,
         32183,
         32701,
         32896,
-        33053,
         33463,
         33815,
+        33838,
         35234,
         35644,
         35660,
         35901,
-        35987,
         38628,
         41017,
+        41877,
+        42460,
         42781,
         42959,
         43677,
-        43877,
         45304,
-        47895,
-        48401,
+        46182,
+        46782,
         49996,
-        50795,
-        50912,
+        51213,
         53595,
-        56493,
+        53698,
+        53771,
         56651,
-        58013,
-        59881,
         60505,
         61119,
-        61312,
-        61356,
         61741,
+        62464,
         63431,
+        63759,
         63888,
+        64747,
         65009
       ],
       "maps-hybrid": [
+        1599,
+        1723,
+        1773,
+        2134,
         4083,
-        4844,
+        6030,
         6078,
-        6772,
         6951,
-        10909,
-        11826,
-        12120,
+        8510,
+        9703,
+        11882,
+        12078,
         12253,
-        12498,
-        13411,
+        13030,
+        13783,
         14262,
         14267,
+        14539,
         14658,
         15671,
-        15975,
-        16387,
-        16460,
-        16489,
-        17726,
+        15986,
         17854,
         18548,
-        18818,
-        20831,
-        21280,
-        21314,
+        19808,
+        20916,
+        21746,
         22517,
         22795,
         23608,
-        24825,
-        24958,
+        24401,
+        24647,
+        26107,
         26598,
         28050,
-        28556,
         28976,
         28992,
         29458,
-        29479,
         29517,
-        29843,
-        30341,
+        30695,
+        31286,
         32183,
         32701,
         32896,
-        33053,
         33463,
         33815,
-        34136,
+        33838,
+        35173,
         35234,
         35644,
         35660,
         35901,
-        35987,
+        36298,
         38628,
-        38779,
+        38728,
+        39881,
+        40918,
         41017,
+        41163,
         41877,
+        42460,
         42781,
         42959,
         43677,
-        43877,
-        44605,
-        44836,
+        43691,
+        44776,
         45304,
-        47895,
-        48198,
-        48401,
+        46182,
+        46782,
+        48773,
         49996,
-        50795,
-        50912,
-        51606,
-        51741,
+        51213,
+        51707,
+        52361,
         53595,
-        56493,
+        53698,
+        53771,
         56651,
-        58013,
-        59881,
+        59720,
         60505,
         61119,
-        61312,
-        61356,
         61741,
         62464,
-        62984,
         63431,
+        63759,
         63888,
+        64747,
         65009
       ],
       "maps-ailment": [
-        2254,
+        55,
+        1599,
+        1723,
+        1773,
+        2134,
         4083,
-        4203,
-        4748,
-        4844,
+        6030,
         6078,
-        6772,
         6951,
-        10909,
-        11826,
-        12120,
+        8510,
+        8975,
+        9703,
+        11825,
+        11882,
+        12078,
         12253,
-        12498,
-        13411,
+        13030,
+        13783,
+        13799,
         14262,
         14267,
+        14539,
         14658,
         15671,
-        15975,
+        15986,
         16387,
-        16460,
-        16489,
-        17726,
         17854,
-        17973,
         18548,
-        18818,
-        20831,
-        21280,
-        21314,
+        19808,
+        20916,
         21336,
+        21746,
         22517,
         22795,
         23608,
-        24825,
+        24401,
+        24647,
         24958,
-        26034,
+        26107,
         26598,
+        27500,
         28050,
-        28556,
         28976,
         28992,
         29458,
-        29479,
         29517,
-        29843,
-        30341,
-        30555,
+        30695,
+        31286,
         32183,
         32701,
         32896,
-        33053,
         33463,
         33815,
-        34136,
-        34324,
+        33838,
+        35173,
         35234,
         35644,
         35660,
         35901,
-        35987,
+        36298,
+        36576,
         38628,
-        38779,
+        38728,
+        39881,
+        40918,
         41017,
+        41163,
         41877,
-        42736,
+        42460,
         42781,
-        42805,
         42959,
         43677,
-        43877,
-        44605,
-        44836,
+        43691,
+        44776,
         45304,
-        45631,
-        47895,
-        48198,
-        48401,
+        46182,
+        46782,
+        48773,
         49220,
         49996,
-        50795,
-        50912,
-        51606,
+        51213,
+        51707,
         51741,
+        52361,
         53595,
+        53698,
+        53771,
         53960,
-        56493,
+        54984,
+        56045,
         56651,
-        56838,
-        57821,
-        58013,
-        59881,
+        59720,
         60505,
-        60685,
         61119,
-        61312,
-        61356,
+        61196,
         61741,
         62464,
         62984,
         63431,
+        63759,
         63888,
+        64747,
         65009
       ],
       "endgame-crit": [
-        116,
-        1826,
-        2254,
-        3630,
+        55,
+        1599,
+        1723,
+        1773,
+        2134,
         4083,
-        4203,
-        4748,
-        4844,
+        6030,
         6078,
-        6715,
-        6772,
         6951,
-        10909,
-        11672,
-        11826,
-        12120,
+        8510,
+        8975,
+        9050,
+        9703,
+        11825,
+        11882,
+        12078,
         12253,
-        12498,
-        13411,
-        13457,
+        13030,
+        13783,
+        13799,
         14262,
         14267,
+        14539,
         14658,
         15671,
-        15975,
+        15986,
         16387,
-        16460,
-        16489,
-        17726,
         17854,
-        17973,
         18548,
-        18818,
-        20831,
-        21280,
-        21314,
+        19808,
+        20916,
         21336,
+        21746,
         22517,
         22795,
         23608,
-        24825,
+        24401,
+        24647,
         24958,
         26034,
+        26107,
         26598,
+        27500,
         28050,
-        28556,
         28976,
         28992,
         29458,
-        29479,
         29517,
-        29843,
-        30341,
-        30555,
-        32183,
-        32701,
-        32896,
-        33053,
-        33463,
-        33815,
-        34136,
-        34324,
-        35234,
-        35644,
-        35660,
-        35901,
-        35987,
-        38628,
-        38779,
-        39037,
-        41017,
-        41372,
-        41877,
-        42736,
-        42781,
-        42805,
-        42959,
-        43677,
-        43877,
-        44605,
-        44836,
-        45304,
-        45631,
-        47895,
-        48030,
-        48198,
-        48401,
-        49220,
-        49996,
-        50795,
-        50912,
-        51606,
-        51741,
-        53595,
-        53960,
-        56493,
-        56651,
-        56838,
-        57821,
-        58013,
-        59881,
-        60505,
-        60685,
-        61119,
-        61312,
-        61356,
-        61741,
-        62464,
-        62984,
-        63431,
-        63888,
-        65009,
-        65437
-      ],
-      "endgame-minmax": [
-        94,
-        116,
-        1826,
-        2254,
-        3630,
-        4083,
-        4203,
-        4748,
-        4844,
-        6078,
-        6715,
-        6772,
-        6951,
-        10909,
-        11672,
-        11826,
-        12120,
-        12253,
-        12498,
-        13411,
-        13457,
-        14262,
-        14267,
-        14658,
-        15671,
-        15975,
-        16387,
-        16460,
-        16489,
-        17726,
-        17854,
-        17973,
-        18548,
-        18818,
-        20831,
-        21280,
-        21314,
-        21336,
-        22517,
-        22795,
-        23608,
-        24825,
-        24958,
-        26034,
-        26598,
-        28050,
-        28556,
-        28976,
-        28992,
-        29458,
-        29479,
-        29517,
-        29843,
-        30341,
-        30555,
+        30695,
+        31286,
         32183,
         32319,
         32701,
         32896,
-        33053,
         33463,
-        33542,
         33815,
-        34136,
+        33838,
         34324,
+        35173,
         35234,
         35644,
         35660,
         35901,
-        35987,
+        36298,
+        36576,
         38628,
-        38779,
-        39037,
+        38728,
+        39881,
+        40918,
         41017,
-        41372,
+        41163,
+        41580,
         41877,
-        42736,
+        42460,
         42781,
         42805,
         42959,
         43677,
-        43877,
-        44605,
-        44836,
+        43691,
+        44776,
         45304,
-        45631,
-        47895,
-        48030,
-        48198,
-        48401,
+        46182,
+        46782,
         48773,
         49220,
         49996,
-        50795,
-        50912,
-        51606,
+        51213,
+        51707,
         51741,
-        52241,
+        52361,
         52800,
         53595,
+        53698,
+        53771,
         53960,
-        55227,
-        56493,
+        54984,
+        56045,
         56651,
         56838,
         57615,
         57821,
-        58013,
-        58115,
-        59881,
+        59720,
         60505,
-        60685,
         61119,
-        61312,
+        61196,
+        61741,
+        62464,
+        62984,
+        63431,
+        63759,
+        63888,
+        64747,
+        65009
+      ],
+      "endgame-minmax": [
+        55,
+        1599,
+        1723,
+        1773,
+        2134,
+        4083,
+        6030,
+        6078,
+        6951,
+        8510,
+        8975,
+        9050,
+        9703,
+        11825,
+        11882,
+        12078,
+        12253,
+        12498,
+        13030,
+        13783,
+        13799,
+        14262,
+        14267,
+        14539,
+        14658,
+        15671,
+        15986,
+        16387,
+        17589,
+        17854,
+        18548,
+        19808,
+        20916,
+        21336,
+        21746,
+        22517,
+        22795,
+        23608,
+        24401,
+        24647,
+        24958,
+        26034,
+        26107,
+        26598,
+        27500,
+        28050,
+        28976,
+        28992,
+        29458,
+        29517,
+        30341,
+        30695,
+        31286,
+        32183,
+        32319,
+        32701,
+        32896,
+        33463,
+        33542,
+        33815,
+        33838,
+        34324,
+        35173,
+        35234,
+        35644,
+        35660,
+        35901,
+        36298,
+        36576,
+        37691,
+        38628,
+        38728,
+        39881,
+        40918,
+        41017,
+        41163,
+        41580,
+        41877,
+        42460,
+        42781,
+        42805,
+        42959,
+        43677,
+        43691,
+        44776,
+        45012,
+        45304,
+        46182,
+        46782,
+        48773,
+        49220,
+        49996,
+        51213,
+        51707,
+        51741,
+        52361,
+        52800,
+        53150,
+        53595,
+        53698,
+        53771,
+        53960,
+        54984,
+        56045,
+        56453,
+        56651,
+        56838,
+        57615,
+        57821,
+        59720,
+        60505,
+        61119,
+        61196,
         61356,
         61741,
         62464,
         62984,
-        63064,
         63431,
+        63759,
         63888,
-        65009,
-        65437
+        64462,
+        64747,
+        65009
       ]
     },
     "ascendancyAllocations": {
@@ -637,23 +638,17 @@
       ],
       "maps-entry": [
         14508,
-        29074,
-        39292,
-        40
+        29074
       ],
       "maps-hybrid": [
         14508,
         29074,
-        39292,
-        40,
         9798,
         24868
       ],
       "maps-ailment": [
         14508,
         29074,
-        39292,
-        40,
         9798,
         24868,
         33736,
@@ -662,23 +657,214 @@
       "endgame-crit": [
         14508,
         29074,
-        39292,
-        40,
         9798,
         24868,
         33736,
-        61991
+        61991,
+        39292,
+        40
       ],
       "endgame-minmax": [
         14508,
         29074,
-        39292,
-        40,
         9798,
         24868,
         33736,
-        61991
+        61991,
+        39292,
+        40
       ]
+    },
+    "attributeOverrides": {
+      "campaign-poison": {
+        "dexterity": [
+          28050,
+          60505
+        ],
+        "intelligence": [
+          65009
+        ]
+      },
+      "campaign-trial": {
+        "dexterity": [
+          28050,
+          35901,
+          60505
+        ],
+        "intelligence": [
+          63888,
+          65009
+        ]
+      },
+      "maps-entry": {
+        "dexterity": [
+          12253,
+          14262,
+          14267,
+          14658,
+          15671,
+          21746,
+          26598,
+          28050,
+          29517,
+          32183,
+          35901,
+          60505
+        ],
+        "intelligence": [
+          32701,
+          33463,
+          41017,
+          41877,
+          49996,
+          63888,
+          65009
+        ]
+      },
+      "maps-hybrid": {
+        "dexterity": [
+          12253,
+          14262,
+          14267,
+          14658,
+          15671,
+          21746,
+          24647,
+          26598,
+          28050,
+          29517,
+          32183,
+          35901,
+          43691,
+          60505
+        ],
+        "intelligence": [
+          32701,
+          33463,
+          41017,
+          41877,
+          48773,
+          49996,
+          63888,
+          65009
+        ]
+      },
+      "maps-ailment": {
+        "dexterity": [
+          12253,
+          14262,
+          14267,
+          14658,
+          15671,
+          21746,
+          24647,
+          26598,
+          28050,
+          29517,
+          32183,
+          35901,
+          43691,
+          60505
+        ],
+        "intelligence": [
+          8975,
+          11825,
+          16387,
+          24958,
+          27500,
+          32701,
+          33463,
+          41017,
+          41877,
+          48773,
+          49996,
+          51741,
+          53960,
+          54984,
+          56045,
+          61196,
+          63888,
+          65009
+        ]
+      },
+      "endgame-crit": {
+        "dexterity": [
+          12253,
+          14262,
+          14267,
+          14658,
+          15671,
+          21746,
+          24647,
+          26598,
+          28050,
+          29517,
+          32183,
+          35901,
+          43691,
+          60505
+        ],
+        "intelligence": [
+          8975,
+          11825,
+          16387,
+          24958,
+          27500,
+          32701,
+          33463,
+          41017,
+          41877,
+          48773,
+          49996,
+          51741,
+          53960,
+          54984,
+          56045,
+          57821,
+          61196,
+          63888,
+          65009
+        ]
+      },
+      "endgame-minmax": {
+        "dexterity": [
+          12253,
+          14262,
+          14267,
+          14658,
+          15671,
+          21746,
+          24647,
+          26598,
+          28050,
+          29517,
+          32183,
+          35901,
+          43691,
+          60505
+        ],
+        "intelligence": [
+          8975,
+          11825,
+          16387,
+          24958,
+          27500,
+          32701,
+          33463,
+          41017,
+          41877,
+          48773,
+          49996,
+          51741,
+          53960,
+          54984,
+          56045,
+          57821,
+          61196,
+          63888,
+          65009
+        ]
+      }
     }
   },
   "steps": {
@@ -688,34 +874,21 @@
           "id": "campaign-launch",
           "level": 1,
           "label": "Poisonburst Arrow from the first pack",
-          "summary": "Start as a poison bow Ranger, not as a lightning one. Poisonburst Arrow carries its own chance to poison, so the first pack dies to poison with an empty tree; Gas Arrow adds a poison cloud for the rare that survives the burst, Despair cuts chaos resistance, and Fork doubles the number of poisoned targets per shot. There is no passive point to spend at level 1: the tree opens at level 2.",
+          "summary": "Start with Poisonburst Arrow and a physical bow. Its burst applies Poison to everything around the impact, so you do not need a separate poison-chance setup. Buy the skill before the first pack; support gems and Gas Arrow come from later uncut gem tiers, and level 1 has no passive point to spend.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
-                "Poisonburst Arrow",
-                "Fork"
-              ]
-            },
-            {
-              "slot": "Single target",
-              "gems": [
-                "Gas Arrow"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
+                "Poisonburst Arrow"
               ]
             }
           ],
-          "watch": "Poison chance comes from the skill, not the tree: in 1.0 there is no poison-chance wheel to buy, so do not go looking for one and do not swap to a lightning skill to \"level faster\". Fire the burst at the ground in front of a pack rather than at the first body, so the burst covers the whole group. The tree is empty here because level 1 has no passive point.",
+          "watch": "Aim Poisonburst Arrow at the ground in front of a pack so the burst catches several enemies. The burst itself applies Poison; do not look for poison-chance passives on the 1.0 tree, and do not switch to a lightning bow skill. The tree is empty at level 1 because the first passive point arrives at level 2.",
           "goals": [
-            "Buy Poisonburst Arrow, Gas Arrow and Despair before the first pack.",
-            "Keep the burst aimed at the ground so it covers more than one enemy.",
-            "Do not spend the level-1 skill point on a second bow skill; the tree starts at 2."
+            "Buy Poisonburst Arrow before the first pack.",
+            "Keep a physical bow equipped and sell elemental bows.",
+            "Start spending passive points at level 2 toward Honed Instincts; there are no Attribute nodes yet, so gear attributes cover requirements."
           ],
           "lookFor": [
             {
@@ -741,42 +914,91 @@
             }
           ],
           "band": "leveling",
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "available": 0,
+                "required": 0,
+                "source": "No Spirit reservation at level 1. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Poisonburst Arrow burst applies Poison without a separate poison-chance source.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "campaign-bow",
           "level": 6,
-          "label": "Honed Instincts and the first attack speed",
-          "summary": "Honed Instincts is five points away and gives exactly what a poison bow needs before any poison node: projectile speed, attack speed and dexterity. Attack speed matters twice here, because every extra shot is another poison application inside a four-second poison and another chance to keep Plague Bearer filling.",
+          "label": "Honed Instincts and tier-1 supports",
+          "summary": "Honed Instincts gives projectile speed, attack speed and dexterity on the way to the poison wheel. Escalating Poison and Swift Affliction I are tier-1 support gems: Escalating Poison raises the poison limit by one while shortening those poisons, while Swift Affliction I adds damage over time and ailment damage at the cost of shorter duration.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Fork",
-                "Rapid Attacks I"
-              ]
-            },
-            {
-              "slot": "Single target",
-              "gems": [
-                "Gas Arrow",
-                "Concentrated Area"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
+                "Escalating Poison",
+                "Swift Affliction I"
               ]
             }
           ],
-          "watch": "Take the two projectile-damage smalls and both attack-speed smalls on the way; the notable is the payoff, not the reason to skip the travel nodes. Do not take the accuracy wheel yet, and do not path toward an elemental bow plan: poison magnitude is set by the physical hit, so an elemental bow is a dead end from here on.",
+          "watch": "Take the two projectile-damage smalls and both attack-speed smalls before Honed Instincts. Uncut support gem tiers gate the rest: Deadly Poison I and Bursting Plague are tier 2, Fork and Magnified Area II are tier 3, Deadly Poison II is tier 4, and Gas Arrow is a tier-7 skill gem. Keep the physical bow; poison magnitude scales from the physical and chaos hit. Poisonburst Arrow with one support is the minimum functioning link; both supports fit its two starting sockets.",
           "goals": [
-            "Take the four smalls and Honed Instincts in that order.",
-            "Keep a physical bow in the weapon slot; sell elemental bows.",
-            "Buy a second quiver every act and keep the one with added physical damage."
+            "Take the four smalls and Honed Instincts in order.",
+            "Socket Escalating Poison and Swift Affliction I.",
+            "No Attribute nodes yet; the Azure Amulet and other gear meet level-6 requirements."
           ],
           "lookFor": [
             {
@@ -807,50 +1029,97 @@
             "from": 1,
             "skill": "Poisonburst Arrow"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "available": 0,
+                "required": 0,
+                "source": "No Spirit reservation yet. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Escalating Poison and Swift Affliction I require a skill that hits enemies.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "campaign-poison",
           "level": 14,
-          "label": "Crippling Toxins and the poison wheel",
-          "summary": "The poison wheel opens up: Crippling Toxins is the first real magnitude notable and the smalls around it are Poison Damage and Poison Duration. This is the step that makes the leveling plan honest, because it stops being a generic bow tree and starts being a poison tree.",
+          "label": "Crippling Toxins, Clean Shot and Plague Bearer",
+          "summary": "The first poison notables come online: Crippling Toxins adds magnitude, Vile Wounds increases damage against enemies already affected by ailments, and Clean Shot adds pierce and projectile damage. Spend the Act 1 Spirit reward on Plague Bearer, which stores 6% of poison damage (8% at 20% quality) and releases it as a nova that applies Necrotic Poison.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Fork",
-                "Rapid Attacks I",
-                "Deadly Poison II"
-              ]
-            },
-            {
-              "slot": "Single target",
-              "gems": [
-                "Gas Arrow",
-                "Concentrated Area",
-                "Magnified Area I"
+                "Escalating Poison",
+                "Swift Affliction I"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
+                "Plague Bearer"
               ]
             }
           ],
-          "watch": "Spend the Act 1 Spirit reward (+30 from the King in the Mists) on Herald of Plague, not on a second herald: in 1.0 Herald of Plague spreads every poison you apply, so it is the clear skill as much as the burst is. The two attribute nodes on the way are not wasted; Poisonburst Arrow and Gas Arrow are dexterity gems and their requirements rise with every gem level.",
+          "watch": "Plague Bearer costs 30 Spirit and stores a share of the poison damage you deal; release its nova on rares and packs once it has charge. Overwhelming Toxicity is not taken yet: your poison limit is still one plus the extra stack from Escalating Poison until the first trial. Do not path toward elemental damage. Attribute nodes: assign 2 to Dexterity and 1 to Intelligence. Minimum link: Poisonburst Arrow with Escalating Poison; Plague Bearer works alone.",
           "goals": [
-            "Reach Crippling Toxins, then take the two Poison Damage smalls behind it.",
-            "Put the first 30 Spirit into Herald of Plague.",
-            "Start every rare with Despair before the burst."
+            "Take Vile Wounds, Clean Shot and Crippling Toxins as points allow.",
+            "Spend the Act 1 Spirit reward (+30) on Plague Bearer; no gear Spirit is needed yet.",
+            "Assign Attribute nodes: 2 Dexterity, 1 Intelligence; keep the level-legal Warden Bow, Felt Cap and Waxed Jacket. Minimum link: Poisonburst Arrow + Escalating Poison."
           ],
           "lookFor": [
             {
@@ -881,57 +1150,114 @@
             "from": 6,
             "slot": "gloves"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "available": 30,
+                "required": 30,
+                "source": "Act 1 King in the Mists +30 Spirit covers Plague Bearer 30. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Plague Bearer stores a share of poison damage dealt; release after charging; it works alone.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "campaign-trial",
           "level": 23,
-          "label": "Lasting Toxins, Low Tolerance and the first trial",
-          "summary": "Finish the poison core (Lasting Toxins plus the two Poison Damage smalls behind it) and take Low Tolerance, which is 60% increased poison magnitude against targets that are not poisoned yet, the exact case of the first burst on a fresh pack. Then run the first Trial of the Sekhemas and spend the two points on Poison Effect and Overwhelming Toxicity.",
+          "label": "Lasting Toxins, Stacking Toxins and the first trial",
+          "summary": "Lasting Toxins lengthens poisons and Stacking Toxins raises the poison limit by one at the cost of 20% reduced magnitude; Escape Velocity adds movement and evasion. The first Trial of the Sekhemas at level 22 grants Poison Effect and Overwhelming Toxicity, doubling your poison limit while halving poison duration. Add Gas Arrow and Toxic Growth with Deadly Poison I and tier-1 area supports when their uncut gems drop.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
-                "Fork",
-                "Rapid Attacks II",
-                "Deadly Poison II",
-                "Bursting Plague"
+                "Escalating Poison",
+                "Swift Affliction I"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
-                "Magnified Area II"
+                "Deadly Poison I",
+                "Magnified Area I"
               ]
             },
             {
               "slot": "Setup",
               "gems": [
-                "Toxic Growth"
+                "Toxic Growth",
+                "Deadly Poison I",
+                "Concentrated Area"
               ]
             },
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
+                "Plague Bearer"
               ]
             }
           ],
-          "watch": "Overwhelming Toxicity doubles the poisons a target can hold and halves poison duration, so the four-second poison becomes two seconds. That is still the strongest first award for this build, but it changes the play: keep shooting instead of waiting, because a two-second poison that is not refreshed is a poison you lost. Low Tolerance only pays on the first application, so open with the burst, not with Gas Arrow.",
+          "watch": "Overwhelming Toxicity doubles the poison limit and halves poison duration: Poisonburst Arrow's 4-second poison becomes two seconds before duration modifiers. Stacking Toxins and Escalating Poison each add one poison before that doubling. Place Toxic Growth's pustules and hit them with Poisonburst Arrow: Poisoned pustules detonate faster and more violently. Gas Arrow's cloud inflicts Necrotic Poison; this build has no Detonator skill, so use the cloud for poison damage rather than a blast. Every link stays at two supports because a fresh gem has two support sockets; Lesser Jeweller's Orb adds a third socket from level 25.",
           "goals": [
-            "Take Lasting Toxins, then Low Tolerance, in that order.",
+            "Take Lasting Toxins, Stacking Toxins and Escape Velocity.",
             "Run the first trial and take Poison Effect plus Overwhelming Toxicity.",
-            "Add Toxic Growth to the bar and learn the pustule timing before maps."
+            "Assign Attribute nodes: 3 Dexterity, 2 Intelligence; keep each link to two supports until Lesser Jeweller's Orb (drops from level 25).",
+            "Minimum links: Poisonburst Arrow with Escalating Poison and Swift Affliction I; drop Deadly Poison I from Gas Arrow or Concentrated Area from Toxic Growth if a socket or gem is missing."
           ],
           "lookFor": [
             {
@@ -960,9 +1286,71 @@
           "band": "leveling",
           "trigger": {
             "from": 14,
-            "skill": "Bursting Plague"
+            "skill": "Gas Arrow"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "available": 30,
+                "required": 30,
+                "source": "Act 1 King in the Mists +30 Spirit covers Plague Bearer 30; no gear Spirit required. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Toxic Growth pustules must be poisoned separately; Gas Arrow cloud has no Detonator skill in this build.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         }
       ]
     },
@@ -971,25 +1359,25 @@
         {
           "id": "maps-entry",
           "level": 52,
-          "label": "Leeching Toxins, Heavy Ammunition and Escalating Toxins",
-          "summary": "Maps are where the tree turns into a bow tree on top of a poison tree: Leeching Toxins adds life recovery on poisoned kills, Heavy Ammunition is the biggest single projectile-damage notable available, Escalating Toxins rewards keeping poison rolling, and Master Fletching, Clean Shot and Careful Aim are the quiver, pierce and accuracy notables behind it. Imbibed Power and Agile Succession turn flask use and recent hits into attack speed, and Blur is the first evasion notable on the way to the defensive half of the tree.",
+          "label": "Building Toxins, Low Tolerance and the poison limit",
+          "summary": "Maps add the rest of the poison package: Building Toxins gives another +1 poison limit for 20% reduced duration, Low Tolerance boosts poison magnitude on targets that are not poisoned yet, Leeching Toxins adds magnitude and life on poisoned kills, Escalating Toxins adds poison duration per poison applied recently, Wasting extends ailments and boosts hit damage against afflicted enemies, and Intense Dose adds ailment chance and duration. Add tier-4 Deadly Poison II and tier-3 Magnified Area II; Herald of Plague joins once the Act 3 Spirit reward covers its 30 Spirit.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
+                "Escalating Poison",
                 "Deadly Poison II",
                 "Bursting Plague",
-                "Fork",
-                "Multishot II"
+                "Fork"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
+                "Deadly Poison II",
                 "Magnified Area II"
               ]
             },
@@ -997,7 +1385,8 @@
               "slot": "Setup",
               "gems": [
                 "Toxic Growth",
-                "Long Fuse II"
+                "Concentrated Area",
+                "Deadly Poison II"
               ]
             },
             {
@@ -1009,22 +1398,17 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Ghost Dance"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
+                "Herald of Plague"
               ]
             }
           ],
-          "watch": "Plague Bearer stores 6% of poison damage and applies Necrotic. Check its Spirit cost, storage cap and detonation. Drop it if it does not fit; keep Herald of Plague and Ghost Dance. Prioritize poison duration.",
+          "watch": "Building Toxins adds a poison stack for 20% reduced duration; with Stacking Toxins, Overwhelming Toxicity and Escalating Poison it raises the limit further. Low Tolerance only applies to poison on targets that are not poisoned yet, so open with Poisonburst Arrow or Gas Arrow. Herald of Plague spreads a poison only when a poisoned enemy dies, not on every hit, and reserves 30 Spirit. Bursting Plague makes enemies poisoned by the linked skill gain Plague and explode on death. Poisonburst Arrow's four supports need a Greater Jeweller's Orb (drops from level 45) for the fourth socket; without one drop Fork and keep three supports. Cap fire, cold and lightning resistance before buying another damage roll.",
           "goals": [
-            "Cap fire, cold and lightning resistance before buying another damage roll.",
-            "Add Plague Bearer and watch whether its stored damage survives a pack transition.",
-            "Keep Ghost Dance up; the mana and Spirit budget only fits two reservations here."
+            "Take Building Toxins, Low Tolerance, Leeching Toxins and Escalating Toxins.",
+            "Add Deadly Poison II, Bursting Plague and Fork to Poisonburst Arrow; drop Swift Affliction I.",
+            "Assign Attribute nodes: 12 Dexterity, 7 Intelligence.",
+            "Four-support links: Greater Jeweller's Orb (drops from level 45) adds the fourth socket; fallback drop Fork (3 supports). Minimum link: Poisonburst Arrow, Escalating Poison, Deadly Poison II.",
+            "Spirit: 60 required (Herald of Plague 30, Plague Bearer 30) vs 60 from Act 1 and Act 3 quests; amulet +40 is spare."
           ],
           "lookFor": [
             {
@@ -1032,7 +1416,8 @@
               "mods": [
                 "increased physical damage",
                 "added physical damage",
-                "levels to attack skills"
+                "levels to attack skills",
+                "attack speed"
               ]
             },
             {
@@ -1057,40 +1442,105 @@
             "from": 23,
             "slot": "belt"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "available": 60,
+                "required": 60,
+                "source": "Act 1 +30 and Act 3 +30 quest Spirit covers Herald of Plague 30 + Plague Bearer 30; amulet +40 is spare. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Herald of Plague requires a poisoned enemy to die; Low Tolerance requires an unpoisoned target.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "maps-hybrid",
           "level": 64,
-          "label": "Evasion notables, Mindful Awareness and the third trial",
-          "summary": "The defensive half of the tree: Feel no Pain, Freedom of Movement, Escape Velocity, Catlike Agility and finally Mindful Awareness, which turns evasion into a small energy shield pool at the same time. The third trial adds Skill Speed and Relentless Pursuit, so slows stop costing you the poison window.",
+          "label": "Kite Runner, Enhanced Reflexes and the second trial",
+          "summary": "The bow and evasion tree fills in: Kite Runner adds movement, projectile speed and damage, Enhanced Reflexes adds evasion, 8% increased Dexterity and Deflection equal to 5% of Evasion Rating, Staggering Palm adds physical damage, and Beastial Skin gives 100% increased Evasion Rating from your equipped body armour. The second trial adds Skill Speed and Relentless Pursuit; Ghost Dance, Wind Dancer and Clarity I come online once the Spirit pool covers them.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
+                "Escalating Poison",
                 "Deadly Poison II",
                 "Bursting Plague",
-                "Fork",
-                "Multishot II",
-                "Mobility"
+                "Fork"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
+                "Deadly Poison II",
                 "Magnified Area II",
-                "Prolonged Duration II"
+                "Persistent Ground II",
+                "Encroaching Ground"
               ]
             },
             {
               "slot": "Setup",
               "gems": [
                 "Toxic Growth",
-                "Long Fuse II"
+                "Concentrated Area",
+                "Deadly Poison II",
+                "Long Fuse II",
+                "Heft"
               ]
             },
             {
@@ -1102,24 +1552,37 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Ghost Dance",
-                "Wind Dancer",
-                "Clarity II"
+                "Herald of Plague"
               ]
             },
             {
-              "slot": "Curse",
+              "slot": "Defence",
               "gems": [
-                "Despair"
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Clarity I"
+              ]
+            },
+            {
+              "slot": "Utility",
+              "gems": [
+                "Vine Arrow",
+                "Magnified Area I"
               ]
             }
           ],
-          "watch": "Mindful Awareness is evasion and energy shield together, not an energy shield build: the pool is small and it exists to give Ghost Dance something to restore. Do not buy energy shield gear yet; the body armour stays evasion because Spectral Ward in the next step converts body-armour evasion into energy shield. Runs on three reservations now (Herald of Plague, Ghost Dance, Wind Dancer), so Spirit on the amulet is a real upgrade.",
+          "watch": "Kite Runner adds projectile speed and damage, Staggering Palm adds physical damage, Enhanced Reflexes adds evasion, 8% increased Dexterity and Deflection equal to 5% of Evasion Rating, and Beastial Skin gives 100% increased Evasion Rating from your equipped body armour. Gas Arrow now carries Persistent Ground II and Encroaching Ground so the cloud grows and lasts longer; keep Concentrated Area on Toxic Growth, not on Gas Arrow. Long Fuse II and Heft are tier-5 supports that make Toxic Growth's detonation hit harder. Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer cost 30 Spirit each, and Clarity I adds 10 to Wind Dancer for 130 Spirit required; Act 1 +30, Act 3 +30, Act 5 Kriar Village +40 and amulet +50 give 150 Spirit, so Kriar Village is required (110 without it). Clear, Gas Arrow and Toxic Growth each use four supports: Greater Jeweller's Orb (drops from level 45) supplies the fourth socket; without it drop Fork from Clear, Encroaching Ground from Gas Arrow or Heft from Toxic Growth. A fifth support needs a Perfect Jeweller's Orb from level 65.",
           "goals": [
-            "Take Feel no Pain, Freedom of Movement, Escape Velocity and Catlike Agility before Mindful Awareness.",
-            "Run the third trial for Skill Speed and Relentless Pursuit.",
-            "Check that Ghost Dance and Wind Dancer both fit the Spirit pool before adding anything else."
+            "Take Kite Runner, Enhanced Reflexes, Staggering Palm and Beastial Skin.",
+            "Run the second trial and take Skill Speed plus Relentless Pursuit.",
+            "Assign Attribute nodes: 14 Dexterity, 8 Intelligence; belt and helmet suffixes cover Strength and the Magus Tiara Intelligence requirement.",
+            "Links: Greater Jeweller's Orb (45) for the four-support Clear, Gas Arrow and Toxic Growth links; fallback drop Fork, Encroaching Ground or Heft. Minimum links: Poisonburst Arrow + Escalating Poison + Deadly Poison II; Gas Arrow + Deadly Poison II + Magnified Area II; Toxic Growth + Concentrated Area + Long Fuse II.",
+            "Spirit: 130 required vs 150 available with Act 1, Act 3, Act 5 Kriar Village (+40) and amulet Spirit; without Kriar you have 110."
           ],
           "lookFor": [
             {
@@ -1131,19 +1594,19 @@
               ]
             },
             {
-              "slot": "boots",
-              "mods": [
-                "movement speed",
-                "evasion",
-                "resistance"
-              ]
-            },
-            {
               "slot": "amulet",
               "mods": [
                 "spirit",
                 "levels to projectile skills",
                 "attributes"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "evasion",
+                "resistance"
               ]
             }
           ],
@@ -1152,32 +1615,95 @@
             "from": 52,
             "slot": "amulet"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (Kriar Village required)",
+                "status": "inferred",
+                "available": 150,
+                "required": 130,
+                "source": "Spirit required: Herald of Plague 30 + Plague Bearer 30 + Ghost Dance 30 + Wind Dancer 30 + Clarity I 10 = 130. Available: Act 1 +30, Act 3 +30, Act 5 Kriar Village +40 and amulet +50 = 150; without Kriar Village only 110, so Kriar is required. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Gas Arrow ground supports require its cloud; Ghost Dance needs an Energy Shield pool to restore.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "maps-ailment",
           "level": 80,
-          "label": "Spectral Ward, energy shield recharge and the fourth trial",
-          "summary": "Spectral Ward gives one maximum energy shield per twelve item evasion on the body armour, which is why the evasion chest you have been wearing is now a damage-mitigation item as well. Flow Like Water, Pure Energy and Rapid Recharge layer recharge on top of it. The fourth trial adds the second Skill Speed node and Running Assault, so attacking costs you far less movement speed inside your own poison window.",
+          "label": "Mindful Awareness, Fast Acting Toxins and the third trial",
+          "summary": "Flow Like Water adds 8% skill speed plus Dexterity and Intelligence, Mindful Awareness layers evasion and Energy Shield together, and Fast Acting Toxins makes damaging ailments deal damage faster. The third trial adds the second Skill Speed node and Running Assault, so slows and movement penalties cost less of your poison window. Add Chaos Mastery to Plague Bearer, and add Withering Presence if the Spirit pool fits; it periodically Withers enemies in your Presence.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
+                "Escalating Poison",
                 "Deadly Poison II",
                 "Bursting Plague",
-                "Fork",
-                "Multishot II",
-                "Mobility"
+                "Fork"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
+                "Deadly Poison II",
                 "Magnified Area II",
+                "Persistent Ground II",
+                "Encroaching Ground",
                 "Prolonged Duration II"
               ]
             },
@@ -1185,7 +1711,10 @@
               "slot": "Setup",
               "gems": [
                 "Toxic Growth",
-                "Long Fuse II"
+                "Concentrated Area",
+                "Deadly Poison II",
+                "Long Fuse II",
+                "Heft"
               ]
             },
             {
@@ -1198,22 +1727,26 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Ghost Dance",
+                "Herald of Plague"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
                 "Wind Dancer",
-                "Clarity II"
+                "Clarity I"
               ]
             },
             {
               "slot": "Wither",
               "gems": [
                 "Withering Presence"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
               ]
             },
             {
@@ -1224,11 +1757,13 @@
               ]
             }
           ],
-          "watch": "Spectral Ward reads item evasion on the body armour, so a hybrid chest with energy shield instead of evasion is a downgrade even if its tooltip armour numbers look better. Energy shield recharge only starts after a delay, so this pool is a buffer between fights and a Ghost Dance target, not a replacement for evasion. Running Assault removes the heavy stun while sprinting; do not read it as immunity to stuns.",
+          "watch": "Mindful Awareness adds 24% evasion and 24% maximum Energy Shield, not a pure Energy Shield conversion; it gives Ghost Dance a pool to restore. Fast Acting Toxins makes damaging ailments deal damage faster, so short poisons finish sooner without reducing total damage. Chaos Mastery supports only Plague Bearer here, while Withering Presence periodically Withers enemies in your Presence for its 30 Spirit. Spirit required is 160 (Herald of Plague, Plague Bearer, Ghost Dance, Wind Dancer and Withering Presence at 30 each, plus Clarity I at 10); Act 1 +30, Act 3 +30 and Act 5 Kriar Village +40 give 100, so body-armour +30 and amulet +50 Spirit are required for 180 available. Gas Arrow's fifth support needs a Perfect Jeweller's Orb (drops from level 65); without it drop Prolonged Duration II and keep four supports. Clear and Toxic Growth four-support links need a Greater Jeweller's Orb (drops from level 45).",
           "goals": [
-            "Equip an evasion body armour with the highest item evasion you can buy.",
-            "Take Spectral Ward, Flow Like Water, Pure Energy and Rapid Recharge in that order.",
-            "Run the fourth trial for the second Skill Speed node and Running Assault."
+            "Take Flow Like Water, Mindful Awareness and Fast Acting Toxins.",
+            "Run the third trial and take the second Skill Speed node plus Running Assault.",
+            "Assign Attribute nodes: 14 Dexterity, 18 Intelligence; amulet all-attributes and Spirit suffixes cover the rest.",
+            "Links: Perfect Jeweller's Orb (65) for Gas Arrow's fifth support; fallback drop Prolonged Duration II. Greater Jeweller's Orb (45) for Clear and Toxic Growth. Minimum links: Poisonburst Arrow + Escalating Poison + Deadly Poison II; Gas Arrow + Deadly Poison II + Magnified Area II; Toxic Growth + Concentrated Area + Long Fuse II.",
+            "Spirit: 160 required vs 180 available with campaign Spirit (100) plus amulet +50 and body +30; without gear you have only 100."
           ],
           "lookFor": [
             {
@@ -1236,7 +1771,8 @@
               "mods": [
                 "item evasion",
                 "life",
-                "resistances"
+                "resistances",
+                "Spirit"
               ]
             },
             {
@@ -1261,7 +1797,69 @@
             "from": 64,
             "slot": "body"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (body and amulet Spirit required)",
+                "status": "inferred",
+                "available": 180,
+                "required": 160,
+                "source": "Spirit required: Herald of Plague 30 + Plague Bearer 30 + Ghost Dance 30 + Wind Dancer 30 + Withering Presence 30 + Clarity I 10 = 160. Available: campaign Spirit 100 (Act 1 +30, Act 3 +30, Act 5 Kriar Village +40) + amulet 50 + body armour 30 = 180; body and amulet Spirit gear are required. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Withering Presence periodically Withers enemies in your Presence and requires Spirit; Chaos Mastery only supports Plague Bearer.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         }
       ]
     },
@@ -1270,27 +1868,29 @@
         {
           "id": "endgame-crit",
           "level": 90,
-          "label": "Shadow Dancing, Insightfulness and the recharge wheel",
-          "summary": "The energy shield half of the defence is finished: Shadow Dancing rewards taking a hit with evasion and recharge, Insightfulness and the energy-shield smalls raise the pool, and the energy-shield delay smalls shorten the wait before recharge starts. This is also the level where a fifth support and a quality pass on Poisonburst Arrow are worth more than another damage small.",
+          "label": "Spectral Ward, Maiming Strike and the fourth trial",
+          "summary": "Spectral Ward turns item evasion on the body armour into maximum Energy Shield, giving Ghost Dance and Mindful Awareness a real pool to restore. Maiming Strike adds attack damage and a maim chance. The fourth trial adds the Evasion node and Sustainable Practices, which turns 60% of evasion rating into elemental damage reduction. Add the fifth support to Poisonburst Arrow and upgrade to Clarity II when Spirit allows.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
+                "Escalating Poison",
                 "Deadly Poison II",
                 "Bursting Plague",
                 "Fork",
-                "Multishot II",
-                "Mobility"
+                "Multishot II"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
+                "Deadly Poison II",
                 "Magnified Area II",
+                "Persistent Ground II",
+                "Encroaching Ground",
                 "Prolonged Duration II"
               ]
             },
@@ -1298,7 +1898,10 @@
               "slot": "Setup",
               "gems": [
                 "Toxic Growth",
-                "Long Fuse II"
+                "Concentrated Area",
+                "Deadly Poison II",
+                "Long Fuse II",
+                "Heft"
               ]
             },
             {
@@ -1311,8 +1914,18 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Ghost Dance",
+                "Herald of Plague"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
                 "Wind Dancer",
                 "Clarity II"
               ]
@@ -1324,12 +1937,6 @@
               ]
             },
             {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
-              ]
-            },
-            {
               "slot": "Utility",
               "gems": [
                 "Vine Arrow",
@@ -1337,11 +1944,13 @@
               ]
             }
           ],
-          "watch": "The energy shield pool is deliberately small: about a sixth of your effective health, so it absorbs one hit and recharges behind Ghost Dance. Do not chase it with a pure energy shield chest, because that removes the evasion Spectral Ward converts and the Ghost Dance recovery it feeds. This step does not take a critical-hit cluster: poison damage over time does not crit, so critical chance only helps the hit that applies the poison.",
+          "watch": "Spectral Ward gives one maximum Energy Shield per 12 item evasion on the body armour, so keep an evasion chest; a pure Energy Shield chest loses both the evasion and the Energy Shield it converts. Sustainable Practices turns 60% of evasion rating into elemental damage reduction. Running Assault prevents heavy stuns while sprinting and reduces the movement penalty of attacking while moving. Clarity II adds 20 Spirit to Wind Dancer, making the late reservation total 170 Spirit; Act 1 +30, Act 3 +30, Act 5 Kriar Village +40, amulet +50 and body +30 give 180 available, so both gear slots are required. Poisonburst Arrow and Gas Arrow use five supports: Perfect Jeweller's Orb (drops from level 65) supplies the fifth socket; without it drop Multishot II from Clear and Prolonged Duration II from Gas Arrow. Toxic Growth's four supports need only a Greater Jeweller's Orb (drops from level 45).",
           "goals": [
-            "Finish Shadow Dancing, Insightfulness and the energy-shield delay smalls.",
-            "Quality Poisonburst Arrow and Herald of Plague to 20% before buying another damage roll.",
-            "Keep one evasion chest for mapping and never equip a pure energy shield chest."
+            "Take Spectral Ward and Maiming Strike.",
+            "Run the fourth trial and take Evasion plus Sustainable Practices.",
+            "Assign Attribute nodes: 14 Dexterity, 19 Intelligence; amulet all-attributes covers Strength.",
+            "Links: Perfect Jeweller's Orb (65) for Clear and Gas Arrow; fallback drop Multishot II and Prolonged Duration II. Greater Jeweller's Orb (45) for Toxic Growth. Minimum links: Poisonburst Arrow + Escalating Poison + Deadly Poison II; Gas Arrow + Deadly Poison II + Magnified Area II; Toxic Growth + Concentrated Area + Long Fuse II.",
+            "Spirit: 170 required vs 180 available with campaign Spirit (100), amulet +50 and body +30; both gear slots are required."
           ],
           "lookFor": [
             {
@@ -1358,7 +1967,8 @@
                 "added physical damage to attacks",
                 "magnitude of poison",
                 "life"
-              ]
+              ],
+              "note": "Plaguefinger is a strong unique alternative."
             },
             {
               "slot": "jewels",
@@ -1374,32 +1984,96 @@
             "from": 80,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (body and amulet Spirit required)",
+                "status": "inferred",
+                "available": 180,
+                "required": 170,
+                "source": "Spirit required: Herald of Plague 30 + Plague Bearer 30 + Ghost Dance 30 + Wind Dancer 30 + Withering Presence 30 + Clarity II 20 = 170. Available: campaign Spirit 100 + amulet 50 + body armour 30 = 180; both gear slots are required. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Spectral Ward reads body-armour item evasion; Sustainable Practices converts evasion rating.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
           "level": 100,
-          "label": "Mana on kill, Quick Fingers and Mystic Stance",
-          "summary": "The level-100 target fixes the two things that actually stop the character: mana and clear speed. Efficient Killing and Siphon put mana back on every kill, Quick Fingers gives bow attacks a Surpassing chance of an extra projectile, and Mystic Stance finishes the recharge delay. Gear becomes a high physical damage bow with levels to attack skills, a Toxic Quiver and 20% quality on the poison gems.",
+          "label": "Quick Fingers, Master Fletching and level-100 damage",
+          "summary": "The level-100 target stacks poison damage: Honed Blade adds accuracy and 50% increased damage against rare and unique enemies, Killer Instinct adds attack damage at full or low life, Master Fletching boosts quiver bonuses, and Quick Fingers gives bow attacks a 24% Surpassing chance of an extra projectile. Finish 20% quality on the poison gems and buy mana gained per enemy killed on a ring before another damage roll.",
           "main": "Poisonburst Arrow",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Poisonburst Arrow",
+                "Escalating Poison",
                 "Deadly Poison II",
                 "Bursting Plague",
                 "Fork",
-                "Multishot II",
-                "Mobility"
+                "Multishot II"
               ]
             },
             {
               "slot": "Single target",
               "gems": [
                 "Gas Arrow",
-                "Concentrated Area",
+                "Deadly Poison II",
                 "Magnified Area II",
+                "Persistent Ground II",
+                "Encroaching Ground",
                 "Prolonged Duration II"
               ]
             },
@@ -1407,7 +2081,10 @@
               "slot": "Setup",
               "gems": [
                 "Toxic Growth",
-                "Long Fuse II"
+                "Concentrated Area",
+                "Deadly Poison II",
+                "Long Fuse II",
+                "Heft"
               ]
             },
             {
@@ -1420,8 +2097,18 @@
             {
               "slot": "Spirit",
               "gems": [
-                "Herald of Plague",
-                "Ghost Dance",
+                "Herald of Plague"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "gems": [
+                "Ghost Dance"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
                 "Wind Dancer",
                 "Clarity II"
               ]
@@ -1433,12 +2120,6 @@
               ]
             },
             {
-              "slot": "Curse",
-              "gems": [
-                "Despair"
-              ]
-            },
-            {
               "slot": "Utility",
               "gems": [
                 "Vine Arrow",
@@ -1446,11 +2127,13 @@
               ]
             }
           ],
-          "watch": "Efficient Killing and a mana-on-kill ring help sustain the six-link. Quick Fingers adds a chance at extra clear, not a guaranteed arrow. Compare Voltaxic Rift or Plaguefinger against a high-physical rare bow before buying.",
+          "watch": "Quick Fingers is a 24% Surpassing chance for an extra projectile, not a guaranteed extra arrow. Keep mana gained per enemy killed on one ring and use a mana flask on bosses; no passive mana-on-kill cluster is taken in this tree. Compare Plaguefinger gloves with a rare pair: they add 20-30% chance to poison and make all hit damage contribute to poison magnitude. A high physical rare bow with levels to attack skills remains the default, with Slivertongue or Doomfletch as optional alternatives. Spirit required is 170 vs 180 available from campaign Spirit (100), amulet +50 and body +30. Poisonburst Arrow and Gas Arrow use five supports: Perfect Jeweller's Orb (drops from level 65) supplies the fifth socket; without it drop Multishot II from Clear and Prolonged Duration II from Gas Arrow. Toxic Growth's four supports need only a Greater Jeweller's Orb (drops from level 45).",
           "goals": [
-            "Take Efficient Killing and Siphon, then Quick Fingers and Mystic Stance.",
-            "Buy mana gained per enemy killed on one ring before any other suffix.",
-            "Quality Poisonburst Arrow, Gas Arrow and Toxic Growth to 20%."
+            "Take Honed Blade, Killer Instinct, Master Fletching and Quick Fingers.",
+            "Keep mana gained per enemy killed on one ring; use a mana flask on bosses.",
+            "Assign Attribute nodes: 14 Dexterity, 19 Intelligence; amulet all-attributes covers Strength.",
+            "Links: Perfect Jeweller's Orb (65) for five-support Clear and Gas Arrow; fallback drop Multishot II and Prolonged Duration II. Greater Jeweller's Orb (45) for Toxic Growth. Minimum links: Poisonburst Arrow + Escalating Poison + Deadly Poison II; Gas Arrow + Deadly Poison II + Magnified Area II; Toxic Growth + Concentrated Area + Long Fuse II.",
+            "Quality Poisonburst Arrow, Toxic Growth and Herald of Plague to 20%, then compare Plaguefinger gloves."
           ],
           "lookFor": [
             {
@@ -1471,6 +2154,15 @@
               ]
             },
             {
+              "slot": "gloves",
+              "mods": [
+                "magnitude of poison",
+                "chance to poison",
+                "attack speed"
+              ],
+              "note": "Plaguefinger is a strong unique alternative."
+            },
+            {
               "slot": "jewels",
               "mods": [
                 "magnitude of poison",
@@ -1484,7 +2176,69 @@
             "from": 90,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 / Strength, Dexterity and Intelligence meet gear bases, active gems and support-color floors",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-15); all attribute values meet or exceed requirements."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (body and amulet Spirit required)",
+                "status": "inferred",
+                "available": 180,
+                "required": 170,
+                "source": "Spirit required: Herald of Plague 30 + Plague Bearer 30 + Ghost Dance 30 + Wind Dancer 30 + Withering Presence 30 + Clarity II 20 = 170. Available: campaign Spirit 100 + amulet 50 + body armour 30 = 180; both gear slots are required. Pinned gem Spirit costs and authored gear Spirit mods; not owner-verified in game."
+              },
+              {
+                "check": "socket-capacity",
+                "context": "active skill links / support sockets by character level",
+                "status": "validated",
+                "satisfied": true,
+                "source": "Pinned items.json Jeweller's Orb drop levels (Lesser 25, Greater 45, Perfect 65) versus authored support counts; fallback links documented per step (2026-12-15)."
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skill tags",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem descriptions and tags (PoB2 v0.26.0) plus owner-supplied offline profiles imported 2026-12-15; link compatibility is not separately playtested."
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers and gear base required levels",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned gem tiers and base drop/required levels; owner-supplied offline profiles imported 2026-12-15 (levels 26-96; exact 64/80; mode/variant unknown)."
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Quick Fingers is a chance for an extra projectile; mana sustain relies on the mana-on-kill ring or a flask.",
+                "status": "inferred",
+                "satisfied": true,
+                "source": "Pinned skill descriptions (PoB2 v0.26.0) and owner-supplied offline profiles imported 2026-12-15; not playtested."
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "satisfied": true,
+                "source": "builds:verify:poe2 legal checkpoint and ascendancy delta check (2026-12-15); allocations are additive."
+              }
+            ]
+          }
         }
       ]
     }
@@ -1495,52 +2249,59 @@
       "award": 1
     },
     {
-      "node": "sustainable-practices",
+      "node": "relentless-pursuit",
       "award": 2
     },
     {
-      "node": "relentless-pursuit",
+      "node": "running-assault",
       "award": 3
     },
     {
-      "node": "running-assault",
+      "node": "sustainable-practices",
       "award": 4
     }
   ],
   "guide": {
     "summary": {
-      "text": "Poisonburst Arrow supplies its own poison chance, so buy physical bow damage and poison magnitude rather than chance to poison. Overwhelming Toxicity doubles the poison limit but halves duration, making attack speed essential. Evasion, Ghost Dance and Spectral Ward protect you as you keep moving and reapply poison.",
+      "text": "Poisonburst Arrow fires a burst that applies Poison in an area. Stacking Toxins, Building Toxins and Escalating Poison raise the poison limit, while Overwhelming Toxicity doubles it and halves duration, so physical bow damage and attack speed matter. Herald of Plague spreads poison on kill; Toxic Growth, Gas Arrow and Plague Bearer finish bosses behind evasion, Ghost Dance and Spectral Ward.",
       "facts": [
-        "Poison chance is not on the 1.0 passive tree; Poisonburst Arrow, Gas Arrow and Toxic Growth carry their own chance to poison.",
-        "Base poison duration is four seconds. Overwhelming Toxicity doubles the poison limit and halves the duration to two seconds.",
-        "Herald of Plague spreads all poisons in 1.0; Plague Bearer stores 6% of poison damage and applies Necrotic."
+        "Poisonburst Arrow's burst applies Poison; poison duration is four seconds by default, and Poisonburst Arrow uses its 4-second skill duration. Overwhelming Toxicity halves it to two seconds.",
+        "A target can normally hold one poison. Overwhelming Toxicity doubles the limit; Stacking Toxins, Building Toxins and Escalating Poison each add one poison before that doubling.",
+        "Sustainable Practices converts 60% of evasion rating into elemental damage reduction; Herald of Plague spreads poison when a poisoned enemy dies, not on every hit.",
+        "Plague Bearer reserves 30 Spirit, stores 6% of poison damage at level 1 (8% at 20% quality) and releases it as a nova that applies Necrotic Poison.",
+        "The guide uses one weapon set (bow and quiver); the 24 campaign weapon-set passive points are unspent."
       ]
     },
     "leveling": {
-      "text": "Start with Poisonburst Arrow and a physical bow; Gas Arrow handles survivors and Despair lowers chaos resistance. Add Fork and Herald of Plague after Act 1 Spirit. Take projectile speed, attack speed and poison magnitude through Honed Instincts, Crippling Toxins, Lasting Toxins and Low Tolerance. Open on unpoisoned enemies to benefit from Low Tolerance. At 22 take Overwhelming Toxicity and keep attacking to refresh shortened poisons.",
+      "text": "Start with Poisonburst Arrow and a physical bow. Add tier-1 supports Escalating Poison and Swift Affliction I, then spend the Act 1 Spirit reward on Plague Bearer. Take Honed Instincts, Crippling Toxins, Clean Shot, Vile Wounds, Lasting Toxins and Stacking Toxins. At level 22 take Overwhelming Toxicity and keep firing to refresh shorter poisons; add Gas Arrow and Toxic Growth when their uncut gems drop.",
       "facts": [
-        "The campaign is poison from level 1; poison chance comes from the skill, not the tree.",
-        "Poison magnitude is set by the physical hit, so physical bows and quivers are the only upgrades that matter.",
-        "Herald of Plague takes the first 30 Spirit and spreads every poison you apply.",
-        "The first trial buys Overwhelming Toxicity, which halves the four-second poison to two seconds and doubles the stack limit."
+        "The burst of Poisonburst Arrow comes from the skill, not from passive tree passives; keep physical and chaos hit damage on bow, quiver, rings and gloves.",
+        "Plague Bearer uses the first 30 Spirit from Act 1; Herald of Plague is a tier-8 gem and joins later with the Act 3 Spirit reward.",
+        "Overwhelming Toxicity doubles the poison limit and halves duration; Stacking Toxins and Escalating Poison add stacks before the doubling.",
+        "Gas Arrow unlocks around uncut gem tier 7 and Toxic Growth around tier 5; Deadly Poison I and Bursting Plague are tier-2 supports.",
+        "A fresh skill gem has two support sockets; Lesser Jeweller's Orb adds a third from level 25, Greater Jeweller's Orb a fourth from level 45 and Perfect Jeweller's Orb a fifth from level 65."
       ]
     },
     "maps": {
-      "text": "Clear with Poisonburst Arrow, Herald of Plague and Bursting Plague. Use Gas Arrow and Toxic Growth for survivors, Plague Bearer for stored damage and Despair on rares. Finish recovery and evasion nodes before Energy Shield. Sustainable Practices lets 60% of evasion grant elemental reduction. Keep an evasion chest for Spectral Ward, Ghost Dance and Wind Dancer. Use mana-on-kill and Clarity II until Efficient Killing. Drop Plague Bearer if its reservation does not fit.",
+      "text": "Clear with Poisonburst Arrow, Herald of Plague, Bursting Plague and Fork. Add Building Toxins and Low Tolerance, then Gas Arrow's persistent ground cloud for Necrotic Poison, Toxic Growth with Long Fuse II and Heft, and Vine Arrow for slows. Keep Plague Bearer for stored poison and Withering Presence to Wither enemies in your Presence; Chaos Mastery supports only Plague Bearer. Reserve Spirit carefully: Herald of Plague, Plague Bearer, Ghost Dance and Wind Dancer each cost 30, and Clarity I adds 10 to Wind Dancer. All links use one weapon set; the 24 weapon-set passive points are unspent.",
       "facts": [
-        "Herald of Plague plus Bursting Plague is the clear engine; Plague Bearer is the single-target bank.",
-        "Spectral Ward converts body-armour evasion into energy shield, so never replace the evasion chest with a pure energy shield one.",
-        "Sustainable Practices turns 60% of evasion rating into elemental damage reduction, so evasion is both the avoidance layer and the elemental mitigation layer.",
-        "The third trial adds Skill Speed and Relentless Pursuit, the fourth adds Running Assault, and both exist to keep you attacking while moving.",
-        "Mana on kill is the first gear fix; a six-link Poisonburst Arrow outruns Clarity on its own."
+        "Herald of Plague spreads poison only when a poisoned enemy dies; Bursting Plague makes enemies poisoned by the linked skill gain Plague and explode on death.",
+        "Overwhelming Toxicity halves the four-second poison duration; Lasting Toxins and Escalating Toxins offset it, while Building Toxins trades 20% duration for a poison stack.",
+        "Gas Arrow's cloud inflicts Necrotic Poison on enemies inside; this build has no Detonator skill, so the cloud is used for poison damage rather than its explosion.",
+        "Spectral Ward grants 1 maximum Energy Shield per 12 item evasion on body armour, and Sustainable Practices turns 60% of evasion rating into elemental damage reduction.",
+        "Spirit costs are 30 each for Herald of Plague, Plague Bearer, Ghost Dance, Wind Dancer and Withering Presence, plus 10 for Clarity I or 20 for Clarity II.",
+        "Campaign Spirit rewards are Act 1 King in the Mists +30, Act 3 Ignagduk +30 and Act 5 Kriar Village +40; level 64 requires Kriar Village, and levels 80+ require amulet and body-armour Spirit as well.",
+        "The build uses one weapon set (bow and quiver); the 24 campaign weapon-set passive points are unspent."
       ]
     },
     "bossing": {
-      "text": "Apply Despair, place Gas Arrow beneath the boss and fire Poisonburst Arrow while Toxic Growth pustules store poison. Keep attacking to refresh the two-second poison duration. Use Plague Bearer after storing damage; verify its cap and detonation in game. Herald of Plague does not help against a lone target. Deadly Poison, Bursting Plague and Fork are the fallback links.",
+      "text": "Open with Poisonburst Arrow on fresh targets so Low Tolerance boosts the first poison, place Gas Arrow's cloud under the boss for Necrotic Poison, and stack poisons with Poisonburst Arrow while Toxic Growth pustules grow and detonate. Poison the pustules with Poisonburst Arrow to speed their detonation. Use Plague Bearer's stored poison nova and Withering Presence's periodic Wither aura on bosses; Herald of Plague does nothing against a lone boss until adds die. Keep attacking to refresh short poisons and check Spirit before adding reservations.",
       "facts": [
-        "Boss order: Despair, Gas Arrow cloud, Poisonburst Arrow, Toxic Growth, Plague Bearer burst.",
-        "Poison is a two-second effect under Overwhelming Toxicity, so re-application is the damage.",
-        "Check Plague Bearer’s Spirit cost, storage cap and detonation; keep Herald of Plague if it does not fit."
+        "Low Tolerance only increases poison magnitude on targets that are not poisoned yet, so the first Poisonburst Arrow or Gas Arrow poison is the strongest application.",
+        "Toxic Growth pustules detonate faster and more violently when poisoned; Long Fuse II raises detonation time and damage, and Heft raises physical hit damage.",
+        "Poisonburst Arrow's poison lasts two seconds under Overwhelming Toxicity before duration passives.",
+        "Plague Bearer stores 6% of poison damage at level 1 (8% at 20% quality) for 30 Spirit and unleashes it as a nova that applies Necrotic Poison.",
+        "Gas Arrow's cloud is used for Necrotic Poison; there is no Detonator skill in the build to trigger its fiery blast."
       ]
     }
   },
@@ -1571,9 +2332,22 @@
         "Ascendancy is Overwhelming Toxicity, Sustainable Practices, Relentless Pursuit and Running Assault, each a two-point award with its notable on a connected path from the Pathfinder start.",
         "Added Plague Bearer as a 1.0 skill with a fallback, and recorded the 1.0 rules used here: four-second poison, doubled poison limit with half duration, and Herald of Plague spreading every poison."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Reworked the passive tree around poison stacks: Stacking Toxins, Building Toxins, Low Tolerance, Leeching Toxins, Escalating Toxins, Wasting, Intense Dose, Kite Runner and Enhanced Reflexes are now core, with Spectral Ward moved to the level-90 step.",
+        "Corrected 1.0 mechanics: poison limit starts at one and Overwhelming Toxicity doubles it while halving duration; Poisonburst Arrow applies Poison with its 4-second skill duration; Herald of Plague spreads only on kill; Sustainable Practices is 60% evasion-to-elemental reduction; Plague Bearer stores 6% base (8% at 20% quality) for 30 Spirit and applies Necrotic Poison.",
+        "Fixed gem acquisition tiers and progression: early steps use tier-1/2 supports and Plague Bearer, while Herald of Plague, Deadly Poison II, Magnified Area II, Long Fuse II and Heft arrive later; removed Despair from the core links and added per-step Jeweller's Orb socket fallbacks.",
+        "Adjusted ascendancy order to Poison Effect plus Overwhelming Toxicity, Skill Speed plus Relentless Pursuit, second Skill Speed plus Running Assault, then Evasion plus Sustainable Practices.",
+        "Fixed gear base drop/required levels, capped amulet Spirit at +50 with body-armour Spirit for late reservations, replaced illegal ring mana-on-kill and belt charm-slot mods, added legal attribute suffixes, reassigned Attribute tree nodes, and verified attributes against PoB2 requirements.",
+        "Updated cover artwork and added the inferred/not-playtested disclosure plus per-step structured gameplay facts.",
+        "Fixed late body-armour rare affix caps: removed the flat Evasion prefix and raised increased Evasion within the pinned top tier (105/108/110%), kept +30 Spirit and life; replaced the hidden Veridical Chain amulet base with Stellar Amulet; refined inferred-step notice and Withering Presence/Enhanced Reflexes/Beastial Skin copy."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-launch": [
       {
@@ -1594,7 +2368,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Lace Hood",
+        "base": "Shabby Hood",
         "rarity": "NORMAL",
         "ilvl": 1,
         "budget": "authored",
@@ -1628,7 +2402,7 @@
     "campaign-bow": [
       {
         "slot": "Weapon 1",
-        "base": "Recurve Bow",
+        "base": "Shortbow",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1650,7 +2424,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Lace Hood",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1661,7 +2435,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Waxed Jacket",
+        "base": "Quilted Vest",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1683,7 +2457,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Laced Boots",
+        "base": "Rawhide Boots",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1716,7 +2490,7 @@
       },
       {
         "slot": "Belt",
-        "base": "Long Belt",
+        "base": "Linen Belt",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
@@ -1729,7 +2503,7 @@
     "campaign-poison": [
       {
         "slot": "Weapon 1",
-        "base": "Recurve Bow",
+        "base": "Warden Bow",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
@@ -1753,7 +2527,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Felt Cap",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
@@ -1765,7 +2539,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Hunting Coat",
+        "base": "Waxed Jacket",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
@@ -1828,19 +2602,19 @@
         "budget": "authored",
         "mods": [
           "+1 to Level of all Projectile Skills",
-          "+15 to Dexterity"
+          "+12 to Dexterity"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Long Belt",
+        "base": "Wide Belt",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "+35 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+35 to maximum Life"
+        ],
+        "note": "Base implicit supplies 1-3 Charm Slots."
       }
     ],
     "campaign-trial": [
@@ -1858,7 +2632,7 @@
       },
       {
         "slot": "Weapon 2",
-        "base": "Two-Point Quiver",
+        "base": "Broadhead Quiver",
         "rarity": "RARE",
         "ilvl": 28,
         "budget": "authored",
@@ -1870,7 +2644,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Hunter Hood",
+        "base": "Lace Hood",
         "rarity": "RARE",
         "ilvl": 28,
         "budget": "authored",
@@ -1882,7 +2656,7 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Hunting Coat",
+        "base": "Shrouded Vest",
         "rarity": "RARE",
         "ilvl": 28,
         "budget": "authored",
@@ -1946,27 +2720,27 @@
         "budget": "authored",
         "mods": [
           "+1 to Level of all Projectile Skills",
-          "+25 to Spirit",
+          "+13 to Dexterity",
           "+10 to Intelligence"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Heavy Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
         "ilvl": 28,
         "budget": "authored",
         "mods": [
           "+50 to maximum Life",
-          "Has 2 Charm Slots",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Base implicit supplies 1-3 Charm Slots."
       }
     ],
     "maps-entry": [
       {
         "slot": "Weapon 1",
-        "base": "Warmonger Bow",
+        "base": "Artillery Bow",
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
@@ -1992,7 +2766,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Deerstalker Hood",
+        "base": "Leatherbound Hood",
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
@@ -2067,7 +2841,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 58,
         "budget": "authored",
@@ -2085,7 +2859,7 @@
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "Has 3 Charm Slots",
+          "Has +1 Charm Slot",
           "+30% to Fire Resistance"
         ]
       }
@@ -2093,7 +2867,7 @@
     "maps-hybrid": [
       {
         "slot": "Weapon 1",
-        "base": "Warmonger Bow",
+        "base": "Zealot Bow",
         "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
@@ -2127,12 +2901,13 @@
           "+70 to maximum Energy Shield",
           "30% increased Energy Shield",
           "+60 to maximum Life",
-          "+30% to Fire Resistance"
+          "+30% to Fire Resistance",
+          "+25 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Slipstrike Vest",
+        "base": "Strider Vest",
         "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
@@ -2158,7 +2933,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Wanderer Shoes",
+        "base": "Wayfarer Shoes",
         "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
@@ -2195,7 +2970,7 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
@@ -2213,8 +2988,9 @@
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
-          "Has 3 Charm Slots",
-          "+35% to Cold Resistance"
+          "Has +1 Charm Slot",
+          "+35% to Cold Resistance",
+          "+25 to Strength"
         ]
       }
     ],
@@ -2265,10 +3041,10 @@
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "240 to Evasion Rating",
-          "80% increased Evasion Rating",
+          "105% increased Evasion Rating",
           "+105 to maximum Life",
-          "+35% to Lightning Resistance"
+          "+35% to Lightning Resistance",
+          "+30 to Spirit"
         ]
       },
       {
@@ -2323,14 +3099,15 @@
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+2 to Level of all Projectile Skills",
-          "+55 to Spirit",
-          "+30 to Intelligence"
+          "+50 to Spirit",
+          "+30 to Intelligence",
+          "+24 to all Attributes"
         ]
       },
       {
@@ -2341,7 +3118,7 @@
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "Has 3 Charm Slots",
+          "Has +2 Charm Slots",
           "+38% to Cold Resistance"
         ]
       }
@@ -2375,7 +3152,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Cryptic Crown",
+        "base": "Grinning Mask",
         "rarity": "RARE",
         "ilvl": 92,
         "budget": "authored",
@@ -2393,10 +3170,10 @@
         "ilvl": 92,
         "budget": "authored",
         "mods": [
-          "270 to Evasion Rating",
-          "90% increased Evasion Rating",
+          "108% increased Evasion Rating",
           "+115 to maximum Life",
-          "+38% to Lightning Resistance"
+          "+38% to Lightning Resistance",
+          "+30 to Spirit"
         ]
       },
       {
@@ -2446,19 +3223,20 @@
         "mods": [
           "+7% to all Elemental Resistances",
           "+65 to maximum Life",
-          "+35 to Dexterity"
+          "+33 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 92,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Projectile Skills",
-          "+60 to Spirit",
-          "+35 to Intelligence"
+          "+50 to Spirit",
+          "+33 to Intelligence",
+          "+24 to all Attributes"
         ]
       },
       {
@@ -2469,7 +3247,7 @@
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "Has 3 Charm Slots",
+          "Has +2 Charm Slots",
           "+40% to Cold Resistance"
         ]
       }
@@ -2504,7 +3282,7 @@
       },
       {
         "slot": "Helmet",
-        "base": "Cryptic Crown",
+        "base": "Grinning Mask",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
@@ -2522,10 +3300,10 @@
         "ilvl": 100,
         "budget": "authored",
         "mods": [
-          "300 to Evasion Rating",
-          "100% increased Evasion Rating",
+          "110% increased Evasion Rating",
           "+125 to maximum Life",
-          "+40% to Lightning Resistance"
+          "+40% to Lightning Resistance",
+          "+30 to Spirit"
         ]
       },
       {
@@ -2564,7 +3342,7 @@
           "+7% to all Elemental Resistances",
           "Adds 14 to 28 Physical Damage to Attacks",
           "+35% to Chaos Resistance",
-          "Recover 2% of maximum Mana on Kill"
+          "Gain 25 Mana per enemy killed"
         ]
       },
       {
@@ -2576,19 +3354,20 @@
         "mods": [
           "+7% to all Elemental Resistances",
           "+70 to maximum Life",
-          "+40 to Dexterity"
+          "+33 to Dexterity"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
         "rarity": "RARE",
         "ilvl": 100,
         "budget": "authored",
         "mods": [
           "+3 to Level of all Projectile Skills",
-          "+65 to Spirit",
-          "+40 to Intelligence"
+          "+50 to Spirit",
+          "+33 to Intelligence",
+          "+24 to all Attributes"
         ]
       },
       {
@@ -2599,46 +3378,35 @@
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
-          "Has 3 Charm Slots",
+          "Has +2 Charm Slots",
           "+42% to Cold Resistance"
         ]
       }
     ]
   },
   "charms": {
-    "campaign-launch": [
-      {
-        "slot": "Charm 1",
-        "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 1,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
-      }
-    ],
+    "campaign-launch": [],
     "campaign-bow": [
       {
         "slot": "Charm 1",
-        "base": "Dousing Charm",
+        "base": "Ruby Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when you take Fire damage from a Hit"
         ]
       }
     ],
     "campaign-poison": [
       {
         "slot": "Charm 1",
-        "base": "Dousing Charm",
+        "base": "Ruby Charm",
         "rarity": "MAGIC",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when you take Fire damage from a Hit"
         ]
       },
       {
@@ -2655,12 +3423,12 @@
     "campaign-trial": [
       {
         "slot": "Charm 1",
-        "base": "Dousing Charm",
+        "base": "Ruby Charm",
         "rarity": "MAGIC",
         "ilvl": 28,
         "budget": "authored",
         "mods": [
-          "Used when you become Ignited"
+          "Used when you take Fire damage from a Hit"
         ]
       },
       {
