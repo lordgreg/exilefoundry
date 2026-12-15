@@ -5,6 +5,12 @@ import Tooltip from './Tooltip.tsx';
 import ItemArtwork from './assets/ItemArtwork.tsx';
 import { flaskArtFallbackKey, normalizedItemBase } from './assets/item-art-fallback.ts';
 import {
+  ARMOUR_ATTRIBUTE_INFO,
+  armourBaseProfile,
+  type ArmourAttribute,
+  type ArmourBaseProfile,
+} from '../core/data/armour-base.ts';
+import {
   CHARM_COUNT,
   FLASK_COUNT,
   INVENTORY_COLUMNS,
@@ -47,6 +53,31 @@ const RARITY_GLOW: Record<string, string> = {
   UNIQUE: 'from-[#2c1a10]/60',
 };
 
+/** PoE attribute colours: Strength red, Dexterity green, Intelligence blue. */
+const ATTRIBUTE_COLOURS: Record<ArmourAttribute, { chip: string; bar: string }> = {
+  str: { chip: 'border-[#9f463a] bg-[#3a1b17]/85 text-[#f0b7ae]', bar: 'bg-[#c15545]' },
+  dex: { chip: 'border-[#4f8a58] bg-[#18301d]/85 text-[#b8e0be]', bar: 'bg-[#5ea268]' },
+  int: { chip: 'border-[#4f6fae] bg-[#18233d]/85 text-[#b8c9ef]', bar: 'bg-[#6286c9]' },
+};
+
+function ArmourProfileChips({ profile, compact = false }: { profile: ArmourBaseProfile; compact?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      {profile.attributes.map((attribute) => (
+        <span
+          key={attribute}
+          data-armour-attribute={attribute}
+          className={`rounded-sm border px-1 font-semibold uppercase leading-tight tracking-wide ${
+            compact ? 'text-[clamp(5px,1.25cqw,7px)]' : 'text-[8px]'
+          } ${ATTRIBUTE_COLOURS[attribute].chip}`}
+        >
+          {ARMOUR_ATTRIBUTE_INFO[attribute].short}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /**
  * The smallest item shape the sheet renders. `GearItem` satisfies it, and the
  * measured PoE 2 decoder supplies `itemLevel` without a PoE 1 budget band.
@@ -82,13 +113,16 @@ export function ItemTooltipContent({
   slotLabel,
   uniqueName,
   annotation,
+  game = 'poe1',
 }: {
   item: InventoryDisplayItem;
   slotLabel: string;
   uniqueName?: string;
   annotation?: string;
+  game?: InventoryGame;
 }) {
   const colour = RARITY_COLOUR[item.rarity ?? 'RARE'] ?? RARITY_COLOUR.RARE!;
+  const armour = armourBaseProfile(game, item.slot, item.base);
   const details = [
     slotLabel,
     item.ilvl === undefined ? '' : `item level ${item.ilvl}`,
@@ -106,6 +140,22 @@ export function ItemTooltipContent({
         {RARITY_LABEL[item.rarity ?? 'RARE'] ?? item.rarity ?? 'Rare'} item
       </span>
       <span className="block text-zinc-400">{details.join(' · ')}</span>
+      {armour && (
+        <span data-armour-profile={armour.shortLabel} className="mt-1.5 block">
+          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <ArmourProfileChips profile={armour} />
+            <span className="text-zinc-300">{armour.title}</span>
+            {armour.attributes.length === 1 && (
+              <span className="text-zinc-400">· {armour.detail}</span>
+            )}
+          </span>
+          {armour.attributes.length > 1 && (
+            <span className="mt-0.5 block text-[10px] leading-snug text-zinc-400">
+              {armour.detail}
+            </span>
+          )}
+        </span>
+      )}
       {item.implicits && item.implicits.length > 0 && (
         <span className="mt-2 block border-t border-ink-700 pt-1.5">
           <span className="block text-[9px] uppercase tracking-[0.14em] text-[#8f7ad6]">
@@ -220,12 +270,13 @@ export function InventorySlotCell({
   const border = RARITY_BORDER[rarity] ?? RARITY_BORDER.RARE!;
   const glow = RARITY_GLOW[rarity] ?? RARITY_GLOW.RARE!;
   const compact = entry.compact ?? (entry.slot === 'Amulet' || entry.slot.startsWith('Ring'));
+  const armour = item ? armourBaseProfile(game, item.slot, item.base) : undefined;
   const cell = (
     <div
       style={entry.area ? { gridArea: entry.area } : undefined}
       data-inventory-slot={entry.slot}
       tabIndex={item ? 0 : undefined}
-      aria-label={`${entry.label}: ${item ? uniqueName ?? item.base : emptyText}`}
+      aria-label={`${entry.label}: ${item ? uniqueName ?? item.base : emptyText}${armour ? `, ${armour.title}` : ''}`}
       className={
         'group relative flex h-full min-h-0 min-w-0 flex-col justify-between rounded-[3px] border bg-[#090c12]/80 p-[clamp(2px,0.65cqw,5px)] shadow-[inset_0_0_22px_rgba(0,0,0,0.75)] outline-none [&_svg]:max-h-full [&_svg]:max-w-full ' +
         (item ? border + ' focus-visible:ring-2 focus-visible:ring-gold-400/70' : 'border-[#3a3529]')
@@ -243,9 +294,24 @@ export function InventorySlotCell({
           {!compact && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-1/3 bg-gradient-to-t from-[#090c12] to-transparent" />}
         </>
       )}
-      <span className="relative z-10 truncate text-[clamp(7px,1.65cqw,10px)] uppercase leading-tight tracking-wide text-[#b3a68a]">
+      {item && armour && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[3px] overflow-hidden rounded-t-[2px]"
+        >
+          {armour.attributes.map((attribute) => (
+            <span key={attribute} className={`flex-1 ${ATTRIBUTE_COLOURS[attribute].bar}`} />
+          ))}
+        </span>
+      )}
+      <span className={`relative z-10 truncate text-[clamp(7px,1.65cqw,10px)] uppercase leading-tight tracking-wide text-[#b3a68a] ${item && armour ? 'sm:pr-8' : ''}`}>
         {entry.label}
       </span>
+      {item && armour && (
+        <span className="pointer-events-none absolute right-[clamp(2px,0.65cqw,5px)] top-[clamp(2px,0.65cqw,5px)] z-20 hidden sm:block">
+          <ArmourProfileChips profile={armour} compact />
+        </span>
+      )}
       {item ? (
         <>
           <span className={compact ? 'sr-only' : `relative z-10 block truncate text-[clamp(8px,2cqw,12px)] leading-tight ${colour}`}>
@@ -274,7 +340,7 @@ export function InventorySlotCell({
       asChild
       preferredSide={entry.area && TOOLTIP_BELOW.has(entry.area) ? 'below' : 'above'}
       className="w-72 p-2.5"
-      content={<ItemTooltipContent item={item} slotLabel={entry.label} uniqueName={uniqueName} annotation={annotation} />}
+      content={<ItemTooltipContent item={item} slotLabel={entry.label} uniqueName={uniqueName} annotation={annotation} game={game} />}
     >
       {cell}
     </Tooltip>
@@ -496,6 +562,7 @@ export default function InventoryPanel({
                       item={jewel}
                       slotLabel={jewel.slot}
                       uniqueName={jewelUnique}
+                      game={game}
                     />
                   }
                 >
