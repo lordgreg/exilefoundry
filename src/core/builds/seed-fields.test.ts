@@ -23,6 +23,7 @@ describe('seed-derived fields', () => {
       );
       for (const key of [
         'ratings',
+        'funRatings',
         'filter',
         'season',
         'changelog',
