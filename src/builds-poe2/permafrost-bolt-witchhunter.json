@@ -9,48 +9,48 @@
   "ascendancyId": "witchhunter",
   "family": "hybrid",
   "mainSkill": "Permafrost Bolts",
-  "summary": "Freeze enemies with Permafrost Bolts and shatter them with Fragmentation Rounds. Witchhunter adds culling, first-hit damage and Sorcery Ward to the crossbow rotation.",
+  "summary": "Freeze packs with Permafrost Bolts, then fire Fragmentation Rounds to consume the freeze and clear with Herald of Ice. Oil Grenade exposes tough rares while Witchhunter's Sorcery Ward absorbs hits.",
   "pros": [
     {
-      "text": "Same freeze combo through campaign",
+      "text": "Freezes and shatters packs with one crossbow",
       "weight": 3
     },
     {
-      "text": "Piercing shatters clear packs",
+      "text": "Shard Scavenger reloads after Fragmentation Rounds",
       "weight": 3
     },
     {
-      "text": "No required unique for maps",
+      "text": "No required uniques for maps",
       "weight": 3
     },
     {
-      "text": "Hybrid defensive gear",
-      "weight": 2
+      "text": "Sorcery Ward absorbs elemental, physical and chaos hits",
+      "weight": 3
     },
     {
-      "text": "Weapon swaps reload the crossbow",
+      "text": "Oil Grenade lowers all elemental resistances",
       "weight": 2
     }
   ],
   "cons": [
     {
-      "text": "Sorcery Ward has a 5,000 cap",
+      "text": "Fragmentation Rounds needs a frozen target",
       "weight": 3
     },
     {
-      "text": "Needs freeze before shattering",
+      "text": "Obsessive Rituals halves Armour and Evasion Rating",
       "weight": 3
     },
     {
-      "text": "Grenades consume cooldowns",
+      "text": "Eternal Rage reserves 100 Spirit",
+      "weight": 3
+    },
+    {
+      "text": "Frequent reloads before Shard Scavenger unlocks",
       "weight": 2
     },
     {
-      "text": "Reload timing requires practice",
-      "weight": 2
-    },
-    {
-      "text": "Check Permafrost Bolts requirements in game",
+      "text": "Crossbow positioning and accuracy need practice",
       "weight": 2
     }
   ],
@@ -63,543 +63,589 @@
   },
   "tree": {
     "targets": [
-      "increased freeze buildup",
-      "increased damage with hits against frozen enemies",
       "increased projectile damage",
       "increased damage with crossbows",
-      "increased grenade damage",
-      "increased armour and evasion rating",
+      "increased elemental damage with attacks",
       "increased attack speed",
-      "increased area of effect for attacks"
+      "increased crossbow reload speed",
+      "increased damage with two handed weapons",
+      "elemental penetration",
+      "increased freeze buildup",
+      "increased evasion rating",
+      "increased armour and evasion rating"
     ],
     "checkpoints": {
       "campaign-bolts": [],
       "campaign-freeze": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605
       ],
       "campaign-shatter": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602
       ],
       "campaign-ward": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795
+        48635,
+        21755,
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561
       ],
       "campaign-grenade": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717
       ],
       "campaign-second-trial": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037,
-        14572,
-        41646,
-        48670,
-        13241,
-        51921,
-        36629,
-        16725,
-        27373,
-        22928,
-        38323,
-        6015,
-        35426,
-        8406,
-        5692,
-        35708,
-        2863
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717,
+        19998,
+        44430,
+        7062,
+        39298,
+        38814,
+        17118,
+        62510,
+        8697,
+        30905,
+        64140,
+        3985,
+        16680,
+        48137,
+        33887,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        34201,
+        24922,
+        17077,
+        51463,
+        4364,
+        23736,
+        18923
       ],
       "maps-entry": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037,
-        14572,
-        41646,
-        48670,
-        13241,
-        51921,
-        36629,
-        16725,
-        27373,
-        22928,
-        38323,
-        6015,
-        35426,
-        8406,
-        5692,
-        35708,
-        2863,
-        48631,
-        22616,
-        14654,
-        58295,
-        1170,
-        53785,
-        23307,
-        59945,
-        4527,
-        25591,
-        25315,
-        19820,
-        5686
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717,
+        19998,
+        44430,
+        7062,
+        39298,
+        38814,
+        17118,
+        62510,
+        8697,
+        30905,
+        64140,
+        3985,
+        16680,
+        48137,
+        33887,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        34201,
+        24922,
+        17077,
+        51463,
+        4364,
+        23736,
+        18923,
+        61976,
+        7526,
+        43044
       ],
       "maps-shatter": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037,
-        14572,
-        41646,
-        48670,
-        13241,
-        51921,
-        36629,
-        16725,
-        27373,
-        22928,
-        38323,
-        6015,
-        35426,
-        8406,
-        5692,
-        35708,
-        2863,
-        48631,
-        22616,
-        14654,
-        58295,
-        1170,
-        53785,
-        23307,
-        59945,
-        4527,
-        25591,
-        25315,
-        19820,
-        5686,
-        10100,
-        47263,
-        51052,
-        22558,
-        55933,
-        32194,
-        49357,
-        38856,
-        50423,
-        46358,
-        59376,
-        34058,
-        4456,
-        57710,
-        39037,
-        11672,
-        47177,
-        8569,
-        31950,
-        21080,
-        14890,
-        27095,
-        48658
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717,
+        19998,
+        44430,
+        7062,
+        39298,
+        38814,
+        17118,
+        62510,
+        8697,
+        30905,
+        64140,
+        3985,
+        16680,
+        48137,
+        33887,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        34201,
+        24922,
+        17077,
+        51463,
+        4364,
+        23736,
+        18923,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        42794,
+        11825,
+        54984,
+        36576,
+        25055,
+        41580,
+        16484,
+        42250,
+        26786,
+        30820,
+        25170,
+        19442,
+        27853,
+        52576,
+        64550,
+        22532,
+        47374,
+        18049,
+        5802,
+        27500,
+        35901,
+        41096,
+        25700,
+        32155,
+        12611
       ],
       "endgame-ward": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037,
-        14572,
-        41646,
-        48670,
-        13241,
-        51921,
-        36629,
-        16725,
-        27373,
-        22928,
-        38323,
-        6015,
-        35426,
-        8406,
-        5692,
-        35708,
-        2863,
-        48631,
-        22616,
-        14654,
-        58295,
-        1170,
-        53785,
-        23307,
-        59945,
-        4527,
-        25591,
-        25315,
-        19820,
-        5686,
-        10100,
-        47263,
-        51052,
-        22558,
-        55933,
-        32194,
-        49357,
-        38856,
-        50423,
-        46358,
-        59376,
-        34058,
-        4456,
-        57710,
-        39037,
-        11672,
-        47177,
-        8569,
-        31950,
-        21080,
-        14890,
-        27095,
-        48658,
-        1869,
-        55507,
-        38338,
-        5257,
-        32427,
-        62844,
-        18086
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717,
+        19998,
+        44430,
+        7062,
+        39298,
+        38814,
+        17118,
+        62510,
+        8697,
+        30905,
+        64140,
+        3985,
+        16680,
+        48137,
+        33887,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        34201,
+        24922,
+        17077,
+        51463,
+        4364,
+        23736,
+        18923,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        42794,
+        11825,
+        54984,
+        36576,
+        25055,
+        41580,
+        16484,
+        42250,
+        26786,
+        30820,
+        25170,
+        19442,
+        27853,
+        52576,
+        64550,
+        22532,
+        47374,
+        18049,
+        5802,
+        27500,
+        35901,
+        41096,
+        25700,
+        32155,
+        12611,
+        63888,
+        26068,
+        37389,
+        28061,
+        35878,
+        50884,
+        34015,
+        24287,
+        5305,
+        3431,
+        43082
       ],
       "endgame-minmax": [
         59915,
-        2455,
-        48588,
+        97,
+        14254,
         13081,
         44605,
+        8092,
+        59028,
+        41210,
         38779,
         44836,
         47150,
         56910,
-        28510,
-        10247,
-        28370,
+        43578,
+        49657,
         63526,
         60191,
         14602,
-        49657,
-        54417,
-        59881,
-        28556,
-        16489,
-        10909,
-        33053,
-        4844,
-        58013,
-        50795,
-        7628,
-        36170,
-        53853,
         48635,
         21755,
-        52274,
-        3109,
-        29514,
-        17726,
-        11826,
-        57039,
-        11037,
-        14572,
-        41646,
-        48670,
-        13241,
-        51921,
-        36629,
-        16725,
-        27373,
-        22928,
-        38323,
-        6015,
-        35426,
-        8406,
-        5692,
-        35708,
-        2863,
-        48631,
-        22616,
-        14654,
-        58295,
-        1170,
-        53785,
-        23307,
-        59945,
-        4527,
-        25591,
-        25315,
-        19820,
-        5686,
-        10100,
-        47263,
-        51052,
-        22558,
-        55933,
-        32194,
-        49357,
-        38856,
-        50423,
-        46358,
-        59376,
-        34058,
-        4456,
-        57710,
-        39037,
-        11672,
-        47177,
-        8569,
-        31950,
-        21080,
-        14890,
-        27095,
-        48658,
-        1869,
-        55507,
-        38338,
-        5257,
-        32427,
-        62844,
-        18086,
-        58329,
-        61196,
-        56045,
-        11604,
-        17088,
-        16387,
-        24958,
-        41877,
-        33463,
-        49996,
-        32183,
-        4806,
-        336,
-        51741,
-        57821,
-        31765,
-        59538,
-        47976,
-        14446,
-        50121,
-        22713,
-        19722,
-        4959,
-        24299,
-        58714,
-        29370,
-        64543
+        62051,
+        17340,
+        28370,
+        14997,
+        47856,
+        32561,
+        51825,
+        9164,
+        25513,
+        47363,
+        40341,
+        56978,
+        21274,
+        3995,
+        12311,
+        64119,
+        56608,
+        54282,
+        52125,
+        2847,
+        55802,
+        3717,
+        19998,
+        44430,
+        7062,
+        39298,
+        38814,
+        17118,
+        62510,
+        8697,
+        30905,
+        64140,
+        3985,
+        16680,
+        48137,
+        33887,
+        58814,
+        244,
+        63731,
+        37767,
+        9020,
+        34201,
+        24922,
+        17077,
+        51463,
+        4364,
+        23736,
+        18923,
+        61976,
+        7526,
+        43044,
+        21495,
+        31433,
+        42794,
+        11825,
+        54984,
+        36576,
+        25055,
+        41580,
+        16484,
+        42250,
+        26786,
+        30820,
+        25170,
+        19442,
+        27853,
+        52576,
+        64550,
+        22532,
+        47374,
+        18049,
+        5802,
+        27500,
+        35901,
+        41096,
+        25700,
+        32155,
+        12611,
+        63888,
+        26068,
+        37389,
+        28061,
+        35878,
+        50884,
+        34015,
+        24287,
+        5305,
+        3431,
+        43082,
+        54127,
+        30082,
+        53683,
+        62464,
+        17854,
+        56818,
+        43423,
+        48116,
+        2582,
+        27705,
+        20787,
+        5390,
+        16142,
+        65176,
+        14045
       ]
     },
     "ascendancyAllocations": {
@@ -610,27 +656,248 @@
       "campaign-second-trial": [
         43131,
         61973,
-        40719,
-        17646
+        20830,
+        37078
       ],
       "maps-shatter": [
         43131,
         61973,
-        40719,
-        17646,
+        20830,
+        37078,
         61897,
         38601
       ],
       "endgame-ward": [
         43131,
         61973,
-        40719,
-        17646,
+        20830,
+        37078,
         61897,
         38601,
         34501,
         6935
       ]
+    },
+    "attributeOverrides": {
+      "campaign-shatter": {
+        "strength": [
+          49657
+        ],
+        "dexterity": [
+          63526
+        ],
+        "intelligence": []
+      },
+      "campaign-ward": {
+        "strength": [
+          48635,
+          49657
+        ],
+        "dexterity": [
+          21755,
+          63526
+        ],
+        "intelligence": [
+          28370
+        ]
+      },
+      "campaign-grenade": {
+        "strength": [
+          21274,
+          48635,
+          49657,
+          56608,
+          56978
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          28370,
+          55802
+        ]
+      },
+      "campaign-second-trial": {
+        "strength": [
+          17118,
+          21274,
+          38814,
+          39298,
+          48635,
+          49657,
+          56608,
+          56978,
+          58814
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          34201,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          18923,
+          24922,
+          28370,
+          55802
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          7526,
+          17118,
+          21274,
+          38814,
+          39298,
+          48635,
+          49657,
+          56608,
+          56978,
+          58814,
+          61976
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          34201,
+          43044,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          18923,
+          24922,
+          28370,
+          55802
+        ]
+      },
+      "maps-shatter": {
+        "strength": [
+          7526,
+          11825,
+          16484,
+          17118,
+          21274,
+          38814,
+          39298,
+          42250,
+          48635,
+          49657,
+          54984,
+          56608,
+          56978,
+          58814,
+          61976
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          26786,
+          27500,
+          34201,
+          43044,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          18923,
+          24922,
+          28370,
+          35901,
+          55802
+        ]
+      },
+      "endgame-ward": {
+        "strength": [
+          7526,
+          11825,
+          16484,
+          17118,
+          21274,
+          34015,
+          38814,
+          39298,
+          42250,
+          48635,
+          49657,
+          54984,
+          56608,
+          56978,
+          58814,
+          61976,
+          63888
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          24287,
+          26786,
+          27500,
+          34201,
+          43044,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          18923,
+          24922,
+          28370,
+          35901,
+          55802
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          7526,
+          11825,
+          16484,
+          17118,
+          21274,
+          34015,
+          38814,
+          39298,
+          42250,
+          48635,
+          49657,
+          54984,
+          56608,
+          56978,
+          58814,
+          61976,
+          63888
+        ],
+        "dexterity": [
+          2847,
+          21755,
+          24287,
+          26786,
+          27500,
+          27705,
+          34201,
+          43044,
+          52125,
+          54282,
+          63526
+        ],
+        "intelligence": [
+          2582,
+          18923,
+          24922,
+          28370,
+          35901,
+          48116,
+          55802
+        ]
+      }
     }
   },
   "steps": {
@@ -640,9 +907,9 @@
           "id": "campaign-bolts",
           "level": 1,
           "band": "leveling",
-          "label": "Crossbow, Permafrost Bolts and a detonator",
+          "label": "Crossbow, Permafrost Bolts and Fragmentation Rounds",
           "main": "Permafrost Bolts",
-          "summary": "A Mercenary starts with a crossbow, so the opener is already the finished rotation: Permafrost Bolts freezes the pack, Fragmentation Rounds pierces the frozen bodies and Explosive Grenade covers the first rare. Put the bolts on weapon set 1 and the rounds on weapon set 2 so a set swap reloads for you, which 1.0 allows in the background.",
+          "summary": "A Mercenary starts with a crossbow, so the opener is already the finished rotation: Permafrost Bolts freezes a pack and Fragmentation Rounds explodes frozen targets. Fragmentation Rounds already pierces and never freezes; keep both skills on weapon set I and add cold supports as uncut support gems drop.",
           "gems": [
             {
               "slot": "Freeze",
@@ -650,32 +917,24 @@
                 1
               ],
               "gems": [
-                "Permafrost Bolts",
-                "Chance to Freeze"
+                "Permafrost Bolts"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
-                "Fragmentation Rounds",
-                "Pierce I"
-              ]
-            },
-            {
-              "slot": "Rares",
-              "gems": [
-                "Explosive Grenade"
+                "Fragmentation Rounds"
               ]
             }
           ],
-          "watch": "Freeze before using Fragmentation Rounds. If Permafrost Bolts is unavailable, use Ice Shards and confirm the freeze-and-shatter sequence in game.",
+          "watch": "Freeze first: Fragmentation Rounds consumes Freeze to explode and cannot freeze by itself. Its built-in pierce only matters once a target is frozen; fire Permafrost Bolts at close range so the fragments hit the same enemy.",
           "goals": [
-            "Buy a crossbow with added physical damage before the first pack.",
-            "Bind Permafrost Bolts to weapon set 1 and Fragmentation Rounds to weapon set 2, then lock both sets.",
-            "Spend the first points into projectile damage beside the Mercenary start."
+            "Buy or equip a crossbow with added physical damage before the first pack.",
+            "Keep Permafrost Bolts and Fragmentation Rounds on weapon set I; no Spirit is reserved yet.",
+            "Spend the first passive points on projectile damage toward Remorseless."
           ],
           "lookFor": [
             {
@@ -688,7 +947,6 @@
             {
               "slot": "helmet",
               "mods": [
-                "armour and evasion",
                 "life",
                 "cold resistance"
               ]
@@ -701,15 +959,85 @@
               ]
             }
           ],
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 1",
+                "status": "validated",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 1",
+                "status": "validated",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 1",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "2 skill groups with at most 0 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 1",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts and Fragmentation_Rounds: Tier 1, level 1, crossbow; Uncut Support Gem base dropLevel 4 (items.json) so no support is assumed at level 1.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 1",
+                "status": "validated",
+                "source": "Fresh level-1 gems have two support sockets; no supports are listed at level 1.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 1",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 0/0/0 attribute choices and gear gives 17/17/13 Str/Dex/Int against required 4/4/0 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 1 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 1",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-freeze",
           "level": 6,
           "band": "leveling",
-          "label": "Herald of Ice and Freezing Mark",
+          "label": "Cold Attunement, Concentrated Area and Remorseless",
           "main": "Permafrost Bolts",
-          "summary": "Herald of Ice turns the first frozen kill into a shatter that chains through the pack, and Freezing Mark makes the rare freeze fast enough to detonate. Biting Frost I is the first freeze support the campaign hands you. Nothing about the two buttons changes; the clear speed does.",
+          "summary": "The first uncut support gems upgrade both halves of the combo: Cold Attunement adds cold damage to Permafrost Bolts and Concentrated Area raises Fragmentation Rounds area damage. Herald of Ice needs level 10 and Freezing Mark needs level 22, so neither is available yet.",
           "gems": [
             {
               "slot": "Freeze",
@@ -718,47 +1046,25 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Chance to Freeze",
-                "Biting Frost I"
+                "Cold Attunement"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
-              ],
-              "gems": [
-                "Fragmentation Rounds",
-                "Pierce I"
-              ]
-            },
-            {
-              "slot": "Herald",
-              "weaponSets": [
                 1
               ],
               "gems": [
-                "Herald of Ice"
-              ]
-            },
-            {
-              "slot": "Mark",
-              "gems": [
-                "Freezing Mark"
-              ]
-            },
-            {
-              "slot": "Rares",
-              "gems": [
-                "Explosive Grenade"
+                "Fragmentation Rounds",
+                "Concentrated Area"
               ]
             }
           ],
-          "watch": "Herald of Ice only pays once something actually freezes, so do not drop Biting Frost for a damage support yet. Freezing Mark is a mark, not a curse: apply it before the first volley on a rare and refresh it after the shatter. Remorseless is the first notable because projectile damage is the only damage stat the tree offers this early.",
+          "watch": "Tier-1 supports come from uncut support gems (base drop level 4). Do not put Herald of Ice or Freezing Mark on the bar before their gem-level requirements; freeze buildup from Permafrost Bolts carries these early packs.",
           "goals": [
-            "Take Remorseless, then the armour and evasion smalls toward Battle-hardened.",
-            "Keep one uncut support for Biting Frost I instead of spending it on the grenade.",
-            "Cap cold resistance first; the freeze is worthless if a cold hit kills you."
+            "Take Remorseless for projectile damage.",
+            "Add Cold Attunement to Permafrost Bolts and Concentrated Area to Fragmentation Rounds.",
+            "Cap cold and lightning resistance with Act 1 quest rewards and gear."
           ],
           "lookFor": [
             {
@@ -772,32 +1078,102 @@
             {
               "slot": "gloves",
               "mods": [
-                "armour and evasion",
-                "added cold damage to attacks"
+                "added cold damage to attacks",
+                "life"
               ]
             },
             {
               "slot": "ring",
               "mods": [
                 "cold resistance",
-                "life",
-                "accuracy rating"
+                "lightning resistance",
+                "life"
               ]
             }
           ],
           "trigger": {
             "from": 1,
-            "skill": "Herald of Ice"
+            "support": "Cold Attunement"
           },
-          "act": 1
+          "act": 1,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 6",
+                "status": "validated",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 6",
+                "status": "validated",
+                "source": "No persistent skill is listed. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 6",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "2 skill groups with at most 1 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 6",
+                "status": "validated",
+                "source": "poe2db.tw/us/Cold_Attunement and Concentrated_Area: Tier 1 supports; items.json Uncut Support Gem dropLevel 4.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 6",
+                "status": "validated",
+                "source": "Fresh gems have two support sockets; every group uses one support (Uncut Support Gem base dropLevel 4).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 6",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 0/0/0 attribute choices and gear gives 19/19/15 Str/Dex/Int against required 10/10/0 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 6 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 6",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-shatter",
           "level": 14,
           "band": "leveling",
-          "label": "Biting Frost, Deep Freeze and bigger shatters",
+          "label": "Herald of Ice, Elemental Armament I and Ricochet",
           "main": "Permafrost Bolts",
-          "summary": "Act 2 uncut supports buy Deep Freeze for the detonator and Cold Penetration for the bolts, so a frozen rare dies to one Fragmentation Rounds volley instead of three. The tree reaches Specialised Shots for crossbow damage and bolt speed, and the armour and evasion smalls start carrying the defence.",
+          "summary": "At level 10 Herald of Ice comes online with the Act 1 Freythorn Spirit reward: shattering a frozen enemy with a non-Herald attack explodes nearby enemies. Add Elemental Armament I to both ammo skills and Magnified Area I to the herald, then take Ricochet, Feel no Pain, Battle-hardened and Specialised Shots.",
           "gems": [
             {
               "slot": "Freeze",
@@ -806,20 +1182,19 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Chance to Freeze",
-                "Biting Frost I",
-                "Elemental Penetration"
+                "Cold Attunement",
+                "Elemental Armament I"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce I",
-                "Deep Freeze"
+                "Concentrated Area",
+                "Elemental Armament I"
               ]
             },
             {
@@ -828,35 +1203,24 @@
                 1
               ],
               "gems": [
-                "Herald of Ice"
-              ]
-            },
-            {
-              "slot": "Mark",
-              "gems": [
-                "Freezing Mark"
-              ]
-            },
-            {
-              "slot": "Rares",
-              "gems": [
-                "Explosive Grenade"
+                "Herald of Ice",
+                "Elemental Armament I",
+                "Magnified Area I"
               ]
             }
           ],
-          "watch": "Pierce I lets Fragmentation Rounds reach frozen enemies behind the front line. Use Cold Penetration and Deep Freeze on the freeze setup and check buildup in game.",
+          "watch": "Herald of Ice triggers on Shatter from Permafrost Bolts, not from Fragmentation Rounds consuming Freeze. Keep the herald as the only reservation at 30 Spirit and keep every gem at two support sockets until a Lesser Jeweller's Orb drops.",
           "goals": [
-            "Buy Deep Freeze and Cold Penetration with the first two uncut supports.",
-            "Finish Battle-hardened and take Specialised Shots before any attribute travel.",
-            "Replace the level-1 crossbow with one that has both physical damage and attack speed."
+            "Take Ricochet, Feel no Pain, Battle-hardened and Specialised Shots.",
+            "Equip Herald of Ice after the Act 1 Freythorn Spirit reward and support it with Elemental Armament I and Magnified Area I.",
+            "Use Sturdy or Varnished crossbows with physical damage and attack speed."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
                 "Adds Physical Damage",
-                "increased Attack Speed",
-                "increased Projectile Speed"
+                "increased Attack Speed"
               ]
             },
             {
@@ -878,17 +1242,87 @@
           ],
           "trigger": {
             "from": 6,
-            "support": "Deep Freeze"
+            "skill": "Herald of Ice"
           },
-          "act": 1
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 14",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 14",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit). Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 30,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 14",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "3 skill groups with at most 2 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 14",
+                "status": "validated",
+                "source": "poe2db.tw/us/Herald_of_Ice: Tier 4, character level 10, 30 Spirit; Elemental Armament I and Magnified Area I are Tier 1 supports; Act 1 Freythorn +30 Spirit (quest-rewards.yaml).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 14",
+                "status": "validated",
+                "source": "Fresh gems have two support sockets; every group uses two supports or fewer, so no Jeweller's Orb is needed at level 14.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 14",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 1/1/0 attribute choices and gear gives 32/32/17 Str/Dex/Int against required 17/17/17 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 14 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 14",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-ward",
           "level": 22,
           "band": "leveling",
-          "label": "First trial and the Culling Strike",
+          "label": "First trial, Freezing Mark and Elemental Armament II",
           "main": "Permafrost Bolts",
-          "summary": "The first trial opens at level 22 and buys Pitiless Killer, whose Culling Strike finishes the low-life rares the shatter leaves standing. Sorcery Ward does not exist yet: it arrives with Obsessive Rituals at the third trial, so until then the defence is life, armour, evasion and a Thawing Charm.",
+          "summary": "Level 22 unlocks Freezing Mark and the first trial. Freezing Mark makes a rare or boss easier to freeze and grants a cold-damage buff when it activates; take Pitiless Killer at the trial for Culling Strike. Upgrade both ammo skills and Herald of Ice to tier-2 Elemental Armament II.",
           "gems": [
             {
               "slot": "Freeze",
@@ -897,21 +1331,19 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Chance to Freeze",
-                "Biting Frost I",
-                "Elemental Penetration"
+                "Cold Attunement",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce I",
-                "Deep Freeze",
-                "Elemental Armament I"
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
@@ -920,39 +1352,34 @@
                 1
               ],
               "gems": [
-                "Herald of Ice"
+                "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area I"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
-              ]
-            },
-            {
-              "slot": "Rares",
-              "gems": [
-                "Explosive Grenade"
-              ]
-            },
-            {
-              "slot": "Guard",
-              "gems": [
-                "Wind Dancer"
+                "Freezing Mark",
+                "Prolonged Duration I"
               ]
             }
           ],
-          "watch": "Culling Strike is not damage: it only matters on targets already below the threshold, so keep the freeze and the detonation ahead of it. Wind Dancer adds evasion and a knockback blast when you are hit, which is the only defensive layer before the ward. Do not buy chaos resistance for Ceremonial Ablution yet; that is the fourth trial.",
+          "watch": "Freezing Mark needs level 22 and 24 Intelligence; it is consumed when the marked target freezes, so reapply it for each freeze window. Keep Herald of Ice as the only 30 Spirit reservation; do not add Wind Dancer until Spirit and Shard Scavenger are covered.",
           "goals": [
-            "Run the first trial for Pitiless Killer and its Culling Strike.",
-            "Reach 75% cold and lightning resistance before adding a second damage support.",
-            "Take Careful Aim, then start the armour and evasion path to Backup Plan."
+            "Run the first trial for Pitiless Killer and Culling Strike.",
+            "Take Adrenaline Rush and start the Overwhelm two-handed cluster.",
+            "Hold 75% cold and lightning resistance before adding another damage support."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
-                "+1 to Level of all Projectile Skills",
+                "+1 to Level of all Attack Skills",
                 "Adds Physical Damage",
                 "increased Attack Speed"
               ]
@@ -960,9 +1387,9 @@
             {
               "slot": "helmet",
               "mods": [
-                "armour and evasion",
                 "life",
-                "cold resistance"
+                "cold resistance",
+                "evasion rating"
               ]
             },
             {
@@ -976,17 +1403,87 @@
           ],
           "trigger": {
             "from": 14,
-            "skill": "Wind Dancer"
+            "skill": "Freezing Mark"
           },
-          "act": 2
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 22",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 30,
+                "required": 30
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 22",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit covers Herald of Ice (30 Spirit); Freezing Mark costs mana only. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 30,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 22",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "4 skill groups with at most 2 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 22",
+                "status": "validated",
+                "source": "poe2db.tw/us/Freezing_Mark: Tier 7, character level 22, 24 Dex/Int, mana cost only; Elemental Armament II is Tier 2 (item level 16); Prolonged Duration I is Tier 1; first trial gate is level 22.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 22",
+                "status": "validated",
+                "source": "Fresh gems have two support sockets; every group uses two supports or fewer, so no Jeweller's Orb is needed at level 22.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 22",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 2/2/1 attribute choices and gear gives 33/41/32 Str/Dex/Int against required 24/28/24 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 22 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 22",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-grenade",
           "level": 34,
           "band": "leveling",
-          "label": "Cluster Bombs and a real grenade link",
+          "label": "Oil Grenade, Shard Scavenger and tier-3 supports",
           "main": "Permafrost Bolts",
-          "summary": "Explosive Grenade becomes a real button at 34: Cluster Bombs adds a grenade projectile and Volatile Catalyst shortens the cooldown, so a rare dies in the window where it is too healthy to freeze. Magnified Area I and Ammo Conservation I keep the link usable while the crossbow reloads in the background.",
+          "summary": "At 31 Oil Grenade joins the bar: it slows enemies and applies -30% Elemental Exposure, raised to about -39% by Potent Exposure. Shard Scavenger at 26 reloads the crossbow and restores a grenade cooldown whenever Fragmentation Rounds consumes Freeze; tier-3 supports add Ice Bite II, Deliberation, Elemental Focus, Eternal Mark and Magnified Area II.",
           "gems": [
             {
               "slot": "Freeze",
@@ -995,29 +1492,33 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Chance to Freeze",
-                "Biting Frost I",
-                "Elemental Penetration"
+                "Cold Attunement",
+                "Elemental Armament II",
+                "Ice Bite II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce I",
-                "Deep Freeze",
-                "Elemental Armament I"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Deliberation"
               ]
             },
             {
               "slot": "Rares",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation I"
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
               ]
             },
             {
@@ -1026,35 +1527,49 @@
                 1
               ],
               "gems": [
-                "Herald of Ice"
+                "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark"
               ]
             },
             {
-              "slot": "Guard",
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Wind Dancer"
+                "Shard Scavenger",
+                "Prolonged Duration II"
               ]
             }
           ],
-          "watch": "In 1.0 each grenade spends one cooldown, so the grenade is a rhythm, not a spam button: throw it before the freeze lands and let the detonation finish the rare. Cluster Bombs and Volatile Catalyst are the two grenade notables that pay; do not path into grenade damage smalls after them. The second trial is at level 40 and nothing here reaches it.",
+          "watch": "Oil Grenade needs level 31 and benefits from being thrown before the freeze volley; refresh its six-second oil. Shard Scavenger needs level 26 and 30 Spirit and can only trigger once every few seconds; Herald of Ice plus Shard Scavenger costs 60 Spirit, so add +30 Spirit on body armour or amulet until the Act 3 Bog Witch reward.",
           "goals": [
-            "Take Cluster Bombs and Volatile Catalyst in that order.",
-            "Spend the next uncut supports on the grenade, not on a third freeze support.",
-            "Keep the crossbow at +1 projectile skills; it scales both the bolts and the rounds."
+            "Complete Overwhelm, Colossal Weapon and Rapid Reload; start toward Reusable Ammunition.",
+            "Equip Oil Grenade with Potent Exposure and Shard Scavenger with Prolonged Duration II.",
+            "Add +30 to Spirit on gear so Herald of Ice and Shard Scavenger both stay active."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
-                "+1 to Level of all Projectile Skills",
+                "+1 to Level of all Attack Skills",
                 "Adds Physical Damage",
-                "increased Attack Speed"
+                "increased Attack Speed",
+                "increased Reload Speed"
               ]
             },
             {
@@ -1076,17 +1591,87 @@
           ],
           "trigger": {
             "from": 22,
-            "support": "Magnified Area I"
+            "skill": "Oil Grenade"
           },
-          "act": 2
+          "act": 3,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 34",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 60,
+                "required": 60
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 34",
+                "status": "validated",
+                "source": "Act 1 Freythorn +30 Spirit plus +30 Spirit on body armour covers Herald of Ice 30 + Shard Scavenger 30. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 60,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 34",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "6 skill groups with at most 3 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 34",
+                "status": "validated",
+                "source": "poe2db.tw/us/Oil_Grenade: Tier 9, character level 31, 32 Str/Dex; Shard_Scavenger: Tier 8, character level 26, 30 Spirit, crossbow; Ice Bite II, Deliberation, Elemental Focus, Eternal Mark, Magnified Area II and Prolonged Duration II are Tier 3 (item level 33); Potent Exposure is Tier 2 (item level 16).",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 34",
+                "status": "validated",
+                "source": "Lesser Jeweller's Orb drops at level 25, allowing three support sockets; the largest groups use three supports (four gems).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 34",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 5/5/2 attribute choices and gear gives 50/60/41 Str/Dex/Int against required 34/48/32 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 34 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 34",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "campaign-second-trial",
-          "level": 45,
+          "level": 52,
           "band": "leveling",
-          "label": "Second trial and Decimating Strike",
+          "label": "Second trial, Zealous Inquisition and tier-4 links",
           "main": "Permafrost Bolts",
-          "summary": "The second trial at level 40 buys Judge, Jury, and Executioner, whose Decimating Strike is the Witchhunter answer to a boss that will not freeze: it removes a slice of the target before the fight starts. Perpetual Freeze and the chill magnitude smalls carry the freeze into maps, and the armour and evasion smalls now have a real pool to scale.",
+          "summary": "The second trial at level 40 adds Zealous Inquisition, whose on-kill explosions clear packs beside Pitiless Killer. Greater Jeweller's Orbs open four-support links: Ricochet II chains Permafrost Bolts off terrain, Deliberation and Elemental Focus raise Fragmentation Rounds damage, and the herald gains full area and cold supports.",
           "gems": [
             {
               "slot": "Freeze",
@@ -1095,137 +1680,35 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Chance to Freeze",
-                "Biting Frost I",
-                "Elemental Penetration",
-                "Elemental Armament I"
+                "Cold Attunement",
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Ricochet II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce I",
-                "Deep Freeze",
-                "Ammo Conservation II"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Deliberation",
+                "Elemental Focus"
               ]
             },
             {
               "slot": "Rares",
-              "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation I"
-              ]
-            },
-            {
-              "slot": "Herald",
               "weaponSets": [
                 1
               ],
               "gems": [
-                "Herald of Ice"
-              ]
-            },
-            {
-              "slot": "Mark",
-              "gems": [
-                "Freezing Mark"
-              ]
-            },
-            {
-              "slot": "Guard",
-              "gems": [
-                "Wind Dancer"
-              ]
-            }
-          ],
-          "watch": "Decimating Strike is a burst of damage on the first hit against a high-life enemy, so open the boss with the grenade, not with the bolts. Do not swap Fragmentation Rounds off weapon set 2: the set swap is the reload in 1.0, and moving both ammo skills to one set removes the free reload. The third trial is at level 60, so the ward is still two steps away.",
-          "goals": [
-            "Run the second trial for Judge, Jury, and Executioner.",
-            "Finish Perpetual Freeze and the chill magnitude smalls.",
-            "Reach 75% fire resistance as well; the grenade and the ward both ignore your armour."
-          ],
-          "lookFor": [
-            {
-              "slot": "crossbow",
-              "mods": [
-                "+1 to Level of all Projectile Skills",
-                "Adds Physical Damage",
-                "increased Attack Speed",
-                "accuracy rating"
-              ]
-            },
-            {
-              "slot": "amulet",
-              "mods": [
-                "+1 to Level of all Projectile Skills",
-                "Spirit",
-                "life"
-              ]
-            },
-            {
-              "slot": "body armour",
-              "mods": [
-                "armour and evasion",
-                "life",
-                "resistances"
-              ]
-            }
-          ],
-          "trigger": {
-            "from": 34,
-            "support": "Ammo Conservation II"
-          },
-          "act": 3
-        }
-      ]
-    },
-    "maps": {
-      "sub": [
-        {
-          "id": "maps-entry",
-          "level": 55,
-          "band": "maps",
-          "label": "Chillproof, Herald of Ash and the map shell",
-          "main": "Permafrost Bolts",
-          "summary": "Maps start with the defensive half of the tree: Chillproof makes Armour apply to cold damage and raises the freeze threshold, and the armour and evasion smalls around it feed the ward that is coming. Herald of Ash and Wind Dancer fit the Spirit pool, and Longshot I and Fresh Clip I are the first supports that reward standing at range and reloading on a rhythm.",
-          "gems": [
-            {
-              "slot": "Freeze",
-              "weaponSets": [
-                1
-              ],
-              "gems": [
-                "Permafrost Bolts",
-                "Biting Frost II",
-                "Elemental Penetration",
-                "Elemental Armament I",
-                "Longshot I"
-              ]
-            },
-            {
-              "slot": "Detonate",
-              "weaponSets": [
-                2
-              ],
-              "gems": [
-                "Fragmentation Rounds",
-                "Pierce I",
-                "Deep Freeze",
-                "Ammo Conservation II",
-                "Fresh Clip"
-              ]
-            },
-            {
-              "slot": "Rares",
-              "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation I"
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
               ]
             },
             {
@@ -1235,33 +1718,252 @@
               ],
               "gems": [
                 "Herald of Ice",
-                "Herald of Ash"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark"
               ]
             },
             {
-              "slot": "Guard",
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Wind Dancer"
+                "Shard Scavenger",
+                "Prolonged Duration II"
               ]
             }
           ],
-          "watch": "Chillproof is defence and freeze uptime in one node, not damage. Herald of Ash is the second reservation and only fits once the amulet and body armour carry Spirit; if the pool is short, keep Herald of Ice and add Ash after the next Spirit roll. The ward is still missing at this step, so do not pull points out of life to reach the cold cluster faster.",
+          "watch": "Fragmentation Rounds consumes one Freeze per hit and already pierces, so never spend a support socket on Pierce. Ricochet II needs item level 45 supports; keep Cold Attunement until one drops, and keep Chaos Resistance positive for maps.",
           "goals": [
-            "Take Chillproof and the three Armour-applies-to-cold smalls before it.",
-            "Hold 75% fire, cold and lightning resistance with two heralds reserved.",
-            "Keep one weapon set on the bolts and one on the rounds; the swap is the reload."
+            "Run the second trial for Zealous Inquisition.",
+            "Finish Reusable Ammunition, Forces of Nature, Full Salvo, Giantslayer, Spray and Pray and Efficient Loading.",
+            "Keep 75% fire, cold and lightning resistance while upgrading the crossbow toward Blackfire."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
-                "+1 to Level of all Projectile Skills",
+                "+1 to Level of all Attack Skills",
+                "Adds Physical Damage",
+                "increased Attack Speed",
+                "increased Reload Speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour and evasion",
+                "life",
+                "resistances",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "attributes",
+                "Spirit",
+                "life"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 34,
+            "support": "Ricochet II"
+          },
+          "act": 4,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 52",
+                "status": "validated",
+                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 90,
+                "required": 60
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 52",
+                "status": "validated",
+                "source": "Act 1 and Act 3 Spirit rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Shard Scavenger 30 needs 60. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 90,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 52",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "6 skill groups with at most 4 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 52",
+                "status": "validated",
+                "source": "poe2db.tw/us/Ricochet_II: Tier 4 (item level 45); tier-2/3 supports listed at level 34 remain valid; second trial gate is level 40.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 52",
+                "status": "validated",
+                "source": "Greater Jeweller's Orb drops at level 45, allowing four support sockets; the largest groups use four supports (five gems).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 52",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 9/6/4 attribute choices and gear gives 84/77/53 Str/Dex/Int against required 51/64/51 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 52 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 52",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 55,
+          "band": "maps",
+          "label": "Map shell, Herald of Ash and the Catalysis path",
+          "main": "Permafrost Bolts",
+          "summary": "Maps open with Herald of Ash as a third 30 Spirit reservation: overkill explosions ignite packs and clean up stragglers, paid for by the Act 1 and Act 3 Spirit rewards plus the +30 Spirit on body armour. The tree spends travel points toward Catalysis and Harness the Elements, and the crossbow should carry attack speed and reload speed.",
+          "gems": [
+            {
+              "slot": "Freeze",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Permafrost Bolts",
+                "Cold Attunement",
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Ricochet II"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Fragmentation Rounds",
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Deliberation",
+                "Elemental Focus"
+              ]
+            },
+            {
+              "slot": "Rares",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Herald",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Shard Scavenger",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Herald Ash",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ash",
+                "Magnified Area II"
+              ]
+            }
+          ],
+          "watch": "Herald of Ash only explodes when an overkill deals at least 20% of the enemy's maximum life, so it is a clear tool rather than boss damage. Keep the three reservations at 90 Spirit; drop Herald of Ash first if a Spirit upgrade is missing.",
+          "goals": [
+            "Spend the level 55 points on the Catalysis travel nodes toward Harness the Elements.",
+            "Add Herald of Ash with Magnified Area II once 90 Spirit is covered.",
+            "Upgrade the crossbow with attack speed and reload speed while keeping resistances capped."
+          ],
+          "lookFor": [
+            {
+              "slot": "crossbow",
+              "mods": [
+                "+1 to Level of all Attack Skills",
                 "Adds Physical Damage",
                 "increased Attack Speed",
                 "increased Reload Speed"
@@ -1280,24 +1982,94 @@
               "slot": "amulet",
               "mods": [
                 "Spirit",
-                "+1 to Level of all Projectile Skills",
+                "attributes",
                 "life"
               ]
             }
           ],
           "trigger": {
-            "from": 45,
-            "slot": "amulet"
+            "from": 52,
+            "skill": "Herald of Ash"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 55",
+                "status": "validated",
+                "source": "Act 1 + Act 3 rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 90,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 55",
+                "status": "validated",
+                "source": "Act 1 + Act 3 rewards give 60, plus +30 on body armour gives 90; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 90,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 55",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "7 skill groups with at most 4 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 55",
+                "status": "validated",
+                "source": "poe2db.tw/us/Herald_of_Ash: Tier 4, character level 10, 30 Spirit; Magnified Area II is Tier 3 (item level 33); no new skill tier is needed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 55",
+                "status": "validated",
+                "source": "Greater Jeweller's Orbs cover every link at level 55; the largest groups use four supports (five gems).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 55",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 11/7/4 attribute choices and gear gives 98/88/57 Str/Dex/Int against required 92/64/51 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 55 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 55",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "maps-shatter",
           "level": 74,
           "band": "maps",
-          "label": "Third trial, Obsessive Rituals and Shattering",
+          "label": "Third trial, Sorcery Ward and six-links",
           "main": "Permafrost Bolts",
-          "summary": "The third trial is the Sorcery Ward swap: Obsessive Rituals grants the ward and takes 50% less Armour and Evasion Rating in exchange, so the barrier is 30% of the combined rating, capped at 5,000. Shattering and the freeze smalls in front of it carry the freeze through red maps, and the ward finally gives the build a hit buffer that is not life.",
+          "summary": "The third trial at level 60 grants Obsessive Rituals and Sorcery Ward: the barrier absorbs elemental hits equal to 30% of Armour and Evasion Rating, capped at 5,000, while Obsessive Rituals halves that rating. Perfect Jeweller's Orbs open five-support links; Freeze and Close Combat II finish Permafrost Bolts and Fragmentation Rounds, Charged Mark adds Shocked Ground, and Fire Mastery raises Herald of Ash.",
           "gems": [
             {
               "slot": "Freeze",
@@ -1306,31 +2078,37 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Biting Frost II",
-                "Elemental Penetration",
+                "Cold Attunement",
                 "Elemental Armament II",
-                "Longshot I"
+                "Ice Bite II",
+                "Freeze",
+                "Ricochet II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce II",
-                "Deep Freeze",
-                "Ammo Conservation II",
-                "Fresh Clip"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Deliberation",
+                "Elemental Focus",
+                "Close Combat II"
               ]
             },
             {
               "slot": "Rares",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation I"
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
               ]
             },
             {
@@ -1340,27 +2118,62 @@
               ],
               "gems": [
                 "Herald of Ice",
-                "Herald of Ash"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Herald Ash",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Herald of Ash",
+                "Magnified Area II",
+                "Fire Mastery"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark",
+                "Charged Mark"
               ]
             },
             {
-              "slot": "Guard",
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Wind Dancer"
+                "Shard Scavenger",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Ward",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Sorcery Ward"
               ]
             }
           ],
-          "watch": "Obsessive Rituals halves Armour and Evasion Rating. Check the actual ward; at 30% combined rating with a 5,000 cap, about 16,667 rating reaches the ceiling. Focus on life and resistances once capped. Replace Pierce I with II.",
+          "watch": "Sorcery Ward recharges after damage stops; about 16,667 combined Armour and Evasion Rating reaches the 5,000 cap after the 50% less penalty, so stop buying armour once capped. Ceremonial Ablution waits for the fourth trial at level 75; Charged Mark needs item level 55 supports.",
           "goals": [
-            "Run the third trial for Obsessive Rituals and equip Sorcery Ward on the bar.",
-            "Take Shattering, then the freeze buildup smalls in front of it.",
-            "Stop buying armour once the combined Armour and Evasion rating passes about 16,667."
+            "Run the third trial for Obsessive Rituals and put Sorcery Ward on the bar.",
+            "Finish Catalysis, Maiming Strike, Prolonged Assault, Fearful Paralysis, Stand and Deliver and Harness the Elements.",
+            "Cap all elemental resistances and keep Chaos Resistance positive with Thawing and Grounding Charms."
           ],
           "lookFor": [
             {
@@ -1369,7 +2182,8 @@
                 "armour and evasion",
                 "life",
                 "resistances",
-                "increased Armour and Evasion Rating"
+                "increased Armour and Evasion Rating",
+                "Spirit"
               ]
             },
             {
@@ -1377,8 +2191,7 @@
               "mods": [
                 "armour and evasion",
                 "life",
-                "cold resistance",
-                "evasion rating"
+                "cold resistance"
               ]
             },
             {
@@ -1392,9 +2205,79 @@
           ],
           "trigger": {
             "from": 55,
-            "support": "Pierce II"
+            "skill": "Sorcery Ward"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 74",
+                "status": "validated",
+                "source": "Act 1, Act 3 and Interlude rewards give 100, plus +60 gear Spirit gives 160; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90; Sorcery Ward and Freezing Mark reserve 0. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 74",
+                "status": "validated",
+                "source": "Act 1, Act 3 and Interlude rewards give 100, plus +60 gear Spirit gives 160; Herald of Ice 30 + Herald of Ash 30 + Shard Scavenger 30 needs 90; Sorcery Ward and Freezing Mark reserve 0. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 74",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "8 skill groups with at most 5 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 74",
+                "status": "validated",
+                "source": "poe2db.tw/us/Charged_Mark, Fire_Mastery and Close_Combat_II: Tier 5 (item level 55); Freeze is Tier 2 (item level 16); third trial gate is level 60; Sorcery Ward is granted by Obsessive Rituals.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 74",
+                "status": "validated",
+                "source": "Perfect Jeweller's Orb drops at level 65, allowing five support sockets; Permafrost Bolts and Fragmentation Rounds use five supports each (six gems).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 74",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 15/9/5 attribute choices and gear gives 141/96/80 Str/Dex/Int against required 126/93/70 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 74 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 74",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     },
@@ -1402,11 +2285,11 @@
       "sub": [
         {
           "id": "endgame-ward",
-          "level": 84,
+          "level": 85,
           "band": "endgame",
-          "label": "Fourth trial and a ward that takes physical hits",
+          "label": "Fourth trial, Ceremonial Ablution and Eternal Rage",
           "main": "Permafrost Bolts",
-          "summary": "Ceremonial Ablution is the fourth trial and the reason the ward works in endgame: Sorcery Ward takes physical and chaos hits as well as elemental ones, so the barrier is no longer only an elemental buffer. Breath of Ice adds cold penetration and Echoing Frost turns the chilled state into elemental damage; the next 23 points run the cold penetration and freeze smalls that end on Storm Swell, Thin Ice and Heavy Frost at level 100.",
+          "summary": "Ceremonial Ablution at the fourth trial lets Sorcery Ward absorb physical and chaos hits as well as elemental ones. Eternal Rage reserves 100 Spirit to regenerate Rage, and Rageforged II turns that Rage into 35% more damage on Fragmentation Rounds. Primal Sundering and Acceleration finish the core endgame path.",
           "gems": [
             {
               "slot": "Freeze",
@@ -1415,32 +2298,37 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Biting Frost II",
-                "Elemental Penetration",
+                "Cold Attunement",
                 "Elemental Armament II",
-                "Longshot II",
-                "Chain I"
+                "Ice Bite II",
+                "Freeze",
+                "Ricochet II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce II",
-                "Deep Freeze",
-                "Ammo Conservation II",
-                "Fresh Clip"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Rageforged II",
+                "Elemental Focus",
+                "Close Combat II"
               ]
             },
             {
               "slot": "Rares",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation II"
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
               ]
             },
             {
@@ -1450,34 +2338,68 @@
               ],
               "gems": [
                 "Herald of Ice",
-                "Herald of Ash"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Eternal Rage"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark",
+                "Charged Mark"
               ]
             },
             {
-              "slot": "Guard",
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Wind Dancer",
-                "Second Wind I"
+                "Shard Scavenger",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Ward",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Sorcery Ward",
+                "Fire Mastery"
               ]
             }
           ],
-          "watch": "Ceremonial Ablution does not make chaos resistance optional: it moves chaos hits onto the ward, so the ward has to be up before the hit lands. Keep the barrier refreshed by not standing in ground effects, and remember that the 50% less Armour and Evasion from Obsessive Rituals still applies to the rating the ward scales from. Chain I on the bolts is for clear, not single target.",
+          "watch": "Eternal Rage must be active in both weapon sets; with Herald of Ice and Shard Scavenger the build needs 160 Spirit, covered by the three campaign rewards and +60 gear Spirit. Rageforged II spends 10 Rage for 35% more damage only when Rage is available and has a 30% chance to skip the spend.",
           "goals": [
             "Run the fourth trial for Ceremonial Ablution.",
-            "Take Breath of Ice, then Echoing Frost, and stop the step there; Storm Swell, Thin Ice and Heavy Frost arrive at level 100.",
-            "Keep the combined Armour and Evasion rating near the ward ceiling instead of stacking armour."
+            "Swap Deliberation for Rageforged II on Fragmentation Rounds and add Eternal Rage; drop Herald of Ash to fit 160 Spirit.",
+            "Take Primal Sundering and Acceleration while keeping Sorcery Ward fed with life, Evasion, Deflection and capped resistances."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
-                "+2 to Level of all Projectile Skills",
+                "+2 to Level of all Attack Skills",
                 "Adds Physical Damage",
                 "increased Attack Speed",
                 "increased Reload Speed"
@@ -1496,16 +2418,86 @@
               "slot": "amulet",
               "mods": [
                 "Spirit",
-                "+1 to Level of all Projectile Skills",
+                "attributes",
                 "cold resistance"
               ]
             }
           ],
           "trigger": {
             "from": 74,
-            "support": "Chain I"
+            "skill": "Eternal Rage"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 85",
+                "status": "validated",
+                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 85",
+                "status": "validated",
+                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 85",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "8 skill groups with at most 5 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 85",
+                "status": "validated",
+                "source": "poe2db.tw/us/Eternal_Rage: Tier 14, character level 58, 103 Str at gem level 14, 100 Spirit, must be active in both weapon sets; Rageforged II is Tier 5 (item level 55); fourth trial gate is level 75.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 85",
+                "status": "validated",
+                "source": "Perfect Jeweller's Orbs cover every link; Permafrost Bolts and Fragmentation Rounds use five supports each, all other groups use four or fewer.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 85",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 17/10/5 attribute choices and gear gives 160/107/86 Str/Dex/Int against required 147/101/80 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 85 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 85",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         },
         {
           "id": "endgame-minmax",
@@ -1513,7 +2505,7 @@
           "band": "endgame",
           "label": "Level 100 min-max",
           "main": "Permafrost Bolts",
-          "summary": "The level-100 target opens with the cold penetration and freeze smalls that finish Storm Swell, Thin Ice and Heavy Frost, then spends the last two branches on Grenadier for a second grenade cooldown and Unbound Forces for chill magnitude. The gear moves to the top of its range: a +2 projectile crossbow, a quality bolt gem and a ward that sits at its cap. It is a different character from the level-1 loadout, not a bigger version of it.",
+          "summary": "Finish the tree with Efficient Loading, Escape Velocity, Emboldened Avatar and Deep Freeze for reloads, movement, freeze reliability and cold resistance shred. Push weapon quality and gem quality to 20%, keep Spirit at 160 for Eternal Rage, Herald of Ice and Shard Scavenger, and stop stacking Armour and Evasion once the ward cap is reached.",
           "gems": [
             {
               "slot": "Freeze",
@@ -1522,32 +2514,37 @@
               ],
               "gems": [
                 "Permafrost Bolts",
-                "Biting Frost II",
-                "Elemental Penetration",
+                "Cold Attunement",
                 "Elemental Armament II",
-                "Longshot II",
-                "Chain II"
+                "Ice Bite II",
+                "Freeze",
+                "Ricochet II"
               ]
             },
             {
               "slot": "Detonate",
               "weaponSets": [
-                2
+                1
               ],
               "gems": [
                 "Fragmentation Rounds",
-                "Pierce II",
-                "Deep Freeze",
-                "Ammo Conservation II",
-                "Fresh Clip"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Rageforged II",
+                "Elemental Focus",
+                "Close Combat II"
               ]
             },
             {
               "slot": "Rares",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Explosive Grenade",
-                "Magnified Area I",
-                "Ammo Conservation II"
+                "Oil Grenade",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
               ]
             },
             {
@@ -1557,37 +2554,71 @@
               ],
               "gems": [
                 "Herald of Ice",
-                "Herald of Ash"
+                "Elemental Armament II",
+                "Magnified Area II",
+                "Elemental Focus",
+                "Cold Attunement"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Eternal Rage"
               ]
             },
             {
               "slot": "Mark",
+              "weaponSets": [
+                1,
+                2
+              ],
               "gems": [
-                "Freezing Mark"
+                "Freezing Mark",
+                "Prolonged Duration II",
+                "Eternal Mark",
+                "Charged Mark"
               ]
             },
             {
-              "slot": "Guard",
+              "slot": "Reload",
+              "weaponSets": [
+                1
+              ],
               "gems": [
-                "Wind Dancer",
-                "Second Wind I"
+                "Shard Scavenger",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Ward",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Sorcery Ward",
+                "Fire Mastery"
               ]
             }
           ],
-          "watch": "Grenadier adds a second grenade cooldown, not unlimited throws. Finish Unbound Forces once your freeze is reliable.",
+          "watch": "The level-100 tree spends all 123 points. Deep Freeze lowers Cold Resistance only on enemies you have frozen, while Emboldened Avatar adds freeze buildup and shock chance. Keep 20% quality on Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Oil Grenade before chasing extra damage rolls.",
           "goals": [
-            "Finish Storm Swell, Thin Ice and Heavy Frost, then take Grenadier and Unbound Forces.",
-            "Push Permafrost Bolts and the freeze supports to 20% quality before another damage roll.",
-            "Keep the ward at its cap and stop adding armour once the combined rating passes about 16,667."
+            "Finish Efficient Loading, Escape Velocity, Emboldened Avatar and Deep Freeze.",
+            "Push Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Oil Grenade to 20% quality.",
+            "Keep combined Armour and Evasion Rating near 16,667 for the 5,000 ward cap and invest remaining gear in life, Evasion, Deflection and resistances."
           ],
           "lookFor": [
             {
               "slot": "crossbow",
               "mods": [
-                "+2 to Level of all Projectile Skills",
+                "+3 to Level of all Attack Skills",
                 "Adds Physical Damage",
                 "increased Attack Speed",
-                "increased Reload Speed",
+                "increased Crossbow Reload Speed",
                 "accuracy rating"
               ]
             },
@@ -1602,19 +2633,89 @@
               ]
             },
             {
-              "slot": "jewels",
+              "slot": "amulet",
               "mods": [
-                "freeze buildup",
-                "projectile damage",
-                "life"
+                "Spirit",
+                "attributes",
+                "cold resistance"
               ]
             }
           ],
           "trigger": {
-            "from": 84,
+            "from": 85,
             "slot": "weapon"
           },
-          "act": 5
+          "act": 5,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit at level 100",
+                "status": "validated",
+                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit at level 100",
+                "status": "validated",
+                "source": "100 campaign Spirit plus +60 gear Spirit gives 160; Eternal Rage 100 (both sets) + Herald of Ice 30 + Shard Scavenger 30 needs 160 on set I and 100 on set II. Quest Spirit from src/presets/poe2/quest-rewards.yaml; Spirit costs from poe2db.tw/us/Sorcery_Ward, Herald_of_Ice, Herald_of_Ash, Shard_Scavenger and Eternal_Rage (read 2026-12-15).",
+                "available": 160,
+                "required": 160
+              },
+              {
+                "check": "skill-dependency",
+                "context": "crossbow rotation and freeze consumption at level 100",
+                "status": "validated",
+                "source": "poe2db.tw/us/Permafrost_Bolts, Fragmentation_Rounds, Freezing_Mark and Shard_Scavenger (read 2026-12-15): crossbow skills; Fragmentation Rounds consumes Freeze only on frozen targets; Shard Scavenger reloads after consuming Freeze; Herald of Ice explodes on Shatter with a non-Herald attack hit.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "no minion, corpse or charge prerequisite",
+                "status": "validated",
+                "source": "All authored skills hit enemies directly or mark/ground-target them; none require a minion or corpse (poe2db.tw 1.0.0 pages, read 2026-12-15).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "8 skill groups with at most 5 supports each",
+                "status": "validated",
+                "source": "poe2db.tw 1.0.0 support pages and pinned src/generated/poe2/pob2-metadata.json (read 2026-12-15): one active skill per group; every support matches the active skill tags and each duplicate support requires a separate gem copy.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems and supports available at character level 100",
+                "status": "validated",
+                "source": "No new gem names; all supports remain Tier 2-5 and item level 55 or below; 20% quality is an authored target applied with Gemcutter's Prisms.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "target support sockets at level 100",
+                "status": "validated",
+                "source": "Perfect Jeweller's Orbs cover every link; Permafrost Bolts and Fragmentation Rounds use five supports each, all other groups use four or fewer.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "gear bases and gem attributes at character level 100",
+                "status": "validated",
+                "source": "Pinned items.json base drop levels and PoB2 1.0 base requirements; Mercenary base Str 11 / Dex 11 / Int 7 plus 17/11/7 attribute choices and gear gives 168/118/105 Str/Dex/Int against required 157/108/86 from the highest active gem and equipped base. Supports add only +5 of their colour. All listed bases require level 100 or lower.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "connected tree and ascendancy at level 100",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs point-budget, connectivity and ascendancy checks; the tree grows by added connected nodes only with no respec, and the level-100 target remains within 123 points and eight ascendancy points.",
+                "satisfied": true
+              }
+            ]
+          }
         }
       ]
     }
@@ -1625,7 +2726,7 @@
       "award": 1
     },
     {
-      "node": "judge-jury-and-executioner",
+      "node": "zealous-inquisition",
       "award": 2
     },
     {
@@ -1639,32 +2740,40 @@
   ],
   "guide": {
     "summary": {
-      "text": "Freeze before firing Fragmentation Rounds; its piercing shots and Herald of Ice spread damage through packed enemies. Use Explosive Grenade against rares that resist freezing. Freezing Mark helps build freeze on bosses. Later trials add Decimating Strike and Sorcery Ward, which rewards armour and evasion on gear.",
+      "text": "Freeze enemies with Permafrost Bolts, then fire Fragmentation Rounds to consume the freeze and explode the pack. Herald of Ice adds explosions when attacks shatter frozen enemies, Oil Grenade lowers elemental resistances, and Shard Scavenger reloads the crossbow after Fragmentation Rounds consumes a freeze. Witchhunter adds Culling Strike, on-kill explosions, and Sorcery Ward backed by Armour and Evasion Rating. Not yet playtested.",
       "facts": [
-        "Check Permafrost Bolts in game and use Ice Shards if unavailable."
+        "Permafrost Bolts freezes; Fragmentation Rounds consumes Freeze and has built-in pierce; Herald of Ice triggers on Shatter, not on Freeze consumption.",
+        "Freezes can be consumed once on Normal and Magic enemies, twice on Rares and three times on Uniques.",
+        "Shard Scavenger reloads the crossbow and restores a grenade cooldown when Fragmentation Rounds consumes Freeze, but can only trigger once every few seconds.",
+        "Keep Permafrost Bolts, Fragmentation Rounds, Herald of Ice and Shard Scavenger on weapon set I; Freezing Mark and Eternal Rage on both sets.",
+        "Obsessive Rituals grants Sorcery Ward and 50% less Armour and Evasion Rating; the barrier takes elemental damage up to 30% of that rating, capped at 5,000."
       ]
     },
     "leveling": {
-      "text": "Assign Permafrost Bolts to set I and Fragmentation Rounds to set II; freeze then shatter, using the swap to reload. Throw Explosive Grenade against rares. Add Herald of Ice at 6, Freezing Mark, Deep Freeze and Cold Penetration. Take Pitiless Killer at the first trial and Judge, Jury, and Executioner at the second. Cap cold resistance at 75% and upgrade crossbow physical damage, attack speed and projectile levels.",
+      "text": "Open with Permafrost Bolts and Fragmentation Rounds. Add Cold Attunement and Concentrated Area from tier-1 supports, Herald of Ice at level 10 with the Act 1 Spirit reward, Freezing Mark at 22 and the first trial for Pitiless Killer. At 31 add Oil Grenade for exposure; Shard Scavenger at 26 reloads the crossbow. Take Zealous Inquisition at the second trial and cap resistances.",
       "facts": [
-        "Permafrost Bolts freezes, Fragmentation Rounds detonates the freeze and pierces, Herald of Ice chains the shatter.",
-        "Put the bolts and Herald of Ice on weapon set 1 and the rounds and Shard Scavenger on weapon set 2; the swap reloads in 1.0.",
-        "The first two trials are Pitiless Killer and Judge, Jury, and Executioner; the ward arrives at the third."
+        "Herald of Ice needs level 10 (Tier 4) and 30 Spirit; Freezing Mark needs level 22 (Tier 7) and 24 Dex/Int; Oil Grenade needs level 31 (Tier 9); Shard Scavenger needs level 26 (Tier 8) and 30 Spirit.",
+        "Fresh gems start with two support sockets; Lesser, Greater and Perfect Jeweller's Orbs add a third, fourth and fifth (drop levels 25, 45 and 65).",
+        "Tier-1 supports are available from level 4; tier-2 needs item level 16, tier-3 item level 33, tier-4 item level 45 and tier-5 item level 55.",
+        "First trial is level 22 and second is level 40; Pitiless Killer grants Culling Strike and Zealous Inquisition explodes killed enemies."
       ]
     },
     "maps": {
-      "text": "Take Obsessive Rituals at the third trial for Sorcery Ward, which halves Armour and Evasion Rating but uses both ratings for a barrier. Aim toward the 5,000 barrier cap and check the actual value in game. Chillproof makes armour apply to cold damage. Ceremonial Ablution lets the ward take physical and chaos hits. Keep ammo skills on separate sets and add Herald of Ash only with enough Spirit.",
+      "text": "Maps start at level 55 with Herald of Ash and 90 Spirit reserved once the Act 1 and Act 3 rewards and gear cover it. At the third trial (level 60) take Obsessive Rituals for Sorcery Ward; its barrier uses 30% of Armour and Evasion Rating up to 5,000, and the 50% less penalty already shows on your sheet, so about 16,667 rating reaches the cap. Cap resistances and throw Oil Grenade before freezes.",
       "facts": [
-        "At a 30% reservation-to-ward ratio, 16,667 combined Armour and Evasion reaches the 5,000 ward cap; check in game.",
-        "Ceremonial Ablution is the fourth trial and moves physical and chaos hits onto the ward."
+        "Sorcery Ward barrier takes elemental damage equal to 30% of Armour and Evasion Rating, capped at 5,000; Obsessive Rituals imposes 50% less Armour and Evasion Rating.",
+        "Ceremonial Ablution is the fourth trial at level 75 and lets Sorcery Ward take Physical and Chaos damage.",
+        "Eternal Rage costs 100 Spirit and must be active in both weapon sets; with Herald of Ice (30) and Shard Scavenger (30) the build needs 160 Spirit.",
+        "At level 74 and above keep six-link Permafrost Bolts and Fragmentation Rounds with five supports each; 20% quality is a final target."
       ]
     },
     "bossing": {
-      "text": "Throw Explosive Grenade before the boss is targetable, apply Freezing Mark and fire Permafrost Bolts. Once frozen, fire Fragmentation Rounds; a unique enemy’s freeze can be consumed up to three times. Re-freeze between windows and use grenades while freeze is unavailable. Grenadier adds another cooldown at 100. Decimating Strike opens the fight and Culling Strike finishes it.",
+      "text": "Open bosses with Oil Grenade, apply Freezing Mark and fire Permafrost Bolts until the boss freezes. Then fire Fragmentation Rounds for the freeze-consumption explosion; freezes can be consumed twice on Rares and three times on Uniques. Shard Scavenger reloads the crossbow after consuming Freeze; reapply Freezing Mark and re-freeze between windows. Keep Sorcery Ward up before heavy hits.",
       "facts": [
-        "Grenade first, then Freezing Mark and Permafrost Bolts, then Fragmentation Rounds up to three times per freeze on a unique.",
-        "Decimating Strike opens the fight and Culling Strike closes it.",
-        "Check Permafrost Bolts in game and use Ice Shards if unavailable."
+        "Unique enemy freezes can be consumed three times and Rare enemy freezes twice; the mark is consumed when it activates unless Eternal Mark is linked.",
+        "Oil Grenade applies -30% Elemental Exposure (about -39% with Potent Exposure) for six seconds and slows by 40%.",
+        "Pitiless Killer provides Culling Strike; Zealous Inquisition explodes killed enemies and helps clear packs.",
+        "Herald of Ice explodes only when a frozen enemy is shattered by a non-Herald attack hit."
       ]
     }
   },
@@ -1676,57 +2785,55 @@
         "Initial guide.",
         "Ten steps across leveling, maps and endgame with gear and charm recommendations."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Reworked skill links around Shard Scavenger, Oil Grenade, Eternal Rage and tiered supports; corrected Freeze, Herald of Ice and socket-cap timing.",
+        "Shifted ascendancy to Zealous Inquisition and rebuilt the passive tree around the observed crossbow, penetration, reload and evasion clusters.",
+        "Aligned checkpoints and gear with the 2026-12-15 Mercenary/Witchhunter evidence batch and updated artwork."
+      ]
     }
   ],
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "gear": {
     "campaign-bolts": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Makeshift Crossbow",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 3 Physical Damage",
-          "10% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "MAGIC",
-        "ilvl": 2,
-        "budget": "authored",
-        "mods": [
-          "Adds 1 to 2 Physical Damage"
+          "Adds 1 to 3 Physical Damage"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Shabby Hood",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "+15 to maximum Life",
+          "+10 to maximum Life",
           "+8% to Cold Resistance"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Chain Mail",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "+20 to maximum Life",
+          "+15 to maximum Life",
           "+8% to Lightning Resistance"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Torn Gloves",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
@@ -1736,7 +2843,7 @@
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Rawhide Boots",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
@@ -1746,20 +2853,118 @@
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Rawhide Belt",
         "rarity": "MAGIC",
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "+12 to maximum Life",
+          "+10 to maximum Life",
           "Has 1 Charm Slot"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Azure Amulet",
         "rarity": "MAGIC",
         "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+6 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 2,
+        "budget": "authored",
+        "mods": [
+          "+8% to Lightning Resistance"
+        ]
+      }
+    ],
+    "campaign-freeze": [
+      {
+        "slot": "Weapon 1",
+        "base": "Tense Crossbow",
+        "rarity": "RARE",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage",
+          "10% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+18 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Chain Mail",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+10% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Ringmail Gauntlets",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Cold Damage to Attacks",
+          "+8 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Mail Sabatons",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "12% increased Movement Speed",
+          "+10 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+18 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
           "+8 to all Attributes"
@@ -1768,133 +2973,22 @@
       {
         "slot": "Ring 1",
         "base": "Iron Ring",
-        "rarity": "MAGIC",
-        "ilvl": 2,
+        "rarity": "RARE",
+        "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+10% to Cold Resistance"
+          "+12% to Cold Resistance",
+          "+12 to maximum Life"
         ]
       },
       {
         "slot": "Ring 2",
-        "base": "Sapphire Ring",
-        "rarity": "MAGIC",
-        "ilvl": 2,
-        "budget": "authored",
-        "mods": [
-          "+8% to Lightning Resistance",
-          "+10 to maximum Life"
-        ]
-      }
-    ],
-    "campaign-freeze": [
-      {
-        "slot": "Weapon 1",
-        "base": "Rare Crossbow",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Adds 2 to 4 Physical Damage",
-          "12% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Adds 1 to 3 Physical Damage",
-          "8% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+25 to maximum Life",
-          "+12% to Cold Resistance"
-        ]
-      },
-      {
-        "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+35 to maximum Life",
-          "+12% to Lightning Resistance"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Adds 2 to 3 Cold Damage to Attacks",
-          "+10 to maximum Life"
-        ]
-      },
-      {
-        "slot": "Boots",
-        "base": "Armour and Evasion Boots",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "15% increased Movement Speed",
-          "+15 to maximum Life"
-        ]
-      },
-      {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+25 to maximum Life",
-          "Has 1 Charm Slot"
-        ]
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+10 to all Attributes",
-          "+10 to maximum Life"
-        ]
-      },
-      {
-        "slot": "Ring 1",
         "base": "Iron Ring",
-        "rarity": "MAGIC",
+        "rarity": "RARE",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "+15% to Cold Resistance",
-          "+15 to maximum Life"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Sapphire Ring",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+15% to Lightning Resistance",
+          "+12% to Lightning Resistance",
           "+10 to maximum Life"
         ]
       }
@@ -1902,56 +2996,153 @@
     "campaign-shatter": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Sturdy Crossbow",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 5 to 9 Physical Damage",
-          "11% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 18,
-        "budget": "authored",
-        "mods": [
-          "Adds 5 to 9 Physical Damage",
+          "Adds 3 to 5 Physical Damage",
           "10% increased Attack Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Felt Cap",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+28 to maximum Life",
+          "+15% to Cold Resistance",
+          "10% increased Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Chain Mail",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
           "+40 to maximum Life",
-          "+20% to Cold Resistance",
+          "+15% to Lightning Resistance",
           "15% increased Armour and Evasion Rating"
         ]
       },
       {
-        "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "slot": "Gloves",
+        "base": "Ringmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "+60 to maximum Life",
-          "+20% to Lightning Resistance",
+          "Adds 3 to 5 Cold Damage to Attacks",
+          "+15 to maximum Life",
+          "6% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Mail Sabatons",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 1 Charm Slot",
+          "+12% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+10 to all Attributes",
+          "+15 to maximum Life",
+          "+8% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance",
+          "+18 to maximum Life",
+          "+6 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 18,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance",
+          "+18 to maximum Life",
+          "+6 to Strength"
+        ]
+      }
+    ],
+    "campaign-ward": [
+      {
+        "slot": "Weapon 1",
+        "base": "Dyad Crossbow",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "Adds 5 to 9 Physical Damage",
+          "11% increased Attack Speed",
+          "+30 to Accuracy Rating"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Lace Hood",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+40 to maximum Life",
+          "+18% to Cold Resistance",
+          "15% increased Evasion Rating"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Shrouded Vest",
+        "rarity": "RARE",
+        "ilvl": 26,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "+18% to Lightning Resistance",
           "20% increased Armour and Evasion Rating"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Layered Gauntlets",
         "rarity": "RARE",
-        "ilvl": 18,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "Adds 4 to 7 Cold Damage to Attacks",
@@ -1961,33 +3152,33 @@
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Embossed Boots",
         "rarity": "RARE",
-        "ilvl": 18,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "20% increased Movement Speed",
-          "+30 to maximum Life",
-          "+15% to Cold Resistance"
+          "+25 to maximum Life",
+          "+12% to Cold Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Long Belt",
         "rarity": "RARE",
-        "ilvl": 18,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "+40 to maximum Life",
+          "+35 to maximum Life",
           "Has 2 Charm Slots",
           "+15% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Jade Amulet",
         "rarity": "RARE",
-        "ilvl": 18,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
           "+12 to all Attributes",
@@ -1997,13 +3188,13 @@
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
-        "ilvl": 18,
+        "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "+20% to Cold Resistance",
-          "+20 to maximum Life",
+          "+15% to Cold Resistance",
+          "+25 to maximum Life",
           "+8 to Dexterity"
         ]
       },
@@ -2011,216 +3202,197 @@
         "slot": "Ring 2",
         "base": "Sapphire Ring",
         "rarity": "RARE",
-        "ilvl": 18,
-        "budget": "authored",
-        "mods": [
-          "+20% to Lightning Resistance",
-          "+20 to maximum Life",
-          "+8 to Strength"
-        ]
-      }
-    ],
-    "campaign-ward": [
-      {
-        "slot": "Weapon 1",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
         "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 8 to 14 Physical Damage",
-          "12% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "Adds 8 to 14 Physical Damage",
-          "10% increased Attack Speed",
-          "+10 to Dexterity"
-        ]
-      },
-      {
-        "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+50 to maximum Life",
-          "+25% to Cold Resistance",
-          "20% increased Armour and Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+75 to maximum Life",
-          "+25% to Lightning Resistance",
-          "25% increased Armour and Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "Adds 6 to 10 Cold Damage to Attacks",
-          "+30 to maximum Life",
-          "10% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Boots",
-        "base": "Armour and Evasion Boots",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "25% increased Movement Speed",
-          "+40 to maximum Life",
-          "+20% to Cold Resistance"
-        ]
-      },
-      {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+50 to maximum Life",
-          "Has 2 Charm Slots",
-          "+20% to Fire Resistance"
-        ]
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+15 to all Attributes",
+          "+15% to Lightning Resistance",
           "+25 to maximum Life",
-          "+12% to Cold Resistance"
-        ]
-      },
-      {
-        "slot": "Ring 1",
-        "base": "Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+22% to Cold Resistance",
-          "+25 to maximum Life",
-          "accuracy rating"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Sapphire Ring",
-        "rarity": "RARE",
-        "ilvl": 26,
-        "budget": "authored",
-        "mods": [
-          "+22% to Lightning Resistance",
-          "+25 to maximum Life",
-          "+10 to Dexterity"
+          "+8 to Intelligence"
         ]
       }
     ],
     "campaign-grenade": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Bombard Crossbow",
         "rarity": "RARE",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 12 to 20 Physical Damage",
-          "13% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 40,
-        "budget": "authored",
-        "mods": [
-          "Adds 12 to 20 Physical Damage",
+          "+1 to Level of all Attack Skills",
+          "Adds 10 to 16 Physical Damage",
           "12% increased Attack Speed",
           "increased Reload Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Hunter Hood",
         "rarity": "RARE",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "+60 to maximum Life",
-          "+28% to Cold Resistance",
-          "25% increased Armour and Evasion Rating"
+          "+55 to maximum Life",
+          "+22% to Cold Resistance",
+          "20% increased Evasion Rating"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Explorer Armour",
         "rarity": "RARE",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "+90 to maximum Life",
-          "+28% to Lightning Resistance",
-          "30% increased Armour and Evasion Rating"
+          "+70 to maximum Life",
+          "+22% to Lightning Resistance",
+          "25% increased Armour and Evasion Rating",
+          "+30 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Doubled Gauntlets",
         "rarity": "RARE",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 14 Cold Damage to Attacks",
+          "Adds 6 to 10 Cold Damage to Attacks",
           "+35 to maximum Life",
-          "12% increased Attack Speed"
+          "10% increased Attack Speed"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Lizardscale Boots",
         "rarity": "RARE",
         "ilvl": 40,
         "budget": "authored",
         "mods": [
           "25% increased Movement Speed",
+          "+40 to maximum Life",
+          "+18% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "Has 2 Charm Slots",
+          "+18% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+14 to all Attributes",
+          "+30 to maximum Life",
+          "+12% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+22% to Cold Resistance",
+          "+30 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+22% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+10 to Intelligence"
+        ]
+      }
+    ],
+    "campaign-second-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Blackfire Crossbow",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Attack Skills",
+          "Adds 16 to 24 Physical Damage",
+          "13% increased Attack Speed",
+          "increased Reload Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Corsair Cap",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+70 to maximum Life",
+          "+25% to Cold Resistance",
+          "25% increased Evasion Rating",
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Ancestral Mail",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+25% to Lightning Resistance",
+          "30% increased Armour and Evasion Rating",
+          "+30 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Hunting Bracers",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 12 Cold Damage to Attacks",
+          "+40 to maximum Life",
+          "11% increased Attack Speed",
+          "+8 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Covered Sabatons",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
           "+50 to maximum Life",
           "+22% to Cold Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Stalking Belt",
         "rarity": "RARE",
-        "ilvl": 40,
+        "ilvl": 52,
         "budget": "authored",
         "mods": [
           "+60 to maximum Life",
@@ -2230,151 +3402,26 @@
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Lament Amulet",
         "rarity": "RARE",
-        "ilvl": 40,
+        "ilvl": 52,
         "budget": "authored",
         "mods": [
-          "+18 to all Attributes",
-          "+30 to maximum Life",
+          "+16 to all Attributes",
+          "+35 to maximum Life",
           "+15% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 40,
-        "budget": "authored",
-        "mods": [
-          "+25% to Cold Resistance",
-          "+30 to maximum Life",
-          "accuracy rating"
-        ]
-      },
-      {
-        "slot": "Ring 2",
-        "base": "Sapphire Ring",
-        "rarity": "RARE",
-        "ilvl": 40,
-        "budget": "authored",
-        "mods": [
-          "+25% to Lightning Resistance",
-          "+30 to maximum Life",
-          "+12 to Dexterity"
-        ]
-      }
-    ],
-    "campaign-second-trial": [
-      {
-        "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
         "ilvl": 52,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 16 to 26 Physical Damage",
-          "14% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "Adds 16 to 26 Physical Damage",
-          "13% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "+70 to maximum Life",
-          "+30% to Cold Resistance",
-          "30% increased Armour and Evasion Rating"
-        ]
-      },
-      {
-        "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "+100 to maximum Life",
-          "+30% to Lightning Resistance",
-          "35% increased Armour and Evasion Rating",
-          "+15 to Spirit"
-        ]
-      },
-      {
-        "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "Adds 10 to 16 Cold Damage to Attacks",
+          "+26% to Cold Resistance",
           "+40 to maximum Life",
-          "12% increased Attack Speed"
-        ]
-      },
-      {
-        "slot": "Boots",
-        "base": "Armour and Evasion Boots",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "30% increased Movement Speed",
-          "+55 to maximum Life",
-          "+25% to Cold Resistance"
-        ]
-      },
-      {
-        "slot": "Belt",
-        "base": "Rare Belt",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "+70 to maximum Life",
-          "Has 2 Charm Slots",
-          "+25% to Fire Resistance"
-        ]
-      },
-      {
-        "slot": "Amulet",
-        "base": "Rare Amulet",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "+20 to all Attributes",
-          "+35 to maximum Life",
-          "+18% to Cold Resistance",
-          "+12 to Spirit"
-        ]
-      },
-      {
-        "slot": "Ring 1",
-        "base": "Iron Ring",
-        "rarity": "RARE",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "+28% to Cold Resistance",
-          "+35 to maximum Life",
-          "accuracy rating"
+          "+12 to Strength"
         ]
       },
       {
@@ -2384,122 +3431,111 @@
         "ilvl": 52,
         "budget": "authored",
         "mods": [
-          "+28% to Lightning Resistance",
-          "+35 to maximum Life",
-          "+15 to Dexterity"
+          "+26% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+12 to Dexterity"
         ]
       }
     ],
     "maps-entry": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Blackfire Crossbow",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 20 to 32 Physical Damage",
-          "15% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 60,
-        "budget": "authored",
-        "mods": [
-          "Adds 20 to 32 Physical Damage",
+          "+1 to Level of all Attack Skills",
+          "Adds 18 to 28 Physical Damage",
           "14% increased Attack Speed",
           "increased Reload Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Corsair Cap",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
-          "+32% to Cold Resistance",
-          "35% increased Armour and Evasion Rating"
+          "+26% to Cold Resistance",
+          "28% increased Evasion Rating",
+          "+12 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Ancestral Mail",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+110 to maximum Life",
-          "+32% to Lightning Resistance",
-          "40% increased Armour and Evasion Rating",
-          "+20 to Spirit"
+          "+100 to maximum Life",
+          "+26% to Lightning Resistance",
+          "35% increased Armour and Evasion Rating",
+          "+30 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Hunting Bracers",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "Adds 12 to 20 Cold Damage to Attacks",
+          "Adds 10 to 14 Cold Damage to Attacks",
           "+45 to maximum Life",
-          "13% increased Attack Speed"
+          "12% increased Attack Speed",
+          "+10 to Dexterity"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Covered Sabatons",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
-          "+60 to maximum Life",
-          "+28% to Cold Resistance"
+          "+55 to maximum Life",
+          "+24% to Cold Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Stalking Belt",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+80 to maximum Life",
+          "+70 to maximum Life",
           "Has 2 Charm Slots",
-          "+28% to Fire Resistance"
+          "+24% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Lament Amulet",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+22 to all Attributes",
+          "+18 to all Attributes",
           "+40 to maximum Life",
-          "+20% to Cold Resistance",
-          "+15 to Spirit"
+          "+16% to Cold Resistance"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+30% to Cold Resistance",
-          "+40 to maximum Life",
-          "accuracy rating"
+          "+28% to Cold Resistance",
+          "+45 to maximum Life",
+          "+14 to Strength"
         ]
       },
       {
@@ -2509,121 +3545,113 @@
         "ilvl": 60,
         "budget": "authored",
         "mods": [
-          "+30% to Lightning Resistance",
-          "+40 to maximum Life",
-          "+18 to Dexterity"
+          "+28% to Lightning Resistance",
+          "+45 to maximum Life",
+          "+14 to Dexterity"
         ]
       }
     ],
     "maps-shatter": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Flexed Crossbow",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "+1 to Level of all Projectile Skills",
-          "Adds 26 to 42 Physical Damage",
-          "16% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 76,
-        "budget": "authored",
-        "mods": [
-          "Adds 26 to 42 Physical Damage",
-          "15% increased Attack Speed",
-          "increased Reload Speed"
+          "+2 to Level of all Attack Skills",
+          "Adds 26 to 40 Physical Damage",
+          "Adds 15 to 22 Cold Damage",
+          "14% increased Attack Speed",
+          "25% increased Crossbow Reload Speed"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Cryptic Helm",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "+35% to Cold Resistance",
-          "40% increased Armour and Evasion Rating"
+          "+30% to Cold Resistance",
+          "35% increased Armour and Evasion Rating",
+          "+16 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Dastard Armour",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
           "+120 to maximum Life",
-          "+35% to Lightning Resistance",
-          "45% increased Armour and Evasion Rating",
-          "+25 to Spirit"
+          "+30% to Lightning Resistance",
+          "40% increased Armour and Evasion Rating",
+          "+35 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Steelmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "Adds 15 to 25 Cold Damage to Attacks",
+          "Adds 14 to 20 Cold Damage to Attacks",
           "+50 to maximum Life",
-          "14% increased Attack Speed"
+          "13% increased Attack Speed",
+          "+15 to Strength"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Cavalry Boots",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
-          "+65 to maximum Life",
-          "+30% to Cold Resistance"
+          "+60 to maximum Life",
+          "+26% to Cold Resistance"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "+90 to maximum Life",
-          "Has 3 Charm Slots",
-          "+30% to Fire Resistance"
+          "+80 to maximum Life",
+          "Has 2 Charm Slots",
+          "+26% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "+24 to all Attributes",
+          "+20 to all Attributes",
           "+45 to maximum Life",
-          "+22% to Cold Resistance",
-          "+18 to Spirit"
+          "+20% to Cold Resistance",
+          "+25 to Spirit"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "+32% to Cold Resistance",
+          "+30% to Cold Resistance",
           "+45 to maximum Life",
+          "+20 to Strength",
           "accuracy rating"
         ]
       },
@@ -2634,121 +3662,116 @@
         "ilvl": 76,
         "budget": "authored",
         "mods": [
-          "+32% to Lightning Resistance",
+          "+30% to Lightning Resistance",
           "+45 to maximum Life",
-          "+20 to Dexterity"
+          "+20 to Dexterity",
+          "+12 to Intelligence"
         ]
       }
     ],
     "endgame-ward": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Engraved Crossbow",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+2 to Level of all Projectile Skills",
-          "Adds 30 to 48 Physical Damage",
-          "17% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 82,
-        "budget": "authored",
-        "mods": [
-          "Adds 30 to 48 Physical Damage",
+          "+2 to Level of all Attack Skills",
+          "Adds 30 to 44 Physical Damage",
+          "Adds 18 to 26 Cold Damage",
           "16% increased Attack Speed",
-          "increased Reload Speed"
+          "30% increased Crossbow Reload Speed",
+          "accuracy rating"
         ]
       },
       {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Champion Helm",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "+38% to Cold Resistance",
-          "45% increased Armour and Evasion Rating"
+          "+32% to Cold Resistance",
+          "40% increased Armour and Evasion Rating",
+          "+18 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Dastard Armour",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "+130 to maximum Life",
-          "+38% to Lightning Resistance",
-          "50% increased Armour and Evasion Rating",
-          "+30 to Spirit"
+          "+32% to Lightning Resistance",
+          "45% increased Armour and Evasion Rating",
+          "+35 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Steelmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "Adds 18 to 30 Cold Damage to Attacks",
+          "Adds 16 to 24 Cold Damage to Attacks",
           "+55 to maximum Life",
-          "15% increased Attack Speed"
+          "14% increased Attack Speed",
+          "+18 to Strength"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Dragonscale Boots",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
           "30% increased Movement Speed",
-          "+70 to maximum Life",
-          "+32% to Cold Resistance"
+          "+65 to maximum Life",
+          "+28% to Cold Resistance",
+          "25% increased Evasion Rating"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+100 to maximum Life",
-          "Has 3 Charm Slots",
-          "+32% to Fire Resistance"
+          "+90 to maximum Life",
+          "Has 2 Charm Slots",
+          "+28% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+26 to all Attributes",
+          "+24 to all Attributes",
           "+50 to maximum Life",
-          "+25% to Cold Resistance",
-          "+20 to Spirit"
+          "+22% to Cold Resistance",
+          "+25 to Spirit"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+34% to Cold Resistance",
+          "+32% to Cold Resistance",
           "+50 to maximum Life",
+          "+22 to Strength",
           "accuracy rating"
         ]
       },
@@ -2759,128 +3782,117 @@
         "ilvl": 82,
         "budget": "authored",
         "mods": [
-          "+34% to Lightning Resistance",
+          "+32% to Lightning Resistance",
           "+50 to maximum Life",
-          "+22 to Dexterity"
+          "+22 to Dexterity",
+          "+12 to Intelligence"
         ]
       }
     ],
     "endgame-minmax": [
       {
         "slot": "Weapon 1",
-        "base": "Rare Crossbow",
+        "base": "Gemini Crossbow",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+2 to Level of all Projectile Skills",
-          "Adds 36 to 56 Physical Damage",
-          "18% increased Attack Speed",
-          "increased Reload Speed",
+          "+3 to Level of all Attack Skills",
+          "Adds 36 to 52 Physical Damage",
+          "Adds 20 to 30 Cold Damage",
+          "17% increased Attack Speed",
+          "35% increased Crossbow Reload Speed",
           "accuracy rating"
         ]
       },
       {
-        "slot": "Weapon 1 Swap",
-        "base": "Rare Crossbow",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "+2 to Level of all Projectile Skills",
-          "Adds 36 to 56 Physical Damage",
-          "17% increased Attack Speed",
-          "increased Reload Speed"
-        ]
-      },
-      {
         "slot": "Helmet",
-        "base": "Armour and Evasion Helmet",
+        "base": "Champion Helm",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
-          "+40% to Cold Resistance",
-          "50% increased Armour and Evasion Rating",
-          "increased Evasion Rating"
+          "+34% to Cold Resistance",
+          "45% increased Armour and Evasion Rating",
+          "+20 to Intelligence"
         ]
       },
       {
         "slot": "Body Armour",
-        "base": "Armour and Evasion Body Armour",
+        "base": "Dastard Armour",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+140 to maximum Life",
-          "+40% to Lightning Resistance",
-          "55% increased Armour and Evasion Rating",
+          "+34% to Lightning Resistance",
+          "50% increased Armour and Evasion Rating",
           "+35 to Spirit"
         ]
       },
       {
         "slot": "Gloves",
-        "base": "Armour and Evasion Gloves",
+        "base": "Steelmail Gauntlets",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Adds 22 to 36 Cold Damage to Attacks",
+          "Adds 20 to 28 Cold Damage to Attacks",
           "+60 to maximum Life",
-          "16% increased Attack Speed",
-          "accuracy rating"
+          "15% increased Attack Speed",
+          "+20 to Strength"
         ]
       },
       {
         "slot": "Boots",
-        "base": "Armour and Evasion Boots",
+        "base": "Drakeskin Boots",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "35% increased Movement Speed",
-          "+75 to maximum Life",
-          "+34% to Cold Resistance",
-          "increased Evasion Rating"
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "30% increased Evasion Rating"
         ]
       },
       {
         "slot": "Belt",
-        "base": "Rare Belt",
+        "base": "Loaded Belt",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+110 to maximum Life",
-          "Has 3 Charm Slots",
-          "+34% to Fire Resistance"
+          "+100 to maximum Life",
+          "Has 2 Charm Slots",
+          "+30% to Fire Resistance"
         ]
       },
       {
         "slot": "Amulet",
-        "base": "Rare Amulet",
+        "base": "Scarlet Pendant",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
           "+28 to all Attributes",
           "+55 to maximum Life",
-          "+28% to Cold Resistance",
+          "+25% to Cold Resistance",
           "+25 to Spirit"
         ]
       },
       {
         "slot": "Ring 1",
-        "base": "Iron Ring",
+        "base": "Amethyst Ring",
         "rarity": "RARE",
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+36% to Cold Resistance",
+          "+34% to Cold Resistance",
           "+55 to maximum Life",
-          "accuracy rating",
-          "+20 to Dexterity"
+          "+24 to Strength",
+          "accuracy rating"
         ]
       },
       {
@@ -2890,67 +3902,37 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "+36% to Lightning Resistance",
+          "+34% to Lightning Resistance",
           "+55 to maximum Life",
-          "+25 to Dexterity"
+          "+24 to Dexterity",
+          "+15 to Intelligence"
         ]
       }
     ]
   },
   "charms": {
-    "campaign-bolts": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 2,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
+    "campaign-bolts": [],
     "campaign-freeze": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
+        "base": "Sapphire Charm",
         "rarity": "MAGIC",
         "ilvl": 8,
         "budget": "authored",
         "mods": [
-          "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
+          "Used when you take Cold damage from a Hit"
         ]
       }
     ],
     "campaign-shatter": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 18,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
         "base": "Stone Charm",
         "rarity": "MAGIC",
         "ilvl": 18,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2972,7 +3954,7 @@
         "ilvl": 26,
         "budget": "authored",
         "mods": [
-          "Used when Stunned"
+          "Used when you become Stunned"
         ]
       }
     ],
@@ -2989,16 +3971,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 40,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 40,
@@ -3021,16 +3993,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 52,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 52,
@@ -3053,16 +4015,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 60,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 60,
@@ -3085,16 +4037,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 76,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 76,
@@ -3117,16 +4059,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 82,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 82,
@@ -3149,16 +4081,6 @@
       },
       {
         "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "Used when Stunned"
-        ]
-      },
-      {
-        "slot": "Charm 3",
         "base": "Grounding Charm",
         "rarity": "MAGIC",
         "ilvl": 86,
