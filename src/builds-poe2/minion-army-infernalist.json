@@ -28,7 +28,7 @@
       "weight": 2
     },
     {
-      "text": "Spectre swap is optional",
+      "text": "Optional spectre swap; Arsonist-only fallback frees 50 Spirit",
       "weight": 2
     }
   ],
@@ -900,9 +900,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 7 / Dex 7 / Int 15 meet authored base and gem requirements (Rattling Sceptre, Splintered Tower Shield, Twig Circlet, Tattered Robe and Straw Sandals require no attributes at level 1; active gem needs Str 5 / Dex 5); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 7 / Dex 7 / Int 15 meet authored base and active-gem requirements (Rattling Sceptre, Splintered Tower Shield, Twig Circlet, Tattered Robe, Straw Sandals and Iron Ring require no attributes at level 1; active gems at skill level 1 require no attributes); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -950,7 +950,7 @@
               ]
             }
           ],
-          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Reserve it with the +30 Spirit from the King in the Mists in Freythorn; two Snipers and Raging Spirits fit 130 Spirit, but a third Sniper does not. Only one charm slot is available before the Act 2 Valley of the Titans reward. Keep four of the nine available passive points unspent at Lv10 for the Lv14 Dampening Shield route, and keep the Strength suffix on Ring 2 so Volcano stays usable.",
+          "watch": "Enable Raging Spirits by right-clicking its icon in the Skills panel. Without it, Volcano summons nothing. Reserve it with the +30 Spirit from the King in the Mists in Freythorn; two Snipers and Raging Spirits fit 130 Spirit, but a third Sniper does not. The belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans reward adds +1 Charm Slot for the second at Lv26. Keep four of the nine available passive points unspent at Lv10 for the Lv14 Dampening Shield route, and keep the Strength suffix on Ring 2 so Volcano stays usable.",
           "goals": [
             "Use the Act 1 King in the Mists +30 Spirit to reserve Raging Spirits, not extra Snipers.",
             "Take Pure Energy; bank the four unspent points for Dampening Shield at Lv14.",
@@ -1015,9 +1015,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 15 / Dex 7 / Int 23 meet authored base and gem requirements (Painted Tower Shield requires 11 Strength; Feathered Robe 5 Int; active gem needs Str 13 / Int 21); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 15 / Dex 7 / Int 33 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Painted Tower Shield 11 Strength; Feathered Robe 11 Intelligence; active gems need Str 13 / Int 21); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1082,7 +1082,7 @@
               ]
             }
           ],
-          "watch": "Keep the two Snipers for rare Commands; do not add a second Arsonist until Lv26. Complete the Act 2 Valley of the Titans quest for +1 Charm Slot before adding the second charm at Lv26. Keep the +30-Spirit amulet and its Strength suffix; Pain Offering is usable now.",
+          "watch": "Keep the two Snipers for rare Commands; do not add a second Arsonist until Lv26. The belt base implicit supplies one charm here; complete the Act 2 Valley of the Titans +1 Charm Slot reward before adding the second charm at Lv26. Keep the +30-Spirit amulet and its Strength suffix; Pain Offering is usable now.",
           "goals": [
             "Add one Skeletal Arsonist beside two Snipers and keep the army inside the 176 Spirit pool.",
             "Bind Pain Offering for rares; take Emboldening Lead and the Minion Life and Minion Revive Speed node.",
@@ -1148,9 +1148,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 27 / Dex 7 / Int 30 meet authored base and gem requirements (Braced Tower Shield 19 Strength; Lupine Sceptre 24 Int; Wicker Tiara 17 Int; Hexer's Robe 21 Int; Sombre Gloves 17 Int; Wrapped Sandals 17 Int; active gems need Str 17 / Int 28); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 27 / Dex 7 / Int 40 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Lupine Sceptre 24 Int; Braced Tower Shield 19 Str; Wicker Tiara 17 Int; Hexer's Robe 21 Int; Sombre Gloves 17 Int; Wrapped Sandals 17 Int; active gems need Str 17 / Int 28); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1200,7 +1200,7 @@
               ]
             }
           ],
-          "watch": "Blasphemy costs 60 Spirit and is not free; it saves recasting Elemental Weakness on every pack. Use a Lesser Jeweller's Orb (drop level 25) for the Arsonist's third support socket; keep the two-support Infernal Legion I and Muster link until the orb is owned. Cap resistances before buying damage gear. Keep seven Attribute nodes on Intelligence and two on Strength for the Effigial shield, and finish the Act 2 Valley of the Titans +1 Charm Slot reward for two charms.",
+          "watch": "Blasphemy costs 60 Spirit and is not free; it saves recasting Elemental Weakness on every pack. Use a Lesser Jeweller's Orb (drop level 25) for the Arsonist's third support socket; keep the two-support Infernal Legion I and Muster link until the orb is owned. Cap resistances before buying damage gear. Keep seven Attribute nodes on Intelligence and two on Strength for the Effigial shield, and finish the Act 2 Valley of the Titans +1 Charm Slot reward so the belt base implicit plus the reward supports two charms.",
           "goals": [
             "Use a Lesser Jeweller's Orb on the Arsonist for the third support socket; keep Infernal Legion I and Muster until then.",
             "Take Crystalline Flesh and the Minion Revive Speed nodes; Relentless Fallen comes at Lv45, Growing Swarm at Lv62 and Restless Dead at Lv85.",
@@ -1266,9 +1266,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 32 / Dex 7 / Int 50 meet authored base and gem requirements (Effigial Tower Shield 32 Strength; Ochre Sceptre 40 Int; Chain Tiara 38 Int; Silk Robe 37 Int; Jewelled Gloves 34 Int; Lattice Sandals 23 Int; active gems need Int 48); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 32 / Dex 7 / Int 60 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Ochre Sceptre 40 Int; Effigial Tower Shield 32 Str; Chain Tiara 38 Int; Silk Robe 37 Int; Jewelled Gloves 34 Int; Lattice Sandals 23 Int; active gems need Int 48); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1278,7 +1278,7 @@
           "id": "maps-spectre",
           "level": 31,
           "label": "Demon Magus, spectres and Arsonists",
-          "summary": "In Utzaal bind a Vaal Guard spectre; the pinned mortar bomber reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62). With 216 Spirit, two Arsonists (88) + the spectre (50) + Blasphemy (60) = 198, leaving 18; drop Raging Spirits from the Lv26 setup to make room. Take Vassal of K'Tash for Demon Magus, which casts socketed Firebolt until Firestorm opens at Lv41.",
+          "summary": "Binding a Vaal Guard spectre is optional: skipping it frees the 50-Spirit reservation for a third Arsonist (44 at level 9) or other costs. If bound, the pinned mortar bomber reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62). Using the conservative 216-Spirit floor (the allocated Profane Commander 4% increased Spirit and Act 3 Ignagduk +30 add headroom), two Arsonists (88) + the spectre (50) + Blasphemy (60) = 198, leaving 18; drop Raging Spirits from the Lv26 setup to make room. Take Vassal of K'Tash for Demon Magus, which casts socketed Firebolt until Firestorm opens at Lv41.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1320,7 +1320,7 @@
               ]
             }
           ],
-          "watch": "Bind the bomb-throwing Vaal Guard and confirm its Spirit cost; the 50-Spirit mortar variant fits the 216-Spirit ledger (53/62 variants also fit). Keep two Arsonists with the spectre and drop Raging Spirits; Demon Magus starts with Firebolt and swaps to Firestorm at Lv41. The authored set keeps the sceptre in Weapon 1 and tower shield in Weapon 2; shield block applies while that shield is equipped. Refund Minion Offence Mastery (one passive point) for the Presence/Command path; the gold respec cost is UNKNOWN in the pinned 1.0 data. Confirm Demon Magus's Spirit cost and socket rules in game.",
+          "watch": "Bind the bomb-throwing Vaal Guard and confirm its Spirit cost; the 50-Spirit mortar variant fits the conservative 216-Spirit ledger (53/62 variants reach 201/210 and also fit). Keep two Arsonists with the spectre and drop Raging Spirits; if you skip Bind Spectre, stay Arsonist-only with a third Arsonist (44) plus Blasphemy inside 216 Spirit. Use a Lesser Jeweller's Orb for Bind Spectre's third support socket. Demon Magus starts with Firebolt and swaps to Firestorm at Lv41. The authored set keeps the sceptre in Weapon 1 and tower shield in Weapon 2; shield block applies while that shield is equipped. Refund Minion Offence Mastery (one passive point) for the Presence/Command path; the gold respec cost is UNKNOWN in the pinned 1.0 data. Confirm Demon Magus's Spirit cost and socket rules in game; if confirmed costs exceed the headroom, drop one Arsonist (44) first, then the spectre, keeping Blasphemy.",
           "goals": [
             "Bind the bomb Vaal Guard and confirm its Spirit reservation; keep two Arsonists inside 216 Spirit.",
             "Run the first trial for Vassal of K'Tash and socket Firebolt into the Demon Magus; Firestorm waits for level 41.",
@@ -1374,7 +1374,7 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "216 Spirit (100 x 1.26 local Spirit + 30 body + 30 amulet + 30 Act 1 counted; Act 3 Ignagduk +30 is extra headroom) covers two Arsonists level 9 at 44 each (88) + one Vaal Guard mortar spectre 50 + Blasphemy 60 = 198 (a 53/62-cost Vaal Guard reaches 201/210). Raging Spirits is dropped; Loyal Hellhound is not in this Lv31 loadout. This is a conservative floor: it omits the 4% increased Spirit from Profane Commander and any Act 3 Ignagduk +30 Spirit; both only add headroom.",
+                "context": "216 Spirit (100 x 1.26 local Spirit + 30 body + 30 amulet + 30 Act 1 counted; the allocated Profane Commander's +4% increased Spirit and the Act 3 Ignagduk +30 are not applied) covers two Arsonists level 9 at 44 each (88) + one Vaal Guard mortar spectre 50 + Blasphemy 60 = 198 (a 53/62-cost Vaal Guard reaches 201/210). Raging Spirits is dropped; Loyal Hellhound is not in this Lv31 loadout. This is a conservative ledger: Profane Commander is allocated, but its Spirit increase is not applied here, and the Act 3 Ignagduk +30 is omitted; both add headroom. If confirmed Demon Magus or Vaal Guard costs exceed that headroom, drop one Arsonist (44) first, then the spectre, keeping Blasphemy.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 9 44, Blasphemy 60, Spectres.lua VaalGuardMortarLiving spectreReservation 50 (other Vaal Guard 53/62); quest Act 1 +30; authored Ochre Sceptre 26% increased Spirit, Keth Raiment +30 Spirit, Stellar Amulet +30 Spirit; illegal ring Spirit mod removed.",
                 "satisfied": true,
@@ -1396,9 +1396,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 32 / Dex 7 / Int 60 meet authored base and gem requirements (Effigial Tower Shield 32 Strength; Ochre Sceptre 40 Int; Keth Raiment 47 Int; Chain Tiara 38 Int; Jewelled Gloves 34 Int; Silk Slippers 38 Int; active gems need Int 57); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 32 / Dex 7 / Int 70 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Ochre Sceptre 40 Int; Effigial Tower Shield 32 Str; Chain Tiara 38 Int; Keth Raiment 47 Int; Jewelled Gloves 34 Int; Silk Slippers 38 Int; active gems need Int 57); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1408,7 +1408,7 @@
           "id": "maps-entry",
           "level": 45,
           "label": "Loyal Hellhound and a real Spirit pool",
-          "summary": "The second trial at level 40 buys Loyal Hellhound; Loyalty cannot support it in 1.0 because the Hound has no Companion tag, so use Minion Mastery. At Lv45 with 262 Spirit, three Arsonists (126) + the Vaal Guard spectre (50) + Blasphemy (60) = 236; four Arsonists need 278 and wait for later Spirit. Swap Demon Magus from Firebolt to Firestorm now that level 41 is reached. Buy Spirit before damage on every sceptre upgrade.",
+          "summary": "The second trial at level 40 buys Loyal Hellhound; Loyalty cannot support it in 1.0 because the Hound has no Companion tag, so use Minion Mastery. At Lv45 with the conservative 262-Spirit ledger, three Arsonists (126) + the Vaal Guard spectre (50) + Blasphemy (60) = 236; with the spectre included, four Arsonists need 278 and wait for later Spirit; skipping Bind Spectre frees its 50 Spirit so four Arsonists plus Blasphemy (228) fit at Lv45. The five-gem spectre link is gated on a Greater Jeweller's Orb (drop level 45); until one is owned, keep the four-gem spectre link (with a Lesser Jeweller's Orb) without Elemental Armament II. Swap Demon Magus from Firebolt to Firestorm now that level 41 is reached. Buy Spirit before damage on every sceptre upgrade.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1461,7 +1461,7 @@
               ]
             }
           ],
-          "watch": "Refund Presence Area (two nodes) and Profane Commander (one node) for the Minion Life, Necrotised Flesh, Relentless Fallen and Command cooldown nodes; the gold respec cost is UNKNOWN in pinned 1.0 data. Altered Flesh is not taken yet: the third trial refunds the Hound and the Minion Life ascendancy node to pay for it. Loyalty does not support the 1.0 Hound (requires Companion); keep Minion Mastery, Fire Exposure and Elemental Army. The Ornate Belt uses its legal Has +1 Charm Slot suffix for the third charm. The Hound has no pinned 1.0 Spirit cost and is excluded from the ledger; confirm it and Demon Magus in game.",
+          "watch": "Refund Presence Area (two nodes) and Profane Commander (one node) for the Minion Life, Necrotised Flesh, Relentless Fallen and Command cooldown nodes; the gold respec cost is UNKNOWN in pinned 1.0 data. Altered Flesh is not taken yet: the third trial refunds the Hound and the Minion Life ascendancy node to pay for it. Loyalty does not support the 1.0 Hound (requires Companion); keep Minion Mastery, Fire Exposure and Elemental Army. The Ornate Belt base implicit must roll 2 Charm Slots; with the Act 2 Valley of the Titans +1 reward that is three charms. The five-gem Bind Spectre link needs a Greater Jeweller's Orb (drop level 45); until one drops, run the four-gem spectre link with a Lesser Jeweller's Orb and without Elemental Armament II, and use Lesser Jeweller's Orbs for the four-gem Arsonist and Hound links. The Hound and Demon Magus have no pinned 1.0 Spirit costs and are excluded from the conservative 26-Spirit headroom; if their confirmed costs exceed it, drop the Hound first, then one Arsonist (42), keeping the spectre and Blasphemy; confirm both in game.",
           "goals": [
             "Reach 75% fire, cold and lightning resistance before buying any damage roll.",
             "Put Gemcutter's Prisms into the spectre and Arsonist gems, in that order.",
@@ -1504,7 +1504,7 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "262 Spirit (100 x 1.30 local Spirit + 36 body + 36 amulet + 60 Act 1 and Act 3) covers three Arsonists level 11 at 42 each (126) + Vaal Guard spectre 50 + Blasphemy 60 = 236 (53/62 spectre reaches 239/248). Four Arsonists need 278 and do not fit. Hound, Demon Magus and any Omen Malice cost are not counted.",
+                "context": "262 Spirit (100 x 1.30 local Spirit + 36 body + 36 amulet + 60 Act 1 and Act 3) covers three Arsonists level 11 at 42 each (126) + Vaal Guard spectre 50 + Blasphemy 60 = 236 (53/62 spectre reaches 239/248). Four Arsonists need 278 and do not fit. The unknown Hound and Demon Magus costs are excluded; if they exceed the 26-Spirit headroom, drop the Hound first, then one Arsonist (42), keeping the spectre and Blasphemy.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 11 42, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); src/presets/poe2/quest-rewards.yaml Act 1 +30 and Act 3 +30; authored Devotional Sceptre 30% increased Spirit, Elementalist Robe +36 Spirit and Stellar Amulet +36 Spirit; ring Spirit mod removed.",
                 "satisfied": true,
@@ -1526,9 +1526,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 42 / Dex 7 / Int 80 meet authored base and gem requirements (Rampart Tower Shield 42 Strength; Devotional Sceptre 26 Strength / 63 Int; Elementalist Robe 72 Int; Druidic Circlet 64 Int; Ominous Gloves 56 Int; Flax Sandals 60 Int; active gems need Int 74); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 42 / Dex 7 / Int 90 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Devotional Sceptre 26 Str / 63 Int; Rampart Tower Shield 42 Str; Elementalist Robe 72 Int; Druidic Circlet 64 Int; Ominous Gloves 56 Int; Flax Sandals 60 Int; active gems need Int 74); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1542,7 +1542,7 @@
           "id": "maps-atlas",
           "level": 62,
           "label": "Altered Flesh, Beidat's Will and the third trial",
-          "summary": "Refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in the pinned 1.0 data. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat's Will reserves a third of life for +1 Spirit per 25 maximum Life. With 304 Spirit, three Arsonists (120), a 50-Spirit Vaal Guard, Storm Mage (40), Cleric (21) and Blasphemy (60) reserve 291; four Arsonists need 331. Skeletal Cleric unlocks at Lv52 and first appears at this Lv62 checkpoint; Omen Sceptre grants Malice as its base implicit.",
+          "summary": "Refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in the pinned 1.0 data. Altered Flesh converts 15% physical and 20% each cold/lightning damage taken to fire; prioritize fire resistance and Dousing Charm. Beidat's Will reserves a third of life for +1 Spirit per 25 maximum Life. With the conservative 304-Spirit ledger, three Arsonists (120), a 50-Spirit Vaal Guard, Storm Mage (40), Cleric (21) and Blasphemy (60) reserve 291; four Arsonists need 331 with the spectre included; skipping Bind Spectre frees 50 Spirit and lets a fourth Arsonist replace it (160 + 40 + 21 + 60 = 281). Skeletal Cleric unlocks at Lv52 and first appears at this Lv62 checkpoint; Omen Sceptre grants Malice as its base implicit.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1613,12 +1613,12 @@
               ]
             }
           ],
-          "watch": "Beidat's Will reserves 33% life; keep life and capped fire resistance. The five-gem Arsonist link needs a Greater Jeweller's Orb (drop level 45), and each four-gem link (Storm Mage, Cleric, Hound) needs a Lesser Jeweller's Orb; keep shorter links until owned. Muster rewards varied reviving undead minions. Hound, Demon Magus and Omen Sceptre's Malice have no pinned 1.0 Spirit costs and are excluded as UNKNOWN; confirm them in game. Keep ten Strength, two Dexterity and eighteen Intelligence Attribute nodes for the Stone Tower Shield, green supports and gems.",
+          "watch": "Beidat's Will reserves 33% life; keep life and capped fire resistance. Both five-gem links (Bind Spectre and Arsonist) need Greater Jeweller's Orbs (drop level 45; two orbs total), and each four-gem link (Storm Mage, Cleric, Hound) needs a Lesser Jeweller's Orb; keep the four-gem spectre link without Elemental Armament II and the four-gem Arsonist link without Ignite I until the Greater orbs are owned. Muster rewards varied reviving undead minions. Hound, Demon Magus and Omen Sceptre's Malice have no pinned 1.0 Spirit costs and are excluded as UNKNOWN; this conservative 304-Spirit ledger also leaves the allocated Beidat's Will Spirit from maximum Life and the Act 5 Interlude +40 out. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (21), then one Arsonist (40), keeping the spectre, Storm Mage and Blasphemy; confirm costs in game. Keep ten Strength, two Dexterity and eighteen Intelligence Attribute nodes for the Stone Tower Shield, green supports and gems.",
           "goals": [
             "Run the third trial, refund Loyal Hellhound and the Minion Life ascendancy node, and take Altered Flesh then Beidat's Will.",
             "Take Growing Swarm and Lord of Horrors, then add the Storm Mage shock package.",
             "Reach 75% fire resistance with the Dousing Charm equipped before relying on Skeletal Cleric, which requires level 52 and first appears at this Lv62 checkpoint.",
-            "Use a Greater Jeweller's Orb for the Arsonist's fourth support; keep the four-gem link until owned."
+            "Use Greater Jeweller's Orbs for the five-gem Bind Spectre and Arsonist links; keep the four-gem spectre (without Elemental Armament II) and Arsonist (without Ignite I) links until owned."
           ],
           "lookFor": [
             {
@@ -1657,7 +1657,7 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "304 Spirit (100 x 1.38 local Spirit + 56 body + 50 amulet + 60 Act 1 and Act 3) covers three Arsonists level 14 at 40 each (120) + Vaal Guard spectre 50 + Storm Mage level 14 40 + Cleric level 14 21 + Blasphemy 60 = 291 (53/62 spectre reaches 294/303). Four Arsonists need 331. Hound, Demon Magus and Omen Malice cost are UNKNOWN and excluded. This is a conservative floor: it omits Beidat's Will Spirit from maximum life and the Act 5 Interlude +40 Spirit; both only add headroom.",
+                "context": "304 Spirit (100 x 1.38 local Spirit + 56 body + 50 amulet + 60 Act 1 and Act 3) covers three Arsonists level 14 at 40 each (120) + Vaal Guard spectre 50 + Storm Mage level 14 40 + Cleric level 14 21 + Blasphemy 60 = 291 (53/62 spectre reaches 294/303). Four Arsonists need 331. Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Beidat's Will is allocated, but its Spirit from maximum Life is not applied here, and the Act 5 Interlude +40 Spirit is not counted; both add headroom. If the confirmed Hound, Demon Magus and Malice costs exceed the 13-Spirit headroom, drop the Hound first, then the Cleric (21), then one Arsonist (40), keeping the spectre, Storm Mage and Blasphemy.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 14 40, SummonSkeletalStormMagesPlayer level 14 40, SummonSkeletalClericsPlayer level 14 21, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3 60; authored Omen Sceptre 38% increased Spirit, Ceremonial Robe +56 Spirit (affix level 65 <= ilvl 67), Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
                 "satisfied": true,
@@ -1679,9 +1679,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 57 / Dex 17 / Int 105 meet authored base and gem requirements (Stone Tower Shield 52 Strength; Omen Sceptre 25 Int; Ceremonial Robe 98 Int; Magus Tiara 86 Int; Adorned Gloves 76 Int; Elaborate Sandals 81 Int; active gems need Int 103); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 57 / Dex 17 / Int 115 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Stone Tower Shield 52 Str; Magus Tiara 86 Int; Ceremonial Robe 98 Int; Adorned Gloves 76 Int; Elaborate Sandals 81 Int; active gems need Int 103; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1695,7 +1695,7 @@
           "id": "endgame-es",
           "level": 85,
           "label": "Block, ES recovery and the fourth award",
-          "summary": "The defensive shell arrives: Stone Tower Shield in Weapon 2 with its Raise Shield implicit, block notables and Energy Shield recovery behind them; the authored gear is this single sceptre-and-shield set. The fourth trial re-takes Loyal Hellhound and the Minion Life node, so the finished eight points are Vassal of K'Tash, Altered Flesh, Beidat's Will, the Hound and the small minion/life nodes. With 353 Spirit, four Arsonists (156), the 50-Spirit Vaal Guard, Storm Mage (39), Cleric (20) and Blasphemy (60) reserve 325; this is the first step where four Arsonists with the utilities fit. Loyal Pack is not a like-for-like swap: it needs a four-point path and displaces another branch.",
+          "summary": "The defensive shell arrives: Stone Tower Shield in Weapon 2 with its Raise Shield implicit, block notables and Energy Shield recovery behind them; the authored gear is this single sceptre-and-shield set. The fourth trial re-takes Loyal Hellhound and the Minion Life node, so the finished eight points are Vassal of K'Tash, Altered Flesh, Beidat's Will, the Hound and the small minion/life nodes. With the conservative 353-Spirit ledger, four Arsonists (156), the 50-Spirit Vaal Guard, Storm Mage (39), Cleric (20) and Blasphemy (60) reserve 325; this is the first step where four Arsonists with the utilities fit. Loyal Pack is not a like-for-like swap: it needs a four-point path and displaces another branch.",
           "main": "Bind Spectre",
           "gems": [
             {
@@ -1772,11 +1772,12 @@
               ]
             }
           ],
-          "watch": "Re-taking the Hound costs two points at the fourth trial; confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game because they have no pinned 1.0 values and are excluded from the 353-Spirit ledger. The four-gem links need Lesser Jeweller's Orbs and the five-gem Arsonist link needs a Greater Jeweller's Orb; keep the previous links until owned. Keep the tower shield in Weapon 2 for Raise Shield; no second weapon set is authored. Loyal Pack is not a like-for-like swap: its four-point path displaces another branch.",
+          "watch": "Re-taking the Hound costs two points at the fourth trial; confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game because they have no pinned 1.0 values and are excluded from the conservative 353-Spirit ledger. That ledger does not apply the allocated Profane Commander +4% increased Spirit, Beidat's Will Spirit from maximum Life, or Self Sacrificing (40% increased minion reservation efficiency and 20% reduced non-minion reservation efficiency, which raises Blasphemy from 60 to about 75). If confirmed unknowns exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy. Both five-gem links (Bind Spectre and Arsonist) need Greater Jeweller's Orbs and each four-gem link needs a Lesser Jeweller's Orb; keep the previous links until owned. Keep the tower shield in Weapon 2 for Raise Shield; no second weapon set is authored. Keep eleven Strength, two Dexterity and twenty-seven Intelligence Attribute nodes (Str 62 / Dex 17 / Int 160 including Pure Energy); plan six more Strength nodes for Royal Tower Shield's 91 Strength at Lv100. Loyal Pack is not a like-for-like swap: its four-point path displaces another branch.",
           "goals": [
             "Take Restless Dead, Melding, Heavy Buffer and the block cluster before any further minion damage.",
             "Hold 75% fire resistance with Beidat's Will's life reservation active.",
-            "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping."
+            "Keep one pure Energy Shield chest for boss invitations and one Spirit chest for mapping.",
+            "Keep eleven Strength Attribute nodes (Str 62) for the Stone Tower Shield, then plan six more Strength nodes to reach Royal Tower Shield's 91 Strength at Lv100."
           ],
           "lookFor": [
             {
@@ -1816,7 +1817,7 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "353 Spirit (100 x 1.42 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 19 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 19 39 + Cleric level 19 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). This is the first step where four Arsonists with the utilities fit. Hound, Demon Magus and Omen Malice cost are UNKNOWN and excluded. This is a conservative floor: it omits Profane Commander 4% increased Spirit, Beidat's Will Spirit from maximum life, and Self Sacrificing reservation efficiency; Blasphemy reservation is counted at its base 60 rather than the modified cost.",
+                "context": "353 Spirit (100 x 1.42 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 19 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 19 39 + Cleric level 19 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). This is the first step where four Arsonists with the utilities fit. Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Profane Commander, Beidat's Will and Self Sacrificing are allocated, but their reservation effects are not applied here; Blasphemy is charged at base 60 rather than about 75 from Self Sacrificing's 20% reduced non-minion reservation efficiency, its 40% increased minion reservation efficiency is not applied, and Beidat's Will Spirit from maximum Life is not counted. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 19 39, SummonSkeletalStormMagesPlayer level 19 39, SummonSkeletalClericsPlayer level 19 20, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3+Interlude 100; authored Omen Sceptre 42% increased Spirit, Vile Robe +61 Spirit, Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
                 "satisfied": true,
@@ -1839,9 +1840,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 62 / Dex 17 / Int 150 meet authored base and gem requirements (Stone Tower Shield 52 Strength; Omen Sceptre 25 Int; Vile Robe 121 Int; Ancestral Tiara 115 Int; Vaal Gloves 94 Int; Sandsworn Sandals 101 Int; active gems need Int 147); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 62 / Dex 17 / Int 160 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Stone Tower Shield 52 Str; Ancestral Tiara 115 Int; Vile Robe 121 Int; Vaal Gloves 94 Int; Sandsworn Sandals 101 Int; active gems need Int 147; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -1929,11 +1930,12 @@
               ]
             }
           ],
-          "watch": "If Minion Mastery does not increase Bind Spectre's level, use Elemental Army instead. The six-gem spectre link needs a Perfect Jeweller's Orb (drop level 65), the five-gem Arsonist link needs a Greater Jeweller's Orb (drop level 45), and each four-gem link needs a Lesser Jeweller's Orb; keep the previous shorter links until owned. Hound, Demon Magus and Omen Sceptre Malice Spirit costs remain UNKNOWN in pinned 1.0 data; the 357-Spirit ledger covers four Arsonists, a 50-Spirit Vaal Guard, Storm Mage, Cleric and Blasphemy at 325. Check Genesis minion modifier tiers before crafting.",
+          "watch": "Bind Spectre is optional: skipping it frees its 50-Spirit reservation for the unknown Hound, Demon Magus and Malice costs or other reservations, with an Arsonist-only fallback losing the spectre's utility. If Minion Mastery does not increase Bind Spectre's level, use Elemental Army instead. The six-gem Bind Spectre link needs a Perfect Jeweller's Orb (drop level 65) after its five-gem Greater Jeweller's Orb; the five-gem Arsonist link needs a Greater Jeweller's Orb (drop level 45), and each four-gem link needs a Lesser Jeweller's Orb; keep the previous shorter links until owned. Hound, Demon Magus and Omen Sceptre Malice Spirit costs remain UNKNOWN in pinned 1.0 data; the conservative 357-Spirit ledger covers four Arsonists, a 50-Spirit Vaal Guard, Storm Mage, Cleric and Blasphemy at 325 but does not apply the allocated Profane Commander +4% increased Spirit, Beidat's Will Spirit from maximum Life, or Self Sacrificing (40% increased minion reservation efficiency and 20% reduced non-minion reservation efficiency, which raises Blasphemy from 60 to about 75). If confirmed unknowns exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy. Take six more Strength Attribute nodes (17 total; Str 92 including Pure Energy) to meet Royal Tower Shield's 91 Strength, with two Dexterity and twenty-nine Intelligence nodes (Int 170). Genesis crafted modifier tiers and availability are UNKNOWN; confirm before crafting.",
           "goals": [
             "Finish the block cluster with Defender's Resolve, Sentinels and Holy Protector.",
             "Push Bind Spectre and the spectre supports to 20% quality before buying another damage roll.",
-            "Recraft the ring and belt with Genesis minion modifiers, one slot at a time."
+            "Take six more Strength Attribute nodes (17 total; Str 92 including Pure Energy) to meet Royal Tower Shield's 91 Strength, plus two Intelligence nodes (29 total; Int 170).",
+            "Recraft the ring and belt with Genesis minion modifiers (tiers and availability UNKNOWN in pinned 1.0 data), one slot at a time."
           ],
           "lookFor": [
             {
@@ -1948,10 +1950,11 @@
             {
               "slot": "ring",
               "mods": [
-                "Genesis minion modifier",
+                "Minions have increased Skill Speed with Command Skills (Genesis crafted)",
                 "life",
                 "fire resistance"
-              ]
+              ],
+              "note": "Pinned Genesis ring target: 'Minions have (20-30)% increased Skill Speed with Command Skills'; tiers and availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis affix is authored."
             },
             {
               "slot": "jewels",
@@ -1973,7 +1976,7 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "357 Spirit (100 x 1.46 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 20 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 20 39 + Cleric level 20 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). Hound, Demon Magus and Omen Malice cost are UNKNOWN and excluded. This is a conservative floor: it omits Profane Commander 4% increased Spirit, Beidat's Will Spirit from maximum life, and Self Sacrificing reservation efficiency; Blasphemy reservation is counted at its base 60 rather than the modified cost.",
+                "context": "357 Spirit (100 x 1.46 local Spirit + 61 body + 50 amulet + 100 quest) covers four Arsonists level 20 at 39 each (156) + Vaal Guard spectre 50 + Storm Mage level 20 39 + Cleric level 20 20 + Blasphemy 60 = 325 (53/62 spectre reaches 328/337). Hound, Demon Magus and Omen Malice costs are UNKNOWN and excluded. This is a conservative ledger: Profane Commander, Beidat's Will and Self Sacrificing are allocated, but their reservation effects are not applied here; Blasphemy is charged at base 60 rather than about 75 from Self Sacrificing's 20% reduced non-minion reservation efficiency, its 40% increased minion reservation efficiency is not applied, and Beidat's Will Spirit from maximum Life is not counted. If confirmed Hound, Demon Magus and Malice costs exceed the resulting headroom, drop the Hound first, then the Cleric (20), then one Arsonist (39), keeping the spectre, Storm Mage and Blasphemy.",
                 "status": "validated",
                 "source": "Pinned PoB2 v0.26.0 SummonSkeletalArsonistsPlayer level 20 39, SummonSkeletalStormMagesPlayer level 20 39, SummonSkeletalClericsPlayer level 20 20, Blasphemy 60, Spectres.lua VaalGuardMortarLiving 50 (other Vaal Guard 53/62); quest Act 1+Act 3+Interlude 100; authored Omen Sceptre 46% increased Spirit, Flowing Raiment +61 Spirit, Stellar Amulet +50 Spirit; illegal ring Spirit mod removed.",
                 "satisfied": true,
@@ -1996,9 +1999,9 @@
               },
               {
                 "check": "equipment-requirement",
-                "context": "Attributed totals Str 92 / Dex 17 / Int 160 meet authored base and gem requirements (Royal Tower Shield 91 Strength; Omen Sceptre 25 Int; Flowing Raiment 121 Int; Ancestral Tiara 115 Int; Sirenscale Gloves 101 Int; Sekhema Sandals 108 Int; active gems need Int 157); base drop levels and required levels are at or below the step level and item level.",
+                "context": "Attributed totals Str 92 / Dex 17 / Int 170 (including Pure Energy's +10 Intelligence) meet authored base and active-gem requirements (Omen Sceptre 12 Str / 25 Int; Royal Tower Shield 91 Str; Ancestral Tiara 115 Int; Flowing Raiment 121 Int; Sirenscale Gloves 101 Int; Sekhema Sandals 108 Int; active gems need Int 157; the granted Malice implicit needs Str 24 / Int 58); base drop levels and required levels are at or below the step level and item level.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 gem levelRequirements and attribute formula (CalcTools.getGemStatRequirement); authored tree.attributeOverrides plus explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
+                "source": "Pinned RePoE 1.0.0.2.4 base_items requirements and drop_level; pinned PoB2 v0.26.0 Gems.lua reqStr/reqDex/reqInt and CalcTools.getGemStatRequirement at each exported gem's reqLevel; authored tree.checkpoints (including Pure Energy's +10 Intelligence), tree.attributeOverrides and explicit gear attributes. Base implicits (Lapis/Stellar amulets and Stellar all-attribute line) are not needed to meet the thresholds and only add headroom.",
                 "satisfied": true
               }
             ]
@@ -2031,7 +2034,7 @@
   ],
   "guide": {
     "summary": {
-      "text": "Start with Volcano and Skeletal Sniper gas arrows before switching to Skeletal Arsonists. Vaal Guard spectres can take over later, but stay with Arsonists if performance suffers. Vassal of K’Tash adds a Demon Magus using socketed spells. Seek minion levels on a sceptre and improve Energy Shield, armour and block.",
+      "text": "Start with Volcano and Skeletal Sniper gas arrows before switching to Skeletal Arsonists. Vaal Guard spectres can take over later, but stay with Arsonists if performance suffers; skipping Bind Spectre frees its 50-Spirit reservation for another Arsonist or other costs. Vassal of K'Tash adds a Demon Magus using socketed spells. Seek minion levels on a sceptre and improve Energy Shield, armour and block.",
       "facts": [
         "The 1.0.0 Infernalist adds Vassal of K'Tash (Demon Magus) and Loyal Pack, removes Bringer of Flame, Grinning Immolation and Seething Body, turns Altered Flesh into fire conversion and raises the Beidat reservations to 33% of life."
       ]
@@ -2046,9 +2049,9 @@
       ]
     },
     "maps": {
-      "text": "At Lv45 take Loyal Hellhound from the second trial; Loyalty cannot support it in 1.0 because it requires Companion, so use Minion Mastery. Four-gem links need Lesser Jeweller's Orbs, the five-gem Arsonist link needs a Greater Jeweller's Orb, and the six-gem Spectre link at Lv100 needs a Perfect Jeweller's Orb; keep shorter links until the orbs are owned. At Lv62 refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in pinned data. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat's Will reserves one-third of life. Omen Sceptre grants Malice as its base implicit, not an explicit modifier. Confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game; they are excluded from the Spirit ledgers.",
+      "text": "At Lv45 take Loyal Hellhound from the second trial; Loyalty cannot support it in 1.0 because it requires Companion, so use Minion Mastery. At that step the five-gem Bind Spectre link needs a Greater Jeweller's Orb (drop level 45); from Lv62 the five-gem Arsonist link needs a second Greater Jeweller's Orb. Four-gem links need Lesser Jeweller's Orbs, and the six-gem Spectre link at Lv100 needs a Perfect Jeweller's Orb (drop level 65); keep shorter links until the orbs are owned. At Lv62 refund Loyal Hellhound and the Minion Life ascendancy node for Altered Flesh and Beidat's Will; the gold respec cost is UNKNOWN in pinned data. Altered Flesh shifts physical, cold and lightning damage to fire; prioritize fire resistance, maximum fire resistance and Dousing Charm. Beidat's Will reserves one-third of life. Omen Sceptre grants Malice as its base implicit, not an explicit modifier. Confirm Hound, Demon Magus and Omen Sceptre Malice Spirit costs in game; they are excluded from the Spirit ledgers.",
       "facts": [
-        "Bind the Vaal Guard bomber in Utzaal; the pinned mortar variant reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62).",
+        "Bind the Vaal Guard bomber in Utzaal; the pinned mortar variant reserves 50 Spirit (other Vaal Guard variants reserve 53 or 62). Bind Spectre is optional: skipping it frees that reservation for another Arsonist or other costs, with the Arsonist-only loadout as the fallback.",
         "Altered Flesh converts 15% physical taken and 20% cold and lightning taken to fire; fire resistance and the Dousing Charm are the requirement.",
         "The third trial refunds Loyal Hellhound and the Minion Life ascendancy node; the fourth re-takes them, so the final eight-point allocation holds one Hound.",
         "Loyalty cannot support the 1.0 Hound because it requires Companion; Minion Mastery is the replacement support.",
@@ -2122,9 +2125,19 @@
       "notes": [
         "Fixed pinned 1.0 support links: replaced Minion Splash I with Muster (and Ignite I in the endgame Arsonist link) and replaced Loyalty on the Hound with Minion Mastery; removed Hound from Lv31 and introduced it at Lv45 after the second trial.",
         "Added legal Spirit gear and explicit ledgers: 130 Spirit covers Raging Spirits + two Snipers at Lv10, 176 covers one Arsonist + two Snipers + Raging Spirits at Lv14, 218 covers two Arsonists + Raging Spirits + Blasphemy at Lv26, 216 covers two Arsonists + Vaal Guard + Blasphemy at Lv31, 262 covers three Arsonists at Lv45, 304 covers three Arsonists + utilities at Lv62, 353 covers four Arsonists + utilities at Lv85 and 357 covers them at Lv100.",
-        "Named legal bases matching authored Strength and Intelligence (Rattling/Lupine/Ochre/Devotional/Omen Sceptres; Splintered/Painted/Braced/Effigial/Rampart/Stone/Royal Tower Shields; legal Energy Shield armour, belt and amulet bases); fixed Magic affix pairs (opening sceptres now use one prefix and one suffix) and made campaign-spirits Ring 2 RARE; replaced illegal ring Spirit mods and fake charm-slot mods with the Act 2 reward and legal Has +1 Charm Slot suffixes; kept every authored affix within its legal tier for the item level and rarity, including campaign-arsonist using one charm until the Valley of the Titans reward.",
+        "Named legal bases matching authored Strength and Intelligence (Rattling/Lupine/Ochre/Devotional/Omen Sceptres; Splintered/Painted/Braced/Effigial/Rampart/Stone/Royal Tower Shields; legal Energy Shield armour, belt and amulet bases); fixed Magic affix pairs (opening sceptres now use one prefix and one suffix) and made campaign-spirits Ring 2 RARE; replaced illegal ring Spirit mods and fake charm-slot mods with belt base implicit rolls plus the Act 2 Valley of the Titans +1 Charm Slot reward; the pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not claimed as a normal roll; kept every authored affix within its legal tier for the item level and rarity, including campaign-arsonist using one charm until the Valley of the Titans reward.",
         "Moved the Lesser Jeweller's Orb instruction to Lv26, split Demon Magus to one spell plus the meta gem, removed the socketed Malice gem in favour of the Omen Sceptre implicit, rewrote bossing to the endgame loadout, aligned act metadata and tree goals, explained unknown gold respec costs, and qualified Loyal Pack, Cleric timing and unknown Hound/Demon Magus/Malice Spirit costs.",
         "Kept availability wording precise: Raging Spirits requires character level 10 (base drop level 11), Blasphemy level 26 (drop level 27), Skeletal Cleric level 52 (drop level 53) and Firestorm level 41 (drop level 42)."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Included Pure Energy's +10 Intelligence in every equipment-requirement total, corrected base and active-gem requirement wording, and removed the false level-1 Dexterity requirement at campaign-command.",
+        "Removed the zero-weight Has +1 Charm Slot suffix from belts; three-charm steps now rely on an authored 2-slot belt base implicit roll plus the Act 2 Valley of the Titans +1 Charm Slot reward.",
+        "Clarified that Profane Commander, Beidat's Will and Self Sacrificing are allocated where shown while the conservative Spirit ledgers do not apply their effects, including Blasphemy at base 60 versus about 75 under Self Sacrificing; added explicit drop priorities for unknown Hound, Demon Magus and Malice costs.",
+        "Gated both five-gem Bind Spectre and Arsonist links on Greater Jeweller's Orbs (Lv45/Lv62) with four-gem fallbacks, added the maps-entry socket gate/fallback, replaced the Genesis mod placeholder with pinned target notes, added endgame Strength Attribute instructions for Royal Tower Shield's 91 Strength, and qualified the optional Bind Spectre swap with the Arsonist-only fallback and freed 50 Spirit."
       ]
     }
   ],
@@ -2274,7 +2287,8 @@
         "mods": [
           "+18 to maximum Life",
           "+8% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans +1 Charm Slot reward adds the second at Lv26."
       },
       {
         "slot": "Amulet",
@@ -2391,7 +2405,8 @@
         "mods": [
           "+39 to maximum Life",
           "+15% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit supplies one charm slot here; the Act 2 Valley of the Titans +1 Charm Slot reward adds the second at Lv26."
       },
       {
         "slot": "Amulet",
@@ -2510,7 +2525,8 @@
         "mods": [
           "+55 to maximum Life",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit plus the Act 2 Valley of the Titans +1 Charm Slot reward support two charms."
       },
       {
         "slot": "Amulet",
@@ -2629,7 +2645,8 @@
         "mods": [
           "+65 to maximum Life",
           "+20% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt base implicit plus the Act 2 Valley of the Titans +1 Charm Slot reward support two charms."
       },
       {
         "slot": "Amulet",
@@ -2750,9 +2767,9 @@
         "budget": "authored",
         "mods": [
           "+75 to maximum Life",
-          "+28% to Cold Resistance",
-          "Has +1 Charm Slot"
-        ]
+          "+28% to Cold Resistance"
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
@@ -2875,9 +2892,9 @@
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "+30% to Cold Resistance",
-          "Has +1 Charm Slot"
-        ]
+          "+30% to Cold Resistance"
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
@@ -3000,9 +3017,9 @@
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
-          "+32% to Cold Resistance",
-          "Has +1 Charm Slot"
-        ]
+          "+32% to Cold Resistance"
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed."
       },
       {
         "slot": "Amulet",
@@ -3126,10 +3143,9 @@
         "budget": "authored",
         "mods": [
           "+105 to maximum Life",
-          "+34% to Cold Resistance",
-          "Genesis minion damage modifier",
-          "Has +1 Charm Slot"
-        ]
+          "+34% to Cold Resistance"
+        ],
+        "note": "Charm slots: the belt base implicit must roll 2 Charm Slots (the 1-3 implicit roll is an authored target) plus the Act 2 Valley of the Titans +1 reward for three charms. The pinned explicit Has +1 Charm Slot suffix has weightVal {0,0} normal-spawn and is not assumed. Genesis target: pinned GenesisTreeBeltMinionDamagePerDifferentCommandSkillUsedLast15SecondsCrafted template is '(7-12)% increased Minion Damage per different Command Skill used in the past 15 seconds'; tier and crafting availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis mod is authored."
       },
       {
         "slot": "Amulet",
@@ -3150,11 +3166,11 @@
         "ilvl": 86,
         "budget": "authored",
         "mods": [
-          "Genesis minion damage modifier",
           "+38% to Fire Resistance",
           "+55 to maximum Life",
           "+15% to Chaos Resistance"
-        ]
+        ],
+        "note": "Genesis target: pinned GenesisTreeRingCommandSkillSpeedCrafted template is 'Minions have (20-30)% increased Skill Speed with Command Skills'; tier and crafting availability are UNKNOWN in pinned 1.0 data, so no numeric Genesis mod is authored."
       },
       {
         "slot": "Ring 2",
