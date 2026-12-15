@@ -4,6 +4,7 @@ import argparse
 import base64
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +17,40 @@ import zlib
 ROOT = Path(__file__).resolve().parents[2]
 META = ("source", "league", "patch", "mode", "snapshot", "variant", "character")
 MAX_XML = 16 * 1024 * 1024
+DEFAULT_LEVEL_WINDOW = 5
+WEAPON_SLOTS = ("Weapon 1", "Weapon 2", "Weapon 1 Swap", "Weapon 2 Swap")
+
+
+@lru_cache(maxsize=None)
+def registry(game):
+    path = ROOT / ("src/generated/poe2/gems.json" if game == "poe2" else "src/core/builds/pob1-metadata.json")
+    return json.loads(path.read_text()).get("gems", {}) if path.is_file() else {}
+
+
+def gem_fact(game, gem):
+    name = gem.get("nameSpec") or gem.get("name") or gem.get("skillId") or gem.get("gemId")
+    candidates = registry(game).get(name, [])
+    exact = [r for r in candidates if gem.get("gemId") and gem["gemId"] in (r.get("id"), r.get("gameId"), r.get("gemId"))]
+    if exact:
+        candidates = exact
+    kinds = {r.get("kind") or ("support" if r.get("support") else "skill") for r in candidates}
+    role = next(iter(kinds)) if len(kinds) == 1 else "unknown"
+    if role == "unknown" and "supportgem" in gem.get("gemId", "").lower():
+        role = "support"
+    tags = sorted(set.intersection(*(set(r.get("tags", [])) for r in candidates))) if candidates else []
+    types = {r.get("gemType") for r in candidates if r.get("gemType")}
+    return {"name": name, "role": role, "tags": tags, "gemType": next(iter(types)) if len(types) == 1 else None}
+
+
+def gem_detail(game, gem):
+    return {**gem_fact(game, gem), "level": gem.get("level"), "quality": gem.get("quality"),
+            "attributes": dict(gem)}
+
+
+def weapon_sets(skill):
+    if not any(k in skill for k in ("set1", "set2")):
+        return None
+    return [i for i in (1, 2) if skill.get(f"set{i}") == "true"] if all(skill.get(f"set{i}") in ("true", "false") for i in (1, 2)) else None
 
 
 def decode(code, game):
@@ -60,10 +95,10 @@ def decode(code, game):
     if skillset is not None:
         for skill in skillset.findall("Skill"):
             gems = [dict(g.attrib) for g in skill.findall("Gem") if g.get("enabled", "true") != "false"]
-            groups.append({"slot": skill.get("slot"), "enabled": skill.get("enabled", "true") != "false",
-                           "gems": [{"name": g.get("nameSpec") or g.get("skillId") or g.get("gemId"),
-                                     "level": g.get("level"), "quality": g.get("quality"),
-                                     "role": "support" if "support" in (g.get("gemId", "") + g.get("skillId", "")).lower() else "unknown"} for g in gems]})
+            groups.append({"slot": skill.get("slot"), "label": skill.get("label"),
+                           "enabled": skill.get("enabled", "true") != "false",
+                           "weaponSets": weapon_sets(skill.attrib), "attributes": dict(skill.attrib),
+                           "gems": [gem_detail(game, g) for g in gems]})
     itemset = active("Items", "ItemSet", "activeItemSet")
     items = {i.get("id"): i.text or "" for i in root.findall("./Items/Item")}
     gear = {}
@@ -77,7 +112,8 @@ def decode(code, game):
             "treeVersion": spec.get("treeVersion"), "nodes": nodes,
             "masteryEffects": spec.get("masteryEffects"), "treeAttributes": dict(spec.attrib),
             "skills": groups if skillset is not None else None,
-            "gear": gear or None,
+            "gear": gear or None, "itemSetAttributes": dict(itemset.attrib) if itemset is not None else None,
+            "buildStats": {s.get("stat"): s.get("value") for s in build.findall("PlayerStat") if s.get("stat")},
             "alternateTrees": len(specs) - 1}
 
 
@@ -89,12 +125,22 @@ def write_json(path, data):
 
 
 def profiles(folder):
-    return [json.loads(p.read_text()) for p in sorted((folder / "profiles").glob("*.json"))]
+    records = []
+    for path in sorted((folder / "profiles").glob("*.json")):
+        record = json.loads(path.read_text())
+        # Enrich legacy records in memory. Never overwrite the original code or provenance.
+        if record.get("code"):
+            try:
+                record.update(decode(record["code"], record["game"]))
+            except (ValueError, zlib.error, ET.ParseError):
+                record["decodeWarning"] = "Could not enrich stored code; original decoded fields retained."
+        records.append(record)
+    return records
 
 
 def import_lines(lines, folder, args):
     meta = {key: getattr(args, key) or "unknown" for key in META}
-    known = {p["id"] for p in profiles(folder)}
+    known = {p.stem for p in (folder / "profiles").glob("*.json")}
     for line in lines:
         line = line.strip()
         if not line:
@@ -143,6 +189,73 @@ def gear_names(p):
     return {f"{slot}: " + " / ".join(text.splitlines()[:3]) for slot, text in (p["gear"] or {}).items()}
 
 
+def active_groups(p):
+    return [s for s in p.get("skills") or [] if s.get("enabled")]
+
+
+def group_details(p):
+    return [{"slot": s.get("slot"), "label": s.get("label"), "weaponSets": s.get("weaponSets"),
+             "skills": [g["name"] for g in s["gems"] if g.get("name") and g.get("role") == "skill"],
+             "supports": [g["name"] for g in s["gems"] if g.get("name") and g.get("role") == "support"],
+             "unknown": [g["name"] for g in s["gems"] if g.get("name") and g.get("role") == "unknown"],
+             "minions": [g["name"] for g in s["gems"] if g.get("name") and "minion" in g.get("tags", []) and g.get("role") == "skill"],
+             "persistentSkillCandidates": [g["name"] for g in s["gems"] if g.get("name") and g.get("role") == "skill"
+                                          and ("persistent" in g.get("tags", []) or g.get("gemType") == "Spirit")]}
+            for s in active_groups(p)]
+
+
+@lru_cache(maxsize=None)
+def pinned_tree(game):
+    path = ROOT / ("src/generated/poe2/pob2-metadata.json" if game == "poe2" else "src/core/builds/pob1-metadata.json")
+    data = json.loads(path.read_text()) if path.is_file() else {}
+    return data.get("tree", data)
+
+
+def ascendancy_nodes(p):
+    nodes = pinned_tree(p["game"]).get("nodes", {})
+    name = p.get("ascendancy")
+    # Restrict to exact class name and metadata-classified nodes; missing
+    # registry coverage is not an empty allocation.
+    if not name or not nodes or not any(n.get("ascendancyName") for n in nodes.values()):
+        return None
+    covered = [n for n in p["nodes"] if str(n) in nodes]
+    if len(covered) != len(p["nodes"]):
+        return None
+    return [n for n in covered if normalized(nodes[str(n)].get("ascendancyName")) == normalized(name)]
+
+
+@lru_cache(maxsize=None)
+def weapon_bases(game):
+    if game == "poe2":
+        return {name: record.get("type") for name, record in pinned_tree(game).get("bases", {}).items()}
+    path = ROOT / "src/core/data/base-types.json"
+    return {r["name"]: r.get("itemClass") for r in json.loads(path.read_text()).get("items", [])} if path.is_file() else {}
+
+
+def weapon_layout(p):
+    gear = p.get("gear")
+    if gear is None:
+        return None
+    # Raw headers retain the actual item name/base where present; no invented
+    # offhand or inferred weapon class from modifier text.
+    return {str(i): {slot: gear[slot].splitlines()[:3] if slot in gear else None
+                     for slot in WEAPON_SLOTS[(i-1)*2:i*2]} for i in (1, 2)}
+
+
+def weapon_configuration(p):
+    layout = weapon_layout(p)
+    if layout is None:
+        return None
+    bases = weapon_bases(p["game"])
+    result = {}
+    for number, slots in layout.items():
+        result[number] = {}
+        for slot, header in slots.items():
+            candidates = [(line.strip(), bases[line.strip()]) for line in header or [] if line.strip() in bases]
+            result[number][slot] = {"base": candidates[-1][0], "type": candidates[-1][1]} if candidates else None
+    return result
+
+
 def cohort_key(p):
     m = p["metadata"]
     return tuple(m[k] for k in ("league", "patch", "mode", "variant")) + (p["treeVersion"], p["class"], p["ascendancy"])
@@ -177,6 +290,16 @@ def analyze(folder, game, build):
                 "supports": frequency([{g["name"] for s in p["skills"] if s["enabled"] for g in s["gems"] if g["name"] and g["role"] == "support"} for p in group if p["skills"] is not None]),
                 "gemGroups": frequency([{" + ".join(g["name"] for g in s["gems"] if g["name"]) for s in p["skills"] if s["enabled"] and s["gems"]} for p in group if p["skills"] is not None]),
                 "gear": frequency([gear_names(p) for p in group if p["gear"] is not None]),
+                "ascendancyNodes": frequency([n for p in group if (n := ascendancy_nodes(p)) is not None]),
+                "missingAscendancyNodeClassification": sum(ascendancy_nodes(p) is None for p in group),
+                "activeSkills": frequency([{g for s in group_details(p) for g in s["skills"]} for p in group if p["skills"] is not None]),
+                "minionSkills": frequency([{g for s in group_details(p) for g in s["minions"]} for p in group if p["skills"] is not None]),
+                "persistentSkillCandidates": frequency([{g for s in group_details(p) for g in s["persistentSkillCandidates"]} for p in group if p["skills"] is not None]),
+                "observations": [{"id": p["id"], "groups": group_details(p) if p["skills"] is not None else None,
+                                  "weaponSets": weapon_layout(p), "weaponConfiguration": weapon_configuration(p), "itemSetAttributes": p.get("itemSetAttributes"),
+                                  "reservationStats": {k: v for k, v in p.get("buildStats", {}).items()
+                                                       if "spirit" in k.lower() or "reserv" in k.lower()},
+                                  "decodeWarning": p.get("decodeWarning")} for p in group],
                 "missingSkills": sum(p["skills"] is None for p in group),
                 "missingGear": sum(p["gear"] is None for p in group),
                 "provenance": [{"id": p["id"], "metadata": p["metadata"], "alternateTrees": p["alternateTrees"]} for p in group]})
@@ -202,7 +325,7 @@ def analyze(folder, game, build):
                              "Representative nodes: " + ", ".join(map(str, l["representative"]["nodes"])),
                              "Representative ascendancy: " + str(l["representative"]["ascendancy"]),
                              f"Missing skills: {l['missingSkills']}; missing gear: {l['missingGear']}"])
-            for field in ("passives", "ascendancies", "gems", "supports", "gemGroups", "gear"):
+            for field in ("passives", "ascendancies", "ascendancyNodes", "gems", "activeSkills", "supports", "minionSkills", "persistentSkillCandidates", "gemGroups", "gear"):
                 markdown.append(f"- {field}: " + "; ".join(f"{r['value']} ({r['count']}/{r['sampleCount']})" for r in l[field]))
     (folder / "analysis.md").write_text("\n".join(markdown) + "\n")
     return result
@@ -213,55 +336,187 @@ def guide_path(game, build):
     return path if path.is_file() else None
 
 
-def compare(folder, game, build, analysis):
+def normalized(value):
+    return re.sub(r"[^a-z0-9]", "", str(value).lower()) if value else ""
+
+
+def guide_groups(step):
+    return [{"slot": group.get("slot"), "weaponSets": group.get("weaponSets"),
+             "gems": [g if isinstance(g, str) else g.get("name") for g in group.get("gems", [])
+                      if isinstance(g, str) or isinstance(g, dict) and g.get("name")]}
+            for group in step.get("gems", [])]
+
+
+def compatibility(identity, guide, step, level, context):
+    mismatches, unknown = [], []
+    for field, expected in (("class", guide.get("className") or guide.get("class")),
+                            ("league", guide.get("season") or context.get("league")),
+                            ("patch", guide.get("patch") or context.get("patch"))):
+        actual = identity.get(field)
+        if not expected or not actual or actual == "unknown":
+            unknown.append(field)
+        elif normalized(actual) != normalized(expected):
+            mismatches.append(field)
+    asc = identity.get("ascendancy")
+    expected = guide.get("ascendancy") or guide.get("ascendancyId")
+    # Unascended campaign characters are not proof of another archetype.
+    if not asc or normalized(asc) in ("none", "unknown", normalized(identity.get("class"))):
+        unknown.append("ascendancy")
+    elif expected and normalized(asc) != normalized(expected):
+        mismatches.append("ascendancy")
+    for field in ("mode", "variant", "treeVersion"):
+        if not identity.get(field) or identity[field] == "unknown":
+            unknown.append(field)
+    main = step.get("main")
+    seen = {g["value"] for g in level["gems"]}
+    signature = ("unknown" if not main or level["missingSkills"] == level["sampleCount"]
+                 else "present in cohort" if main in seen else "not observed")
+    if signature != "present in cohort":
+        unknown.append("checkpoint main skill")
+    return {"status": "incompatible" if mismatches else "unverified" if unknown else "context matches; variant requires review",
+            "mismatches": mismatches, "unknown": unknown, "signature": signature}
+
+
+def guide_gear(guide, step):
+    return guide.get("gear", {}).get(step["id"], guide.get("measurements", {}).get(step["id"], {}).get("gear", step.get("lookFor")))
+
+
+def compare_weapons(game, gear, observations):
+    bases = weapon_bases(game)
+    expected = {}
+    for item in gear or []:
+        if not isinstance(item, dict):
+            continue
+        slot = "Weapon 2" if item.get("slot") == "Shield" else item.get("slot")
+        if slot in WEAPON_SLOTS:
+            base = item.get("base") or item.get("baseType")
+            expected[slot] = {"base": base, "type": bases.get(base)}
+    return {"authored": expected, "samples": [
+        {"id": o["id"], "slots": {slot: {
+            "observed": actual,
+            "typeMatch": None if not expected[slot]["type"] or not actual or not actual["type"]
+            else expected[slot]["type"] == actual["type"]}
+            for slot in expected
+            for actual in [(o["weaponConfiguration"] or {}).get("2" if slot.endswith(" Swap") else "1", {}).get(slot)]}}
+        for o in observations]}
+
+
+def compare_links(authored_groups, observations):
+    results = []
+    for group in authored_groups:
+        if not group["gems"]:
+            continue
+        main = group["gems"][0]
+        links = set(group["gems"][1:])
+        samples = []
+        for observation in observations:
+            groups = observation["groups"]
+            if groups is None:
+                continue
+            candidates = [g for g in groups if main in g["skills"] or main in g["unknown"]]
+            samples.append({"id": observation["id"], "matches": [
+                {"observedLinks": sorted(set(g["supports"] + g["skills"] + g["unknown"]) - {main}),
+                 "missingAuthoredLinks": sorted(links - set(g["supports"] + g["skills"] + g["unknown"])),
+                 "weaponSets": g["weaponSets"],
+                 "weaponSetMatch": None if group["weaponSets"] is None or g["weaponSets"] is None
+                 else set(group["weaponSets"]) == set(g["weaponSets"])}
+                for g in candidates]})
+        results.append({"main": main, "authoredLinks": sorted(links), "weaponSets": group["weaponSets"],
+                        "sampleCount": len(samples), "matchingSamples": sum(bool(s["matches"]) for s in samples),
+                        "samples": samples})
+    return results
+
+
+def comparison_levels(levels, target, window):
+    exact = [l for l in levels if l["level"] == target]
+    if exact:
+        return exact
+    nearby = [l for l in levels if abs(l["level"] - target) <= window]
+    # Keep both equidistant neighbors, never substitute distant endgame samples.
+    return [l for l in nearby if abs(l["level"] - target) == min(abs(x["level"] - target) for x in nearby)]
+
+
+def compare(folder, game, build, analysis, window=DEFAULT_LEVEL_WINDOW):
     path = guide_path(game, build)
     if not path:
         print("No compiled guide found; comparison skipped.")
         return
     guide = json.loads(path.read_text())
+    context = context_defaults(game)
     phases = guide["steps"]
     steps = [s for phase in (phases.values() if isinstance(phases, dict) else phases) for s in phase.get("sub", [])]
     rows = []
     for step in steps:
         nodes = guide.get("tree", {}).get("checkpoints", {}).get(step["id"])
-        gems = {g for group in step.get("gems", []) for g in group.get("gems", []) if isinstance(g, str)}
+        authored_groups = guide_groups(step)
+        authored_gear = guide_gear(guide, step)
+        gems = {g for group in authored_groups for g in group["gems"]}
         match = []
         for c in analysis["cohorts"]:
-            for level in c["levels"]:
-                if level["level"] != step["level"]:
-                    continue
+            for level in comparison_levels(c["levels"], step["level"], window):
                 target = set(level["representative"]["nodes"])
+                delta = level["level"] - step["level"]
+                comp = compatibility(c["identity"], guide, step, level, context)
                 match.append({"cohort": c["identity"], "sampleCount": level["sampleCount"],
-                              "compatibility": "unverified; check patch, league, variant and class before interpretation",
+                              "compatibility": comp["status"], "compatibilityDetails": comp,
+                              "referenceLevel": level["level"], "levelDelta": delta,
+                              "comparisonKind": "nearby" if delta else "exact",
+                              "evidenceStrength": "incompatible" if comp["mismatches"] else "nearby-context-only" if delta else "exact-observation-unverified",
                               "guideOnlyNodes": sorted(set(nodes) - target) if nodes is not None else None,
                               "referenceOnlyNodes": sorted(target - set(nodes)) if nodes is not None else None,
                               "commonNodes": sorted(target & set(nodes)) if nodes is not None else None,
                               "guideOnlyGems": sorted(gems - {g["value"] for g in level["gems"]}) if level["missingSkills"] < level["sampleCount"] else None,
                               "referenceOnlyGems": sorted({g["value"] for g in level["gems"]} - gems) if level["missingSkills"] < level["sampleCount"] else None,
+                              "missingSkills": level["missingSkills"], "missingGear": level["missingGear"],
+                              "guideGroups": authored_groups, "referenceGroups": level["gemGroups"],
+                              "observations": level["observations"], "linkedSkillComparison": compare_links(authored_groups, level["observations"]),
+                              "representativeId": level["representative"]["id"],
+                              "passiveFrequencies": level["passives"], "gemFrequencies": level["gems"],
+                              "ascendancyNodeFrequencies": level["ascendancyNodes"],
+                              "missingAscendancyNodeClassification": level["missingAscendancyNodeClassification"],
                               "referenceAscendancies": level["ascendancies"], "referenceGear": level["gear"],
-                              "guideGear": guide.get("gear", {}).get(step["id"], step.get("lookFor"))})
+                              "guideGear": authored_gear, "weaponComparison": compare_weapons(game, authored_gear, level["observations"])})
+        match.sort(key=lambda m: (m["compatibility"] == "incompatible", abs(m["levelDelta"]), str(m["cohort"]), m["referenceLevel"]))
         rows.append({"step": step["id"], "level": step["level"], "matches": match,
-                     "coverage": "exact-level observations; not validated" if match else "no exact-level reference"})
-    result = {"game": game, "build": build, "guide": str(path.relative_to(ROOT)), "checkpoints": rows,
-              "warning": "Raw node differences may include class starts, ascendancy and weapon-set nodes. Not a legality or quality verdict."}
+                     "coverage": "exact-level observations; not validated" if any(not m["levelDelta"] for m in match)
+                     else "nearby-level observations; not equivalent checkpoints" if match else "no reference within level window"})
+    result = {"game": game, "build": build, "guide": str(path.relative_to(ROOT)), "checkpoints": rows, "levelWindow": window,
+              "warning": "Raw node differences may include class starts, ascendancy and weapon-set nodes. Nearby levels, incompatible cohorts and unknown metadata are not evidence of checkpoint correctness. Gem tags are classifications, not calculated reservation costs. Blank gear slots are unknown. Not a legality or quality verdict."}
     write_json(folder / "comparison.json", result)
     lines = ["# Local checkpoint comparison", "", result["warning"]]
     for row in rows:
         lines.extend(["", f"## {row['step']} (level {row['level']})", row["coverage"]])
         for m in row["matches"]:
-            lines.append("- " + json.dumps(m, ensure_ascii=False))
+            lines.extend(["", f"### Reference level {m['referenceLevel']} ({m['levelDelta']:+d}), {m['sampleCount']} samples",
+                          f"- Context: {m['compatibility']}; {m['cohort']}",
+                          f"- Signature: {m['compatibilityDetails']['signature']}",
+                          f"- Mismatches: {', '.join(m['compatibilityDetails']['mismatches']) or 'none detected'}; unknown: {', '.join(m['compatibilityDetails']['unknown']) or 'none recorded'}",
+                          f"- Missing skills / gear: {m['missingSkills']} / {m['missingGear']}",
+                          f"- Guide-only nodes: {m['guideOnlyNodes']}; reference-only nodes: {m['referenceOnlyNodes']}",
+                          f"- Guide-only gems: {m['guideOnlyGems']}; reference-only gems: {m['referenceOnlyGems']}",
+                          "- Guide groups: " + json.dumps(m["guideGroups"], ensure_ascii=False),
+                          "- Reference groups: " + "; ".join(f"{r['value']} ({r['count']}/{r['sampleCount']})" for r in m["referenceGroups"]),
+                          "- Main skill match by group: " + "; ".join(f"{r['main']} ({r['matchingSamples']}/{r['sampleCount']})" for r in m["linkedSkillComparison"]),
+                          "- Guide gear: " + json.dumps(m["guideGear"], ensure_ascii=False),
+                          "- Reference gear: " + "; ".join(f"{r['value']} ({r['count']}/{r['sampleCount']})" for r in m["referenceGear"]),
+                          "- Per-character links, weapon sets, explicit stats and detailed frequencies: comparison.json."])
     (folder / "comparison.md").write_text("\n".join(lines) + "\n")
 
 
-def confirm_context(args, interactive):
+
+def context_defaults(game):
     """Use the repository's pinned league/patch, not stale economy snapshots."""
-    path = ROOT / "src/presets" / args.game / "league.yaml"
+    path = ROOT / "src/presets" / game / "league.yaml"
     # Reuse the repository's YAML parser, including quoted scalar values.
-    defaults = json.loads(subprocess.check_output(
+    return json.loads(subprocess.check_output(
         ["node", "--input-type=module", "-e",
          "import {readFileSync} from 'node:fs'; import {parse} from 'yaml'; "
          "console.log(JSON.stringify(parse(readFileSync(process.argv[1], 'utf8'))));",
          str(path)], cwd=ROOT, text=True))
+
+
+def confirm_context(args, interactive):
+    defaults = context_defaults(args.game)
     for key in ("patch", "league"):
         supplied = getattr(args, key)
         value = supplied or str(defaults[key])
@@ -287,9 +542,12 @@ def main():
     parser.add_argument("game", choices=["poe1", "poe2"])
     parser.add_argument("--build", required=True)
     parser.add_argument("--file", type=Path)
+    parser.add_argument("--level-window", type=int, default=DEFAULT_LEVEL_WINDOW, help="Nearby comparison distance (0 = exact only)")
     for key in META:
         parser.add_argument("--" + key)
     args = parser.parse_args()
+    if not 0 <= args.level_window <= 10:
+        parser.error("--level-window must be between 0 and 10")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
         parser.error("build must be a lowercase guide ID")
     folder = ROOT / ".cache/evidence" / args.game / args.build
@@ -308,9 +566,10 @@ def main():
             import_lines(sys.stdin, folder, args)
     report = analyze(folder, args.game, args.build)
     if args.action in ("import", "compare"):
-        compare(folder, args.game, args.build, report)
+        compare(folder, args.game, args.build, report, args.level_window)
     print(f"Reports: {folder}")
 
 
 if __name__ == "__main__":
     main()
+
