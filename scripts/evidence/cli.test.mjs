@@ -117,3 +117,57 @@ assert args.league == 'historical-league'
     assert.equal(report.cohorts[0].levels[0].provenance[0].metadata.snapshot, 'unknown');
   } finally { rmSync(file, { force: true }); rmSync(local, { recursive: true, force: true }); }
 });
+
+test('nearby comparisons retain exact precedence and legacy evidence without fabricating links or sets', () => {
+  const r = spawnSync('python3', ['-c', `
+import sys, tempfile, json, zlib, base64
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, 'scripts/evidence')
+import cli
+for game, tag in [('poe1', 'PathOfBuilding'), ('poe2', 'PathOfBuilding2')]:
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        folder = root / 'evidence'
+        guide_dir = root / ('src/builds-poe2' if game == 'poe2' else 'src/generated/poe1/builds')
+        guide_dir.mkdir(parents=True)
+        guide = {'className': 'Huntress', 'ascendancy': 'Spirit Walker', 'season': 'test-league',
+                 'tree': {'checkpoints': {'near': [1], 'exact': [1,2], 'far': []}},
+                 'steps': {'maps': {'sub': [{'id': key, 'level': level, 'main': 'Wild Protector',
+                     'gems': [{'slot': 'main', 'weaponSets': [1], 'gems': [{'name': 'Wild Protector'}, 'Support A', 'Support B']}]}
+                     for key, level in [('near', 85), ('exact', 88), ('far', 40)]]}}}
+        (guide_dir / 'fixture.json').write_text(json.dumps(guide))
+        for level, variant, class_name in [(88, 'test', 'Huntress'), (90, 'test', 'Huntress'), (85, 'other', 'Witch')]:
+            xml = f'<{tag}><Build level="{level}" className="{class_name}" ascendClassName="Spirit Walker"/><Tree><Spec nodes="1,2" treeVersion="1_0"/></Tree><Skills><Skill set1="true" set2="false"><Gem nameSpec="Wild Protector"/><Gem nameSpec="Support A" gemId="SupportGemA"/></Skill><Skill><Gem nameSpec="Other"/><Gem nameSpec="Support B" gemId="SupportGemB"/></Skill></Skills><Items><Item id="1">Rarity: RARE&#10;Name&#10;Base</Item><ItemSet id="1"><Slot name="Weapon 1" itemId="1"/></ItemSet></Items></{tag}>'
+            code = base64.urlsafe_b64encode(zlib.compress(xml.encode())).decode()
+            record = cli.decode(code, game)
+            # Old records do not contain attributes or weaponSets.
+            for group in record['skills']:
+                group.pop('weaponSets', None)
+            record.update(id=str(level), code=code, metadata=dict.fromkeys(cli.META, 'unknown'))
+            record['metadata'].update(league='test-league', patch='1.0', mode='trade', variant=variant)
+            cli.write_json(folder / 'profiles' / f'{level}.json', record)
+        before = (folder / 'profiles/88.json').read_bytes()
+        with patch.object(cli, 'ROOT', root), patch.object(cli, 'context_defaults', return_value={'league': 'test-league', 'patch': '1.0'}):
+            analysis = cli.analyze(folder, game, 'fixture')
+            cli.compare(folder, game, 'fixture', analysis)
+            report = json.loads((folder / 'comparison.json').read_text())
+            near, exact, far = report['checkpoints']
+            assert near['matches'][0]['referenceLevel'] == 88
+            assert near['matches'][0]['levelDelta'] == 3
+            assert near['matches'][0]['comparisonKind'] == 'nearby'
+            assert near['matches'][1]['compatibility'] == 'incompatible'
+            assert exact['matches'][0]['referenceLevel'] == 88
+            assert exact['matches'][0]['comparisonKind'] == 'exact'
+            assert not far['matches']
+            match = near['matches'][0]
+            assert match['linkedSkillComparison'][0]['samples'][0]['matches'][0]['missingAuthoredLinks'] == ['Support B']
+            assert match['observations'][0]['groups'][0]['weaponSets'] == [1]
+            assert match['observations'][0]['groups'][1]['weaponSets'] is None
+            assert match['observations'][0]['weaponSets']['2']['Weapon 1 Swap'] is None
+            cli.compare(folder, game, 'fixture', analysis, 0)
+            assert all(m['levelDelta'] == 0 for row in json.loads((folder / 'comparison.json').read_text())['checkpoints'] for m in row['matches'])
+        assert (folder / 'profiles/88.json').read_bytes() == before
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
