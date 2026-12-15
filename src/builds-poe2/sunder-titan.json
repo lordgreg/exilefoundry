@@ -1,0 +1,3934 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "sunder-titan",
+  "name": "Sunder Titan",
+  "className": "Warrior",
+  "ascendancy": "Titan",
+  "ascendancyId": "titan",
+  "family": "melee",
+  "mainSkill": "Sunder",
+  "summary": "Sunder Titan slams fissures through packs, breaks armour for Sundered Armour and chains aftershocks. Later, Giant's Blood adds a tower shield beside a two-handed mace for armour, block and fire damage.",
+  "pros": [
+    {
+      "text": "Sunder fissures clear packs at range",
+      "weight": 3
+    },
+    {
+      "text": "Titan slams add aftershocks and area",
+      "weight": 3
+    },
+    {
+      "text": "No mandatory campaign unique",
+      "weight": 3
+    },
+    {
+      "text": "Armour, block and stun control packs",
+      "weight": 2
+    },
+    {
+      "text": "Straightforward rare gear upgrades",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Sunder cannot break armour itself",
+      "weight": 3
+    },
+    {
+      "text": "Slow two-handed slams need dodge timing",
+      "weight": 3
+    },
+    {
+      "text": "Giant's Blood triples weapon Strength requirements",
+      "weight": 2
+    },
+    {
+      "text": "Several support copies are needed for both slams",
+      "weight": 2
+    },
+    {
+      "text": "Eternal Rage endgame needs +Spirit gear",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 8,
+    "clear": 8,
+    "cost": 7,
+    "leveling": 8
+  },
+  "tree": {
+    "targets": [
+      "increased stun buildup",
+      "increased damage against heavy stunned enemies",
+      "increased armour",
+      "increased area of effect for attacks",
+      "increased aftershock chance",
+      "increased physical damage"
+    ],
+    "checkpoints": {
+      "campaign-rolling-slam": [],
+      "campaign-brutal": [
+        3936,
+        5710,
+        33556,
+        43164,
+        46325,
+        55473
+      ],
+      "campaign-smash": [
+        3936,
+        5710,
+        6529,
+        7721,
+        16725,
+        19011,
+        27373,
+        27726,
+        32416,
+        33556,
+        43164,
+        45363,
+        46325,
+        54811,
+        55473,
+        58528,
+        64284
+      ],
+      "campaign-trial": [
+        3936,
+        5710,
+        6529,
+        7721,
+        16725,
+        16845,
+        18073,
+        18505,
+        19011,
+        27373,
+        27726,
+        32416,
+        33556,
+        34210,
+        36027,
+        43164,
+        45090,
+        45363,
+        46325,
+        54811,
+        55473,
+        57703,
+        58528,
+        63114,
+        64284
+      ],
+      "campaign-sunder": [
+        3936,
+        5710,
+        6529,
+        7721,
+        12276,
+        13937,
+        13980,
+        14693,
+        16725,
+        16845,
+        18073,
+        18505,
+        19011,
+        21387,
+        26092,
+        26725,
+        27373,
+        27726,
+        30123,
+        32416,
+        33556,
+        34210,
+        36027,
+        43164,
+        45090,
+        45363,
+        46325,
+        52392,
+        52829,
+        53719,
+        54811,
+        55473,
+        57703,
+        58528,
+        59777,
+        63114,
+        64284,
+        64939
+      ],
+      "campaign-aftershock": [
+        2645,
+        3936,
+        4331,
+        4527,
+        5642,
+        5710,
+        6529,
+        7721,
+        12276,
+        13937,
+        13980,
+        14511,
+        14693,
+        16725,
+        16845,
+        17112,
+        18073,
+        18207,
+        18505,
+        19011,
+        19674,
+        21387,
+        26092,
+        26725,
+        27373,
+        27726,
+        30123,
+        30780,
+        32416,
+        33556,
+        34210,
+        36027,
+        41493,
+        43164,
+        45090,
+        45363,
+        46325,
+        50253,
+        52298,
+        52392,
+        52829,
+        53261,
+        53719,
+        54811,
+        54999,
+        55473,
+        57405,
+        57703,
+        58528,
+        59777,
+        59945,
+        63114,
+        64284,
+        64807,
+        64900,
+        64939
+      ],
+      "maps-entry": [
+        2645,
+        3446,
+        3936,
+        4128,
+        4331,
+        4527,
+        5410,
+        5642,
+        5710,
+        6529,
+        7716,
+        7721,
+        11786,
+        12276,
+        13937,
+        13980,
+        14511,
+        14693,
+        16725,
+        16845,
+        17112,
+        18073,
+        18157,
+        18207,
+        18505,
+        19011,
+        19674,
+        21387,
+        25482,
+        26092,
+        26725,
+        27082,
+        27373,
+        27726,
+        29447,
+        30123,
+        30780,
+        32416,
+        33556,
+        34210,
+        36027,
+        41493,
+        43164,
+        45090,
+        45363,
+        46325,
+        50253,
+        52298,
+        52392,
+        52829,
+        53261,
+        53719,
+        54485,
+        54811,
+        54999,
+        55473,
+        57405,
+        57703,
+        58528,
+        59777,
+        59945,
+        62498,
+        63114,
+        64284,
+        64807,
+        64900,
+        64939
+      ],
+      "maps-rage": [
+        2645,
+        3446,
+        3936,
+        3988,
+        4128,
+        4331,
+        4527,
+        5410,
+        5642,
+        5710,
+        6529,
+        7716,
+        7721,
+        9163,
+        9638,
+        10362,
+        10830,
+        11786,
+        12276,
+        12418,
+        13075,
+        13937,
+        13980,
+        14511,
+        14693,
+        15738,
+        16347,
+        16725,
+        16845,
+        17112,
+        18073,
+        18157,
+        18207,
+        18505,
+        19011,
+        19674,
+        21387,
+        21762,
+        24646,
+        25482,
+        26092,
+        26278,
+        26324,
+        26725,
+        26798,
+        27082,
+        27373,
+        27726,
+        27950,
+        28304,
+        29447,
+        30123,
+        30780,
+        32416,
+        33556,
+        34210,
+        36027,
+        37276,
+        39083,
+        40121,
+        40321,
+        41493,
+        43164,
+        44952,
+        45090,
+        45363,
+        46325,
+        50253,
+        50392,
+        51561,
+        52298,
+        52373,
+        52392,
+        52403,
+        52556,
+        52829,
+        53261,
+        53405,
+        53719,
+        54283,
+        54485,
+        54811,
+        54999,
+        55473,
+        57405,
+        57703,
+        58528,
+        59589,
+        59777,
+        59945,
+        60598,
+        61409,
+        62498,
+        63114,
+        64284,
+        64807,
+        64900,
+        64939
+      ],
+      "endgame-giants-blood": [
+        2645,
+        3446,
+        3936,
+        3988,
+        4128,
+        4331,
+        4442,
+        4527,
+        5410,
+        5642,
+        5710,
+        6529,
+        7716,
+        7721,
+        9163,
+        9638,
+        10100,
+        10362,
+        10830,
+        11786,
+        12276,
+        12418,
+        13075,
+        13937,
+        13980,
+        14511,
+        14693,
+        15738,
+        16347,
+        16725,
+        16845,
+        17112,
+        18073,
+        18157,
+        18207,
+        18505,
+        19011,
+        19674,
+        21387,
+        21762,
+        23307,
+        24646,
+        25482,
+        26092,
+        26278,
+        26324,
+        26725,
+        26798,
+        27082,
+        27373,
+        27726,
+        27950,
+        28304,
+        29447,
+        30123,
+        30780,
+        32349,
+        32416,
+        33556,
+        34210,
+        36027,
+        37276,
+        38345,
+        39083,
+        40121,
+        40321,
+        40539,
+        41493,
+        43164,
+        44952,
+        45090,
+        45363,
+        46325,
+        47263,
+        50253,
+        50392,
+        50444,
+        51561,
+        52298,
+        52373,
+        52392,
+        52403,
+        52556,
+        52829,
+        53261,
+        53405,
+        53719,
+        54283,
+        54485,
+        54811,
+        54999,
+        55473,
+        56959,
+        57405,
+        57703,
+        58528,
+        59589,
+        59777,
+        59886,
+        59945,
+        60598,
+        61409,
+        62034,
+        62498,
+        63114,
+        64284,
+        64807,
+        64900,
+        64939
+      ],
+      "endgame-minmax": [
+        526,
+        2645,
+        3027,
+        3446,
+        3936,
+        3988,
+        4128,
+        4331,
+        4442,
+        4527,
+        5410,
+        5642,
+        5710,
+        6529,
+        7716,
+        7721,
+        9163,
+        9638,
+        10100,
+        10362,
+        10830,
+        11786,
+        12276,
+        12418,
+        13075,
+        13937,
+        13980,
+        14511,
+        14693,
+        15738,
+        16347,
+        16725,
+        16845,
+        17112,
+        17791,
+        18073,
+        18157,
+        18207,
+        18505,
+        19011,
+        19674,
+        21387,
+        21762,
+        22200,
+        23307,
+        24646,
+        25482,
+        26092,
+        26278,
+        26324,
+        26725,
+        26798,
+        27082,
+        27373,
+        27726,
+        27950,
+        28304,
+        29447,
+        30123,
+        30780,
+        32314,
+        32349,
+        32416,
+        33556,
+        34210,
+        36027,
+        37276,
+        37739,
+        38345,
+        39083,
+        40121,
+        40321,
+        40539,
+        41493,
+        42111,
+        43164,
+        44424,
+        44952,
+        45090,
+        45363,
+        46325,
+        47263,
+        50253,
+        50392,
+        50444,
+        51561,
+        51702,
+        52298,
+        52373,
+        52392,
+        52403,
+        52556,
+        52829,
+        53261,
+        53405,
+        53719,
+        53739,
+        54228,
+        54283,
+        54485,
+        54811,
+        54999,
+        55190,
+        55473,
+        56959,
+        57405,
+        57703,
+        58528,
+        59589,
+        59777,
+        59886,
+        59945,
+        60064,
+        60598,
+        61409,
+        62034,
+        62498,
+        63114,
+        64240,
+        64284,
+        64807,
+        64900,
+        64939
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-trial": [
+        35453,
+        42275
+      ],
+      "campaign-sunder": [
+        35453,
+        42275
+      ],
+      "campaign-aftershock": [
+        35453,
+        42275,
+        38014,
+        3762
+      ],
+      "maps-entry": [
+        35453,
+        42275,
+        38014,
+        3762
+      ],
+      "maps-rage": [
+        35453,
+        42275,
+        38014,
+        3762,
+        19424,
+        60634,
+        27418,
+        30115
+      ],
+      "endgame-giants-blood": [
+        35453,
+        42275,
+        38014,
+        3762,
+        19424,
+        60634,
+        27418,
+        30115
+      ],
+      "endgame-minmax": [
+        35453,
+        42275,
+        38014,
+        3762,
+        19424,
+        60634,
+        27418,
+        30115
+      ]
+    },
+    "attributeOverrides": {
+      "campaign-smash": {
+        "strength": [
+          16725,
+          27373,
+          54811
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "campaign-trial": {
+        "strength": [
+          16725,
+          16845,
+          27373,
+          54811,
+          57703,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "campaign-sunder": {
+        "strength": [
+          16725,
+          16845,
+          21387,
+          27373,
+          53719,
+          54811,
+          57703,
+          59777,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "campaign-aftershock": {
+        "strength": [
+          4527,
+          16725,
+          16845,
+          21387,
+          27373,
+          52298,
+          53719,
+          54811,
+          57703,
+          59777,
+          59945,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "maps-entry": {
+        "strength": [
+          3446,
+          4527,
+          16725,
+          16845,
+          21387,
+          27082,
+          27373,
+          52298,
+          53719,
+          54811,
+          57703,
+          59777,
+          59945,
+          62498,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "maps-rage": {
+        "strength": [
+          3446,
+          4527,
+          16725,
+          16845,
+          21387,
+          21762,
+          27082,
+          27373,
+          28304,
+          51561,
+          52298,
+          53405,
+          53719,
+          54811,
+          57703,
+          59777,
+          59945,
+          62498,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "endgame-giants-blood": {
+        "strength": [
+          3446,
+          4527,
+          10100,
+          16725,
+          16845,
+          21387,
+          21762,
+          23307,
+          27082,
+          27373,
+          28304,
+          47263,
+          51561,
+          52298,
+          53405,
+          53719,
+          54811,
+          57703,
+          59777,
+          59945,
+          62498,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "endgame-minmax": {
+        "strength": [
+          3446,
+          4527,
+          10100,
+          16725,
+          16845,
+          21387,
+          21762,
+          23307,
+          27082,
+          27373,
+          28304,
+          47263,
+          51561,
+          52298,
+          53405,
+          53719,
+          54811,
+          57703,
+          59777,
+          59945,
+          62498,
+          63114
+        ],
+        "dexterity": [],
+        "intelligence": []
+      }
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-rolling-slam",
+          "level": 1,
+          "act": 1,
+          "label": "Rolling Slam opener",
+          "summary": "Start with Rolling Slam to stun and prime packs while Mace Strike cleans up stragglers. Level 1 has no passive point, so the tree is empty and the only gear rule is the two-handed mace.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Rolling Slam",
+                "Fist of War I"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Rolling Slam's first slam primes enemies for a stun and its second slam carries the pack; use Mace Strike when mana is tight. Take Melee Damage at level 2 and walk the melee chain toward Brutal. Bank the Act 1 Freythorn +30 Spirit reward for Herald of Ash at level 14 instead of reserving Spirit now.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Equip a two-handed mace before the first pack; Felled Greatclub is the level-1 base.",
+            "Spend the first passive point at level 2 on the Melee Damage chain toward Brutal.",
+            "Bank the Act 1 Freythorn +30 Spirit reward and keep uncut support gems for Rolling Slam."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "adds Physical Damage",
+                "increased Physical Damage"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 1",
+                "status": "validated",
+                "source": "No persistent skill is socketed; 0 Spirit is available and 0 is reserved at this checkpoint.",
+                "available": 0,
+                "required": 0,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and stun-det trigger dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam and Mace Strike require a mace; no other prerequisite exists.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam needs an enemy target and Mace Strike finishes stragglers; no charge, minion or corpse condition is required.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Rolling Slam has one support (fresh gems allow two support sockets); Mace Strike is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 1",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Rolling Slam is Tier 1 (level 1), Mace Strike is the level-1 default mace attack, Fist of War I is a tier-1 support (item level 1). Felled Greatclub, Rusted Cuirass, Rusted Greathelm, Fists of Stone, Rough Greaves, Linen Belt and Iron Ring are drop-level-1 bases; no charm base drops before level 5. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 1",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Rolling Slam has one support (fresh gems allow two support sockets); Mace Strike is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 1",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Starter bases are drop-level 1 and require no attributes; Warrior meets the level-1 mace and armour requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-rolling-slam",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: Level 1 has no passive point and the checkpoint tree is empty on purpose; no respec is needed.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-brutal",
+          "level": 7,
+          "act": 1,
+          "label": "Boneshatter, Infernal Cry and Brutal",
+          "summary": "Boneshatter detonates the stun Rolling Slam primes, and Infernal Cry empowers the next melee attacks and makes enemies combust on death. The level-7 tree spends six points along the melee damage chain to reach Brutal for stun buildup and Strength.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Rolling Slam",
+                "Fist of War I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Boneshatter",
+                "Impact Shockwave"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Tireless"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Infernal Cry is a Tier 3 gem (level 6), Tireless is its tier-1 warcry support and both are socketed without spending Spirit. Watch the stun marker on enemies: only detonate a target Primed for Stun, otherwise keep slamming. Oak Greathammer is a level-4 base; keep a Ruby Charm in the belt's one slot.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Reach Brutal with the six level-7 points; do not detour into one-handed nodes.",
+            "Add Infernal Cry and Tireless when a Tier 3 Uncut Skill Gem opens it at level 6.",
+            "Keep physical damage on the two-handed mace and life on every armour piece."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "increased Physical Damage",
+                "adds Physical Damage"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "life"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 1,
+            "skill": "Boneshatter"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: no persistent skill at level 7",
+                "status": "validated",
+                "source": "No persistent skill is socketed; 0 Spirit is available and 0 is reserved at this checkpoint.",
+                "available": 0,
+                "required": 0,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and stun-det trigger dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam and Boneshatter require a mace; Boneshatter only triggers its Heavy Stun shockwave on an enemy already Primed for Stun.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam primes and stuns enemies in front; Boneshatter detonates a Primed target; Infernal Cry needs nearby enemies to empower attacks.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Each active skill has at most one support, inside the fresh two-support-socket limit; Mace Strike is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 7",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Rolling Slam and Boneshatter are Tier 1 (level 1); Infernal Cry is Tier 3 (level 6); Fist of War I, Impact Shockwave and Tireless are tier-1 supports (item level 1). Oak Greathammer drops from level 4 and Ruby Charm from level 5; all listed magic bases drop by level 7. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 7",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Each active skill has at most one support, inside the fresh two-support-socket limit; Mace Strike is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 7",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): All bases require character level 7 or less and are met by the Strength-focused Warrior; no charm slot exceeds the belt mod.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-brutal",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No refund is required: the six level-7 passive points extend the Warrior start along the melee chain to Brutal.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-smash",
+          "level": 14,
+          "act": 1,
+          "label": "Smash, Sturdy Metal and Herald of Ash",
+          "summary": "Herald of Ash turns overkill into burning explosions, while the tree adds Smash, Sturdy Metal and Relentless along the melee and armour path. The Act 1 Spirit reward pays for Herald of Ash, and the next stretch builds toward Crushing Verdict.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Rolling Slam",
+                "Fist of War I",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Boneshatter",
+                "Impact Shockwave",
+                "Rage I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Tireless"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Enable Herald of Ash as soon as you collect the Act 1 Freythorn +30 Spirit reward; it reserves all 30 Spirit. Rolling Slam and Boneshatter each use two supports, filling their fresh two support sockets. Upgrade the mace to a Forge Maul base and keep Stone and Thawing Charms in the belt.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Take Smash, Sturdy Metal and Relentless with the 17 level-14 points.",
+            "Finish Freythorn and reserve Herald of Ash before spending Spirit on anything else.",
+            "Cover fire and cold resistance with Ruby, Sapphire and Jade ring and amulet mods."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "increased Physical Damage",
+                "adds Physical Damage",
+                "Strength"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 7,
+            "skill": "Herald of Ash"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash at 30 Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash reserves 30 Spirit; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn grants +30 Spirit (area level 11).",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and stun-det trigger dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam and Boneshatter require a mace; Herald of Ash is a persistent Spirit buff that explodes overkills with non-Herald attacks.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam primes, Boneshatter detonates a Primed enemy, and Herald of Ash needs an overkill rather than a target condition.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Rolling Slam and Boneshatter each use two supports (the fresh-gem limit); the warcry uses one support; Herald of Ash and Mace Strike are unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 14",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Herald of Ash is Tier 4 (level 10); Infernal Cry is Tier 3 (level 6); all used supports are tier 1 (item level 1). Forge Maul drops from level 11, Iron Cuirass from 11, Soldier Greathelm from 12, Riveted Mitts from 11, Iron Greaves from 11, Wide Belt from 14, Ruby Ring from 8, Sapphire Ring from 12 and Jade Amulet from 8; Stone Charm drops from 8 and Thawing Charm from 12. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 14",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Rolling Slam and Boneshatter each use two supports (the fresh-gem limit); the warcry uses one support; Herald of Ash and Mace Strike are unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 14",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Bases require level 14 or less; the belt has two charm slots for Stone and Thawing Charms and the weapon is a legal two-handed mace base.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-smash",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No refund is required: the 17 level-14 points extend the level-7 tree with Smash, Sturdy Metal, Relentless and the start of the Crushing Verdict path.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-trial",
+          "level": 22,
+          "act": 2,
+          "label": "Crushing Verdict and the first trial",
+          "summary": "At level 22 the tree reaches Crushing Verdict for stun buildup and attack damage, and the first Trial of the Sekhemas adds Earthbreaker and its Slam Area of Effect connector. Leap Slam (Tier 7, level 22) joins for mobility, while Raging Cry upgrades the warcry link.",
+          "main": "Rolling Slam",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Rolling Slam",
+                "Fist of War I",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Detonate",
+              "gems": [
+                "Boneshatter",
+                "Impact Shockwave",
+                "Rage I"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Take Earthbreaker and Slam Area of Effect from the first trial at level 22; the trial gate is character level 22. Leap Slam is mobility and a stun opener, not the main damage link, so leave it unsupported until you have spare sockets. Raging Cry is a tier-2 support (item level 16); if it has not dropped, keep Tireless alone.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Complete the first trial at level 22 and allocate Earthbreaker and Slam Area of Effect.",
+            "Reach Crushing Verdict and keep walking the two-handed damage path.",
+            "Upgrade the mace to a Cultist Greathammer base and keep two charms."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "increased Physical Damage",
+                "adds Physical Damage"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "Strength",
+                "maximum Life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "two resistances"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 14,
+            "skill": "Leap Slam"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash at 30 Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash reserves 30 Spirit; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn grants +30 Spirit (area level 11).",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and stun-det trigger dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam, Boneshatter and Leap Slam require a mace; the first trial at level 22 gates Earthbreaker and Slam Area of Effect.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Rolling Slam and Leap Slam prime packs; Boneshatter detonates a Primed target; Infernal Cry needs nearby enemies to empower melee attacks.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Every group has one active skill and at most two supports, within fresh two-support sockets; Leap Slam is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 22",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Leap Slam is Tier 7 (level 22); Raging Cry is a tier-2 support (item level 16); all other gems are available by level 14. Cultist Greathammer drops from level 22, Maraketh Cuirass from 20, Wrapped Greathelm from 16, Layered Gauntlets from 16, Bronze Greaves from 16, Long Belt from 20, Ruby Ring from 8, Topaz Ring from 16 and Bloodstone Amulet from 18. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 22",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Every group has one active skill and at most two supports, within fresh two-support sockets; Leap Slam is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 22",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): All bases require level 22 or less; two charm slots match the Long Belt mod; first-trial allocation is legal at the level-22 gate.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-trial",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is needed; the 25 level-22 points extend the level-14 tree, and ascendancy points are spent only after the level-22 trial.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-sunder",
+          "level": 31,
+          "act": 3,
+          "label": "Sunder, Split the Earth and Singular Purpose",
+          "summary": "Sunder unlocks from a Tier 9 Uncut Skill Gem at level 31. Armour Breaker applies the fully broken armour that lets Sunder apply Sundered Armour, while Split the Earth, Singular Purpose and the mace aftershock nodes turn every slam into an aftershock engine.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock I",
+                "Fire Attunement",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher I"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Keep Rolling Slam and Boneshatter equipped until Sunder and Armour Breaker are socketed, then put the old gems in the stash. Sunder cannot break armour, so open rares with Armour Breaker before Sundering; the fissure applies Sundered Armour to an enemy whose armour is already fully broken. The four-gem Sunder link needs a Lesser Jeweller's Orb (drop level 25), and Aftershock I needs item level 16. Make sure the Temple Maul has mana leech or carry a mana flask.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Switch to Sunder at level 31 once the Tier 9 gem and Armour Breaker are ready.",
+            "Take Split the Earth, Singular Purpose and the mace aftershock cluster.",
+            "Buy a Lesser Jeweller's Orb for the four-gem Sunder link and keep mana leech on the mace."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to Melee Skills",
+                "increased Physical Damage",
+                "mana leech"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "two resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to Melee Skills",
+                "Strength",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 22,
+            "skill": "Sunder"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash at 30 Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash reserves 30 Spirit; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn grants +30 Spirit (area level 11).",
+                "available": 30,
+                "required": 30,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder and Armour Breaker require a mace; Sunder cannot break armour itself and only applies Sundered Armour to a Fully Broken enemy, so Armour Breaker must hit first.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder hits enemies in a line in front and creates shockwaves from enemies hit; Armour Breaker must hit the target to break armour; Leap Slam is movement.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses three supports (needs a Lesser Jeweller's Orb); all other groups use at most two supports; Infernal Cry is a separate warcry group.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 31",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Sunder is Tier 9 (level 31); Armour Breaker is Tier 3 (level 6); Aftershock I is a tier-2 support (item level 16); Lesser Jeweller's Orb drops from level 25. Temple Maul drops from 28, Steel Plate from 27, Bolstered Mitts from 27, Trimmed Greaves from 27, Wrapped Greathelm from 16, Plate Belt from 25 and Solar Amulet from 30. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 31",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses three supports (needs a Lesser Jeweller's Orb); all other groups use at most two supports; Infernal Cry is a separate warcry group.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 31",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Bases require level 31 or less; Temple Maul carries mana leech for sustain; two charms match the belt mod; Skill groups are single weapon set.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-sunder",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required: the 38 level-31 points extend the level-22 tree with Singular Purpose, Split the Earth and mace nodes; gem swaps replace Rolling Slam and Boneshatter without tree changes.",
+                "satisfied": true
+              }
+            ]
+          },
+          "switchWhen": "Switch to Sunder when a Tier 9 Uncut Skill Gem opens it at level 31 and Armour Breaker is socketed to break armour."
+        },
+        {
+          "id": "campaign-aftershock",
+          "level": 45,
+          "act": 4,
+          "label": "Aftershocks, Guided Hand and the second trial",
+          "summary": "The level-45 tree adds Skullcrusher, Behemoth, Aftershocks and Guided Hand, and the second trial takes Ancestral Empowerment plus its Slam Area connector. Scavenged Plating joins Herald of Ash once the Act 3 Azak Bog +30 Spirit reward brings the total to 60 Spirit.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock I",
+                "Fire Attunement",
+                "Rapid Attacks I",
+                "Fist of War II"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Cooldown Recovery I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Recovery",
+              "gems": [
+                "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Both Spirit skills cost 30 each, so do not enable Scavenged Plating until the Act 3 Azak Bog reward is collected. The fifth Sunder gem needs a Greater Jeweller's Orb (drop level 45); if it has not dropped, keep the four-link until it does. Scavenged Plating only gives stacks after you fully break armour, which is another reason Armour Breaker stays in the rotation.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Take Ancestral Empowerment from the second trial at level 40 or later.",
+            "Add Armour Demolisher II and Fist of War II once item-level-33 and 45 supports are available.",
+            "Enable Scavenged Plating after Act 3 Spirit and keep elemental resistances at 75%."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to Melee Skills",
+                "increased Physical Damage",
+                "mana leech"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added Physical Damage to Attacks",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "armour",
+                "life"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 31,
+            "support": "Fist of War II"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash and Scavenged Plating reserve 30 Spirit each; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn and Act 3 Azak Bog grant +30 Spirit each (60 total).",
+                "available": 60,
+                "required": 60,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder and Armour Breaker require a mace; Sunder cannot break armour itself, so Armour Breaker applies Fully Broken Armour for Sundered Armour; Herald of Ash and Scavenged Plating are separate 30 Spirit persistent skills.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder aims a fissure in front; Armour Breaker must hit; Scavenged Plating only gains stacks after fully breaking armour; Infernal Cry needs enemies nearby.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses four supports (requires a Greater Jeweller's Orb at item level 45); the warcry uses three supports and the other groups use two or fewer; all groups are single active plus supports.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 45",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Fist of War II and Armour Demolisher II are tier-3 supports (item level 33); Greater Jeweller's Orb drops from level 45; Cooldown Recovery I is tier 1. Snakewood Greathammer drops from 45, Vaal Cuirass from 37, Elite Greathelm from 33, Moulded Mitts from 33, Stone Greaves from 33, Double Belt from 44, Prismatic Ring from 35, Amethyst Ring from 20, Lament Amulet from 42 and Staunching Charm from 18. The second trial gate is level 40 and this checkpoint is level 45. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 45",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses four supports (requires a Greater Jeweller's Orb at item level 45); the warcry uses three supports and the other groups use two or fewer; all groups are single active plus supports.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 45",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Bases require level 45 or less; 60 Spirit is available from Acts 1 and 3; three charms match the Double Belt mod; resistance mods target 75% elemental caps.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into campaign-aftershock",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required; the 56 level-45 points extend the level-31 tree with Skullcrusher, Behemoth, Aftershocks and Guided Hand. The second-trial points add Ancestral Empowerment and its connector without removing a node.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "act": 5,
+          "label": "Hammer of the Gods and map entry",
+          "summary": "Maps begin at level 52 and a Tier 13 Uncut Skill Gem opens Hammer of the Gods. The tree finishes Channelled Heritage, Tempered Defences and Beef, while Sunder upgrades to Aftershock II, Heavy Swing and Fist of War II and Hammer of the Gods gets its own five-gem link.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock II",
+                "Fist of War II",
+                "Heavy Swing",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Hammer",
+              "gems": [
+                "Hammer of the Gods",
+                "Fist of War II",
+                "Heavy Swing",
+                "Aftershock I",
+                "Brutality II"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Recovery",
+              "gems": [
+                "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Hammer of the Gods spends 20 Glory built by Heavy Stuns, so open with Armour Breaker and Sunder pulls before pressing it on a rare. The shared support names on Sunder and Hammer of the Gods need separate gem copies. Keep Herald of Ash and Scavenged Plating at 60 Spirit; Act 5 Spirit and passive points arrive by level 64. Upgrade to a Totemic Greatclub and cap chaos resistance with an Amethyst Ring.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Cut Hammer of the Gods at level 52 and enter maps with elemental resistances at 75%.",
+            "Add Aftershock II, Heavy Swing and Cooldown Recovery II from item-level-45 supports.",
+            "Confirm the 60 Spirit total from Acts 1 and 3 before enabling both persistent skills."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to Melee Skills",
+                "increased Physical Damage",
+                "added Physical Damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "armour",
+                "life",
+                "two resistances"
+              ]
+            },
+            {
+              "slot": "belt",
+              "mods": [
+                "charm slots",
+                "Strength",
+                "life"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 45,
+            "skill": "Hammer of the Gods"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash and Scavenged Plating reserve 30 Spirit each; src/presets/poe2/quest-rewards.yaml Act 1 Freythorn and Act 3 Azak Bog grant +30 Spirit each (60 total).",
+                "available": 60,
+                "required": 60,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder, Hammer of the Gods and Armour Breaker require a mace; Sunder applies Sundered Armour only to Fully Broken enemies; Hammer of the Gods needs 20 Glory built by Heavy Stunning enemies.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder aims a fissure in front; Armour Breaker must hit to break armour; Hammer of the Gods needs a target and 20 Glory from Heavy Stuns; backward fallback is to keep Sundering until Glory is full.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder and Hammer of the Gods each use four supports (five gems, Greater Jeweller's Orb limit); the warcry uses three supports and the remaining groups use two or fewer. Shared support names across groups need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 52",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Hammer of the Gods is Tier 13 (level 52); Aftershock II, Heavy Swing and Cooldown Recovery II are tier-4 supports (item level 45). Totemic Greatclub drops from 50, Chieftain Cuirass from 50, Fierce Greathelm from 51, Lionheart Greaves from 51 and Heavy Belt from 50; all earlier bases remain legal. Greater Jeweller's Orb is available from item level 45. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 52",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder and Hammer of the Gods each use four supports (five gems, Greater Jeweller's Orb limit); the warcry uses three supports and the remaining groups use two or fewer. Shared support names across groups need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 52",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Bases require level 52 or less; the single weapon set carries one two-handed mace and no off-hand; 60 Spirit is the pre-Interlude total; three charms match the belt.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into maps-entry",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required; the 67 level-52 points extend the level-45 tree with Channelled Heritage, Tempered Defences and Beef. Ascendancy stays at four points because the third trial gate is level 60.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-rage",
+          "level": 75,
+          "act": 5,
+          "label": "Battle Trance, Berserk and eight ascendancy points",
+          "summary": "Level 75 completes the third and fourth trials for all eight ascendancy points, adding Hulking Form and Colossal Capacity through the Strength connectors. The tree takes Polished Iron, Made to Last, Heavy Armour, Blood Rush, Giants Bellow, Brute Strength and Battle Trance, while Sunder upgrades to Fist of War III and Rage III and Berserk joins the Spirit bar.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock II",
+                "Fist of War III",
+                "Heavy Swing",
+                "Rage III",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Hammer",
+              "gems": [
+                "Hammer of the Gods",
+                "Fist of War II",
+                "Heavy Swing",
+                "Aftershock I",
+                "Heft"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher II",
+                "Rage II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Recovery",
+              "gems": [
+                "Scavenged Plating"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Berserk reserves 30 Spirit and drains life while Rage is not being lost; enable it after Rage III is linked to Sunder and Relentless regeneration is allocated. Herald of Ash, Scavenged Plating and Berserk total 90 of 100 campaign Spirit, so add no other reservation. The six-gem Sunder link needs a Perfect Jeweller's Orb (drop level 65); if it is missing, keep the five-gem link and move Rage III to Hammer of the Gods. Heavy Swing is shared by Sunder and Hammer of the Gods, so level a second copy. Hrimnor's Hymn is an optional Oak Greathammer unique upgrade; keep the rare Giant Maul as the fallback.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Complete the third trial at level 60 and the fourth at level 75 for eight ascendancy points.",
+            "Add Polished Iron, Heavy Armour, Brute Strength and Battle Trance on the way to map bosses.",
+            "Enable Berserk only after Rage III and Relentless are running; keep the 100 Spirit cap."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "levels to Melee Skills",
+                "increased Physical Damage",
+                "added Physical Damage"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "armour",
+                "life",
+                "two resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "Strength",
+                "life"
+              ]
+            }
+          ],
+          "band": "maps",
+          "trigger": {
+            "from": 52,
+            "skill": "Berserk"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Scavenged Plating 30 + Berserk 30",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash, Scavenged Plating and Berserk reserve 30 Spirit each (90 total); src/presets/poe2/quest-rewards.yaml Act 1, Act 3 and Act 5 Kriar Village grants total 100 Spirit by level 64. No links add a flat Spirit cost.",
+                "available": 100,
+                "required": 90,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder, Hammer of the Gods and Armour Breaker require a mace; Sunder applies Sundered Armour only to Fully Broken enemies; Berserk is a 30 Spirit persistent buff that drains life while Rage is not being lost.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Hammer of the Gods consumes 20 Glory from Heavy Stuns; Sunder and Armour Breaker need enemies; Rage III builds Rage on melee hits so Berserk can stay active.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Hammer of the Gods uses four supports; Armour Breaker and movement use two; the warcry uses three. Duplicate supports need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 75",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: Fist of War III, Heft and Rage III are tier-5 supports (item level 55); Berserk is Tier 14 (level 58); Perfect Jeweller's Orb drops from level 65. Giant Maul drops from 61, Soldier Cuirass from 65, Warmonger Greathelm from 65, Titan Mitts from 54, Totemic Greaves from 61 and Lament Amulet from 42; Hrimnor's Hymn is an optional unique upgrade with the rare Giant Maul as fallback. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 75",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses five supports (six gems, requiring a Perfect Jeweller's Orb); Hammer of the Gods uses four supports; Armour Breaker and movement use two; the warcry uses three. Duplicate supports need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 75",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Bases require level 75 or less; three charms match the belt; 100 Spirit is available from Acts 1, 3 and the Interlude; resistance mods target 75% elemental caps with chaos resistance on gear.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into maps-rage",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required; the 98 level-75 points extend the level-52 tree with Polished Iron, Made to Last, Heavy Armour, Blood Rush, Giants Bellow, Brute Strength, Battle Trance and the start of For Battle. Third-trial points (level 60 gate) and fourth-trial points (level 75 gate) are added after those trials.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-giants-blood",
+          "level": 86,
+          "act": 5,
+          "label": "Giant's Blood, Chernobog's Pillar and Eternal Rage",
+          "summary": "Giant's Blood unlocks the endgame weapon-and-shield setup: The Hammer of Faith in one hand and Chernobog's Pillar in the other. The tree adds Groundbreaking and Prism Guard, and the Spirit bar swaps Scavenged Plating for Eternal Rage and Time of Need once the rare body armour and amulet supply 100 Spirit.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock II",
+                "Fist of War III",
+                "Heavy Swing",
+                "Rage III",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Hammer",
+              "gems": [
+                "Hammer of the Gods",
+                "Fist of War II",
+                "Heavy Swing",
+                "Aftershock I",
+                "Heft"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher II",
+                "Rage II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Block",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Eternal Rage",
+              "gems": [
+                "Eternal Rage"
+              ]
+            },
+            {
+              "slot": "Recovery",
+              "gems": [
+                "Time of Need"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Only allocate Giant's Blood and equip the two-handed mace with the shield together: Giant's Blood triples the Giant Maul's 114 Strength requirement to 342 and halves inherent Strength life. All 22 Attribute choice nodes are assigned to Strength and the gear supplies more; if you cannot reach 342 Strength, use a rare Giant Maul with 15% reduced Attribute Requirements or delay the weapon swap. Eternal Rage reserves 100 Spirit, so Herald of Ash + Berserk + Eternal Rage + Time of Need costs 190 of 200 Spirit from campaign rewards plus the +60 Spirit amulet and +40 Spirit body armour. Keep Scavenged Plating until that gear is equipped and do not enable Eternal Rage early.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Equip The Hammer of Faith and Chernobog's Pillar with Giant's Blood and at least 342 Strength.",
+            "Swap Scavenged Plating for Eternal Rage and Time of Need once the +60 amulet and +40 body armour are equipped.",
+            "Hold Raise Shield between slams; Chernobog's Pillar converts block chance into added fire damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Hammer of Faith or a rare Giant Maul with reduced Attribute Requirements",
+                "increased Physical Damage"
+              ]
+            },
+            {
+              "slot": "shield",
+              "mods": [
+                "Chernobog's Pillar or a rare tower shield",
+                "armour",
+                "block chance",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "armour",
+                "life",
+                "resistances"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 75,
+            "skill": "Eternal Rage"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30, Berserk 30, Eternal Rage 100 and Time of Need 30 reserve 190 Spirit. Campaign rewards grant 100 Spirit; authored rare body armour (+40) and Lament Amulet (+60) bring available Spirit to 200. No supports on persistent skills add Spirit cost.",
+                "available": 200,
+                "required": 190,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder, Hammer of the Gods and Armour Breaker require a mace; with Giant's Blood the two-handed mace is wielded in one hand beside a tower shield; Sunder cannot break armour and Armour Breaker supplies Fully Broken Armour. Herald of Ash, Berserk, Eternal Rage and Time of Need are separate persistent Spirit skills.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder aims a fissure in front; Armour Breaker must hit; Hammer of the Gods needs 20 Glory from Heavy Stuns; Raise Shield uses the equipped tower shield to block and convert Chernobog's Pillar block chance into added fire damage.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder uses five supports (Perfect Jeweller's Orb); Hammer of the Gods uses four; Armour Breaker and movement use two; the warcry uses three; persistent skills and Raise Shield are separate single-active groups. Duplicate supports across Sunder and Hammer need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 86",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: The Hammer of Faith (Giant Maul) and Chernobog's Pillar (Blacksteel Tower Shield) are level-61 uniques; Eternal Rage is Tier 14 (level 58) and Time of Need is Tier 8 (level 26). Glorious Plate and Guardian Greathelm drop from 61, Titan Mitts from 54, Totemic Greaves from 61 and Heavy Belt from 50. The rare body armour's +40 Spirit and Lament Amulet's +60 Spirit are authored target mods; fallback without Spirit gear is to keep Scavenged Plating and skip Eternal Rage and Time of Need. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 86",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder uses five supports (Perfect Jeweller's Orb); Hammer of the Gods uses four; Armour Breaker and movement use two; the warcry uses three; persistent skills and Raise Shield are separate single-active groups. Duplicate supports across Sunder and Hammer need separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 86",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Base requirements are met at level 86; Giant's Blood triples The Hammer of Faith's 114 Strength requirement to 342 Strength, and the tree assigns all 22 Attribute nodes to Strength with Strength suffixes on gear. The shield requires 91 Strength and grants Raise Shield; 200 Spirit is available (100 campaign + 60 amulet + 40 body) against 190 reserved; three charms match the belt.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into endgame-giants-blood",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required; the 109 level-86 points extend the level-75 tree with Giant's Blood, Groundbreaking and Prism Guard. The tree's Attribute override is unchanged; the weapon swap is legal only with Giant's Blood allocated in the same checkpoint.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "act": 5,
+          "label": "Level-100 melee min-max",
+          "summary": "The level-100 target finishes For Battle and Battle Fever, adds the last three passive points in Mace Stun Buildup and Armour Break, and upgrades the rare gear rolls around the same Giant's Blood weapon-and-shield shell. Hammer of the Gods reaches six links, and the support copies, charm quality and resistances are finalized.",
+          "main": "Sunder",
+          "gems": [
+            {
+              "slot": "Main",
+              "gems": [
+                "Sunder",
+                "Aftershock II",
+                "Fist of War III",
+                "Heavy Swing",
+                "Rage III",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Hammer",
+              "gems": [
+                "Hammer of the Gods",
+                "Fist of War II",
+                "Heavy Swing",
+                "Aftershock I",
+                "Heft",
+                "Brutality II"
+              ]
+            },
+            {
+              "slot": "Armour break",
+              "gems": [
+                "Armour Breaker",
+                "Armour Demolisher II",
+                "Rage II"
+              ]
+            },
+            {
+              "slot": "Mobility",
+              "gems": [
+                "Leap Slam",
+                "Magnified Area II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Warcry",
+              "gems": [
+                "Infernal Cry",
+                "Raging Cry",
+                "Tireless",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Block",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "gems": [
+                "Herald of Ash"
+              ]
+            },
+            {
+              "slot": "Rage",
+              "gems": [
+                "Berserk"
+              ]
+            },
+            {
+              "slot": "Eternal Rage",
+              "gems": [
+                "Eternal Rage"
+              ]
+            },
+            {
+              "slot": "Recovery",
+              "gems": [
+                "Time of Need"
+              ]
+            },
+            {
+              "slot": "Default attack",
+              "gems": [
+                "Mace Strike"
+              ]
+            }
+          ],
+          "watch": "Check the Strength total before changing the mace: Giant's Blood still triples The Hammer of Faith's 114 Strength requirement to 342, and life comes from rare armour and passives because inherent Strength life is halved. The last three tree points go to both Mace Stun Buildup nodes and Armour Break; no refund is required. The Hammer of the Gods six-link needs a second Perfect Jeweller's Orb, and Heavy Swing remains a separate copy on each slam link; keep a five-link if the orb is unavailable.",
+          "reason": "Authored progression checkpoint using pinned tree, gem and item facts; no PoB DPS measurement or playtest is claimed.",
+          "goals": [
+            "Complete For Battle and Battle Fever plus the last Mace Stun Buildup and Armour Break nodes.",
+            "Finish the Hammer of the Gods six-link and keep separate copies of shared supports.",
+            "Hold 75% fire, cold and lightning resistance with 190 of 200 Spirit reserved and 342 Strength."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Hammer of Faith",
+                "increased Physical Damage",
+                "quality"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "levels to Melee Skills",
+                "Strength",
+                "Spirit",
+                "life"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "resistance",
+                "Strength",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "endgame",
+          "trigger": {
+            "from": 86,
+            "support": "Brutality II"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit: Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Herald of Ash 30, Berserk 30, Eternal Rage 100 and Time of Need 30 reserve 190 Spirit. Campaign rewards grant 100 Spirit; authored rare body armour (+40) and Lament Amulet (+60) bring available Spirit to 200. No supports on persistent skills add Spirit cost.",
+                "available": 200,
+                "required": 190,
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "mace slam and armour-break dependency",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder, Hammer of the Gods and Armour Breaker require a mace; Giant's Blood enables the two-handed mace with Chernobog's Pillar; Sunder needs Fully Broken Armour for Sundered Armour; persistent skills are separately reserved.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "eligible targets and fallback rotation",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: Sunder aims a fissure in front; Armour Breaker breaks armour; Hammer of the Gods needs 20 Glory from Heavy Stuns; Raise Shield uses the equipped shield and Chernobog's Pillar converts block chance into added fire damage.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per group with matching support tags",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items: support tags match their linked active skills; Sunder and Hammer of the Gods each use five supports (two Perfect Jeweller's Orbs); Armour Breaker and movement use two; the warcry uses three; persistent skills and Raise Shield stay single-active. Shared supports require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gem tiers, uncut drops and base levels at level 100",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 skill data and RePoE 1.0.0.2.4 gems/items; src/presets/poe2/quest-rewards.yaml: The Hammer of Faith and Chernobog's Pillar remain level-61 uniques; Hammer of the Gods adds Brutality II, a tier-2 support (item level 16), requiring a second Perfect Jeweller's Orb drop-level-65 target. All bases remain legal at level 100; the level-100 gear raises rare mod rolls around the same bases and keeps +40 Spirit on body armour and +60 Spirit on the amulet. Uncut gems and supports are drops or vendor items, not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support socket tiers at level 100",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 item bases (Lesser Jeweller's Orb drop level 25, Greater 45, Perfect 65; fresh gems have two support sockets): Sunder and Hammer of the Gods each use five supports (two Perfect Jeweller's Orbs); Armour Breaker and movement use two; the warcry uses three; persistent skills and Raise Shield stay single-active. Shared supports require separate gem copies.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "bases, attributes and authored gear targets at level 100",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 items and PoB2 v0.26.0 base data; Pinned GGG 1.0.0 passive-tree export (src/generated/poe2/tree-geometry.json): Giant's Blood still triples The Hammer of Faith's 114 Strength requirement to 342; all 22 Attribute nodes are assigned to Strength and the upgraded gear keeps the threshold. Chernobog's Pillar requires 91 Strength; 200 Spirit is available against 190 reserved (Herald of Ash 30 + Berserk 30 + Eternal Rage 100 + Time of Need 30); three charms match the belt.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy transition into endgame-minmax",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks: No passive refund is required; the 123 level-100 points are a strict extension of level 86 with both Mace Stun Buildup nodes and Armour Break. The final ascendancy allocation is unchanged at eight points.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "earthbreaker",
+      "award": 1
+    },
+    {
+      "node": "ancestral-empowerment",
+      "award": 2
+    },
+    {
+      "node": "colossal-capacity",
+      "award": 3
+    },
+    {
+      "node": "hulking-form",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "Sunder slams a fissure through packs and detonates shockwaves from enemies it hits. Armour Breaker strips armour first so Sunder applies Sundered Armour, while Titan's Earthbreaker and the mace aftershock nodes add free area damage. Build strength, armour and resistances, then take Giant's Blood for a tower shield beside The Hammer of Faith.",
+      "facts": [
+        "Sunder is a Tier 9 Strength mace slam (character level 31) that cannot break armour itself; it applies Sundered Armour only to enemies that are already Fully Broken.",
+        "Giant's Blood lets you wield a two-handed mace in one hand beside a shield, triples martial weapon attribute requirements and halves inherent Strength life.",
+        "No unique is required to finish the campaign; The Hammer of Faith and Chernobog's Pillar are optional endgame targets with rare fallbacks.",
+        "This guide is not yet playtested and claims no Path of Building DPS measurement."
+      ]
+    },
+    "leveling": {
+      "text": "Open with Rolling Slam and Mace Strike, then add Boneshatter to explode primed targets and Infernal Cry to empower slams. Enable Herald of Ash after the Act 1 Spirit reward. At 31 switch to Sunder with Armour Breaker, and take Earthbreaker at the first trial. Cap resistances, keep mana leech on the mace, and add Scavenged Plating only after the Act 3 Spirit reward.",
+      "facts": [
+        "Rolling Slam primes enemies for a stun; Boneshatter causes a Heavy Stun shockwave on enemies Primed for Stun.",
+        "Herald of Ash reserves 30 Spirit; Scavenged Plating costs another 30 Spirit and waits for the Act 3 reward.",
+        "Sunder opens from a Tier 9 Uncut Skill Gem at character level 31; Armour Breaker breaks the armour that lets Sunder apply Sundered Armour.",
+        "Fresh gems have two support sockets; Lesser, Greater and Perfect Jeweller's Orbs (drop levels 25, 45 and 65) raise that to three, four and five."
+      ]
+    },
+    "maps": {
+      "text": "Cap fire, cold and lightning resistance at 75% and keep armour, life and Strength on every rare. Add Hammer of the Gods at 52 for Glory bursts, then Berserk at 75 once Rage III is linked and the last two trials raise the ascendancy to eight points. Keep Armour Breaker in the rotation before Sunder on rares, and swap Scavenged Plating for Eternal Rage and Time of Need only when the Spirit gear is equipped.",
+      "facts": [
+        "Maps start at level 52; Act 5 Spirit and passive points arrive by level 64.",
+        "Hammer of the Gods is Tier 13 (level 52) and spends 20 Glory built by Heavy Stunning enemies.",
+        "Berserk reserves 30 Spirit and drains life while Rage is not being lost; keep Relentless regeneration and recovery until Spirit gear supports Eternal Rage and Time of Need.",
+        "The level-75 tree completes eight ascendancy points: Earthbreaker, Ancestral Empowerment, Colossal Capacity and Hulking Form."
+      ]
+    },
+    "bossing": {
+      "text": "Open with Infernal Cry, break armour with Armour Breaker, then Sunder through the fissure; Heavy Stuns build Glory for Hammer of the Gods. With Giant's Blood equipped, hold Raise Shield to block and convert Chernobog's Pillar block chance into added fire damage. Time of Need and a life flask cover Berserk's drain.",
+      "facts": [
+        "Boss order: Infernal Cry, Armour Breaker, Sunder, then Hammer of the Gods at 20 Glory.",
+        "Chernobog's Pillar grants Raise Shield and adds 1% of damage as Fire damage per 1% Chance to Block.",
+        "Giant's Blood requires 342 Strength for The Hammer of Faith; keep a 15% reduced Attribute Requirements rare Giant Maul as fallback."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-15",
+      "notes": [
+        "Replaces boneshatter-titan with an evidence-backed Sunder Titan guide: Rolling Slam and Boneshatter campaign opener, Sunder at level 31, Hammer of the Gods in maps, and Giant's Blood with The Hammer of Faith and Chernobog's Pillar at level 86.",
+        "Authored ten checkpoints from level 1 to 100 against 67 owner-supplied Warrior/Titan profiles (levels 19-97, patch 1.0.0, league Conquerors of Wraeclast, tree 1_0). Exact-level anchors are 19-45, 69-75 and 85-97; levels 1-18, 46-68 and 100 are inferred from pinned 1.0.0 tree, quest and gem data, and no level-100 observation exists.",
+        "Pinned facts use the official 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0 on-demand export validation; pathing, modifiers and explanations are independently authored, and no PoB DPS measurement or playtest is claimed.",
+        "Cover art public/builds/sunder-titan.webp and public/builds/thumbs/sunder-titan.webp are generated from the owner-supplied Titan's Hammer Shatters the Volcanic Rift-5.png."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-15",
+  "gear": {
+    "campaign-rolling-slam": [
+      {
+        "slot": "Weapon 1",
+        "base": "Felled Greatclub",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [],
+        "note": "Level-1 two-handed mace base."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Rusted Cuirass",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Gloves",
+        "base": "Fists of Stone",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Boots",
+        "base": "Rough Greaves",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "NORMAL",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 3,
+        "budget": "authored",
+        "mods": [
+          "+10% to Fire Resistance"
+        ]
+      }
+    ],
+    "campaign-brutal": [
+      {
+        "slot": "Weapon 1",
+        "base": "Oak Greathammer",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "25% increased Physical Damage",
+          "Adds 6 to 11 Physical Damage"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Brimmed Helm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "40 to Armour",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Fur Plate",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "60 to Armour",
+          "+40 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Ringmail Gauntlets",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+18 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Mail Sabatons",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "Has 1 Charm Slot"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 4 Physical Damage to Attacks",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+8% to Fire Resistance"
+        ]
+      }
+    ],
+    "campaign-smash": [
+      {
+        "slot": "Weapon 1",
+        "base": "Forge Maul",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "45% increased Physical Damage",
+          "Adds 9 to 16 Physical Damage",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Soldier Greathelm",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "100 to Armour",
+          "+50 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Iron Cuirass",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "180 to Armour",
+          "+70 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Riveted Mitts",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "+30 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Iron Greaves",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "70 to Armour",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "+50 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+30 to maximum Life",
+          "Adds 3 to 6 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "+25% to Cold Resistance",
+          "+30 to maximum Life",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "+15 to Strength",
+          "+15 to Dexterity",
+          "+30 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Cultist Greathammer",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "60% increased Physical Damage",
+          "Adds 12 to 20 Physical Damage",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wrapped Greathelm",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "150 to Armour",
+          "+65 to maximum Life",
+          "+25% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Maraketh Cuirass",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "300 to Armour",
+          "+85 to maximum Life",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Layered Gauntlets",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 11 Physical Damage to Attacks",
+          "+45 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bronze Greaves",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "120 to Armour",
+          "+45 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "Has 2 Charm Slots",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+10 to Strength"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Bloodstone Amulet",
+        "rarity": "RARE",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "+15 to Strength",
+          "+40 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-sunder": [
+      {
+        "slot": "Weapon 1",
+        "base": "Temple Maul",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "75% increased Physical Damage",
+          "Adds 14 to 24 Physical Damage",
+          "+25 to Strength",
+          "Leeches 2% of Physical Damage as Mana"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wrapped Greathelm",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "220 to Armour",
+          "+75 to maximum Life",
+          "+30% to Fire Resistance",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Steel Plate",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "500 to Armour",
+          "+100 to maximum Life",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Bolstered Mitts",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 14 Physical Damage to Attacks",
+          "+55 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Trimmed Greaves",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "180 to Armour",
+          "+55 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Plate Belt",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "Has 2 Charm Slots",
+          "+25% to Cold Resistance",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+20 to Strength",
+          "Adds 5 to 9 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+50 to maximum Life",
+          "+15 to Strength"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Melee Skills",
+          "+20 to Strength",
+          "+40 to maximum Life"
+        ]
+      }
+    ],
+    "campaign-aftershock": [
+      {
+        "slot": "Weapon 1",
+        "base": "Snakewood Greathammer",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "90% increased Physical Damage",
+          "Adds 16 to 28 Physical Damage",
+          "+1 to Level of all Melee Skills",
+          "Leeches 3% of Physical Damage as Mana"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Elite Greathelm",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "280 to Armour",
+          "+90 to maximum Life",
+          "+35% to Fire Resistance",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Vaal Cuirass",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "750 to Armour",
+          "+120 to maximum Life",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Moulded Mitts",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 10 to 18 Physical Damage to Attacks",
+          "+65 to maximum Life",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Stone Greaves",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "25% increased Movement Speed",
+          "230 to Armour",
+          "+65 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Double Belt",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "Has 3 Charm Slots",
+          "+30 to Strength",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+20% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+20% to Chaos Resistance",
+          "+60 to maximum Life",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lament Amulet",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Melee Skills",
+          "+25 to Strength",
+          "+50 to maximum Life"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Totemic Greatclub",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Melee Skills",
+          "100% increased Physical Damage",
+          "Adds 18 to 30 Physical Damage",
+          "Leeches 3% of Physical Damage as Mana"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Fierce Greathelm",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "340 to Armour",
+          "+100 to maximum Life",
+          "+38% to Fire Resistance",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Chieftain Cuirass",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "950 to Armour",
+          "+130 to maximum Life",
+          "+38% to Cold Resistance",
+          "+38% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Moulded Mitts",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 20 Physical Damage to Attacks",
+          "+70 to maximum Life",
+          "+28% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Lionheart Greaves",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "28% increased Movement Speed",
+          "260 to Armour",
+          "+70 to maximum Life",
+          "+28% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+85 to maximum Life",
+          "Has 3 Charm Slots",
+          "+35 to Strength",
+          "+30% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+20% to Cold Resistance",
+          "+20% to Lightning Resistance",
+          "+20 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+25% to Chaos Resistance",
+          "+65 to maximum Life",
+          "+25 to Strength",
+          "Adds 8 to 14 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lament Amulet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Melee Skills",
+          "+30 to Strength",
+          "+55 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      }
+    ],
+    "maps-rage": [
+      {
+        "slot": "Weapon 1",
+        "base": "Giant Maul",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Melee Skills",
+          "120% increased Physical Damage",
+          "Adds 24 to 40 Physical Damage",
+          "Leeches 4% of Physical Damage as Mana"
+        ],
+        "note": "Hrimnor's Hymn (Oak Greathammer unique) is an optional upgrade: Slam Skills you use yourself cause an additional Aftershock. Keep the rare Giant Maul as the physical-damage fallback."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Warmonger Greathelm",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "460 to Armour",
+          "+115 to maximum Life",
+          "+42% to Fire Resistance",
+          "+42% to Cold Resistance",
+          "+30 to Strength"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Soldier Cuirass",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "1150 to Armour",
+          "+150 to maximum Life",
+          "+42% to Lightning Resistance",
+          "+30% to Chaos Resistance",
+          "Regenerate 25 Life per second"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 22 Physical Damage to Attacks",
+          "+80 to maximum Life",
+          "+40% to Lightning Resistance",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Totemic Greaves",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "320 to Armour",
+          "+80 to maximum Life",
+          "+35 to Strength"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 3 Charm Slots",
+          "+40 to Strength",
+          "+350 to Stun Threshold"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+30% to Chaos Resistance",
+          "+80 to maximum Life",
+          "+25 to Strength",
+          "Adds 10 to 18 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lament Amulet",
+        "rarity": "RARE",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Melee Skills",
+          "+35 to Strength",
+          "+70 to maximum Life",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-giants-blood": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Hammer of Faith",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "320% increased Physical Damage",
+          "10% reduced Attack Speed",
+          "+10% to all Elemental Resistances",
+          "50% increased Mana Regeneration Rate",
+          "Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds"
+        ],
+        "note": "Giant Maul unique; with Giant's Blood it requires 342 Strength. Fallback: a rare Giant Maul with 15% reduced Attribute Requirements, increased Physical Damage and mana leech."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chernobog's Pillar",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "125% increased Armour",
+          "+35% to Fire Resistance",
+          "+25% to Chaos Resistance",
+          "+175 to Stun Threshold",
+          "Gain 1% of damage as Fire damage per 1% Chance to Block"
+        ],
+        "note": "Off-hand of the single weapon set: Giant's Blood carries the two-handed mace in one hand. Fallback: a rare high-armour tower shield with block chance, life and resistances."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Guardian Greathelm",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "420 to Armour",
+          "+110 to maximum Life",
+          "+45% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+30 to Strength"
+        ],
+        "note": "Blood Price is an optional unique helmet if more life regeneration and stun threshold are needed."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Glorious Plate",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "1200 to Armour",
+          "+150 to maximum Life",
+          "+45% to Lightning Resistance",
+          "+35% to Chaos Resistance",
+          "+40 to Spirit"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 12 to 22 Physical Damage to Attacks",
+          "+75 to maximum Life",
+          "+35% to Lightning Resistance",
+          "+30 to Strength"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Totemic Greaves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "340 to Armour",
+          "+80 to maximum Life",
+          "+40 to Strength",
+          "+35% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+100 to maximum Life",
+          "Has 3 Charm Slots",
+          "+40 to Strength",
+          "+350 to Stun Threshold"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+30% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance",
+          "+25 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+25% to Chaos Resistance",
+          "+75 to maximum Life",
+          "+25 to Strength",
+          "Adds 10 to 18 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lament Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Melee Skills",
+          "+45 to Strength",
+          "+60 to Spirit",
+          "+90 to maximum Life"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Hammer of Faith",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "340% increased Physical Damage",
+          "10% reduced Attack Speed",
+          "+10% to all Elemental Resistances",
+          "50% increased Mana Regeneration Rate",
+          "Every 10 seconds, gain a random non-damaging Shrine buff for 20 seconds"
+        ],
+        "note": "Giant Maul unique; with Giant's Blood it requires 342 Strength. Fallback: a rare Giant Maul with 15% reduced Attribute Requirements, increased Physical Damage and mana leech."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Chernobog's Pillar",
+        "rarity": "UNIQUE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "140% increased Armour",
+          "+38% to Fire Resistance",
+          "+28% to Chaos Resistance",
+          "+200 to Stun Threshold",
+          "Gain 1% of damage as Fire damage per 1% Chance to Block"
+        ],
+        "note": "Off-hand of the single weapon set: Giant's Blood carries the two-handed mace in one hand. Fallback: a rare high-armour tower shield with block chance, life and resistances."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Guardian Greathelm",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "480 to Armour",
+          "+130 to maximum Life",
+          "+48% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+35 to Strength"
+        ],
+        "note": "Blood Price is an optional unique helmet if more life regeneration and stun threshold are needed."
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Glorious Plate",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "1500 to Armour",
+          "+180 to maximum Life",
+          "+48% to Lightning Resistance",
+          "+40% to Chaos Resistance",
+          "+40 to Spirit",
+          "Regenerate 30 Life per second"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Titan Mitts",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Adds 14 to 26 Physical Damage to Attacks",
+          "+85 to maximum Life",
+          "+40% to Lightning Resistance",
+          "+35 to Strength"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Totemic Greaves",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "30% increased Movement Speed",
+          "400 to Armour",
+          "+90 to maximum Life",
+          "+45 to Strength",
+          "+40% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+120 to maximum Life",
+          "Has 3 Charm Slots",
+          "+45 to Strength",
+          "+400 to Stun Threshold",
+          "35% increased Charm Effect Duration"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+35% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance",
+          "+30 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+30% to Chaos Resistance",
+          "+85 to maximum Life",
+          "+30 to Strength",
+          "Adds 12 to 22 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lament Amulet",
+        "rarity": "RARE",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Melee Skills",
+          "+50 to Strength",
+          "+60 to Spirit",
+          "+100 to maximum Life"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-rolling-slam": [],
+    "campaign-brutal": [
+      {
+        "slot": "Charm 1",
+        "base": "Ruby Charm",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Fire damage from a Hit"
+        ]
+      }
+    ],
+    "campaign-smash": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 17,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 27,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-sunder": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 35,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-aftershock": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Staunching Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you start Bleeding"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Staunching Charm",
+        "rarity": "MAGIC",
+        "ilvl": 55,
+        "budget": "authored",
+        "mods": [
+          "Used when you start Bleeding"
+        ]
+      }
+    ],
+    "maps-rage": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Staunching Charm",
+        "rarity": "MAGIC",
+        "ilvl": 75,
+        "budget": "authored",
+        "mods": [
+          "Used when you start Bleeding"
+        ]
+      }
+    ],
+    "endgame-giants-blood": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Staunching Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you start Bleeding"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Stunned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Staunching Charm",
+        "rarity": "MAGIC",
+        "ilvl": 86,
+        "budget": "authored",
+        "mods": [
+          "Used when you start Bleeding"
+        ]
+      }
+    ]
+  },
+  "flasks": {
+    "leveling": [
+      {
+        "slot": "life",
+        "name": "Greater Life Flask",
+        "note": "Use Medium at level 4, Greater at 10, Grand at 16, Giant at 23 and Colossal at 30 as flasks unlock."
+      },
+      {
+        "slot": "mana",
+        "name": "Greater Mana Flask",
+        "note": "Keep a mana flask until weapon mana leech is equipped; upgrade tiers as they unlock."
+      }
+    ],
+    "maps": [
+      {
+        "slot": "life",
+        "name": "Transcendent Life Flask",
+        "note": "Gargantuan unlocks at level 40 and Transcendent at 50."
+      },
+      {
+        "slot": "mana",
+        "name": "Transcendent Mana Flask"
+      }
+    ],
+    "endgame": [
+      {
+        "slot": "life",
+        "name": "Ultimate Life Flask"
+      },
+      {
+        "slot": "mana",
+        "name": "Ultimate Mana Flask"
+      }
+    ]
+  }
+}
