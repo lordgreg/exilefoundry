@@ -10,6 +10,7 @@ import {
   phaseError,
   pointBudget,
   verifyAscendancy,
+  verifyChangelog,
   verifyPointBudget,
 } from './verify.mjs';
 
@@ -44,6 +45,26 @@ function notable(id, name) {
 function small(id, name) {
   return { id: String(id), name, notable: false };
 }
+
+test('changelog rejects duplicate date and season even with different notes or nonadjacent entries', () => {
+  const changelog = [
+    { date: '2026-12-11', season: 'conquerors-of-wraeclast', notes: ['Initial update.'] },
+    { date: '2026-12-12', season: 'conquerors-of-wraeclast', notes: ['Next update.'] },
+    { date: '2026-12-11', season: 'conquerors-of-wraeclast', notes: ['Revised notes.'] },
+  ];
+  assert.deepEqual(verifyChangelog({ changelog }, 'sample.json'), [
+    'sample.json: duplicate changelog date/season 2026-12-11 / conquerors-of-wraeclast (entries 1 and 3); consolidate into one entry',
+  ]);
+});
+
+test('changelog allows the same day in different seasons and the same season on different days', () => {
+  const changelog = [
+    { date: '2026-12-11', season: 'forbidden-rites', notes: ['Old league.'] },
+    { date: '2026-12-11', season: 'conquerors-of-wraeclast', notes: ['New league.'] },
+    { date: '2026-12-12', season: 'conquerors-of-wraeclast', notes: ['Next update.'] },
+  ];
+  assert.deepEqual(verifyChangelog({ changelog }), []);
+});
 
 test('quest point table', () => {
   assert.equal(pointBudget(1), 0);

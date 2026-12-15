@@ -418,6 +418,23 @@ function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
+/** One update per date and season, with separate seasons allowed on the same date. */
+export function verifyChangelog(guide, label = 'guide') {
+  const errors = [];
+  const firstByKey = new Map();
+  for (const [index, entry] of (guide.changelog ?? []).entries()) {
+    const key = JSON.stringify([entry.date, entry.season]);
+    if (firstByKey.has(key)) {
+      errors.push(
+        `${label}: duplicate changelog date/season ${entry.date} / ${entry.season} (entries ${firstByKey.get(key) + 1} and ${index + 1}); consolidate into one entry`,
+      );
+    } else {
+      firstByKey.set(key, index);
+    }
+  }
+  return errors;
+}
+
 function verifyGuide(guidePath) {
   const guide = JSON.parse(readFileSync(guidePath, 'utf8'));
   const helpers = loadGeometry();
@@ -429,6 +446,7 @@ function verifyGuide(guidePath) {
   const warnings = [];
   const infos = [];
   const idLabel = relative(ROOT, guidePath);
+  errors.push(...verifyChangelog(guide, idLabel));
 
   if (guide.game !== 'poe2') errors.push(`${idLabel}: game must be "poe2"`);
   if (start === null) {
