@@ -46,6 +46,10 @@ reviewed, rights-cleared derived summaries may be committed.
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
 Write all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
+For `changelog`, update the existing entry for the same date and season instead
+of appending a new one. Summarize the final player-visible changes; leave
+internal correction logs in the review record. Run `npm run builds:verify:poe2`
+to catch duplicate date/season entries before delivery.
 
 ## Inputs
 
@@ -175,6 +179,10 @@ Do not replace the existing guide or add a second catalogue entry without
 owner authorization.
 
 ### Point and ascendancy ledger
+
+Use `src/presets/poe2/campaign-checklist.yaml` for player-facing quest names,
+locations, and reward directions. The separate `quest-rewards.yaml` is the
+passive-budget baseline used by the verifier, not a campaign route.
 
 - Passive points are a budget, not a target: `level - 1 + normal quest points`,
   with the quest points read from `src/presets/poe2/quest-rewards.yaml`.
