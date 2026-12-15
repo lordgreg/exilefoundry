@@ -1,13 +1,11 @@
 import type { ReactNode } from 'react';
 import type { TierListBuild, TierGrade, TierListCategory, TierListCategoryId, TierListTag } from '../../core/tier-list/tier-list.ts';
 import {
-  RATING_AXIS_LABELS,
   TIER_LIST_CATEGORIES,
   TAG_LABELS,
   formatScore,
   rankTierList,
   uniqueRequirementLabel,
-  type RatingAxis,
 } from '../../core/tier-list/tier-list.ts';
 
 const TIER_STYLE: Record<TierGrade, string> = {
@@ -90,37 +88,6 @@ export function ScoreBar({ score }: { score: number }) {
   );
 }
 
-/** Five pips for a 1-10 editorial axis. */
-export function RatingPips({
-  axis,
-  value,
-}: {
-  axis: RatingAxis;
-  value: number | null | undefined;
-}) {
-  if (value === null || value === undefined) {
-    return <span className="text-[11px] text-zinc-500">—</span>;
-  }
-  const filled = Math.max(0, Math.min(5, Math.round(value / 2)));
-  return (
-    <span
-      className="inline-flex items-center gap-1.5"
-      aria-label={`${RATING_AXIS_LABELS[axis]} ${value} out of 10`}
-      title={`${RATING_AXIS_LABELS[axis]} ${value}/10`}
-    >
-      <span className="flex gap-0.5" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((index) => (
-          <span
-            key={index}
-            className={`size-1.5 rounded-full ${index < filled ? 'bg-gold-400' : 'bg-ink-600'}`}
-          />
-        ))}
-      </span>
-      <span className="w-4 text-[10px] tabular-nums text-zinc-400">{value}</span>
-    </span>
-  );
-}
-
 export function roleHints(
   build: Pick<TierListBuild, 'tags'>,
   currentCategory?: TierListCategoryId,
@@ -181,41 +148,11 @@ export function CategoryTabs({
   builds,
   active,
   onChange,
-  variant = 'pills',
 }: {
   builds: readonly TierListBuild[];
   active: TierListCategoryId;
   onChange: (category: TierListCategoryId) => void;
-  variant?: 'pills' | 'underline';
 }) {
-  if (variant === 'underline') {
-    return (
-      <div role="group" aria-label="Tier list category" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-ink-700">
-        {TIER_LIST_CATEGORIES.map((category) => {
-          const selected = category.id === active;
-          return (
-            <button
-              key={category.id}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onChange(category.id)}
-              className={`inline-flex min-h-10 items-center gap-2 border-b-2 px-0.5 text-sm transition-colors ${
-                selected
-                  ? 'border-gold-400 text-white'
-                  : 'border-transparent text-zinc-400 hover:border-ink-500 hover:text-zinc-200'
-              }`}
-            >
-              <span className="font-medium">{category.label}</span>
-              <span className={`text-[10px] tabular-nums ${selected ? 'text-gold-300' : 'text-zinc-500'}`}>
-                {rankTierList(builds, category.id).length}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
   return (
     <div
       role="group"

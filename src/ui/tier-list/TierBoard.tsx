@@ -1,10 +1,10 @@
-import type { TierListBuild, TierListCategoryId } from '../../../core/tier-list/tier-list.ts';
+import type { TierListBuild, TierListCategoryId } from '../../core/tier-list/tier-list.ts';
 import {
   categoryFor,
   formatScore,
   groupTierList,
   rankTierList,
-} from '../../../core/tier-list/tier-list.ts';
+} from '../../core/tier-list/tier-list.ts';
 import {
   BuildTagRow,
   CategorySummary,
@@ -13,7 +13,7 @@ import {
   ScoreValue,
   TierBadge,
   tierRailClass,
-} from '../TierListPrimitives.tsx';
+} from './TierListPrimitives.tsx';
 
 function BoardCard({
   build,
