@@ -1,8 +1,8 @@
 name: DEV preview
 
 # Every event recomputes the full desired state. Serialize entire runs (including
-# selection and publication), not individual jobs. Even an unrelated PR event
-# can safely replace a queued event because it rebuilds the same current set.
+# selection and publication), not individual jobs. A newer event cancels the
+# in-progress run because it rebuilds the same current state from scratch.
 on:
   pull_request_target:
     types: [labeled, unlabeled, synchronize, reopened, closed, opened, edited]
@@ -12,7 +12,7 @@ on:
 
 concurrency:
   group: dev-preview
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
