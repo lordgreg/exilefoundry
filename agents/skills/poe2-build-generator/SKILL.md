@@ -11,6 +11,14 @@ When owner-supplied PoB codes exist, run `npm run evidence:analyze:poe2 -- --bui
 and `npm run evidence:compare:poe2 -- --build <id>` (if a guide exists).
 Read `.cache/evidence/poe2/<id>/analysis.json` and `comparison.json`
 alongside their Markdown summaries. See [offline evidence CLI](../../../scripts/evidence/README.md).
+Read the comparison's compatibility details, signed level delta, linked skill
+groups, explicit weapon assignments and per-character observations before
+making changes. Prefer exact-level compatible evidence; nearby levels are
+context only, not proof of checkpoint allocations or playable progression.
+Do not merge mismatched patch, league, class, ascendancy or archetype
+variants; unknown metadata and unclassified skill roles are review gaps.
+Persistent/minion tags and exported reservation stats do not establish
+legal reservation budgets. Missing equipment or set assignments stay unknown.
 Treat same-level frequencies and representative complete active trees as **observed**
 only within compatible known patch, league, mode, class and variant cohorts.
 Unknown metadata, absent gear and missing levels are coverage gaps, not evidence
@@ -38,6 +46,10 @@ reviewed, rights-cleared derived summaries may be committed.
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
 Write all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
+For `changelog`, update the existing entry for the same date and season instead
+of appending a new one. Summarize the final player-visible changes; leave
+internal correction logs in the review record. Run `npm run builds:verify:poe2`
+to catch duplicate date/season entries before delivery.
 
 ## Inputs
 
@@ -168,6 +180,10 @@ owner authorization.
 
 ### Point and ascendancy ledger
 
+Use `src/presets/poe2/campaign-checklist.yaml` for player-facing quest names,
+locations, and reward directions. The separate `quest-rewards.yaml` is the
+passive-budget baseline used by the verifier, not a campaign route.
+
 - Passive points are a budget, not a target: `level - 1 + normal quest points`,
   with the quest points read from `src/presets/poe2/quest-rewards.yaml`.
 - Each `+2 Weapon Set Passive Skill Points` row is a Book of Specialisation: it
@@ -250,3 +266,4 @@ it does not refresh authored builds or replace historical measurement or
 client-probe evidence. Treat review-required movements and failed checks as
 review work. A successful current-runtime import check is not a new gameplay
 measurement and does not change the original evidence's provenance.
+

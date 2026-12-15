@@ -50,6 +50,22 @@ player's choice, describe its practical impact without narrating the research.
 - Instead of "Pinned metadata omits the main skill, so PoB is a scaffold",
   write "The PoB export does not include the main skill yet."
 
+## Guide changelog
+
+- Keep exactly one `changelog` entry for each `(date, season)` pair in a guide.
+  Different seasons may share a date. Keep the entries oldest first and retain
+  distinct historical dates and seasons.
+- When generation or review revises a guide on the same date and season, edit
+  that existing entry rather than appending another. Consolidate accidental
+  duplicates into one entry, preserving distinct historical changes.
+- Write concise, non-repetitive notes about the final accepted player-visible
+  changes for that date. Do not list each intermediate correction, failed
+  attempt, implementation detail or reviewer action. Keep required evidence
+  and unresolved gameplay limitations in their appropriate records.
+- Review the entire changelog for duplicate keys and redundant notes, not just
+  the newest entry. The PoE 2 structural verifier enforces unique date/season
+  keys; editorial review checks the meaning of the notes.
+
 ## Review
 
 Read the rendered card, Overview/Introduction, trade-offs, phase notes and

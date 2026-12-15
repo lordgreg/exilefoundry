@@ -5,13 +5,13 @@ import minionArmySpiritWalker from '../builds-poe2/minion-army-spirit-walker.jso
 import iceShotDeadeye from '../builds-poe2/ice-shot-deadeye-poe2.json';
 import djinnDisciple from '../builds-poe2/djinn-minion-disciple-of-varashta.json';
 import minionArmyInfernalist from '../builds-poe2/minion-army-infernalist.json';
-import boneshatterTitan from '../builds-poe2/boneshatter-titan.json';
+import sunderTitan from '../builds-poe2/sunder-titan.json';
 import arcStormweaver from '../builds-poe2/arc-stormweaver.json';
 import poisonburstPathfinder from '../builds-poe2/poisonburst-arrow-pathfinder.json';
 import lightningSpearAmazon from '../builds-poe2/lightning-spear-amazon.json';
 import permafrostBoltWitchhunter from '../builds-poe2/permafrost-bolt-witchhunter.json';
 import stormblastBoltsTactician from '../builds-poe2/stormblast-bolts-tactician.json';
-import trinityCycloneMasterAtArms from '../builds-poe2/trinity-cyclone-master-at-arms.json';
+import cycloneMasterAtArms from '../builds-poe2/cyclone-master-at-arms.json';
 import shieldWallWarbringer from '../builds-poe2/shield-wall-warbringer.json';
 import chargedSlashMasterOfArms from '../builds-poe2/charged-slash-master-of-arms.json';
 import infiltratorTraps from '../builds-poe2/infiltrator-traps.json';
@@ -127,13 +127,13 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   iceShotDeadeye as unknown as Poe2Guide,
   djinnDisciple as unknown as Poe2Guide,
   minionArmyInfernalist as unknown as Poe2Guide,
-  boneshatterTitan as unknown as Poe2Guide,
+  sunderTitan as unknown as Poe2Guide,
   arcStormweaver as unknown as Poe2Guide,
   poisonburstPathfinder as unknown as Poe2Guide,
   lightningSpearAmazon as unknown as Poe2Guide,
   permafrostBoltWitchhunter as unknown as Poe2Guide,
   stormblastBoltsTactician as unknown as Poe2Guide,
-  trinityCycloneMasterAtArms as unknown as Poe2Guide,
+  cycloneMasterAtArms as unknown as Poe2Guide,
   shieldWallWarbringer as unknown as Poe2Guide,
   chargedSlashMasterOfArms as unknown as Poe2Guide,
   infiltratorTraps as unknown as Poe2Guide,
@@ -144,8 +144,14 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   heraldOfChayulaAcolyteOfChayula as unknown as Poe2Guide,
 ];
 
+const LEGACY_POE2_GUIDE_IDS: Record<string, string> = {
+  'trinity-cyclone-master-at-arms': 'cyclone-master-at-arms',
+  'boneshatter-titan': 'sunder-titan',
+};
+
 export function getPoe2Guide(id: string): Poe2Guide | undefined {
-  return POE2_GUIDES.find((guide) => guide.id === id);
+  const resolved = LEGACY_POE2_GUIDE_IDS[id] ?? id;
+  return POE2_GUIDES.find((guide) => guide.id === resolved);
 }
 
 export { POE2_ROOT_IDS, poe2OrderedSteps } from '../core/poe2/guide-checkpoints.ts';

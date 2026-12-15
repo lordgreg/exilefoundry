@@ -11,6 +11,14 @@ When owner-supplied PoB codes exist, run `npm run evidence:analyze:poe2 -- --bui
 and `npm run evidence:compare:poe2 -- --build <id>` (if a guide exists).
 Read `.cache/evidence/poe2/<id>/analysis.json` and `comparison.json`
 alongside their Markdown summaries. See [offline evidence CLI](../../../scripts/evidence/README.md).
+Read the comparison's compatibility details, signed level delta, linked skill
+groups, explicit weapon assignments and per-character observations before
+making changes. Prefer exact-level compatible evidence; nearby levels are
+context only, not proof of checkpoint allocations or playable progression.
+Do not merge mismatched patch, league, class, ascendancy or archetype
+variants; unknown metadata and unclassified skill roles are review gaps.
+Persistent/minion tags and exported reservation stats do not establish
+legal reservation budgets. Missing equipment or set assignments stay unknown.
 Treat same-level frequencies and representative complete active trees as **observed**
 only within compatible known patch, league, mode, class and variant cohorts.
 Unknown metadata, absent gear and missing levels are coverage gaps, not evidence
@@ -38,6 +46,10 @@ reviewed, rights-cleared derived summaries may be committed.
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
 Review all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
+Check that `changelog` has only one entry per date and season, including older
+entries. Flag duplicate rows, repeated notes and superseded internal corrections;
+require a concise final-state summary without losing historical dates or evidence.
+Run `npm run builds:verify:poe2` to enforce the unique keys.
 
 ## Inputs
 
@@ -128,6 +140,10 @@ schema check or import does not demonstrate gameplay quality.
 
 ### Point and ascendancy ledger
 
+Use `src/presets/poe2/campaign-checklist.yaml` for player-facing quest names,
+locations, and reward directions. The separate `quest-rewards.yaml` is the
+passive-budget baseline used by the verifier, not a campaign route.
+
 - Recompute the normal passive budget independently from
   `src/presets/poe2/quest-rewards.yaml`: `level - 1` plus two points per
   `+2 Weapon Set Passive Skill Points` row earned by then. For each row the two
@@ -182,3 +198,4 @@ it does not refresh authored builds or replace historical measurement or
 client-probe evidence. Treat review-required movements and failed checks as
 review work. A successful current-runtime import check is not a new gameplay
 measurement and does not change the original evidence's provenance.
+

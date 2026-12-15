@@ -186,7 +186,7 @@ describe('PoE 2 filter adapter UI', () => {
       compile: { compile: compileLocalPoe2Filter },
     }));
     expect(html).toContain('Arc Stormweaver');
-    expect(html).toContain('Boneshatter Titan');
+    expect(html).toContain('Sunder Titan');
     expect(html).toContain('Entangle Oracle');
   });
 
