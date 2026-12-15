@@ -41,8 +41,26 @@ No external calls or AI are made; the generator/reviewer consumes the reports.
 Only the active tree, skills and equipment are observed. Tree versions, patch,
 league, mode, variant, class and ascendancy separate cohorts. Frequencies are
 sample counts, not site-wide heatmaps. Full representative trees preserve
-actual allocations; they are not generated consensus trees. Exact-level guide
-comparisons are descriptive and include raw allocation differences, not
-legality judgments. A level-100-only collection supports endgame targeting,
+actual allocations; they are not generated consensus trees. Exact-level guide comparisons are descriptive and include raw allocation differences,
+not legality judgments. If a cohort has no exact-level sample, comparison uses
+its closest observed level(s) within five levels (ties retained). Set
+`--level-window 0` for exact-only or choose a window from 0 to 10. Signed
+`levelDelta` and `comparisonKind` identify nearby observations; they do not
+establish earlier progression or equivalence. Incompatible contexts remain
+visible but are flagged, not pooled. Unknown mode/variant/tree metadata and
+a missing checkpoint signature require review even when the class matches.
+
+Reports retain per-character linked groups, explicit set I/II assignments
+and raw item headers for both weapon sets, including missing equipment.
+The pinned gem registry helps identify supports, minion tags and persistent
+skill candidates; unknown names/roles stay unknown. Reservation-related
+stats are included only when present in the export, not calculated from
+tags. The reports also include passive frequency, classified ascendancy
+nodes where pinned data covers the tree, and the actual representative ID.
+A linked-skill comparison counts matching groups per observation; it never
+treats a support in an unrelated group as linked to the main skill.
+Legacy profile codes are decoded in memory to enrich these fields, without
+rewriting their original files or provenance; re-import is unnecessary. A level-100-only collection supports endgame targeting,
 not historical leveling. Missing periods and unknown metadata are explicitly
 uncertain. PoB exports do not establish acquisition, rotation or actual play.
+
