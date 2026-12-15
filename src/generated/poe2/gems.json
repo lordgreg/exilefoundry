@@ -558,6 +558,26 @@
         }
       }
     ],
+    "Blood of the Arena": [
+      {
+        "name": "Blood of the Arena",
+        "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "buff",
+          "persistent",
+          "physical"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Bloodied Blade": [
       {
         "name": "Bloodied Blade",
@@ -1677,27 +1697,6 @@
         }
       }
     ],
-    "Echoing Strikes": [
-      {
-        "name": "Echoing Strikes",
-        "id": "Metadata/Items/Gems/SkillGemEchoingStrikes",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Strength / Dexterity",
-        "tags": [
-          "spell",
-          "buff",
-          "sword",
-          "conditional"
-        ],
-        "requirements": {
-          "strength": 50,
-          "dexterity": 50,
-          "intelligence": 0
-        }
-      }
-    ],
     "Eclipse": [
       {
         "name": "Eclipse",
@@ -2113,6 +2112,30 @@
         }
       }
     ],
+    "Eviscerate": [
+      {
+        "name": "Eviscerate",
+        "id": "Metadata/Items/Gems/SkillGemEviscerate",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "attack",
+          "sword",
+          "melee",
+          "strike",
+          "area",
+          "physical",
+          "conditional"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
+          "intelligence": 0
+        }
+      }
+    ],
     "Execute III": [
       {
         "name": "Execute III",
@@ -2282,24 +2305,6 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 100
-        }
-      }
-    ],
-    "Fire Penetration II": [
-      {
-        "name": "Fire Penetration II",
-        "id": "Metadata/Items/Gems/SupportGemFirePenetrationTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [
-          "fire"
-        ],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
-          "intelligence": 0
         }
       }
     ],
@@ -4037,6 +4042,22 @@
       {
         "name": "Mobility",
         "id": "Metadata/Items/Gems/SupportGemMobility",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Momentum": [
+      {
+        "name": "Momentum",
+        "id": "Metadata/Items/Gems/SupportGemMomentum",
         "kind": "support",
         "gemType": "Support",
         "colour": "green",
@@ -6418,31 +6439,6 @@
         "requirements": {
           "strength": 0,
           "dexterity": 0,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Worldcutter": [
-      {
-        "name": "Worldcutter",
-        "id": "Metadata/Items/Gems/SkillGemWorldcutter",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "white",
-        "attribute": "Strength / Dexterity",
-        "tags": [
-          "attack",
-          "sword",
-          "melee",
-          "strike",
-          "area",
-          "duration",
-          "channelling",
-          "stages"
-        ],
-        "requirements": {
-          "strength": 50,
-          "dexterity": 50,
           "intelligence": 0
         }
       }
