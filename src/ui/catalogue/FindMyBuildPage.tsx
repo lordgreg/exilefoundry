@@ -8,7 +8,7 @@ import SiteHeader from '../SiteHeader.tsx';
 import SkipLink from '../SkipLink.tsx';
 import {
   FUN_FACTORS, MIN_FUN_FACTORS, PLAYSTYLES, availablePlaystyles, availablePreferences,
-  funMatchScore, rankCandidates, rankCandidatesByFun, surpriseCandidate, wizardCandidates,
+  candidatesForPlaystyle, funMatchScore, rankCandidates, rankCandidatesByFun, surpriseCandidate, wizardCandidates,
   recommendationHref, type Candidate, type FunFactorId, type Playstyle,
 } from './find-my-build.ts';
 
@@ -125,6 +125,10 @@ export default function FindMyBuildPage({ game }: { game: GameId }) {
     if (pick) setAnswers({ stage: 'surprise', pick });
   };
   const choosePlaystyle = (playstyle: Playstyle) => {
+    if (candidatesForPlaystyle(candidates, playstyle).length === 1) {
+      setAnswers({ stage: 'result', playstyle });
+      return;
+    }
     setAnswers(hasFunFactors ? { stage: 'factors', playstyle } : { stage: 'preference', playstyle });
   };
   const toggleFactor = (id: FunFactorId) => {

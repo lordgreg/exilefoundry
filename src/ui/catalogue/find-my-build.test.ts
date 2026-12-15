@@ -6,7 +6,7 @@ import { poe1WizardGuides, poe2WizardGuides, wizardGuides } from './find-my-buil
 import { findMyBuildGame, findMyBuildHref, gameSelectionDestination } from '../site-header-navigation.ts';
 import {
   FUN_FACTORS, FUN_FACTOR_IDS, MIN_FUN_FACTORS, availablePlaystyles, availablePreferences,
-  funMatchScore, rankCandidates, rankCandidatesByFun, surpriseCandidate, wizardCandidates,
+  candidatesForPlaystyle, funMatchScore, rankCandidates, rankCandidatesByFun, surpriseCandidate, wizardCandidates,
   recommendationHref,
 } from './find-my-build.ts';
 
@@ -50,6 +50,12 @@ describe('Find my build catalogue', () => {
     expect(availablePreferences(pool, 'other')).toContain('New Skill');
     expect(rankCandidates(pool, 'other', 'New Skill')[0]?.guide.id).toBe(future.id);
     expect(pool.some(candidate => candidate.guide.id === 'no-leveling')).toBe(false);
+  });
+
+  it('detects single-guide playstyles that can skip the fun-factor picker', () => {
+    expect(candidatesForPlaystyle(candidates, 'traps').map(candidate => candidate.guide.id))
+      .toEqual(['infiltrator-traps']);
+    expect(candidatesForPlaystyle(candidates, 'minions').length).toBeGreaterThan(1);
   });
 
   it('ranks guides by picked fun factors with an optional playstyle filter', () => {

@@ -92,6 +92,14 @@ export function wizardCandidates(guides: readonly WizardGuide[]): Candidate[] {
   });
 }
 
+/** Every guide matching one playstyle, in catalogue order. */
+export function candidatesForPlaystyle(
+  candidates: readonly Candidate[],
+  style: Playstyle,
+): Candidate[] {
+  return candidates.filter(candidate => candidate.playstyles.includes(style));
+}
+
 export function availablePlaystyles(candidates: readonly Candidate[]): Playstyle[] {
   return (Object.keys(PLAYSTYLES) as Playstyle[]).filter(style =>
     candidates.some(candidate => candidate.playstyles.includes(style)));
