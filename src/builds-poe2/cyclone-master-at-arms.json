@@ -9,7 +9,7 @@
   "ascendancyId": "master-at-arms",
   "family": "melee",
   "mainSkill": "Cyclone",
-  "summary": "Physical Cyclone spins through packs with a two-handed sword, stacking Blood Loss with Blood of the Arena and Herald of Blood. Manifold Master adds weapon sets and masteries while Parry, Engage and Eviscerate handle bosses.",
+  "summary": "Physical Cyclone spins through packs with a two-handed sword: Blood of the Arena makes physical hits cause Blood Loss and leech life, while Herald of Blood increases bleeding damage and explodes enemies killed with Blood Loss. Manifold Master adds weapon sets and masteries while Parry, Engage and Eviscerate handle bosses.",
   "pros": [
     {
       "text": "Physical Cyclone clears while moving",
@@ -803,6 +803,12 @@
         34463,
         50042
       ],
+      "maps-entry": [
+        45394,
+        30726,
+        34463,
+        50042
+      ],
       "maps-trial": [
         45394,
         30726,
@@ -1192,12 +1198,12 @@
           "level": 1,
           "act": 1,
           "band": "leveling",
-          "label": "Sword Slash with paired short swords",
-          "main": "Sword Slash",
-          "summary": "A Duelist opens with paired Shortswords and the default Sword Slash attack. Parry is granted by the off-hand sword implicit, and no Spirit reward or reservation exists yet. Take sword damage and attack speed nodes; Sword Slash is the bridge until Cyclone unlocks.",
-          "watch": "Sword Slash is the sword default attack and both Shortswords grant Parry through their implicit; keep one sword in the off-hand to Parry. Do not reserve Spirit before the Act 1 Freythorn reward. Carry a mana flask.",
+          "label": "Bloodied Blade with paired short swords",
+          "main": "Bloodied Blade",
+          "summary": "A Duelist opens with paired Shortswords and Bloodied Blade, a Tier 1 socketable sword attack from an Uncut Skill Gem (Level 1). Sword Slash remains the free default attack but has no support sockets. Parry is granted by the off-hand sword implicit, and no Spirit reward or reservation exists yet. Take sword damage and attack speed nodes; Bloodied Blade is the bridge until Cyclone unlocks.",
+          "watch": "Bloodied Blade is socketed with Rapid Attacks I and Magnified Area I and works with dual one-handed swords; keep one sword in the off-hand to Parry. Sword Slash stays the free default attack and cannot take supports. Do not reserve Spirit before the Act 1 Freythorn reward. Carry a life flask and a mana flask.",
           "goals": [
-            "Buy or find two Shortswords and use Sword Slash with Rapid Attacks I and Magnified Area I.",
+            "Buy or find two Shortswords and an Uncut Skill Gem (Level 1) for Bloodied Blade; socket Rapid Attacks I and Magnified Area I.",
             "Take Armour and Evasion, then the two Attack Speed nodes toward Remorseless.",
             "Collect Beira, Crowbell and Una’s Lute rewards for resistance and passive points.",
             "Assign no Attribute nodes at level 1; the first points go into Armour and Evasion and Attack Speed."
@@ -1229,10 +1235,7 @@
             {
               "slot": "Clear",
               "gems": [
-                {
-                  "name": "Sword Slash",
-                  "variant": "PlayerDefaultSwordSword"
-                },
+                "Bloodied Blade",
                 "Rapid Attacks I",
                 "Magnified Area I"
               ]
@@ -1271,37 +1274,37 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 1",
+                "context": "weapon and charge prerequisites at level 1: Bloodied Blade requires a one- or two-handed sword (dual one-handed swords here) and is socketed; Sword Slash remains the free default attack with no support sockets; Parry is the sword off-hand reaction granted by the Shortsword implicit; Infernal Cry requires an enemy nearby and War Banner requires Glory built by attacking before placement",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 1",
+                "context": "eligible targets and rotation dependencies at level 1: Bloodied Blade whirls forward with two slashing strikes and consumes Parried on a hit for an explosion; Parry needs an incoming parryable hit from the off-hand sword; Infernal Cry needs at least one nearby enemy and empowers subsequent melee attacks; attacks build Glory before War Banner is placed at maximum Glory.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "2 active skill groups at level 1; Sword Slash +2 support(s); Parry +0 support(s)",
+                "context": "2 active skill groups at level 1; Bloodied Blade +2 support(s); Parry +0 support(s); Sword Slash is the free default attack and is never socketed",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "fresh gems allow 2 support sockets; Lesser/Greater/Perfect Jeweller’s Orbs (drop levels 25/45/65) raise this to 2 at level 1; largest links: Sword Slash uses 2, Parry uses 0",
+                "context": "fresh gems allow 2 support sockets; Lesser/Greater/Perfect Jeweller’s Orbs (drop levels 25/45/65) raise this to 2 at level 1; largest links: Bloodied Blade uses 2, Parry uses 0",
                 "status": "validated",
                 "source": "src/generated/poe2/items.json base drop levels: Lesser Jeweller’s Orb 25, Greater 45, Perfect 65; pinned PoB2 v0.26.0 supports resolve and every group stays within 2 supports and 2 active SkillSlots (limit 9)",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 1",
+                "context": "Level 1: Bloodied Blade is Tier 1 active gem (uncut drop level 1); Rapid Attacks I is Tier 1 support (uncut support drops from level 1); Magnified Area I is Tier 1 support (uncut support drops from level 1); Parry is a Tier 0 granted sword off-hand reaction. Gear bases drop and equip by level 1 with ilvl at or below the authored target (Chain Mail, Crimson Amulet, Iron Ring, Linen Belt, Rough Greaves, Rusted Greathelm, Shortsword, Stocky Mitts). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: no observation at this level (observed coverage is levels 24-96 only); inferred/UNVERIFIED checkpoint.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -1351,13 +1354,13 @@
           "act": 1,
           "band": "leveling",
           "label": "War Banner, Infernal Cry and rare swords",
-          "main": "Sword Slash",
-          "summary": "Swap into rare Sanctuary Swords and add War Banner and Infernal Cry. War Banner uses the 30 Spirit from the Act 1 Freythorn reward, while Infernal Cry empowers your next melee attacks. Sword Slash carries Brutality I and Rapid Attacks I; the tree takes Remorseless and Battle-hardened.",
-          "watch": "War Banner needs character level 10 and 30 Spirit; take the Freythorn reward first. Infernal Cry needs level 6 and nearby enemies to empower attacks. Both Sanctuary Swords have the Parry implicit; keep the off-hand sword equipped.",
+          "main": "Bloodied Blade",
+          "summary": "Swap into rare Sanctuary Swords and add War Banner and Infernal Cry. War Banner uses 30 Spirit from the Act 1 Freythorn reward and needs Glory built by attacking before placement, while Infernal Cry empowers your next melee attacks. Bloodied Blade carries Brutality I and Rapid Attacks I; the tree takes Remorseless and Battle-hardened.",
+          "watch": "War Banner needs character level 10 and 30 Spirit; take the Freythorn reward first, build Glory by attacking, then place War Banner at maximum Glory. Infernal Cry needs level 6 and nearby enemies to empower attacks. Both Sanctuary Swords have the Parry implicit; keep the off-hand sword equipped. Carry a life flask and a mana flask.",
           "goals": [
             "Complete Freythorn for +30 Spirit and enable War Banner.",
             "Upgrade both swords to rare Sanctuary Swords.",
-            "Socket Brutality I and Rapid Attacks I on Sword Slash, Prolonged Duration I on War Banner and Tireless on Infernal Cry.",
+            "Socket Brutality I and Rapid Attacks I on Bloodied Blade, Prolonged Duration I on War Banner and Tireless on Infernal Cry.",
             "Take Remorseless and Battle-hardened before stacking melee damage.",
             "Assign the first four Attribute nodes to 2 Strength and 2 Dexterity."
           ],
@@ -1390,10 +1393,7 @@
             {
               "slot": "Clear",
               "gems": [
-                {
-                  "name": "Sword Slash",
-                  "variant": "PlayerDefaultSwordSword"
-                },
+                "Bloodied Blade",
                 "Brutality I",
                 "Rapid Attacks I"
               ]
@@ -1458,37 +1458,37 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 12",
+                "context": "weapon and charge prerequisites at level 12: Bloodied Blade requires a one- or two-handed sword (dual one-handed swords here) and is socketed; Sword Slash remains the free default attack with no support sockets; Parry is the sword off-hand reaction granted by the Shortsword implicit; Infernal Cry requires an enemy nearby and War Banner requires Glory built by attacking before placement",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 12",
+                "context": "eligible targets and rotation dependencies at level 12: Bloodied Blade whirls forward with two slashing strikes and consumes Parried on a hit for an explosion; Parry needs an incoming parryable hit from the off-hand sword; Infernal Cry needs at least one nearby enemy and empowers subsequent melee attacks; attacks build Glory before War Banner is placed at maximum Glory.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "4 active skill groups at level 12; Sword Slash +2 support(s); Parry +0 support(s); War Banner +1 support(s); Infernal Cry +1 support(s)",
+                "context": "4 active skill groups at level 12; Bloodied Blade +2 support(s); Parry +0 support(s); War Banner +1 support(s); Infernal Cry +1 support(s); Sword Slash is the free default attack and is never socketed",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "fresh gems allow 2 support sockets; Lesser/Greater/Perfect Jeweller’s Orbs (drop levels 25/45/65) raise this to 2 at level 12; largest links: Sword Slash uses 2, War Banner uses 1, Infernal Cry uses 1",
+                "context": "fresh gems allow 2 support sockets; Lesser/Greater/Perfect Jeweller’s Orbs (drop levels 25/45/65) raise this to 2 at level 12; largest links: Bloodied Blade uses 2, War Banner uses 1, Infernal Cry uses 1",
                 "status": "validated",
                 "source": "src/generated/poe2/items.json base drop levels: Lesser Jeweller’s Orb 25, Greater 45, Perfect 65; pinned PoB2 v0.26.0 supports resolve and every group stays within 2 supports and 4 active SkillSlots (limit 9)",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 12",
+                "context": "Level 12: Bloodied Blade is Tier 1 active gem (uncut drop level 1); Brutality I is Tier 1 support (uncut support drops from level 1); Rapid Attacks I is Tier 1 support (uncut support drops from level 1); Parry is a Tier 0 granted sword off-hand reaction; War Banner is Tier 4 active gem (uncut drop level 11); Prolonged Duration I is Tier 1 support (uncut support drops from level 1); Infernal Cry is Tier 3 active gem (uncut drop level 7); Tireless is Tier 1 support (uncut support drops from level 1). Gear bases drop and equip by level 12 with ilvl at or below the authored target (Amber Amulet, Guarded Helm, Iron Ring, Linen Belt, Mail Sabatons, Ringmail Gauntlets, Rogue Armour, Sanctuary Sword...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: no observation at this level (observed coverage is levels 24-96 only); inferred/UNVERIFIED checkpoint.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -1512,7 +1512,7 @@
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; PoB2 getGemStatRequirement formula; support colours add +5 of their attribute; src/generated/poe2/tree-geometry.json; headless pinned PoB2 check of active gems, supports and equipped bases",
                 "available": 54,
-                "required": 15
+                "required": 18
               },
               {
                 "check": "equipment-requirement",
@@ -1539,7 +1539,7 @@
           "band": "leveling",
           "label": "Cyclone, Blood of the Arena and the first trial",
           "main": "Cyclone",
-          "summary": "Use an Uncut Skill Gem (Level 7) for Cyclone, which needs character level 22 and a two-handed sword or dual-wielded swords. Move a rare Ritual Sword into weapon set I, keep dual Scimitars in set II for Parry and Engage, and take Formative Years at the first trial for Blood of the Arena. Cyclone links Momentum and Brutality I.",
+          "summary": "Use an Uncut Skill Gem (Level 7) for Cyclone, which needs character level 22 and a two-handed sword or dual-wielded swords. Move a rare Ritual Sword into weapon set I, keep dual Scimitars in set II for Parry and Engage, and take Formative Years at the first trial for Blood of the Arena, which makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss. Cyclone links Momentum and Brutality I.",
           "watch": "Cyclone channels while moving and drains mana continuously; use a mana flask and the weapon mana leech suffix. Parry with the off-hand Scimitar, then Engage the Parried enemy to consume Parried for a Frenzy Charge and explosion. If Blood of the Arena shows a Spirit cost in game, leave it inactive while War Banner takes the only 30 Spirit until the Act 3 reward. Select Pit Fighter on Formative Years in game.",
           "goals": [
             "Run the first trial at level 22 and take Armour and Evasion then Formative Years (Pit Fighter).",
@@ -1672,14 +1672,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 24",
+                "context": "weapon and charge prerequisites at level 24: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 24",
+                "context": "eligible targets and rotation dependencies at level 24: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -1688,7 +1688,7 @@
                 "check": "support-compatibility",
                 "context": "6 active skill groups at level 24; Cyclone +2 support(s); Parry +0 support(s); Engage +0 support(s); War Banner +1 support(s); Infernal Cry +1 support(s); Blood of the Arena +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -1700,9 +1700,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 24",
+                "context": "Level 24: Cyclone is Tier 7 active gem (uncut drop level 23); Momentum is Tier 2 support (uncut support drops from level 16); Brutality I is Tier 1 support (uncut support drops from level 1); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); War Banner is Tier 4 active gem (uncut drop level 11); Prolonged Duration I is Tier 1 support (uncut support drops from level 1); Infernal Cry is Tier 3 active gem (uncut drop level 7); Tireless is Tier 1 support (uncut support drops from level 1); Blood of the Arena is granted by Formative Years (Pit Fighter) at the first trial. Gear bases drop and equip by level 24 with ilvl at or below the authored target (Amber Amulet, Braced Sabatons, Iron Ring, Layered Gauntlets, Long Belt, Ritual Sword, Sapphire Ring, Scimitar...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: active skill groups in profiles at level 24 (and nearby lower levels) lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash; this checkpoint is inferred/UNVERIFIED, not an observed Cyclone progression anchor.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -1753,8 +1753,8 @@
           "band": "leveling",
           "label": "Manifold Master and the weapon-set conversion",
           "main": "Cyclone",
-          "summary": "The level-40 trial takes Passive Points and Manifold Master: an extra weapon set, one free Weapon Mastery per set, 20% reduced martial weapon attribute requirements and six normal points converted to weapon-set points. Designate the six two-handed damage nodes ending in Overwhelm as set I weapon-set nodes, choose Conviction for set I and Consideration for set II, then add Herald of Blood after the Act 3 Spirit reward.",
-          "watch": "Manifold Master converts six normal points to weapon-set points; the shared tree marks 14997, 47856, 32561, 51825, 9164 and 25513 as set I weapon-set nodes. Consideration gives set II 10% increased Spirit; no 6% Herald Reservation tree node is allocated, so Herald of Blood stays at 30 Spirit. Select Pit Fighter and the free masteries in game; the PoB export does not encode those choices.",
+          "summary": "The level-40 trial takes Passive Points and Manifold Master: an extra weapon set, one free Weapon Mastery per set, 20% reduced martial weapon attribute requirements and six normal points converted to weapon-set points. Designate six leaf clusters—Curved Weapon, Full Counter, Overwhelm, Heavy Weaponry, Colossal Weapon and Volatile Catalyst—as set I weapon-set nodes, choose Conviction for set I and Consideration for set II, then add Herald of Blood after the Act 3 Spirit reward.",
+          "watch": "Manifold Master converts six normal points to weapon-set points; assign Curved Weapon, Full Counter, Overwhelm, Heavy Weaponry, Colossal Weapon and Volatile Catalyst (13708, 20827, 25513, 41512, 47363, 11037) to set I in game. No designated node gates another normal node, and the tree carries one unspent normal point. Consideration gives set II 10% increased Spirit; no 6% Herald Reservation tree node is allocated, so Herald of Blood stays at 30 Spirit. Select Pit Fighter and the free masteries in game; the PoB export does not encode choice nodes and emits no <WeaponSet1>, so it treats all checkpoint nodes as normal passive allocation. Carry a life flask and a mana flask for Cyclone sustain and Blood Loss leech.",
           "goals": [
             "Run the second trial at level 40 and take Passive Points then Manifold Master.",
             "Choose Conviction for set I and Consideration for set II; use Ruin if you add the optional third set.",
@@ -1899,14 +1899,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 40",
+                "context": "weapon and charge prerequisites at level 40: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 40",
+                "context": "eligible targets and rotation dependencies at level 40: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -1915,7 +1915,7 @@
                 "check": "support-compatibility",
                 "context": "7 active skill groups at level 40; Cyclone +3 support(s); Parry +0 support(s); Engage +0 support(s); War Banner +1 support(s); Infernal Cry +1 support(s); Blood of the Arena +0 support(s); Herald of Blood +1 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -1927,9 +1927,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 40",
+                "context": "Level 40: Cyclone is Tier 7 active gem (uncut drop level 23); Momentum is Tier 2 support (uncut support drops from level 16); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area I is Tier 1 support (uncut support drops from level 1); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); War Banner is Tier 4 active gem (uncut drop level 11); Prolonged Duration II is Tier 3 support (uncut support drops from level 33); Infernal Cry is Tier 3 active gem (uncut drop level 7); Tireless is Tier 1 support (uncut support drops from level 1). Gear bases drop and equip by level 40 with ilvl at or below the authored target (Doubled Gauntlets, Explorer Armour, Ornate Belt, Prismatic Ring, Saw Blade, Shielded Helm, Slaughter Blade, Stacked Sabatons...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: active skill groups in profiles at level 40 (and nearby lower levels) lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash; this checkpoint is inferred/UNVERIFIED, not an observed Cyclone progression anchor.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -1965,9 +1965,9 @@
               },
               {
                 "check": "respec",
-                "context": "second trial at level 40 adds Passive Points (34463) and Manifold Master (50042) for 4/8 points, converts six normal points to weapon-set points and chooses Conviction for set I and Consideration for set II (10% increased Spirit on set II); tree campaign-manifold has 47 nodes = 41 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 41; weapon-set pool 8 campaign + 6 converted = 14, six shown and 8 campaign weapon-set points unspent in game",
+                "context": "second trial at level 40 adds Passive Points (34463) and Manifold Master (50042) for 4/8 points, converts six normal points to weapon-set points and chooses Conviction for set I and Consideration for set II (10% increased Spirit on set II); tree campaign-manifold has 47 nodes = 41 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 42 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 8 campaign + 6 converted = 14, six shown and 8 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -1984,10 +1984,10 @@
           "band": "maps",
           "label": "Eviscerate, Greater sockets and early maps",
           "main": "Cyclone",
-          "summary": "Campaign end opens Greater Jeweller’s Orb sockets at level 45 and Eviscerate at level 41. Keep Cyclone for clear, Parry into Engage to build Frenzy Charges, then spend them on Eviscerate for burst. The Act 5 Lythara reward lifts quest Spirit to 100 and the Stellar Amulet adds 46 more; Berserk waits until level 64.",
-          "watch": "Eviscerate requires at least one Frenzy Charge and consumes it, so Parry and Engage first. Do not add Berserk before character level 58, when a Tier 14 Spirit gem becomes usable. Greater Jeweller’s Orb allows four supports per gem, not five. Set II uses Cutlasses for a fast off-hand Parry.",
+          "summary": "Campaign end opens Greater Jeweller’s Orb sockets at level 45 and Eviscerate at level 41. Keep Cyclone for clear, Parry into Engage to build Frenzy Charges, then spend them on Eviscerate for burst. Completing The Blighted in the Act 5 Blighted Crypt and consuming the Gemcrust Skull grants +40 Spirit for 100 quest Spirit, and the Stellar Amulet adds 46 more; Berserk waits until level 64.",
+          "watch": "Eviscerate requires at least one Frenzy Charge and consumes it, so Parry and Engage first. Do not add Berserk before character level 58, when a Tier 14 Spirit gem becomes usable. Greater Jeweller’s Orb allows four supports per gem, not five. Set II uses Cutlasses for a fast off-hand Parry. Carry a life flask for boss burst and a mana flask until weapon mana leech covers Cyclone.",
           "goals": [
-            "Complete the campaign and take Lythara’s +40 Spirit reward for 100 quest Spirit.",
+            "Complete The Blighted in the Act 5 Blighted Crypt and consume the Gemcrust Skull for +40 Spirit (100 quest Spirit).",
             "Add Eviscerate with Brutality II and Close Combat I.",
             "Use Greater Jeweller’s Orbs for four supports on Cyclone and two on Herald of Blood.",
             "Cap fire, cold and lightning resistance at 75% and keep chaos resistance positive.",
@@ -2144,14 +2144,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 52",
+                "context": "weapon and charge prerequisites at level 52: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 52",
+                "context": "eligible targets and rotation dependencies at level 52: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -2160,7 +2160,7 @@
                 "check": "support-compatibility",
                 "context": "8 active skill groups at level 52; Cyclone +4 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +2 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -2172,9 +2172,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 52",
+                "context": "Level 52: Cyclone is Tier 7 active gem (uncut drop level 23); Momentum is Tier 2 support (uncut support drops from level 16); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat I is Tier 3 support (uncut support drops from level 33); War Banner is Tier 4 active gem (uncut drop level 11). Gear bases drop and equip by level 52 with ilvl at or below the authored target (Amethyst Ring, Captain Gauntlets, Claymore, Cutlass, Engraved Helm, Goldwork Sabatons, Heavy Belt, Prismatic Ring...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: no observation at this level (observed coverage is levels 24-96 only); inferred/UNVERIFIED checkpoint.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -2210,9 +2210,9 @@
               },
               {
                 "check": "respec",
-                "context": "no ascendancy change; tree grows monotonically with the two trials already earned (4/8 points); tree maps-entry has 67 nodes = 61 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 61; weapon-set pool 16 campaign + 6 converted = 22, six shown and 16 campaign weapon-set points unspent in game",
+                "context": "no ascendancy change; tree grows monotonically with the two trials already earned (4/8 points); tree maps-entry has 67 nodes = 61 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 62 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 16 campaign + 6 converted = 22, six shown and 16 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -2225,11 +2225,11 @@
           "band": "maps",
           "label": "Berserk, Rage generation and the third trial",
           "main": "Cyclone",
-          "summary": "The level-60 trial adds Attack Damage and Traditions of Combat; choose Vaal Artefacts for 30% reduced martial weapon attribute requirements and bleeding leech. Berserk unlocks at level 58 and reserves 30 Spirit, bringing known reservations to 90. Rage III replaces Momentum on Cyclone to generate Rage on melee hits, and rare Dark Blades add Rage on Hit in set II.",
-          "watch": "Berserk loses 0.1% maximum Life per Rage per second when Rage is not being lost; Blood of the Arena leech and a life flask bridge the drain until Covetous Blade. Rage III grants 5 Rage on Melee Hit and supports Cyclone’s melee attack. Select Vaal Artefacts in game; the PoB export cannot encode that choice.",
+          "summary": "The level-60 trial adds Attack Damage and Traditions of Combat; choose Vaal Artefacts for 30% reduced martial weapon attribute requirements, aggravated bleeding chance and Fire-based life leech. Berserk unlocks at level 58 and reserves 30 Spirit, bringing known reservations to 90. Rage III replaces Momentum on Cyclone to generate Rage on melee hits, and rare Dark Blades add Rage on Hit in set II.",
+          "watch": "Berserk loses 0.1% maximum Life per Rage per second when Rage is not being lost; Blood of the Arena leech based on the target’s Blood Loss and a life flask bridge the drain until Covetous Blade. Rage III grants 5 Rage on Melee Hit and supports Cyclone’s melee attack. Select Vaal Artefacts in game; the PoB export cannot encode that choice. Keep a mana flask for long Cyclone channels.",
           "goals": [
             "Run the third trial at level 60 and take Attack Damage then Traditions of Combat.",
-            "Choose Vaal Artefacts for reduced weapon requirements.",
+            "Choose Vaal Artefacts for reduced martial weapon attribute requirements, aggravated bleeding chance and Fire-based life leech.",
             "Add Berserk and replace Momentum with Rage III on Cyclone.",
             "Upgrade the main hand to a rare Regalia Longsword and set II to Dark Blades.",
             "Assign seven new Attribute nodes to 2 Strength, 1 Dexterity and 4 Intelligence (16/15/6 total)."
@@ -2396,14 +2396,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 64",
+                "context": "weapon and charge prerequisites at level 64: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 64",
+                "context": "eligible targets and rotation dependencies at level 64: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -2412,7 +2412,7 @@
                 "check": "support-compatibility",
                 "context": "9 active skill groups at level 64; Cyclone +4 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +3 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s); Berserk +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -2424,9 +2424,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 64",
+                "context": "Level 64: Cyclone is Tier 7 active gem (uncut drop level 23); Rage III is Tier 5 support (uncut support drops from level 55); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat I is Tier 3 support (uncut support drops from level 33); Heft is Tier 5 support (uncut support drops from level 55). Gear bases drop and equip by level 64 with ilvl at or below the authored target (Amethyst Ring, Bold Sabatons, Dark Blade, Gallant Helm, Gladiator Armour, Heavy Belt, Ornate Gauntlets, Prismatic Ring...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: active skill groups in profiles at level 64 (and nearby lower levels) lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash; this checkpoint is inferred/UNVERIFIED, not an observed Cyclone progression anchor.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -2462,9 +2462,9 @@
               },
               {
                 "check": "respec",
-                "context": "third trial at level 60 adds Attack Damage (27144) and Traditions of Combat (34566) for 6/8 points; choose Vaal Artefacts; tree maps-trial has 87 nodes = 81 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 81; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game",
+                "context": "third trial at level 60 adds Attack Damage (27144) and Traditions of Combat (34566) for 6/8 points; choose Vaal Artefacts; tree maps-trial has 87 nodes = 81 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 82 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -2478,7 +2478,7 @@
           "label": "Perfect sockets and endgame weapons",
           "main": "Cyclone",
           "summary": "Perfect Jeweller’s Orb at level 65 opens the fifth support socket. Cyclone gains Heft as its fifth support, while Eviscerate upgrades to Close Combat II and Heavy Swing with four supports. Covetous Blade supplies 15-20% physical life leech, and For Honour plus the warcry speed nodes finish the warcry package.",
-          "watch": "The active bar is full at nine skills: Cyclone, Parry, Engage, Eviscerate, War Banner, Infernal Cry, Blood of the Arena, Herald of Blood and Berserk. Add no other active gem. Perfect Jeweller’s Orb drops from level 65; upgrade Cyclone first.",
+          "watch": "The active bar is full at nine skills: Cyclone, Parry, Engage, Eviscerate, War Banner, Infernal Cry, Blood of the Arena, Herald of Blood and Berserk. Add no other active gem. Perfect Jeweller’s Orb drops from level 65; upgrade Cyclone first. Carry a life flask for Berserk drain and a mana flask for long Cyclone channels.",
           "goals": [
             "Use a Perfect Jeweller’s Orb on Cyclone for the fifth support, Heft.",
             "Upgrade Eviscerate to Brutality II, Close Combat II, Heft and Heavy Swing.",
@@ -2650,14 +2650,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 70",
+                "context": "weapon and charge prerequisites at level 70: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 70",
+                "context": "eligible targets and rotation dependencies at level 70: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -2666,7 +2666,7 @@
                 "check": "support-compatibility",
                 "context": "9 active skill groups at level 70; Cyclone +5 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +4 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s); Berserk +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -2678,9 +2678,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 70",
+                "context": "Level 70: Cyclone is Tier 7 active gem (uncut drop level 23); Rage III is Tier 5 support (uncut support drops from level 55); Heft is Tier 5 support (uncut support drops from level 55); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat II is Tier 5 support (uncut support drops from level 55). Gear bases drop and equip by level 70 with ilvl at or below the authored target (Amethyst Ring, Commander Gauntlets, Covetous Blade, Dark Blade, Noble Sabatons, Prismatic Ring, Shrouded Mail, Stellar Amulet...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: active skill groups in profiles at level 70 (and nearby lower levels) lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash; this checkpoint is inferred/UNVERIFIED, not an observed Cyclone progression anchor.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -2716,9 +2716,9 @@
               },
               {
                 "check": "respec",
-                "context": "no ascendancy change; tree grows monotonically at 6/8 ascendancy points; tree maps-herald has 93 nodes = 87 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 87; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game",
+                "context": "no ascendancy change; tree grows monotonically at 6/8 ascendancy points; tree maps-herald has 93 nodes = 87 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 88 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -2735,8 +2735,8 @@
           "band": "endgame",
           "label": "Level 81 weapons and the fourth trial",
           "main": "Cyclone",
-          "summary": "The level-75 trial adds Armour and Evasion and Defensive Styles; choose Restraint to prevent life loss from hits per Rage. A rare Greatsword replaces Covetous Blade, and the tree reaches For Justice, Crushing Judgement and the three Maximum Rage nodes. Six designated set I weapon-set nodes remain on the two-handed damage chain.",
-          "watch": "Defensive Styles is a choice node; this guide assumes Restraint, which reduces hit loss by 0.5% per Rage up to 50% and gives 30% less Rage effects. Greatsword needs 114 Strength and 41 Dexterity. The 104-node tree is 98 normal nodes plus six set I weapon-set nodes; 30 weapon-set points are available and 24 of them remain unspent here.",
+          "summary": "The level-75 trial adds Armour and Evasion and Defensive Styles; choose Restraint to prevent part of hit life loss per Rage and delay that prevented loss over 4 seconds. A rare Greatsword replaces Covetous Blade, and the tree reaches For Justice, Crushing Judgement and the three Maximum Rage nodes. Six designated set I weapon-set nodes remain assigned in game.",
+          "watch": "Defensive Styles is a choice node; this guide assumes Restraint, which prevents part of the life loss from hits per Rage and delays the prevented loss over 4 seconds. Greatsword needs 114 Strength and 41 Dexterity. The 104-node tree is 98 normal-allocation nodes plus six set I weapon-set nodes; 99 normal points are available with one unspent, and 30 weapon-set points are available with 24 unspent. The PoB export emits no <WeaponSet1> and records all checkpoint nodes as normal allocation. Carry a life flask and a mana flask.",
           "goals": [
             "Run the fourth trial at level 75 and take Armour and Evasion then Defensive Styles (Restraint).",
             "Replace the main hand with a rare Greatsword and keep the Dark Blade parry set.",
@@ -2910,14 +2910,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 81",
+                "context": "weapon and charge prerequisites at level 81: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 81",
+                "context": "eligible targets and rotation dependencies at level 81: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -2926,7 +2926,7 @@
                 "check": "support-compatibility",
                 "context": "9 active skill groups at level 81; Cyclone +5 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +4 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s); Berserk +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -2938,9 +2938,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 81",
+                "context": "Level 81: Cyclone is Tier 7 active gem (uncut drop level 23); Rage III is Tier 5 support (uncut support drops from level 55); Heft is Tier 5 support (uncut support drops from level 55); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat II is Tier 5 support (uncut support drops from level 55). Gear bases drop and equip by level 81 with ilvl at or below the authored target (Amethyst Ring, Champion Helm, Cultist Gauntlets, Dark Blade, Fortress Sabatons, Greatsword, Overclad Armour, Prismatic Ring...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: active skill groups in profiles at level 81 (and nearby lower levels) lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash; this checkpoint is inferred/UNVERIFIED, not an observed Cyclone progression anchor.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -2976,9 +2976,9 @@
               },
               {
                 "check": "respec",
-                "context": "fourth trial at level 75 adds Armour and Evasion (1276) and Defensive Styles (57008) for 8/8 points; choose Restraint; tree endgame-echo has 104 nodes = 98 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 98; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game",
+                "context": "fourth trial at level 75 adds Armour and Evasion (1276) and Defensive Styles (57008) for 8/8 points; choose Restraint; tree endgame-echo has 104 nodes = 98 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 99 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -2992,7 +2992,7 @@
           "label": "Forged rares and full five-links",
           "main": "Cyclone",
           "summary": "Anchor the endgame on a rare Khanda and ilvl 86 rare gear with tier-one life, capped elemental resistances and chaos resistance. Eviscerate gains Rapid Attacks II as its fifth support, while Cyclone runs Rage III, Heft, Brutality II, Magnified Area II and Rapid Attacks II. The tree completes Tempered Defences, Battle Trance, Combat Prowess and Urgent Call.",
-          "watch": "Khanda requires 100 Strength and 71 Dexterity and breaks 100-150 Armour on Hit, feeding Crushing Judgement. Keep the six designated set I weapon-set nodes on 14997, 47856, 32561, 51825, 9164 and 25513. The 117-node tree is 111 normal plus six set I weapon-set nodes; 30 weapon-set points are available and 24 remain unspent in game.",
+          "watch": "Khanda requires 100 Strength and 71 Dexterity and breaks 100-150 Armour on Hit, feeding Crushing Judgement. Keep the six designated set I weapon-set nodes on 13708, 20827, 25513, 41512, 47363 and 11037 in game; the PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal allocation. The 117-node tree is 111 normal-allocation nodes plus six set I weapon-set nodes; 112 normal points are available with one unspent, and 30 weapon-set points are available with 24 unspent in game. Carry a life flask for Berserk drain and a mana flask for long channels.",
           "goals": [
             "Equip a rare ilvl 86 Khanda with high physical damage, attack speed, mana leech and Strength.",
             "Finish the five-link on Eviscerate with Rapid Attacks II.",
@@ -3165,14 +3165,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 94",
+                "context": "weapon and charge prerequisites at level 94: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 94",
+                "context": "eligible targets and rotation dependencies at level 94: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -3181,7 +3181,7 @@
                 "check": "support-compatibility",
                 "context": "9 active skill groups at level 94; Cyclone +5 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +5 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s); Berserk +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -3193,9 +3193,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 94",
+                "context": "Level 94: Cyclone is Tier 7 active gem (uncut drop level 23); Rage III is Tier 5 support (uncut support drops from level 55); Heft is Tier 5 support (uncut support drops from level 55); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat II is Tier 5 support (uncut support drops from level 55). Gear bases drop and equip by level 94 with ilvl at or below the authored target (Amethyst Ring, Blacksteel Gauntlets, Blacksteel Sabatons, Dark Blade, Gladiatorial Helm, Khanda, Prismatic Ring, Stellar Amulet...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: level 94 overlaps the observed 92-96 Cyclone endgame snapshot cohort (20 profiles) but is not a same-character progression observation; checkpoint progression is inferred/UNVERIFIED.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -3231,9 +3231,9 @@
               },
               {
                 "check": "respec",
-                "context": "no ascendancy change; tree grows monotonically at the 8-point cap; tree endgame-forge has 117 nodes = 111 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 111; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game",
+                "context": "no ascendancy change; tree grows monotonically at the 8-point cap; tree endgame-forge has 117 nodes = 111 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 112 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -3247,11 +3247,11 @@
           "label": "Level 100 min-max",
           "main": "Cyclone",
           "summary": "The level-100 target moves the main hand to a top-roll rare Balanced Longsword and maxes the rare slots: tier-one life and resistances, high Strength and Dexterity suffixes, 28% local attack speed and high mana leech. The last six points take Mass Hysteria and the surrounding attack speed and sword speed nodes.",
-          "watch": "Balanced Longsword needs 104 Strength and 74 Dexterity; its implicit grants Parry on set I as well. The 123-node tree is 117 normal plus the six designated set I weapon-set nodes; 30 weapon-set points are available and 24 remain unspent in game. Damage numbers are not measured and the build is not yet playtested.",
+          "watch": "Balanced Longsword needs 104 Strength and 74 Dexterity; its implicit grants Parry on set I as well. The 123-node tree is 117 normal-allocation nodes plus the six designated set I weapon-set nodes; 118 normal points are available with one unspent, and 30 weapon-set points are available with 24 unspent in game. The PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal allocation. Carry a life flask for Berserk drain and a mana flask for long channels. Damage numbers are not measured and the build is not yet playtested.",
           "goals": [
             "Equip a top-roll rare Balanced Longsword and ilvl 86 rare armour with tier-one life and resistances.",
             "Finish Mass Hysteria, three Attack Speed nodes, a Sword Speed node and the last Armour and Evasion start node.",
-            "Keep six set I weapon-set nodes designated from Manifold Master.",
+            "Keep Curved Weapon, Full Counter, Overwhelm, Heavy Weaponry, Colossal Weapon and Volatile Catalyst designated as set I weapon-set nodes.",
             "Verify the Blood of the Arena reservation cost in the in-game Skills panel.",
             "Keep the final attribute split at 18 Strength, 15 Dexterity and 6 Intelligence."
           ],
@@ -3421,14 +3421,14 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "weapon and charge prerequisites at level 100",
+                "context": "weapon and charge prerequisites at level 100: Cyclone requires Dual Swords or Two Hand Sword; weapon set I holds a two-handed sword and set II dual one-handed swords. Parry uses the off-hand sword variant and needs a Parryable hit; Engage and Eviscerate require a sword; Eviscerate needs at least 1 Frenzy Charge; Herald of Blood requires a martial weapon; War Banner needs Glory built by attacking before placement; Infernal Cry needs nearby enemies; Berserk needs Rage.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/tree-geometry.json node 30726 Formative Years grants Blood of the Arena via Pit Fighter",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "eligible targets and rotation dependencies at level 100",
+                "context": "eligible targets and rotation dependencies at level 100: Cyclone hits enemies around you while channelling; Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Parry applies Parried from a parryable hit; Engage consumes Parried on a hit for an explosion and a Frenzy Charge; Eviscerate consumes a Frenzy Charge and teleports into enemies; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss; War Banner requires Glory built by attacking before placement at maximum Glory; Infernal Cry empowers attacks near enemies; Berserk drains life while Rage is not being lost.",
                 "status": "validated",
                 "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml",
                 "satisfied": true
@@ -3437,7 +3437,7 @@
                 "check": "support-compatibility",
                 "context": "9 active skill groups at level 100; Cyclone +5 support(s); Parry +0 support(s); Engage +0 support(s); Eviscerate +5 support(s); War Banner +1 support(s); Infernal Cry +2 support(s); Blood of the Arena +0 support(s); Herald of Blood +2 support(s); Berserk +0 support(s)",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; Bloodied Blade is a Tier 1 socketable sword active gem; supports use one active skill per group, at most five supports, unique support families per active skill and matching attack/melee/channelling/area/physical/duration tags",
                 "satisfied": true
               },
               {
@@ -3449,9 +3449,9 @@
               },
               {
                 "check": "acquisition",
-                "context": "gem tiers, drops, quest gates and gear bases at level 100",
+                "context": "Level 100: Cyclone is Tier 7 active gem (uncut drop level 23); Rage III is Tier 5 support (uncut support drops from level 55); Heft is Tier 5 support (uncut support drops from level 55); Brutality II is Tier 2 support (uncut support drops from level 16); Magnified Area II is Tier 3 support (uncut support drops from level 33); Rapid Attacks II is Tier 4 support (uncut support drops from level 45); Parry is a Tier 0 granted sword off-hand reaction; Engage is Tier 1 active gem (uncut drop level 1); Eviscerate is Tier 11 active gem (uncut drop level 42); Close Combat II is Tier 5 support (uncut support drops from level 55). Gear bases drop and equip by level 100 with ilvl at or below the authored target (Amethyst Ring, Balanced Longsword, Blacksteel Gauntlets, Blacksteel Sabatons, Dark Blade, Gladiatorial Helm, Prismatic Ring, Stellar Amulet...). Quest gates: Act 1 Freythorn +30 Spirit before War Banner; first trial at 22 for Formative Years; Act 3 Ignagduk +30 Spirit before Herald of Blood; Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull) +40 Spirit before maps. Owner evidence: no level-100 observation exists (observed coverage is levels 24-96 only); inferred/UNVERIFIED checkpoint.",
                 "status": "validated",
-                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems/base_items, PoB2 v0.26.0 Data/Skills and Data/Gems, src/generated/poe2/pob2-metadata.json, src/presets/poe2/quest-rewards.yaml and src/presets/poe2/campaign-checklist.yaml; src/generated/poe2/items.json base dropLevel and PoB2 base requirement tables; uncut gems and supports are drops or vendor items, not guaranteed; owner evidence: .cache/evidence/poe2/cyclone-master-at-arms/analysis.json and 76 offline profiles (levels 24-96 only; Cyclone only in 20 profiles at 92-96)",
                 "satisfied": true
               },
               {
@@ -3487,9 +3487,9 @@
               },
               {
                 "check": "respec",
-                "context": "no ascendancy change; tree grows monotonically at the 8-point cap; tree endgame-minmax has 123 nodes = 117 normal + six designated set I weapon-set nodes [14997, 47856, 32561, 51825, 9164, 25513]; normal available 117; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game",
+                "context": "no ascendancy change; tree grows monotonically at the 8-point cap; tree endgame-minmax has 123 nodes = 117 normal-allocation nodes + six designated leaf set I weapon-set nodes [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; normal points available 118 (includes +1 Passive Skill Point from ascendancy node 34463), one normal point unspent; weapon-set pool 24 campaign + 6 converted = 30, six shown and 24 campaign weapon-set points unspent in game; PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so assign the six designated nodes to set I in game",
                 "status": "validated",
-                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
+                "source": "pinned tree node 50042 Manifold Master \"6 Passive Skill Points become Weapon Set Skill Points\"; node 34463 Passive Points \"Grants 1 Passive Skill Point\"; src/presets/poe2/quest-rewards.yaml weapon-set awards (24 campaign); normal-only connectivity checked after removing the six designated weapon-set nodes; PoB exporter emits no <WeaponSet1>; scripts/builds-poe2/verify.mjs ordered tree and ascendancy checks; free Weapon Mastery choices are per set",
                 "satisfied": true
               }
             ]
@@ -3500,36 +3500,40 @@
   },
   "guide": {
     "summary": {
-      "text": "Physical Cyclone channels through packs with a two-handed sword while Blood of the Arena and Herald of Blood turn physical hits into Blood Loss and explosions. War Banner, Berserk and Infernal Cry amplify damage, and Parry into Engage builds Frenzy Charges for Eviscerate. Manifold Master converts six points into weapon-set points and adds one free Weapon Mastery per set.",
+      "text": "Physical Cyclone channels through packs with a two-handed sword while Blood of the Arena makes physical hits cause Blood Loss and leech life, and Herald of Blood increases bleeding damage and explodes enemies killed with Blood Loss. War Banner, Berserk and Infernal Cry amplify damage, and Parry into Engage builds Frenzy Charges for Eviscerate. Manifold Master converts six points into weapon-set points and adds one free Weapon Mastery per set.",
       "facts": [
         "Cyclone requires Dual Swords or Two Hand Sword and needs character level 22 and gem level 7; Uncut Skill Gems (Level 7) drop from level 23.",
-        "Blood of the Arena comes from Formative Years (Pit Fighter); Manifold Master adds a weapon set, free masteries per set and converts six normal points to weapon-set points.",
+        "Bloodied Blade is a Tier 1 socketable sword skill (uncut drop level 1) used at levels 1-12; Sword Slash remains the free default attack with no support sockets. Blood of the Arena comes from Formative Years (Pit Fighter); Manifold Master adds a weapon set, free masteries per set and converts six normal points to weapon-set points.",
         "Per-weapon-set Spirit counts Consideration 10% increased Spirit on set II; no 6% Herald Reservation tree node is allocated. Blood of the Arena’s reservation cost is UNKNOWN and never assumed zero.",
-        "Provenance: 76 owner-supplied offline Duelist/Master at Arms profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; levels 24-96; mode, variant and source unknown) informed the route alongside the pinned 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0. No observations exist at levels 1-20 or 100; levels 1-12, 52 and 100 are inferred. No historical archive was inspected, the build is not yet playtested, and this guide replaces trinity-cyclone-master-at-arms."
+        "Provenance: 76 owner-supplied offline Duelist/Master at Arms profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; mode, variant and source unknown; observed coverage levels 24-96 only, with no observations outside that range and none at level 100; no same-character progression and no external historical archive) informed the class shell and endgame target alongside the pinned 1.0.0 passive-tree export, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0. Cyclone appears only in 20 profiles at levels 92-96; active skill groups at levels 24, 40, 64, 70 and 81 lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash, so lower-level profiles are other sword/melee variants, not Cyclone progression anchors. Checkpoints 1, 12, 24, 40, 52, 64, 70, 81 and 100 are inferred/UNVERIFIED authored progression; level 94 overlaps the observed 92-96 endgame snapshot cohort only. The build is not yet playtested and this guide replaces trinity-cyclone-master-at-arms.",
+        "Variant split: 16 of the 20 Cyclone profiles use Giant’s Blood to dual-wield two-handed swords; this guide uses the single two-handed sword set I plus dual one-handed sword set II variant seen in the other four, avoiding Giant’s Blood’s triple attribute requirements and duplicate two-handers. PoB export emits no <WeaponSet1> and treats all checkpoint nodes as normal passive allocation, so the six designated set I weapon-set nodes (13708, 20827, 25513, 41512, 47363, 11037) must be assigned to set I in game."
       ]
     },
     "leveling": {
-      "text": "Open with paired Shortswords and Sword Slash; take Freythorn’s Spirit reward for War Banner and add Infernal Cry. Swap to a two-handed sword for Cyclone at 23-24, keeping two one-handed swords in set II for Parry and Engage. Take Formative Years at the first trial for Blood of the Arena, then Manifold Master at 40. Cap resistances and keep a mana flask until mana leech is online.",
+      "text": "Open with paired Shortswords, Bloodied Blade and Parry; Sword Slash stays the unsupported default attack. Take Freythorn’s Spirit reward for War Banner and add Infernal Cry after building Glory with attacks. Swap to a two-handed sword for Cyclone at 23-24, keeping two one-handed swords in set II for Parry and Engage. Take Formative Years at the first trial for Blood of the Arena, then Manifold Master at 40. Cap resistances and keep a mana flask until mana leech is online.",
       "facts": [
-        "War Banner needs level 10 and 30 Spirit from Freythorn; Herald of Blood needs level 10 and the Act 3 Ignagduk reward.",
+        "Bloodied Blade is a Tier 1 active gem (uncut drop level 1) socketed with Rapid Attacks I and Magnified Area I at level 1, then Brutality I and Rapid Attacks I at level 12; Sword Slash is the free default attack and has no support sockets.",
+        "War Banner needs level 10 and 30 Spirit from Freythorn; its Glory must be built by attacking before placement, and Herald of Blood needs level 10 and the Act 3 Ignagduk reward.",
         "Cyclone is a Tier 7 gem (minimum character level 22); Uncut Skill Gems (Level 7) drop from level 23. Parry comes from the off-hand sword implicit.",
-        "Formative Years at the 22 trial grants Blood of the Arena through Pit Fighter; Manifold Master at the 40 trial converts six normal points to weapon-set points."
+        "Formative Years at the 22 trial grants Blood of the Arena through Pit Fighter; Manifold Master at the 40 trial converts six normal points to weapon-set points and grants one Passive Skill Point through node 34463."
       ]
     },
     "maps": {
-      "text": "Add Herald of Blood after the Act 3 Spirit reward and keep Cyclone on set I while set II drives Parry into Engage for Frenzy Charges. At 52 add Eviscerate and Greater Jeweller’s Orb sockets; at 64 take Traditions of Combat, start Berserk and replace Momentum with Rage III. Perfect Jeweller’s Orb at 65 adds Heft to Cyclone. Never exceed nine active SkillSlots and keep Spirit inside each set’s ledger.",
+      "text": "Complete The Blighted in Act 5’s Blighted Crypt and consume the Gemcrust Skull for +40 Spirit, then add Herald of Blood after the Act 3 Spirit reward and keep Cyclone on set I while set II drives Parry into Engage for Frenzy Charges. At 52 add Eviscerate and Greater Jeweller’s Orb sockets; at 64 take Traditions of Combat (Vaal Artefacts: 30% reduced martial weapon attribute requirements, aggravated bleeding chance and Fire-based life leech), start Berserk and replace Momentum with Rage III. Perfect Jeweller’s Orb at 65 adds Heft to Cyclone. Never exceed nine active SkillSlots and keep Spirit inside each set’s ledger.",
       "facts": [
+        "Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target’s Blood Loss; Herald of Blood increases Bleeding damage and explodes enemies killed with Blood Loss. War Banner needs Glory built by attacking before placement.",
         "Jeweller’s Orb gates: fresh gems allow two supports; Lesser (level 25) three, Greater (level 45) four and Perfect (level 65) five.",
         "Set II chooses Consideration for 10% increased Spirit and 15% block; set I chooses Conviction for lucky physical hits and doubled final strikes.",
         "Known Spirit reservations are War Banner 30, Herald of Blood 30 and Berserk 30 from level 64; the ledgers show set I 150 available and set II 165 available at level 64 and above."
       ]
     },
     "bossing": {
-      "text": "Open with War Banner at full Glory, Infernal Cry for empowered attacks and Berserk once Rage is built. Channel Cyclone on the two-handed sword, Parry a heavy hit on the dual-sword set, then Engage the Parried enemy for a Frenzy Charge and explosion. Spend Frenzy Charges on Eviscerate; keep Blood of the Arena leech and a life flask for Berserk drain. Blood of the Arena’s Spirit cost is still unconfirmed.",
+      "text": "Open by attacking to build Glory, then place War Banner at maximum Glory; use Infernal Cry for empowered attacks and Berserk once Rage is built. Channel Cyclone on the two-handed sword, Parry a heavy hit on the dual-sword set, then Engage the Parried enemy for a Frenzy Charge and explosion. Spend Frenzy Charges on Eviscerate; Blood of the Arena supplies Blood Loss leech and Herald of Blood adds bleeding damage and explosions, while a life flask covers Berserk drain and Restraint delays prevented hit loss over 4 seconds. Blood of the Arena’s Spirit cost is still unconfirmed.",
       "facts": [
         "Parry requires a sword and applies Parried; Engage consumes Parried for a Frenzy Charge and explosion; Eviscerate needs at least one Frenzy Charge.",
         "Berserk reserves 30 Spirit and drains 0.1% maximum Life per Rage per second while Rage is not being lost; Rage III on Cyclone grants 5 Rage on Melee Hit.",
-        "The build is not yet playtested; Blood of the Arena’s reservation cost is UNKNOWN and the PoB export cannot encode multiple-choice ascendancy variants."
+        "Restraint prevents part of hit life loss per Rage and delays the prevented loss over 4 seconds.",
+        "The build is not yet playtested; Blood of the Arena’s reservation cost is UNKNOWN and the PoB export cannot encode multiple-choice ascendancy variants or weapon-set node assignment."
       ]
     }
   },
@@ -3538,9 +3542,9 @@
       "season": "conquerors-of-wraeclast",
       "date": "2026-12-15",
       "notes": [
-        "Replaces trinity-cyclone-master-at-arms with a physical single two-handed sword Cyclone Master at Arms guide: paired Shortswords and Sword Slash open, Cyclone unlocks at level 24, Formative Years grants Blood of the Arena at the first trial, Manifold Master converts six points at 40, Eviscerate joins in maps and Berserk at 64.",
-        "Authored ten checkpoints from level 1 to 100 against 76 owner-supplied offline Duelist/Master at Arms profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; levels 24-96; mode, variant and source unknown). Exact-level anchors are 24, 40, 64, 70, 81 and 94; levels 1, 12, 52 and 100 are inferred from pinned 1.0.0 tree, quest and gem data. No level-100 observation, same-character progression or external archive was inspected.",
-        "Covers physical support links, socket and Jeweller’s Orb tiers, the nine-active-SkillSlot limit, per-weapon-set Spirit ledgers with the unknown Blood of the Arena cost left explicit, and Manifold Master’s six designated weapon-set nodes."
+        "Replaces trinity-cyclone-master-at-arms with a physical single two-handed sword Cyclone Master at Arms guide: paired Shortswords, Bloodied Blade and Parry open (Sword Slash stays the unsupported default attack), Cyclone unlocks at level 24, Formative Years grants Blood of the Arena at the first trial, Manifold Master converts six points at 40, Eviscerate joins in maps and Berserk at 64. The six designated set I weapon-set nodes are leaf clusters [13708, 20827, 25513, 41512, 47363, 11037] that gate no normal node; the PoB exporter emits no <WeaponSet1> and treats all checkpoint nodes as normal allocation, so assign them to set I in game.",
+        "Authored ten checkpoints from level 1 to 100 using 76 owner-supplied offline Duelist/Master at Arms profiles imported 2026-12-15 (patch 1.0.0, league conquerors-of-wraeclast, tree 1_0; mode, variant and source unknown; observed coverage levels 24-96 only, with no observations outside that range and none at level 100, no same-character progression and no external historical archive). Cyclone appears only in 20 profiles at levels 92-96; active skill groups at levels 24, 40, 64, 70 and 81 lack Cyclone, Blood of the Arena, Eviscerate and Sword Slash, so lower-level profiles are other sword/melee variants, not Cyclone progression anchors. Checkpoints 1, 12, 24, 40, 52, 64, 70, 81 and 100 are inferred/UNVERIFIED authored progression; level 94 overlaps the observed 92-96 endgame snapshot cohort only.",
+        "Variant split: 16 of the 20 Cyclone profiles use Giant’s Blood to dual-wield two-handed swords, while this guide uses the single two-handed sword set I plus dual one-handed sword set II variant seen in the other four, avoiding Giant’s Blood’s triple attribute requirements and duplicate two-handers. It covers physical support links, socket and Jeweller’s Orb tiers, the nine-active-SkillSlot limit, the Act 5 Blighted Crypt wording (complete The Blighted and consume the Gemcrust Skull for +40 Spirit), per-weapon-set Spirit ledgers with the unknown Blood of the Arena cost left explicit, the extra ascendancy Passive Point at 34463, and the explicit maps-entry ascendancy allocation."
       ]
     }
   ],
@@ -5112,43 +5116,5 @@
       }
     ]
   },
-  "flasks": {
-    "leveling": [
-      {
-        "slot": "life",
-        "name": "Greater Life Flask",
-        "note": "Use Lesser at level 1, Medium at 4 and Greater from level 10; switch to Giant at 23 and Colossal at 30."
-      },
-      {
-        "slot": "mana",
-        "name": "Greater Mana Flask",
-        "note": "Use Lesser at level 1, Medium at 4 and Greater from level 10; upgrade to Giant at 23 and Gargantuan at 40 for Cyclone sustain."
-      }
-    ],
-    "maps": [
-      {
-        "slot": "life",
-        "name": "Transcendent Life Flask",
-        "note": "Gargantuan unlocks at 40 and Transcendent at 50."
-      },
-      {
-        "slot": "mana",
-        "name": "Transcendent Mana Flask",
-        "note": "Keep a mana flask until weapon mana leech and Blood of the Arena sustain cover Cyclone."
-      }
-    ],
-    "endgame": [
-      {
-        "slot": "life",
-        "name": "Ultimate Life Flask",
-        "note": "Carry a life flask for Berserk drain and ground effects."
-      },
-      {
-        "slot": "mana",
-        "name": "Ultimate Mana Flask",
-        "note": "Use for long Cyclone channels before mana leech is fully online."
-      }
-    ]
-  },
-  "notice": "Not yet playtested. Blood of the Arena has no numeric Spirit cost in the pinned data, so the Spirit ledgers keep at least 30 spare Spirit until you verify it in the Skills panel. The PoB export cannot encode the Formative Years, Traditions of Combat or Defensive Styles choice nodes; pick Pit Fighter, Vaal Artefacts and Restraint in game."
+  "notice": "Not yet playtested. Owner profiles cover levels 24-96 only and Cyclone appears only in 20 profiles at levels 92-96; lower checkpoints are inferred/UNVERIFIED authored progression, not observed Cyclone anchors. This guide follows the single two-handed sword set I plus dual one-handed sword set II variant rather than the 16/20 Giant’s Blood dual-two-hander variant (avoiding triple attribute requirements and duplicate two-handers). Blood of the Arena has no numeric Spirit cost in the pinned data, so the Spirit ledgers keep at least 30 spare Spirit until you verify it in the Skills panel. The PoB export cannot encode the Formative Years, Traditions of Combat or Defensive Styles choice nodes; pick Pit Fighter, Vaal Artefacts and Restraint in game. It also emits no <WeaponSet1> element, so the six designated set I weapon-set nodes are exported as normal passive points; assign them to weapon set I in game."
 }
