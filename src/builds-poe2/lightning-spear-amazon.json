@@ -1265,7 +1265,7 @@
                 "check": "socket-capacity",
                 "context": "Fresh gems allow 2 supports: Clear uses 2, Boss uses 1, Exposure uses 1. Minimum fallback is the active skill alone if a support is missing; Lesser Jeweller's Orb drops at level 25.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser Jeweller's Orb dropLevel 25; PoE2 fresh gems have 2 support sockets. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser Jeweller's Orb dropLevel 25; PoE2 fresh gems have 2 support sockets. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -1289,7 +1289,7 @@
           "id": "campaign-boss",
           "level": 25,
           "label": "Storm Lance, detonations and the first trial",
-          "summary": "Storm Lance becomes the single-target opener: throw the lances, then detonate them with Explosive Spear while they are planted. Sniper's Mark activates on the next critical hit for extra damage and a Frenzy Charge, and Mark of Siphoning I leeches mana from attack hits on marked enemies. The first trial lands here and Predatory Instinct reveals Open Weaknesses on rares and uniques.",
+          "summary": "Storm Lance becomes the single-target opener: throw the lances, then detonate them with Explosive Spear while they are planted. Sniper's Mark activates on the next critical hit for extra damage and a Frenzy Charge, and Mark of Siphoning I leeches mana from attack hits on marked enemies. The first trial lands here and Predatory Instinct reveals Weaknesses against rare and unique enemies.",
           "main": "Lightning Spear",
           "gems": [
             {
@@ -1371,7 +1371,6 @@
             {
               "slot": "belt",
               "mods": [
-                "charm slots",
                 "maximum life",
                 "resistance"
               ]
@@ -1435,7 +1434,7 @@
                 "check": "socket-capacity",
                 "context": "Lesser Jeweller's Orb (drop level 25) allows up to 3 supports: Clear uses 3, Storm Lance uses 3, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser Jeweller's Orb dropLevel 25; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser Jeweller's Orb dropLevel 25; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -1517,14 +1516,26 @@
                 "Parry",
                 "Disengage"
               ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                {
+                  "name": "Frost Bomb",
+                  "maxLevel": 7,
+                  "note": "Low level keeps the Intelligence cost down."
+                },
+                "Magnified Area I"
+              ]
             }
           ],
-          "watch": "In for the Kill is a loan: the third trial refunds it for Critical Strike and Penetrate, so do not rebuild gear around Open Weakness uptime. Wind Dancer needs a martial weapon, so the spear qualifies; its stages grant more Evasion and are consumed when you are hit to damage and knock back nearby enemies. Keep the clear link at three supports until a Greater Jeweller's Orb (drop level 45) adds the fourth at maps entry, and run any skill alone if a support is missing.",
+          "watch": "In for the Kill and its paired Skill Speed small node (43095) are a loan: the third trial refunds both for Critical Strike and Penetrate, so do not rebuild gear around Open Weakness uptime. Wind Dancer needs a martial weapon, so the spear qualifies; its stages grant more Evasion and are consumed when you are hit to damage and knock back nearby enemies. Keep the clear link at three supports until a Greater Jeweller's Orb (drop level 45) adds the fourth at maps entry, and run any skill alone if a support is missing.",
           "goals": [
-            "Finish the Trial of Chaos for the second pair of ascendancy points and take In for the Kill.",
+            "Finish the Trial of Chaos for the second pair of ascendancy points and take In for the Kill with its paired Skill Speed node.",
             "Add Catalysis and Shimmering on the tree before raw life nodes.",
             "Keep an evasion body armour for the defence shell.",
-            "Spend the new Attribute nodes as 1 Strength, 1 Intelligence and 10 Dexterity: you need 12 Str for Winged Spear and 65 Dex for level-10 gems."
+            "Spend the new Attribute nodes as 1 Strength, 1 Intelligence and 10 Dexterity: you need 12 Str for Winged Spear and 65 Dex for level-10 gems.",
+            "Frost Bomb returns here at gem level 7 (41 Int); the current 47 Intelligence total covers it."
           ],
           "lookFor": [
             {
@@ -1595,35 +1606,35 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II (T2 item level 16) and Rapid Attacks I (3 supports). Storm Lance with Lightning Attunement, Multishot I and Prolonged Duration I (3 supports). Explosive Spear with Overabundance I and Short Fuse I (T2). Mark of Siphoning I (T1).",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II (T2 item level 16) and Rapid Attacks I (3 supports). Storm Lance with Lightning Attunement, Multishot I and Prolonged Duration I (3 supports). Explosive Spear with Overabundance I and Short Fuse I (T2). Mark of Siphoning I (T1); Exposure uses Frost Bomb level 7 with Magnified Area I (T1).",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags; RePoE items.json Uncut Support Gem (Level 2) drop level 16. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Elemental Armament II Tier 2 item level 16 is available; Deliberation Tier 3 item level 33 is deferred; Herald of Thunder and Wind Dancer drop level 11 (level 10).",
+                "context": "Elemental Armament II Tier 2 item level 16 is available; Deliberation Tier 3 item level 33 is deferred; Frost Bomb level 7 and Magnified Area I T1 are available; Herald of Thunder and Wind Dancer drop level 11 (level 10).",
                 "status": "inferred",
                 "source": "Pinned RePoE 1.0.0.2.4 items.json drop levels and PoB2 v0.26.0 Gems tiers. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Lesser Jeweller's Orb (drop level 25) limits gems to 3 supports until Greater Jeweller's Orb (drop level 45): Clear uses 3, Storm Lance uses 3, Explosive Spear uses 2, Mark uses 1. Minimum fallback is the active skill alone.",
+                "context": "Lesser Jeweller's Orb (drop level 25) limits gems to 3 supports until Greater Jeweller's Orb (drop level 45): Clear uses 3, Storm Lance uses 3, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser/Greater Jeweller's Orb drop levels 25/45; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Lesser/Greater Jeweller's Orb drop levels 25/45; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Totals 17 Str / 110 Dex / 47 Int with attributeOverrides [2 Str, 12 Dex, 8 Int cumulative nodes] meet Winged Spear 12 Str/25 Dex, level-10 gems 65 Dex and all equipped base requirements.",
+                "context": "Totals 17 Str / 110 Dex / 47 Int with attributeOverrides [2 Str, 12 Dex, 8 Int cumulative nodes] meet Winged Spear 12 Str/25 Dex, level-10 gems 65 Dex, Frost Bomb level 7 41 Int and all equipped base requirements.",
                 "status": "inferred",
                 "source": "Pinned RePoE 1.0.0.2.4 gem weights and PoB2 v0.26.0 Bases/CalcTools.getGemStatRequirement; Huntress base plus fixed passives, gear suffixes and attributeOverrides. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "No respec; adds normal nodes and the second two-point ascendancy award (Skill Speed small + In for the Kill).",
+                "context": "No respec; adds normal nodes and the second two-point ascendancy award (Skill Speed small node 43095 + In for the Kill 35187).",
                 "status": "inferred",
                 "source": "Pinned tree-geometry and authored ascendancy allocations; no refunds. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -1702,13 +1713,19 @@
                 },
                 "Magnified Area I"
               ]
+            },
+            {
+              "slot": "Charges",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
             }
           ],
           "watch": "Penetrate and Critical Strike benefit from weapon accuracy. Buy accuracy on the spear, but cap fire, cold and lightning resistance before adding damage. A Greater Jeweller's Orb (drop level 45) enables the fourth support on Lightning Spear here.",
           "goals": [
             "Craft or buy a Seaglass Spear with accuracy and attack speed on both weapon sets.",
             "Cap all three elemental resistances before buying damage.",
-            "Collect jewels with accuracy, attack speed and resistance.",
             "Add 3 Strength, 4 Dexterity and 1 Intelligence Attribute nodes: Seaglass Spear needs 29 Str, 71 Dex and 50 Int, and level-13 Lightning Spear needs 92 Dex."
           ],
           "lookFor": [
@@ -1780,7 +1797,7 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation (T3 item level 33) and Rapid Attacks I (4 supports). Storm Lance with Lightning Attunement, Multishot I and Prolonged Duration II (T3 item level 33). Explosive Spear with Overabundance I and Short Fuse I (T2). Mark of Siphoning I (T1); Frost Bomb with Magnified Area I (T1).",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation (T3 item level 33) and Rapid Attacks I (4 supports). Storm Lance with Lightning Attunement, Multishot I and Prolonged Duration II (T3 item level 33). Explosive Spear with Overabundance I and Short Fuse I (T2). Mark of Siphoning I (T1); Frost Bomb with Magnified Area I (T1); Charges has Parry and Disengage as independent active skills with no supports.",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags; RePoE items.json Uncut Support Gem (Level 2/3) drop levels 16/33. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -1794,9 +1811,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Greater Jeweller's Orb (drop level 45) raises gems to 4 supports: Clear uses 4, Storm Lance uses 3, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone.",
+                "context": "Greater Jeweller's Orb (drop level 45) raises gems to 4 supports: Clear uses 4, Storm Lance uses 3, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone. Charges uses no supports.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Greater Jeweller's Orb drop level 45; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Greater Jeweller's Orb drop level 45; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -1884,11 +1901,18 @@
                 },
                 "Magnified Area I"
               ]
+            },
+            {
+              "slot": "Charges",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
             }
           ],
-          "watch": "The respec is the point of this step: out with In for the Kill, in with the two Critical Strike branch nodes and the two Penetrate branch nodes at the third trial. Treat Penetrate's added damage as the reliable half and critical chance as a bonus on a high-accuracy spear.",
+          "watch": "The respec is the point of this step: out with In for the Kill and its paired Skill Speed small node (43095), in with the two Critical Strike branch nodes and the two Penetrate branch nodes at the third trial. Treat Penetrate's added damage as the reliable half and critical chance as a bonus on a high-accuracy spear.",
           "goals": [
-            "Complete the third trial at 60 or later, refund In for the Kill and take Critical Strike plus Penetrate.",
+            "Complete the third trial at 60 or later, refund In for the Kill and its paired Skill Speed node (43095), and take Critical Strike plus Penetrate.",
             "Push weapon accuracy on both spears; it is now both a hit-chance stat and a damage stat.",
             "Start wearing an energy shield helmet so Ghost Dance has something to recover.",
             "Add 1 Strength, 2 Dexterity and 3 Intelligence Attribute nodes: this keeps 29 Str and 50 Int for Seaglass Spear and 113 Dex for level-15 gems."
@@ -1908,14 +1932,6 @@
                 "energy shield",
                 "evasion rating",
                 "maximum life",
-                "resistance"
-              ]
-            },
-            {
-              "slot": "jewel",
-              "mods": [
-                "accuracy rating",
-                "attack speed",
                 "resistance"
               ]
             }
@@ -1963,7 +1979,7 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation and Rapid Attacks II (T4 item level 45), 4 supports. Storm Lance with Lightning Attunement, Multishot II (T2), Prolonged Duration II (T3) and Deliberation (T3), 4 supports. Explosive Spear with Overabundance I and Short Fuse I; Mark of Siphoning I; Frost Bomb with Magnified Area I.",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation and Rapid Attacks II (T4 item level 45), 4 supports. Storm Lance with Lightning Attunement, Multishot II (T2), Prolonged Duration II (T3) and Deliberation (T3), 4 supports. Explosive Spear with Overabundance I and Short Fuse I; Mark of Siphoning I; Frost Bomb with Magnified Area I; Charges has Parry and Disengage as independent active skills with no supports.",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags; RePoE items.json Uncut Support Gem (Level 2/3/4) drop levels 16/33/45. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -1977,9 +1993,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Greater Jeweller's Orb (drop level 45) allows up to 4 supports at level 64 (Perfect drops at 65): Clear uses 4, Storm Lance uses 4, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone.",
+                "context": "Greater Jeweller's Orb (drop level 45) allows up to 4 supports at level 64 (Perfect drops at 65): Clear uses 4, Storm Lance uses 4, Explosive Spear uses 2, Mark uses 1, Exposure uses 1. Minimum fallback is the active skill alone. Charges uses no supports.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Greater/Perfect Jeweller's Orb drop levels 45/65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Greater/Perfect Jeweller's Orb drop levels 45/65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -2067,29 +2083,48 @@
                 "Lightning Attunement",
                 "Elemental Armament II"
               ]
+            },
+            {
+              "slot": "Charges",
+              "gems": [
+                "Parry",
+                "Disengage"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "gems": [
+                {
+                  "name": "Frost Bomb",
+                  "maxLevel": 7,
+                  "note": "Low level keeps the Intelligence cost down."
+                },
+                "Magnified Area I"
+              ]
             }
           ],
           "watch": "Projected Mirage is a meta gem: socket Lightning Spear with its supports into it, then dodge roll to create a clone that throws the spear. It reserves 60 Spirit, so the full setup with Herald of Thunder, Wind Dancer and Ghost Dance is 150. Act 1 Freythorn (+30), Act 3 Azak Bog (+30) and optional Interlude Kriar Village (+40) give 100; with the +45 amulet you have 145 here, 5 short. If you skipped Kriar Village you have only 105, so leave Projected Mirage off at this and later steps and keep Herald of Thunder, Wind Dancer and Ghost Dance (90). Ghost Dance only recovers energy shield when the character has some, so the energy shield helmet is not optional any more.",
           "goals": [
-            "Take the fourth trial award back into In for the Kill at 75.",
+            "Take the fourth trial award back into In for the Kill and its paired Skill Speed node at 75.",
             "Reach 150 Spirit with Kriar Village done and a +50 amulet at 85 before reserving Projected Mirage; at 75 the +45 amulet leaves you 5 short, and without Kriar Village skip Projected Mirage.",
             "Dodge roll after reserving Projected Mirage to summon the clone; keep Lightning Spear and supports socketed in its group.",
             "Spend the two new Attribute nodes on 1 Strength and 1 Intelligence; this keeps Ghost Dance at 70 Int and the level-85 Akoyan Spear requirements within reach.",
-            "Keep rarity and damage out of the helmet until the energy shield roll is there."
+            "Keep rarity and damage out of the helmet until the energy shield roll is there.",
+            "The PoB export lists Projected Mirage as enabled; keep it inactive in game until Spirit reaches 150."
           ],
           "lookFor": [
             {
               "slot": "weapon set 1",
               "mods": [
                 "accuracy rating",
-                "levels to projectile skills",
+                "levels to Projectile Skills",
                 "attack speed"
               ]
             },
             {
               "slot": "amulet",
               "mods": [
-                "levels to projectile skills",
+                "levels to Projectile Skills",
                 "spirit",
                 "accuracy rating"
               ]
@@ -2146,7 +2181,7 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4 item level 45) and Longshot I (T2 item level 16), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Prolonged Duration II and Elemental Penetration, 4 supports. Explosive Spear with Overabundance I and Short Fuse I. Mark of Siphoning II (T4); Frost Bomb level 7 with Magnified Area I. Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II (2 supports).",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4 item level 45) and Longshot I (T2 item level 16), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Prolonged Duration II and Elemental Penetration, 4 supports. Explosive Spear with Overabundance I and Short Fuse I. Mark of Siphoning II (T4); Charges has Parry and Disengage as independent active skills with no supports; Exposure uses Frost Bomb level 7 with Magnified Area I; Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II (2 supports).",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags and MetaMirageArcherPlayer; RePoE items.json Uncut Support Gem drop levels. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -2160,9 +2195,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 2, Mark uses 1, Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone or Projected Mirage plus Lightning Spear.",
+                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 2, Mark uses 1, Charges uses no supports, Exposure uses 1, and Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone or Projected Mirage plus Lightning Spear.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -2280,23 +2315,22 @@
           "goals": [
             "Swap Weapon Set 1 to a rare Akoyan Spear with accuracy, attack speed and projectile levels.",
             "Head toward Spectral Ward next; it finishes at the level-100 target.",
-            "Keep the pure evasion body armour for swapping into elemental-heavy bosses.",
             "Spend the five new Attribute nodes as 2 Strength and 3 Intelligence; Akoyan Spear needs 50 Str, 127 Dex and 90 Int, and Ghost Dance needs 80 Dex and 80 Int."
           ],
           "lookFor": [
             {
               "slot": "weapon set 1",
               "mods": [
-                "Akoyan Spear",
+                "Akoyan Spear base",
                 "accuracy rating",
-                "levels to projectile skills",
+                "levels to Projectile Skills",
                 "attack speed"
               ]
             },
             {
               "slot": "amulet",
               "mods": [
-                "levels to projectile skills",
+                "levels to Projectile Skills",
                 "spirit",
                 "accuracy rating"
               ]
@@ -2354,7 +2388,7 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4 item level 45) and Longshot II (T3 item level 33), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Deliberation and Elemental Penetration. Explosive Spear with Overabundance I, Short Fuse I and Short Fuse II (T4 item level 45). Mark of Siphoning II (T4) + Charged Mark (T5 item level 55). Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II.",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4 item level 45) and Longshot II (T3 item level 33), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Deliberation and Elemental Penetration. Explosive Spear with Overabundance I, Short Fuse I and Short Fuse II (T4 item level 45). Mark of Siphoning II (T4) + Charged Mark (T5 item level 55). Charges has Parry and Disengage as independent active skills with no supports; Exposure uses Frost Bomb level 7 with Magnified Area I; Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II.",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags and MetaMirageArcherPlayer; RePoE items.json Uncut Support Gem drop levels. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -2368,9 +2402,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 3, Mark uses 2, Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone.",
+                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 3, Mark uses 2, Charges uses no supports, Exposure uses 1, and Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
@@ -2492,9 +2526,9 @@
             {
               "slot": "weapon set 1",
               "mods": [
-                "Akoyan Spear",
+                "Akoyan Spear base",
                 "high accuracy rating",
-                "levels to projectile skills",
+                "levels to Projectile Skills",
                 "attack speed",
                 "quality"
               ]
@@ -2510,7 +2544,6 @@
             {
               "slot": "belt",
               "mods": [
-                "charm slots",
                 "maximum life",
                 "elemental resistance"
               ]
@@ -2559,7 +2592,7 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4) and Longshot II (T3), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Deliberation and Elemental Penetration. Explosive Spear with Overabundance I, Short Fuse I and Short Fuse II (T4). Mark of Siphoning II (T4) + Charged Mark (T5). Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II.",
+                "context": "Clear: Lightning Spear with Lightning Attunement, Elemental Armament II, Deliberation, Rapid Attacks II (T4) and Longshot II (T3), 5 supports. Storm Lance with Lightning Attunement, Multishot II, Deliberation and Elemental Penetration. Explosive Spear with Overabundance I, Short Fuse I and Short Fuse II (T4). Mark of Siphoning II (T4) + Charged Mark (T5). Charges has Parry and Disengage as independent active skills with no supports; Exposure uses Frost Bomb level 7 with Magnified Area I; Mirage group: Projected Mirage + Lightning Spear + Lightning Attunement + Elemental Armament II.",
                 "status": "inferred",
                 "source": "Pinned PoB2 v0.26.0 Gems support tiers/tags and MetaMirageArcherPlayer; RePoE items.json Uncut Support Gem drop levels. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -2573,14 +2606,14 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 3, Mark uses 2, Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone.",
+                "context": "Perfect Jeweller's Orb (drop level 65) allows up to 5 supports: Clear uses 5, Storm Lance uses 4, Explosive Spear uses 3, Mark uses 2, Charges uses no supports, Exposure uses 1, and Mirage uses 2 supports plus the socketed Lightning Spear. Minimum fallback is the active skill alone.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
+                "source": "Pinned RePoE 1.0.0.2.4 items.json Perfect Jeweller's Orb dropLevel 65; authored gem groups. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory. Each raised gem link needs its own Jeweller's Orb copy.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Totals 52 Str / 210 Dex / 92 Int with attributeOverrides [9 Str, 21 Dex, 16 Int cumulative nodes] meet Akoyan Spear 50 Str / 127 Dex / 90 Int, Ghost Dance 86 Dex / 86 Int and level-20 gems 157 Dex.",
+                "context": "Totals 52 Str / 208 Dex / 92 Int with attributeOverrides [9 Str, 21 Dex, 16 Int cumulative nodes] meet Akoyan Spear 50 Str / 127 Dex / 90 Int, Ghost Dance 86 Dex / 86 Int and level-20 gems 157 Dex.",
                 "status": "inferred",
                 "source": "Pinned RePoE 1.0.0.2.4 gem weights and PoB2 v0.26.0 Bases/CalcTools.getGemStatRequirement; Huntress base plus fixed passives, gear suffixes and attributeOverrides. Pinned RePoE 1.0.0.2.4 items.json/gems.json, GGG 1.0.0 tree-geometry.json, PoB2 v0.26.0 Gems/Bases/CalcTools, and src/presets/poe2/quest-rewards.yaml; inferred from authored data, no local evidence directory.",
                 "satisfied": true
@@ -2631,20 +2664,21 @@
       "facts": [
         "Lightning Spear is a Tier 3 gem cut from an Uncut Skill Gem and is the clear skill from level 6.",
         "Storm Lance then Explosive Spear detonations is the boss loop.",
-        "In for the Kill is taken at the second trial and refunded at the third for Critical Strike and Penetrate, then re-taken with the fourth award."
+        "In for the Kill and its paired Skill Speed node are taken at the second trial, refunded at the third for Critical Strike and Penetrate, then re-taken with the fourth award."
       ]
     },
     "maps": {
-      "text": "Use set I for clear and set II for Storm Lance and Explosive Spear. Upgrade to Seaglass Spear at 51, then Akoyan Spear when affordable. Refund In for the Kill at the third trial and re-buy it at the fourth. Invest in lightning penetration, accuracy and spear damage. Add Ghost Dance once the Energy Shield helmet is ready, then Spectral Ward at the level-100 target. Keep three charms until you unlock more.",
+      "text": "Use set I for clear and set II for Storm Lance and Explosive Spear. Upgrade to Seaglass Spear at 51, then Akoyan Spear when affordable. Refund In for the Kill and its paired Skill Speed node (43095) at the third trial and re-buy both at the fourth. Invest in lightning penetration, accuracy and spear damage. Add Ghost Dance once the Energy Shield helmet is ready, then Spectral Ward at the level-100 target. Keep three charms until you unlock more.",
       "facts": [
         "Penetrate reads accuracy on the weapon, not global accuracy from rings or the tree.",
         "Critical Strike turns chance to hit above 100% into additional critical hit chance equal to 25% of the excess.",
         "Ghost Dance recovers energy shield when a Ghost Shroud is consumed, so bring energy shield gear before reserving it.",
-        "The fourth trial award needs area-75 content, so In for the Kill returns at the level-75 step."
+        "The fourth trial award needs area-75 content, so In for the Kill returns at the level-75 step.",
+        "The PoB export lists Projected Mirage as enabled in the level-75 and later sets; treat it as inactive in game until Spirit reaches 150."
       ]
     },
     "bossing": {
-      "text": "Apply Frost Bomb, lodge Storm Lances, then detonate with Explosive Spear. Parry and Disengage for Frenzy Charges; Sniper\u2019s Mark activates on the next critical hit to grant a Frenzy Charge, and Mark of Siphoning leeches mana from attack hits on the marked enemy. Keep a mana flask for long fights. Penetrate adds physical damage equal to a quarter of weapon accuracy. Use Lightning Spear if the boss moves away from lodged lances.",
+      "text": "Apply Frost Bomb, lodge Storm Lances, then detonate with Explosive Spear. Parry and Disengage for Frenzy Charges; Sniper’s Mark activates on the next critical hit to grant a Frenzy Charge, and Mark of Siphoning leeches mana from attack hits on the marked enemy. Keep a mana flask for long fights. Penetrate adds physical damage equal to a quarter of weapon accuracy. Use Lightning Spear if the boss moves away from lodged lances.",
       "facts": [
         "Boss order: Storm Lance, Explosive Spear detonations, repeat.",
         "Storm Lance consumes a Frenzy Charge to zap faster, shorten its duration and detonate automatically; Explosive Spear consumes one to explode immediately.",
@@ -2699,7 +2733,9 @@
         "Capped level-12 Frost Bomb at gem level 2 and added tree Attribute assignments for every checkpoint with requirements explained in the guide.",
         "Linked Lightning Spear and supports inside the Projected Mirage group and documented its dodge-roll trigger.",
         "Made the 145/150 Spirit totals conditional on the optional Interlude Kriar Village reward, added the skipped-quest fallback, and added mana-flask guidance.",
-        "Corrected Mark of Siphoning, Wind Dancer, Overload, Spectral Ward timing, Winged Spear crit comparison and ascendancy award mapping; removed unpinned patch-history claims."
+        "Corrected Mark of Siphoning, Wind Dancer, Overload, Spectral Ward timing, Winged Spear crit comparison and ascendancy award mapping; removed unpinned patch-history claims.",
+        "Re-authored gear mods across all checkpoints against pinned PoB2 v0.26.0 ModItem tiers, ranges, slot weights and level gates; magic items now carry at most one prefix and one suffix, rares at most three of each, and belt charm slots come from the base implicit note.",
+        "Restored missing Charges and Exposure groups on intermediate checkpoints, removed unusable jewel advice and the unsupported body-armour swap goal, and synced copy/facts for the paired Skill Speed ascendancy node, Predatory Instinct wording, Projected Mirage export limitation and per-gem Jeweller's Orb copies."
       ]
     }
   ],
@@ -2721,8 +2757,8 @@
         "slot": "Weapon 2",
         "base": "Leather Buckler",
         "mods": [
-          "10% increased Block chance",
-          "+15 to maximum Life"
+          "15% increased Block chance",
+          "+10% to Cold Resistance"
         ],
         "rarity": "MAGIC",
         "ilvl": 2,
@@ -2746,7 +2782,7 @@
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "+20 to maximum Life",
+          "+19 to maximum Life",
           "+8% to Lightning Resistance"
         ]
       },
@@ -2757,7 +2793,8 @@
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 2 Physical Damage to Attacks"
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2767,7 +2804,8 @@
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "10% increased Movement Speed"
+          "10% increased Movement Speed",
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2777,7 +2815,8 @@
         "ilvl": 2,
         "budget": "authored",
         "mods": [
-          "Adds 1 to 2 Physical Damage to Attacks"
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2788,8 +2827,9 @@
         "budget": "authored",
         "mods": [
           "+12 to maximum Life",
-          "Has 1 Charm Slot"
-        ]
+          "+10% to Cold Resistance"
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 1)."
       }
     ],
     "campaign-lightning": [
@@ -2811,16 +2851,16 @@
         "ilvl": 12,
         "budget": "authored",
         "mods": [
-          "+50 to Accuracy Rating",
-          "Adds 2 to 4 Physical Damage"
+          "+32 to Accuracy Rating",
+          "8% increased Attack Speed"
         ]
       },
       {
         "slot": "Weapon 2",
         "base": "Plated Buckler",
         "mods": [
-          "12% increased Block chance",
-          "+20 to maximum Life"
+          "15% increased Block chance",
+          "+10% to Cold Resistance"
         ],
         "rarity": "MAGIC",
         "ilvl": 12,
@@ -2830,8 +2870,8 @@
         "slot": "Weapon 2 Swap",
         "base": "Plated Buckler",
         "mods": [
-          "12% increased Block chance",
-          "+20 to maximum Life"
+          "15% increased Block chance",
+          "+10% to Cold Resistance"
         ],
         "rarity": "MAGIC",
         "ilvl": 12,
@@ -2845,7 +2885,7 @@
         "budget": "authored",
         "mods": [
           "+25 to maximum Life",
-          "+12% to Lightning Resistance"
+          "+10% to Lightning Resistance"
         ]
       },
       {
@@ -2855,8 +2895,8 @@
         "ilvl": 12,
         "budget": "authored",
         "mods": [
-          "+30 to maximum Life",
-          "+12% to Cold Resistance"
+          "+29 to maximum Life",
+          "+10% to Cold Resistance"
         ]
       },
       {
@@ -2867,7 +2907,7 @@
         "budget": "authored",
         "mods": [
           "Adds 2 to 4 Physical Damage to Attacks",
-          "+15 to maximum Life"
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2877,8 +2917,8 @@
         "ilvl": 12,
         "budget": "authored",
         "mods": [
-          "15% increased Movement Speed",
-          "+15 to maximum Life"
+          "10% increased Movement Speed",
+          "+10% to Fire Resistance"
         ]
       },
       {
@@ -2922,8 +2962,9 @@
         "budget": "authored",
         "mods": [
           "+20 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+10% to Cold Resistance"
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 2)."
       }
     ],
     "campaign-boss": [
@@ -2955,9 +2996,9 @@
         "slot": "Weapon 2",
         "base": "Ridged Buckler",
         "mods": [
-          "14% increased Block chance",
+          "15% increased Block chance",
           "+35 to maximum Life",
-          "+20% increased Evasion Rating"
+          "20% increased Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 25,
@@ -2967,9 +3008,9 @@
         "slot": "Weapon 2 Swap",
         "base": "Ridged Buckler",
         "mods": [
-          "14% increased Block chance",
+          "15% increased Block chance",
           "+35 to maximum Life",
-          "+20% increased Evasion Rating"
+          "20% increased Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 25,
@@ -2993,8 +3034,8 @@
         "ilvl": 25,
         "budget": "authored",
         "mods": [
-          "+60 to maximum Life",
-          "+20% to Cold Resistance",
+          "+59 to maximum Life",
+          "+15% to Cold Resistance",
           "+20% to Lightning Resistance"
         ]
       },
@@ -3016,7 +3057,7 @@
         "ilvl": 25,
         "budget": "authored",
         "mods": [
-          "20% increased Movement Speed",
+          "15% increased Movement Speed",
           "+30 to maximum Life"
         ]
       },
@@ -3063,9 +3104,9 @@
         "budget": "authored",
         "mods": [
           "+35 to maximum Life",
-          "Has 2 Charm Slots",
           "+15% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 2)."
       }
     ],
     "campaign-ascend": [
@@ -3100,7 +3141,7 @@
           "16% increased Block chance",
           "+50 to maximum Life",
           "+20% to Cold Resistance",
-          "+180 to Evasion Rating"
+          "+116 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 40,
@@ -3113,7 +3154,7 @@
           "16% increased Block chance",
           "+50 to maximum Life",
           "+20% to Cold Resistance",
-          "+180 to Evasion Rating"
+          "+116 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 40,
@@ -3140,7 +3181,7 @@
         "mods": [
           "+80 to maximum Life",
           "+25% to Lightning Resistance",
-          "+200 to Evasion Rating"
+          "+116 to Evasion Rating"
         ]
       },
       {
@@ -3161,7 +3202,7 @@
         "ilvl": 40,
         "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
+          "20% increased Movement Speed",
           "+40 to maximum Life"
         ]
       },
@@ -3207,8 +3248,9 @@
         "budget": "authored",
         "mods": [
           "+45 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+25% to Cold Resistance"
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 2)."
       }
     ],
     "maps-entry": [
@@ -3243,7 +3285,7 @@
           "18% increased Block chance",
           "+65 to maximum Life",
           "+25% to Lightning Resistance",
-          "+220 to Evasion Rating"
+          "+146 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 52,
@@ -3256,7 +3298,7 @@
           "18% increased Block chance",
           "+65 to maximum Life",
           "+25% to Lightning Resistance",
-          "+220 to Evasion Rating"
+          "+146 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 52,
@@ -3283,7 +3325,7 @@
         "mods": [
           "+100 to maximum Life",
           "+30% to Lightning Resistance",
-          "+300 to Evasion Rating"
+          "+146 to Evasion Rating"
         ]
       },
       {
@@ -3293,7 +3335,7 @@
         "ilvl": 52,
         "budget": "authored",
         "mods": [
-          "Adds 8 to 16 Physical Damage to Attacks",
+          "Adds 7 to 13 Physical Damage to Attacks",
           "+50 to maximum Life"
         ]
       },
@@ -3304,9 +3346,9 @@
         "ilvl": 52,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "25% increased Movement Speed",
           "+50 to maximum Life",
-          "+200 to Evasion Rating"
+          "+146 to Evasion Rating"
         ]
       },
       {
@@ -3352,9 +3394,9 @@
         "budget": "authored",
         "mods": [
           "+60 to maximum Life",
-          "Has 3 Charm Slots",
           "+25% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 3)."
       }
     ],
     "maps-hybrid": [
@@ -3389,7 +3431,7 @@
           "20% increased Block chance",
           "+80 to maximum Life",
           "+28% to Lightning Resistance",
-          "+280 to Evasion Rating"
+          "+207 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 64,
@@ -3402,7 +3444,7 @@
           "20% increased Block chance",
           "+80 to maximum Life",
           "+28% to Lightning Resistance",
-          "+280 to Evasion Rating"
+          "+207 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 64,
@@ -3416,7 +3458,7 @@
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "+150 to maximum Energy Shield",
+          "80% increased Evasion and Energy Shield",
           "+30% to Lightning Resistance"
         ]
       },
@@ -3428,7 +3470,7 @@
         "budget": "authored",
         "mods": [
           "+110 to maximum Life",
-          "+400 to Evasion Rating",
+          "+207 to Evasion Rating",
           "+30% to Fire Resistance"
         ]
       },
@@ -3451,9 +3493,9 @@
         "ilvl": 64,
         "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
+          "25% increased Movement Speed",
           "+60 to maximum Life",
-          "+250 to Evasion Rating"
+          "+176 to Evasion Rating"
         ]
       },
       {
@@ -3500,9 +3542,9 @@
         "budget": "authored",
         "mods": [
           "+70 to maximum Life",
-          "Has 3 Charm Slots",
           "+30% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 3)."
       }
     ],
     "maps-crit": [
@@ -3538,7 +3580,7 @@
           "+95 to maximum Life",
           "+30% to Fire Resistance",
           "+30% to Lightning Resistance",
-          "+330 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 75,
@@ -3552,7 +3594,7 @@
           "+95 to maximum Life",
           "+30% to Fire Resistance",
           "+30% to Lightning Resistance",
-          "+330 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 75,
@@ -3566,7 +3608,7 @@
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "+180 to maximum Energy Shield",
+          "100% increased Evasion and Energy Shield",
           "+35% to Lightning Resistance"
         ]
       },
@@ -3578,7 +3620,7 @@
         "budget": "authored",
         "mods": [
           "+120 to maximum Life",
-          "+450 to Evasion Rating",
+          "+261 to Evasion Rating",
           "+35% to Fire Resistance"
         ]
       },
@@ -3603,7 +3645,7 @@
         "mods": [
           "30% increased Movement Speed",
           "+65 to maximum Life",
-          "+280 to Evasion Rating"
+          "+176 to Evasion Rating"
         ]
       },
       {
@@ -3650,9 +3692,9 @@
         "budget": "authored",
         "mods": [
           "+80 to maximum Life",
-          "Has 3 Charm Slots",
           "+30% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 3)."
       }
     ],
     "endgame-accuracy": [
@@ -3689,7 +3731,7 @@
           "+110 to maximum Life",
           "+32% to Fire Resistance",
           "+32% to Lightning Resistance",
-          "+380 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 85,
@@ -3703,7 +3745,7 @@
           "+110 to maximum Life",
           "+32% to Fire Resistance",
           "+32% to Lightning Resistance",
-          "+380 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 85,
@@ -3717,7 +3759,7 @@
         "budget": "authored",
         "mods": [
           "+95 to maximum Life",
-          "+220 to maximum Energy Shield",
+          "100% increased Evasion and Energy Shield",
           "+40% to Lightning Resistance"
         ]
       },
@@ -3729,7 +3771,7 @@
         "budget": "authored",
         "mods": [
           "+125 to maximum Life",
-          "+500 to Evasion Rating",
+          "+300 to Evasion Rating",
           "+40% to Fire Resistance"
         ]
       },
@@ -3754,7 +3796,7 @@
         "mods": [
           "30% increased Movement Speed",
           "+70 to maximum Life",
-          "+300 to Evasion Rating"
+          "+176 to Evasion Rating"
         ]
       },
       {
@@ -3801,9 +3843,9 @@
         "budget": "authored",
         "mods": [
           "+85 to maximum Life",
-          "Has 3 Charm Slots",
           "+35% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 3)."
       }
     ],
     "endgame-minmax": [
@@ -3842,7 +3884,7 @@
           "+125 to maximum Life",
           "+35% to Fire Resistance",
           "+35% to Lightning Resistance",
-          "+420 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 100,
@@ -3856,7 +3898,7 @@
           "+125 to maximum Life",
           "+35% to Fire Resistance",
           "+35% to Lightning Resistance",
-          "+420 to Evasion Rating"
+          "+261 to Evasion Rating"
         ],
         "rarity": "RARE",
         "ilvl": 100,
@@ -3870,9 +3912,8 @@
         "budget": "authored",
         "mods": [
           "+100 to maximum Life",
-          "+260 to maximum Energy Shield",
-          "+45% to Lightning Resistance",
-          "+250 to Evasion Rating"
+          "100% increased Evasion and Energy Shield",
+          "+45% to Lightning Resistance"
         ]
       },
       {
@@ -3883,8 +3924,7 @@
         "budget": "authored",
         "mods": [
           "+130 to maximum Life",
-          "+550 to Evasion Rating",
-          "+250 to maximum Energy Shield",
+          "110% increased Evasion and Energy Shield",
           "+45% to Fire Resistance"
         ]
       },
@@ -3910,7 +3950,7 @@
         "mods": [
           "30% increased Movement Speed",
           "+75 to maximum Life",
-          "+320 to Evasion Rating"
+          "+176 to Evasion Rating"
         ]
       },
       {
@@ -3934,7 +3974,7 @@
         "mods": [
           "+75 to maximum Life",
           "+40% to Fire Resistance",
-          "+35 to Dexterity"
+          "+33 to Dexterity"
         ]
       },
       {
@@ -3957,9 +3997,9 @@
         "budget": "authored",
         "mods": [
           "+90 to maximum Life",
-          "Has 3 Charm Slots",
           "+40% to Cold Resistance"
-        ]
+        ],
+        "note": "Belt implicit: Has 1-3 Charm Slots (this step assumes 3)."
       }
     ]
   },
