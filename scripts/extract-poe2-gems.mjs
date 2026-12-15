@@ -5,9 +5,9 @@
  *   node scripts/extract-poe2-gems.mjs
  *   node scripts/extract-poe2-gems.mjs --source /path/to/skill_gems.json
  *
- * RePoE carries the game's own 0.5.5 gem list, including gems that PoB has not
- * added yet (for example Prolonged Duration III). The generated JSON is
- * committed; this is a maintenance command, not part of `npm test` or deploy.
+ * RePoE carries the game's own gem list, including gems that PoB has not
+ * added yet. The generated JSON is committed; this is a maintenance command,
+ * not part of `npm test` or deploy.
  */
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
@@ -138,8 +138,16 @@ export function resolveGuideGems(byName, usages) {
     }
     gems[guideName] = facts;
   }
-  if (missing.length > 0) fail(`Pinned 0.5.5 gem metadata is missing: ${missing.join(', ')}`);
+  if (missing.length > 0) fail(`Pinned RePoE ${PIN.dataExport} gem metadata is missing: ${missing.join(', ')}`);
   return gems;
+}
+
+/** Exceptions are only valid when the pinned export has no record for the name. */
+export function assertGemExceptionsAbsent(byName, exceptions) {
+  const stale = [...exceptions].filter((name) => byName.has(sourceNameFor(name))).sort();
+  if (stale.length > 0) {
+    fail(`Gem exceptions are present in the pinned RePoE ${PIN.dataExport} metadata; remove them from src/core/data/poe2-gem-exceptions.json: ${stale.join(', ')}`);
+  }
 }
 
 async function readGemExceptions() {
@@ -185,6 +193,7 @@ async function main() {
   const args = process.argv.slice(2);
   let source = null;
   for (let index = 0; index < args.length; index += 1) {
+    if (args[index] === '--check') continue;
     if (args[index] === '--source') {
       source = resolve(args[index + 1] ?? '');
       index += 1;
@@ -194,9 +203,12 @@ async function main() {
   }
 
   const skillGems = await readSource(source);
+  const byName = indexSkillGems(skillGems);
+  const exceptions = await readGemExceptions();
+  assertGemExceptionsAbsent(byName, exceptions);
   const usages = await readUsages();
-  for (const name of await readGemExceptions()) usages.delete(name);
-  const gems = resolveGuideGems(indexSkillGems(skillGems), usages);
+  for (const name of exceptions) usages.delete(name);
+  const gems = resolveGuideGems(byName, usages);
 
   const output = {
     schemaVersion: 1,

@@ -1,7 +1,7 @@
 import { poe2OrderedSteps as orderedSteps, poe2CanonicalCheckpoint } from './guide-checkpoints.ts';
 
 const GEM_ALIASES = {
-  'Bind Spectre': 'Spectre: {0}',
+  'Bind Spectre': 'Summon Spectre',
   'Blood Magic': 'Lifetap',
   'Fleeting Remnants II': 'Harmonic Remnants II',
   'Interlude III': 'Remnant Potency III',
@@ -38,7 +38,60 @@ function stepTitle(step) {
   return `Lv ${step.level} — ${step.label ?? step.main ?? step.id}`;
 }
 
-export function buildSkillGroups(step, gemsByName) {
+function resolvedGemLevel(record, characterLevel, maxLevel) {
+  const natural = record.naturalMaxLevel ?? characterLevel;
+  const cap = Math.max(1, Math.min(natural, maxLevel ?? natural, 40));
+  const requirements = Array.isArray(record.levelRequirements) ? record.levelRequirements : [];
+  if (requirements.length > 0) {
+    for (let level = cap; level >= 1; level -= 1) {
+      const required = requirements[level - 1];
+      if (!Number.isFinite(required) || required <= characterLevel) return level;
+    }
+    return 1;
+  }
+  return Math.max(1, Math.min(characterLevel, cap));
+}
+
+function weaponTypeFor(context, slot) {
+  const item = (context.gear ?? []).find((entry) => entry.slot === slot);
+  if (!item) return null;
+  const tree = context.tree ?? {};
+  const base = item.rarity === 'UNIQUE' ? tree.uniques?.[item.base] :
+    (tree.bases?.[item.base] ? item.base : item.base.replace(/^(Rare|Magic|Normal) /i, ''));
+  return tree.bases?.[base]?.type ?? null;
+}
+
+function selectDefaultAttackRecord(name, records, group, context) {
+  if (records.length <= 1) return records[0];
+  const set = group.weaponSets?.length === 1 && group.weaponSets[0] === 2 ? 2 : 1;
+  const main = weaponTypeFor(context, set === 2 ? 'Weapon 1 Swap' : 'Weapon 1');
+  const off = weaponTypeFor(context, set === 2 ? 'Weapon 2 Swap' : 'Weapon 2');
+  const mace = (type) => typeof type === 'string' && /mace/i.test(type);
+  if (name === 'Mace Strike') {
+    const wanted = mace(main) && mace(off)
+      ? 'PlayerDefaultMaceMace'
+      : mace(main) && /two hand/i.test(main)
+        ? 'PlayerDefault2HMace'
+        : 'PlayerDefault1HMace';
+    return records.find((record) => record.variantId === wanted)
+      ?? records.find((record) => record.variantId === 'PlayerDefault1HMace')
+      ?? records[0];
+  }
+  if (name === 'Spear Stab') {
+    const wanted = typeof main === 'string' && /spear/i.test(main)
+      ? 'PlayerDefaultSpear'
+      : typeof off === 'string' && /spear/i.test(off)
+        ? 'PlayerDefaultSpearOffHand'
+        : 'PlayerDefaultSpear';
+    return records.find((record) => record.variantId === wanted) ?? records[0];
+  }
+  if (name === 'Quarterstaff Strike') {
+    return records.find((record) => record.variantId === 'PlayerDefaultQuarterstaff') ?? records[0];
+  }
+  return records[0];
+}
+
+export function buildSkillGroups(step, gemsByName, context = {}) {
   const skills = [];
   const warnings = [];
   let mainSocketGroup = 1;
@@ -46,7 +99,8 @@ export function buildSkillGroups(step, gemsByName) {
   for (const group of step.gems ?? []) {
     const resolved = group.gems
       .map((gem, index) => {
-        const name = typeof gem === 'string' ? gem : gem.name;
+        const spec = typeof gem === 'string' ? { name: gem } : gem;
+        const name = spec.name;
         const lookup = name.startsWith('Companion: ')
           ? 'Companion: {0}'
           : (GEM_ALIASES[name] ?? name);
@@ -60,12 +114,23 @@ export function buildSkillGroups(step, gemsByName) {
           warnings.push(`Companion "${name}" has no authored skillMinion metadata and is omitted.`);
           return null;
         }
+        if (spec.variant) {
+          const explicit = records.find((entry) => entry.variantId === spec.variant || entry.skillId === spec.variant);
+          if (!explicit) {
+            warnings.push(`Gem "${name}" has no variant "${spec.variant}" in the pinned PoB2 table; it is omitted.`);
+            return null;
+          }
+          return { name, spec, record: explicit, minion };
+        }
         // A name can exist as both a skill and a support (Unleash). The first
         // position is the active skill; later positions are supports, matching
-        // the guide and Build Planner conventions.
-        const record = records.find((entry) => (index === 0 ? !entry.support : entry.support))
-          ?? records[0];
-        return { name, record, minion };
+        // the guide and Build Planner conventions. Weapon-specific default
+        // attacks choose their variant from the equipped weapon classes.
+        const defaultAttack = ['Mace Strike', 'Spear Stab', 'Quarterstaff Strike'].includes(name);
+        const record = defaultAttack && index === 0
+          ? selectDefaultAttackRecord(name, records, group, context)
+          : (records.find((entry) => (index === 0 ? !entry.support : entry.support)) ?? records[0]);
+        return { name, spec, record, minion };
       })
       .filter(Boolean);
     // A meta gem (for example Blasphemy) stays inside the linked socket group;
@@ -87,11 +152,12 @@ export function buildSkillGroups(step, gemsByName) {
     const gemXml = (entry, support) => {
       const level = support
         ? 1
-        : Math.min(step.level, entry.record.naturalMaxLevel ?? step.level);
+        : resolvedGemLevel(entry.record, step.level, entry.spec?.maxLevel);
+      const quality = Number(step.gemQuality ?? 0);
       const minion = entry.minion
         ? ` skillMinion="${xmlEscape(entry.minion)}" skillMinionCalcs="${xmlEscape(entry.minion)}" skillMinionSkill="1" skillMinionSkillCalcs="1"`
         : '';
-      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="0" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.id)}" enabled="true"${minion}/>`;
+      return `<Gem count="1" variantId="${xmlEscape(entry.record.variantId)}" nameSpec="${xmlEscape(entry.name)}" level="${level}" quality="${quality}" skillId="${xmlEscape(entry.record.skillId)}" enableGlobal1="true" gemId="${xmlEscape(entry.record.gameId ?? entry.record.id)}" enabled="true"${minion}/>`;
     };
     const push = (main, supportsForGroup) => {
       const label = group.slot ? ` label="${xmlEscape(group.slot)}"` : '';
@@ -137,7 +203,10 @@ function buildStep(guide, step, tree, gemsByName) {
   }
   nodes.sort((a, b) => a - b);
 
-  const { skills, warnings, mainSocketGroup } = buildSkillGroups(step, gemsByName);
+  const { skills, warnings, mainSocketGroup } = buildSkillGroups(step, gemsByName, {
+    gear: checkpoint.gear ?? [],
+    tree,
+  });
   if (skills.length === 0) throw new Error(`${guide.id} ${step.id}: no resolvable gem groups`);
 
 
@@ -172,10 +241,15 @@ function buildItemSets(guide, built, tree) {
       // Authored slot is canonical; a one-handed Weapon 2 may be a genuine
       // offhand (e.g. dual daggers), never infer a swap from the base type.
       const slot = item.slot;
+      const mods = item.mods ?? [];
+      const implicits = String(metadata.implicit ?? '')
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line && !mods.includes(line));
       const raw = [`Rarity: ${rarity}`,
         ...(rarity === 'RARE' ? ['Authored target', base] : rarity === 'UNIQUE' ? [item.base, base] : [base]),
         ...(item.ilvl ? [`Item Level: ${item.ilvl}`] : []),
-        'Implicits: 0', ...item.mods].join('\n');
+        `Implicits: ${implicits.length}`, ...implicits, ...mods].join('\n');
       const id = items.length + 1;
       items.push(`<Item id="${id}">${xmlEscape(raw)}</Item>`);
       slots.push(`<Slot name="${xmlEscape(slot)}" itemId="${id}"/>`);
@@ -220,7 +294,7 @@ function guideNotes(guide, built, activeIndex, ref) {
     .join('\n\n');
 }
 
-export function buildXml(guide, tree, gemsByName, knownDifferences = {}, ref = 'v0.25.0') {
+export function buildXml(guide, tree, gemsByName, knownDifferences = {}, ref = 'v0.26.0') {
   const steps = orderedSteps(guide);
   const activeIndex = 0;
   if (steps.length === 0 || steps[0].level !== 1) throw new Error(`${guide.id}: no checkpoint step`);
@@ -229,10 +303,15 @@ export function buildXml(guide, tree, gemsByName, knownDifferences = {}, ref = '
   const specAttributes = (entry) =>
     `treeVersion="1_0" classId="${entry.characterClass.classId}" classInternalId="${entry.characterClass.integerId}" ascendClassId="${entry.ascendancy.ascendClassId}" masteryEffects=""`;
   const specs = built
-    .map(
-      (entry) =>
-        `<Spec title="${xmlEscape(stepTitle(entry.step))}" ${specAttributes(entry)} nodes="${entry.nodes.join(',')}"/>`,
-    )
+    .map((entry) => {
+      const override = guide.tree?.attributeOverrides?.[entry.step.id];
+      const strength = (override?.strength ?? []).join(',');
+      const dexterity = (override?.dexterity ?? []).join(',');
+      const intelligence = (override?.intelligence ?? []).join(',');
+      const open = `<Spec title="${xmlEscape(stepTitle(entry.step))}" ${specAttributes(entry)} nodes="${entry.nodes.join(',')}"`;
+      if (!override || (!strength && !dexterity && !intelligence)) return `${open}/>`;
+      return `${open}><Overrides><AttributeOverride strNodes="${strength}" dexNodes="${dexterity}" intNodes="${intelligence}"/></Overrides></Spec>`;
+    })
     .join('\n');
   const skillSets = built
     .map(

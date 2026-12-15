@@ -6,6 +6,7 @@ import {
   poe2BuildPassiveId,
   POE2_BUILD_PLANNER_VERSION,
 } from '../core/data/poe2-build-planner.ts';
+import { poe2GemFacts } from '../core/data/poe2-gems.ts';
 import { slugify } from '../core/filter/name.ts';
 import { SITE_NAME, SITE_ORIGIN } from '../core/site.ts';
 import {
@@ -285,47 +286,56 @@ export function buildPoe2BuildPlannerFile(
         }
       }
 
-      const active = resolved.find(
+      const activeSkills = resolved.filter(
         (entry) => entry.kind === 'skill' && entry.id,
       );
+      const active = activeSkills[0];
       if (!active?.id) {
         if (resolved.length > 0 && resolved.every((entry) => entry.id)) {
           warnings.add(`Gem group ${group.slot} has no active skill; skipped.`);
         }
         continue;
       }
-
-      const supports = new Set(
-        resolved
-          .filter((entry) => entry.kind === 'support' && entry.id)
-          .map((entry) => entry.id!),
-      );
-      const use = skillSteps.get(active.id) ?? new Map<number, Set<string>>();
-      const existing = use.get(window.index) ?? new Set<string>();
-      for (const support of supports) existing.add(support);
-      use.set(window.index, existing);
-      skillSteps.set(active.id, use);
-      recordAssignment(active.id, window, group.weaponSets);
-      if (active.note) gemNotes.set(active.id, active.note);
-      for (const support of resolved) {
-        if (support.kind === 'support' && support.id && support.note) {
-          if (!gemNotes.has(support.id)) gemNotes.set(support.id, support.note);
-        }
+      const isMeta = (entry: ResolvedGem) =>
+        poe2GemFacts(entry.name).some((fact) => fact.kind === 'skill' && fact.tags?.includes('meta'));
+      const supports = resolved.filter((entry) => entry.kind === 'support' && entry.id);
+      const addUse = (id: string, supportIds: readonly string[], note?: string) => {
+        const use = skillSteps.get(id) ?? new Map<number, Set<string>>();
+        const existing = use.get(window.index) ?? new Set<string>();
+        for (const support of supportIds) existing.add(support);
+        use.set(window.index, existing);
+        skillSteps.set(id, use);
+        recordAssignment(id, window, group.weaponSets);
+        if (note && !gemNotes.has(id)) gemNotes.set(id, note);
+      };
+      for (const support of supports) {
+        if (support.id && support.note && !gemNotes.has(support.id)) gemNotes.set(support.id, support.note);
       }
 
-      // A group can list more than one active skill. The first one owns the
-      // supports; the rest become their own hint with no supports.
-      for (const other of resolved.slice(1)) {
-        if (other.kind !== 'skill' || !other.id) continue;
-        const otherUse =
-          skillSteps.get(other.id) ?? new Map<number, Set<string>>();
-        if (!otherUse.has(window.index)) {
-          otherUse.set(window.index, new Set());
+      if (isMeta(active) && activeSkills.length > 1) {
+        // A meta gem and its triggered skill share one socket group. Meta-only
+        // supports (for example Boundless Energy) stay on the meta gem; the
+        // remaining supports apply to the triggered active skill.
+        const triggered = activeSkills[1]!;
+        const metaSupports: string[] = [];
+        const triggeredSupports: string[] = [];
+        for (const support of supports) {
+          if (!support.id) continue;
+          if (support.name.startsWith('Boundless Energy')) metaSupports.push(support.id);
+          else triggeredSupports.push(support.id);
         }
-        skillSteps.set(other.id, otherUse);
-        recordAssignment(other.id, window, group.weaponSets);
-        if (other.note && !gemNotes.has(other.id)) {
-          gemNotes.set(other.id, other.note);
+        addUse(active.id!, metaSupports, active.note);
+        addUse(triggered.id!, triggeredSupports, triggered.note);
+        for (const extra of activeSkills.slice(2)) {
+          if (extra.id) addUse(extra.id, [], extra.note);
+        }
+      } else {
+        const supportIds = supports.map((entry) => entry.id!);
+        addUse(active.id, supportIds, active.note);
+        // A group can list more than one active skill. The first one owns the
+        // supports; the rest become their own hint with no supports.
+        for (const other of activeSkills.slice(1)) {
+          if (other.id) addUse(other.id, [], other.note);
         }
       }
     }

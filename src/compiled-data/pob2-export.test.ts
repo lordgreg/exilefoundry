@@ -94,6 +94,25 @@ describe('published PoB 2 exports', () => {
     expect(exported.xml).toContain('label="Main" set1="true" set2="false"');
   });
 
+  it('emits spectres, legal gem levels/quality, base implicits and attribute overrides', async () => {
+    const ravenous = POE2_GUIDES.find((guide) => guide.id === 'ravenous-swarm-infernalist')!;
+    const swarmExport = await generatePob2(ravenous);
+    expect(swarmExport.xml).toContain('nameSpec="Bind Spectre"');
+    expect(swarmExport.xml).toContain('skillId="SummonSpectrePlayer"');
+    expect(swarmExport.xml).toContain('Implicits: 1');
+    expect(swarmExport.xml).not.toContain('Gem &quot;Bind Spectre&quot; has no id');
+
+    const spark = POE2_GUIDES.find((guide) => guide.id === 'spark-stormweaver')!;
+    const sparkExport = await generatePob2(spark);
+    expect(sparkExport.xml).toContain('quality="20"');
+
+    const herald = POE2_GUIDES.find((guide) => guide.id === 'herald-of-chayula-acolyte-of-chayula')!;
+    const heraldExport = await generatePob2(herald);
+    expect(heraldExport.xml).toContain('<AttributeOverride strNodes="');
+    expect(heraldExport.xml).toContain('dexNodes="');
+    expect(heraldExport.xml).toContain('intNodes="');
+  });
+
   it('a guide edit immediately changes the exported XML without stored code', async () => {
     const guide = structuredClone(POE2_GUIDES[0]);
     const before = await generatePob2(guide);

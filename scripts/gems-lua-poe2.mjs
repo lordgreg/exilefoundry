@@ -4,8 +4,8 @@
  *
  * The Build Planner id map needs the BaseItemTypes ids exactly as the official
  * planner spells them, which the pinned PoB `Gems.lua` table carries. Guide
- * metadata (`src/generated/poe2/gems.json`) comes from RePoE 0.5.5.10 instead;
- * see `extract-poe2-gems.mjs`.
+ * metadata (`src/generated/poe2/gems.json`) comes from the pinned RePoE PoE 2
+ * export instead; see `extract-poe2-gems.mjs`.
  *
  * The pin and exact gem-table checksum accompany the committed runtime metadata.
  */

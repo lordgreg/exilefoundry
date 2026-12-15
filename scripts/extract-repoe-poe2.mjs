@@ -2,17 +2,9 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import factsPin from '../src/core/data/poe2-facts-pin.json' with { type: 'json' };
 
-export const PIN = Object.freeze({
-  targetBuildId: 'unknown',
-  dataCommit: '9f756c1867074254dee86eeb2b1c000653d588ba',
-  dataExport: '1.0.0.2.4',
-  exportedVersionSha256: '0712a71fbf4ba64aae7cc31ffd4361f5ac0320edfd6eafeb775f5a2a315c041a',
-  baseItemsSha256: '8116f0177c49cf6bf657fc416bdabb3bba43ee2e34efdacf546ef2e247012475',
-  itemClassesSha256: '6c7e99d0ea3888d9bb33a13d9ace5f98d5c06873aa71989544a7d1fda260e872',
-  skillGemsSha256: '34b7419b3d46008d2f8b06f08adc1013f6afe946faf75482fba044f1a8720545',
-  uniquesSha256: '145b7fc17e0c4a9615a31a9a236ed00755f635d03cd4b5d75fe37c14b2ff21c2',
-});
+export const PIN = Object.freeze({ ...factsPin });
 
 const ROOT = 'https://raw.githubusercontent.com/repoe-fork/poe2';
 const REVIEW_PATH = new URL('../src/core/data/poe2-registry-review.json', import.meta.url);

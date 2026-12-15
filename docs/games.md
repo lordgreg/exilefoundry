@@ -7,11 +7,11 @@ ExileFoundry serves Path of Exile 1 and Path of Exile 2 in production. Each game
 | Game | Loot filters | Build guides |
 |---|---|---|
 | **Path of Exile 1** | Live | Live (authored guide snapshots and technical validation) |
-| **Path of Exile 2** | Public beta on the beta capability channel (each assumption stated in the rule's notice) | Live, with the official `1.0.0` passive tree and gem/item facts from the pinned RePoE `0.5.5.10` export |
+| **Path of Exile 2** | Public beta on the beta capability channel (each assumption stated in the rule's notice) | Live, with the official `1.0.0` passive tree and gem/item facts from the pinned RePoE `1.0.0.2.4` export |
 
-No dates are promised for the remaining `1.0` gem and item data or for numerically verified PoE 2 guides.
+No dates are promised for numerically verified PoE 2 guides.
 
-Path of Exile 2 guides use the pinned `1.0.0` passive-tree geometry from GGG's `poe2-skilltree-export`; the pin lives in `src/core/assets/official-tree/sources.ts`. Gem and item facts stay on the pinned RePoE `0.5.5.10` export until RePoE publishes 1.0 data, and the share codes are exported with PoB2 `v0.25.0` on the `1_0` tree.
+Path of Exile 2 guides use the pinned `1.0.0` passive-tree geometry from GGG's `poe2-skilltree-export`; the pin lives in `src/core/assets/official-tree/sources.ts`. Gem and item facts use the pinned RePoE `1.0.0.2.4` export, and the share codes are exported with PoB2 `v0.26.0` on the `1_0` tree.
 
 ## Shared core, per-game adapters
 
@@ -38,8 +38,8 @@ Cross-game storage and share isolation is enforced by the ordinary game-scoped a
 
 Path of Exile 2 filter readiness is tracked in [`docs/poe2/readiness.md`](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/readiness.md). The beta validation inputs pair:
 
-- Client tag `0.5.5h` (Steam app `2694490`, build `26744644`, engine revision `329201`).
-- RePoE PoE 2 export `0.5.5.10` (`repoe-fork/poe2`).
+- RePoE PoE 2 export `1.0.0.2.4` (`repoe-fork/poe2`), with the Steam build, client tag and engine revision recorded as unknown in the capability target.
+- Historical filter-probe evidence from Steam build `26744644` (client tag `0.5.5h`, engine revision `329201`) remains labelled as probe evidence rather than current release equivalence.
 
 This pairing is a validation reference for beta work rather than proven release equivalence (`releaseEquivalenceProven: false`). Any beta surface that emits an assumed capability must state clearly that it is assumed rather than verified.
 

@@ -50,7 +50,11 @@ if mode == "tree" then
 	end
 	local bases, uniques = {}, {}
 	for name, list in pairs(data.itemBasesByName) do
-		bases[name] = { type = list[1].type }
+		local base = { type = list[1].type }
+		if type(list[1].implicit) == "string" and list[1].implicit ~= "" then
+			base.implicit = list[1].implicit
+		end
+		bases[name] = base
 	end
 	for _, list in pairs(data.uniques) do
 		for _, raw in ipairs(list) do
@@ -65,15 +69,30 @@ if mode == "tree" then
 end
 
 if mode == "gems" then
-	-- Gems.lua is data only; loading the full build is unnecessary.
-	local gems = dofile("Data/Gems.lua")
+	-- Load the pinned runtime so each gem record also carries its per-level
+	-- character requirements and exact gameId used by PoB2 imports.
+	dofile("HeadlessWrapper.lua")
 	local byName = {}
-	for id, gem in pairs(gems) do
+	for id, gem in pairs(data.gems) do
 		local name = gem.name
 		if name then
+			local levelRequirements = {}
+			local naturalMaxLevel = gem.naturalMaxLevel or 1
+			local levels = gem.grantedEffect and gem.grantedEffect.levels
+			if levels then
+				for level = 1, naturalMaxLevel do
+					local entry = levels[level]
+					if type(entry) == "table" then
+						levelRequirements[level] = entry.levelRequirement or entry[1] or 0
+					else
+						levelRequirements[level] = 0
+					end
+				end
+			end
 			byName[name] = byName[name] or {}
 			byName[name][#byName[name] + 1] = {
 				id = id,
+				gameId = gem.gameId or id,
 				name = name,
 				variantId = gem.variantId,
 				skillId = gem.grantedEffectId,
@@ -82,6 +101,7 @@ if mode == "gems" then
 				meta = gem.tags and gem.tags.meta or false,
 				gemType = gem.gemType,
 				naturalMaxLevel = gem.naturalMaxLevel,
+				levelRequirements = levelRequirements,
 			}
 		end
 	end

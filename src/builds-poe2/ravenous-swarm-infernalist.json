@@ -1,0 +1,4722 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "ravenous-swarm-infernalist",
+  "name": "Ravenous Swarm Infernalist",
+  "className": "Witch",
+  "ascendancy": "Infernalist",
+  "ascendancyId": "infernalist",
+  "family": "minion",
+  "mainSkill": "Ravenous Swarm",
+  "summary": "Ravenous Swarm Infernalist: poison and break armour with a growing insect swarm while skeletons, spectres and a Hellhound hold the line; the Demon Magus is an optional extra if its unverified 1.0 rules work for you. Minion gem levels and Spirit scale the army.",
+  "pros": [
+    {
+      "text": "Swarm clears packs while minions hold the line",
+      "weight": 3
+    },
+    {
+      "text": "Starts at level 10 with one Sceptre Spirit pool",
+      "weight": 3
+    },
+    {
+      "text": "Loyal Hellhound is a free ascendancy skill; Demon Magus is optional",
+      "weight": 2
+    },
+    {
+      "text": "No required unique for the campaign or early maps",
+      "weight": 3
+    },
+    {
+      "text": "Spirit and minion gem levels scale the whole army",
+      "weight": 3
+    }
+  ],
+  "cons": [
+    {
+      "text": "Minion AI and revive timers slow damage",
+      "weight": 2
+    },
+    {
+      "text": "Many buttons: Offering, curse, Command and flask",
+      "weight": 2
+    },
+    {
+      "text": "Spirit-hungry once spectres and Clerics join",
+      "weight": 3
+    },
+    {
+      "text": "Beidat's Will reserves one-third of life",
+      "weight": 2
+    },
+    {
+      "text": "Not yet playtested; keep fallbacks until tested",
+      "weight": 2
+    }
+  ],
+  "ratings": {
+    "tankiness": 6,
+    "singleTarget": 7,
+    "clear": 8,
+    "cost": 6,
+    "leveling": 6
+  },
+  "tree": {
+    "targets": [
+      "increased Minion Damage",
+      "increased Minion maximum Life",
+      "Minions Revive",
+      "Reservation Efficiency of Minion Skills",
+      "increased maximum Energy Shield",
+      "increased Elemental Damage"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-swarm": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192
+      ],
+      "campaign-trial": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180
+      ],
+      "campaign-spectres": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517
+      ],
+      "campaign-vanguard": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447
+      ],
+      "maps-entry": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447,
+        15782,
+        53675,
+        59498,
+        54814,
+        31238,
+        48552,
+        44495,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        17229,
+        14945,
+        34840
+      ],
+      "maps-atlas": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447,
+        15782,
+        53675,
+        59498,
+        54814,
+        31238,
+        48552,
+        44495,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        17229,
+        14945,
+        34840,
+        65328,
+        48565,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        29148,
+        11679,
+        15885,
+        22783,
+        17501,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        29123,
+        11672,
+        48030,
+        62436,
+        3215
+      ],
+      "maps-es": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447,
+        15782,
+        53675,
+        59498,
+        54814,
+        31238,
+        48552,
+        44495,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        17229,
+        14945,
+        34840,
+        65328,
+        48565,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        29148,
+        11679,
+        15885,
+        22783,
+        17501,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        29123,
+        11672,
+        48030,
+        62436,
+        3215,
+        7424,
+        1823,
+        41372,
+        6715,
+        116,
+        9065,
+        752,
+        47420,
+        17394,
+        49088,
+        28544,
+        41905,
+        54964,
+        33612,
+        54036
+      ],
+      "endgame-core": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447,
+        15782,
+        53675,
+        59498,
+        54814,
+        31238,
+        48552,
+        44495,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        17229,
+        14945,
+        34840,
+        65328,
+        48565,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        29148,
+        11679,
+        15885,
+        22783,
+        17501,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        29123,
+        11672,
+        48030,
+        62436,
+        3215,
+        7424,
+        1823,
+        41372,
+        6715,
+        116,
+        9065,
+        752,
+        47420,
+        17394,
+        49088,
+        28544,
+        41905,
+        54964,
+        33612,
+        54036,
+        56956,
+        54632,
+        36507,
+        30720,
+        46365,
+        47168
+      ],
+      "endgame-minmax": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        22821,
+        3823,
+        10192,
+        22419,
+        18407,
+        47555,
+        39886,
+        56935,
+        57710,
+        40783,
+        15358,
+        10320,
+        14548,
+        34058,
+        36286,
+        14033,
+        34553,
+        3443,
+        55180,
+        53697,
+        3041,
+        19240,
+        46358,
+        30979,
+        44733,
+        1433,
+        95,
+        8737,
+        56284,
+        1928,
+        63545,
+        47155,
+        39037,
+        517,
+        59541,
+        10742,
+        41991,
+        61026,
+        38972,
+        8357,
+        28458,
+        22393,
+        9642,
+        14666,
+        2254,
+        29432,
+        4061,
+        27491,
+        36994,
+        1447,
+        15782,
+        53675,
+        59498,
+        54814,
+        31238,
+        48552,
+        44495,
+        23382,
+        59093,
+        4140,
+        4725,
+        49593,
+        34493,
+        17229,
+        14945,
+        34840,
+        65328,
+        48565,
+        50104,
+        37594,
+        8983,
+        22331,
+        40200,
+        61842,
+        33240,
+        29148,
+        11679,
+        15885,
+        22783,
+        17501,
+        61042,
+        54453,
+        19006,
+        39461,
+        229,
+        29123,
+        11672,
+        48030,
+        62436,
+        3215,
+        7424,
+        1823,
+        41372,
+        6715,
+        116,
+        9065,
+        752,
+        47420,
+        17394,
+        49088,
+        28544,
+        41905,
+        54964,
+        33612,
+        54036,
+        56956,
+        54632,
+        36507,
+        30720,
+        46365,
+        47168,
+        6006,
+        35896,
+        38105,
+        44299,
+        59376,
+        60230
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-trial": [
+        23880,
+        13174
+      ],
+      "campaign-spectres": [
+        23880,
+        13174
+      ],
+      "campaign-vanguard": [
+        23880,
+        13174,
+        39470,
+        17754
+      ],
+      "maps-entry": [
+        23880,
+        13174,
+        39470,
+        17754
+      ],
+      "maps-atlas": [
+        23880,
+        13174,
+        39470,
+        17754,
+        7793,
+        18348
+      ],
+      "maps-es": [
+        23880,
+        13174,
+        39470,
+        17754,
+        7793,
+        18348,
+        8854,
+        46644
+      ],
+      "endgame-core": [
+        23880,
+        13174,
+        39470,
+        17754,
+        7793,
+        18348,
+        8854,
+        46644
+      ],
+      "endgame-minmax": [
+        23880,
+        13174,
+        39470,
+        17754,
+        7793,
+        18348,
+        8854,
+        46644
+      ]
+    },
+    "attributeOverrides": {
+      "campaign-start": {},
+      "campaign-swarm": {},
+      "campaign-trial": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710
+        ]
+      },
+      "campaign-spectres": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037
+        ]
+      },
+      "campaign-vanguard": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433,
+          15782,
+          31238,
+          23382,
+          4140
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037,
+          48552,
+          44495,
+          59093,
+          34840
+        ]
+      },
+      "maps-atlas": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433,
+          15782,
+          31238,
+          23382,
+          4140,
+          11679,
+          15885,
+          11672
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037,
+          48552,
+          44495,
+          59093,
+          34840,
+          50104,
+          29148,
+          61042
+        ]
+      },
+      "maps-es": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433,
+          15782,
+          31238,
+          23382,
+          4140,
+          11679,
+          15885,
+          11672
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037,
+          48552,
+          44495,
+          59093,
+          34840,
+          50104,
+          29148,
+          61042
+        ]
+      },
+      "endgame-core": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433,
+          15782,
+          31238,
+          23382,
+          4140,
+          11679,
+          15885,
+          11672,
+          47168
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037,
+          48552,
+          44495,
+          59093,
+          34840,
+          50104,
+          29148,
+          61042
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          22419,
+          18407,
+          39886,
+          40783,
+          34058,
+          3041,
+          19240,
+          1433,
+          15782,
+          31238,
+          23382,
+          4140,
+          11679,
+          15885,
+          11672,
+          47168,
+          35896,
+          59376
+        ],
+        "intelligence": [
+          47555,
+          56935,
+          57710,
+          53697,
+          46358,
+          30979,
+          44733,
+          39037,
+          48552,
+          44495,
+          59093,
+          34840,
+          50104,
+          29148,
+          61042
+        ]
+      }
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "vassal-of-ktash",
+      "award": 1
+    },
+    {
+      "node": "loyal-hellhound",
+      "award": 2
+    },
+    {
+      "node": "altered-flesh",
+      "award": 3
+    },
+    {
+      "node": "beidats-will",
+      "award": 4
+    }
+  ],
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Bone Blast and Skeletal Warriors",
+          "main": "Skeletal Warrior Minion",
+          "summary": "Open with Bone Blast and the two free Skeletal Warriors from a Rattling Sceptre. Ravenous Swarm is not available until level 10, so keep your first points and supports simple.",
+          "watch": "Level 1 has no passive point. The Rattling Sceptre grants Skeletal Warrior and 100 Spirit; the first two Skeletal Warriors have no Spirit reservation. Put later points into spell and elemental damage beside the Witch start until Ravenous Swarm is socketed.",
+          "reason": "Bone Blast and the two free Skeletal Warriors from a Rattling Sceptre carry Act 1 until Ravenous Swarm unlocks at level 10; the sceptre supplies the 100 Spirit base.",
+          "goals": [
+            "Buy a Rattling Sceptre from the Act 1 vendor; it grants Skeletal Warriors and 100 Spirit.",
+            "Keep Bone Blast on the bar until level 10 and take spell damage nodes from the Witch start.",
+            "Do not reserve Spirit for extra Skeletons yet; the first two are free."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "increased Spirit"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion"
+              ]
+            },
+            {
+              "slot": "Filler",
+              "gems": [
+                "Bone Blast"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "no persistent Spirit reservation at level 1; available 100 Spirit",
+                "status": "validated",
+                "source": "poe2db 1.0 Skeletal Warrior: Tier 1, level 1, first 2 minions have 0 base Spirit reservation; poe2db Rattling Sceptre: 100 Spirit; authored level-1 gear adds 0 Spirit and quest Spirit is 0.",
+                "satisfied": true,
+                "available": 100,
+                "required": 0
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Bone Blast is a self-cast spell with no weapon requirement; Skeletal Warrior is a persistent minion skill",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem data: Bone Blast tags spell, area, physical, duration, repeatable; Skeletal Warrior tags minion, persistent, undead; poe2db Rattling Sceptre grants Skeletal Warrior.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Bone Blast hits enemies in an area; Skeletal Warriors attack enemies in melee",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Bone_Blast ; https://poe2db.tw/us/Skeletal_Warrior (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "two single-gem groups with no support links; one active skill per group",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem data and PoB2 v0.25.0 gem table (src/generated/poe2/pob2-metadata.json).",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Bone Blast and Skeletal Warrior are level-1 gems; a Rattling Sceptre has drop level 1 in the pinned item table",
+                "status": "inferred",
+                "source": "poe2db Bone Blast and Skeletal Warrior (Tier 1, level 1); RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1. Uncut drops are not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "single-gem groups; no supports are required at level 1",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not acquired support sockets.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "No Attribute nodes are allocated; the character starts at 7 Strength / 7 Dexterity / 15 Intelligence. Level-1 Bone Blast and Skeletal Warrior have no pinned PoB2 attribute threshold (poe2db lists 4 Int for Bone Blast); no equipped base requires attributes; the Rattling Sceptre is item level 1.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime: 7 Str / 7 Dex / 15 Int; https://poe2db.tw/us/Bone_Blast level 1 requirement (4 Int); poe2db Rattling Sceptre requires level 1; pinned RePoE 1.0.0.2.4 base_items Rattling Sceptre dropLevel 1; support gems are level 1 with 0 attribute requirements.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the level-1 passive tree is empty",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 1 has no passive points.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-swarm",
+          "level": 10,
+          "act": 1,
+          "band": "leveling",
+          "label": "Ravenous Swarm and Raging Spirits",
+          "main": "Ravenous Swarm",
+          "summary": "Ravenous Swarm unlocks at level 10 and costs 30 Spirit. Raging Spirits requires character level 10, but its base and Level 4 Uncut Spirit Gem drop at level 11; claim the Freythorn Spirit reward, wait for a drop or level 11, then cast Flame Wall to raise spirits while the swarm poisons and breaks armour.",
+          "watch": "Ravenous Swarm needs 30 Spirit and Raging Spirits another 30 once enabled. A Rattling Sceptre supplies 100 Spirit; claim the Act 1 Freythorn reward before enabling Raging Spirits. Raging Spirits requires character level 10, but the pinned base and Uncut Spirit Gem (Level 4) drop at level 11, so at level 10 keep Ravenous Swarm and Flame Wall and add Raging Spirits when the gem drops or you reach 11. Skeletal Warriors are the first two free; do not add more until Spirit allows.",
+          "reason": "Ravenous Swarm is the first Spirit minion that clears on its own, and Raging Spirits from Flame Wall double single-target pressure before the first trial.",
+          "trigger": {
+            "from": 1,
+            "skill": "Ravenous Swarm"
+          },
+          "goals": [
+            "Claim +30 Spirit from The King in the Mists in Freythorn.",
+            "Link Ravenous Swarm with Armour Demolisher I and Rapid Attacks I as sockets arrive.",
+            "Cast Flame Wall to trigger Raging Spirits and keep the army between you and enemies.",
+            "If no Level 4 Uncut Spirit Gem has dropped at level 10, reach level 11 or wait for the drop before socketing Raging Spirits."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "life",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Fire",
+              "gems": [
+                "Flame Wall",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield I"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Ravenous Swarm 30 + Raging Spirits 30 = 60 Spirit when Raging Spirits is enabled (30 Spirit at level 10 until the level-11 drop/level-up); available 130 Spirit",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1 Freythorn; poe2db/PoB2 v0.25.0 Ravenous Swarm 30 Spirit and Raging Spirits 30 Spirit; pinned RePoE 1.0.0.2.4 base_items Raging Spirits drop_level 11 and Uncut Spirit Gem (Level 4) drop_level 11; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit; authored level-10 body and amulet have no Spirit mod because explicit +Spirit starts at item level 16. Support gems do not add Spirit cost.",
+                "satisfied": true,
+                "available": 130,
+                "required": 60
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Ravenous Swarm and Raging Spirits are persistent minion skills; Raging Spirits is triggered only by your own Fire Spells",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Ravenous_Swarm ; https://poe2db.tw/us/Raging_Spirits ; https://poe2db.tw/us/Flame_Wall (1.0.0). Flame Wall is listed in the same step.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Ravenous Swarm spawns swarms while enemies are present and attacks enemies within 4m; Raging Spirits attack nearby enemies; Flame Wall ignites enemies",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Ravenous_Swarm ; https://poe2db.tw/us/Raging_Spirits ; https://poe2db.tw/us/Flame_Wall (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "each group has one active skill plus at most two supports; support tags fit the active skills",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; Armour Demolisher I and Rapid Attacks I are observed on early Ravenous Swarm links; Fire Attunement and Rapid Casting I fit Raging Spirits and Flame Wall.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Ravenous Swarm requires character level 10 and has pinned base drop level 10; Raging Spirits requires character level 10 but its pinned base and Uncut Spirit Gem (Level 4) drop at level 11; Armour Demolisher I, Rapid Attacks I, Fire Attunement and Rapid Casting I are Tier 1 supports; Flame Wall is level 1",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Ravenous_Swarm (Tier 4, level 10); https://poe2db.tw/us/Raging_Spirits (required character level 10); pinned RePoE 1.0.0.2.4 base_items: Ravenous Swarm drop_level 10, Raging Spirits drop_level 11, Uncut Spirit Gem (Level 4) drop_level 11, Flame Wall drop_level 1; poe2db Flame Wall (Tier 1, level 1); pinned RePoE 1.0.0.2.4 support gems. Uncut drops are not guaranteed; at level 10 Ravenous Swarm and Flame Wall remain playable while waiting.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Ravenous Swarm, Raging Spirits, Flame Wall and Skeletal Warrior links use at most three gems each; minimum links are the active gems alone",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "No Attribute nodes are allocated; totals are 7 Strength / 20 Dexterity / 25 Intelligence. Level-4 active gems (Ravenous Swarm, Raging Spirits, Flame Wall, Skeletal Warrior) require 21 Int; no equipped base requires attributes; support gems are level 1 with 0 attribute requirements.",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem requirement weights (Int) and base_items dropLevel; PoB2 v0.25.0 headless runtime with 0 Attribute nodes: 7 Str / 20 Dex / 25 Int against 21 Int for level-4 active gems; authored sceptre base drop level 1 and armour pieces low-level bases; support gems level 1 require 0 attributes.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows from the level-10 allocation",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-trial",
+          "level": 22,
+          "act": 2,
+          "band": "leveling",
+          "label": "First trial and Pain Offering",
+          "main": "Ravenous Swarm",
+          "summary": "At level 22 the first trial gives Vassal of K'Tash and the adjacent Minion Damage node. Add Pain Offering for bosses, a Skeletal Sniper for single-target gas clouds, Unearth for bone constructs, and Bonestorm; the Demon Magus slot is UNVERIFIED in 1.0, so treat Bonestorm as self-cast until tested.",
+          "watch": "Pain Offering skewers a living Skeleton, so keep Skeletal Warriors summoned before casting it. The first trial opens at level 22; take Vassal of K'Tash and Minion Damage. Enfolding Dawn adds 100 Spirit if you find it; a rare body armour with +30-33 Spirit is the level-22 fallback. Bind Spectre requires level 22 but its base and Level 7 Uncut Gem drop at level 23, so it is not in the loadout yet. Skeletal Sniper's gas cloud explodes when hit by a Detonator Skill or ignited by Flame Wall. Demon Magus may require level 52 and its Spirit cost and socket rules are UNVERIFIED in 1.0; if it cannot be used, drop the Magus group and cast Bonestorm yourself.",
+          "reason": "The first trial unlocks Vassal of K'Tash and Minion Damage, while the level-22 gem tier brings Pain Offering, Skeletal Sniper and Bonestorm for bosses.",
+          "trigger": {
+            "from": 10,
+            "skill": "Pain Offering"
+          },
+          "goals": [
+            "Take Vassal of K'Tash and the adjacent Minion Damage ascendancy node.",
+            "Cast Pain Offering next to the army on rares and bosses; keep a Skeleton alive for it.",
+            "Upgrade the sceptre to +1 or +2 to Level of all Minion Skills before buying damage.",
+            "Spend the first 8 Attribute choices as 5 Strength and 3 Intelligence (32 Str / 68 Int): Strength equips the Effigial Tower Shield and Intelligence covers level-7 gems and early gear."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "resistances",
+                "energy shield"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher I",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield I",
+                "Sacrificial Lamb I"
+              ]
+            },
+            {
+              "slot": "Sniper",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Rapid Attacks I",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Fire",
+              "gems": [
+                "Flame Wall",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Corpses",
+              "gems": [
+                "Unearth"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Sniper Minion level 7 35 = 95 Spirit; available 230 Spirit (160 with a legal rare +30-33 Spirit body fallback); Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: +30 Spirit Act 1; poe2db/PoB2 v0.25.0 Ravenous Swarm 30, Raging Spirits 30, SummonSkeletalSnipersPlayer level 7 requires level 22 and reserves 35 Spirit; Skeletal Warrior first two free; Rattling Sceptre 100 Spirit and Enfolding Dawn +100 Spirit; a rare body with legal level-16 +30-33 Spirit leaves 160 available, still above 95; Demon Magus Spirit cost is UNVERIFIED and not counted. Support gems do not add Spirit cost.",
+                "satisfied": true,
+                "available": 230,
+                "required": 95
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Pain Offering requires a living Skeleton to skewer; Skeletal Sniper Command creates a gas cloud; Demon Magus is UNVERIFIED in 1.0 (see separate fact)",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Skeletal_Sniper (1.0.0). Skeletal Warrior is present in the same step.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Pain Offering buffs nearby minions while the bone spike lives; Skeletal Sniper fires on Command and its gas cloud explodes when hit by a Detonator Skill or ignited (Flame Wall is the listed ignition source; no Detonator is listed in this step); Unearth reuses corpses",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Skeletal_Sniper ; https://poe2db.tw/us/Unearth ; https://poe2db.tw/us/Flame_Wall (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per non-Magus group; supports fit the active skill tags; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; observed level-25 exports use Ravenous Swarm + Armour Demolisher I + Rapid Attacks I, Skeletal Sniper + Rapid Attacks I + Brutality I, and Skeletal Warrior + Sacrificial Lamb I + Meat Shield I; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Skeletal Sniper, Unearth and Bone Blast are level-1 skills; Pain Offering and Bonestorm require level 14 and have pinned base drop level 15; Bind Spectre requires level 22 and drops at 23; the first trial gates at level 22 and grants Vassal of K'Tash",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Pain_Offering (Tier 5, level 14); https://poe2db.tw/us/Bonestorm (Tier 5, level 14); pinned RePoE 1.0.0.2.4 base_items: Pain Offering drop_level 15, Bonestorm drop_level 15, Skeletal Sniper drop_level 1, Unearth drop_level 1, Bind Spectre drop_level 23; https://poe2db.tw/us/Bind_Spectre (level 22); https://poe2db.tw/us/Vassal_of_KTash (1.0.0). Uncut drops are not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "links use at most four gems per group; minimum functioning links are Ravenous Swarm with Armour Demolisher I, Pain Offering with Magnified Area I, and Skeletal Warrior with Meat Shield I",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed sockets or support gems.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan: 5 Strength / 0 Dexterity / 3 Intelligence choices from the 8 Attribute nodes; totals 32 Strength / 15 Dexterity / 68 Intelligence. Level-7 active gems require 41 Int; Effigial Tower Shield requires 32 Str; Horned Crown requires 10 Str and 10 Int; Stitched Gloves require 22 Int; Wrapped Sandals require 17 Int; support gems are level 1 with 0 attribute requirements.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with Attribute choices 5 Str / 0 Dex / 3 Int: 32 Str / 15 Dex / 68 Int; active-gem requirement 41 Int via CalcTools.getGemStatRequirement; base requirements: Effigial Tower Shield 32 Str, Horned Crown 10 Str/10 Int, Stitched Gloves 22 Int, Wrapped Sandals 17 Int; authored gear bases have drop level at or below 22; rare body fallback needs the same level-16 +30-33 Spirit affix tier; Enfolding Dawn is a body-armour unique with its all-resistance range conflict marked UNVERIFIED separately.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows and the first ascendancy points are spent at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-spectres",
+          "level": 33,
+          "act": 3,
+          "band": "leveling",
+          "label": "Vaal Guard spectres and Raise Shield",
+          "main": "Ravenous Swarm",
+          "summary": "Bind a grenade-throwing Vaal Guard in Utzaal and add it to the army; keep the Skeletal Sniper until one is bound. Upgrade the Swarm link with Brutality II, add Raise Shield behind an armoured shield, and curse rares with Elemental Weakness.",
+          "watch": "Bind Spectre needs a defeated monster: cast it on a Vaal Guard grenade thrower in Utzaal. The three Vaal Guard variants share a name; watch the bomb animation. The grenade-throwing Vaal Guard (VaalGuardMortarLiving) costs 50 Spirit in pinned data, while other Vaal Guard variants cost 53 or 62; keep Skeletal Sniper (35) until the spectre fits. If binding is awkward or costs too much Spirit, retry later. Raise Shield only works with an armoured shield equipped. Demon Magus remains UNVERIFIED in 1.0 with a self-cast Bonestorm fallback.",
+          "reason": "A bound grenade Vaal Guard adds ranged burst that Skeletal Sniper cannot match, while Raise Shield and Elemental Weakness round out campaign defence and boss damage.",
+          "trigger": {
+            "from": 22,
+            "skill": "Bind Spectre"
+          },
+          "goals": [
+            "Bind a Vaal Guard grenade thrower in Utzaal; keep the Skeletal Sniper if you have not bound one.",
+            "Cast Elemental Weakness on rares before the army engages; the curse lands after a short delay.",
+            "Hold Raise Shield while projectiles or packs close in; it needs an armoured shield.",
+            "Add 3 Strength and 5 Intelligence on the 8 new Attribute nodes (cumulative 8 Str / 0 Dex / 8 Int; totals 62 Str / 17 Dex / 75 Int): 48 Strength equips the Heraldric Tower Shield and 75 Int covers level-9 gems and the level-11 floor at 45."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage"
+              ]
+            },
+            {
+              "slot": "shield",
+              "mods": [
+                "block chance",
+                "life",
+                "fire resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "resistances",
+                "energy shield"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher I",
+                "Brutality II",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Rapid Attacks I",
+                "Minion Splash I"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield I",
+                "Sacrificial Lamb I"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy I",
+                "Multishot I"
+              ]
+            },
+            {
+              "slot": "Sniper",
+              "gems": [
+                "Skeletal Sniper Minion",
+                "Rapid Attacks I",
+                "Brutality I"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Magnified Area I",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Fire",
+              "gems": [
+                "Flame Wall",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Corpses",
+              "gems": [
+                "Unearth",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Ravenous Swarm 30 + Raging Spirits 30 + Bind Spectre 50 (VaalGuardMortarLiving) + Skeletal Sniper Minion level 9 35 = 145 Spirit; available 260 Spirit; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 Spirit here (Act 3 reward is extra headroom); poe2db/PoB2 v0.25.0 SummonSkeletalSnipersPlayer level 9 requires level 31 and reserves 35 Spirit; pinned PoB2 Spectres.lua gives grenade Vaal Guard Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; dated ConquestCapped guide lists 32 for Vaal Guard but pinned PoB2 50 is used here; authored Shrine Sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit at level 33; Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 260,
+                "required": 145
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Bind Spectre requires a defeated monster captured first; Raise Shield requires an armoured shield; Elemental Weakness is self-cast with a 1.5 second delay",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Bind_Spectre ; https://poe2db.tw/us/Raise_Shield ; https://poe2db.tw/us/Elemental_Weakness (1.0.0). Heraldric Tower Shield is equipped and Skeletal Sniper remains as the spectre fallback.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Elemental Weakness curses enemies in an area; Bind Spectre summons the captured monster; Raise Shield blocks blockable hits while channelled",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Bind_Spectre ; https://poe2db.tw/us/Raise_Shield ; https://poe2db.tw/us/Elemental_Weakness (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; early observed exports use the same Ravenous Swarm, Raging Spirits, Skeletal Sniper, Pain Offering and Unearth support families; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Bind Spectre requires level 22 with pinned base drop level 23 (Uncut Skill Gem Level 7 drops at 23); Raise Shield is level 1; Elemental Weakness requires level 22 with pinned base drop level 23; Brutality II is a support gem drop",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Bind_Spectre (Tier 7, level 22); pinned RePoE 1.0.0.2.4 base_items: Bind Spectre drop_level 23, Uncut Skill Gem (Level 7) drop_level 23, Elemental Weakness drop_level 23, Raise Shield drop_level 1; https://poe2db.tw/us/Elemental_Weakness (Tier 7, level 22); https://poe2db.tw/us/Raise_Shield (level 1); https://poe2db.tw/us/Brutality_II (Tier 2 support). Uncut drops and a capturable Vaal Guard are not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "links use at most four gems per group; minimum links are the active skills alone; Heraldric Tower Shield is a set-I off hand",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan cumulative: 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 62 Strength / 17 Dexterity / 75 Intelligence. Level-9 active gems require 57 Int; Shrine Sceptre's granted Purity of Fire requires 19 Str and 45 Int; the Heraldric Tower Shield requires 48 Str; Shrine Sceptre requires 17 Str and 38 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires an armoured shield.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 62 Str / 17 Dex / 75 Int; level-9 active gems 57 Int; Shrine Sceptre-granted level-9 Purity of Fire 19 Str/45 Int; Heraldric Tower Shield 48 Str; Shrine Sceptre 17 Str/38 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Heraldric Tower Shield.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows and the ascendancy allocation stays at two points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-vanguard",
+          "level": 45,
+          "act": 3,
+          "band": "leveling",
+          "label": "Hound, Storm Mage and curse support",
+          "main": "Ravenous Swarm",
+          "summary": "The second trial buys Loyal Hellhound, and Skeletal Storm Mages require level 41 (base drop level 42). Add Elemental Weakness for elemental resistance shred, upgrade the Swarm link to Armour Demolisher II, and plan for Skeletal Cleric at character level 52 (base drop level 53).",
+          "watch": "The second trial gate is level 40; take Loyal Hellhound and its adjacent Minion Life node. Summon Infernal Hound has no listed 1.0 Spirit reservation; Command it to charge and explode on rares, and expect it to die. Skeletal Storm Mage requires level 41 (base drop level 42); its Command strikes fallen (dead) Skeletons, not living ones, so let some Skeletal Warriors die before commanding, and accept that the Command has no target if none have died. Skeletal Cleric requires level 52 (base drop level 53), so it is not available yet. Demon Magus remains UNVERIFIED in 1.0: it may require level 52 and its Spirit cost and socket rules are unknown; drop the Magus group and cast Bonestorm yourself if needed. Keep the level-33 Attribute choices (8 Str / 0 Dex / 8 Int; totals 77 Str / 37 Dex / 75 Int): 75 Intelligence clears the level-11 gem floor of 74 and Devotional Sceptre's 63, and Heraldric's 48 Strength is covered.",
+          "reason": "The second trial buys Loyal Hellhound, Skeletal Storm Mages require level 41 (base drop 42) for shock damage, and Elemental Weakness prepares the army for maps.",
+          "trigger": {
+            "from": 33,
+            "skill": "Skeletal Storm Mage Minion"
+          },
+          "goals": [
+            "Run the second trial and take Loyal Hellhound plus the adjacent Minion Life node.",
+            "Upgrade Ravenous Swarm to Armour Demolisher II and add Skeletal Storm Mage with Shock.",
+            "Cast Elemental Weakness on rares before committing the army; Skeletal Cleric requires level 52 and drops at 53, so add it after this step."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "Spirit",
+                "allies in your Presence deal increased damage"
+              ]
+            },
+            {
+              "slot": "shield",
+              "mods": [
+                "block chance",
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "energy shield",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Brutality II",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Last Gasp",
+                "Fire Attunement",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield I",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Multishot I",
+                "Feeding Frenzy I"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Magnified Area I",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Fire",
+              "gems": [
+                "Flame Wall",
+                "Rapid Casting I"
+              ]
+            },
+            {
+              "slot": "Corpses",
+              "gems": [
+                "Unearth",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Storm Mage Minion level 11 42 + Bind Spectre 50 (VaalGuardMortarLiving) = 152 Spirit; available 290 Spirit; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30 and Act 3 +30 Spirit = 60; poe2db/PoB2 v0.25.0 SummonSkeletalStormMagesPlayer level 11 requires level 41 and reserves 42 Spirit; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50, while other Vaal Guard variants reserve 53 or 62; a Plague Harvester or Gargantuan Wasp would reserve 84 and raise the total to 186, still within 290; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +30 Spirit; Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 290,
+                "required": 152
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Summon Infernal Hound is granted by Loyal Hellhound and is a Command minion in 1.0, not a Companion; Skeletal Storm Mage Command strikes fallen (dead) Skeletons, not living ones",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Loyal_Hellhound ; https://poe2db.tw/us/Summon_Infernal_Hound ; https://poe2db.tw/us/Skeletal_Storm_Mage (1.0.0). Loyal Hellhound is allocated; Skeletal Warriors only supply targets after they die, and Skeletal Cleric is not available until level 52.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Storm Mage Command targets fallen (dead) Skeletons and has no target if every Skeleton is alive; Hound Command charges a target and explodes; Elemental Weakness curses enemies after its delay",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Summon_Infernal_Hound ; https://poe2db.tw/us/Elemental_Weakness (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the level-45 supplied export uses the same Ravenous Swarm Armour Demolisher II/Brutality II/Rapid Attacks I, Raging Spirits Last Gasp/Fire Attunement/Prolonged Duration II and Summon Infernal Hound Elemental Armament II links; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Skeletal Storm Mage requires level 41 with pinned base drop level 42 (Uncut Skill Gem Level 11 drops at 42); Loyal Hellhound is available from the level-40 second trial; Skeletal Cleric requires level 52 with pinned base drop level 53; Armour Demolisher II is Tier 3 support; Elemental Weakness requires level 22 and drops at 23",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Skeletal_Storm_Mage (Tier 11, level 41); pinned RePoE 1.0.0.2.4 base_items: Skeletal Storm Mage drop_level 42, Uncut Skill Gem (Level 11) drop_level 42, Skeletal Cleric drop_level 53, Uncut Skill Gem (Level 13) drop_level 53; https://poe2db.tw/us/Skeletal_Cleric (level 52); https://poe2db.tw/us/Loyal_Hellhound and https://poe2db.tw/us/Skeletal_Storm_Mage (1.0.0); Armour Demolisher II Tier 3 support; Elemental Weakness level 22/drop 23. Uncut drops are not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "links use at most four gems per group; minimum links are the active gems with one support each",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan unchanged from level 33: cumulative 8 Strength / 0 Dexterity / 8 Intelligence choices from 16 Attribute nodes; totals 77 Strength / 37 Dexterity / 75 Intelligence. Level-11 active gems require 74 Int; Devotional Sceptre requires 26 Str and 63 Int; Heraldric Tower Shield requires 48 Str; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Heraldric Tower Shield.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 8 Str / 0 Dex / 8 Int Attribute choices: 77 Str / 37 Dex / 75 Int; level-11 active gems 74 Int; Devotional Sceptre 26 Str/63 Int; Heraldric Tower Shield 48 Str; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows and the ascendancy allocation expands to four connected points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 57,
+          "act": 5,
+          "band": "maps",
+          "label": "Maps: Cleric, Convalescence and five-link Swarm",
+          "main": "Ravenous Swarm",
+          "summary": "Enter maps with a five-gem Ravenous Swarm link, Skeletal Cleric (character level 52, base drop level 53), Skeletal Storm Mage, bound spectres, the Hound and Convalescence. Cap elemental resistances before adding damage.",
+          "watch": "Skeletal Cleric requires level 52 (base drop level 53) and heals or revives fallen Skeletons. Convalescence costs 30 Spirit and must stay active in both weapon sets if you later add a swap. Keep one bound spectre in the target link: the grenade Vaal Guard costs 50 Spirit and each extra copy costs more. If resistances are below 75%, a rare body armour with +47-50 Spirit replaces Enfolding Dawn's +100 and lowers available Spirit from 295 to 242-245, still enough for the listed 201-Spirit setup and just enough for an 84-cost attacker at the top roll. Demon Magus remains UNVERIFIED in 1.0 with a self-cast Bonestorm fallback.",
+          "reason": "Skeletal Cleric requires level 52 (base drop 53), and the five-gem Swarm with Convalescence turns the campaign shell into a map-ready army once resistances are capped.",
+          "trigger": {
+            "from": 45,
+            "skill": "Skeletal Cleric Minion"
+          },
+          "goals": [
+            "Skeletal Cleric requires character level 52 (base drop level 53); keep it linked with Meat Shield II and Rapid Casting II.",
+            "Cast Convalescence when Energy Shield starts dropping; it starts recharge immediately.",
+            "Cap fire, cold and lightning resistance at 75% before buying minion damage.",
+            "Add 4 Strength and 4 Intelligence on the 8 new Attribute nodes (cumulative 12 Str / 0 Dex / 12 Int; totals 87 Str / 22 Dex / 120 Int): 64 Strength equips the Crucible Tower Shield and 120 Int covers level-13 gems (92) and Jade Tiara (71)."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Spirit",
+                "energy shield",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Minion Skills",
+                "Spirit",
+                "life"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Brutality II",
+                "Feeding Frenzy II",
+                "Rapid Attacks I"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Prolonged Duration II",
+                "Feeding Frenzy II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Rapid Casting II",
+                "Meat Shield II"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock",
+                "Rapid Casting II"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Multishot II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Feeding Frenzy II",
+                "Fire Attunement"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Magnified Area II",
+                "Prolonged Duration II",
+                "Meat Shield II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness"
+              ]
+            },
+            {
+              "slot": "Boss Fire",
+              "gems": [
+                {
+                  "name": "Living Bomb",
+                  "maxLevel": 3,
+                  "note": "Keep it low level so recasting for Raging Spirits stays cheap."
+                }
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Convalescence",
+              "gems": [
+                "Convalescence"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Ravenous Swarm 30 + Raging Spirits 30 + Skeletal Cleric Minion level 13 21 + Skeletal Storm Mage Minion level 13 40 + Bind Spectre 50 (VaalGuardMortarLiving) + Convalescence 30 = 201 Spirit; available 295 Spirit (242-245 with a rare +47-50 Spirit body fallback); Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml counts Act 1 +30 and Act 3 +30 = 60 before the Interlude +40; poe2db/PoB2 v0.25.0 Storm Mage level 13 (level 52) 40 and Cleric level 13 (level 52) 21; pinned PoB2 Spectres.lua gives VaalGuardMortarLiving spectreReservation 50 (other Vaal Guard variants 53/62; an 84-cost Plague Harvester or Gargantuan Wasp raises the total to 235); poe2db Convalescence 30 Spirit; poe2db Summon Infernal Hound shows no Reservation line; authored sceptre 100, Enfolding Dawn +100 and amulet +35 Spirit. A rare body armour at item level 57 can roll +47-50 Spirit (tier level 54), so replacing Enfolding Dawn leaves 242-245 available: above 201 and still above 235 with an 84-cost spectre only near the top roll. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 295,
+                "required": 201
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Skeletal Cleric heals other minions and revives fallen Skeletons; Pain Offering skewers a living Skeleton; Convalescence must be active in both weapon sets; Living Bomb is a Fire Spell to trigger Raging Spirits",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Skeletal_Cleric ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Convalescence ; https://poe2db.tw/us/Living_Bomb (1.0.0). Skeletal Warrior is present and the build has one weapon set.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Cleric revives fallen (dead) Skeletons; Storm Mage Command strikes fallen (dead) Skeletons, not living ones; Living Bomb brings Raging Spirits; Elemental Weakness curses enemies",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Skeletal_Cleric ; https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Living_Bomb ; https://poe2db.tw/us/Elemental_Weakness (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; supports are drawn from observed level-73-88 minion exports and pinned tag checks; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Skeletal Cleric requires level 52 with pinned base drop level 53 (Uncut Skill Gem Level 13 drops at 53); Living Bomb is level 7 with drop level 7; Convalescence requires level 10 with drop level 10; Living Bomb is kept at level 3; Hound and Demon Magus are granted by ascendancy",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Skeletal_Cleric (level 52); pinned RePoE 1.0.0.2.4 base_items: Skeletal Cleric drop_level 53, Uncut Skill Gem (Level 13) drop_level 53, Living Bomb drop_level 7, Convalescence drop_level 10; poe2db Living Bomb and Convalescence levels; Hound is granted by Loyal Hellhound. Uncut drops are not guaranteed.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "links use at most six gems per group; the Swarm link is five gems and most support links are three to four gems",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan cumulative: 12 Strength / 0 Dexterity / 12 Intelligence choices from 24 Attribute nodes; totals 87 Strength / 22 Dexterity / 120 Intelligence. Level-13 active gems require 92 Int; Crucible Tower Shield requires 64 Str; Jade Tiara requires 71 Int; Devotional Sceptre requires 26 Str and 63 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Raise Shield requires the authored Crucible Tower Shield.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 12 Str / 0 Dex / 12 Int Attribute choices: 87 Str / 22 Dex / 120 Int; level-13 active gems 92 Int; item base requirements: Crucible Tower Shield 64 Str, Jade Tiara 71 Int, Devotional Sceptre 26 Str/63 Int, Kalguuran Cuffs 32 Str/32 Int, Bones of Ullr 23 Int; https://poe2db.tw/us/Raise_Shield Requires: Armoured Shield; authored Crucible Tower Shield.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows and the ascendancy allocation stays at four points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-atlas",
+          "level": 73,
+          "act": 5,
+          "band": "maps",
+          "label": "Third trial, Prism Guardian and minion clusters",
+          "main": "Ravenous Swarm",
+          "summary": "The third trial adds Altered Flesh and the adjacent Life node. Prism Guardian supplies +50 Spirit, Dexterity, resistances and Raise Shield; Bones of Ullr raises undead reservation efficiency. Take Lord of Horrors, Bringer of Order, Melding, the Minion Damage and Minion Resistances clusters and a Jewel Socket as the tree fills out.",
+          "watch": "Altered Flesh shifts 15% of physical and 20% each of cold and lightning damage taken to fire; cap fire resistance and keep a Dousing Charm equipped. Prism Guardian requires level 65. Lord of Horrors gives +12% increased Reservation Efficiency of Minion Skills, so an 84-cost Plague Harvester or Gargantuan Wasp reserves 75 Spirit and a 50-cost grenade Vaal Guard reserves 45. Convalescence reserves in all weapon sets, so keep it enabled if you add a weapon swap. Upgraded links are targets: keep the previous gems until sockets and uncut supports are owned. Demon Magus remains UNVERIFIED in 1.0 with a self-cast Bonestorm fallback.",
+          "reason": "The third trial adds Altered Flesh and Life, while Prism Guardian and Bones of Ullr expand Spirit enough for the first 84-cost endgame spectre and the level-73 tree clusters.",
+          "trigger": {
+            "from": 57,
+            "slot": "offhand"
+          },
+          "goals": [
+            "Take Altered Flesh and the adjacent Life node at the level-60 trial; cap fire resistance.",
+            "Equip Prism Guardian at level 65 and Bones of Ullr at this checkpoint; keep rare armoured shield and rare boots fallbacks if Spirit is tight.",
+            "Upgrade the Swarm and Spectre links only after the required sockets are available.",
+            "Add 3 Strength and 3 Intelligence on the 6 new Attribute nodes (cumulative 15 Str / 0 Dex / 15 Int; totals 118 Str / 63 Dex / 166 Int): 126 Int covers level-17 gems and Hallowed Sceptre's 114."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+2 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "shield",
+              "mods": [
+                "Prism Guardian or rare armoured shield",
+                "block chance",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Bones of Ullr or rare Energy Shield boots",
+                "movement speed",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Rage III"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Prolonged Duration II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield II",
+                "Last Gasp",
+                "Sacrificial Lamb II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Rapid Casting II",
+                "Meat Shield II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock",
+                "Rapid Casting II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Multishot II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Brutality II"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Feeding Frenzy II",
+                "Fire Attunement",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Danse Macabre",
+                "Magnified Area II",
+                "Prolonged Duration II",
+                "Meat Shield II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Magnified Area II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Boss Fire",
+              "gems": [
+                {
+                  "name": "Living Bomb",
+                  "maxLevel": 3,
+                  "note": "Keep it low level so recasting for Raging Spirits stays cheap."
+                }
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Convalescence",
+              "gems": [
+                "Convalescence",
+                "Cooldown Recovery II",
+                "Second Wind III"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm",
+                "Ball Lightning"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "With Lord of Horrors (+12% minion reservation efficiency): Swarm 27 + Raging Spirits 27 + Cleric level 17 18 + Storm Mage level 17 35 + Bind Spectre 75 (84 / 1.12, rounded) + Convalescence 30 = 212 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 390 Spirit; 182 with a 50-cost Vaal Guard; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml assumes Act 1 +30, Act 3 +30 and Interlude +40 Spirit = 100 by level 73; poe2db/PoB2 v0.25.0 Storm Mage level 17 39 base and Cleric level 17 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; PoB2 v0.25.0 CalcDefence.lua reserves flat Spirit as round(base / (1 + efficiency/100)): 30/1.12=27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +40 Spirit. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 390,
+                "required": 212
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Altered Flesh converts damage taken to fire; Convalescence must be active in both weapon sets; Pain Offering requires a living Skeleton; Bind Spectre needs a captured monster",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Altered_Flesh ; https://poe2db.tw/us/Convalescence ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Bind_Spectre (1.0.0). Prism Guardian grants Raise Shield and Skeletal Warrior is present.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Elemental Weakness curses enemies after a 1.5 second delay; Storm Mage Command needs fallen (dead) Skeletons and Living Bomb needs targets/corpses; Raise Shield blocks blockable hits",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Elemental_Weakness ; https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Living_Bomb ; https://poe2db.tw/us/Raise_Shield (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "one active skill per non-Magus group; each link stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; supports are selected from observed level-73-88 minion links and poe2db recommended supports, not every link is claimed as one exact snapshot; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "Prism Guardian requires level 65; Bones of Ullr requires level 16; Skeletal Cleric requires level 52 with base drop level 53; third trial gate is level 60; Altered Flesh is a 1.0 Infernalist node",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Prism_Guardian (level 65, 50 Str, 50 Int); https://poe2db.tw/us/Bones_of_Ullr (level 16, 23 Int); pinned RePoE 1.0.0.2.4 base_items: Skeletal Cleric drop_level 53, Uncut Skill Gem (Level 13) drop_level 53; https://poe2db.tw/us/Skeletal_Cleric (level 52); trial gates from scripts/builds-poe2/verify.mjs; uniques are trade/drop targets, rare armoured shield and rare boots are the fallbacks.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "links use at most six gems per group; the Swarm, Raging Spirits, Cleric, Offering and Convalescence links are targets until sockets are owned",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan cumulative: 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; totals 118 Strength / 63 Dexterity / 166 Intelligence. Level-17 active gems require 126 Int; Hallowed Sceptre requires 114 Int; Jade Tiara requires 71 Int; Prism Guardian requires 27 Str and 27 Int; Kalguuran Cuffs require 32 Str and 32 Int; Bones of Ullr requires 23 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian requires level 65 and grants Raise Shield.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices: 118 Str / 63 Dex / 166 Int; level-17 active gems 126 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (level 65, Grants Skill: Raise Shield); Jade Tiara 71 Int; Kalguuran Cuffs 32 Str/32 Int; Bones of Ullr 23 Int.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec; the passive tree grows and the ascendancy allocation expands to six connected points",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-es",
+          "level": 88,
+          "act": 5,
+          "band": "maps",
+          "label": "Altered Flesh, Beidat's Will and Energy Shield",
+          "main": "Ravenous Swarm",
+          "summary": "The fourth trial completes eight ascendancy points with Beidat's Will and the adjacent Life node. Finish the six-gem Ravenous Swarm link with Corrosion, add Impale and Rage III to the Spectre link, upgrade the Raging Spirits, Cleric and Hound supports, and keep the Bones of Ullr boots equipped from level 73 while you improve gear rolls.",
+          "watch": "Beidat's Will reserves 33% of maximum life and grants +1 Spirit per 25 maximum life; keep life rolls on Energy Shield gear. Altered Flesh shifts damage to fire, so fire resistance and a Dousing Charm are mandatory. Convalescence must stay enabled in both weapon sets if you add a weapon swap. Lord of Horrors makes an 84-cost Plague Harvester or Gargantuan Wasp reserve 75 Spirit (212 total with the listed army) while a 50-cost grenade Vaal Guard reserves 45. If you would rather run three Hounds, Loyal Pack is an alternate ascendancy plan, not a straight swap for Loyal Hellhound: it needs two extra points (Minion Revive Speed and Loyal Pack) after Hound, so with eight points spent it displaces another two-point branch such as Vassal of K'Tash and Minion Damage (giving up the unverified Demon Magus) or the Life and Beidat's Will pair. Demon Magus remains UNVERIFIED in 1.0 with a self-cast Bonestorm fallback. Keep the 15 Strength / 0 Dexterity / 15 Intelligence Attribute choices; Insightfulness raises total Intelligence to 194, above the level-19 gem floor of 147.",
+          "reason": "The fourth trial completes the ascendancy with Beidat's Will and the final Life node; the six-gem Swarm with Corrosion and the Impale Spectre link complete the damage core.",
+          "trigger": {
+            "from": 73,
+            "skill": "Impale"
+          },
+          "goals": [
+            "Take the fourth trial for Beidat's Will and the adjacent Life node; cap fire resistance at 75%.",
+            "Finish the six-gem Swarm with Corrosion, add Impale and Rage III to the Spectre link, and upgrade the Raging Spirits, Cleric and Hound supports once sockets are available.",
+            "Keep Convalescence active in both weapon sets and press it before Energy Shield breaks."
+          ],
+          "lookFor": [
+            {
+              "slot": "shield",
+              "mods": [
+                "Prism Guardian or rare armoured shield",
+                "block chance",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "energy shield",
+                "life",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Bones of Ullr or rare Energy Shield boots",
+                "movement speed"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Corrosion",
+                "Feeding Frenzy II",
+                "Rage III",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield II",
+                "Last Gasp",
+                "Sacrificial Lamb II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Rapid Casting II",
+                "Meat Shield II",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock",
+                "Rapid Casting II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Brutality II",
+                "Impale",
+                "Rage III"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Feeding Frenzy II",
+                "Fire Attunement",
+                "Minion Mastery",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Danse Macabre",
+                "Meat Shield II",
+                "Prolonged Duration II",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Magnified Area II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Boss Fire",
+              "gems": [
+                {
+                  "name": "Living Bomb",
+                  "maxLevel": 3,
+                  "note": "Keep it low level so recasting for Raging Spirits stays cheap."
+                }
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Convalescence",
+              "gems": [
+                "Convalescence",
+                "Cooldown Recovery II",
+                "Second Wind III"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm",
+                "Ball Lightning"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "With Lord of Horrors (+12% minion reservation efficiency): Swarm 27 + Raging Spirits 27 + Cleric level 19 18 + Storm Mage level 19 35 + Bind Spectre 75 (84 / 1.12, rounded) + Convalescence 30 = 212 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 395 Spirit; a second 84-cost spectre adds 75 for 287; 182 with a 50-cost Vaal Guard; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: Act 1 +30, Act 3 +30 and Interlude +40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage level 19 39 base and Cleric level 19 20 base; pinned tree node 33240 Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; PoB2 v0.25.0 CalcDefence.lua rounds each flat minion reservation as round(base / (1 + efficiency/100)): 30->27, 30->27, 20->18, 39->35, 84->75, plus Convalescence 30 (non-minion, unaffected) = 212; a second 84-cost spectre adds 75 (287 total); a 50-cost VaalGuardMortarLiving reserves 45 after efficiency, total 182 (other Vaal Guard variants 53/62 reserve 47/55); authored Hallowed Sceptre 100, Enfolding Dawn +100, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 395,
+                "required": 212
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Beidat's Will reserves 33% of maximum life; Altered Flesh converts physical/cold/lightning taken to fire; Convalescence must be active in both sets; Pain Offering needs a living Skeleton; Bind Spectre needs a captured monster",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Beidats_Will ; https://poe2db.tw/us/Altered_Flesh ; https://poe2db.tw/us/Convalescence ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Bind_Spectre (1.0.0). Skeletal Warrior is present and the build has one weapon set.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Spectres and swarms stack Impale and poison/armour break on enemies; Storm Mage Command and Cleric revives need fallen (dead) Skeletons; Pain Offering needs a living Skeleton",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Skeletal_Cleric ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Impale (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "each link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; links are drawn from supports used by supplied level-84-94 minion exports; the Swarm and Impale Spectre links match exact combinations in observed level-91-95 exports, while other links combine observed supports and pinned tag checks; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "fourth trial gate is level 75; Raised Spectre links use support gems including Impale; Bones of Ullr is a level-16 unique; Prism Guardian is level 65",
+                "status": "inferred",
+                "source": "https://poe2db.tw/us/Bones_of_Ullr (level 16, 23 Int); https://poe2db.tw/us/Prism_Guardian (level 65); trial gates from scripts/builds-poe2/verify.mjs; uniques and uncut supports are trade/drop targets with rare fallbacks.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "every link stays within six gems; the final six-gem Spectre link is a target until sockets are available",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; keep the five-gem Spectre link from the previous step until the sixth socket and Impale are owned.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan unchanged from level 73: cumulative 15 Strength / 0 Dexterity / 15 Intelligence choices from 30 Attribute nodes; Insightfulness's 6% increased Intelligence lifts totals to 120 Strength / 50 Dexterity / 194 Intelligence. Level-19 active gems require 147 Int; Hallowed Sceptre requires 114 Int; Prism Guardian requires 27 Str and 27 Int; support gems are level 1 with 0 attribute requirements; Prism Guardian grants Raise Shield and requires an armoured shield.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 15 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 120 Str / 50 Dex / 194 Int; level-19 active gems 147 Int; Hallowed Sceptre 114 Int; Prism Guardian 27 Str/27 Int (Grants Skill: Raise Shield).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no required passive respec; the passive tree grows and the ascendancy allocation expands to eight connected points, while choosing Loyal Pack instead would need a separate ascendancy respec that displaces another two-point branch",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check; Loyal Pack is an optional alternate ascendancy plan, not part of the planned progression.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Enfolding Dawn all-Elemental-Resistances range is UNVERIFIED: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances, while dated poe2db/observed 1.0 data reports +(10-20)%",
+                "status": "unknown",
+                "source": "PoB2 v0.25.0 src/Data/Uniques/body.lua Enfolding Dawn lists +(5-15)% to all Elemental Resistances; dated poe2db/observed 1.0 data reports +(10-20)%; the conflict is unresolved and neither roll is treated as validated.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-core",
+          "level": 94,
+          "act": 5,
+          "band": "endgame",
+          "label": "Endgame: six-link swarm and spectre Impale",
+          "main": "Ravenous Swarm",
+          "summary": "At 94 the loadout and tree reach the minion core: a six-gem Ravenous Swarm link, Impale spectres, Skeletal Cleric, Storm Mage, Hellhound, Raging Spirits, Convalescence and the optional Demon Magus slot. This step equips the +3 minion Hallowed Sceptre, rare Vile Robe and Ancestral Tiara, Evergrasping Ring and +2 minion Stellar Amulet; remaining upgrades are gem quality, better rolls and Energy Shield gear.",
+          "watch": "Keep the sceptre and shield set active; Prism Guardian supplies Raise Shield and buff reservation efficiency. Lord of Horrors gives +12% minion reservation efficiency and Gigantic Following applies 25% reduced minion reservation efficiency, for a net -13%: one 84-cost Plague Harvester or Gargantuan Wasp needs 263 Spirit with Convalescence, which fits the 340 available. Gigantic Following only makes minions larger and has no damage or reservation benefit; refund it first if Spirit is tight, though the surplus lets you keep it. A 50-cost grenade Vaal Guard is the cheaper fallback, and extra 84-cost spectres need roughly 97 more Spirit each. Use the listed rare stats as targets, not exact rolls. Demon Magus remains UNVERIFIED in 1.0: it may require level 52 and its Spirit cost and socket rules are unknown; drop the Magus group and cast Bonestorm yourself if needed. All eight ascendancy points are spent on Vassal of K'Tash, Minion Damage, Loyal Hellhound, Minion Life, Altered Flesh, Life, Beidat's Will and the second Life node.",
+          "reason": "At level 94 the +3 minion sceptre, rare Vile Robe and Ancestral Tiara, Evergrasping Ring and Impale spectres bring the army to its endgame core; further gains are quality and rolls.",
+          "trigger": {
+            "from": 88,
+            "slot": "ring"
+          },
+          "goals": [
+            "Push Ravenous Swarm, Spectres and Cleric to 20% quality before buying marginal damage rolls.",
+            "Equip the +3 minion Hallowed Sceptre and rare Vile Robe; keep Spirit on body, amulet and shield.",
+            "Keep Energy Shield high enough before relying on Beidat's Will; if Spirit is tight, refund Gigantic Following before replacing the rare Vile Robe.",
+            "Use the final Attribute choice on Strength (cumulative 16 Str / 0 Dex / 15 Int; totals 133 Str / 53 Dex / 192 Int): 157 Int covers level-20 gems and 121 Int covers the Vile Robe."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "energy shield",
+                "life",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Evergrasping Ring or rare ring",
+                "attributes",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Corrosion",
+                "Feeding Frenzy II",
+                "Rage III",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield II",
+                "Last Gasp",
+                "Sacrificial Lamb II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Rapid Casting II",
+                "Meat Shield II",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock",
+                "Rapid Casting II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Brutality II",
+                "Impale",
+                "Rage III"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Feeding Frenzy II",
+                "Fire Attunement",
+                "Minion Mastery",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Danse Macabre",
+                "Meat Shield II",
+                "Prolonged Duration II",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Magnified Area II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Boss Fire",
+              "gems": [
+                {
+                  "name": "Living Bomb",
+                  "maxLevel": 3,
+                  "note": "Keep it low level so recasting for Raging Spirits stays cheap."
+                }
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Convalescence",
+              "gems": [
+                "Convalescence",
+                "Cooldown Recovery II",
+                "Second Wind III"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm",
+                "Ball Lightning"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "With Lord of Horrors (+12%) and Gigantic Following (-25%) net -13% minion reservation efficiency: Swarm 34 + Raging Spirits 34 + Cleric level 20 23 + Storm Mage level 20 45 + Bind Spectre 97 (84 / 0.87, rounded) + Convalescence 30 = 263 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 340 Spirit; refunding Gigantic Following lowers one spectre to 212 and lets two 84-cost spectres fit at 287; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) the one-spectre total is 212 and two 84-cost spectres total 287; authored Hallowed Sceptre 100, rare Vile Robe +45, Prism Guardian +50 and amulet +45 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 340,
+                "required": 263
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Beidat's Will reserves 33% of maximum life; Altered Flesh shifts damage taken to fire; Convalescence must be active in both sets; Pain Offering skewers a Skeleton; Bind Spectre needs a captured monster",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Beidats_Will ; https://poe2db.tw/us/Altered_Flesh ; https://poe2db.tw/us/Convalescence ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Bind_Spectre (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Ravenous Swarm poisons and breaks armour; Spectres apply Impale for other minions to extract; Storm Mage Command and Cleric revives need fallen (dead) Skeletons; Hound Command charges a target",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Ravenous_Swarm ; https://poe2db.tw/us/Impale ; https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Summon_Infernal_Hound (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "each non-Magus link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the Ravenous Swarm link (Armour Demolisher II, Corrosion, Feeding Frenzy II, Rage III, Rapid Attacks II) and the Plague Harvester or Gargantuan Wasp Spectre link (Feeding Frenzy II, Rapid Attacks II, Brutality II, Impale, Rage III) match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "all gem names exist in the pinned RePoE 1.0.0.2.4 export or existing exception list; level-20 minion gems need character level 90; Prism Guardian needs level 65 and Evergrasping Ring and Bones of Ullr are uniques",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. Pinned PoB2 v0.26.0 includes the granted Demon Magus gem; see its separate UNVERIFIED level, Spirit and socket fact.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "all links are at most six gems; target six-gem Swarm and Spectre links need five supports each",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan cumulative: 16 Strength / 0 Dexterity / 15 Intelligence choices from 31 Attribute nodes; Insightfulness lifts totals to 133 Strength / 53 Dexterity / 192 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; support gems are level 1 with 0 attribute requirements.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 16 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 133 Str / 53 Dex / 192 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no required passive respec along the planned route; the passive tree grows and the ascendancy allocation stays at eight points, with an optional refund of Gigantic Following (node 46365) if Spirit is tight",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check; optional Gigantic Following refund is a separate Spirit-budget choice, not part of the planned progression.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "act": 5,
+          "band": "endgame",
+          "label": "Level 100 min-max",
+          "main": "Ravenous Swarm",
+          "summary": "The level-100 target keeps the same skeleton, six-link Swarm and level-94 gear shell, then finishes the final six passive points and upgrades the existing rolls: +3 Hallowed Sceptre ally damage, attack speed and cast speed; higher Energy Shield and life on the Ancestral Tiara, Vile Robe and Kalguuran Cuffs; +60 Spirit on the Vile Robe and +50 on the Stellar Amulet; and a Utility Belt upgrade. It is the same functional build at the top of its gear range.",
+          "watch": "The level-94 checkpoint already uses the finished gem shell; level 100 adds tree points (Energy Shield, Enhanced Barrier, attributes and Elemental Damage) and gear roll upgrades, not new skills. Energy Shield and life reservation from Beidat's Will scale together; keep fire resistance capped for Altered Flesh. Lord of Horrors +12% and Gigantic Following -25% give net -13% minion efficiency: one 84-cost spectre needs 263 Spirit and fits the 360 available; two 84-cost spectres need exactly 360 and fit only at the authored top rolls, so refund Gigantic Following to make two comfortable (287). Demon Magus remains UNVERIFIED in 1.0: it may require level 52 and its Spirit cost and socket rules are unknown; drop the Magus group and cast Bonestorm yourself if needed.",
+          "reason": "The last six passive points and higher gear rolls raise Energy Shield, life, Spirit and ally bonuses without changing the level-94 skill shell.",
+          "trigger": {
+            "from": 94,
+            "slot": "weapon"
+          },
+          "gemQuality": 20,
+          "goals": [
+            "Finish the final six passive points and keep the six-link swarm and spectre links.",
+            "Upgrade the existing level-94 gear rolls for Energy Shield, life, resistances, Spirit and Hallowed Sceptre ally bonuses before adding luxury damage.",
+            "Keep the level-94 gear as fallback and refund Gigantic Following first if Beidat's Will or Spirit feels tight.",
+            "Put the last two Attribute choices in Strength (cumulative 18 Str / 0 Dex / 15 Int; totals 149 Str / 54 Dex / 204 Int): the level-20 gem floor is 157 Int and no equipped base needs Dexterity."
+          ],
+          "lookFor": [
+            {
+              "slot": "sceptre",
+              "mods": [
+                "+3 to Level of all Minion Skills",
+                "allies in your Presence deal increased damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "high energy shield",
+                "life",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "Evergrasping Ring or rare ring",
+                "attributes",
+                "resistances"
+              ]
+            }
+          ],
+          "gems": [
+            {
+              "slot": "Swarm",
+              "gems": [
+                "Ravenous Swarm",
+                "Armour Demolisher II",
+                "Corrosion",
+                "Feeding Frenzy II",
+                "Rage III",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Spirits",
+              "gems": [
+                "Raging Spirits",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Feeding Frenzy II",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Army",
+              "gems": [
+                "Skeletal Warrior Minion",
+                "Meat Shield II",
+                "Last Gasp",
+                "Sacrificial Lamb II"
+              ]
+            },
+            {
+              "slot": "Cleric",
+              "gems": [
+                "Skeletal Cleric Minion",
+                "Rapid Casting II",
+                "Meat Shield II",
+                "Last Gasp",
+                "Minion Mastery"
+              ]
+            },
+            {
+              "slot": "Storm Mage",
+              "gems": [
+                "Skeletal Storm Mage Minion",
+                "Shock",
+                "Rapid Casting II",
+                "Last Gasp"
+              ]
+            },
+            {
+              "slot": "Spectres",
+              "gems": [
+                "Bind Spectre",
+                "Feeding Frenzy II",
+                "Rapid Attacks II",
+                "Brutality II",
+                "Impale",
+                "Rage III"
+              ]
+            },
+            {
+              "slot": "Hound",
+              "gems": [
+                "Summon Infernal Hound",
+                "Feeding Frenzy II",
+                "Fire Attunement",
+                "Minion Mastery",
+                "Minion Splash II"
+              ]
+            },
+            {
+              "slot": "Offering",
+              "gems": [
+                "Pain Offering",
+                "Danse Macabre",
+                "Meat Shield II",
+                "Prolonged Duration II",
+                "Efficiency II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Elemental Weakness",
+                "Magnified Area II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Boss Fire",
+              "gems": [
+                {
+                  "name": "Living Bomb",
+                  "maxLevel": 3,
+                  "note": "Keep it low level so recasting for Raging Spirits stays cheap."
+                }
+              ]
+            },
+            {
+              "slot": "Guard",
+              "gems": [
+                "Raise Shield"
+              ]
+            },
+            {
+              "slot": "Convalescence",
+              "gems": [
+                "Convalescence",
+                "Cooldown Recovery II",
+                "Second Wind III"
+              ]
+            },
+            {
+              "slot": "Magus",
+              "gems": [
+                "Demon Magus",
+                "Bonestorm",
+                "Ball Lightning"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "With Lord of Horrors (+12%) and Gigantic Following (-25%) net -13% minion reservation efficiency: Swarm 34 + Raging Spirits 34 + Cleric level 20 23 + Storm Mage level 20 45 + Bind Spectre 97 (84 / 0.87, rounded) + Convalescence 30 = 263 Spirit with one 84-cost Plague Harvester or Gargantuan Wasp; available 360 Spirit; a second 84-cost spectre adds 97 for exactly 360; refunding Gigantic Following lowers one spectre to 212 and two to 287; Demon Magus excluded as UNVERIFIED",
+                "status": "inferred",
+                "source": "src/presets/poe2/quest-rewards.yaml: 30 + 30 + 40 = 100 quest Spirit; poe2db/PoB2 v0.25.0 Storm Mage base 39 and Cleric base 20 at gem level 20; pinned tree node 33240 Lord of Horrors is 12% increased Reservation Efficiency of Minion Skills and node 46365 Gigantic Following is 25% reduced Reservation Efficiency of Minion Skills (net -13%); PoB2 v0.25.0 CalcDefence.lua reserves each flat minion skill as round(base / (1 + efficiency/100)): 30/0.87=34, 30->34, 20->23, 39->45, 84->97, sum 233; Convalescence is non-minion and stays 30, total 263; a second 84-cost spectre adds 97 (360 exact); pinned PoB2 Spectres.lua gives Plague Harvester and Gargantuan Wasp 84; a 50-cost VaalGuardMortarLiving reserves 57 after efficiency (other Vaal Guard variants 53/62 reserve 61/71), total 223; with only Lord of Horrors (+12%) one spectre totals 212 and two total 287; authored Hallowed Sceptre 100, rare Vile Robe +60, Prism Guardian +50 and amulet +50 Spirit; the illegal ring +Spirit mod was removed. Bones of Ullr undead reservation efficiency and Prism Guardian buff efficiency are extra headroom not counted. Demon Magus Spirit cost is UNVERIFIED and not counted.",
+                "satisfied": true,
+                "available": 360,
+                "required": 263
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Beidat's Will reserves 33% of maximum life; Altered Flesh shifts damage taken to fire; Convalescence must be active in both sets; Pain Offering skewers a Skeleton; Bind Spectre needs a captured monster",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Beidats_Will ; https://poe2db.tw/us/Altered_Flesh ; https://poe2db.tw/us/Convalescence ; https://poe2db.tw/us/Pain_Offering ; https://poe2db.tw/us/Bind_Spectre (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "Ravenous Swarm poisons and breaks armour; Spectres apply Impale for other minions to extract; Storm Mage Command and Cleric revives need fallen (dead) Skeletons; Hound Command charges a target",
+                "status": "validated",
+                "source": "https://poe2db.tw/us/Ravenous_Swarm ; https://poe2db.tw/us/Impale ; https://poe2db.tw/us/Skeletal_Storm_Mage ; https://poe2db.tw/us/Summon_Infernal_Hound (1.0.0).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "each non-Magus link uses one active skill plus fitting supports and stays within six gems; Demon Magus meta direction UNVERIFIED (see separate fact)",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags and PoB2 v0.25.0 gem table; the Ravenous Swarm link and the Plague Harvester or Gargantuan Wasp Impale Spectre link match exact observed level-91-95 combinations; Hound, Raging Spirits, Cleric and Offering links are assembled from supports observed on those skills plus pinned tag-valid supports, not claimed as a single observed snapshot; Demon Magus excluded.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "all gem names exist in the pinned RePoE 1.0.0.2.4 export or existing exception list; level-20 minion gems need character level 90; Prism Guardian needs level 65 and Evergrasping Ring and Bones of Ullr are uniques",
+                "status": "inferred",
+                "source": "Pinned RePoE 1.0.0.2.4 skill_gems; poe2db Prism Guardian (level 65), Bones of Ullr (level 16), Evergrasping Ring; uniques are trade/drop targets and rares are the fallback. Pinned PoB2 v0.26.0 includes the granted Demon Magus gem; see its separate UNVERIFIED level, Spirit and socket fact.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "all links are at most six gems; target six-gem Swarm and Spectre links need five supports each",
+                "status": "inferred",
+                "source": "PoE2 maximum is one active skill plus five supports; the guide lists target links, not guaranteed socket counts.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Attribute plan cumulative: 18 Strength / 0 Dexterity / 15 Intelligence choices from 33 Attribute nodes; Insightfulness lifts totals to 149 Strength / 54 Dexterity / 204 Intelligence. Level-20 active gems require 157 Int; Vile Robe requires 121 Int; Ancestral Tiara requires 115 Int; Hallowed Sceptre requires 114 Int; Kalguuran Cuffs require 32 Str and 32 Int; no equipped base requires Dexterity; support gems are level 1 with 0 attribute requirements.",
+                "status": "validated",
+                "source": "PoB2 v0.25.0 headless runtime with 18 Str / 0 Dex / 15 Int Attribute choices and Insightfulness: 149 Str / 54 Dex / 204 Int; level-20 active gems 157 Int; item base requirements: Vile Robe 121 Int, Ancestral Tiara 115 Int, Hallowed Sceptre 114 Int, Kalguuran Cuffs 32 Str/32 Int.",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no required passive respec along the planned route; the passive tree grows and the ascendancy allocation stays at eight points, with an optional refund of Gigantic Following (node 46365) if Spirit is tight",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and ascendancy connectivity check; optional Gigantic Following refund is a separate Spirit-budget choice, not part of the planned progression.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Demon Magus is kept in the loadout from level 22, but its level-52 gate, Spirit reservation and socket rules are UNVERIFIED in 1.0; fallback: drop the Magus group and cast Bonestorm yourself if it cannot be summoned or does not fit",
+                "status": "unknown",
+                "source": "Pinned RePoE 1.0.0.2.4 lists Demon Magus as a Meta Skill Gem (drop_level 1), and pinned PoB2 v0.26.0 includes it as a meta gem; sibling src/builds-poe2/minion-army-infernalist.json warns that Demon Magus may require level 52 and that 1.0 Spirit cost and socket rules are unknown; dated ConquestCapped 1.0 Minion Infernalist guide, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (Dmitro, updated 14 Dec 2026, read 2026-12-14), lists Demon Magus casting socketed spells but gives no verified level gate, Spirit cost or socket rule.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "guide": {
+    "summary": {
+      "text": "Ravenous Swarm Infernalist: poison and break armour with a growing insect swarm while skeletons, spectres and a Hellhound hold the line; the Demon Magus is an optional extra if its unverified 1.0 rules work for you. Minion gem levels and Spirit scale the army.",
+      "facts": [
+        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; PoB2 v0.25.0 export runtime.",
+        "Required character level / pinned base drop level: Ravenous Swarm 10/10, Raging Spirits 10/11, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53.",
+        "Vassal of K'Tash grants the Demon Magus, but the Demon Magus is UNVERIFIED in 1.0: it may require level 52, and its Spirit cost and socket rules are unknown; fallback is to drop the Magus group and cast Bonestorm yourself. Loyal Hellhound grants Summon Infernal Hound; Altered Flesh converts 15% physical and 20% cold/lightning damage taken to fire.",
+        "Beidat's Will reserves 33% of maximum life and grants +1 Spirit per 25 maximum life.",
+        "The PoB2 export includes the granted Demon Magus gem, but its 1.0 level, Spirit and socket rules remain unverified; keep its socketed spells optional until verified.",
+        "Dated 1.0 reference routes were checked 2026-12-14 at https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/.",
+        "Not yet playtested; no damage or tick measurement is claimed."
+      ]
+    },
+    "leveling": {
+      "text": "Open with Bone Blast and two free Skeletal Warriors from a Rattling Sceptre, then swap to Ravenous Swarm at level 10 once you claim the Act 1 Freythorn Spirit. Raging Spirits requires character level 10, but its base and Level 4 Uncut Spirit Gem drop at level 11, so wait for a drop or level 11 before enabling it; Flame Wall summons the spirits once it is active. Pain Offering and Skeletal Sniper arrive at 22 with Vassal of K'Tash. Bind a Vaal Guard in Utzaal and keep Skeletal Sniper until you do. Take Loyal Hellhound at 40 and add Storm Mage at 41 (base drop level 42); Cleric requires 52 (base drop level 53). Keep resistances and a Spirit sceptre current; hold the previous links until replacement sockets and uncut supports are ready.",
+      "facts": [
+        "Pinned data split: official 1.0.0 passive-tree geometry; RePoE 1.0.0.2.4 gem and item facts; PoB2 v0.25.0 export runtime.",
+        "The passive route grows without a passive respec; every checkpoint is connected and within its earned point budget.",
+        "Owner exports cover levels 25, 29, 30, 33, 36, 40, 45, 49, 54 and 70-95; levels 1-20, 57, 100 and early gear are inferred from dated 1.0 sources.",
+        "Vaal Guard spectres and the level-1 opening are inferred from dated 1.0 sources; no supplied reference exists below level 25.",
+        "Pain Offering requires a living Skeleton; keep Skeletal Warriors summoned. Skeletal Storm Mage Command strikes fallen (dead) Skeletons, so let some Skeletal Warriors die rather than keeping every one alive.",
+        "Demon Magus is kept in loadouts from level 22 onward but is UNVERIFIED in 1.0: it may require level 52 and its Spirit cost and socket rules are unknown; fallback: drop the Magus group and cast Bonestorm yourself.",
+        "Dated source read 2026-12-14: ConquestCapped, PoE 2 Minion Infernalist Build (Dmitro, updated 14 Dec 2026), https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/.",
+        "Fixed Attribute choices (Strength/Dexterity/Intelligence) across checkpoints: L22 5/0/3, L33 8/0/8, L45 8/0/8, L57 12/0/12, L73 15/0/15, L88 15/0/15, L94 16/0/15, L100 18/0/15; pinned PoB2 headless runtime totals are L1 7/7/15, L10 7/20/25, L22 32/15/68, L33 62/17/75, L45 77/37/75, L57 87/22/120, L73 118/63/166, L88 120/50/194, L94 133/53/192 and L100 149/54/204. No equipped base or active gem needs Dexterity; spare choices go to Strength (life, and Spirit through Beidat's Will) and Intelligence (mana/Energy Shield)."
+      ]
+    },
+    "maps": {
+      "text": "Keep the five- or six-gem Ravenous Swarm link, bind one Plague Harvester or Gargantuan Wasp once you can field a stronger attacker spectre, and use Living Bomb on bosses to keep Raging Spirits spawning. Prism Guardian and Enfolding Dawn carry the Spirit pool through maps before the rare Vile Robe at 94; Bones of Ullr raises undead reservation efficiency. Take Altered Flesh at the third trial, Beidat's Will at the fourth, and cap fire resistance for the conversion. Cast Elemental Weakness before the army engages; swap to Vulnerability only if you prefer physical scaling. Press Convalescence when Energy Shield drops and keep Raise Shield on the shield set.",
+      "facts": [
+        "Altered Flesh converts 15% physical and 20% cold and lightning damage taken to fire.",
+        "Beidat's Will reserves 33% of maximum life and grants +1 Spirit per 25 maximum life.",
+        "Convalescence reserves 30 Spirit, is not a Minion skill, and must be enabled in both weapon sets if you add a swap.",
+        "The 1.0 Hound is a Command minion, not a Companion tank.",
+        "Spectre Spirit costs from pinned PoB2 Spectres.lua: Gargantuan Wasp and Plague Harvester 84; grenade Vaal Guard (VaalGuardMortarLiving) 50; other Vaal Guard variants 53 or 62.",
+        "Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; with Gigantic Following's 25% reduced efficiency the net is -13%, applied per skill as round(base / (1 + efficiency/100))."
+      ]
+    },
+    "bossing": {
+      "text": "Pre-place Pain Offering beside the army so a living Skeleton is skewered, then curse the boss with Elemental Weakness. Keep Skeletal Cleric healing and Skeletal Storm Mage Commands firing on fallen (dead) Skeletons; let some Skeletal Warriors die so the Storm Mage has targets, and do not rely on that Command when no Skeleton has died. Cast Living Bomb or Flame Wall to refresh Raging Spirits. Command the Infernal Hound to charge and explode, and let the Spectres stack Impale while Ravenous Swarm poisons and breaks armour. Use Raise Shield for blockable hits and Convalescence when Energy Shield breaks. Treat the Demon Magus as optional: its 1.0 level gate, Spirit cost and socket rules are UNVERIFIED, so drop the Magus group and cast Bonestorm yourself if needed.",
+      "facts": [
+        "Pain Offering skewers a living Skeleton; the bone spike is itself a minion and ends the buff if killed.",
+        "Impale on spectres is extracted by other minions' hits on poisoned targets.",
+        "Spectre Spirit cost from pinned PoB2: Plague Harvester and Gargantuan Wasp 84; grenade Vaal Guard 50 (other Vaal Guard variants 53/62); start with one bound attacker and add copies only as Spirit allows.",
+        "Skeletal Storm Mage Command strikes fallen (dead) Skeletons, not living ones; keep a supply of dead Skeletons or the Command is unavailable when none have died.",
+        "Not yet playtested; the PoB2 export includes the granted Demon Magus gem, but Demon Magus 1.0 level, Spirit and socket rules are UNVERIFIED with a non-Magus fallback."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Initial guide for Conquerors of Wraeclast 1.0.0, authored from 59 owner-supplied Infernalist exports (levels 25-95; league conquerors-of-wraeclast, patch 1.0.0, metadata unknown) and dated 1.0 Minion Infernalist references (ConquestCapped, 2026-12-14; helmbreaker/Maxroll route summary via Craftman, 2026-12-14).",
+        "Selected the minion variant (47 profiles) over the Demon Form variant (12 profiles); observed anchors at levels 25-95 inform the endgame core: six-gem Ravenous Swarm, Skeletal Warrior/Cleric/Storm Mage, bound attack spectres, Summon Infernal Hound, Raging Spirits, Pain Offering, Elemental Weakness, Raise Shield, Convalescence, Demon Magus, Enfolding Dawn, Prism Guardian, Bones of Ullr and Evergrasping Ring. No supplied export exists below level 25 or at 96-100; levels 1-20, 57, 100, the campaign tree route and early gear are inferred; the core is not copied wholesale.",
+        "Historical poe.ninja Time Machine inspection: the public Conquerors of Wraeclast build page lists snapshot labels hour-3, hour-6, hour-12, hour-18, day-1, day-2 and day-3, but the page is client-rendered; manual text fetches returned only navigation HTML with no rendered character or browser data, so no Time Machine window was inspected and no historical ladder observation is claimed. No API, scraping or authenticated data used. A Mobalytics leveling page returned HTTP 403 and was not read.",
+        "Pinned data split: official 1.0.0 passive-tree geometry (poe2-skilltree-export), RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.26.0 export; no PoE 1 fallback data. Every new gem name exists in the pinned RePoE export.",
+        "Ten playable steps (5 leveling, 3 maps, 2 endgame), nested respec-free passive tree to 123 points at level 100, eight ascendancy points with Altered Flesh/Beidat's Will, authored rare/unique gear, structured gameplay facts, cover art and PoB2/Build Planner checks."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Review follow-up on 2026-12-14: corrected charm slots (one charm at level 10, two at 22-33, three from 45 onward matched to Has 3 Charm Slots), legalized all rare gear modifiers against PoB2 v0.25.0 ModItem.lua (affix levels, roll ranges, slot weights, base implicits), recorded Enfolding Dawn resistance text at pinned +(5-15)% while marking the pinned-vs-observed range conflict UNVERIFIED, removed illegal ring Spirit modifiers, and recomputed every Spirit ledger with pinned Spectres.lua (Plague Harvester/Gargantuan Wasp 84; grenade Vaal Guard 50; other Vaal Guard variants 53/62) and PoB2 CalcDefence rounding (round(base / (1 + efficiency/100))). Level 10 has 130 available; level 33 has 260; level 88 has 395; level 94 has 340 available / 263 required with Lord of Horrors +12% and Gigantic Following -25% net -13%; level 100 has 360 available / 263 required for one 84-cost spectre and exactly 360 for two, all excluding the unverified Demon Magus Spirit cost.",
+        "Clarified that Loyal Pack needs two extra ascendancy points (Minion Revive Speed and Loyal Pack) after Loyal Hellhound and is not a straight swap for the Hound; it displaces another two-point branch. Documented Gigantic Following as a size-only notable with 25% reduced minion reservation efficiency, not a damage or reservation benefit, and made refunding it the first Spirit-saving move; added the level-57 rare-body fallback (+47-50 Spirit, 242-245 available versus 201 required and 235 with an 84-cost spectre at top roll).",
+        "Separated required character levels from pinned RePoE base drop levels in prose and facts: Ravenous Swarm 10/10, Raging Spirits 10/11 with a level-10 wait-for-drop-or-level-11 fallback, Pain Offering 14/15, Bind Spectre 22/23, Skeletal Storm Mage 41/42, Skeletal Cleric 52/53. Fixed the Storm Mage fallen/dead-Skeleton and Sniper gas-cloud ignition wording, reconciled step copy with gear/tree changes, rewrote reason fields in player-facing terms, and narrowed observed-link claims to exact Swarm and Impale Spectre combinations versus assembled observed support sets.",
+        "Demon Magus stays in loadouts from level 22 onward but is explicitly UNVERIFIED (status unknown in structured facts) at every checkpoint with a non-Magus fallback (drop the Magus group and cast Bonestorm yourself), citing sibling src/builds-poe2/minion-army-infernalist.json (may require level 52; Spirit cost and socket rules unknown) and the dated ConquestCapped 2026-12-14 reference.",
+        "Dated provenance read/fetched 2026-12-14: 59 owner-supplied Infernalist exports (league conquerors-of-wraeclast, patch 1.0.0, metadata unknown; 47 minion profiles, 12 Demon Form profiles; observed levels 25, 29, 30, 33, 36, 40, 45, 49, 54 and 70-95). ConquestCapped, PoE 2 Minion Infernalist Build, Dmitro, updated 14 Dec 2026, https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/ (lists Vaal Guard at 32 Spirit, conflicting with pinned PoB2 50 used here; lists Plague Harvester/Gargantuan Wasp 84 matching pinned). Craftman route summary, https://guides.craftman.dev/poe2/1.0/builds/minion-army-infernalist/, read 2026-12-14, summarising a helmbreaker/Maxroll planner saved 2026-12-14 (secondary summary, not independent). Mobalytics, Aaron Action RPG Minion Infernalist Leveling, https://mobalytics.gg/poe-2/builds/aaron-action-rpg-minion-infernalist-levelling, dated 2026-12-09, returned HTTP 403 on 2026-12-14 and was not read.",
+        "poe.ninja Time Machine status (manual public-page fetch on 2026-12-14, no API, scraping or authenticated data): the Conquerors of Wraeclast page is a client-rendered shell exposing labels hour-3, hour-6, hour-12, hour-18, day-1, day-2 and day-3 in props but rendering no character or browser data; the /time-machine path returned 404; no historical ladder or population observation is claimed.",
+        "poe.ninja Time Machine window hour-3: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window hour-6: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window hour-12: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window hour-18: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window day-1: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window day-2: not inspected (no rendered data); no observation claimed.",
+        "poe.ninja Time Machine window day-3: not inspected (no rendered data); no observation claimed.",
+        "Pinned data split remains official 1.0.0 tree geometry, RePoE 1.0.0.2.4 gem/item facts, PoB2 v0.26.0 runtime; no PoE 1 fallback data and every used gem name exists in the pinned RePoE export."
+      ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-14",
+      "notes": [
+        "Resolved Attribute choice nodes with a fixed per-node Strength/Intelligence assignment (no Dexterity requirement on any equipped base or active gem): Strength [1433,3041,4140,11672,11679,15782,15885,18407,19240,22419,23382,31238,34058,35896,39886,40783,47168,59376]; Dexterity []; Intelligence [29148,30979,34840,39037,44495,44733,46358,47555,48552,50104,53697,56935,57710,59093,61042]. Cumulative choices (Strength/Dexterity/Intelligence) are L22 5/0/3, L33 8/0/8, L45 8/0/8, L57 12/0/12, L73 15/0/15, L88 15/0/15, L94 16/0/15 and L100 18/0/15; pinned PoB2 headless runtime totals are L1 7/7/15, L10 7/20/25, L22 32/15/68, L33 62/17/75, L45 77/37/75, L57 87/22/120, L73 118/63/166, L88 120/50/194, L94 133/53/192 and L100 149/54/204. Active-gem and gear/base requirements are met at every step (for example 75 Int against the L45 floor of 74; 192 Int at L94 and 204 Int at L100 against the level-20 floor of 157; 133/149 Str against the 32 Str shield/glove bases); level-1 support gems require 0 attributes in pinned PoB2. Attribute allocation instructions and exact equipment-requirement totals were added to the affected steps; the integrator supplies the per-step tree.attributeOverrides subsets from this mapping.",
+        "Removed duplicate Has 2/3 Charm Slots entries from explicit belt mods (the belt bases already carry Has (1-3) Charm Slot) and recorded the rolled slot count in each belt note. Moved the ConquestCapped source URL sentence out of guide.leveling.text into structured facts/changelog. Marked the Enfolding Dawn resistance range conflict UNVERIFIED in item notes and structured facts: PoB2 v0.25.0 lists +(5-15)% to all Elemental Resistances while dated poe2db/observed 1.0 data reports +(10-20)%."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-14",
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rattling Sceptre",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Splintered Tower Shield",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Pilgrim Vestments",
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": [],
+        "note": "Belt implicit rolled for 1 Charm Slot."
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      }
+    ],
+    "campaign-swarm": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rattling Sceptre",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "Allies in your Presence deal 25% increased Damage"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Splintered Tower Shield",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "15% increased Block chance",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Rusted Greathelm",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Pilgrim Vestments",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+10% to Cold Resistance"
+        ],
+        "note": "Belt implicit rolled for 1 Charm Slot."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life",
+          "+10% to Lightning Resistance"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Weapon 1",
+        "base": "Rattling Sceptre",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "Allies in your Presence deal 25% increased Damage",
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Effigial Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "19% increased Block chance",
+          "+30 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Horned Crown",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "30% increased Armour and Energy Shield",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Stitched Gloves",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Energy Shield",
+          "+25 to maximum Life",
+          "+15% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Wrapped Sandals",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+25 to maximum Life",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Life",
+          "+15% to Cold Resistance"
+        ],
+        "note": "Belt implicit rolled for 2 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Azure Amulet",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+20 to maximum Life",
+          "+10 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+15% to Lightning Resistance",
+          "+20 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+15% to Cold Resistance",
+          "+20 to maximum Life",
+          "+8 to Intelligence"
+        ]
+      }
+    ],
+    "campaign-spectres": [
+      {
+        "slot": "Weapon 1",
+        "base": "Shrine Sceptre",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Allies in your Presence deal 25% increased Damage",
+          "Minions have 33% increased maximum Life"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Heraldric Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "24% increased Block chance",
+          "+40 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Horned Crown",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "45% increased Armour and Energy Shield",
+          "+25 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Stitched Gloves",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+30 to maximum Energy Shield",
+          "+35 to maximum Life",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Wrapped Sandals",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+35 to maximum Life",
+          "+20% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+45 to maximum Life",
+          "+20% to Fire Resistance",
+          "+15 to Strength"
+        ],
+        "note": "Belt implicit rolled for 2 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+30 to Spirit",
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+20% to Lightning Resistance",
+          "+25 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "+20% to Cold Resistance",
+          "+25 to maximum Life",
+          "+10 to Intelligence"
+        ]
+      }
+    ],
+    "campaign-vanguard": [
+      {
+        "slot": "Weapon 1",
+        "base": "Devotional Sceptre",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Allies in your Presence deal 30% increased Damage",
+          "Allies in your Presence have 8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Heraldric Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "24% increased Block chance",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Horned Crown",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "55% increased Armour and Energy Shield",
+          "+45 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Sombre Gloves",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+35 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+20% to Lightning Resistance",
+          "+15 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Wanderlust",
+        "rarity": "UNIQUE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+(10-20) to maximum Energy Shield",
+          "+5 to Dexterity",
+          "Your speed is unaffected by Slows"
+        ],
+        "note": "Movement-speed unique; rare boots with movement speed, life and resistances are the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+55 to maximum Life",
+          "+25% to Cold Resistance",
+          "+20 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+30 to Spirit",
+          "+30 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+25% to Lightning Resistance",
+          "+30 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "+25% to Fire Resistance",
+          "+30 to maximum Life",
+          "+10 to Strength"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "Devotional Sceptre",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Allies in your Presence deal 35% increased Damage",
+          "Allies in your Presence have 10% increased Attack Speed",
+          "Minions have 35% increased maximum Life"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Crucible Tower Shield",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "24% increased Block chance",
+          "+60 to maximum Life",
+          "+30% to Fire Resistance",
+          "+20% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Jade Tiara",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+55 to maximum Energy Shield",
+          "+60 to maximum Life",
+          "+25% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Kalguuran Cuffs",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "70% increased Armour and Energy Shield",
+          "+55 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+15 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Wanderlust",
+        "rarity": "UNIQUE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+(10-20) to maximum Energy Shield",
+          "+5 to Dexterity",
+          "Your speed is unaffected by Slows"
+        ],
+        "note": "Movement-speed unique; rare boots with movement speed, life and resistances are the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+65 to maximum Life",
+          "+25% to Cold Resistance",
+          "+20 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+1 to Level of all Minion Skills",
+          "+35 to Spirit",
+          "+35 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+30% to Lightning Resistance",
+          "+35 to maximum Life",
+          "+10 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "+30% to Cold Resistance",
+          "+35 to maximum Life",
+          "+10 to Intelligence"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Weapon 1",
+        "base": "Hallowed Sceptre",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Allies in your Presence deal 40% increased Damage",
+          "Allies in your Presence have 12% increased Attack Speed",
+          "Minions have 40% increased maximum Life"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Prism Guardian",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "(150-200)% increased Armour and Energy Shield",
+          "+50 to Spirit",
+          "+(20-30) to Dexterity",
+          "+(10-20)% to all Elemental Resistances",
+          "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+        ],
+        "note": "Core Spirit shield and Raise Shield source; a rare armoured shield with block and resistances is the fallback."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Jade Tiara",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+85 to maximum Energy Shield",
+          "+70 to maximum Life",
+          "+30% to Cold Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Kalguuran Cuffs",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "85% increased Armour and Energy Shield",
+          "+60 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "(5-15)% increased Movement Speed",
+          "(40-60)% increased Energy Shield",
+          "+(20-40) to maximum Life",
+          "+(20-40) to maximum Mana",
+          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+        ],
+        "note": "Undead-minion reservation efficiency; a rare Energy Shield boot with movement speed and resistances is the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+75 to maximum Life",
+          "+30% to Cold Resistance",
+          "+20 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+40 to Spirit",
+          "+35 to maximum Life",
+          "+10 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+10% to all Elemental Resistances",
+          "+40 to maximum Life",
+          "+15% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "+35% to Lightning Resistance",
+          "+40 to maximum Life",
+          "+15 to Dexterity"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Weapon 1",
+        "base": "Hallowed Sceptre",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "Allies in your Presence deal 45% increased Damage",
+          "Allies in your Presence have 12% increased Attack Speed",
+          "Minions have 45% increased maximum Life"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Prism Guardian",
+        "rarity": "UNIQUE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "(150-200)% increased Armour and Energy Shield",
+          "+50 to Spirit",
+          "+(20-30) to Dexterity",
+          "+(10-20)% to all Elemental Resistances",
+          "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+        ],
+        "note": "Core Spirit shield and Raise Shield source; a rare armoured shield with block and resistances is the fallback."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Jade Tiara",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+92 to maximum Energy Shield",
+          "+75 to maximum Life",
+          "+30% to Cold Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Enfolding Dawn",
+        "rarity": "UNIQUE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "(50-100)% increased Armour and Energy Shield",
+          "+100 to Spirit",
+          "+(5-15)% to all Elemental Resistances",
+          "Gain no inherent bonus from Intelligence"
+        ],
+        "note": "Core Spirit body; replace with a rare Energy Shield body with +Spirit if Enfolding Dawn is not available. All-Elemental-Resistances range conflict UNVERIFIED: PoB2 v0.25.0 lists +(5-15)%, while dated poe2db/observed 1.0 data reports +(10-20)%."
+      },
+      {
+        "slot": "Gloves",
+        "base": "Kalguuran Cuffs",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "95% increased Armour and Energy Shield",
+          "+65 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "(5-15)% increased Movement Speed",
+          "(40-60)% increased Energy Shield",
+          "+(20-40) to maximum Life",
+          "+(20-40) to maximum Mana",
+          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+        ],
+        "note": "Undead-minion reservation efficiency; a rare Energy Shield boot with movement speed and resistances is the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+80 to maximum Life",
+          "+23% to Chaos Resistance",
+          "+20 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+45 to Spirit",
+          "+40 to maximum Life",
+          "+12 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "+45 to maximum Life",
+          "+20% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "+35% to Cold Resistance",
+          "+35 to maximum Life",
+          "+15 to Intelligence"
+        ]
+      }
+    ],
+    "endgame-core": [
+      {
+        "slot": "Weapon 1",
+        "base": "Hallowed Sceptre",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "Allies in your Presence deal 45% increased Damage",
+          "Allies in your Presence have 15% increased Attack Speed",
+          "Minions have 45% increased maximum Life"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Prism Guardian",
+        "rarity": "UNIQUE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "(150-200)% increased Armour and Energy Shield",
+          "+50 to Spirit",
+          "+(20-30) to Dexterity",
+          "+(10-20)% to all Elemental Resistances",
+          "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+        ],
+        "note": "Core Spirit shield and Raise Shield source; a rare armoured shield with block and resistances is the fallback."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+94 to maximum Energy Shield",
+          "+80 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+25 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Vile Robe",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+94 to maximum Energy Shield",
+          "+140 to maximum Life",
+          "+45 to Spirit",
+          "+30% to Fire Resistance",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Kalguuran Cuffs",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "98% increased Armour and Energy Shield",
+          "+90 to maximum Life",
+          "+30% to Cold Resistance",
+          "+25 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "(5-15)% increased Movement Speed",
+          "(40-60)% increased Energy Shield",
+          "+(20-40) to maximum Life",
+          "+(20-40) to maximum Mana",
+          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+        ],
+        "note": "Undead-minion reservation efficiency; a rare Energy Shield boot with movement speed and resistances is the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+90 to maximum Life",
+          "+23% to Chaos Resistance",
+          "+25 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+45 to Spirit",
+          "+40 to maximum Energy Shield",
+          "+15 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "(7-10)% increased Cast Speed",
+          "+(60-100) to maximum Mana",
+          "Allies in your Presence Gain (15-25)% of Damage as Extra Chaos Damage",
+          "Enemies in your Presence Gain (6-12)% of Damage as Extra Chaos Damage"
+        ],
+        "note": "Observed attack-minion ring; a rare ring with attributes, life and Spirit is the fallback."
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "+40 to maximum Life",
+          "+30% to Cold Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "Hallowed Sceptre",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+3 to Level of all Minion Skills",
+          "Allies in your Presence deal 50% increased Damage",
+          "Allies in your Presence have 16% increased Attack Speed",
+          "Allies in your Presence have 20% increased Cast Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Prism Guardian",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Raise Shield",
+          "(150-200)% increased Armour and Energy Shield",
+          "+50 to Spirit",
+          "+(20-30) to Dexterity",
+          "+(10-20)% to all Elemental Resistances",
+          "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+        ],
+        "note": "Core Spirit shield and Raise Shield source; a rare armoured shield with block and resistances is the fallback."
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+96 to maximum Energy Shield",
+          "+85 to maximum Life",
+          "+35% to Lightning Resistance",
+          "+30 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Vile Robe",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+96 to maximum Energy Shield",
+          "+160 to maximum Life",
+          "+60 to Spirit",
+          "+35% to Fire Resistance",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Kalguuran Cuffs",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "100% increased Armour and Energy Shield",
+          "+100 to maximum Life",
+          "+35% to Cold Resistance",
+          "+30 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bones of Ullr",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "(5-15)% increased Movement Speed",
+          "(40-60)% increased Energy Shield",
+          "+(20-40) to maximum Life",
+          "+(20-40) to maximum Mana",
+          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+        ],
+        "note": "Undead-minion reservation efficiency; a rare Energy Shield boot with movement speed and resistances is the fallback."
+      },
+      {
+        "slot": "Belt",
+        "base": "Utility Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+95 to maximum Life",
+          "+23% to Chaos Resistance",
+          "+30 to Strength"
+        ],
+        "note": "Belt implicit rolled for 3 Charm Slots."
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+2 to Level of all Minion Skills",
+          "+50 to Spirit",
+          "+50 to maximum Energy Shield",
+          "+16 to all Attributes"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "(7-10)% increased Cast Speed",
+          "+(60-100) to maximum Mana",
+          "Allies in your Presence Gain (15-25)% of Damage as Extra Chaos Damage",
+          "Enemies in your Presence Gain (6-12)% of Damage as Extra Chaos Damage"
+        ],
+        "note": "Observed attack-minion ring; a rare ring with attributes, life and Spirit is the fallback."
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+15% to all Elemental Resistances",
+          "+45 to maximum Life",
+          "+35% to Cold Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-swarm": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 10,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Chilled"
+        ]
+      }
+    ],
+    "campaign-trial": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Chilled"
+        ]
+      }
+    ],
+    "campaign-spectres": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 33,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "campaign-vanguard": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "maps-atlas": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 73,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "maps-es": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 88,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "endgame-core": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 94,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you are Stunned"
+        ]
+      }
+    ]
+  }
+}

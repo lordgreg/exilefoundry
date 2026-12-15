@@ -18,7 +18,7 @@ interface Guide {
 /**
  * Authored placeholder categories. These are intentionally not base types: the
  * guide names the slot and defence profile and leaves the exact rare base to
- * the player. Real base names are still validated against the 0.5.5 table.
+ * the player. Real base names are still validated against the pinned RePoE table.
  */
 const PLACEHOLDER_BASES = new Set([
   'Amulet',
@@ -76,7 +76,7 @@ function baseName(raw: string): string {
   return raw.replace(/^(Rare|Magic)\s+/i, '');
 }
 
-describe('PoE 2 guide gear against the pinned 0.5.5 item table', () => {
+describe('PoE 2 guide gear against the pinned RePoE 1.0.0.2.4 item table', () => {
   it('resolves every unique item name', () => {
     for (const guide of guides()) {
       for (const [step, items] of Object.entries(guide.gear ?? {})) {

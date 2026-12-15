@@ -29,15 +29,55 @@ import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
 const LOCAL_BUILD_ID = 'entangle-oracle';
 const reviewedClasses = new Set(getPoe2Registry().classes);
+type AuthoredBuildClasses =
+  | readonly string[]
+  | Readonly<Record<'campaign' | 'maps' | 'endgame', readonly string[]>>;
+
 // Authored builds whose gear focus is narrower than their family's.
-const AUTHORED_BUILD_CLASSES: Readonly<Record<string, readonly string[]>> = {
+const AUTHORED_BUILD_CLASSES: Readonly<Record<string, AuthoredBuildClasses>> = {
   'entangle-oracle': ['Staves'],
   'charged-slash-master-of-arms': ['One Hand Swords', 'Two Hand Swords'],
   'orb-of-storms-stormweaver': ['Staves'],
+  'spark-stormweaver': ['Staves'],
+  'ice-shot-deadeye-poe2': ['Bows', 'Quivers'],
+  'ravenous-swarm-infernalist': ['Sceptres', 'Crest Shields', 'Tower Shields'],
+  'assassin-shroud': {
+    campaign: ['Daggers', 'Traps'],
+    maps: ['Daggers'],
+    endgame: ['Daggers'],
+  },
+  'herald-of-chayula-acolyte-of-chayula': [
+    'Quarterstaves',
+    'One Hand Maces',
+    'Two Hand Maces',
+    'Spears',
+    'Bucklers',
+  ],
 };
 
-function authoredClasses(buildId: string): readonly string[] {
-  return (AUTHORED_BUILD_CLASSES[buildId] ?? []).filter((name) => reviewedClasses.has(name));
+interface AuthoredBuildOverride {
+  familyId?: string;
+  armourTags?: readonly string[];
+  shieldTags?: readonly string[];
+}
+
+const AUTHORED_BUILD_OVERRIDES: Readonly<Record<string, AuthoredBuildOverride>> = {
+  'assassin-shroud': {
+    familyId: 'shadow',
+    armourTags: ['int_armour', 'dex_armour', 'dex_int_armour'],
+  },
+  'herald-of-chayula-acolyte-of-chayula': {
+    armourTags: ['str_int_armour', 'dex_int_armour', 'str_dex_armour'],
+  },
+};
+
+function authoredClasses(buildId: string, phase: 'campaign' | 'maps' | 'endgame'): readonly string[] {
+  const configured = AUTHORED_BUILD_CLASSES[buildId];
+  if (!configured) return [];
+  const names = Array.isArray(configured)
+    ? configured
+    : (configured as Readonly<Record<'campaign' | 'maps' | 'endgame', readonly string[]>>)[phase];
+  return names.filter((name) => reviewedClasses.has(name));
 }
 
 function familyClasses(familyId: string): readonly string[] {
@@ -49,15 +89,21 @@ function familyClasses(familyId: string): readonly string[] {
 }
 
 function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFocus {
-  const authored = authoredClasses(build.id);
-  const classes = authored.length > 0 ? authored : familyClasses(build.familyId);
+  const override = AUTHORED_BUILD_OVERRIDES[build.id] ?? {};
+  const classesFor = (phase: 'campaign' | 'maps' | 'endgame') => {
+    const authored = authoredClasses(build.id, phase);
+    const fallback = familyClasses(override.familyId ?? build.familyId);
+    return authored.length > 0 ? authored : fallback;
+  };
   return {
     id: build.id,
-    familyId: build.familyId,
+    familyId: override.familyId ?? build.familyId,
+    ...(override.armourTags ? { armourTags: override.armourTags } : {}),
+    ...(override.shieldTags ? { shieldTags: override.shieldTags } : {}),
     classesByPhase: {
-      campaign: classes,
-      maps: classes,
-      endgame: classes,
+      campaign: classesFor('campaign'),
+      maps: classesFor('maps'),
+      endgame: classesFor('endgame'),
     },
   };
 }

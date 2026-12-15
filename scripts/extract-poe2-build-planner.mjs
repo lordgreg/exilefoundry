@@ -144,7 +144,7 @@ export function collectGemUsages(guides) {
 }
 
 /**
- * Prefer the committed RePoE 0.5.5.10 gem facts over PoB's Gems.lua. The facts
+ * Prefer the committed RePoE gem facts over PoB's Gems.lua. The facts
  * carry the game's own BaseItemTypes path, which is the id space the Build
  * Planner loads; PoB's table lags a patch and some of its `gameId` values are
  * stale. The facts also cover gems PoB has not added yet, so any name they
