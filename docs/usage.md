@@ -1,6 +1,10 @@
 # Usage
 
-ExileFoundry is a multi-page static application. The landing page asks which game you are playing; the catalogue for Path of Exile 1 or Path of Exile 2 opens at `builds.html?game=poe1` or `builds.html?game=poe2`, and the filter builder, loot simulator, behaviour audit, and changelog are one navigation click away in the shared site header.
+ExileFoundry is a multi-page static application. The landing page asks which game you are playing; the catalogue for Path of Exile 1 or Path of Exile 2 opens at `builds.html?game=poe1` or `builds.html?game=poe2`, and the build tier list, filter builder, loot simulator, behaviour audit, and changelog are one navigation click away in the shared site header.
+
+## Build tier list
+
+`tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank published builds on three boards: **League start** (no required unique and no trade-only shortcut), **Endgame bossing** (boss damage leads), and **SSF** (self-found and crafted gear only). Each category weights the editorial 1–10 ratings and uses shared eligibility tags, weights, and `S+` to `C` thresholds for both games. Every entry links to its build guide.
 
 ## Build catalogue and guides
 

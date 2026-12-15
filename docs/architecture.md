@@ -52,6 +52,7 @@ ExileFoundry uses a multi-page Vite build rather than a client-side router:
 
 - `index.html` — game chooser for Path of Exile 1 and Path of Exile 2 (legacy `index.html#<state>` filter links forward to `filter.html`).
 - `builds.html` — verified build catalogue, selected by `?game=poe1` or `?game=poe2`.
+- `tier-list.html` — shared build tier list for league start, endgame bossing, and SSF, selected by `?game=poe1` or `?game=poe2`.
 - `build.html` — individual build guide page.
 - `filter.html` — the shared build-specific loot filter builder; the query/hash selects the game and only its data and engine adapter differ.
 - `filter-simulator.html` — randomized loot simulator.
