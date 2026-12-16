@@ -11,7 +11,7 @@
  *
  * Usage:
  *   node scripts/announce-release.mjs --version 0.96.0 --tag v0.96.0 \
- *     --builds src/generated/poe1/builds/arc-elementalist.json
+ *     --builds src/generated/poe1/builds/penance-brand-elementalist.json
  *
  * Add `--dry-run` to print the payload instead of posting it.
  */

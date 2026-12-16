@@ -28,17 +28,17 @@ describe('wizard hash', () => {
   it('round-trips a verified build selection', () => {
     const state = coerceWizardState({
       mode: 'build',
-      buildId: 'summon-skeletons-necromancer',
+      buildId: 'summon-raging-spirit-necromancer',
     });
     expect(state.mode).toBe('build');
-    expect(state.buildId).toBe('summon-skeletons-necromancer');
+    expect(state.buildId).toBe('summon-raging-spirit-necromancer');
     expect(state.ascendancyId).toBe('necromancer');
     expect(state.familyId).toBe('minion');
-    expect(ruleKey(state)).toBe('build:summon-skeletons-necromancer');
+    expect(ruleKey(state)).toBe('build:summon-raging-spirit-necromancer');
 
     const hash = wizardHash(state);
     expect(hash).toContain('mode=build');
-    expect(hash).toContain('build=summon-skeletons-necromancer');
+    expect(hash).toContain('build=summon-raging-spirit-necromancer');
     expect(parseWizardHash(`#${hash}`)).toEqual(state);
   });
 
@@ -140,10 +140,10 @@ describe('retired meta presets', () => {
   it.each([
     '#mode=family&family=bow',
     '#mode=ascendancy&ascendancy=deadeye',
-    '#mode=build&build=arc-elementalist',
+    '#mode=build&build=penance-brand-elementalist',
     '#mode=scratch&scratchStart=show',
     '#mode=start',
-    '#build=arc-elementalist',
+    '#build=penance-brand-elementalist',
   ])('leaves supported filters alone: %s', (hash) => {
     expect(isRetiredPresetHash(hash)).toBe(false);
     expect(parseWizardHash(hash).mode).not.toBe('meta');
@@ -205,14 +205,14 @@ describe('coerceWizardState', () => {
   it('normalizes an imported full build', () => {
     const state = coerceWizardState({
       mode: 'build',
-      buildId: 'arc-elementalist',
+      buildId: 'penance-brand-elementalist',
       phase: 'endgame',
       strictness: 'strict',
       theme: 'contrast',
     });
     expect(state).toMatchObject({
       mode: 'build',
-      buildId: 'arc-elementalist',
+      buildId: 'penance-brand-elementalist',
       phase: 'endgame',
       strictness: 'strict',
       theme: 'contrast',

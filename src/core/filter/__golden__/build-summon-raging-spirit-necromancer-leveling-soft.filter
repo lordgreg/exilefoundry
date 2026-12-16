@@ -1,12 +1,13 @@
 # ========================================================================
 # ExileFoundry dev - filter format 2
 # Build-specific loot filter
-# Build: Summon Skeletons Necromancer - Witch / Necromancer
-# Phase: Endgame - Strict
-# Selection: mode=build&build=summon-skeletons-necromancer&phase=endgame&strictness=strict&theme=rarity
+# Build: Summon Raging Spirit Necromancer - Witch / Necromancer
+# Phase: Leveling - Soft
+# Leveling stages: area 1-9 all, 10-19 4-socket whites, 20-67 4-links/RGB, 68+ crafting bases
+# Selection: mode=build&build=summon-raging-spirit-necromancer&phase=leveling&strictness=soft&theme=rarity
 # League: Covens
 # Presets: 85df2dd1d09b
-# Rules: 116 - Base types: 7
+# Rules: 161 - Base types: 10
 # Base data: RePoE 87ec5f1ba6913984946484135140d128b1e5f030 (4f01123d)
 # Generated at https://exilefoundry.app/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -71,6 +72,14 @@ Show
     PlayAlertSound 3 200
     MinimapIcon 2 Pink Star
 
+# Abyss jewels - all families
+Show
+    BaseType == "Hypnotic Eye Jewel" "Murderous Eye Jewel" "Searching Eye Jewel"
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 120 230 140 255
+    SetBackgroundColor 20 26 58 255
+
 # Jewels - high item level rare
 Show
     Class == "Jewels"
@@ -99,6 +108,21 @@ Show
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
     SetBackgroundColor 20 26 58 255
+
+# Gold Ring (normal) - excluded base
+Hide
+    BaseType == "Gold Ring"
+    Rarity Normal
+
+# Gold Ring (magic) - excluded base
+Hide
+    BaseType == "Gold Ring"
+    Rarity Magic
+
+# Gold Ring (rare) - excluded base
+Hide
+    BaseType == "Gold Ring"
+    Rarity Rare
 
 # Cloth Belt (normal) - excluded base
 Hide
@@ -191,7 +215,7 @@ Show
 Show
     BaseType == "Hubris Circlet"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -215,7 +239,7 @@ Show
 Show
     BaseType == "Vaal Regalia"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -239,7 +263,7 @@ Show
 Show
     BaseType == "Sorcerer Gloves"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -263,7 +287,7 @@ Show
 Show
     BaseType == "Sorcerer Boots"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -287,7 +311,7 @@ Show
 Show
     Class == "Belts"
     Rarity Rare
-    ItemLevel >= 68
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -311,7 +335,7 @@ Show
 Show
     Class == "Amulets"
     Rarity Rare
-    ItemLevel >= 68
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -335,7 +359,7 @@ Show
 Show
     Class == "Rings"
     Rarity Rare
-    ItemLevel >= 68
+    ItemLevel >= 1
     SetFontSize 40
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -345,7 +369,7 @@ Show
 
 # weapon - high ilvl rare
 Show
-    BaseType == "Convoking Wand"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -357,9 +381,9 @@ Show
 
 # weapon - rare
 Show
-    BaseType == "Convoking Wand"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 45
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -369,7 +393,7 @@ Show
 
 # offhand - high ilvl rare
 Show
-    BaseType == "Chiming Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -381,9 +405,9 @@ Show
 
 # offhand - rare
 Show
-    BaseType == "Chiming Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Rare
-    ItemLevel >= 83
+    ItemLevel >= 1
     SetFontSize 45
     SetTextColor 255 255 119 255
     SetBorderColor 255 255 119 255
@@ -393,7 +417,7 @@ Show
 
 # flask - unique
 Show
-    Class == "Life Flasks" "Utility Flasks"
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
     Rarity Unique
     SetFontSize 40
     SetTextColor 255 166 0 255
@@ -402,90 +426,108 @@ Show
     PlayAlertSound 4 200
     MinimapIcon 2 Orange Triangle
 
-# helmet - magic
+# helmet - magic (area 1-19)
 Show
     BaseType == "Hubris Circlet"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# body - magic
+# body - magic (area 1-19)
 Show
     BaseType == "Vaal Regalia"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# gloves - magic
+# gloves - magic (area 1-19)
 Show
     BaseType == "Sorcerer Gloves"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# boots - magic
+# boots - magic (area 1-19)
 Show
     BaseType == "Sorcerer Boots"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# belt - magic
+# belt - magic (area 1-19)
 Show
     Class == "Belts"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# amulet - magic
+# amulet - magic (area 1-19)
 Show
     Class == "Amulets"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# ring - magic
+# ring - magic (area 1-19)
 Show
     Class == "Rings"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# jewel - magic
+# jewel - magic (area 1-19)
 Show
     BaseType == "Ghastly Eye Jewel"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 20 26 58 255
 
-# flask - high quality
+# flask - high quality (area 1-19)
 Show
-    Class == "Life Flasks" "Utility Flasks"
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
     Rarity Magic
+    AreaLevel >= 1
+    AreaLevel <= 19
     Quality >= 20
     SetFontSize 45
     SetTextColor 120 180 255 255
@@ -494,36 +536,410 @@ Show
     PlayAlertSound 3 200
     MinimapIcon 2 Cyan Triangle
 
-# flask - magic
+# flask - magic (area 1-19)
 Show
-    Class == "Life Flasks" "Utility Flasks"
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 40
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 6 42 26 255
     MinimapIcon 1 Blue Triangle
 
-# weapon - magic
+# weapon - magic (area 1-19)
 Show
-    BaseType == "Convoking Wand"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
 
-# offhand - magic
+# offhand - magic (area 1-19)
 Show
-    BaseType == "Chiming Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Magic
-    ItemLevel >= 80
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 19
     SetFontSize 34
     SetTextColor 120 180 255 255
     SetBorderColor 120 180 255 255
     SetBackgroundColor 0 0 0 255
+
+# belt - magic (area 20+)
+Show
+    Class == "Belts"
+    Rarity Magic
+    ItemLevel >= 0
+    AreaLevel >= 20
+    SetFontSize 34
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 0 0 0 255
+
+# amulet - magic (area 20+)
+Show
+    Class == "Amulets"
+    Rarity Magic
+    ItemLevel >= 0
+    AreaLevel >= 20
+    SetFontSize 34
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 0 0 0 255
+
+# ring - magic (area 20+)
+Show
+    Class == "Rings"
+    Rarity Magic
+    ItemLevel >= 0
+    AreaLevel >= 20
+    SetFontSize 34
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 0 0 0 255
+
+# jewel - magic (area 20+)
+Show
+    BaseType == "Ghastly Eye Jewel"
+    Rarity Magic
+    ItemLevel >= 0
+    AreaLevel >= 20
+    SetFontSize 34
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 20 26 58 255
+
+# flask - high quality (area 20+)
+Show
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
+    Rarity Magic
+    AreaLevel >= 20
+    Quality >= 20
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 10 106 42 255
+    PlayAlertSound 3 200
+    MinimapIcon 2 Cyan Triangle
+
+# flask - magic (area 20+)
+Show
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
+    Rarity Magic
+    ItemLevel >= 0
+    AreaLevel >= 20
+    SetFontSize 40
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 6 42 26 255
+    MinimapIcon 1 Blue Triangle
+
+# helmet - normal 4+ links
+Show
+    BaseType == "Hubris Circlet"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# helmet - magic 4+ links
+Show
+    BaseType == "Hubris Circlet"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# helmet - rare 4+ links
+Show
+    BaseType == "Hubris Circlet"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# body - normal 4+ links
+Show
+    BaseType == "Vaal Regalia"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# body - magic 4+ links
+Show
+    BaseType == "Vaal Regalia"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# body - rare 4+ links
+Show
+    BaseType == "Vaal Regalia"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# gloves - normal 4+ links
+Show
+    BaseType == "Sorcerer Gloves"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# gloves - magic 4+ links
+Show
+    BaseType == "Sorcerer Gloves"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# gloves - rare 4+ links
+Show
+    BaseType == "Sorcerer Gloves"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# boots - normal 4+ links
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# boots - magic 4+ links
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# boots - rare 4+ links
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# weapon - normal 4+ links
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# weapon - magic 4+ links
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# weapon - rare 4+ links
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# offhand - normal 4+ links
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Normal
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# offhand - magic 4+ links
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Magic
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# offhand - rare 4+ links
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Rare
+    LinkedSockets >= 4
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# helmet - magic RGB links
+Show
+    BaseType == "Hubris Circlet"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# body - magic RGB links
+Show
+    BaseType == "Vaal Regalia"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# gloves - magic RGB links
+Show
+    BaseType == "Sorcerer Gloves"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# boots - magic RGB links
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# weapon - magic RGB links
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# offhand - magic RGB links
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Magic
+    SocketGroup "RGB"
+    SetFontSize 45
+    SetTextColor 120 180 255 255
+    SetBorderColor 120 180 255 255
+    SetBackgroundColor 138 106 0 255
+    PlayAlertSound 2 220
+    MinimapIcon 2 Green Star
+
+# flask - normal (area 1-29)
+Show
+    Class == "Life Flasks" "Utility Flasks" "Mana Flasks"
+    Rarity Normal
+    AreaLevel >= 1
+    AreaLevel <= 29
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 6 42 26 255
 
 # Six sockets - normal
 Show
@@ -558,152 +974,317 @@ Show
     PlayAlertSound 2 220
     MinimapIcon 2 Green Star
 
-# helmet - normal
+# helmet - normal 4+ sockets (area 10+)
 Show
     BaseType == "Hubris Circlet"
     Rarity Normal
-    ItemLevel >= 86
+    AreaLevel >= 10
+    Sockets >= 4
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# body - normal
+# body - normal 4+ sockets (area 10+)
 Show
     BaseType == "Vaal Regalia"
     Rarity Normal
-    ItemLevel >= 86
+    AreaLevel >= 10
+    Sockets >= 4
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# gloves - normal
+# gloves - normal 4+ sockets (area 10+)
 Show
     BaseType == "Sorcerer Gloves"
     Rarity Normal
-    ItemLevel >= 86
+    AreaLevel >= 10
+    Sockets >= 4
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# boots - normal
+# boots - normal 4+ sockets (area 10+)
 Show
     BaseType == "Sorcerer Boots"
     Rarity Normal
-    ItemLevel >= 86
+    AreaLevel >= 10
+    Sockets >= 4
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# belt - normal
+# weapon - normal 4+ sockets (area 10+)
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Normal
+    AreaLevel >= 10
+    Sockets >= 4
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# offhand - normal 4+ sockets (area 10+)
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Normal
+    AreaLevel >= 10
+    Sockets >= 4
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# helmet - normal (area 1-9)
+Show
+    BaseType == "Hubris Circlet"
+    Rarity Normal
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# body - normal (area 1-9)
+Show
+    BaseType == "Vaal Regalia"
+    Rarity Normal
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# gloves - normal (area 1-9)
+Show
+    BaseType == "Sorcerer Gloves"
+    Rarity Normal
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# boots - normal (area 1-9)
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Normal
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# belt - normal (area 1-9)
 Show
     Class == "Belts"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# amulet - normal
+# amulet - normal (area 1-9)
 Show
     Class == "Amulets"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# ring - normal
+# ring - normal (area 1-9)
 Show
     Class == "Rings"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# jewel - normal
+# jewel - normal (area 1-9)
 Show
     BaseType == "Ghastly Eye Jewel"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 20 26 58 255
 
-# weapon - normal
+# weapon - normal (area 1-9)
 Show
-    BaseType == "Convoking Wand"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# offhand - normal
+# offhand - normal (area 1-9)
 Show
-    BaseType == "Chiming Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Normal
-    ItemLevel >= 86
+    ItemLevel >= 0
+    AreaLevel >= 1
+    AreaLevel <= 9
     SetFontSize 34
     SetTextColor 255 255 255 255
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 255
 
-# Gems - Empower, Enlighten, Enhance
+# helmet - normal (area 68+)
 Show
-    Class == "Skill Gems" "Support Gems"
-    BaseType == "Empower Support" "Enlighten Support" "Enhance Support"
-    SetFontSize 45
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 10 106 106 255
-    PlayAlertSound 8 220
-    MinimapIcon 2 Cyan Star
+    BaseType == "Hubris Circlet"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
 
-# Gems - awakened
+# body - normal (area 68+)
 Show
-    Class == "Skill Gems" "Support Gems"
-    BaseType == "Awakened Added Chaos Damage Support" "Awakened Added Cold Damage Support" "Awakened Added Fire Damage Support" "Awakened Added Lightning Damage Support" "Awakened Ancestral Call Support" "Awakened Arrow Nova Support" "Awakened Blasphemy Support" "Awakened Brutality Support" "Awakened Burning Damage Support" "Awakened Cast On Critical Strike Support" "Awakened Cast While Channelling Support" "Awakened Chain Support" "Awakened Cold Penetration Support" "Awakened Controlled Destruction Support" "Awakened Deadly Ailments Support" "Awakened Elemental Damage with Attacks Support" "Awakened Elemental Focus Support" "Awakened Empower Support" "Awakened Enhance Support" "Awakened Enlighten Support" "Awakened Fire Penetration Support" "Awakened Fork Support" "Awakened Generosity Support" "Awakened Greater Multiple Projectiles Support" "Awakened Hextouch Support" "Awakened Increased Area of Effect Support" "Awakened Lightning Penetration Support" "Awakened Melee Physical Damage Support" "Awakened Melee Splash Support" "Awakened Minion Damage Support" "Awakened Multistrike Support" "Awakened Spell Cascade Support" "Awakened Spell Echo Support" "Awakened Swift Affliction Support" "Awakened Unbound Ailments Support" "Awakened Unleash Support" "Awakened Vicious Projectiles Support" "Awakened Void Manipulation Support"
-    SetFontSize 45
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 10 106 106 255
-    PlayAlertSound 8 220
-    MinimapIcon 2 Cyan Star
+    BaseType == "Vaal Regalia"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
 
-# Gems - high quality
+# gloves - normal (area 68+)
 Show
-    Class == "Skill Gems" "Support Gems"
-    Quality >= 20
-    SetFontSize 45
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 10 106 106 255
-    PlayAlertSound 8 200
-    MinimapIcon 1 Cyan Hexagon
+    BaseType == "Sorcerer Gloves"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
 
-# Gems - quality 5+
+# boots - normal (area 68+)
+Show
+    BaseType == "Sorcerer Boots"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# belt - normal (area 68+)
+Show
+    Class == "Belts"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# amulet - normal (area 68+)
+Show
+    Class == "Amulets"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# ring - normal (area 68+)
+Show
+    Class == "Rings"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# jewel - normal (area 68+)
+Show
+    BaseType == "Ghastly Eye Jewel"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 20 26 58 255
+
+# weapon - normal (area 68+)
+Show
+    BaseType == "Convoking Wand" "Driftwood Wand"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# offhand - normal (area 68+)
+Show
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
+    Rarity Normal
+    ItemLevel >= 84
+    AreaLevel >= 68
+    SetFontSize 34
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+
+# Gems
 Show
     Class == "Skill Gems" "Support Gems"
-    Quality >= 5
     SetFontSize 40
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 6 42 42 255
-    PlayAlertSound 8 180
 
-# Gems - below quality or level cutoff
-Hide
-    Class == "Skill Gems" "Support Gems"
+# Scrolls - all stacks
+Show
+    BaseType == "Scroll of Wisdom" "Portal Scroll"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 0 0 0 255
 
 # Gold - all stacks in areas 1-10
 Show
@@ -842,9 +1423,14 @@ Show
     PlayAlertSound 5 220
     MinimapIcon 1 Yellow Diamond
 
-# Currency - below tier cutoff
-Hide
+# Currency - tier 3
+Show
     BaseType == "Abrasive Catalyst" "Accelerating Catalyst" "Fertile Catalyst" "Imbued Catalyst" "Intrinsic Catalyst" "Noxious Catalyst" "Originator's Exalted Orb" "Portal Scroll" "Primal Crystallised Lifeforce" "Scroll of Wisdom" "Scrying Orb" "Tempering Catalyst" "Turbulent Catalyst" "Unstable Catalyst" "Wild Crystallised Lifeforce"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 0 0 0 255
+    MinimapIcon 0 Yellow Diamond
 
 # Divination cards - tier 1
 Show
@@ -865,9 +1451,14 @@ Show
     SetBackgroundColor 10 26 51 255
     MinimapIcon 0 Blue Hexagon
 
-# Divination cards - below tier cutoff
-Hide
+# Divination cards - tier 3
+Show
     BaseType == "A Chilling Wind" "A Dusty Memory" "Acclimatisation" "Alluring Bounty" "Arrogance of the Vaal" "Assassin's Favour" "Astral Protection" "Atziri's Arsenal" "Audacity" "Baited Expectations" "Bijoux" "Blind Venture" "Bound by Flame" "Brush, Paint and Palette" "Chaotic Disposition" "Checkmate" "Cursed Words" "Desperate Crusade" "Destined to Crumble" "Dialla's Subjugation" "Doedre's Madness" "Dying Anguish" "Earth Drinker" "Echoes of Love" "Eldritch Perfection" "Emperor of Purity" "Emperor's Luck" "Gemcutter's Mercy" "Gemcutter's Promise" "Gift of the Gemling Queen" "Harmony of Souls" "Heterochromia" "Hope" "Humility" "Hunter's Reward" "Jack in the Box" "Justified Ambition" "Left to Fate" "Light and Truth" "Lingering Remnants" "Lucky Deck" "Lysah's Respite" "Merciless Armament" "No Traces" "Poisoned Faith" "Prejudice" "Pride of the First Ones" "Prometheus' Armoury" "Prosperity" "Rain of Chaos" "Reckless Ambition" "Runic Luck" "Shard of Fate" "Society's Remorse" "The Academic" "The Army of Blood" "The Astromancer" "The Avenger" "The Battle Born" "The Bear Woman" "The Blessing of Moosh" "The Bones" "The Breach" "The Brittle Emperor" "The Cache" "The Cacophony" "The Calling" "The Catch" "The Celestial Stone" "The Dark Mage" "The Darkest Dream" "The Deceiver" "The Deep Ones" "The Doppelganger" "The Dragon" "The Dreamer" "The Endurance" "The Escape" "The Explorer" "The Feast" "The Finishing Touch" "The Fishmonger" "The Fox" "The Gambler" "The Gentleman" "The Golden Era" "The Hoarder" "The Hunger" "The Innocent" "The Insatiable" "The Inventor" "The King's Blade" "The King's Heart" "The Last Laugh" "The Life Thief" "The Long Watch" "The Lover" "The Mercenary" "The Metalsmith's Gift" "The Mind's Eyes" "The Offering" "The Offspring" "The One With All" "The Polymath" "The Price of Prescience" "The Price of Protection" "The Primordial" "The Risk" "The Rite of Elements" "The Rusted Bard" "The Scholar" "The Scout" "The Seeker" "The Shepherd's Sandals" "The Shortcut" "The Skeleton" "The Spark and the Flame" "The Stormcaller" "The Summoner" "The Sun" "The Tinkerer's Table" "The Traitor" "The Transformation" "The Tumbleweed" "The Undaunted" "The Unexpected Prize" "The Union" "The Valkyrie" "The Warden" "The Watcher" "The Wilted Rose" "The Wind" "The Wolverine" "The Wrath" "The Wretched" "Three Faces in the Dark" "Three Voices" "Time-Lost Relic" "Tranquillity" "Treasure Hunter" "Triskaidekaphobia" "Turn the Other Cheek" "Underground Forest" "Vanity" "Vinia's Token" "When Currents Blaze" "Who Asked"
+    SetFontSize 40
+    SetTextColor 176 196 222 255
+    SetBorderColor 176 196 222 255
+    SetBackgroundColor 10 26 51 255
+    MinimapIcon 0 Blue Hexagon
 
 # Divination cards
 Show
@@ -900,64 +1491,52 @@ Show
     PlayEffect Red
     MinimapIcon 2 Red Star
 
-# Maps - tier 16+ rare
+# Maps - tier 1-5
 Show
     Class == "Maps"
-    Rarity Rare
-    MapTier >= 16
+    MapTier >= 1
+    MapTier <= 5
     SetFontSize 45
     SetTextColor 255 255 255 255
-    SetBorderColor 255 92 92 255
-    SetBackgroundColor 138 10 10 255
-    PlayEffect Red
-    MinimapIcon 2 Red Star
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 White Moon
 
-# Maps - tier 16+
+# Maps - tier 6-10
 Show
     Class == "Maps"
-    MapTier >= 16
+    MapTier >= 6
+    MapTier <= 10
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 225 77 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Yellow Moon
+
+# Maps - tier 11-14
+Show
+    Class == "Maps"
+    MapTier >= 11
+    MapTier <= 14
     SetFontSize 45
     SetTextColor 255 255 255 255
     SetBorderColor 255 92 92 255
-    SetBackgroundColor 138 10 10 255
-    MinimapIcon 2 Red Star
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Red Moon
 
 # Maps - tier 15+
 Show
     Class == "Maps"
     MapTier >= 15
-    SetFontSize 40
+    SetFontSize 45
     SetTextColor 255 255 255 255
     SetBorderColor 255 92 92 255
     SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
     MinimapIcon 1 Red Moon
-
-# Maps - tier 14
-Show
-    Class == "Maps"
-    MapTier >= 14
-    MapTier <= 14
-    SetFontSize 40
-    SetTextColor 255 255 255 255
-    SetBorderColor 255 92 92 255
-    SetBackgroundColor 0 0 0 255
-    MinimapIcon 1 Red Moon
-
-# Maps - tier 11-13
-Show
-    Class == "Maps"
-    MapTier >= 11
-    MapTier <= 13
-    SetFontSize 40
-    SetTextColor 255 255 255 255
-    SetBorderColor 255 92 92 255
-    SetBackgroundColor 0 0 0 255
-    MinimapIcon 1 Red Moon
-
-# Maps - below tier cutoff
-Hide
-    Class == "Maps"
-    AreaLevel >= 78
 
 # Map fragments - tier 1
 Show
@@ -977,9 +1556,14 @@ Show
     SetBackgroundColor 42 30 8 255
     MinimapIcon 1 Yellow Moon
 
-# Map fragments - below tier cutoff
-Hide
+# Map fragments - tier 3
+Show
     BaseType == "Cursed Poppet" "Hivebrain Gland" "Offering to the Goddess" "Simulacrum" "Zorath's Eye of Authority" "Zorath's Eye of Malevolence" "Zorath's Eye of the Endless"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 42 30 8 255
+    MinimapIcon 1 Yellow Moon
 
 # Map fragments
 Show
@@ -1051,7 +1635,7 @@ Hide
 
 # Magic gear - flask classes this build does not use
 Hide
-    Class == "Mana Flasks" "Hybrid Flasks"
+    Class == "Hybrid Flasks"
     Rarity Magic
 
 # Normal gear - not kept by the preset
@@ -1059,15 +1643,9 @@ Hide
     Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Claws" "Daggers" "Gloves" "Helmets" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Quivers" "Rings" "Rune Daggers" "Sceptres" "Shields" "Staves" "Thrusting One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Wands" "Warstaves" "Life Flasks" "Mana Flasks" "Hybrid Flasks" "Utility Flasks" "Jewels" "Abyss Jewels"
     Rarity Normal
 
-# Rare gear - below item level 83
-Hide
-    Class == "Helmets" "Body Armours" "Gloves" "Boots" "Belts" "Amulets" "Rings" "Abyss Jewels" "Life Flasks" "Utility Flasks" "Wands" "Shields"
-    Rarity Rare
-    ItemLevel <= 82
-
 # Rare gear - slots this build does not use
 Hide
-    Class == "Bows" "Claws" "Daggers" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Quivers" "Rune Daggers" "Sceptres" "Staves" "Thrusting One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Warstaves" "Mana Flasks" "Hybrid Flasks" "Jewels"
+    Class == "Bows" "Claws" "Daggers" "One Hand Axes" "One Hand Maces" "One Hand Swords" "Quivers" "Rune Daggers" "Sceptres" "Staves" "Thrusting One Hand Swords" "Two Hand Axes" "Two Hand Maces" "Two Hand Swords" "Warstaves" "Hybrid Flasks" "Jewels"
     Rarity Rare
 
 # Gear - bases this build does not use

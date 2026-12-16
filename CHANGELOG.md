@@ -2,6 +2,10 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## Unreleased
+
+- **The PoE 1 catalogue now contains 14 guides.** Eleven low-adoption guides are removed.
+
 ## 1.3.0 — 2026-12-15
 
 Build tier list and evidence-reworked PoE 2 guides

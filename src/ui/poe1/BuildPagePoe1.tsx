@@ -51,7 +51,7 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
 
 /**
  * Lazy glob: the map keys are known up front, but a guide body is fetched only
- * for the build being opened instead of bundling all 25 compiled guides.
+ * for the build being opened instead of bundling every compiled guide.
  */
 const builds = import.meta.glob<{ default: Build }>(
   '../../generated/poe1/builds/*.json',

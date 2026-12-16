@@ -542,45 +542,6 @@ describe('published build data', () => {
     }
   });
 
-  it('tells Boneshatter players to stay on Sunder until Brutality is in the link', () => {
-    const build = compiled.find((entry) => entry.id === 'boneshatter-juggernaut');
-    expect(build, 'boneshatter-juggernaut').toBeDefined();
-    const steps = stepsOf(build!);
-    // Boneshatter unlocks at 28, but the swap waits for Brutality at 38: the
-    // 28-38 step is the Sunder stretch, and the next step (read at 68) opens
-    // with the Boneshatter swap at 39.
-    const sunders = steps.filter((step) => step.main === 'Sunder');
-    expect(sunders.map((step) => step.level), 'Sunder owns the 28 and 38 steps').toEqual([
-      28, 38,
-    ]);
-    const next = steps[steps.indexOf(sunders.at(-1)!) + 1];
-    expect(next?.main, 'the step after the Sunder stretch').toBe('Boneshatter');
-    expect(next?.id).toBe('leveling-38-68');
-  });
-
-  it('tells Boneshatter players the 4-link support progression', () => {
-    const build = compiled.find((entry) => entry.id === 'boneshatter-juggernaut');
-    expect(build, 'boneshatter-juggernaut').toBeDefined();
-    const steps = stepsOf(build!);
-    const bodyOf = (id: string) =>
-      (steps.find((step) => step.id === id)?.gems ?? [])
-        .find((group) => group.slot === 'Body Armour')!
-        .gems.map((gem) => (typeof gem === 'string' ? gem : gem.name));
-
-    // The rough patch: stay on the Sunder four-link, no Brutality yet.
-    // Mana Leech replaces Faster Attacks so the step does not need a flask.
-    expect(bodyOf('leveling-28-38')).toEqual([
-      'Sunder',
-      'Melee Physical Damage',
-      'Added Fire Damage',
-      'Mana Leech',
-    ]);
-    // The payoff: Boneshatter with Brutality, then Pulverise as the fifth link.
-    expect(bodyOf('leveling-38-68')).toEqual(
-      expect.arrayContaining(['Boneshatter', 'Brutality', 'Pulverise']),
-    );
-  });
-
   it('names a colour for every gem the guide shows', () => {
     for (const build of compiled) {
       const info = build.gemInfo ?? {};
@@ -1374,39 +1335,28 @@ describe('leveling availability', () => {
     }
   });
 
-  it('sends the Marauder to the right quest for Ground Slam, Ruthless and Boneshatter', () => {
-    const build = compiled.find((entry) => entry.id === 'boneshatter-juggernaut');
-    // Ground Slam is the Marauder's level-1 reward after Hillock.
-    expect(build?.gemInfo?.['Ground Slam']?.source).toEqual({
+  it('sends the Marauder to the right quests for Righteous Fire and its supports', () => {
+    const build = compiled.find((entry) => entry.id === 'righteous-fire-chieftain');
+    expect(build?.gemInfo?.['Righteous Fire']?.source).toEqual({
+      kind: 'vendor',
+      act: 2,
+      quest: 'Intruders in Black',
+    });
+    expect(build?.gemInfo?.Lifetap?.source).toEqual({
       kind: 'reward',
       act: 1,
-      quest: 'Enemy at the Gate',
+      quest: 'The Caged Brute',
     });
-    // The wiki records the Marauder's Ruthless vendor row against the first
-    // town unlock.
-    expect(build?.gemInfo?.Ruthless?.source).toEqual({
-      kind: 'vendor',
-      act: 1,
-      quest: 'Enemy at the Gate',
-    });
-    // The wiki records Boneshatter as Clarissa's vendor stock after the quest,
-    // not as the Marauder's free reward.
-    expect(build?.gemInfo?.Boneshatter?.source).toEqual({
-      kind: 'vendor',
+    expect(build?.gemInfo?.['Fire Trap']?.source).toEqual({
+      kind: 'siosa',
       act: 3,
-      quest: 'Sever the Right Hand',
-    });
-    expect(build?.gemInfo?.Sunder?.source).toEqual({
-      kind: 'reward',
-      act: 1,
-      quest: "The Siren's Cadence",
+      quest: 'A Fixture of Fate',
     });
   });
 
   it('never sells a transfigured gem as a quest reward', () => {
     for (const id of [
       'smite-divine-judgement-inquisitor',
-      'arc-totem-hierophant',
       'meta-storm-burst-repulsion-hierophant',
       'poison-ranged-animate-weapon-necromancer',
     ]) {

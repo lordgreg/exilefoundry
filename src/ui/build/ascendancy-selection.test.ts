@@ -1,53 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import arc from '../../generated/poe1/builds/arc-elementalist.json';
+import penance from '../../generated/poe1/builds/penance-brand-elementalist.json';
 import absolution from '../../generated/poe1/builds/absolution-guardian.json';
-import boneshatter from '../../generated/poe1/builds/boneshatter-juggernaut.json';
+import flicker from '../../generated/poe1/builds/flicker-strike-slayer.json';
 import type { Build } from '../../core/builds/types.ts';
 import { ascendancySelectionForStep } from './ascendancy-selection.ts';
 
 type SelectionBuild = Pick<Build, 'ascendancyId' | 'ascendancyOrder' | 'tree' | 'steps'>;
 
-const arcBuild = arc as unknown as SelectionBuild;
+const penanceBuild = penance as unknown as SelectionBuild;
 const absolutionBuild = absolution as unknown as SelectionBuild;
-const boneshatterBuild = boneshatter as unknown as SelectionBuild;
+const flickerBuild = flicker as unknown as SelectionBuild;
 
 describe('ascendancySelectionForStep', () => {
-  it('uses the exact selected Arc checkpoint allocation, including path nodes', () => {
-    const selection = ascendancySelectionForStep(arcBuild, 'leveling-28-38');
+  it('uses the exact selected Penance Brand checkpoint allocation, including path nodes', () => {
+    const selection = ascendancySelectionForStep(penanceBuild, 'leveling-38-68');
 
-    expect(selection.selectedNodeIds).toEqual([27038, 58998]);
-    expect(selection.selected).toEqual([
-      { node: 'shaper-of-storms', lab: 1 },
-      { node: 'elemental-damage-lightning-ailment-effect', lab: 1 },
-    ]);
+    expect(selection.selectedNodeIds).toEqual([12738, 19595, 37114, 53123, 57197, 61259]);
+    expect(selection.selected).toEqual(penanceBuild.ascendancyOrder.slice(0, 6));
   });
 
   it('keeps pre-lab allocations empty and does not leak later ascendancy points', () => {
-    const before = ascendancySelectionForStep(arcBuild, 'leveling-12-28');
-    const after = ascendancySelectionForStep(arcBuild, 'leveling-38-68');
+    const before = ascendancySelectionForStep(penanceBuild, 'leveling-12-28');
+    const after = ascendancySelectionForStep(penanceBuild, 'leveling-38-68');
 
     expect(before).toEqual({ selected: [], selectedNodeIds: [] });
     expect(after.selectedNodeIds).toEqual(
-      arcBuild.tree!.ascendancyAllocations!['leveling-38-68'],
+      penanceBuild.tree!.ascendancyAllocations!['leveling-38-68'],
     );
     expect(after.selected).toHaveLength(6);
   });
 
-  it('binds Boneshatter lab choices to its exact checkpoint IDs', () => {
+  it('binds Flicker Strike lab choices to its exact checkpoint IDs', () => {
     const selection = ascendancySelectionForStep(
-      boneshatterBuild,
-      'leveling-28-38',
+      flickerBuild,
+      'leveling-38-68',
     );
 
-    expect(selection.selectedNodeIds).toEqual([1734, 49153]);
-    expect(selection.selected).toEqual([
-      { node: 'unflinching', lab: 1 },
-      { node: 'armour-endurance-charge-duration-b', lab: 1 },
-    ]);
+    expect(selection.selectedNodeIds).toEqual([10143, 34215, 34484, 42293, 45696, 62817]);
+    expect(selection.selected).toEqual(flickerBuild.ascendancyOrder.slice(0, 6));
   });
 
   it('does not substitute final allocations when a step has no recorded allocation', () => {
-    expect(ascendancySelectionForStep(arcBuild, 'unrecorded-step')).toEqual({
+    expect(ascendancySelectionForStep(penanceBuild, 'unrecorded-step')).toEqual({
       selected: [],
       selectedNodeIds: [],
     });

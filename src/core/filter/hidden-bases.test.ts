@@ -516,7 +516,7 @@ describe('melee accessory bases', () => {
   const MELEE_SELECTIONS = [
     { mode: 'family' as const, familyId: 'melee' as const },
     { mode: 'ascendancy' as const, ascendancyId: 'juggernaut' },
-    { mode: 'build' as const, buildId: 'boneshatter-juggernaut' },
+    { mode: 'build' as const, buildId: 'flicker-strike-slayer' },
   ];
 
   it('hides Chain Belts at every rarity for melee builds', () => {
@@ -608,7 +608,7 @@ describe('minion-only Bone Ring on non-minion builds', () => {
     { mode: 'family' as const, familyId: 'melee' as const },
     { mode: 'family' as const, familyId: 'hybrid' as const },
     { mode: 'ascendancy' as const, ascendancyId: 'juggernaut' },
-    { mode: 'build' as const, buildId: 'boneshatter-juggernaut' },
+    { mode: 'build' as const, buildId: 'flicker-strike-slayer' },
   ];
 
   it('parses the reported unidentified magic Bone Ring', () => {
@@ -622,10 +622,10 @@ describe('minion-only Bone Ring on non-minion builds', () => {
     });
   });
 
-  it('hides the reported item for the Boneshatter build', () => {
+  it('hides the reported item for the Flicker Strike build', () => {
     const [parsed] = parseItemText(BONE_RING);
     const filter = generateFilter({
-      selection: { mode: 'build', buildId: 'boneshatter-juggernaut' },
+      selection: { mode: 'build', buildId: 'flicker-strike-slayer' },
       phase: 'leveling',
       strictness: 'soft',
     });
@@ -691,7 +691,7 @@ describe('caster-only Moonstone Ring on attack builds', () => {
     { mode: 'family' as const, familyId: 'melee' as const },
     { mode: 'family' as const, familyId: 'hybrid' as const },
     { mode: 'ascendancy' as const, ascendancyId: 'juggernaut' },
-    { mode: 'build' as const, buildId: 'boneshatter-juggernaut' },
+    { mode: 'build' as const, buildId: 'flicker-strike-slayer' },
   ];
 
   it('parses the reported unidentified magic Moonstone Ring', () => {
@@ -705,10 +705,10 @@ describe('caster-only Moonstone Ring on attack builds', () => {
     });
   });
 
-  it('hides the reported item for the Boneshatter build', () => {
+  it('hides the reported item for the Flicker Strike build', () => {
     const [parsed] = parseItemText(MOONSTONE_RING);
     const filter = generateFilter({
-      selection: { mode: 'build', buildId: 'boneshatter-juggernaut' },
+      selection: { mode: 'build', buildId: 'flicker-strike-slayer' },
       phase: 'leveling',
       strictness: 'soft',
     });

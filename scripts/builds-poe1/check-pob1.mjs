@@ -51,10 +51,7 @@ const slotName = slot => ({ Shield: 'Weapon 2', ring: 'Ring 2' })[slot] ?? slot;
 // change; any different lost gem or level remains a hard failure.
 const KNOWN_CONVOCATION_CLAMPS = {
   'absolution-guardian': { 'leveling-38-68': 19, 'maps-white': 20, 'maps-red': 20, 'endgame-pinnacle': 21 },
-  'animate-weapon-necromancer': { 'leveling-38-68': 19, 'maps-white': 20, 'maps-red': 20, 'endgame-pinnacle': 21 },
   'meta-animate-weapon-ranged-arms-necromancer': { 'maps-white': 20, 'maps-red': 20, 'endgame-pinnacle': 21 },
-  'skeletons-of-mages-necromancer': { 'leveling-38-68': 19, 'maps-white': 20, 'maps-red': 20, 'endgame-pinnacle': 21 },
-  'summon-skeletons-necromancer': { 'leveling-38-68': 19, 'maps-white': 20, 'maps-red': 20, 'endgame-pinnacle': 21 },
 };
 const importGemLevel = (build, step, name, level) =>
   name === 'Convocation' && KNOWN_CONVOCATION_CLAMPS[build]?.[step] === level ? 10 : level;
