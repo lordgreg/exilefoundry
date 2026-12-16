@@ -3,7 +3,7 @@
  * Refreshes the baked visitor feedback for every published build guide.
  *
  *   npm run feedback:refresh              # create missing posts, fetch counts
- *   npm run feedback:refresh -- --restyle  # also rewrite titles and bodies
+ *   npm run feedback:refresh -- --restyle  # also rewrite titles, bodies and covers
  *   npm run feedback:refresh -- --dry-run  # print the plan, write nothing
  *
  * Each guide, in both games, gets one post in the `#build-feedback` forum
@@ -91,6 +91,10 @@ async function readStarterMessage(threadId) {
   return Array.isArray(messages) ? messages[0] : undefined;
 }
 
+function embedImageUrl(message) {
+  return message.embeds?.find((embed) => embed.image?.url)?.image.url ?? null;
+}
+
 /** Every thread in the forum, active and archived, so adoption never duplicates. */
 async function listForumThreads() {
   const threads = [];
@@ -134,6 +138,7 @@ function forumPosts() {
         thread: threadId,
         message: starter.id,
         content: starter.content ?? '',
+        coverUrl: embedImageUrl(starter),
         ...reactionCounts(starter),
       };
       // Duplicate posts are a human mistake; the oldest one owns the votes.
@@ -188,7 +193,11 @@ async function restylePosts({ game, builds, resolved, tagId }) {
       );
     }
 
-    if (entry.content !== wanted.message.content) {
+    const wantedCover = wanted.message.embeds[0].image.url;
+    if (
+      entry.content !== wanted.message.content ||
+      entry.coverUrl !== wantedCover
+    ) {
       await discordRequest(
         `/channels/${entry.thread}/messages/${entry.message}`,
         { token, method: 'PATCH', body: wanted.message },
@@ -220,6 +229,7 @@ async function refreshGame({ game, outPath, builds, tags }) {
         thread: cached.thread,
         message: cached.message,
         content: message.content ?? '',
+        coverUrl: embedImageUrl(message),
         ...reactionCounts(message),
       });
     } catch (error) {
@@ -270,6 +280,7 @@ async function refreshGame({ game, outPath, builds, tags }) {
       thread: thread.id,
       message: starter.id,
       content: payload.message.content,
+      coverUrl: embedImageUrl(starter),
       up: 0,
       down: 0,
     });
