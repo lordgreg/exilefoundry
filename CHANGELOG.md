@@ -2,6 +2,12 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.5.0 — 2026-12-16
+
+Hotlinked YouTube thumbnails on gameplay video cards
+
+- **Gameplay video cards show the creator's YouTube thumbnail.** All 22 PoE 2 and all 14 PoE 1 guide Introductions now hotlink the linked video's thumbnail from YouTube (`i.ytimg.com`), falling back from `maxresdefault.jpg` to `hqdefault.jpg` and then to the local generated key art. No YouTube player, script, tracking or cookie is embedded; this is the documented exception to the site's previous no-runtime-network rule, and the legal, privacy, architecture and licensing docs are updated accordingly.
+
 ## 1.4.0 — 2026-12-16
 
 Gameplay videos, PoE 1 guide curation and build tool refinements
