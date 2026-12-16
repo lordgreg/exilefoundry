@@ -19,19 +19,42 @@ export type Poe2PresetSelection = Poe2PresetProfile & {
   theme?: Poe2Theme;
 };
 
+export interface Poe2BuildFallbackGroup {
+  itemClasses: readonly string[];
+  tags?: readonly string[];
+}
+
+export interface Poe2BuildPhaseFocus {
+  weaponBases: readonly string[];
+  offhandBases: readonly string[];
+  armourBases: readonly string[];
+  weaponClasses: readonly string[];
+  offhandClasses: readonly string[];
+  armourClasses: readonly string[];
+  armourTags: readonly string[];
+  shieldTags: readonly string[];
+  fallbackGroups: readonly Poe2BuildFallbackGroup[];
+  excludedBases: readonly string[];
+  excludedMagicBases: readonly string[];
+  excludedClasses: readonly string[];
+}
+
 export interface Poe2BuildFilterFocus {
   id: string;
-  /** The family the build belongs to; supplies its defence tags. */
+  /** The family the build belongs to; supplies fallback and exclusions. */
   familyId?: string;
-  /** Optional reviewed overrides for authored build-specific gear focus. */
+  /** Authored phase focus from the guide Inventory; null falls back to family. */
+  phases?: Readonly<Partial<Record<PresetPhase, Poe2BuildPhaseFocus | null>>>;
+  /** Legacy reviewed overrides, only used by direct preset tests. */
   armourTags?: readonly string[];
   shieldTags?: readonly string[];
-  classesByPhase: Readonly<Record<PresetPhase, readonly string[]>>;
+  classesByPhase?: Readonly<Record<PresetPhase, readonly string[]>>;
 }
 
 interface GearFocus {
   weaponClasses: readonly string[];
   offhandClasses: readonly string[];
+  armourClasses: readonly string[];
   armourTags: readonly string[];
   shieldTags: readonly string[];
   /** Bases hidden at normal, magic and rare rarity; uniques stay visible. */
@@ -40,6 +63,13 @@ interface GearFocus {
   excludedMagicBases: readonly string[];
   /** Classes hidden at normal, magic and rare; unique drops stay visible. */
   excludedClasses: readonly string[];
+  /** Build Inventory base allowlist; absent for family and ascendancy presets. */
+  baseSelection?: {
+    weaponBases: readonly string[];
+    offhandBases: readonly string[];
+    armourBases: readonly string[];
+    fallbackGroups: readonly Poe2BuildFallbackGroup[];
+  };
 }
 
 function familyFocus(
@@ -49,6 +79,7 @@ function familyFocus(
   const empty: GearFocus = {
     weaponClasses: [],
     offhandClasses: [],
+    armourClasses: [],
     armourTags: [],
     shieldTags: [],
     excludedBases: [],
@@ -63,11 +94,47 @@ function familyFocus(
     const family = buildFocus.familyId
       ? catalogue.families.find(({ id }) => id === buildFocus.familyId)
       : undefined;
+    const phaseFocus = buildFocus.phases?.[selection.phase];
+    if (phaseFocus) {
+      return {
+        ...empty,
+        weaponClasses: [...phaseFocus.weaponClasses],
+        offhandClasses: [...phaseFocus.offhandClasses],
+        armourClasses: [...phaseFocus.armourClasses],
+        armourTags: [...phaseFocus.armourTags],
+        shieldTags: [...phaseFocus.shieldTags],
+        excludedBases: [...phaseFocus.excludedBases],
+        excludedMagicBases: [...phaseFocus.excludedMagicBases],
+        excludedClasses: [...phaseFocus.excludedClasses],
+        baseSelection: {
+          weaponBases: [...phaseFocus.weaponBases],
+          offhandBases: [...phaseFocus.offhandBases],
+          armourBases: [...phaseFocus.armourBases],
+          fallbackGroups: phaseFocus.fallbackGroups.map((group) => ({
+            itemClasses: [...group.itemClasses],
+            ...(group.tags ? { tags: [...group.tags] } : {}),
+          })),
+        },
+      };
+    }
+    if (buildFocus.classesByPhase) {
+      return {
+        ...empty,
+        weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
+        armourTags: buildFocus.armourTags ?? family?.armourTags ?? [],
+        shieldTags: buildFocus.shieldTags ?? family?.shieldTags ?? [],
+        excludedBases: family?.excludedBases ?? [],
+        excludedMagicBases: family?.excludedMagicBases ?? [],
+        excludedClasses: family?.excludedClasses ?? [],
+      };
+    }
     return {
       ...empty,
-      weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
-      armourTags: buildFocus.armourTags ?? family?.armourTags ?? [],
-      shieldTags: buildFocus.shieldTags ?? family?.shieldTags ?? [],
+      weaponClasses: family?.gearFocus.weaponClasses ?? [],
+      offhandClasses: family?.gearFocus.offhandClasses ?? [],
+      armourClasses: [...ARMOUR_CLASSES],
+      armourTags: family?.armourTags ?? [],
+      shieldTags: family?.shieldTags ?? [],
       excludedBases: family?.excludedBases ?? [],
       excludedMagicBases: family?.excludedMagicBases ?? [],
       excludedClasses: family?.excludedClasses ?? [],
@@ -86,6 +153,7 @@ function familyFocus(
   return {
     weaponClasses: family.gearFocus.weaponClasses,
     offhandClasses: family.gearFocus.offhandClasses ?? [],
+    armourClasses: [...ARMOUR_CLASSES],
     armourTags: family.armourTags ?? [],
     shieldTags: family.shieldTags ?? [],
     excludedBases: family.excludedBases,
@@ -698,6 +766,76 @@ function excludedMagicBaseRules(focus: GearFocus): Poe2Rule[] {
   return rules;
 }
 
+function baseCampaignGearBandRules(
+  selection: Poe2PresetSelection,
+  bases: readonly string[],
+  styleClass: string,
+): Poe2Rule[] {
+  if (selection.phase !== 'campaign' || selection.mode === 'from-scratch') return [];
+  const bands = [
+    { min: 0, max: 9, rarities: ['Normal', 'Magic'] as const },
+    { min: 10, max: 19, rarities: ['Magic'] as const },
+  ];
+  const rules: Poe2Rule[] = [];
+  for (const base of bases) {
+    for (const band of bands) {
+      for (const rarity of band.rarities) {
+        rules.push({
+          action: 'Show',
+          conditions: [
+            { condition: 'BaseType', operator: '==', value: base },
+            { condition: 'AreaLevel', operator: '>=', value: band.min },
+            { condition: 'AreaLevel', operator: '<=', value: band.max },
+            { condition: 'Rarity', operator: '==', value: rarity },
+          ],
+          styles: stylesFor(
+            gearStylePriority(styleClass, rarity === 'Magic' ? 'magic' : 'normal'),
+            selection,
+          ),
+        });
+      }
+    }
+  }
+  return rules;
+}
+
+function baseGearMatrixRules(
+  selection: Poe2PresetSelection,
+  bases: readonly string[],
+  styleClass: string,
+): Poe2Rule[] {
+  const gate = GEAR_GATES[selection.phase][selection.strictness];
+  const rules: Poe2Rule[] = [];
+  for (const base of bases) {
+    for (const [rarity, minLevel, kind] of [
+      ['Rare', gate.rare, 'rare'],
+      ['Magic', gate.magic, 'magic'],
+      ['Normal', gate.normal, 'normal'],
+    ] as const) {
+      rules.push({
+        action: 'Show',
+        conditions: [
+          { condition: 'BaseType', operator: '==', value: base },
+          { condition: 'Rarity', operator: '==', value: rarity },
+          { condition: 'ItemLevel', operator: '>=', value: minLevel },
+        ],
+        styles: stylesFor(gearStylePriority(styleClass, kind), selection),
+      });
+    }
+    for (const sockets of [3, 2] as const) {
+      rules.push({
+        action: 'Show',
+        conditions: [
+          { condition: 'BaseType', operator: '==', value: base },
+          { condition: 'Sockets', operator: '>=', value: sockets },
+        ],
+        styles: stylesFor('gear-sockets', selection),
+      });
+    }
+  }
+  return rules;
+}
+
 /** Combines the authored matrix with a final safety show for unlisted drops. */
 export function buildPoe2Preset(
   selection: Poe2PresetSelection,
@@ -711,6 +849,7 @@ export function buildPoe2Preset(
   }
 
   const focus = familyFocus(selection, buildFocus);
+  const baseSelection = focus.baseSelection;
   const shieldClasses = focus.offhandClasses.filter((className) =>
     (SHIELD_CLASSES as readonly string[]).includes(className),
   );
@@ -755,26 +894,45 @@ export function buildPoe2Preset(
   pushPriority('quest-items');
   rules.push(...excludedBaseRules(focus));
   rules.push(...excludedMagicBaseRules(focus));
-  rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
-  rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
-  rules.push(...campaignGearBandRules(selection, otherOffhand));
-  rules.push(...campaignGearBandRules(selection, ARMOUR_CLASSES, { tags: focus.armourTags }));
-  rules.push(...campaignGearBandRules(selection, JEWELLERY_CLASSES));
-  rules.push(...campaignGearBandRules(selection, FLASK_CLASSES));
-  rules.push(...gearMatrixRules(selection, focus.weaponClasses));
-  rules.push(...gearMatrixRules(selection, shieldClasses, { tags: focus.shieldTags }));
-  rules.push(...gearMatrixRules(selection, otherOffhand));
-  rules.push(...gearMatrixRules(selection, ARMOUR_CLASSES, { tags: focus.armourTags }));
-  rules.push(...gearMatrixRules(selection, JEWELLERY_CLASSES, { sockets: false }));
-  rules.push(...gearMatrixRules(selection, FLASK_CLASSES, { sockets: false }));
-  rules.push(...gearJunkRules(selection, [
-    { classes: focus.weaponClasses },
-    { classes: shieldClasses, tags: focus.shieldTags },
-    { classes: otherOffhand },
-    { classes: ARMOUR_CLASSES, tags: focus.armourTags },
-    { classes: JEWELLERY_CLASSES },
-    { classes: FLASK_CLASSES },
-  ]));
+  if (baseSelection) {
+    rules.push(...baseCampaignGearBandRules(selection, baseSelection.weaponBases, 'Bows'));
+    rules.push(...baseCampaignGearBandRules(selection, baseSelection.offhandBases, 'Quivers'));
+    rules.push(...baseCampaignGearBandRules(selection, baseSelection.armourBases, 'Helmets'));
+    rules.push(...campaignGearBandRules(selection, JEWELLERY_CLASSES));
+    rules.push(...campaignGearBandRules(selection, FLASK_CLASSES));
+    for (const group of baseSelection.fallbackGroups) {
+      rules.push(...campaignGearBandRules(selection, group.itemClasses, { tags: group.tags ?? [] }));
+    }
+    rules.push(...baseGearMatrixRules(selection, baseSelection.weaponBases, 'Bows'));
+    rules.push(...baseGearMatrixRules(selection, baseSelection.offhandBases, 'Quivers'));
+    rules.push(...baseGearMatrixRules(selection, baseSelection.armourBases, 'Helmets'));
+    rules.push(...gearMatrixRules(selection, JEWELLERY_CLASSES, { sockets: false }));
+    rules.push(...gearMatrixRules(selection, FLASK_CLASSES, { sockets: false }));
+    for (const group of baseSelection.fallbackGroups) {
+      rules.push(...gearMatrixRules(selection, group.itemClasses, { tags: group.tags ?? [] }));
+    }
+  } else {
+    rules.push(...campaignGearBandRules(selection, focus.weaponClasses));
+    rules.push(...campaignGearBandRules(selection, shieldClasses, { tags: focus.shieldTags }));
+    rules.push(...campaignGearBandRules(selection, otherOffhand));
+    rules.push(...campaignGearBandRules(selection, ARMOUR_CLASSES, { tags: focus.armourTags }));
+    rules.push(...campaignGearBandRules(selection, JEWELLERY_CLASSES));
+    rules.push(...campaignGearBandRules(selection, FLASK_CLASSES));
+    rules.push(...gearMatrixRules(selection, focus.weaponClasses));
+    rules.push(...gearMatrixRules(selection, shieldClasses, { tags: focus.shieldTags }));
+    rules.push(...gearMatrixRules(selection, otherOffhand));
+    rules.push(...gearMatrixRules(selection, ARMOUR_CLASSES, { tags: focus.armourTags }));
+    rules.push(...gearMatrixRules(selection, JEWELLERY_CLASSES, { sockets: false }));
+    rules.push(...gearMatrixRules(selection, FLASK_CLASSES, { sockets: false }));
+    rules.push(...gearJunkRules(selection, [
+      { classes: focus.weaponClasses },
+      { classes: shieldClasses, tags: focus.shieldTags },
+      { classes: otherOffhand },
+      { classes: ARMOUR_CLASSES, tags: focus.armourTags },
+      { classes: JEWELLERY_CLASSES },
+      { classes: FLASK_CLASSES },
+    ]));
+  }
   // PoE 1 parity: classes the build does not use are noise. Hide their Magic,
   // Normal and Rare drops after the gear matrix has had its chance to show the
   // build's own items. Uniques stay visible through the shared unique rule.
@@ -783,13 +941,14 @@ export function buildPoe2Preset(
       ...focus.weaponClasses,
       ...shieldClasses,
       ...otherOffhand,
+      ...focus.armourClasses,
       ...ARMOUR_CLASSES,
       ...JEWELLERY_CLASSES,
       ...FLASK_CLASSES,
     ]);
     const hiddenClasses = new Set<string>([...EQUIPMENT_CLASSES, ...focus.excludedClasses]);
     for (const className of hiddenClasses) {
-      if (usedClasses.has(className)) continue;
+      if (!baseSelection && usedClasses.has(className)) continue;
       for (const rarity of ['Magic', 'Normal', 'Rare'] as const) {
         rules.push({
           action: 'Hide',

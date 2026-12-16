@@ -7,7 +7,7 @@
 # Selection: mode=build&build=summon-skeletons-necromancer&phase=leveling&strictness=soft&theme=rarity
 # League: Covens
 # Presets: 85df2dd1d09b
-# Rules: 161 - Base types: 83
+# Rules: 161 - Base types: 10
 # Base data: RePoE 87ec5f1ba6913984946484135140d128b1e5f030 (4f01123d)
 # Generated at https://exilefoundry.app/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -201,7 +201,7 @@ Hide
 
 # helmet - high ilvl rare
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -213,7 +213,7 @@ Show
 
 # helmet - rare
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 40
@@ -225,7 +225,7 @@ Show
 
 # body - high ilvl rare
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -237,7 +237,7 @@ Show
 
 # body - rare
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 40
@@ -249,7 +249,7 @@ Show
 
 # gloves - high ilvl rare
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -261,7 +261,7 @@ Show
 
 # gloves - rare
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 40
@@ -273,7 +273,7 @@ Show
 
 # boots - high ilvl rare
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -285,7 +285,7 @@ Show
 
 # boots - rare
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 40
@@ -369,7 +369,7 @@ Show
 
 # weapon - high ilvl rare
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -381,7 +381,7 @@ Show
 
 # weapon - rare
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 45
@@ -393,7 +393,7 @@ Show
 
 # offhand - high ilvl rare
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Rare
     ItemLevel >= 86
     SetFontSize 45
@@ -405,7 +405,7 @@ Show
 
 # offhand - rare
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Rare
     ItemLevel >= 1
     SetFontSize 45
@@ -428,7 +428,7 @@ Show
 
 # helmet - magic (area 1-19)
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -440,7 +440,7 @@ Show
 
 # body - magic (area 1-19)
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -452,7 +452,7 @@ Show
 
 # gloves - magic (area 1-19)
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -464,7 +464,7 @@ Show
 
 # boots - magic (area 1-19)
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -551,7 +551,7 @@ Show
 
 # weapon - magic (area 1-19)
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -563,7 +563,7 @@ Show
 
 # offhand - magic (area 1-19)
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Magic
     ItemLevel >= 0
     AreaLevel >= 1
@@ -644,7 +644,7 @@ Show
 
 # helmet - normal 4+ links
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -656,7 +656,7 @@ Show
 
 # helmet - magic 4+ links
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -668,7 +668,7 @@ Show
 
 # helmet - rare 4+ links
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -680,7 +680,7 @@ Show
 
 # body - normal 4+ links
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -692,7 +692,7 @@ Show
 
 # body - magic 4+ links
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -704,7 +704,7 @@ Show
 
 # body - rare 4+ links
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -716,7 +716,7 @@ Show
 
 # gloves - normal 4+ links
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -728,7 +728,7 @@ Show
 
 # gloves - magic 4+ links
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -740,7 +740,7 @@ Show
 
 # gloves - rare 4+ links
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -752,7 +752,7 @@ Show
 
 # boots - normal 4+ links
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -764,7 +764,7 @@ Show
 
 # boots - magic 4+ links
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -776,7 +776,7 @@ Show
 
 # boots - rare 4+ links
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -788,7 +788,7 @@ Show
 
 # weapon - normal 4+ links
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -800,7 +800,7 @@ Show
 
 # weapon - magic 4+ links
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -812,7 +812,7 @@ Show
 
 # weapon - rare 4+ links
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -824,7 +824,7 @@ Show
 
 # offhand - normal 4+ links
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Normal
     LinkedSockets >= 4
     SetFontSize 45
@@ -836,7 +836,7 @@ Show
 
 # offhand - magic 4+ links
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Magic
     LinkedSockets >= 4
     SetFontSize 45
@@ -848,7 +848,7 @@ Show
 
 # offhand - rare 4+ links
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Rare
     LinkedSockets >= 4
     SetFontSize 45
@@ -860,7 +860,7 @@ Show
 
 # helmet - magic RGB links
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -872,7 +872,7 @@ Show
 
 # body - magic RGB links
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -884,7 +884,7 @@ Show
 
 # gloves - magic RGB links
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -896,7 +896,7 @@ Show
 
 # boots - magic RGB links
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -908,7 +908,7 @@ Show
 
 # weapon - magic RGB links
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -920,7 +920,7 @@ Show
 
 # offhand - magic RGB links
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Magic
     SocketGroup "RGB"
     SetFontSize 45
@@ -976,7 +976,7 @@ Show
 
 # helmet - normal 4+ sockets (area 10+)
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -987,7 +987,7 @@ Show
 
 # body - normal 4+ sockets (area 10+)
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -998,7 +998,7 @@ Show
 
 # gloves - normal 4+ sockets (area 10+)
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -1009,7 +1009,7 @@ Show
 
 # boots - normal 4+ sockets (area 10+)
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -1020,7 +1020,7 @@ Show
 
 # weapon - normal 4+ sockets (area 10+)
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -1031,7 +1031,7 @@ Show
 
 # offhand - normal 4+ sockets (area 10+)
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Normal
     AreaLevel >= 10
     Sockets >= 4
@@ -1042,7 +1042,7 @@ Show
 
 # helmet - normal (area 1-9)
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1054,7 +1054,7 @@ Show
 
 # body - normal (area 1-9)
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1066,7 +1066,7 @@ Show
 
 # gloves - normal (area 1-9)
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1078,7 +1078,7 @@ Show
 
 # boots - normal (area 1-9)
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1138,7 +1138,7 @@ Show
 
 # weapon - normal (area 1-9)
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1150,7 +1150,7 @@ Show
 
 # offhand - normal (area 1-9)
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Normal
     ItemLevel >= 0
     AreaLevel >= 1
@@ -1162,7 +1162,7 @@ Show
 
 # helmet - normal (area 68+)
 Show
-    BaseType == "Bone Circlet" "Hubris Circlet" "Iron Circlet" "Lich's Circlet" "Lunaris Circlet" "Mind Cage" "Moonlit Circlet" "Necromancer Circlet" "Solaris Circlet" "Steel Circlet" "Sunfire Circlet" "Torture Cage" "Tribal Circlet" "Vine Circlet"
+    BaseType == "Hubris Circlet"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1173,7 +1173,7 @@ Show
 
 # body - normal (area 68+)
 Show
-    BaseType == "Arcane Vestment" "Cabalist Regalia" "Conjurer's Vestment" "Destroyer Regalia" "Mage's Vestment" "Necromancer Silks" "Nightweave Robe" "Occultist's Vestment" "Sage's Robe" "Savant's Robe" "Scholar's Robe" "Silk Robe" "Silken Garb" "Silken Vest" "Silken Wrap" "Simple Robe" "Spidersilk Robe" "Twilight Regalia" "Vaal Regalia" "Widowsilk Robe"
+    BaseType == "Vaal Regalia"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1184,7 +1184,7 @@ Show
 
 # gloves - normal (area 68+)
 Show
-    BaseType == "Aetherwind Gloves" "Arcanist Gloves" "Conjurer Gloves" "Embroidered Gloves" "Fingerless Silk Gloves" "Leyline Gloves" "Nexus Gloves" "Sage Gloves" "Samite Gloves" "Satin Gloves" "Silk Gloves" "Sorcerer Gloves" "Velvet Gloves" "Warlock Gloves" "Wool Gloves"
+    BaseType == "Sorcerer Gloves"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1195,7 +1195,7 @@ Show
 
 # boots - normal (area 68+)
 Show
-    BaseType == "Arcanist Slippers" "Conjurer Boots" "Dreamquest Slippers" "Duskwalk Slippers" "Nightwind Slippers" "Sage Slippers" "Samite Slippers" "Satin Slippers" "Scholar Boots" "Silk Slippers" "Sorcerer Boots" "Velvet Slippers" "Warlock Boots" "Wool Shoes"
+    BaseType == "Sorcerer Boots"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1250,7 +1250,7 @@ Show
 
 # weapon - normal (area 68+)
 Show
-    Class == "Wands"
+    BaseType == "Convoking Wand" "Driftwood Wand"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1261,7 +1261,7 @@ Show
 
 # offhand - normal (area 68+)
 Show
-    BaseType == "Ancient Spirit Shield" "Bone Spirit Shield" "Brass Spirit Shield" "Chiming Spirit Shield" "Exhausting Spirit Shield" "Fossilised Spirit Shield" "Harmonic Spirit Shield" "Ivory Spirit Shield" "Jingling Spirit Shield" "Lacewood Spirit Shield" "Subsuming Spirit Shield" "Tarnished Spirit Shield" "Thorium Spirit Shield" "Titanium Spirit Shield" "Transfer-attuned Spirit Shield" "Twig Spirit Shield" "Vaal Spirit Shield" "Walnut Spirit Shield" "Yew Spirit Shield"
+    BaseType == "Chiming Spirit Shield" "Twig Spirit Shield" "Yew Spirit Shield"
     Rarity Normal
     ItemLevel >= 84
     AreaLevel >= 68
@@ -1650,7 +1650,7 @@ Hide
 
 # Gear - bases this build does not use
 Hide
-    Class == "Abyss Jewels" "Body Armours" "Boots" "Gloves" "Helmets" "Shields"
+    Class == "Abyss Jewels" "Body Armours" "Boots" "Gloves" "Helmets" "Shields" "Wands"
 
 # League drops - Viscera
 Show

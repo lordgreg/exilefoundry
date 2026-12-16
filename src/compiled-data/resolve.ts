@@ -134,23 +134,40 @@ export function resolveScratch(selection: BuildSelection): Archetype {
 }
 
 /**
- * A build seed's own gear profile. It starts from the ascendancy's default
- * loadout, so a seed only has to describe how it differs (P1b adds the real
- * per-slot specs from the verified gear sets).
+ * A build's phase gear profile. It starts from the ascendancy's default
+ * loadout and overlays the slots compiled from that phase's authored Inventory
+ * (equipment bases choose the filter selection); inventory bases win over
+ * ascendancy exclusions.
  */
-export function resolveGuideBuild(selection: BuildSelection): Archetype {
+export function resolveGuideBuild(
+  selection: BuildSelection,
+  phase: 'leveling' | 'endgame' = 'endgame',
+): Archetype {
   const build = getBuildEntry(selection.buildId ?? '');
   if (!build) throw new Error(`Unknown build "${selection.buildId}"`);
   const base = resolveAscendancy(build.ascendancyId);
-  // D15: the build's own slots win over the ascendancy's defaults, and a null
-  // slot removes one (a two-handed build has no shield to highlight).
+  // D15: the phase's authored Inventory slots win over the ascendancy's
+  // defaults, and a null slot removes one (a two-handed build has no shield
+  // to highlight). Phases without Inventory fall back to the ascendancy.
   const slots: Archetype['slots'] = { ...base.slots };
-  for (const [slot, spec] of Object.entries(build.filter?.slots ?? {})) {
+  const phaseSlots = build.filter?.phases?.[phase]?.slots;
+  for (const [slot, spec] of Object.entries(phaseSlots ?? {})) {
     if (spec === null) delete slots[slot as keyof Archetype['slots']];
     else slots[slot as keyof Archetype['slots']] = spec;
   }
+  const inventoryBases = new Set(
+    Object.values(phaseSlots ?? {})
+      .flatMap((spec) => spec?.bases ?? []),
+  );
+  const notInInventory = (name: string) => !inventoryBases.has(name);
   return {
     ...base,
+    ...(base.excludedBases
+      ? { excludedBases: base.excludedBases.filter(notInInventory) }
+      : {}),
+    ...(base.excludedMagicBases
+      ? { excludedMagicBases: base.excludedMagicBases.filter(notInInventory) }
+      : {}),
     slots,
     id: build.id,
     name: build.name,
@@ -160,7 +177,10 @@ export function resolveGuideBuild(selection: BuildSelection): Archetype {
   };
 }
 
-export function resolveSelection(selection: BuildSelection): Archetype {
+export function resolveSelection(
+  selection: BuildSelection,
+  phase: 'leveling' | 'endgame' = 'endgame',
+): Archetype {
   if (!isValidSelection(selection)) {
     throw new Error(
       `Invalid selection: ${selection.mode}/${selection.familyId ?? selection.ascendancyId ?? selection.buildId}`,
@@ -171,7 +191,7 @@ export function resolveSelection(selection: BuildSelection): Archetype {
     case 'scratch':
       return resolveScratch(selection);
     case 'build':
-      return resolveGuideBuild(selection);
+      return resolveGuideBuild(selection, phase);
     case 'family':
       return resolveFamily(selection.familyId!);
     case 'ascendancy':

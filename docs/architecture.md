@@ -45,6 +45,7 @@ Two Path of Exile constraints shape the filter architecture:
 
 - **Filters cannot match mod rolls** — `.filter` blocks match item properties (`BaseType`, `Class`, `Rarity`, `ItemLevel`, `DropLevel`, `AreaLevel`, `Sockets`, `LinkedSockets`, `SocketGroup`, `Quality`, `StackSize`, `HasExplicitMod`, `HasEnchantment`, `Corrupted`, `Mirrored`, and influence flags), not rolled item affixes. Archetypes therefore select base types, item classes, and tags.
 - **No character-level condition** — leveling progression is inferred from `AreaLevel` rather than character level.
+- **Build profiles follow authored Inventory** — each build filter phase derives its base/item-class/defence selection from the Inventory shown on that phase's guide steps; phases or slots without Inventory fall back to the family/ascendancy profile. Explicit seed filter overrides stay in authored source rather than hard-coded runtime maps.
 
 ## Multi-page build and state
 

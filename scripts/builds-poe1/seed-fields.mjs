@@ -85,48 +85,38 @@ const DEFENCE_TAGS = new Set([
   'dex_int_armour',
 ]);
 
-/**
- * A build's filter is generated from the gear the PoB measurements used, not from
- * the ascendancy default. The seed may still override a slot (D15), but a slot
- * the seed leaves out is derived from the same profiles and budgets the
- * verifier used, so a build can never publish a filter that hides its own gear.
- */
-export function deriveGearFilter(seed) {
-  const profile = gearProfiles[seed.gearProfile ?? 'caster'] ?? {};
+const MEASUREMENT_SLOTS = {
+  'Weapon 1': 'weapon',
+  'Weapon 1 Swap': 'weapon',
+  'Weapon 2': 'offhand',
+  'Weapon 2 Swap': 'offhand',
+  Helmet: 'helmet',
+  'Body Armour': 'body',
+  Gloves: 'gloves',
+  Boots: 'boots',
+  Belt: 'belt',
+  Amulet: 'amulet',
+  'Ring 1': 'ring',
+  'Ring 2': 'ring',
+};
+
+function measurementSlot(slot) {
+  if (slot.startsWith('Jewel ')) return 'jewel';
+  return MEASUREMENT_SLOTS[slot];
+}
+
+function slotsFromGear(gear) {
   const collected = new Map();
-  let offhandRemoved = false;
-  const add = (slot, baseName) => {
-    if (!baseName) return;
+  for (const item of gear ?? []) {
+    const slot = measurementSlot(item.slot);
+    if (!slot || !baseItems.has(item.base)) continue;
     if (!collected.has(slot)) collected.set(slot, new Set());
-    collected.get(slot).add(baseName);
-  };
-  const budgetIds = new Set(
-    Object.values(seed.steps ?? {})
-      .flatMap((root) => root.sub ?? [])
-      .map((step) => step.budget)
-      .filter(Boolean),
-  );
-  for (const budgetId of budgetIds) {
-    const budget = budgets[budgetId];
-    if (!budget) continue;
-    const override = profile[budgetId] ?? {};
-    const slots = { ...(budget.slots ?? {}), ...(override.slots ?? {}) };
-    for (const slot of ['weapon', 'helmet', 'body', 'gloves', 'boots', 'belt', 'amulet']) {
-      const spec = slots[slot];
-      if (spec) add(slot, spec.base);
-    }
-    for (const ring of ['ring1', 'ring2']) {
-      const spec = slots[ring];
-      if (spec) add('ring', spec.base);
-    }
-    if (slots.offhand === null) offhandRemoved = true;
-    else if (slots.offhand) add('offhand', slots.offhand.base);
-    const jewel = override.jewels ?? budget.jewels ?? {};
-    if ((jewel.count ?? 0) > 0) add('jewel', jewel.base ?? 'Ghastly Eye Jewel');
+    collected.get(slot).add(item.base);
   }
   const slots = {};
   for (const [slot, names] of collected) {
-    const items = [...names].map((name) => baseItems.get(name)).filter(Boolean);
+    const bases = [...names].sort();
+    const items = bases.map((name) => baseItems.get(name)).filter(Boolean);
     if (items.length === 0) continue;
     const itemClasses = [...new Set(items.map((item) => item.itemClass))].sort();
     const tags = new Set();
@@ -150,14 +140,56 @@ export function deriveGearFilter(seed) {
         }
       }
     }
+    const equipmentSlot = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'].includes(slot);
     slots[slot] = {
       itemClasses,
       ...(tags.size > 0 ? { tags: [...tags].sort() } : {}),
+      ...(equipmentSlot ? { bases } : {}),
     };
   }
-  if (offhandRemoved) slots.offhand = null;
-  const explicit = seed.filter?.slots ?? {};
-  return { slots: { ...slots, ...explicit } };
+  if (!collected.has('offhand')) slots.offhand = null;
+  return slots;
+}
+
+function explicitSlots(seed) {
+  if (seed.filter?.phases) {
+    return seed.filter.phases;
+  }
+  if (seed.filter?.slots) {
+    return { leveling: { slots: seed.filter.slots }, endgame: { slots: seed.filter.slots } };
+  }
+  return {};
+}
+
+/**
+ * A build's filter is generated from the authored Inventory shown in its
+ * checkpoints, one profile per filter phase. If a phase has no measurement
+ * gear the runtime falls back to the ascendancy/family default. A seed may
+ * still override slots explicitly (D15).
+ */
+export function deriveGearFilter(seed, measurements = {}) {
+  const rootIds = Object.fromEntries(
+    Object.entries(seed.steps ?? {}).map(([root, value]) => [root, value]),
+  );
+  const phaseSteps = {
+    leveling: (rootIds.leveling?.sub ?? []).map((step) => step.id),
+    endgame: [
+      ...(rootIds.maps?.sub ?? []),
+      ...(rootIds.endgame?.sub ?? []),
+    ].map((step) => step.id),
+  };
+  const explicit = explicitSlots(seed);
+  const phases = {};
+  for (const [phase, stepIds] of Object.entries(phaseSteps)) {
+    const gear = stepIds.flatMap((id) => measurements?.[id]?.gear ?? []);
+    const derived = gear.length > 0 ? slotsFromGear(gear) : undefined;
+    const override = explicit[phase]?.slots;
+    if (!derived && !override) continue;
+    phases[phase] = {
+      slots: { ...(derived ?? {}), ...(override ?? {}) },
+    };
+  }
+  return { phases };
 }
 
 /** A bracket is a promise about what you can have at that level. */

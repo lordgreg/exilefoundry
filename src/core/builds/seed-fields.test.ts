@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { compileSeedFields } from '../../../scripts/builds-poe1/seed-fields.mjs';
+import { compileSeedFields, deriveGearFilter } from '../../../scripts/builds-poe1/seed-fields.mjs';
 import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -24,7 +24,6 @@ describe('seed-derived fields', () => {
       for (const key of [
         'ratings',
         'funRatings',
-        'filter',
         'season',
         'changelog',
         'wickerman',
@@ -46,7 +45,45 @@ describe('seed-derived fields', () => {
       ]) {
         expect(compiled[key], `${seed.id}/${key}`).toEqual(fields.output[key]);
       }
+      expect(
+        deriveGearFilter(seed, compiled.measurements ?? {}),
+        `${seed.id}/filter`,
+      ).toEqual(compiled.filter);
     }
+  });
+
+  it('derives each phase filter from the authored measurement Inventory', () => {
+    const seed = parse(
+      readFileSync(resolve(seedsDir, 'summon-skeletons-necromancer.yaml'), 'utf8'),
+    );
+    const measurements = {
+      'leveling-1-12': {
+        gear: [{ slot: 'Weapon 1', base: 'Driftwood Wand' }],
+      },
+      'maps-white': {
+        gear: [
+          { slot: 'Weapon 1', base: 'Convoking Wand' },
+          { slot: 'Weapon 2', base: 'Chiming Spirit Shield' },
+        ],
+      },
+      'endgame-pinnacle': {
+        gear: [
+          { slot: 'Weapon 1', base: 'Convoking Wand' },
+          { slot: 'Weapon 2', base: 'Chiming Spirit Shield' },
+        ],
+      },
+    };
+    const filter = deriveGearFilter(seed, measurements);
+    expect(filter.phases?.leveling?.slots.weapon).toMatchObject({
+      bases: ['Driftwood Wand'],
+      itemClasses: ['Wand'],
+    });
+    expect(filter.phases?.endgame?.slots.weapon).toMatchObject({
+      bases: ['Convoking Wand'],
+    });
+    expect(filter.phases?.endgame?.slots.offhand).toMatchObject({
+      bases: ['Chiming Spirit Shield'],
+    });
   });
 
   it('carries an authored update notice outside the mechanics view', () => {

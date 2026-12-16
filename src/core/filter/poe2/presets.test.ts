@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import registry from '../../data/poe2-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
+import generatedBuilds from '../../../generated/poe2/filter-builds.json';
 import {
   compilePoe2StarterCandidate,
   matchPoe2StarterCandidate,
@@ -257,38 +258,69 @@ describe('PoE 2 preset rule composition', () => {
     }
   });
 
-  it('hides the reported Shrine and Omen Sceptres for Minion Army Spirit Walker', () => {
-    const classes = ['Wands', 'Sceptres', 'Crest Shields'] as const;
+  it('uses Minion Army Spirit Walker Inventory per phase for sceptres and armour', () => {
+    const generated = generatedBuilds.builds.find(
+      (build) => build.id === 'minion-army-spirit-walker',
+    )!;
     const focus = {
-      id: 'minion-army-spirit-walker',
-      familyId: 'minion',
-      classesByPhase: { campaign: classes, maps: classes, endgame: classes },
-    } as const;
-    const items = [
-      { baseType: 'Shrine Sceptre', itemLevel: 35 },
-      { baseType: 'Omen Sceptre', itemLevel: 37 },
-    ];
-    for (const phase of ['campaign', 'maps', 'endgame'] as const) {
-      for (const strictness of ['soft', 'strict', 'uber'] as const) {
-        const filter = buildPoe2Preset(
-          { mode: 'build', buildId: focus.id, phase, strictness },
-          focus,
-        );
-        for (const item of items) {
-          const sample = { className: 'Sceptres', areaLevel: item.itemLevel, ...item };
-          for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
-            expect(
-              matchPoe2StarterCandidate(filter, { ...sample, rarity }).match?.action,
-              `${item.baseType}/${phase}/${strictness}/${rarity}`,
-            ).toBe('Hide');
-          }
-          expect(
-            matchPoe2StarterCandidate(filter, { ...sample, rarity: 'Unique' }).match?.action,
-            `${item.baseType}/${phase}/${strictness}/Unique`,
-          ).toBe('Show');
-        }
+      id: generated.id,
+      familyId: generated.familyId,
+      phases: generated.focus.phases,
+    };
+    const evaluate = (
+      phase: 'campaign' | 'maps' | 'endgame',
+      strictness: 'soft' | 'strict' | 'uber',
+      item: Record<string, unknown>,
+    ) => {
+      const filter = buildPoe2Preset(
+        { mode: 'build', buildId: focus.id, phase, strictness },
+        focus,
+      );
+      return matchPoe2StarterCandidate(filter, item).match?.action;
+    };
+    for (const strictness of ['soft', 'strict', 'uber'] as const) {
+      for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+        const shrine = {
+          className: 'Sceptres', baseType: 'Shrine Sceptre', rarity,
+          itemLevel: 90, areaLevel: 90,
+        };
+        expect(evaluate('campaign', strictness, shrine)).toBe('Hide');
+        expect(evaluate('maps', strictness, shrine)).toBe('Hide');
+        expect(evaluate('endgame', strictness, shrine)).toBe('Hide');
+
+        const omen = {
+          className: 'Sceptres', baseType: 'Omen Sceptre', rarity,
+          itemLevel: 90, areaLevel: 90,
+        };
+        expect(evaluate('campaign', strictness, omen)).toBe('Hide');
+        expect(evaluate('maps', strictness, omen)).toBe('Show');
+        expect(evaluate('endgame', strictness, omen)).toBe('Show');
       }
+      expect(evaluate('endgame', strictness, {
+        className: 'Sceptres', baseType: 'Omen Sceptre', rarity: 'Unique',
+        itemLevel: 90, areaLevel: 90,
+      })).toBe('Show');
     }
+    expect(evaluate('campaign', 'soft', {
+      className: 'Bows', baseType: 'Recurve Bow', rarity: 'Rare',
+      itemLevel: 16, areaLevel: 16,
+    })).toBe('Show');
+    expect(evaluate('campaign', 'soft', {
+      className: 'Body Armours', baseType: 'Pathfinder Coat', rarity: 'Rare',
+      itemLevel: 40, areaLevel: 40,
+    })).toBe('Show');
+    expect(evaluate('campaign', 'soft', {
+      className: 'Body Armours', baseType: 'Vaal Regalia', rarity: 'Rare',
+      itemLevel: 40, areaLevel: 40,
+    })).toBe('Hide');
+    expect(evaluate('endgame', 'soft', {
+      className: 'Two Hand Maces', baseType: 'Giant Maul', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toBe('Show');
+    expect(evaluate('endgame', 'soft', {
+      className: 'Bucklers', baseType: 'Spiked Buckler', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toBe('Show');
   });
 
   it('hides shapeshift talismans as off-focus weapons in every family preset', () => {
@@ -412,6 +444,26 @@ describe('PoE 2 preset rule composition', () => {
     expect(evaluate(strict, {
       ...intHelmet, itemLevel: 25, areaLevel: 25,
     })).toBe('Hide');
+  });
+
+  it('falls back to the build family when a phase has no Inventory focus', () => {
+    const focus = {
+      id: 'minion-army-spirit-walker',
+      familyId: 'minion',
+      phases: { campaign: null, maps: null, endgame: null },
+    } as const;
+    const filter = buildPoe2Preset(
+      { mode: 'build', buildId: focus.id, phase: 'campaign', strictness: 'soft' },
+      focus,
+    );
+    expect(matchPoe2StarterCandidate(filter, {
+      className: 'Sceptres', baseType: 'Rattling Sceptre', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    }).match?.action).toBe('Show');
+    expect(matchPoe2StarterCandidate(filter, {
+      className: 'Bows', baseType: 'Recurve Bow', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    }).match?.action).toBe('Hide');
   });
 
   it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {

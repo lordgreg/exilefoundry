@@ -1149,20 +1149,29 @@ describe('build mode', () => {
     ).toBe(false);
   });
 
-  it('applies each seed filter slot over the ascendancy defaults (D15)', () => {
+  it('applies each phase filter slot over the ascendancy defaults (D15)', () => {
     for (const entry of BUILDS) {
       const full = JSON.parse(
         readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
-      ) as { filter?: { slots: Record<string, { itemClasses: string[] } | null> } };
-      if (!full.filter?.slots) continue;
-      const archetype = resolveSelection({ mode: 'build', buildId: entry.id });
-      for (const [slot, spec] of Object.entries(full.filter.slots)) {
-        const key = slot as keyof typeof archetype.slots;
-        if (spec === null) {
-          // A two-handed build has no offhand to highlight.
-          expect(archetype.slots[key], `${entry.id}/${slot}`).toBeUndefined();
-        } else {
-          expect(archetype.slots[key], `${entry.id}/${slot}`).toEqual(spec);
+      ) as {
+        filter?: {
+          phases?: Partial<Record<'leveling' | 'endgame', {
+            slots: Record<string, { itemClasses: string[] } | null>;
+          }>>;
+        };
+      };
+      for (const phase of ['leveling', 'endgame'] as const) {
+        const slots = full.filter?.phases?.[phase]?.slots;
+        if (!slots) continue;
+        const archetype = resolveSelection({ mode: 'build', buildId: entry.id }, phase);
+        for (const [slot, spec] of Object.entries(slots)) {
+          const key = slot as keyof typeof archetype.slots;
+          if (spec === null) {
+            // A two-handed build has no offhand to highlight.
+            expect(archetype.slots[key], `${entry.id}/${phase}/${slot}`).toBeUndefined();
+          } else {
+            expect(archetype.slots[key], `${entry.id}/${phase}/${slot}`).toEqual(spec);
+          }
         }
       }
     }
