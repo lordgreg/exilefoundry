@@ -1,5 +1,5 @@
 {
-  "version": "7b95fae5c87bbd7e",
+  "version": "a4f5f9a7614668f6",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -2336,19 +2336,19 @@
       "ascendancyId": "chieftain",
       "family": "caster",
       "mainSkill": "Righteous Fire",
-      "summary": "Burn nearby enemies while walking with Righteous Fire. Armour, fire resistance and life regeneration sustain the aura; Fire Trap handles leveling until the red-map gear is ready.",
+      "summary": "Walk through packs under Righteous Fire while Fire Trap melts bosses. Capped fire resistance, maximum fire resistance passives, life regeneration and Enduring Cry sustain the burn from Normal Lab onward.",
       "status": "verified",
-      "seedHash": "fbfc4e548895",
-      "editorialHash": "349fdb678f6ca615",
+      "seedHash": "128813a24872",
+      "editorialHash": "a63ba2cb4f6cf298",
       "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:20:15.638Z",
+      "updatedAt": "2026-12-16",
+      "verifiedAt": "2026-12-16T13:42:14.315Z",
       "ratings": {
         "tankiness": 8,
-        "singleTarget": 7,
+        "singleTarget": 8,
         "clear": 7,
         "cost": 8,
-        "leveling": 6
+        "leveling": 7
       },
       "funRatings": {
         "smash": 5,
@@ -2359,7 +2359,7 @@
         "flow": 7,
         "mastery": 4,
         "spectacle": 6,
-        "progression": 6,
+        "progression": 7,
         "variety": 5
       },
       "medal": "S",
@@ -2395,7 +2395,7 @@
           "fire",
           "spell"
         ],
-        "tradeoff": "Late Righteous Fire switch"
+        "tradeoff": "Close-range bossing"
       },
       "filter": {
         "phases": {
@@ -2406,8 +2406,29 @@
                   "Sceptre"
                 ],
                 "bases": [
+                  "Abyssal Sceptre",
+                  "Carnal Sceptre",
                   "Driftwood Sceptre",
-                  "Opal Sceptre"
+                  "Horned Sceptre",
+                  "Ochre Sceptre",
+                  "Shadow Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "str_armour",
+                  "str_dex_armour"
+                ],
+                "bases": [
+                  "Cedar Tower Shield",
+                  "Colossal Tower Shield",
+                  "Copper Tower Shield",
+                  "Crested Tower Shield",
+                  "Painted Tower Shield",
+                  "Rotted Round Shield"
                 ]
               },
               "helmet": {
@@ -2418,9 +2439,11 @@
                   "str_armour"
                 ],
                 "bases": [
+                  "Close Helmet",
                   "Cone Helmet",
-                  "Eternal Burgonet",
-                  "Reaver Helmet"
+                  "Gladiator Helmet",
+                  "Royal Burgonet",
+                  "Samnite Helmet"
                 ]
               },
               "body": {
@@ -2431,9 +2454,11 @@
                   "str_armour"
                 ],
                 "bases": [
+                  "Bronze Plate",
                   "Chestplate",
+                  "Full Plate",
                   "Glorious Plate",
-                  "Sun Plate"
+                  "Majestic Plate"
                 ]
               },
               "gloves": {
@@ -2444,9 +2469,11 @@
                   "str_armour"
                 ],
                 "bases": [
-                  "Guarding Gauntlets",
+                  "Bronze Gauntlets",
+                  "Goliath Gauntlets",
                   "Plated Gauntlets",
-                  "Spiked Gloves"
+                  "Steel Gauntlets",
+                  "Vaal Gauntlets"
                 ]
               },
               "boots": {
@@ -2458,6 +2485,8 @@
                 ],
                 "bases": [
                   "Antique Greaves",
+                  "Goliath Greaves",
+                  "Plated Greaves",
                   "Steel Greaves",
                   "Titan Greaves"
                 ]
@@ -2477,20 +2506,6 @@
                   "Ring"
                 ]
               },
-              "offhand": {
-                "itemClasses": [
-                  "Shield"
-                ],
-                "tags": [
-                  "str_dex_armour",
-                  "str_int_armour"
-                ],
-                "bases": [
-                  "Archon Kite Shield",
-                  "Linden Kite Shield",
-                  "Rotted Round Shield"
-                ]
-              },
               "jewel": {
                 "itemClasses": [
                   "Jewel"
@@ -2508,7 +2523,6 @@
                   "Sceptre"
                 ],
                 "bases": [
-                  "Opal Sceptre",
                   "Void Sceptre"
                 ]
               },
@@ -2517,10 +2531,10 @@
                   "Shield"
                 ],
                 "tags": [
-                  "str_int_armour"
+                  "str_armour"
                 ],
                 "bases": [
-                  "Archon Kite Shield"
+                  "Pinnacle Tower Shield"
                 ]
               },
               "helmet": {
@@ -2532,7 +2546,6 @@
                 ],
                 "bases": [
                   "Conqueror's Helmet",
-                  "Eternal Burgonet",
                   "Giantslayer Helmet"
                 ]
               },
@@ -2544,7 +2557,6 @@
                   "str_armour"
                 ],
                 "bases": [
-                  "Glorious Plate",
                   "Legion Plate",
                   "Royal Plate"
                 ]
@@ -2558,8 +2570,7 @@
                 ],
                 "bases": [
                   "Leviathan Gauntlets",
-                  "Precursor Gauntlets",
-                  "Spiked Gloves"
+                  "Precursor Gauntlets"
                 ]
               },
               "boots": {
@@ -2570,9 +2581,8 @@
                   "str_armour"
                 ],
                 "bases": [
-                  "Brimstone Treads",
                   "Leviathan Greaves",
-                  "Titan Greaves"
+                  "Precursor Greaves"
                 ]
               },
               "belt": {
