@@ -156,7 +156,8 @@ the default branch.
 
 ExileFoundry ships verified Path of Exile 1 guides and build-specific loot
 filters for PoE 1 and PoE 2. Filters are generated client-side with no account
-or runtime network calls. Production is a static GitHub Pages site at
+or runtime network calls beyond hotlinked YouTube thumbnails on build guide
+gameplay video cards. Production is a static GitHub Pages site at
 `https://exilefoundry.app/`; DEV is Cloudflare Pages.
 
 - One repository, one site; share the framework-free core and separate each
@@ -269,7 +270,7 @@ agents/skills/    guide generator/reviewer instructions
   Filters are **ASCII-only** (asserted in tests).
 - **Never** put a unique item name in a `BaseType` condition — the game rejects
   the entire filter. Reference the base type instead.
-- No network, no secrets, no analytics in the browser.
+- No network, no secrets, no analytics in the browser. The only exception is the reviewed hotlinked YouTube thumbnail images loaded by build guide gameplay video cards (`GameplayVideoCard`); do not add other runtime network requests.
 - Presets are YAML; compiled JSON is committed and schema-validated.
 - **Guide steps are authored, never generated from their trigger** (D32). A step
   id is stable; moving a trigger must not rename a URL, a PoB set or a

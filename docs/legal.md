@@ -32,6 +32,7 @@ Economy-based currency, divination card, and unique item tiers are compiled at b
 
 - **No accounts** — ExileFoundry has no user accounts, login, or server-side user profiles.
 - **No telemetry or analytics** — the site includes no tracking scripts, cookies, or third-party analytics.
+- **External video thumbnails** — build guide Introductions that show a creator gameplay video load that video's thumbnail image directly from YouTube (`i.ytimg.com`). YouTube receives that image request and standard connection details. ExileFoundry does not embed a YouTube player or load YouTube scripts; guide pages without a gameplay video make no external image requests.
 - **Local-only state** — saved builds, custom rules, and folder-sync handles are stored strictly in your own browser.
 - **Static hosting** — production builds are served as static files on GitHub Pages (`https://exilefoundry.app/`), and development builds and PR previews are served on Cloudflare Pages (`https://dev.exilefoundry.app/` and `https://preview.exilefoundry.app/`).
 
@@ -40,14 +41,14 @@ Economy-based currency, divination card, and unique item tiers are compiled at b
 | Aspect | Behaviour |
 |---|---|
 | **Accounts** | None required; no login or user profiles |
-| **Runtime network calls** | None; all data is compiled and bundled at build time |
+| **Runtime network calls** | Only hotlinked YouTube thumbnail images on build guide gameplay video cards; all other data is compiled and bundled at build time |
 | **Analytics and cookies** | None; no tracking scripts or telemetry |
 | **Local storage** | Saved builds, My rules, and folder handles stay in your browser |
 | **External links** | Optional `pobb.in` links, creator YouTube videos, GitHub links and the community Discord leave the site |
 
 ## External links
 
-Build guides may include optional links to third-party community tools such as `pobb.in` for one-click Path of Building sharing, creator gameplay videos on YouTube, as well as links to GitHub for issues and source code and to the community [Discord server](./community.html) for support. Opening those links navigates away from ExileFoundry to an external service governed by its own terms and privacy policy. Gameplay video cards do not embed YouTube players or load YouTube thumbnails; they only link out.
+Build guides may include optional links to third-party community tools such as `pobb.in` for one-click Path of Building sharing, creator gameplay videos on YouTube, as well as links to GitHub for issues and source code and to the community [Discord server](./community.html) for support. Opening those links navigates away from ExileFoundry to an external service governed by its own terms and privacy policy. Gameplay video cards load the linked video's YouTube thumbnail image directly from `i.ytimg.com`; they do not embed a YouTube player or load YouTube scripts.
 
 Guide feedback is collected as 👍/👎 reactions on per-build posts in the community Discord. The scheduled Action that reads them bakes only aggregate counts into the site: no Discord username, message or reaction is ever published, and the site itself makes no request to Discord.
 
