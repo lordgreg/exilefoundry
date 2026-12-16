@@ -93,13 +93,22 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-async function mount(allocated: readonly number[], className?: string) {
+async function mount(
+  allocated: readonly number[],
+  className?: string,
+  previousAllocated?: readonly number[],
+) {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   mounted.push({ host, root });
   await act(async () => {
-    root.render(createElement(PassiveTreePoe2, { allocated, label: 'Test guide', className }));
+    root.render(createElement(PassiveTreePoe2, {
+      allocated,
+      label: 'Test guide',
+      className,
+      previousAllocated,
+    }));
   });
   for (let attempt = 0; attempt < 200 && !host.querySelector('svg[role="group"]'); attempt += 1) {
     await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
@@ -121,15 +130,28 @@ describe('PassiveTreePoe2', () => {
     expect(host.textContent).toContain('1 nodes at this step');
     expect(host.textContent).toContain('Measured Notable');
     expect(host.textContent).toContain('fit frames the points you took');
-    expect(host.textContent).toContain('all shows the whole tree');
+    expect(host.textContent).not.toContain('all shows the whole tree');
 
-    for (const label of ['Zoom out', 'Zoom in']) {
+    for (const label of ['Zoom out', 'Zoom in', 'Full screen']) {
       expect(host.querySelector(`button[aria-label="${label}"]`)).not.toBeNull();
     }
     expect(host.querySelectorAll('button')).toHaveLength(5);
-    expect(host.textContent).toContain('changes');
+    expect(host.textContent).not.toContain('changes');
+    expect(host.textContent).toContain('Notable progression');
     expect(svg!.querySelector('circle[fill="#e0c070"]')).not.toBeNull();
     expect(svg!.querySelector('[data-tree-surface]')).not.toBeNull();
+    // The opening view frames the taken point, not the whole constellation.
+    const [, , width] = svg!.getAttribute('viewBox')!.split(' ').map(Number);
+    expect(width).toBeLessThan(100);
+  });
+
+  it('draws removed connections in red when a checkpoint refunds a node', async () => {
+    state.failed = false;
+    state.artAvailable = false;
+    const host = await mount([2], undefined, [1, 2]);
+    const svg = host.querySelector('svg[role="group"]');
+    expect(svg).not.toBeNull();
+    expect(svg!.querySelector('g[stroke="#ff8b8b"] line')).not.toBeNull();
   });
 
   it('draws the class art and its rings at the tree root', async () => {

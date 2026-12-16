@@ -86,6 +86,7 @@ export function panView(view: View, dx: number, dy: number, scale: number, full:
 
 /** Frames the taken points, padded and never smaller than the zoom floor. */
 export function fitView(nodes: { x: number; y: number }[], full: View): View {
+  if (nodes.length === 0) return full;
   const b = boundsOf(nodes);
   const width = Math.min(Math.max(b.w, full.w * MIN_FRACTION), full.w);
   const next = width / b.w;
@@ -98,6 +99,17 @@ export function fitView(nodes: { x: number; y: number }[], full: View): View {
     },
     full,
   );
+}
+
+/** Linearly interpolates two views; the caller supplies the easing. */
+export function interpolateView(from: View, to: View, progress: number): View {
+  const t = clamp01(progress);
+  return {
+    x: from.x + (to.x - from.x) * t,
+    y: from.y + (to.y - from.y) * t,
+    w: from.w + (to.w - from.w) * t,
+    h: from.h + (to.h - from.h) * t,
+  };
 }
 
 /** Centres a zoomed view on one node, clamped inside the whole tree. */
