@@ -64,6 +64,11 @@ export function guideUrl(buildId: string, game: GuideGame): string {
   return `${SITE_ORIGIN}/build.html${query}#build=${buildId}`;
 }
 
+/** The guide cover Discord shows as the forum card thumbnail. */
+export function guideCoverUrl(buildId: string): string {
+  return `${SITE_ORIGIN}/builds/${buildId}.webp`;
+}
+
 /** The build a starter message belongs to, parsed from its guide link. */
 export function parseGuideBuildId(content: string): string | undefined {
   const match = /https?:\/\/[^\s)]*\/build\.html(?:\?[^\s)#]*)?#build=([a-z0-9-]+)/.exec(content);
@@ -112,7 +117,9 @@ export function feedbackThreadBody(
     '',
     `Vote ${UP_REACTION} if the guide worked for you and ${DOWN_REACTION} if it did not. Reactions are feedback, not a ranking — the catalogue order and the editorial rating never move.`,
     '',
-    `Guide: ${guideUrl(build.id, game)}`,
+    // Suppress Discord's automatic link preview so the cover embed below is
+    // the image used for the forum card thumbnail.
+    `Guide: <${guideUrl(build.id, game)}>`,
   ].join('\n');
 }
 
@@ -130,6 +137,7 @@ export interface ForumThreadPayload {
   auto_archive_duration: number;
   message: {
     content: string;
+    embeds: [{ image: { url: string } }];
     allowed_mentions: { parse: never[] };
   };
   applied_tags?: string[];
@@ -146,6 +154,7 @@ export function forumThreadPayload(
     auto_archive_duration: THREAD_AUTO_ARCHIVE_MINUTES,
     message: {
       content: feedbackThreadBody(build, game),
+      embeds: [{ image: { url: guideCoverUrl(build.id) } }],
       // A build name is authored text; a post must never ping for it.
       allowed_mentions: { parse: [] },
     },

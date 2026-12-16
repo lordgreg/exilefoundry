@@ -8,6 +8,7 @@ import {
   forumThreadUrl,
   gameLabel,
   gameTagId,
+  guideCoverUrl,
   guideUrl,
   parseGuideBuildId,
   reactionCounts,
@@ -51,9 +52,17 @@ describe('feedback reactions', () => {
 describe('feedback post text', () => {
   it('links the guide and offers the thread for bugs and ideas', () => {
     const body = feedbackThreadBody(BUILD, 'poe1');
-    expect(body).toContain(guideUrl(BUILD.id, 'poe1'));
+    expect(body).toContain(`<${guideUrl(BUILD.id, 'poe1')}>`);
     expect(body).toContain('bugs, questions and ideas');
     expect(body).toContain('not a ranking');
+  });
+
+  it('embeds the guide cover for the forum card thumbnail', () => {
+    const cover = `https://exilefoundry.app/builds/${BUILD.id}.webp`;
+    expect(guideCoverUrl(BUILD.id)).toBe(cover);
+    expect(forumThreadPayload(BUILD, 'poe1').message.embeds).toEqual([
+      { image: { url: cover } },
+    ]);
   });
 
   it('carries no HTML comment, which Discord would print literally', () => {
