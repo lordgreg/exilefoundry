@@ -14,11 +14,13 @@ import type {
 } from 'react';
 import type { TreeView } from '../../core/builds/types.ts';
 import { treeProgression } from './tree-progression.ts';
-import type { StepRoute } from '../../core/builds/tree-route.ts';
 import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from '../tree-view.ts';
 import type { View } from '../tree-view.ts';
+import { useAnimatedView } from '../tree-view-animation.ts';
 import { directionForKey, nextNodeInDirection } from '../tree-keyboard.ts';
-import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
+import type { NotableProgressEntry } from '../../core/builds/notable-progression.ts';
+import { poe1IconUrl } from '../../compiled-data/poe1-icons.ts';
+import NotableProgressList from '../build/NotableProgressList.tsx';
 import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 import type { OfficialPoe1TreeBackground } from '../assets/official-tree-artwork.ts';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
@@ -127,24 +129,31 @@ function useElementSize(element: SVGSVGElement | null) {
 export default function PassiveTreePoe1({
   tree,
   previousTree,
+  nextTree,
   label,
-  route,
+  notableProgress = [],
   treeArt,
   treeBackgrounds = [],
+  onPreviousStep,
+  onNextStep,
 }: {
   tree: TreeView;
   previousTree?: TreeView;
+  /** The next step's tree, previewed as green additions on this step. */
+  nextTree?: TreeView;
   label: string;
-  /** Which direction this step's points go in, and in what order (docs/STEPS.md). */
-  route?: StepRoute;
+  /** Every notable picked through this step, in acquisition order. */
+  notableProgress?: readonly NotableProgressEntry[];
   /** Optional opt-in local tree art; omitted in production and by default. */
   treeArt?: (nodeId: number, allocated: boolean) => TreeSpriteFrame | undefined;
   treeBackgrounds?: readonly OfficialPoe1TreeBackground[];
+  onPreviousStep?: () => void;
+  onNextStep?: () => void;
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [geometryFailed, setGeometryFailed] = useState(false);
-  const [view, setView] = useState<View | null>(null);
-  const [focusChanges, setFocusChanges] = useState(false);
+  const { view, setView, animateTo } = useAnimatedView();
+  const [fullscreen, setFullscreen] = useState(false);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
@@ -154,15 +163,12 @@ export default function PassiveTreePoe1({
   /** A dismissal notice replaces the live description until the next node is picked. */
   const [announcement, setAnnouncement] = useState<string | null>(null);
   const instructionsId = useId();
-  const [hoveredLimb, setHoveredLimb] = useState<number | null>(null);
-  const [pinnedLimb, setPinnedLimb] = useState<number | null>(null);
   const size = useElementSize(svg);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);
   /** A clicked node keeps its tooltip until the page moves or it is dismissed. */
   const pinned = useRef(false);
-  /** The step's directions are framed once, never again over a manual zoom. */
-  const framed = useRef(false);
+  const fittedTree = useRef<TreeView | null>(null);
 
   const hideTooltip = useCallback(() => {
     pinned.current = false;
@@ -212,7 +218,6 @@ export default function PassiveTreePoe1({
       .then((loaded) => {
         if (cancelled) return;
         setGeometry(loaded);
-        setView(boundsOf(loaded.nodes));
       })
       .catch(() => {
         if (!cancelled) setGeometryFailed(true);
@@ -248,24 +253,48 @@ export default function PassiveTreePoe1({
     for (const node of geometry?.nodes ?? []) map.set(node.id, { x: node.x, y: node.y });
     return map;
   }, [geometry]);
+  const refundedEdges = useMemo(
+    () => (previousTree?.edges ?? [])
+      .filter(([from, to]) => !taken.has(from) || !taken.has(to)),
+    [previousTree, taken],
+  );
 
-  const namedLimbs = route?.limbs.filter((limb) => limb.payoff !== null) ?? [];
-
-  /**
-   * A step with more than one direction opens framed on the points it adds: the
-   * whole constellation is the default view, but numbers scattered across it
-   * answer nothing. The `all` button still shows the whole tree.
-   */
-  useEffect(() => {
-    if (framed.current || !full || !route || namedLimbs.length < 2) return;
-    const added = route.limbs
-      .flatMap((limb) => limb.nodes)
-      .map((id) => points.get(id))
+  /** Fit frames the allocated points; an empty opening falls back to the whole tree. */
+  const fittedView = useMemo(() => {
+    if (!full) return null;
+    const takenPoints = tree.nodes
+      .map((node) => points.get(node.id))
       .filter((point): point is { x: number; y: number } => Boolean(point));
-    if (added.length === 0) return;
-    framed.current = true;
-    setView(fitView(added, full));
-  }, [full, namedLimbs.length, points, route]);
+    return fitView(takenPoints, full);
+  }, [full, points, tree]);
+
+  // The first view is fitted directly, before paint. Every later step animates
+  // to its own fitted view so the tree never jumps or stays on an old pan.
+  useLayoutEffect(() => {
+    if (!full || !fittedView) return;
+    if (fittedTree.current === null) {
+      fittedTree.current = tree;
+      setView(fittedView);
+      return;
+    }
+    if (fittedTree.current === tree) return;
+    fittedTree.current = tree;
+    animateTo(fittedView);
+  }, [animateTo, fittedView, full, setView, tree]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey, true);
+    };
+  }, [fullscreen]);
 
   const focusJewel = useCallback(
     (nodeId: number) => {
@@ -279,20 +308,33 @@ export default function PassiveTreePoe1({
   );
 
   /**
-   * A numbered route entry resolves to its payoff's exact node id. Centring
-   * keeps the zoom the reader chose, pulses the node and scrolls the map back
-   * into view; the step, its allocation and the URL are never touched.
+   * A notable progression row resolves to its exact node id. Centring keeps the
+   * zoom the reader chose, pulses the node and scrolls the map back into view;
+   * the step, its allocation and the URL are never touched.
    */
-  const focusRouteNode = useCallback(
+  const focusNotable = useCallback(
     (nodeId: number) => {
       const point = points.get(nodeId);
-      if (!point || !full) return;
+      if (!point || !full || !view) return;
       hideTooltip();
-      setView((current) => (current ? centerView(point, current, full) : current));
+      animateTo(centerView(point, view, full));
       setPulseNode(nodeId);
       svg?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     },
-    [points, full, hideTooltip, svg],
+    [animateTo, points, full, hideTooltip, svg, view],
+  );
+
+  const hoverNotable = useCallback(
+    (nodeId: number | null, point?: { x: number; y: number }) => {
+      if (nodeId === null || !point) {
+        setTooltip(null);
+        return;
+      }
+      const node = byId.get(nodeId);
+      if (!node) return;
+      setTooltip({ node, x: point.x, y: point.y });
+    },
+    [byId],
   );
 
   useEffect(() => {
@@ -371,44 +413,33 @@ export default function PassiveTreePoe1({
               cy={node.y}
               r={r}
               fill={
-                progression.get(node.id) === 'new'
-                  ? '#78d6a0'
-                  : isTaken
-                    ? isNotable
-                      ? '#e0c070'
-                      : '#c9b27a'
-                    : node.keystone
-                      ? '#2a2118'
-                      : '#0b0d12'
+                isTaken
+                  ? isNotable
+                    ? '#e0c070'
+                    : '#c9b27a'
+                  : node.keystone
+                    ? '#2a2118'
+                    : '#0b0d12'
               }
               stroke={
-                progression.get(node.id) === 'new'
-                  ? '#b5ffce'
-                  : progression.get(node.id) === 'refunded'
-                    ? '#ff8b8b'
-                    : isTaken
-                      ? '#f0d898'
-                      : node.socket
-                        ? '#4a7fb5'
-                        : node.keystone
-                          ? '#8a6d3b'
-                          : '#3a4a60'
+                progression.get(node.id) === 'refunded'
+                  ? '#ff8b8b'
+                  : isTaken
+                    ? '#f0d898'
+                    : node.socket
+                      ? '#4a7fb5'
+                      : node.keystone
+                        ? '#8a6d3b'
+                        : '#3a4a60'
               }
               strokeWidth={strokeWidth}
               vectorEffect="non-scaling-stroke"
-              opacity={
-                focusChanges &&
-                progression.get(node.id) !== 'new' &&
-                progression.get(node.id) !== 'refunded'
-                  ? 0.16
-                  : 1
-              }
             />
           );
         })}
       </g>
     );
-  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt, focusChanges]);
+  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
 
   const artworkNodes = useMemo(() => {
     if (!treeArt || !geometry) return [];
@@ -567,11 +598,24 @@ export default function PassiveTreePoe1({
         nodeRadii.get(from) ?? 0,
         nodeRadii.get(to) ?? 0,
       );
-      return line ? [{
-        ...line,
-        isNew: previousTree !== undefined &&
-          (!previousTaken.has(from) || !previousTaken.has(to)),
-      }] : [];
+      return line ? [line] : [];
+    });
+    const removedEdges = refundedEdges.flatMap(([from, to]) => {
+      const a = points.get(from);
+      const b = points.get(to);
+      if (!a || !b) return [];
+      const ax = x(a.x);
+      const ay = y(a.y);
+      const bx = x(b.x);
+      const by = y(b.y);
+      if (!segmentVisible(ax, ay, bx, by)) return [];
+      const line = trimConnectionToNodes(
+        { x: ax, y: ay },
+        { x: bx, y: by },
+        nodeRadii.get(from) ?? 0,
+        nodeRadii.get(to) ?? 0,
+      );
+      return line ? [line] : [];
     });
     context.lineCap = 'round';
     context.lineJoin = 'round';
@@ -580,21 +624,25 @@ export default function PassiveTreePoe1({
       context.moveTo(edge.from.x, edge.from.y);
       context.lineTo(edge.to.x, edge.to.y);
     }
-    context.globalAlpha = focusChanges ? 0.16 : 1;
+    context.globalAlpha = 1;
     context.strokeStyle = TREE_CONNECTION.active.casingColor;
     context.lineWidth = TREE_CONNECTION.active.casingWidth;
     context.stroke();
-    for (const isNew of [false, true]) {
+    context.strokeStyle = TREE_CONNECTION.colors.poe1Allocated;
+    context.globalAlpha = TREE_CONNECTION.active.opacity;
+    context.lineWidth = TREE_CONNECTION.active.coreWidth;
+    context.stroke();
+    if (removedEdges.length > 0) {
       context.beginPath();
-      for (const edge of activeEdges) {
-        if (edge.isNew !== isNew) continue;
+      for (const edge of removedEdges) {
         context.moveTo(edge.from.x, edge.from.y);
         context.lineTo(edge.to.x, edge.to.y);
       }
-      context.strokeStyle = isNew
-        ? TREE_CONNECTION.colors.poe1New
-        : TREE_CONNECTION.colors.poe1Allocated;
-      context.globalAlpha = focusChanges && !isNew ? 0.16 : TREE_CONNECTION.active.opacity;
+      context.strokeStyle = TREE_CONNECTION.active.casingColor;
+      context.lineWidth = TREE_CONNECTION.active.casingWidth;
+      context.stroke();
+      context.strokeStyle = TREE_CONNECTION.colors.refunded;
+      context.globalAlpha = TREE_CONNECTION.active.opacity;
       context.lineWidth = TREE_CONNECTION.active.coreWidth;
       context.stroke();
     }
@@ -658,27 +706,23 @@ export default function PassiveTreePoe1({
       if (!nodeVisible(centerX, centerY, nodeRadius)) continue;
       context.beginPath();
       context.arc(centerX, centerY, nodeRadius, 0, Math.PI * 2);
-      context.fillStyle = change === 'new'
-        ? '#78d6a0'
-        : isTaken
-          ? isNotable
-            ? '#e0c070'
-            : '#c9b27a'
-          : node.keystone
-            ? '#2a2118'
-            : 'transparent';
-      context.globalAlpha = focusChanges && change !== 'new' && change !== 'refunded' ? 0.16 : 1;
+      context.fillStyle = isTaken
+        ? isNotable
+          ? '#e0c070'
+          : '#c9b27a'
+        : node.keystone
+          ? '#2a2118'
+          : 'transparent';
+      context.globalAlpha = 1;
       if (!frame || !images.get(frame.href)) context.fill();
-      context.strokeStyle = change === 'new'
-        ? '#b5ffce'
-        : change === 'refunded'
-          ? '#ff8b8b'
-          : isTaken
-            ? '#f0d898'
-            : node.socket
-              ? '#4a7fb5'
-              : node.keystone
-                ? '#8a6d3b'
+      context.strokeStyle = change === 'refunded'
+        ? '#ff8b8b'
+        : isTaken
+          ? '#f0d898'
+          : node.socket
+            ? '#4a7fb5'
+            : node.keystone
+              ? '#8a6d3b'
                 : '#3a4a60';
       context.lineWidth = strokeWidth;
       context.stroke();
@@ -691,6 +735,7 @@ export default function PassiveTreePoe1({
     points,
     previousTaken,
     radius,
+    refundedEdges,
     size.h,
     size.w,
     spritesVersion,
@@ -719,11 +764,20 @@ export default function PassiveTreePoe1({
         fromBase * TAKEN_SCALE,
         toBase * TAKEN_SCALE,
       );
-      return line ? [{
-        ...line,
-        isNew: previousTree !== undefined &&
-          (!previousTaken.has(from) || !previousTaken.has(to)),
-      }] : [];
+      return line ? [line] : [];
+    });
+    const removedEdges = refundedEdges.flatMap(([from, to]) => {
+      const a = points.get(from);
+      const b = points.get(to);
+      const fromNode = byId.get(from);
+      const toNode = byId.get(to);
+      if (!a || !b || !fromNode || !toNode) return [];
+      const fromBase = (fromNode.notable ? notableRadius : radius) *
+        (taken.has(from) ? TAKEN_SCALE : 1);
+      const toBase = (toNode.notable ? notableRadius : radius) *
+        (taken.has(to) ? TAKEN_SCALE : 1);
+      const line = trimConnectionToNodes(a, b, fromBase, toBase);
+      return line ? [line] : [];
     });
     return (
       <g
@@ -742,20 +796,39 @@ export default function PassiveTreePoe1({
               vectorEffect="non-scaling-stroke" />
           ))}
         </g>
-        {[false, true].map((isNew) => (
-          <g
-            key={String(isNew)}
-            stroke={isNew ? TREE_CONNECTION.colors.poe1New : TREE_CONNECTION.colors.poe1Allocated}
-            strokeOpacity={TREE_CONNECTION.active.opacity}
-            strokeWidth={TREE_CONNECTION.active.coreWidth}
-            opacity={focusChanges && !isNew ? 0.16 : 1}
-          >
-            {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
-              <line key={`${isNew}-${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
-                vectorEffect="non-scaling-stroke" />
-            ))}
+        <g
+          stroke={TREE_CONNECTION.colors.poe1Allocated}
+          strokeOpacity={TREE_CONNECTION.active.opacity}
+          strokeWidth={TREE_CONNECTION.active.coreWidth}
+        >
+          {activeEdges.map((edge, index) => (
+            <line key={`ac${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
+              vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+        {removedEdges.length > 0 && (
+          <g>
+            <g
+              stroke={TREE_CONNECTION.active.casingColor}
+              strokeWidth={TREE_CONNECTION.active.casingWidth}
+            >
+              {removedEdges.map((edge, index) => (
+                <line key={`rc${index}`} x1={edge.from.x} y1={edge.from.y}
+                  x2={edge.to.x} y2={edge.to.y} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
+            <g
+              stroke={TREE_CONNECTION.colors.refunded}
+              strokeOpacity={TREE_CONNECTION.active.opacity}
+              strokeWidth={TREE_CONNECTION.active.coreWidth}
+            >
+              {removedEdges.map((edge, index) => (
+                <line key={`rr${index}`} x1={edge.from.x} y1={edge.from.y}
+                  x2={edge.to.x} y2={edge.to.y} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
           </g>
-        ))}
+        )}
       </g>
     );
   }, [
@@ -763,13 +836,86 @@ export default function PassiveTreePoe1({
     points,
     byId,
     tree,
+    taken,
     takenNotable,
     radius,
     notableRadius,
     previousTree,
     previousTaken,
+    refundedEdges,
     treeArt,
-    focusChanges,
+  ]);
+
+  const nextLayer = useMemo(() => {
+    if (!geometry || !nextTree) return null;
+    const nextNodes = nextTree.nodes.filter((node) => !taken.has(node.id));
+    const nextEdges = nextTree.edges.filter(([from, to]) =>
+      !taken.has(from) || !taken.has(to));
+    if (nextNodes.length === 0 && nextEdges.length === 0) return null;
+    const radiusOf = (id: number) => {
+      const node = byId.get(id);
+      if (!node) return radius;
+      const base = node.notable ? notableRadius : radius;
+      return base * (taken.has(id) ? TAKEN_SCALE : 1);
+    };
+    return (
+      <g pointerEvents="none">
+        <g
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          stroke={TREE_CONNECTION.colors.poe1New}
+          strokeOpacity={TREE_CONNECTION.active.opacity}
+          strokeWidth={TREE_CONNECTION.active.coreWidth}
+        >
+          {nextEdges.map(([from, to], index) => {
+            const a = points.get(from);
+            const b = points.get(to);
+            if (!a || !b) return null;
+            const line = trimConnectionToNodes(a, b, radiusOf(from), radiusOf(to));
+            return line ? (
+              <line
+                key={`next-e-${index}`}
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : null;
+          })}
+        </g>
+        <g>
+          {nextNodes.map(({ id }) => {
+            const point = points.get(id);
+            const node = byId.get(id);
+            if (!point || !node) return null;
+            const r = node.notable ? notableRadius : radius;
+            return (
+              <circle
+                key={`next-n-${id}`}
+                cx={point.x}
+                cy={point.y}
+                r={r}
+                fill="#78d6a0"
+                stroke="#b5ffce"
+                strokeWidth={strokeWidth}
+                vectorEffect="non-scaling-stroke"
+              />
+            );
+          })}
+        </g>
+      </g>
+    );
+  }, [
+    byId,
+    geometry,
+    nextTree,
+    notableRadius,
+    points,
+    radius,
+    strokeWidth,
+    taken,
   ]);
 
   const jewelLayer = useMemo(() => {
@@ -780,6 +926,7 @@ export default function PassiveTreePoe1({
           const point = points.get(nodeId);
           if (!point) return null;
           const size = Math.max(radius * 2.1, 5);
+          const icon = poe1IconUrl('base', jewel.base, import.meta.env.BASE_URL);
           return (
             <g key={`jewel-${nodeId}`} pointerEvents="none">
               <rect
@@ -793,6 +940,16 @@ export default function PassiveTreePoe1({
                 strokeWidth={strokeWidth}
                 vectorEffect="non-scaling-stroke"
               />
+              {icon && (
+                <image
+                  href={icon}
+                  x={point.x - size * 1.5}
+                  y={point.y - size * 1.5}
+                  width={size * 3}
+                  height={size * 3}
+                  preserveAspectRatio="xMidYMid meet"
+                />
+              )}
               <title>{`${jewel.label}: ${jewel.base}`}</title>
             </g>
           );
@@ -847,169 +1004,6 @@ export default function PassiveTreePoe1({
       pointerEvents="none"
     />
   ) : null;
-
-  // A new step is a new set of directions; a limb index from the last one means
-  // nothing here.
-  useEffect(() => {
-    setHoveredLimb(null);
-    setPinnedLimb(null);
-  }, [route]);
-
-  /**
-   * Numbers on the first node of each direction, and — while one direction is
-   * hovered or pinned — that limb drawn over the tree in its own colour.
-   *
-   * Not a scrim: covering the constellation to isolate one limb leaves a few
-   * dots of highlight on a dark page, which reads as "the map broke". The map
-   * stays readable; the chosen direction gets thick coloured edges and a ring on
-   * every node, and the other badges step back.
-   *
-   * Sizes are in tree units derived from the view, so a badge stays the same
-   * number of pixels at every zoom — the nodes themselves shrink to dots when
-   * the whole constellation is in frame.
-   */
-  const routeLayer = useMemo(() => {
-    if (!geometry || !view || !route) return null;
-    const named = route.limbs.filter((limb) => limb.payoff !== null);
-    if (named.length < 2) return null;
-    const focusIndex = hoveredLimb ?? pinnedLimb;
-    const focused = focusIndex === null ? undefined : route.limbs[focusIndex];
-    const focusedSet = focused ? new Set(focused.nodes) : null;
-    // `scale` is the component's own CSS pixels per tree unit, which already
-    // accounts for the axis the view is letterboxed on. Deriving this from the
-    // element width instead made every badge half size on a portrait view.
-    const unitsPerPx = scale > 0 ? 1 / scale : 0;
-    if (unitsPerPx <= 0) return null;
-    const badgeRadius = 11 * unitsPerPx;
-    /**
-     * A node is a couple of pixels wide at whole-tree zoom, so the ring has to
-     * be a pixel count too — but only just bigger than the node, or the rings
-     * dwarf the badge that carries the number.
-     */
-    const ringOf = (id: number) =>
-      Math.max((byId.get(id)?.notable ? notableRadius : radius) * 1.7, 4 * unitsPerPx);
-
-    return (
-      <>
-        {focused && focusedSet && (
-          <g pointerEvents="none">
-            <g
-              stroke={limbColour(route.limbs.indexOf(focused))}
-              strokeWidth={strokeWidth * 3.2}
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              opacity={0.95}
-            >
-              {tree.edges
-                .filter(([from, to]) => focusedSet.has(from) && focusedSet.has(to))
-                .map(([from, to]) => {
-                  const a = points.get(from);
-                  const b = points.get(to);
-                  if (!a || !b) return null;
-                  return <line key={`r${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
-                })}
-            </g>
-            <g
-              fill="none"
-              stroke={limbColour(route.limbs.indexOf(focused))}
-              strokeWidth={strokeWidth * 1.8}
-              vectorEffect="non-scaling-stroke"
-            >
-              {focused.nodes.map((id) => {
-                const point = points.get(id);
-                if (!point) return null;
-                return (
-                  <circle key={`rr${id}`} cx={point.x} cy={point.y} r={ringOf(id)} />
-                );
-              })}
-            </g>
-            <g>
-              {focused.nodes.map((id) => {
-                const point = points.get(id);
-                const node = byId.get(id);
-                if (!point) return null;
-                return (
-                  <circle
-                    key={`rn${id}`}
-                    cx={point.x}
-                    cy={point.y}
-                    r={Math.max((node?.notable ? notableRadius : radius) * TAKEN_SCALE, 2.4 * unitsPerPx)}
-                    fill={limbColour(route.limbs.indexOf(focused))}
-                  />
-                );
-              })}
-            </g>
-            {focused.payoff && points.get(focused.payoff.id) && (
-              <circle
-                cx={points.get(focused.payoff.id)!.x}
-                cy={points.get(focused.payoff.id)!.y}
-                r={13 * unitsPerPx}
-                fill="none"
-                stroke={limbColour(route.limbs.indexOf(focused))}
-                strokeWidth={strokeWidth * 2}
-                vectorEffect="non-scaling-stroke"
-                opacity={0.9}
-              />
-            )}
-          </g>
-        )}
-        <g pointerEvents="none">
-          {named.map((limb) => {
-            const at = points.get(limb.entry);
-            if (!at) return null;
-            const to = limb.payoff ? points.get(limb.payoff.id) : undefined;
-            // Sit the badge outside the limb so it never covers the path it labels.
-            const awayX = to && (to.x !== at.x || to.y !== at.y) ? at.x - to.x : 0;
-            const awayY = to && (to.x !== at.x || to.y !== at.y) ? at.y - to.y : -1;
-            const length = Math.hypot(awayX, awayY) || 1;
-            const x = at.x + (awayX / length) * badgeRadius * 1.9;
-            const y = at.y + (awayY / length) * badgeRadius * 1.9;
-            const colour = limbColour(route.limbs.indexOf(limb));
-            const faded = Boolean(focused) && focused !== limb;
-            return (
-              <g key={`badge-${limb.entry}-${limb.rank}`} opacity={faded ? 0.3 : 1}>
-                {/* Solid, like the list's colour dots: an outline badge is a
-                    smudge at the scale a whole-tree view actually draws. */}
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={badgeRadius}
-                  fill={colour}
-                  stroke="#0b0d12"
-                  strokeWidth={strokeWidth * 1.5}
-                  vectorEffect="non-scaling-stroke"
-                />
-                <text
-                  x={x}
-                  y={y + badgeRadius * 0.36}
-                  textAnchor="middle"
-                  fill="#0b0d12"
-                  fontSize={badgeRadius * 1.2}
-                  fontWeight={700}
-                  fontFamily="inherit"
-                >
-                  {limb.rank}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-      </>
-    );
-  }, [
-    byId,
-    geometry,
-    hoveredLimb,
-    notableRadius,
-    pinnedLimb,
-    points,
-    radius,
-    route,
-    scale,
-    strokeWidth,
-    tree,
-    view,
-  ]);
 
   // One transparent surface covers the tree, so pointer picking happens in tree
   // units. A circle per node rewrote thousands of SVG attributes on every wheel
@@ -1241,8 +1235,46 @@ export default function PassiveTreePoe1({
   };
 
   return (
-    <figure className="relative">
-      <div className="relative">
+    <figure
+      className={
+        fullscreen
+          ? 'fixed inset-0 z-[60] flex flex-col gap-3 overflow-hidden bg-ink-950 p-3 sm:p-5'
+          : 'relative'
+      }
+    >
+      {fullscreen && (
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onPreviousStep}
+            disabled={!onPreviousStep}
+            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            ← Previous step
+          </button>
+          <span className="min-w-0 flex-1 truncate text-center text-xs font-medium text-zinc-200">
+            {label}
+          </span>
+          <button
+            type="button"
+            onClick={onNextStep}
+            disabled={!onNextStep}
+            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Next step →
+          </button>
+        </div>
+      )}
+      <div
+        className={
+          fullscreen
+            ? 'grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)_auto_auto] gap-2 overflow-hidden lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-3'
+            : 'grid gap-3'
+        }
+      >
+      <div className={fullscreen
+        ? 'relative min-h-0 min-w-0 lg:col-start-1 lg:row-start-1'
+        : 'relative min-w-0'}>
       {treeArt && (
         <canvas
           ref={artworkCanvas}
@@ -1258,7 +1290,9 @@ export default function PassiveTreePoe1({
         aria-label={`Passive tree at ${label}: ${tree.nodes.length} points, ${tree.notables.length} notables, ${tree.jewels?.length ?? 0} jewels`}
         aria-describedby={instructionsId}
         aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft"
-        className={`relative h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 ${
+        className={`relative ${
+          fullscreen ? 'h-full' : 'h-[34rem]'
+        } w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 ${
           treeArt ? 'bg-transparent' : 'bg-[#0b0d12]'
         } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400`}
         onPointerDown={onPointerDown}
@@ -1273,13 +1307,12 @@ export default function PassiveTreePoe1({
         {staticLayer}
         {takenLayer}
         {nodeLayer}
+        {nextLayer}
         {jewelLayer}
         {pulseLayer}
         {hoverLayer}
-        {routeLayer}
         {hitLayer}
       </svg>
-      </div>
 
       <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-ink-600 bg-ink-950/85 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
         <span>
@@ -1331,36 +1364,9 @@ export default function PassiveTreePoe1({
         </button>
         <button
           type="button"
-          aria-pressed={focusChanges}
-          disabled={previousTree === undefined}
           onClick={() => {
             hideTooltip();
-            const next = !focusChanges;
-            setFocusChanges(next);
-            const changed = tree.nodes.filter((node) => {
-              const change = progression.get(node.id);
-              return change === 'new' || change === 'refunded';
-            });
-            if (next && changed.length > 0 && full) {
-              setView(fitView(changed, full));
-            } else if (!next && full) {
-              setView(fitView(tree.nodes, full));
-            }
-          }}
-          className={`rounded border px-2 py-1 text-xs ${
-            focusChanges
-              ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
-              : 'border-ink-600 bg-ink-900/80 text-zinc-300 hover:text-gold-300'
-          } disabled:cursor-not-allowed disabled:opacity-40`}
-          title="Dim everything that did not change at this checkpoint"
-        >
-          changes
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            hideTooltip();
-            setView((current) => (full ? fitView(tree.nodes, full) : current));
+            if (fittedView) setView(fittedView);
           }}
           className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
         >
@@ -1368,15 +1374,54 @@ export default function PassiveTreePoe1({
         </button>
         <button
           type="button"
+          aria-label={fullscreen ? 'Exit full screen' : 'Full screen'}
+          title={fullscreen ? 'Exit full screen' : 'Full screen'}
+          aria-pressed={fullscreen}
           onClick={() => {
             hideTooltip();
-            setView(full);
+            setFullscreen((current) => !current);
           }}
-          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+          className={`rounded border px-2 py-1 text-xs ${
+            fullscreen
+              ? 'border-gold-400/60 bg-gold-400/10 text-gold-200'
+              : 'border-ink-600 bg-ink-900/80 text-zinc-300 hover:text-gold-300'
+          }`}
         >
-          all
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            className="size-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {fullscreen
+              ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
+              : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}
+          </svg>
         </button>
       </div>
+      </div>
+
+      {notableProgress.length > 0 && (
+        <aside
+          aria-label="Notable progression"
+          className={
+            fullscreen
+              ? 'max-h-[32dvh] min-h-0 min-w-0 overflow-y-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-none'
+              : 'min-w-0'
+          }
+        >
+          <NotableProgressList
+            entries={notableProgress}
+            onFocusNode={focusNotable}
+            onHoverNode={hoverNotable}
+            treeArt={treeArt}
+          />
+        </aside>
+      )}
 
       {tooltip && (
         <div
@@ -1421,6 +1466,13 @@ export default function PassiveTreePoe1({
         </div>
       )}
 
+      <div
+        className={
+          fullscreen
+            ? 'max-h-[22dvh] min-h-0 min-w-0 overflow-y-auto rounded-lg border border-ink-700 bg-ink-950/80 p-2.5 lg:col-start-1 lg:row-start-2 lg:max-h-[32dvh]'
+            : 'min-w-0'
+        }
+      >
       <p id={instructionsId} className="sr-only">
         Passive tree, one focus stop. Use the arrow keys to move to the nearest
         node in that direction; its name, type, allocation and stats are
@@ -1435,9 +1487,8 @@ export default function PassiveTreePoe1({
         node to read it; click to pin it, and scrolling or Escape dismisses it. With the
         tree focused, the arrow keys step between neighbouring nodes and announce them.
         Scroll to zoom; drag pans once you are zoomed in.
-        {namedLimbs.length >= 2 ? ' This step grows points in more than one direction, so it opens on those points.' : ''}{' '}
-        <span className="text-zinc-300">fit</span> frames the points you took,{' '}
-        <span className="text-zinc-300">all</span> shows the whole tree.
+        <span className="text-zinc-300"> fit</span> frames the points you took; green
+        marks the next step's additions.
       </figcaption>
 
       <p className="sr-only" role="status" aria-live="polite">
@@ -1445,20 +1496,14 @@ export default function PassiveTreePoe1({
       </p>
 
       <p className="sr-only" aria-live="polite">
-        {previousTree
-          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the comparison checkpoint.'
-          : 'No comparison checkpoint is available. The allocation is shown without change highlighting.'}
+        {nextTree
+          ? 'Tree preview: green nodes and lines are the next step\'s additions, gold nodes are allocated now, and red outlined nodes were refunded since the comparison checkpoint.'
+          : 'The allocation is shown without next-step preview highlighting.'}
       </p>
       <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
-        {previousTree ? (
-          <>
-            <li><span className="text-emerald-300">●</span> New</li>
-            <li><span className="text-gold-300">●</span> Retained</li>
-            <li><span className="text-rose-300">○</span> Refunded</li>
-          </>
-        ) : (
-          <li>No comparison checkpoint — change highlighting is unavailable.</li>
-        )}
+        <li><span className="text-emerald-300">●</span> Next step</li>
+        <li><span className="text-gold-300">●</span> Allocated</li>
+        <li><span className="text-rose-300">○</span> Refunded</li>
       </ul>
 
       {tree.jewels && tree.jewels.length > 0 && (
@@ -1482,18 +1527,8 @@ export default function PassiveTreePoe1({
         </div>
       )}
 
-      {route && (
-        <TreeRouteList
-          limbs={route.limbs}
-          added={route.limbs.reduce((sum, limb) => sum + limb.points, 0)}
-          hovered={hoveredLimb}
-          pinned={pinnedLimb}
-          onHover={setHoveredLimb}
-          onPin={(index) => setPinnedLimb((current) => (current === index ? null : index))}
-          onFocusNode={focusRouteNode}
-          treeArt={treeArt}
-        />
-      )}
+      </div>
+      </div>
     </figure>
   );
 }

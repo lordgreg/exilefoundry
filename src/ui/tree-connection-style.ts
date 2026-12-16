@@ -18,6 +18,7 @@ export const TREE_CONNECTION = {
     poe2New: '#4ade80',
     ascendancyAllocated: '#e5be68',
     ascendancyNew: '#65d997',
+    refunded: '#ff8b8b',
   },
 } as const;
 
