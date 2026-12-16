@@ -202,6 +202,7 @@ test('reports prices and tier changes separately, without changing unchanged sna
     const report = createMarketReport('poe2');
     const fetchJson = createCachedFetcher({
       cacheDirectory: directory, report,
+      retryOptions: { sleep: async () => {} },
       fetchImpl: async (url) => {
         if (url.endsWith('/leagues')) return new Response(JSON.stringify(leagues), { status: 200, headers: { etag: '"league"' } });
         if (fail) return new Response(null, { status: 503 });
@@ -244,6 +245,8 @@ test('reports prices and tier changes separately, without changing unchanged sna
     const newBytes = await readFile(outputPath);
     assert.notDeepEqual(newBytes, bytes);
     const failed = await run(repriced, { fail: true });
+    assert.match(failed.error, /HTTP 503/);
+    assert.match(failed.error, /4\/4|4 attempts|attempt 4/i);
     assert.equal(failed.freshness, 'failed');
     assert.equal(failed.pricesRetrieved, null);
     assert.equal(failed.changedTiers, null);

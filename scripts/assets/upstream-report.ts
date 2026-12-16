@@ -9,6 +9,7 @@
  */
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { fetchWithRetry } from '../lib/retry-fetch.mjs';
 import type { OfficialTreeGame, OfficialTreeKind, OfficialTreeSource } from
   '../../src/core/assets/official-tree/sources.ts';
 import { officialTreeSources } from '../../src/core/assets/official-tree/sources.ts';
@@ -468,22 +469,7 @@ export interface GithubClientOptions {
   readonly token?: string | null;
   readonly fetchImpl?: typeof fetch;
   readonly baseUrl?: string;
-}
-
-function describeGithubFailure(
-  status: number,
-  body: unknown,
-  headers: { get(name: string): string | null },
-): string {
-  const message = isPlainObject(body) && typeof body.message === 'string' ? body.message : null;
-  const rateLimited = headers.get('x-ratelimit-remaining') === '0';
-  if (rateLimited) {
-    const reset = headers.get('x-ratelimit-reset');
-    const seconds = reset && /^\d+$/.test(reset) ? Number(reset) : null;
-    const when = seconds === null ? '' : `; resets at ${new Date(seconds * 1000).toISOString()}`;
-    return `GitHub API rate limit exceeded (HTTP ${status})${when}`;
-  }
-  return `GitHub API request failed (HTTP ${status})${message ? `: ${message}` : ''}`;
+  readonly sleep?: (ms: number) => Promise<void>;
 }
 
 export function createGithubClient(options: GithubClientOptions = {}): GithubClient {
@@ -500,8 +486,9 @@ export function createGithubClient(options: GithubClientOptions = {}): GithubCli
       if (options.token && new URL(url).host === 'api.github.com') {
         headers.authorization = `Bearer ${options.token}`;
       }
-      const response = await fetchImpl(url, { headers });
-      const text = await response.text();
+      const { response, data: text } = await fetchWithRetry(url, { headers }, {
+        fetchImpl, timeoutMs: 30_000, read: 'text', sleep: options.sleep,
+      });
       let body: unknown = null;
       if (text !== '') {
         try {
@@ -510,7 +497,6 @@ export function createGithubClient(options: GithubClientOptions = {}): GithubCli
           body = text;
         }
       }
-      if (!response.ok) throw new Error(describeGithubFailure(response.status, body, response.headers));
       return { body, headers: response.headers };
     },
   };

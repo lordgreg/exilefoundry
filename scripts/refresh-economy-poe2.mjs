@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
+import { fetchWithRetry } from './lib/retry-fetch.mjs';
 import { createMarketReport, fetchMarketRequest, finishMarketRequests, priorSnapshot, recordMarketRequest, recordSnapshot, recordMarketFailure, writeMarketReport } from './economy-report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -108,7 +109,7 @@ export function cachePath(cacheDirectory, endpoint) {
   return resolve(cacheDirectory, `${key}.json`);
 }
 
-export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch, report } = {}) {
+export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch, report, retryOptions = {} } = {}) {
   return async (path) => {
     const cacheFile = cachePath(cacheDirectory, path);
     const cache = await readFile(cacheFile, 'utf8').then(JSON.parse).catch(() => null);
@@ -119,9 +120,8 @@ export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch,
       'user-agent': 'ExileFoundry economy refresh (+https://exilefoundry.app)',
     };
     if (validCache) headers['if-none-match'] = cache.etag;
-    const response = await fetchImpl(`${BASE}${path}`, {
-      headers,
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+    const { response, data: body } = await fetchWithRetry(`${BASE}${path}`, { headers }, {
+      ...retryOptions, fetchImpl, timeoutMs: TIMEOUT_MS, acceptStatuses: [304], read: 'json',
     });
     if (response.status === 304) {
       if (!validCache) throw new Error(`${path}: HTTP 304 without a valid matching cache entry`);
@@ -129,8 +129,6 @@ export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch,
         cacheStoredAt: cache.storedAt ?? null, baselineStoredAt: cache.storedAt ?? null });
       return cache.body;
     }
-    if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-    const body = await response.json();
     validateResponse(path, body);
     const etag = response.headers.get('etag');
     const storedAt = etag ? new Date().toISOString() : null;

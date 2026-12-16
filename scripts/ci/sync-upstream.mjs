@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /** Transactional upstream refresh in a disposable Actions checkout. */
 import { spawnSync, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BOT_EMAIL, findNonBotCommits, parseCommitLines, shouldDispatchCI, unexpectedPaths } from './propose-refresh.mjs';
@@ -105,9 +106,15 @@ export async function runSource(source, { validate } = {}) {
   const start = git('rev-parse', 'HEAD');
   const started = Date.now();
   let report = {}, paths = [], validation = 'not run';
+  const diagnosticsDir = mkdtempSync(join(process.env.RUNNER_TEMP || tmpdir(), 'upstream-fetch-'));
+  const diagnosticsPath = join(diagnosticsDir, 'requests.jsonl');
+  const previousDiagnostics = process.env.UPSTREAM_FETCH_DIAGNOSTICS;
+  process.env.UPSTREAM_FETCH_DIAGNOSTICS = diagnosticsPath;
+  const fetchDiagnostics = () => existsSync(diagnosticsPath)
+    ? readFileSync(diagnosticsPath, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
   const observe = fields => { report = { ...report, ...fields }; };
   const finish = outcome => ({ ...report, ...outcome, id: source.id,
-    durationMs: Date.now() - started, market: marketMetrics(source.id) });
+    durationMs: Date.now() - started, market: marketMetrics(source.id), fetchDiagnostics: fetchDiagnostics() });
   try {
     observe(await source.run({ observe }));
     git('add', '-A');
@@ -135,6 +142,10 @@ export async function runSource(source, { validate } = {}) {
     console.error(`${source.id}: ${error.message}`);
     return finish({ status: 'failed (rolled back)', detail: String(error.message).slice(0, 800),
       paths: 0, changedFiles: [], attemptedFiles: paths, validation });
+  } finally {
+    if (previousDiagnostics === undefined) delete process.env.UPSTREAM_FETCH_DIAGNOSTICS;
+    else process.env.UPSTREAM_FETCH_DIAGNOSTICS = previousDiagnostics;
+    rmSync(diagnosticsDir, { recursive: true, force: true });
   }
 }
 
@@ -161,6 +172,7 @@ export function reportBody(reports, commits) {
     '|---|---|---|---|---|---|---|',
     ...reports.map(r => `| ${cell(r.id)} | ${cell(r.before)} | ${cell(r.after)} | ${cell(status(r))} | ${duration(r.durationMs)} | ${cell(r.validation)} | ${cell([r.commit, r.paths ? `${r.paths} files` : '', r.detail].filter(Boolean).join('; '))} |`),
     ...marketTable(reports),
+    ...reports.flatMap(r => (r.fetchDiagnostics || []).map(note => `- ${cell(r.id)} / HTTP: ${cell(note)}`)),
     '', 'Pending commits (including earlier runs):', '', ...commits.map(c => '- ' + cell(c)),
     '', 'Changed paths by source:', '', ...reports.filter(r => r.changedFiles?.length || r.attemptedFiles?.length).map(r => `- **${cell(r.id)}** ${r.attemptedFiles?.length ? '(attempted; rolled back)' : ''}: ${cell(((r.changedFiles?.length ? r.changedFiles : r.attemptedFiles).slice(0, 30).join(', ') + ((r.changedFiles?.length || r.attemptedFiles?.length) > 30 ? ' (additional paths omitted)' : '')))}`),
     '',

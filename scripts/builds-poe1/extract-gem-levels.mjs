@@ -20,6 +20,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { maskTimestamps, writeGenerated } from '../lib/write-generated.mjs';
+import { fetchWithRetry } from '../lib/retry-fetch.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,14 +31,9 @@ const base = JSON.parse(
 const ref = base.meta.ref;
 const source = `https://raw.githubusercontent.com/repoe-fork/repoe-fork.github.io/${ref}/data/gems.json`;
 
-const response = await fetch(source, {
+const { data: raw } = await fetchWithRetry(source, {
   headers: { 'user-agent': 'ExileFoundry/0.1 (+https://exilefoundry.app)' },
-});
-if (!response.ok) {
-  console.error(`gems: ${response.status} ${response.statusText} from ${source}`);
-  process.exit(1);
-}
-const raw = await response.text();
+}, { timeoutMs: 90_000, read: 'text' });
 const gems = JSON.parse(raw);
 
 /** "Minion Damage Support" is what players call "Minion Damage". */

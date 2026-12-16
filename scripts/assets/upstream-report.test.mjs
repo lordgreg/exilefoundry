@@ -216,3 +216,27 @@ test('the GitHub token is only sent to api.github.com', async () => {
   assert.equal(calls[1].authorization, 'Bearer secret-token');
   assert.equal(calls[2].authorization, null);
 });
+
+test('GitHub API retries transient head requests and body transport errors, never retries a 404', async () => {
+  const calls = [];
+  const client = createGithubClient({
+    token: 'secret-token',
+    sleep: async () => {},
+    fetchImpl: async (url, init) => {
+      calls.push({ url, authorization: init.headers.authorization, signal: init.signal });
+      if (calls.length === 1) throw new TypeError('fetch failed', { cause: Object.assign(new Error('socket reset'), { code: 'ECONNRESET' }) });
+      if (calls.length === 2) return {
+        ok: true, status: 200, headers: new Headers(),
+        text: async () => { throw new TypeError('terminated', { cause: Object.assign(new Error(), { code: 'UND_ERR_SOCKET' }) }); },
+      };
+      if (calls.length === 3) return Response.json({ sha: MOVED_COMMIT });
+      return Response.json({ message: 'Not Found' }, { status: 404 });
+    },
+  });
+  assert.equal((await client.get('/repos/example/project/commits/master')).body.sha, MOVED_COMMIT);
+  assert.equal(calls.length, 3);
+  assert.equal(new Set(calls.map(call => call.signal)).size, 3);
+  await assert.rejects(() => client.get('/repos/example/project/commits/absent'), /HTTP 404.*attempt 1\/4/);
+  assert.equal(calls.length, 4);
+  assert.ok(calls.every(call => call.authorization === 'Bearer secret-token'));
+});
