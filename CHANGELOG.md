@@ -2,9 +2,19 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 1.4.0 — 2026-12-16
 
-- **The PoE 1 catalogue now contains 14 guides.** Eleven low-adoption guides are removed.
+Gameplay videos, PoE 1 guide curation and build tool refinements
+
+- **Build guides link out to creator gameplay videos.** Each guide Introduction can show an optional gameplay video card with local key art, creator, patch, duration, variant caveat and an outbound YouTube link. All 22 PoE 2 guides and all 14 PoE 1 guides carry video metadata; cards never embed a player or load YouTube thumbnails, keeping the site's zero runtime network calls.
+- **The PoE 1 catalogue now contains 14 guides.** Eleven lower-adoption guides are removed from the authored seeds, compiled builds, cover art and filters.
+- **Righteous Fire Chieftain is reworked for 3.30.** The Covens guide now runs Righteous Fire from Normal Lab with capped fire resistance, maximum fire resistance passives, life recovery and Enduring Cry, while Fire Trap covers single-target boss damage.
+- **Find my build adds a fun-factor picker.** Players can pick what they enjoy from ten editorial fun ratings and receive a ranked match score; playstyles with a single candidate skip the extra step.
+- **Inventory items show their armour base.** Item tooltips and compact slot markers identify armour, evasion, energy shield and hybrid base attributes on guides for both games.
+- **PoE 1 filter gear follows the authored Inventory.** Highlighted weapon and armour bases derive from the guide's equipped snapshots instead of a shared slot default.
+- **PoE 1 gem link bars follow the socket grid.** A 3-link or 5-link item no longer shows a stray link line toward an unlinked solo gem.
+- **Passive tree progression is easier to follow.** Trees fit and animate to the current allocation, preview the next step's additions in green and refunded connections in red, list cumulative notables with hover tooltips and animated focus, and add fullscreen step navigation; PoE 1 jewel sockets show jewel artwork.
+- **Upstream refresh workflows recover from transient HTTP failures.** CI retries temporary upstream failures with safe diagnostics while preserving last-known-good data.
 
 ## 1.3.0 — 2026-12-15
 
