@@ -327,6 +327,7 @@ for (const file of files) {
     changelog: fields.changelog,
     wickerman: fields.wickerman,
     stepPlans: fields.stepPlans,
+    ...(fields.gameplayVideo ? { gameplayVideo: fields.gameplayVideo } : {}),
     ...(fields.steps ? { steps: fields.steps } : {}),
     gemInfo: fields.gemInfo,
     seedHash,

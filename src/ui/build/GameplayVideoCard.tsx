@@ -1,0 +1,57 @@
+import { useState } from 'react';
+import type { GameplayVideo } from '../../core/builds/types.ts';
+
+export default function GameplayVideoCard({
+  video,
+  artSrc,
+}: {
+  video: GameplayVideo;
+  artSrc?: string;
+}) {
+  const [artFailed, setArtFailed] = useState(false);
+  const showArt = Boolean(artSrc) && !artFailed;
+
+  return (
+    <a
+      href={video.url}
+      target="_blank"
+      rel="noreferrer noopener"
+      title={`${video.title} — ${video.channel}`}
+      className="group grid grid-cols-1 gap-3 rounded-[11px] border border-ink-700 bg-ink-900/45 p-2.5 no-underline transition-colors hover:border-gold-400/55 hover:bg-ink-900/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:grid-cols-[13.75rem_minmax(0,1fr)]"
+    >
+      <span className="relative aspect-video overflow-hidden rounded-lg border border-ink-700 bg-ink-800 sm:aspect-auto sm:min-h-[124px]">
+        {showArt && (
+          <img
+            src={artSrc}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-top opacity-75"
+            onError={() => setArtFailed(true)}
+          />
+        )}
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
+        <span className="absolute left-1/2 top-1/2 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold-300/75 bg-ink-950/80 text-gold-300 shadow-lg">
+          <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-0.5 h-3.5 w-3.5 fill-current">
+            <path d="M1 1.1v9.8L9 6 1 1.1Z" />
+          </svg>
+        </span>
+      </span>
+      <span className="flex min-w-0 flex-col gap-1 px-1 pb-1 pt-0.5 sm:pr-1">
+        <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+          Gameplay video
+        </span>
+        <span className="text-sm font-semibold leading-snug text-white">{video.title}</span>
+        <span className="text-[10px] leading-relaxed text-zinc-400">
+          <span className="font-medium text-gold-300">{video.channel}</span> · {video.patch}
+          {video.duration ? ` · ${video.duration}` : ''}
+        </span>
+        {video.note && (
+          <span className="text-[10px] leading-relaxed text-zinc-400">{video.note}</span>
+        )}
+        <span className="mt-auto inline-flex items-center gap-1 pt-1 text-[11px] font-semibold text-gold-300">
+          Watch on YouTube <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </span>
+      </span>
+    </a>
+  );
+}

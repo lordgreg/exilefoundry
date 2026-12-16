@@ -25,6 +25,7 @@ import type { BuildRatings, FunRatings } from '../core/builds/ratings.ts';
 import type {
   BuildChangelogEntry,
   BuildTradeoff,
+  GameplayVideo,
   GearItem,
   SkillGroup,
 } from '../core/builds/types.ts';
@@ -96,6 +97,7 @@ export interface Poe2Guide {
   family?: string;
   mainSkill: string;
   summary: string;
+  gameplayVideo?: GameplayVideo;
   pros?: BuildTradeoff[];
   cons?: BuildTradeoff[];
   ratings?: BuildRatings;
