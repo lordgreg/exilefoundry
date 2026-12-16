@@ -126,12 +126,16 @@ export interface BuildIndexEntry {
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
   /**
-   * Filter slots for the build. The compiler derives the equipment slots from
-   * the gear profile used for the pinned measurements; a seed may override any slot (D15),
+   * Filter slots per PoE 1 filter phase, derived from the authored Inventory
+   * (measurements) for each phase. A seed may still override any slot (D15),
    * and a null slot removes the default, e.g. a two-handed build has no
    * offhand.
    */
-  filter?: { slots: Partial<Record<ItemSlot, SlotSpec | null>> };
+  filter?: {
+    phases: Partial<Record<'leveling' | 'endgame', {
+      slots: Partial<Record<ItemSlot, SlotSpec | null>>;
+    }>>;
+  };
 }
 
 /**

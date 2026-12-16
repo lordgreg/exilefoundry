@@ -8,6 +8,8 @@ import { parsePoe2FilterMetadata } from './filter-metadata.ts';
 import { POE2_LOCAL_CATALOGUE_IDS } from './local-catalogue.ts';
 import { encodePoe2CandidateHash } from './candidate-state.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
+import { poe2CanonicalCheckpoint } from '../../core/poe2/guide-checkpoints.ts';
+import { poe2BaseItem } from '../../core/data/poe2-items.ts';
 import pathfinderGuide from '../../builds-poe2/poisonburst-arrow-pathfinder.json';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
@@ -44,7 +46,7 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
-  it('derives the gear focus of each build from its family', () => {
+  it('derives the gear focus of each build from its authored Inventory', () => {
     expect(pathfinderBuild.name).toBe(pathfinderGuide.name);
 
     const bow = compileLocalPoe2Filter({
@@ -58,13 +60,23 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(bow.ok, bow.ok ? '' : JSON.stringify(bow.diagnostics)).toBe(true);
     if (!bow.ok) return;
-    const bowClasses = classValues(bow.rules ?? [], 'Show');
-    expect(bowClasses).toEqual(
-      expect.arrayContaining(['Bows', 'Crossbows', 'Quivers']),
-    );
-    // The bow family never shows a caster weapon.
-    expect(bowClasses).not.toContain('Wands');
-    // Off-focus equipment is hidden instead of falling through to the fallback.
+    expect(bow.evaluate({
+      className: 'Bows', baseType: 'Crude Bow', rarity: 'Magic',
+      itemLevel: 5, areaLevel: 5,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
+    expect(bow.evaluate({
+      className: 'Quivers', baseType: 'Broadhead Quiver', rarity: 'Magic',
+      itemLevel: 5, areaLevel: 5,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
+    // Inventory selects bows, not every bow-family class or base.
+    expect(bow.evaluate({
+      className: 'Crossbows', baseType: 'Makeshift Crossbow', rarity: 'Magic',
+      itemLevel: 5, areaLevel: 5,
+    })).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(bow.evaluate({
+      className: 'Bows', baseType: 'Artillery Bow', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(classValues(bow.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Wands', 'Staves', 'Sceptres', 'Foci']),
     );
@@ -80,16 +92,24 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(minion.ok, minion.ok ? '' : JSON.stringify(minion.diagnostics)).toBe(true);
     if (!minion.ok) return;
-    const minionClasses = classValues(minion.rules ?? [], 'Show');
-    expect(minionClasses).toEqual(expect.arrayContaining(['Wands', 'Sceptres', 'Crest Shields']));
-    expect(minionClasses).not.toContain('Foci');
-    expect(minionClasses).not.toContain('Bows');
+    expect(minion.evaluate({
+      className: 'Sceptres', baseType: 'Omen Sceptre', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
+    expect(minion.evaluate({
+      className: 'Tower Shields', baseType: 'Stone Tower Shield', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
+    expect(minion.evaluate({
+      className: 'Crest Shields', baseType: 'Crest Shield', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(classValues(minion.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Bows', 'Crossbows']),
     );
   });
 
-  it('narrows the Charged Slash filter to swords instead of every melee weapon', () => {
+  it('narrows the Charged Slash filter to the authored endgame swords', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
@@ -101,9 +121,18 @@ describe('local PoE 2 filter candidate', () => {
     });
     expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
     if (!compiled.ok) return;
-    const shown = classValues(compiled.rules ?? [], 'Show');
-    expect(shown).toEqual(expect.arrayContaining(['One Hand Swords', 'Two Hand Swords']));
-    expect(shown).not.toContain('Two Hand Maces');
+    expect(compiled.evaluate({
+      className: 'Two Hand Swords', baseType: 'Regalia Longsword', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
+    expect(compiled.evaluate({
+      className: 'One Hand Swords', baseType: 'Shortsword', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Hide' });
+    expect(compiled.evaluate({
+      className: 'Two Hand Maces', baseType: 'Giant Maul', rarity: 'Rare',
+      itemLevel: 90, areaLevel: 90,
+    })).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(classValues(compiled.rules ?? [], 'Hide')).toEqual(
       expect.arrayContaining(['Two Hand Maces', 'Tower Shields']),
     );
@@ -129,7 +158,7 @@ describe('local PoE 2 filter candidate', () => {
     );
   });
 
-  it('keeps authored focuses for the new evidence guides', () => {
+  it('derives each phase focus from its authored Inventory instead of family overrides', () => {
     const compile = (buildId: string, phase: 'campaign' | 'maps' | 'endgame') =>
       compileLocalPoe2Filter({
         state: { mode: 'build', buildId, phase, strictness: 'maps' === phase ? 'strict' : 'soft' },
@@ -138,17 +167,30 @@ describe('local PoE 2 filter candidate', () => {
     const ravenous = compile('ravenous-swarm-infernalist', 'maps');
     expect(ravenous.ok).toBe(true);
     if (ravenous.ok) {
-      expect(classValues(ravenous.rules ?? [], 'Show')).toEqual(
-        expect.arrayContaining(['Sceptres', 'Crest Shields', 'Tower Shields']),
-      );
+      expect(ravenous.evaluate({
+        className: 'Sceptres', baseType: 'Hallowed Sceptre', rarity: 'Rare',
+        itemLevel: 90, areaLevel: 90,
+      })).toMatchObject({ status: 'matched', action: 'Show' });
+      expect(ravenous.evaluate({
+        className: 'Tower Shields', baseType: 'Crucible Tower Shield', rarity: 'Rare',
+        itemLevel: 90, areaLevel: 90,
+      })).toMatchObject({ status: 'matched', action: 'Show' });
+      expect(ravenous.evaluate({
+        className: 'Crest Shields', baseType: 'Crest Shield', rarity: 'Rare',
+        itemLevel: 90, areaLevel: 90,
+      })).toMatchObject({ status: 'matched', action: 'Hide' });
       expect(classValues(ravenous.rules ?? [], 'Show')).not.toContain('Wands');
     }
     const herald = compile('herald-of-chayula-acolyte-of-chayula', 'maps');
     expect(herald.ok).toBe(true);
     if (herald.ok) {
       expect(classValues(herald.rules ?? [], 'Show')).toEqual(
-        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears', 'Bucklers']),
+        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears']),
       );
+      expect(herald.evaluate({
+        className: 'Bucklers', baseType: 'Bladeguard Buckler', rarity: 'Rare',
+        itemLevel: 90, areaLevel: 90,
+      })).toMatchObject({ status: 'matched', action: 'Show' });
     }
     const assassinCampaign = compile('assassin-shroud', 'campaign');
     const assassinMaps = compile('assassin-shroud', 'maps');
@@ -162,26 +204,32 @@ describe('local PoE 2 filter candidate', () => {
       expect(classValues(assassinMaps.rules ?? [], 'Show')).not.toContain('Traps');
       expect(
         assassinMaps.evaluate({
-          className: 'Helmets', rarity: 'Rare', itemLevel: 80,
-          baseArmour: 0, baseEvasion: 0, baseEnergyShield: 80,
+          className: 'Helmets', baseType: 'Chain Tiara', rarity: 'Rare',
+          itemLevel: 80, areaLevel: 80,
         }),
       ).toMatchObject({ action: 'Show' });
       expect(
         assassinMaps.evaluate({
-          className: 'Body Armours', rarity: 'Rare', itemLevel: 80,
-          baseArmour: 0, baseEvasion: 400, baseEnergyShield: 0,
+          className: 'Body Armours', baseType: 'Anchorite Garb', rarity: 'Rare',
+          itemLevel: 80, areaLevel: 80,
         }),
       ).toMatchObject({ action: 'Show' });
       expect(
-        assassinMaps.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 80 }),
+        assassinMaps.evaluate({
+          className: 'Traps', baseType: 'Basket Trap', rarity: 'Rare',
+          itemLevel: 80, areaLevel: 80,
+        }),
       ).toMatchObject({ action: 'Hide' });
       expect(
-        assassinCampaign.evaluate({ className: 'Traps', rarity: 'Rare', itemLevel: 20 }),
+        assassinCampaign.evaluate({
+          className: 'Traps', baseType: 'Basket Trap', rarity: 'Rare',
+          itemLevel: 20, areaLevel: 20,
+        }),
       ).toMatchObject({ action: 'Show' });
     }
   });
 
-  it('hides off-focus weapons in the bow build filter', () => {
+  it('shows only authored bases and hides off-focus weapons in the bow build filter', () => {
     const compiled = compileLocalPoe2Filter({
       state: {
         mode: 'build',
@@ -194,17 +242,35 @@ describe('local PoE 2 filter candidate', () => {
     expect(compiled.ok).toBe(true);
     if (!compiled.ok) return;
     expect(
-      compiled.evaluate({ className: 'Wands', rarity: 'Magic', itemLevel: 77 }),
+      compiled.evaluate({
+        className: 'Wands', baseType: 'Runic Fork', rarity: 'Magic',
+        itemLevel: 77, areaLevel: 77,
+      }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
-      compiled.evaluate({ className: 'Staves', rarity: 'Rare', itemLevel: 86 }),
+      compiled.evaluate({
+        className: 'Staves', baseType: 'Voltaic Staff', rarity: 'Rare',
+        itemLevel: 86, areaLevel: 86,
+      }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
-      compiled.evaluate({ className: 'Two Hand Maces', rarity: 'Rare', itemLevel: 86 }),
+      compiled.evaluate({
+        className: 'Two Hand Maces', baseType: 'Giant Maul', rarity: 'Rare',
+        itemLevel: 86, areaLevel: 86,
+      }),
     ).toMatchObject({ status: 'matched', action: 'Hide' });
     expect(
-      compiled.evaluate({ className: 'Bows', rarity: 'Magic', itemLevel: 90 }),
+      compiled.evaluate({
+        className: 'Bows', baseType: 'Warmonger Bow', rarity: 'Magic',
+        itemLevel: 90, areaLevel: 90,
+      }),
     ).toMatchObject({ status: 'matched', action: 'Show' });
+    expect(
+      compiled.evaluate({
+        className: 'Bows', baseType: 'Crude Bow', rarity: 'Rare',
+        itemLevel: 90, areaLevel: 90,
+      }),
+    ).toMatchObject({ status: 'matched', action: 'Hide' });
   });
 
   it('compiles every authored build selection', () => {
@@ -221,6 +287,80 @@ describe('local PoE 2 filter candidate', () => {
       expect(compiled.ok, `${build.id}: ${compiled.ok ? '' : JSON.stringify(compiled.diagnostics)}`)
         .toBe(true);
     }
+  });
+
+  it('shows every authored Inventory base in every build phase', () => {
+    const phaseRoots = {
+      campaign: 'leveling',
+      maps: 'maps',
+      endgame: 'endgame',
+    } as const;
+    const title = (value: string) =>
+      `${value[0]?.toUpperCase() ?? ''}${value.slice(1).toLowerCase()}`;
+    for (const guide of POE2_GUIDES) {
+      for (const [phase, root] of Object.entries(phaseRoots) as [
+        keyof typeof phaseRoots,
+        (typeof phaseRoots)[keyof typeof phaseRoots],
+      ][]) {
+        const compiled = compileLocalPoe2Filter({
+          state: { mode: 'build', buildId: guide.id, phase, strictness: 'soft' },
+          rules: [],
+        });
+        expect(compiled.ok, `${guide.id}/${phase}`).toBe(true);
+        if (!compiled.ok) continue;
+        for (const step of guide.steps[root]?.sub ?? []) {
+          const snapshot = poe2CanonicalCheckpoint(guide, step.id);
+          for (const item of snapshot.gear) {
+            const rarity = title(item.rarity ?? 'RARE');
+            if (rarity === 'Unique') {
+              expect(compiled.evaluate({
+                baseType: item.base,
+                rarity: 'Unique',
+                itemLevel: 90,
+                areaLevel: 90,
+              }).status, `${guide.id}/${step.id}/${item.base}`).toBe('matched');
+              continue;
+            }
+            const baseType = item.base.replace(/^(Rare|Magic|Normal)\s+/i, '');
+            const fact = poe2BaseItem(baseType);
+            if (!fact) continue;
+            expect(compiled.evaluate({
+              className: fact.itemClass ?? '',
+              baseType,
+              rarity,
+              itemLevel: 90,
+              areaLevel: 90,
+            }), `${guide.id}/${phase}/${step.id}/${item.base}`).toMatchObject({
+              status: 'matched',
+              action: 'Show',
+            });
+          }
+        }
+      }
+    }
+  }, 60_000);
+
+  it('uses placeholder class fallback for unresolved Inventory bases', () => {
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'djinn-minion-disciple-of-varashta',
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.evaluate({
+      className: 'Helmets',
+      rarity: 'Magic',
+      itemLevel: 3,
+      areaLevel: 3,
+      baseArmour: 0,
+      baseEvasion: 0,
+      baseEnergyShield: 20,
+    })).toMatchObject({ status: 'matched', action: 'Show' });
   });
 
   it('compiles the authored build selection', () => {

@@ -44,13 +44,26 @@ function slotKey(slot: string): ItemSlot | undefined {
  */
 describe('build filters match the measured gear', () => {
   for (const entry of BUILDS) {
-    it(`${entry.id} highlights every item it wears`, () => {
+    it(`${entry.id} highlights every item it wears in each phase`, () => {
       const build = JSON.parse(
         readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
-      ) as CompiledBuild;
-      const archetype = resolveSelection({ mode: 'build', buildId: entry.id });
+      ) as CompiledBuild & {
+        steps?: { id: string; sub?: { id: string }[] }[];
+      };
+      const roots = Array.isArray(build.steps) ? build.steps : [];
+      const phaseByStep = new Map<string, 'leveling' | 'endgame'>();
+      for (const root of roots) {
+        const phase = root.id === 'leveling' ? 'leveling' : 'endgame';
+        for (const step of root.sub ?? []) phaseByStep.set(step.id, phase);
+      }
+      const archetypes = {
+        leveling: resolveSelection({ mode: 'build', buildId: entry.id }, 'leveling'),
+        endgame: resolveSelection({ mode: 'build', buildId: entry.id }, 'endgame'),
+      };
 
       for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
+        const phase = phaseByStep.get(checkpoint) ?? (checkpoint.startsWith('leveling') ? 'leveling' : 'endgame');
+        const archetype = archetypes[phase];
         for (const item of gate.gear) {
           const key = slotKey(item.slot);
           if (!key) continue;
