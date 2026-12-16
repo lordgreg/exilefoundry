@@ -54,7 +54,7 @@ test('buildPayload stays inside the embed limits Discord enforces', () => {
   assert.deepEqual(payload.allowed_mentions, { parse: [] });
 });
 
-test('buildPayload skips guides nobody can open', () => {
+test('buildPayload skips unpublished and deprecated recommendations', () => {
   const payload = buildPayload({
     version: '1.0.0',
     tag: 'v1.0.0',
@@ -63,6 +63,7 @@ test('buildPayload skips guides nobody can open', () => {
     builds: [
       { id: 'verified-build', name: 'Verified', class: 'Witch', status: 'verified' },
       { id: 'draft-build', name: 'Draft', class: 'Witch', status: 'draft' },
+      { id: 'arc-elementalist', name: 'Deprecated Arc', class: 'Witch', status: 'verified' },
       { id: 'poe2-build', name: 'PoE 2', class: 'Ranger', game: 'poe2', status: 'verified' },
     ],
   });

@@ -2,7 +2,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { BUILDS } from '../compiled-data/builds.ts';
+import { POE1_DEPRECATIONS } from '../core/builds/deprecation.ts';
+import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
 import BuildsPage, { BuildCard, BuildRow } from './BuildsPage.tsx';
 
 function entry(): BuildIndexEntry {
@@ -75,5 +76,24 @@ describe('shared catalogue wizard entry', () => {
     const html = renderToStaticMarkup(createElement(BuildsPage, { game }));
     expect(html).toContain(`href="./find-my-build.html?game=${game}"`);
     expect(html).toContain('Find my build');
+  });
+});
+
+
+describe('PoE1 deprecated catalogue entries', () => {
+  it('hides retired guides by default and offers an archive toggle only in PoE1', () => {
+    const html = renderToStaticMarkup(createElement(BuildsPage, { game: 'poe1' }));
+    expect(html).toContain('Show deprecated builds');
+    for (const id of Object.keys(POE1_DEPRECATIONS)) expect(html).not.toContain(`#build=${id}`);
+    expect(renderToStaticMarkup(createElement(BuildsPage, { game: 'poe2' }))).not.toContain('Show deprecated builds');
+  });
+
+  it.each([BuildCard, BuildRow])('marks archived views and does not display a medal', (View) => {
+    for (const id of Object.keys(POE1_DEPRECATIONS)) {
+      const html = renderToStaticMarkup(createElement(View, { build: getBuildEntry(id)! }));
+      expect(html).toContain('Deprecated');
+      expect(html).toContain(`#build=${id}`);
+      expect(html).not.toContain('endgame medal');
+    }
   });
 });

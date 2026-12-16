@@ -19,7 +19,8 @@ async function buildEntries(game: GameId): Promise<SearchEntry[]> {
     return POE2_GUIDES.map(poe2SearchEntry);
   }
   const { BUILDS } = await import('../compiled-data/builds.ts');
-  return BUILDS.map(poe1SearchEntry);
+  const { isPoe1Deprecated } = await import('../core/builds/deprecation.ts');
+  return BUILDS.filter(({ id }) => !isPoe1Deprecated(id)).map(poe1SearchEntry);
 }
 
 export async function loadSearchEntries(game: GameId): Promise<SearchEntry[]> {

@@ -20,6 +20,7 @@ export interface CatalogueCardModel {
   draft?: boolean;
   /** The guide was not updated for the current league. */
   outdated?: boolean;
+  deprecated?: boolean;
   testId?: string;
   chipsLabel?: string;
 }
@@ -31,6 +32,17 @@ function OutdatedBadge() {
       className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-300"
     >
       Outdated
+    </span>
+  );
+}
+
+function DeprecatedBadge() {
+  return (
+    <span
+      title="Archived guide; no longer recommended in the active catalogue."
+      className="inline-block rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-300"
+    >
+      Deprecated
     </span>
   );
 }
@@ -71,6 +83,7 @@ export function CatalogueCard({ model }: { model: CatalogueCardModel }) {
               <a href={model.href} className="underline-offset-4 hover:underline">{model.name}</a>
             </h2>
             <p className="mt-0.5 text-[11px] text-zinc-400">{model.subtitle}</p>
+            {model.deprecated && <DeprecatedBadge />}
           </div>
           {(model.outdated || model.badge) && (
             <div className="flex shrink-0 items-center gap-2">
@@ -110,6 +123,7 @@ export function CatalogueRow({ model }: { model: CatalogueCardModel }) {
             <a href={model.href} className="underline-offset-4 hover:underline">{model.name}</a>
           </h2>
           {model.subtitle && <p className="mt-0.5 text-[11px] text-zinc-400">{model.subtitle}</p>}
+          {model.deprecated && <DeprecatedBadge />}
           {model.summary && (
             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{model.summary}</p>
           )}

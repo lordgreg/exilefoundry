@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
-import { publishedBuilds } from '../compiled-data/builds.ts';
+import { BUILDS, publishedBuilds } from '../compiled-data/builds.ts';
 import { POE2_GUIDES, type Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { POE2_CURRENT_LEAGUE } from '../compiled-data/poe2-league.ts';
+import { isPoe1Deprecated } from '../core/builds/deprecation.ts';
 import { medalFor } from '../core/builds/ratings.ts';
 import type { GameId } from '../core/games/types.ts';
 import { findMyBuildHref } from './site-header-navigation.ts';
@@ -53,6 +54,7 @@ interface CatalogueItem extends CatalogueEntry {
   image?: string;
   thumbnail?: string;
   outdated?: boolean;
+  deprecated?: boolean;
 }
 
 /** Shared catalogue copy; only the entries differ between games. */
@@ -70,10 +72,11 @@ function cardModel(item: CatalogueItem): CatalogueCardModel {
     // The current league is the baseline, not a card detail. Only a guide that
     // did not reach it is called out.
     chips: item.chips?.filter((chip) => chip.kind !== 'season'),
-    outdated: item.outdated,
+    outdated: item.outdated && !item.deprecated,
+    deprecated: item.deprecated,
     image: item.image,
     thumbnail: item.thumbnail,
-    badge: item.medal ? (
+    badge: item.deprecated ? undefined : item.medal ? (
       <MedalBadge medal={item.medal} small />
     ) : (
       <span aria-hidden="true" className="block h-7 w-7" />
@@ -104,7 +107,8 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     summary: build.summary,
     href: `./build.html#build=${build.id}`,
     chips: build.chips,
-    medal: presentableMedal(build, build.medal),
+    medal: isPoe1Deprecated(build.id) ? undefined : presentableMedal(build, build.medal),
+    deprecated: isPoe1Deprecated(build.id),
     verifiedAt: build.verifiedAt,
     createdAt: build.createdAt,
     updatedAt: build.updatedAt,
@@ -191,8 +195,11 @@ function FilterRow({
 }
 
 export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
-  const entries = game === 'poe2' ? poe2Source() : poe1Source();
-  const league = currentLeague(game, entries);
+  const [showDeprecated, setShowDeprecated] = useState(false);
+  const active = game === 'poe2' ? poe2Source() : poe1Source();
+  const archived = game === 'poe1' ? BUILDS.filter((entry) => isPoe1Deprecated(entry.id)).map(poe1Item) : [];
+  const entries = showDeprecated ? [...active, ...archived] : active;
+  const league = currentLeague(game, active);
   const catalogue = entries.map((entry) => itemLeague(entry, league));
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
@@ -223,13 +230,14 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
 
   const reset = () => {
     setControls({ ...DEFAULT_CATALOGUE_STATE, classes: [], tags: [] });
+    setShowDeprecated(false);
   };
 
   const clearFilters = () => {
     setControls((current) => ({ ...current, classes: [], tags: [] }));
   };
 
-  const controlsNode = entries.length > 0 ? (
+  const controlsNode = entries.length > 0 || archived.length > 0 ? (
     <section
       aria-label="Catalogue controls"
       className="mt-6 rounded-xl border border-ink-700 bg-ink-900/40 p-3"
@@ -299,6 +307,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
             type="button"
             onClick={reset}
             disabled={
+              !showDeprecated &&
               controls.classes.length === 0 &&
               controls.tags.length === 0 &&
               controls.view === DEFAULT_CATALOGUE_STATE.view &&
@@ -312,6 +321,22 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
         </div>
       </div>
 
+      {archived.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink-700/80 pt-3">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-zinc-300">
+            <input
+              type="checkbox"
+              checked={showDeprecated}
+              onChange={(event) => setShowDeprecated(event.target.checked)}
+              className="accent-amber-400"
+            />
+            Show deprecated builds ({archived.length})
+          </label>
+          {showDeprecated && (
+            <span className="text-[11px] text-amber-300">Archived guides are not current recommendations.</span>
+          )}
+        </div>
+      )}
       <div className="mt-3 space-y-2 border-t border-ink-700/80 pt-3">
         <FilterRow
           label="Class"
@@ -370,7 +395,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       }
       controls={
         <>
-          {entries.length > 0 && (
+          {active.length > 0 && (
             <section
               aria-labelledby="find-my-build-title"
               className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold-400/25 bg-gold-400/5 px-4 py-3"
@@ -394,7 +419,7 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
           {controlsNode}
         </>
       }
-      allEntries={catalogue.map(cardModel)}
+      allEntries={active.map((entry) => cardModel(itemLeague(entry, league)))}
       entries={visible.map(cardModel)}
       empty={emptyNode}
       view={controls.view}

@@ -37,6 +37,25 @@ No damage, life, resistance, or other performance minimum is required to
 advance a guide step or publish a guide. Recommendations are prioritized next
 actions, not prerequisites.
 
+## Editorial lifecycle
+
+PoE 1 deprecation is an editorial catalogue decision, separate from a guide's
+technical correctness, signed sections and evidence-derived verification state.
+The manifest in `src/core/builds/deprecation.ts` records the affected IDs, date,
+reason, observed skill and ascendancy, and dated Trade and SSF ladder counts
+with exact filtered source links. The owner-approved retirement decisions on
+16 December 2026 use late-league counts; historical Time Machine coverage was
+incomplete. Linked live counts may change as the ladders refresh.
+Where available, the record points to an active alternative. A low observed
+ladder count signals maintenance priority; it does not establish a nerf, a
+historical decline, campaign feasibility or gameplay invalidity. Missing or
+inaccessible snapshots are evidence gaps, not zeros.
+
+The active publication accessor `publishedBuilds()` excludes retired guides.
+The original IDs, build content, generated data, frozen measurements, and
+direct guide links remain intact. Reactivation requires an explicit editorial
+review. PoE 2 publication behavior is unchanged.
+
 ## Progression and trees
 
 Every guide has exactly three navigation roots: **Leveling / Campaign**,

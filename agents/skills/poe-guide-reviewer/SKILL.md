@@ -40,6 +40,7 @@ reviewed, rights-cleared derived summaries may be committed.
 ## Shared gameplay correctness
 
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+Follow the [shared guide lifecycle policy](../references/guide-lifecycle.md) for adoption audits and retirement decisions.
 Review all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
 
@@ -51,8 +52,10 @@ and the cited patch and acquisition sources. Use the
 [shared evidence sources](../references/sources.md) and require dated external
 references or an explicit manual ladder check. Record the revision, build id,
 league, mode, URL, date and character or author behind each claim. For a
-catalogue review, use `src/generated/builds/index.json` as the snapshot and
-reconcile the reviewed IDs with its verified entries.
+catalogue review, use `src/generated/poe1/builds/index.json` as the snapshot and
+reconcile the reviewed IDs with its compiled entries. For active recommendations,
+also apply the PoE 1 editorial lifecycle manifest; retain deprecated IDs in
+historical and technical audits.
 
 ## Output
 

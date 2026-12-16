@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { GameId } from '../../core/games/types.ts';
 import { TIER_LIST_CATEGORIES, rankTierList } from '../../core/tier-list/tier-list.ts';
-import { tierListBuilds } from './tier-list-data.ts';
+import { getBuildEntry } from '../../compiled-data/builds.ts';
+import { POE1_DEPRECATIONS } from '../../core/builds/deprecation.ts';
+import { poe1TierBuild, tierListBuilds } from './tier-list-data.ts';
 
 const GAMES: GameId[] = ['poe1', 'poe2'];
 
@@ -25,8 +27,12 @@ describe('tier list game data', () => {
     }
   });
 
+  it('only ranks active guides', () => {
+    for (const id of Object.keys(POE1_DEPRECATIONS)) expect(tierListBuilds('poe1').some(build => build.id === id)).toBe(false);
+  });
+
   it('allows cheap PoE 1 uniques in SSF without calling them league starters', () => {
-    const arc = tierListBuilds('poe1').find((build) => build.id === 'arc-elementalist')!;
+    const arc = poe1TierBuild(getBuildEntry('arc-elementalist')!);
     expect(arc.uniqueRequirement).toBe('common');
     expect(arc.tags).toContain('ssf');
     expect(arc.tags).not.toContain('league-start');

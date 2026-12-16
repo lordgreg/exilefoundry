@@ -1,4 +1,5 @@
 import { getGameBuildCatalogue } from '../core/data/game-build-catalogue.ts';
+import { isPoe1Deprecated } from '../core/builds/deprecation.ts';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 
 /**
@@ -11,7 +12,7 @@ export const BUILDS = catalogue.builds;
 
 /** The same publication gate for catalogue browsing and recommendations. */
 export function publishedBuilds(entries: readonly BuildIndexEntry[] = BUILDS): BuildIndexEntry[] {
-  return entries.filter((build) => build.status === 'verified');
+  return entries.filter((build) => build.status === 'verified' && !isPoe1Deprecated(build.id));
 }
 
 export const BUILD_VERSION = catalogue.version;

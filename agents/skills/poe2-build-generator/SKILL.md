@@ -44,6 +44,7 @@ reviewed, rights-cleared derived summaries may be committed.
 ## Shared gameplay correctness
 
 Apply the [shared gameplay correctness contract](../references/gameplay-correctness.md) to every checkpoint.
+Follow the [shared guide lifecycle policy](../references/guide-lifecycle.md) for adoption audits and retirement decisions.
 Write all player-facing copy using the [shared guide editorial style](../references/guide-editorial-style.md).
 Keep methodology and diagnostics in evidence/review records, not guide prose.
 For `changelog`, update the existing entry for the same date and season instead

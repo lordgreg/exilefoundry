@@ -90,7 +90,7 @@ describe('Find my build catalogue', () => {
       }
     }
     expect(rankCandidatesByFun(poe1, 'melee', ['combo', 'active', 'mastery'])[0]?.guide.id)
-      .toBe('crushing-fist-gladiator');
+      .toBe('meta-cyclone-of-tumult-slayer');
     expect(rankCandidatesByFun(poe1, undefined, ['combo', 'active', 'mastery'])).toHaveLength(poe1.length);
   });
 
@@ -154,8 +154,8 @@ describe('Shared game wizard', () => {
   });
 
   it('uses game-specific skill facts and catalogue mechanics (including totems)', () => {
-    expect(rankCandidates(poe1, 'melee', 'Cyclone')[0]?.guide.id).toBe('cyclone-juggernaut');
-    expect(rankCandidates(poe1, 'totems').map(candidate => candidate.guide.id)).toContain('arc-totem-hierophant');
+    expect(rankCandidates(poe1, 'melee', 'Cyclone of Tumult')[0]?.guide.id).toBe('meta-cyclone-of-tumult-slayer');
+    expect(rankCandidates(poe1, 'totems').map(candidate => candidate.guide.id)).toContain('meta-storm-burst-repulsion-hierophant');
     expect(rankCandidates(poe1, 'dot').map(candidate => candidate.guide.id)).toContain('righteous-fire-chieftain');
     expect(availablePlaystyles(poe1)).not.toContain('traps');
     expect(availablePlaystyles(candidates)).toContain('traps');
