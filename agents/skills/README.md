@@ -1,32 +1,51 @@
 # Build skills
 
-The four `SKILL.md` files and the references they link to are the source of truth
-for build generation and review. Schemas and validators define what the
-repository accepts; [AGENTS.md](../../AGENTS.md) governs integration and release.
-The skills use the existing repository checks and maintain no separate scripts.
-Shared evidence policy: [references/sources.md](references/sources.md) lists the
-allowed manual sources, ladder interpretation and provenance fields for all four
-skills. Shared public-copy policy: [references/guide-editorial-style.md](references/guide-editorial-style.md).
+Two role-based skills and the references they link to are the source of truth
+for build generation and review across PoE 1 and PoE 2. Schemas and validators
+define what the repository accepts; [AGENTS.md](../../AGENTS.md) governs
+integration and release. The skills use the existing repository checks and
+maintain no separate scripts.
 
-| Game | Generator and primary output | Independent reviewer |
+| Role | Skill | Output |
 |---|---|---|
-| PoE 1 | [Generator](poe-build-generator/SKILL.md) → `src/builds-poe1/<id>.yaml` | [Reviewer](poe-guide-reviewer/SKILL.md) |
-| PoE 2 | [Generator](poe2-build-generator/SKILL.md) → `src/builds-poe2/<id>.json` (authored JSON guide) | [Reviewer](poe2-guide-reviewer/SKILL.md) |
+| Author / revise | [poe-build-generator](poe-build-generator/SKILL.md) | PoE 1 `src/builds-poe1/<id>.yaml`; PoE 2 `src/builds-poe2/<id>.json` |
+| Independent review | [poe-guide-reviewer](poe-guide-reviewer/SKILL.md) | Markdown findings and lifecycle verdict |
 
-Use the matching generator for a new build and the matching reviewer for one
-independent, read-only review. Every guide ships its delivery assets with the
-steps: cover art at `public/builds/<id>.webp`, an on-demand browser PoB export
-for either game, plus the in-game Build Planner for PoE 2. Source evidence stays
-separate from the generated delivery code. Measurements inform
-improvements, not readiness scores or pass/fail floors. Historical calibration
-and gate reports are evidence of past work, not instructions. Technical
-validity, honest measurements, draft isolation, permitted asset provenance and
-explicit owner authorization still apply.
+Use the generator for a new build or an authorized lifecycle change, and the
+reviewer for one independent, read-only review. New and existing guides follow
+the same evidence-first workflow and lifecycle actions
+(`CREATE`, `KEEP`, `REFRESH`, `REWORK`, `REBUILD`, `REMOVE`).
+
+## Shared references
+
+Read only what the task needs; always read the selected game reference.
+
+- [lifecycle.md](references/lifecycle.md) — evidence-first workflow and lifecycle actions.
+- [evidence.md](references/evidence.md) — PoB analysis, reference fidelity, historical progression and pinned revisions.
+- [verification.md](references/verification.md) — shared checks and delivery assets for self-check and review.
+- [gameplay-correctness.md](references/gameplay-correctness.md) — shared gameplay contract, resources, transitions and weapon sets.
+- [guide-editorial-style.md](references/guide-editorial-style.md) — player-facing copy and changelog style.
+- [sources.md](references/sources.md) — allowed manual sources, ladder interpretation and provenance.
+
+## Game references
+
+- [poe1.md](references/poe1.md) — PoE 1 format, point/ascendancy ledger, checks, delivery assets and ratings.
+- [poe2.md](references/poe2.md) — PoE 2 format, ledger, Spirit/reservation, checks, delivery assets and review specifics.
+
+Every guide ships its delivery assets with the steps: cover art at
+`public/builds/<id>.webp`, an on-demand browser PoB export for either game,
+plus the in-game Build Planner for PoE 2. Source evidence stays separate from
+the generated delivery code. Measurements inform improvements, not readiness
+scores or pass/fail floors. Historical calibration and gate reports under
+`poe-build-generator/references/gates.default.json` and
+`poe-build-generator/reports/gate-calibration.json` are evidence of past work,
+not instructions. Technical validity, honest measurements, draft isolation,
+permitted asset provenance and explicit owner authorization still apply.
 
 If existing tooling still enforces a legacy performance threshold, report
 the mismatch rather than bypassing it or fabricating a passing result.
 
 The compiler and `npm run verify:poe2` enforce the passive point budget and the
-two-point ascendancy awards; the skills below explain the rules, and the
+two-point ascendancy awards; the game references explain the rules, and the
 quest-reward presets (`src/presets/poe1/quest-rewards.yaml`,
 `src/presets/poe2/quest-rewards.yaml`) hold the patch data those checks read.

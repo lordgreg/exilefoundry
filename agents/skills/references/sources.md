@@ -1,6 +1,7 @@
 # Build evidence sources
 
-Shared by the four build skills. Read it before generating or reviewing a guide.
+Shared by the build generator and guide reviewer skills. Read it before
+generating or reviewing a guide.
 Schemas and validators still define what the repository accepts;
 [AGENTS.md](../../../AGENTS.md) governs integration and release.
 
