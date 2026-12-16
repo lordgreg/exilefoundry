@@ -13,7 +13,8 @@ ExileFoundry publishes authored build guides and build-specific loot filters
 for Path of Exile 1 and Path of Exile 2. Each game keeps its own patch facts and
 data. The Path of Exile 2 filter builder is a public beta that states the
 assumption behind every rule it cannot verify. The site is static and
-account-free, with no runtime network calls.
+account-free, with no runtime network calls beyond hotlinked YouTube thumbnails
+on build guide gameplay video cards.
 
 ## Explore
 

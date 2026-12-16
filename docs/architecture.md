@@ -1,6 +1,6 @@
 # Architecture
 
-ExileFoundry is a static multi-page application built with TypeScript, React, Tailwind CSS, and Vite. All filter generation, rule matching, and guide rendering happen client-side with zero runtime network calls.
+ExileFoundry is a static multi-page application built with TypeScript, React, Tailwind CSS, and Vite. All filter generation, rule matching, and guide rendering happen client-side. The only runtime network requests are the hotlinked YouTube thumbnail images loaded by build guide gameplay video cards.
 
 ## Repository layout
 

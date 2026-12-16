@@ -2,7 +2,7 @@
 
 ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
 
-The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics.
+The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics beyond hotlinked YouTube thumbnails on build guide gameplay video cards.
 
 ## Who ExileFoundry is for
 
@@ -54,7 +54,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 ## What ExileFoundry does not do
 
 - **No accounts or cloud sync** — there is no login, database, or OAuth integration. Saving filters directly to your game folder uses the browser's File System Access API.
-- **No runtime network calls** — economy tiers and base item registries are compiled at build time and committed; the browser never calls poe.ninja or Path of Exile APIs.
+- **No runtime network calls except video thumbnails** — economy tiers and base item registries are compiled at build time and committed; the browser never calls poe.ninja or Path of Exile APIs. Build guides may hotlink the linked creator video's thumbnail image from YouTube (`i.ytimg.com`), without embedding a player or loading YouTube scripts.
 - **No general-purpose filter editor** — you can add custom rules on top of a locked preset or start from scratch, but ExileFoundry does not import and round-trip arbitrary external `.filter` files.
 - **No ladder scraping or popularity claims** — builds are curated by hand rather than scraped from character ladders.
 - **No monetisation or telemetry** — there are no ads, trackers, or analytics scripts.

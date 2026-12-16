@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import type { GameplayVideo } from '../../core/builds/types.ts';
 
+type ThumbnailSource = 'maxres' | 'hq' | 'local';
+
+function youtubeVideoId(url: string): string | null {
+  const match = url.match(/^(?:https:\/\/(?:www\.)?youtube\.com\/watch\?v=|https:\/\/youtu\.be\/)([A-Za-z0-9_-]{11})$/);
+  return match?.[1] ?? null;
+}
+
 export default function GameplayVideoCard({
   video,
   artSrc,
@@ -8,8 +15,22 @@ export default function GameplayVideoCard({
   video: GameplayVideo;
   artSrc?: string;
 }) {
+  const videoId = youtubeVideoId(video.url);
+  const [source, setSource] = useState<ThumbnailSource>(() => (videoId ? 'maxres' : 'local'));
   const [artFailed, setArtFailed] = useState(false);
-  const showArt = Boolean(artSrc) && !artFailed;
+  const thumbnailSrc =
+    source === 'maxres' && videoId
+      ? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`
+      : source === 'hq' && videoId
+        ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+        : artSrc;
+  const showThumbnail = Boolean(thumbnailSrc) && !(source === 'local' && artFailed);
+
+  const handleThumbnailError = () => {
+    if (source === 'maxres') setSource('hq');
+    else if (source === 'hq') setSource('local');
+    else setArtFailed(true);
+  };
 
   return (
     <a
@@ -20,12 +41,12 @@ export default function GameplayVideoCard({
       className="group grid grid-cols-1 gap-3 rounded-[11px] border border-ink-700 bg-ink-900/45 p-2.5 no-underline transition-colors hover:border-gold-400/55 hover:bg-ink-900/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:grid-cols-[13.75rem_minmax(0,1fr)]"
     >
       <span className="relative aspect-video overflow-hidden rounded-lg border border-ink-700 bg-ink-800 sm:aspect-auto sm:min-h-[124px]">
-        {showArt && (
+        {showThumbnail && (
           <img
-            src={artSrc}
+            src={thumbnailSrc}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-top opacity-75"
-            onError={() => setArtFailed(true)}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            onError={handleThumbnailError}
           />
         )}
         <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
