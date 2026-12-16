@@ -5,7 +5,6 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fetchWithRetry } from '../lib/retry-fetch.mjs';
 import { officialTreeSources } from '../../src/core/assets/official-tree/sources.ts';
 import { buildUpstreamState, createGithubClient, probeSource, serializeUpstreamState, selectLatestTag } from '../assets/upstream-report.ts';
 import { PIN as repoe2Pin } from '../extract-repoe-poe2.mjs';
@@ -25,22 +24,29 @@ const pob1PinFile = 'src/core/builds/pob1-metadata.json';
 const pob2PinFile = 'src/generated/poe2/pob2-metadata.json';
 const pob2GemPinFile = 'src/generated/poe2/pob2-gems-pin.json';
 const plannerFile = 'src/generated/poe2/build-planner.json';
+async function fetchWithRetry(url, options = {}, timeoutMs = 30_000) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+      if ((response.status === 429 || response.status >= 500) && attempt < 3) {
+        await response.body?.cancel();
+      } else {
+        return response;
+      }
+    } catch (error) {
+      if (attempt >= 3) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 1_000 * attempt));
+  }
+}
 const client = () => createGithubClient({
   token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+  fetchImpl: (url, options) => fetchWithRetry(url, options),
 });
 const goldens = ['src/core/filter/__golden__', 'src/core/audit/__golden__'];
 const basePinFile = 'src/core/data/base-types.json';
 const buildsDir = 'src/generated/poe1/builds';
 const ggState = 'docs/review/asset-upstream-state.json';
-
-// Requests in a source transaction must finish before the next transaction can
-// begin, even if a sibling failed. Retries may keep siblings alive for minutes.
-export async function allRequests(requests) {
-  const results = await Promise.allSettled(requests);
-  const failed = results.find(result => result.status === 'rejected');
-  if (failed) throw failed.reason;
-  return results.map(result => result.value);
-}
 
 export function requireCommit(commit) {
   if (typeof commit !== 'string' || !/^[a-f0-9]{40}$/.test(commit)) {
@@ -125,7 +131,7 @@ const repoe1 = {
     const after = await latestHead('repoe-fork/repoe-fork.github.io');
     observe({ before, after });
     if (before === after) return { before, after, status: 'unchanged' };
-    const [oldArt, newArt] = await allRequests([repoe1ArtInputs(before), repoe1ArtInputs(after)]);
+    const [oldArt, newArt] = await Promise.all([repoe1ArtInputs(before), repoe1ArtInputs(after)]);
     const frozen = frozenBuilds();
     run('repoe:extract:poe1', { REPOE_REF: after });
     if (read(basePinFile).meta.ref !== after) throw new Error('RePoE generator did not record the candidate SHA');
@@ -143,20 +149,19 @@ const repoe1 = {
 /** Immutable bytes cached by Git blob and verified on every read. No upstream
  * code is evaluated here. The expected Git blob is independently resolved by
  * the API at the immutable commit, rather than trusting a raw URL response. */
-export async function rawFile(repository, commit, path, github = client(), options = {}) {
+async function rawFile(repository, commit, path, github = client()) {
   requireCommit(commit);
   const { body: file } = await github.get(`/repos/${repository}/contents/${path}?ref=${commit}`);
   const blob = requireCommit(file?.sha);
   if (file.type !== 'file') throw new Error(`Expected source file: ${path}`);
-  const dir = options.cacheDir ?? resolve('.cache/upstream-blobs');
+  const dir = resolve('.cache/upstream-blobs');
   mkdirSync(dir, { recursive: true });
   const result = join(dir, blob);
   const valid = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex') === blob;
   if (!existsSync(result) || !valid(readFileSync(result))) {
-    const { data } = await fetchWithRetry(`https://raw.githubusercontent.com/${repository}/${commit}/${path}`, {}, {
-      fetchImpl: options.fetchImpl, sleep: options.sleep, timeoutMs: 90_000, read: 'arrayBuffer',
-    });
-    const bytes = Buffer.from(data);
+    const response = await fetchWithRetry(`https://raw.githubusercontent.com/${repository}/${commit}/${path}`, {}, 90_000);
+    if (!response.ok) throw new Error(`Source file unavailable (${response.status}): ${repository}/${path}`);
+    const bytes = Buffer.from(await response.arrayBuffer());
     if (!valid(bytes)) throw new Error(`Source Git blob mismatch: ${path}`);
     writeFileSync(result, bytes);
   }
@@ -208,7 +213,7 @@ const repoe2 = {
     if (pinned.commit === upstream.commit) return report(pinned, 'Current facts pin validated; registry evidence remains frozen.');
     const paths = { exportedVersion: 'exported-version.txt', baseItems: 'data/base_items.json',
       itemClasses: 'data/item_classes.json', skillGems: 'data/skill_gems.json', uniques: 'data/uniques.json' };
-    const files = Object.fromEntries(await allRequests(Object.entries(paths).map(async ([name, path]) => [name, await rawFile(repository, upstream.commit, path)])));
+    const files = Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([name, path]) => [name, await rawFile(repository, upstream.commit, path)])));
     const next = { ...old, dataCommit: upstream.commit, dataExport: readFileSync(files.exportedVersion.path, 'utf8').trim() };
     for (const [name, file] of Object.entries(files)) next[name + 'Sha256'] = file.sha256;
     if (!reviewedRePoEInputsMatch(next)) return report(pinned, 'New export version or reviewed base/item-class input: current-client filter probes are required before changing the registry.');
@@ -262,9 +267,9 @@ function gggAdapter(source) {
         return gate('No newer stable immutable tag; an untagged head or retagged export requires release evidence.');
       }
       const repository = source.repository.replace('https://github.com/', '');
-      const [oldScope, newScope] = await allRequests([officialScope(repository, source.commit), officialScope(repository, latest.commit)]);
+      const [oldScope, newScope] = await Promise.all([officialScope(repository, source.commit), officialScope(repository, latest.commit)]);
       if (!officialScopeMatches(oldScope, newScope)) return gate('Official notice or artwork inventory has new entries; licensing/display scope needs confirmation.');
-      const files = await allRequests(source.sourceFiles.map(async file => ({
+      const files = await Promise.all(source.sourceFiles.map(async file => ({
         path: file.path, sha256: (await rawFile(repository, latest.commit, file.path)).sha256,
       })));
       if (source.kind === 'passive' && JSON.stringify(files) !== JSON.stringify(source.sourceFiles)) {

@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { allRequests, assertFrozenBuilds, assertPlannerCoverage, officialScopeMatches, reviewedRePoEInputsMatch, newerStableTag, latestHead, latestRelease, repoe1ArtInputs, rawFile, requireCommit, sources, writeReviewSignal } from './upstream-sources.mjs';
+import { assertFrozenBuilds, assertPlannerCoverage, officialScopeMatches, reviewedRePoEInputsMatch, newerStableTag, latestHead, latestRelease, repoe1ArtInputs, requireCommit, sources, writeReviewSignal } from './upstream-sources.mjs';
 
 const oldSha = 'a'.repeat(40);
 const newSha = 'b'.repeat(40);
@@ -15,6 +14,22 @@ test('source adapters enumerate each actual upstream and isolate allowed paths',
   ]);
   assert.ok(sources.every(source => typeof source.run === 'function'));
   assert.ok(sources.every(source => [...source.paths, ...source.dirs].every(path => !/^src\/builds-poe[12]/.test(path))));
+});
+
+test('head resolution retries a transient fetch failure', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls === 1) throw new TypeError('fetch failed');
+    return Response.json(calls === 2 ? { default_branch: 'master' } : { sha: newSha });
+  };
+  try {
+    assert.equal(await latestHead('owner/repo'), newSha);
+    assert.equal(calls, 3);
+  } finally {
+    globalThis.fetch = original;
+  }
 });
 
 test('head resolution uses default branch and requires a full immutable SHA', async () => {
@@ -112,53 +127,4 @@ test('official asset candidates cannot widen inventory or change licensing notic
 test('current facts pin preserves reviewed client inputs', () => {
   const pin = JSON.parse(readFileSync(new URL('../../src/core/data/poe2-facts-pin.json', import.meta.url), 'utf8'));
   assert.ok(reviewedRePoEInputsMatch(pin));
-});
-
-test('pinned raw downloads retry transport failures but never cache or retry SHA mismatches', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'upstream-blob-'));
-  const bytes = Buffer.from('immutable file');
-  const blob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
-  const metadata = { get: async path => {
-    assert.equal(path, `/repos/owner/repo/contents/data.json?ref=${newSha}`);
-    return { body: { type: 'file', sha: blob } };
-  }};
-  let attempts = 0;
-  try {
-    const options = { cacheDir: dir, sleep: async () => {}, fetchImpl: async (url, init) => {
-      assert.equal(url, `https://raw.githubusercontent.com/owner/repo/${newSha}/data.json`);
-      assert.ok(!init.headers?.authorization);
-      attempts++;
-      return attempts === 1 ? new Response('unavailable', { status: 503 }) : new Response(bytes);
-    }};
-    const result = await rawFile('owner/repo', newSha, 'data.json', metadata, options);
-    assert.deepEqual(readFileSync(result.path), bytes);
-    assert.equal(result.sha256, createHash('sha256').update(bytes).digest('hex'));
-    assert.equal(attempts, 2);
-    // Verified cache avoids another HTTP request.
-    await rawFile('owner/repo', newSha, 'data.json', metadata, options);
-    assert.equal(attempts, 2);
-    rmSync(result.path);
-    await assert.rejects(
-      () => rawFile('owner/repo', newSha, 'data.json', metadata, { ...options, fetchImpl: async () => {
-        attempts++;
-        return new Response('tampered');
-      }}),
-      /Source Git blob mismatch/,
-    );
-    assert.equal(attempts, 3);
-    assert.ok(!existsSync(result.path));
-  } finally { rmSync(dir, { recursive: true, force: true }); }
-});
-
-test('a failed source request waits for retrying siblings before the source can finish', async () => {
-  let finishSibling;
-  const sibling = new Promise(resolve => { finishSibling = resolve; });
-  let completed = false;
-  const result = assert.rejects(() => allRequests([Promise.reject(new Error('request failed')), sibling]), /request failed/);
-  const observed = result.then(() => { completed = true; });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(completed, false);
-  finishSibling('response');
-  await observed;
-  assert.equal(completed, true);
 });

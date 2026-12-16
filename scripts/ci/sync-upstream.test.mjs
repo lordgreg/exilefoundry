@@ -4,7 +4,6 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fetchWithRetry } from '../lib/retry-fetch.mjs';
 import { assertSourcePaths, reportBody, runSource, runSummary } from './sync-upstream.mjs';
 
 test('allowlists prevent a generator from touching authored files or lookalike paths', () => {
@@ -62,16 +61,11 @@ test('one commit per successful source, no empty commit, failed source rolls bac
     assert.equal(readFileSync('pin.json', 'utf8'), 'new');
     const unchanged = await runSource({ id: 'three', paths: ['pin.json'], run: () => ({ status: 'unchanged' }) });
     assert.equal(unchanged.commit, undefined);
-    const thrown = await runSource({ id: 'four', paths: ['pin.json'], run: async () => {
+    const thrown = await runSource({ id: 'four', paths: ['pin.json'], run: () => {
       writeFileSync('pin.json', 'partial');
-      await fetchWithRetry('https://api.github.com/repos/test/data?secret=hidden', {}, { sleep: async () => {}, fetchImpl: async () => new Response(null, { status: 503 }) });
+      throw new Error('unavailable');
     } });
     assert.match(thrown.status, /rolled back/);
-    assert.match(thrown.detail, /HTTP 503.*attempt 4\/4/);
-    assert.equal(thrown.fetchDiagnostics.length, 4);
-    const summary = runSummary([thrown], [], {}, false);
-    assert.match(summary, /four \/ HTTP:.*attempt 1\/4/);
-    assert.doesNotMatch(summary, /secret=hidden/);
     assert.equal(readFileSync('pin.json', 'utf8'), 'new');
     assert.equal(git('rev-list', '--count', 'HEAD'), '2');
     assert.equal(git('status', '--porcelain'), '');

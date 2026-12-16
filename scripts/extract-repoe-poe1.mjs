@@ -21,7 +21,6 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { failWhenStale, maskTimestamps, writeGenerated } from './lib/write-generated.mjs';
-import { fetchWithRetry } from './lib/retry-fetch.mjs';
 
 // The committed generated snapshot is the canonical pin. A successful refresh
 // adopts its candidate SHA atomically with the dependent generated outputs.
@@ -98,9 +97,12 @@ const filterClassOf = (item) => {
   return classMap[rawClass] ?? null;
 };
 
-const { data: raw } = await fetchWithRetry(SOURCE, { headers: { 'user-agent': USER_AGENT } }, {
-  timeoutMs: 90_000, read: 'json',
-});
+const response = await fetch(SOURCE, { headers: { 'user-agent': USER_AGENT } });
+if (!response.ok) {
+  throw new Error(`Data export request failed: ${response.status} ${response.statusText}`);
+}
+
+const raw = await response.json();
 const byKey = new Map();
 
 for (const item of Object.values(raw)) {

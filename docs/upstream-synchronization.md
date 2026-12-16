@@ -53,20 +53,6 @@ status (App authentication, PR link) appear in the generation and publisher job
 summaries. No-change runs do not claim skipped validation succeeded. A failed
 combined validation leaves the existing remote proposal untouched.
 
-## HTTP request resilience
-
-Read-only upstream HTTP requests retry up to four total attempts on transient
-network errors, HTTP 408, 429, 500, 502, 503 and 504, and GitHub rate-limit
-403 responses. Each attempt has a fresh timeout; exponential backoff has
-jitter. Retry-After (seconds or HTTP date) and GitHub rate-limit resets are
-honored up to 60 seconds; longer server waits defer that source to the next
-run. Permanent HTTP, TLS and data-validation errors are not retried. The
-immutable commit/blob checks and conditional market requests remain unchanged.
-Retry and recovery diagnostics are recorded per source in logs, the PR and
-Actions summary, without request credentials, query parameters, response bodies
-or raw exception text. Git subprocesses retain their existing handling; the
-HTTP retry policy does not retry publication, git mutations or data validation.
-
 ## Source policy
 
 Use the canonical committed source pins and deterministic generators. Cache

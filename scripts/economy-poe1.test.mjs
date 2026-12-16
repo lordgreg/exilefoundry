@@ -309,10 +309,9 @@ test('market telemetry distinguishes fresh, revalidated, unavailable and retaine
     const fetchJson = createCachedFetcher({
       cacheDirectory: directory,
       report,
-      retryOptions: { sleep: async () => {} },
       fetchImpl: async () => {
         const body = payloads[index++];
-        if (fail && index >= 4) return new Response(null, { status: 503 });
+        if (fail && index === 4) return new Response(null, { status: 503 });
         return revalidate ? new Response(null, { status: 304 })
           : new Response(JSON.stringify(body), { status: 200, headers: { etag: `"fixture-${index}"` } });
       },
@@ -357,7 +356,6 @@ test('market telemetry distinguishes fresh, revalidated, unavailable and retaine
     assert.equal(failed.snapshotDisposition, 'retained-on-failure');
     assert.equal(failed.requests.at(-1).status, 'failed');
     assert.match(failed.error, /HTTP 503/);
-    assert.match(failed.error, /4\/4|4 attempts|attempt 4/i);
     assert.deepEqual(await readFile(outputPath), bytes);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

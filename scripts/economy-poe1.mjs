@@ -2,7 +2,6 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchWithRetry } from './lib/retry-fetch.mjs';
 import { createMarketReport, fetchMarketRequest, finishMarketRequests, priorSnapshot, recordMarketRequest, recordSnapshot, recordMarketFailure } from './economy-report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -11,6 +10,7 @@ export const POE1_ECONOMY_CACHE = resolve(ROOT, process.env.ECONOMY_CACHE ?? '.c
 const KNOWN_BASE_TYPES = resolve(ROOT, 'src/core/data/known-base-types.json');
 const API_BASE = 'https://poe.ninja/poe1/api/economy';
 const TIMEOUT_MS = 15_000;
+const ATTEMPTS = 3;
 const UNIQUE_TYPES = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel'];
 
 // Curated floors: T1 always shows and T2 is a minimum, never a cap.
@@ -112,7 +112,6 @@ export function createCachedFetcher({
   fetchImpl = fetch,
   userAgent = 'ExileFoundry economy refresh (+https://exilefoundry.app)',
   report,
-  retryOptions = {},
 } = {}) {
   return async (endpoint) => {
     const path = cachePath(cacheDirectory, endpoint);
@@ -128,15 +127,27 @@ export function createCachedFetcher({
     }
     const headers = { accept: 'application/json', 'user-agent': userAgent };
     if (cachedValid) headers['if-none-match'] = cache.etag;
-    const { response, data: body } = await fetchWithRetry(`${API_BASE}${endpoint}`, { headers }, {
-      ...retryOptions, fetchImpl, timeoutMs: TIMEOUT_MS, acceptStatuses: [304], read: 'json',
-    });
+    let response;
+    for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+      try {
+        response = await fetchImpl(`${API_BASE}${endpoint}`, {
+          headers,
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        break;
+      } catch (error) {
+        if (attempt === ATTEMPTS) throw new Error(`${endpoint}: ${error.message}`);
+        await new Promise((resolveDelay) => setTimeout(resolveDelay, 500 * 2 ** (attempt - 1)));
+      }
+    }
     if (response.status === 304) {
       if (!cachedValid) throw new Error(`${endpoint}: HTTP 304 without a valid matching cache entry`);
       recordMarketRequest(report, endpoint, 'revalidated', { body: cache.body, baseline: cache.body,
         cacheStoredAt: cache.storedAt ?? null, baselineStoredAt: cache.storedAt ?? null });
       return cache.body;
     }
+    if (!response.ok) throw new Error(`${endpoint}: HTTP ${response.status} ${response.statusText}`);
+    const body = await response.json();
     validateEndpoint(endpoint, body);
     const etag = response.headers.get('etag');
     const storedAt = etag ? new Date().toISOString() : null;

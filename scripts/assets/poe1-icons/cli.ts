@@ -10,7 +10,6 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchWithRetry } from '../../lib/retry-fetch.mjs';
 import {
   parsePoe1IconManifest,
   poe1IconKey,
@@ -40,8 +39,7 @@ const parseManifest = IS_POE2 ? parsePoe2IconManifest : parsePoe1IconManifest;
 const BASE_TYPES_PATH = resolve(ROOT, 'src/core/data/base-types.json');
 const DEFAULT_CACHE_ROOT = resolve(ROOT, IS_POE2 ? POE2_ICON_CACHE_DIR : POE1_ICON_CACHE_DIR);
 const CONCURRENCY = 6;
-const HTTP_HEADERS = { 'User-Agent': 'exilefoundry-icons/1.0 (contact: https://github.com/lordgreg/exilefoundry)' };
-const HTTP_TIMEOUT_MS = 20_000;
+const ATTEMPTS = 3;
 
 type Command = 'refresh' | 'import' | 'check';
 
@@ -271,17 +269,30 @@ function assignFileNames(artPaths: readonly string[], previous: ReadonlyMap<stri
 }
 
 async function downloadIcon(artPath: string): Promise<{ body: Buffer; pixelSha256: string }> {
-  const url = IS_POE2 ? poe2IconSourceUrl(artPath) : poe1IconUrl(artPath);
-  const { response, data } = await fetchWithRetry(url, { headers: HTTP_HEADERS }, {
-    timeoutMs: HTTP_TIMEOUT_MS, read: 'arrayBuffer', acceptStatuses: [404],
-  });
-  // Missing artwork may use the existing fallback, but unavailable or corrupt
-  // artwork must fail the refresh rather than silently reducing coverage.
-  if (response.status === 404) throw new MissingArtworkError(`${artPath}: HTTP 404`);
+  const response = await fetchWithRetry(IS_POE2 ? poe2IconSourceUrl(artPath) : poe1IconUrl(artPath));
   const type = response.headers.get('content-type') ?? '';
   if (!type.startsWith('image/png')) throw new Error(`${artPath}: unexpected content-type ${type}`);
-  const body = Buffer.from(data);
+  const body = Buffer.from(await response.arrayBuffer());
   return { body, pixelSha256: pngPixelSha256(body) };
+}
+
+async function fetchWithRetry(url: string): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(20_000),
+        headers: { 'User-Agent': 'exilefoundry-icons/1.0 (contact: https://github.com/lordgreg/exilefoundry)' },
+      });
+      if (response.ok) return response;
+      lastError = response.status === 404 ? new MissingArtworkError(`${url}: HTTP 404`) : new Error(`${url}: HTTP ${response.status}`);
+      if (response.status < 500 && response.status !== 429) break;
+    } catch (error) {
+      lastError = error;
+    }
+    await sleep(400 * attempt);
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
 class MissingArtworkError extends Error {}
@@ -296,9 +307,7 @@ async function loadSourceMetadata(): Promise<[unknown, unknown]> {
       const file = items.source.files[kind];
       if (file.path !== `data/${path}`) throw new Error(`Invalid PoE 2 pinned metadata path: ${file.path}`);
       const local = kind === 'bases' ? process.env.UPSTREAM_POE2_BASE_ITEMS : process.env.UPSTREAM_POE2_UNIQUES;
-      const body = local ? await readFile(local) : Buffer.from((await fetchWithRetry(`${CDN_ROOT}${path}`, { headers: HTTP_HEADERS }, {
-        timeoutMs: HTTP_TIMEOUT_MS, read: 'arrayBuffer',
-      })).data);
+      const body = local ? await readFile(local) : Buffer.from(await (await fetchWithRetry(`${CDN_ROOT}${path}`)).arrayBuffer());
       if (sha256(body) !== file.sha256) throw new Error(`PoE 2 metadata checksum mismatch for ${path}`);
       return JSON.parse(body.toString('utf8'));
     };
@@ -313,8 +322,8 @@ async function loadSourceMetadata(): Promise<[unknown, unknown]> {
 }
 
 async function fetchJson(url: string): Promise<unknown> {
-  const { data } = await fetchWithRetry(url, { headers: HTTP_HEADERS }, { timeoutMs: HTTP_TIMEOUT_MS, read: 'json' });
-  return data;
+  const response = await fetchWithRetry(url);
+  return response.json();
 }
 
 async function mapLimit<T, R>(
@@ -367,6 +376,10 @@ function sortKeys(icons: Record<string, Poe1IconEntry>): Record<string, Poe1Icon
 
 function message(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolveSleep) => setTimeout(resolveSleep, ms));
 }
 
 main().catch((error: unknown) => {

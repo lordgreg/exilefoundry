@@ -3,8 +3,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { createCachedFetcher as createPoe1Fetcher, refreshPoe1Economy } from './economy-poe1.mjs';
-import { createCachedFetcher as createPoe2Fetcher, refresh as refreshPoe2Economy } from './refresh-economy-poe2.mjs';
+import { refreshPoe1Economy } from './economy-poe1.mjs';
+import { refresh as refreshPoe2Economy } from './refresh-economy-poe2.mjs';
 
 const poe1Leagues = [{ id: 'Keepers', name: 'Keepers' }];
 const poe1Responses = [
@@ -77,40 +77,4 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
-});
-
-
-test('both market fetchers retry transient failures and preserve validators and ETags', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-market-retries-'));
-  try {
-    for (const [game, factory, leagues] of [
-      ['poe1', createPoe1Fetcher, poe1Leagues],
-      ['poe2', createPoe2Fetcher, poe2Leagues],
-    ]) {
-      const requests = [];
-      const delays = [];
-      const fetchJson = factory({
-        cacheDirectory: join(directory, game),
-        retryOptions: { sleep: async ms => delays.push(ms), random: () => 0 },
-        fetchImpl: async (url, options) => {
-          assert.equal(url, `https://poe.ninja/${game}/api/economy/leagues`);
-          requests.push(options.headers['if-none-match']);
-          switch (requests.length) {
-            case 1: return new Response(null, { status: 503 });
-            case 2: return new Response(JSON.stringify(leagues), { headers: { etag: '"retry"' } });
-            case 3: return new Response(null, { status: 429, headers: { 'Retry-After': '1' } });
-            case 4: return new Response(null, { status: 304 });
-            default: return new Response(null, { status: 404 });
-          }
-        },
-      });
-      assert.deepEqual(await fetchJson('/leagues'), leagues);
-      assert.deepEqual(await fetchJson('/leagues'), leagues);
-      assert.deepEqual(requests, [undefined, undefined, '"retry"', '"retry"']);
-      assert.equal(delays.length, 2);
-      assert.ok(delays[1] >= 1000, 'Retry-After is respected');
-      await assert.rejects(fetchJson('/leagues'), /HTTP 404/);
-      assert.equal(requests.length, 5, 'permanent error is never retried');
-    }
-  } finally { await rm(directory, { recursive: true, force: true }); }
 });
