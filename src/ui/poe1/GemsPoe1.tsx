@@ -204,6 +204,7 @@ function Socket({
   const position = socketPosition(index);
   return (
     <Tooltip
+      asChild
       preferredSide="above"
       className="w-64"
       content={<GemTooltip gem={gem} role={role} gemInfo={gemInfo} showQuality={showQuality} />}
