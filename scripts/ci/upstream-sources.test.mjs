@@ -16,6 +16,22 @@ test('source adapters enumerate each actual upstream and isolate allowed paths',
   assert.ok(sources.every(source => [...source.paths, ...source.dirs].every(path => !/^src\/builds-poe[12]/.test(path))));
 });
 
+test('head resolution retries a transient fetch failure', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls === 1) throw new TypeError('fetch failed');
+    return Response.json(calls === 2 ? { default_branch: 'master' } : { sha: newSha });
+  };
+  try {
+    assert.equal(await latestHead('owner/repo'), newSha);
+    assert.equal(calls, 3);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 test('head resolution uses default branch and requires a full immutable SHA', async () => {
   const calls = [];
   const github = { async get(path) {

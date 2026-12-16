@@ -24,9 +24,24 @@ const pob1PinFile = 'src/core/builds/pob1-metadata.json';
 const pob2PinFile = 'src/generated/poe2/pob2-metadata.json';
 const pob2GemPinFile = 'src/generated/poe2/pob2-gems-pin.json';
 const plannerFile = 'src/generated/poe2/build-planner.json';
+async function fetchWithRetry(url, options = {}, timeoutMs = 30_000) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+      if ((response.status === 429 || response.status >= 500) && attempt < 3) {
+        await response.body?.cancel();
+      } else {
+        return response;
+      }
+    } catch (error) {
+      if (attempt >= 3) throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 1_000 * attempt));
+  }
+}
 const client = () => createGithubClient({
   token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
-  fetchImpl: (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(30_000) }),
+  fetchImpl: (url, options) => fetchWithRetry(url, options),
 });
 const goldens = ['src/core/filter/__golden__', 'src/core/audit/__golden__'];
 const basePinFile = 'src/core/data/base-types.json';
@@ -144,7 +159,7 @@ async function rawFile(repository, commit, path, github = client()) {
   const result = join(dir, blob);
   const valid = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex') === blob;
   if (!existsSync(result) || !valid(readFileSync(result))) {
-    const response = await fetch(`https://raw.githubusercontent.com/${repository}/${commit}/${path}`, { signal: AbortSignal.timeout(90_000) });
+    const response = await fetchWithRetry(`https://raw.githubusercontent.com/${repository}/${commit}/${path}`, {}, 90_000);
     if (!response.ok) throw new Error(`Source file unavailable (${response.status}): ${repository}/${path}`);
     const bytes = Buffer.from(await response.arrayBuffer());
     if (!valid(bytes)) throw new Error(`Source Git blob mismatch: ${path}`);
