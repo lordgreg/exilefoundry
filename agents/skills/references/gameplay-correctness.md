@@ -1,5 +1,6 @@
 # Shared gameplay correctness contract (PoE1 and PoE2)
 
+Shared by the build generator and guide reviewer skills for PoE 1 and PoE 2.
 Apply to every authored checkpoint, not only endgame. The generator constructs
 a complete playable configuration; the reviewer independently challenges it.
 Use the pinned game/version facts and the actual PoB configuration. A snapshot
@@ -68,3 +69,13 @@ authenticate an authored value, and absence of an error does not establish
 feasibility. The reviewer must inspect the source, completeness and all
 unknowns. Keep gameplay prose and structured facts synchronized; no invented
 numbers to pass a check.
+
+## Equipment and weapon sets
+
+Use the canonical PoB equipment slots: `Weapon 1` and `Weapon 2` are set I
+main/off hand; `Weapon 1 Swap` and `Weapon 2 Swap` are set II main/off hand.
+Record only equipment supported by authored data or source evidence. A blank
+slot is not evidence that the slot is intentionally empty; do not copy set I
+into set II by default. Keep modifiers and base names intact, and check both
+sets in the guide and PoB export. Apply game-specific weapon-set rules from the
+selected game reference.
