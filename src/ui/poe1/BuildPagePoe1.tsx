@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
 import { notableProgression } from '../../core/builds/notable-progression.ts';
-import { publishedBuilds, getBuildEntry, isBuildId } from '../../compiled-data/builds.ts';
-import { getPoe1Deprecation } from '../../core/builds/deprecation.ts';
+import { BUILDS, getBuildEntry, isBuildId } from '../../compiled-data/builds.ts';
 import { levelingPlan } from '../../core/builds/leveling.ts';
 import {
   currentStep,
@@ -52,7 +51,7 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
 
 /**
  * Lazy glob: the map keys are known up front, but a guide body is fetched only
- * for the build being opened instead of bundling all 25 compiled guides.
+ * for the build being opened instead of bundling every compiled guide.
  */
 const builds = import.meta.glob<{ default: Build }>(
   '../../generated/poe1/builds/*.json',
@@ -68,7 +67,7 @@ function hashParam(name: string): string | null {
 
 function currentId(): string {
   const wanted = hashParam('build');
-  return wanted && isBuildId(wanted) ? wanted : (publishedBuilds()[0]?.id ?? '');
+  return wanted && isBuildId(wanted) ? wanted : (BUILDS[0]?.id ?? '');
 }
 
 /** Keeps the step in the hash so a refresh lands on the same step, shareably. */
@@ -174,27 +173,6 @@ export default function BuildPagePoe1() {
   return <BuildGuideBody key={build.id} build={build} />;
 }
 
-export function DeprecatedGuideNotice({ buildId }: { buildId: string }) {
-  const deprecation = getPoe1Deprecation(buildId);
-  if (!deprecation) return null;
-  const replacement = deprecation.replacementId ? getBuildEntry(deprecation.replacementId) : undefined;
-  return (
-    <aside className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-3 text-xs leading-relaxed text-amber-200">
-      <h2 className="text-sm font-semibold">Deprecated guide</h2>
-      <p className="mt-1">{deprecation.reason}</p>
-      <p className="mt-1">Archived on {deprecation.date}. This is no longer an active recommendation; the historical guide, PoB and loot filter remain available below. Low observed adoption does not prove that the build is unplayable.</p>
-      <p className="mt-2">
-        {replacement && (
-          <>
-            Suggested alternative: <a className="font-medium underline underline-offset-2" href={`./build.html#build=${replacement.id}`}>{replacement.name}</a>.{' '}
-          </>
-        )}
-        <a className="font-medium underline underline-offset-2" href="./builds.html?game=poe1">Browse active builds</a>.
-      </p>
-    </aside>
-  );
-}
-
 function BuildGuideBody({ build }: { build: Build }) {
   const treeArt = useOfficialTreeArtwork('poe1-passive');
   const treeBackgrounds = useOfficialPoe1TreeBackgrounds();
@@ -218,10 +196,9 @@ function BuildGuideBody({ build }: { build: Build }) {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const deprecation = getPoe1Deprecation(build.id);
   usePageMeta({
-    title: buildGuideTitle(deprecation ? `${build.name} (Deprecated)` : build.name),
-    description: truncateDescription(deprecation ? `Deprecated guide: ${build.summary}` : build.summary),
+    title: buildGuideTitle(build.name),
+    description: truncateDescription(build.summary),
     canonicalPath: '/build.html',
     sharePath: `/build.html#build=${build.id}`,
     ogType: 'article',
@@ -297,7 +274,7 @@ function BuildGuideBody({ build }: { build: Build }) {
 
   return (
     <GuidePageShell game="poe1">
-      {!deprecation && <JsonLd
+      <JsonLd
         data={buildArticleNode({
           id: build.id,
           name: build.name,
@@ -308,7 +285,7 @@ function BuildGuideBody({ build }: { build: Build }) {
           mainSkill: build.mainSkill,
           verifiedAt: build.verifiedAt,
         })}
-      />}
+      />
       <JsonLd
         data={breadcrumbNode([
           { name: 'Home', path: '/' },
@@ -346,7 +323,6 @@ function BuildGuideBody({ build }: { build: Build }) {
               changelog={build.changelog}
               verifiedAt={catalogueEntry?.verifiedAt}
             />
-            <DeprecatedGuideNotice buildId={build.id} />
             {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
             {quickStart && <QuickStart quickStart={quickStart} onSelect={selectStep} />}
           </header>
@@ -357,7 +333,7 @@ function BuildGuideBody({ build }: { build: Build }) {
           notice={build.notice}
           showProgressionLink={!quickStart}
         />
-        {!deprecation && <FeedbackPanel game="poe1" buildId={build.id} />}
+        <FeedbackPanel game="poe1" buildId={build.id} />
 
         {build.stale ? (
           <p className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs leading-relaxed text-rose-200">

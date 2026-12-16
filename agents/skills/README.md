@@ -6,8 +6,7 @@ repository accepts; [AGENTS.md](../../AGENTS.md) governs integration and release
 The skills use the existing repository checks and maintain no separate scripts.
 Shared evidence policy: [references/sources.md](references/sources.md) lists the
 allowed manual sources, ladder interpretation and provenance fields for all four
-skills. Shared [guide lifecycle policy](references/guide-lifecycle.md) separates
-editorial retirement from validation and preserves historical evidence. Shared public-copy policy: [references/guide-editorial-style.md](references/guide-editorial-style.md).
+skills. Shared public-copy policy: [references/guide-editorial-style.md](references/guide-editorial-style.md).
 
 | Game | Generator and primary output | Independent reviewer |
 |---|---|---|

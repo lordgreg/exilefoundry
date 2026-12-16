@@ -4,9 +4,7 @@ All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
 ## Unreleased
 
-PoE 1 catalogue lifecycle
-
-- **Eleven lower-adoption Covens guides are deprecated.** The active PoE 1 catalogue, recommendations, tier lists and new filter selections focus on the remaining guides. Deprecated guides stay accessible with their existing URLs, authored checkpoints and export data; a catalogue control exposes them for reference.
+- **The PoE 1 catalogue now contains 14 guides.** Eleven low-adoption guides are removed.
 
 ## 1.3.0 — 2026-12-15
 

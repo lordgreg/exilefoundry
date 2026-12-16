@@ -25,12 +25,12 @@ function build(overrides: Partial<BuildIndexEntry> & Pick<BuildIndexEntry, 'id' 
 const builds = [
   build({ id: 'absolution-guardian', name: 'Absolution Guardian' }),
   build({
-    id: 'summon-skeletons-necromancer',
-    name: 'Summon Skeletons Necromancer',
+    id: 'summon-raging-spirit-necromancer',
+    name: 'Summon Raging Spirit Necromancer',
     class: 'Witch',
     ascendancyId: 'necromancer',
     family: 'minion',
-    mainSkill: 'Summon Skeletons',
+    mainSkill: 'Summon Raging Spirit',
     summary: 'A league-start minion build.',
     chips: [{ label: 'Minion', kind: 'playstyle' }],
   }),
@@ -66,12 +66,12 @@ describe('site search', () => {
 
   it('matches an ascendancy', () => {
     const results = searchSite('necromancer', entries);
-    expect(results.some((result) => result.id === 'summon-skeletons-necromancer')).toBe(true);
+    expect(results.some((result) => result.id === 'summon-raging-spirit-necromancer')).toBe(true);
   });
 
   it('matches a chip label', () => {
     const results = searchSite('minion', entries);
-    expect(results.some((result) => result.id === 'summon-skeletons-necromancer')).toBe(true);
+    expect(results.some((result) => result.id === 'summon-raging-spirit-necromancer')).toBe(true);
   });
 
   it('matches a site page', () => {

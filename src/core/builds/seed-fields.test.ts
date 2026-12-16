@@ -54,7 +54,7 @@ describe('seed-derived fields', () => {
 
   it('derives each phase filter from the authored measurement Inventory', () => {
     const seed = parse(
-      readFileSync(resolve(seedsDir, 'summon-skeletons-necromancer.yaml'), 'utf8'),
+      readFileSync(resolve(seedsDir, 'summon-raging-spirit-necromancer.yaml'), 'utf8'),
     );
     const measurements = {
       'leveling-1-12': {

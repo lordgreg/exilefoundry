@@ -11,13 +11,12 @@
  *
  * Usage:
  *   node scripts/announce-release.mjs --version 0.96.0 --tag v0.96.0 \
- *     --builds src/generated/poe1/builds/arc-elementalist.json
+ *     --builds src/generated/poe1/builds/penance-brand-elementalist.json
  *
  * Add `--dry-run` to print the payload instead of posting it.
  */
 import { readFile } from 'node:fs/promises';
 import { NO_MENTIONS, postWebhook } from './discord.mjs';
-import { isPoe1Deprecated } from '../src/core/builds/deprecation.ts';
 
 const SITE = 'https://exilefoundry.app';
 const EMBED_DESCRIPTION_LIMIT = 4096;
@@ -59,14 +58,14 @@ function titleCase(value) {
 }
 
 /**
- * Release build announcements are restricted to active, verified PoE 1 guides.
- * Archived guides remain openable but are not new recommendations.
+ * PoE 2 guides are authored but not published on the site, so they are never
+ * announced: a field would link a guide nobody can open.
  */
 export function isAnnounceable(build) {
   if (!build || build.status !== 'verified' || !build.id || !build.name) {
     return false;
   }
-  return (build.game ?? 'poe1') === 'poe1' && !isPoe1Deprecated(build.id);
+  return (build.game ?? 'poe1') === 'poe1';
 }
 
 export function describeBuild(build) {

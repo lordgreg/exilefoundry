@@ -22,7 +22,6 @@ import {
 } from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../compiled-data/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../compiled-data/builds.ts';
-import { isPoe1Deprecated } from '../core/builds/deprecation.ts';
 import { sortBuilds, type CatalogueSort } from './builds-catalogue.ts';
 import { FAMILIES, getFamily } from '../compiled-data/families.ts';
 import { PRESET_VERSION } from '../compiled-data/index.ts';
@@ -130,14 +129,6 @@ const STRICTNESS_OPTIONS = STRICTNESS_ORDER.map((id) => ({
   id,
   label: STRICTNESS_LABELS_PUBLIC[id],
 }));
-
-/** Keep an already-selected retired guide editable without recommending it. */
-export function poe1FilterBuildOptions(sort: CatalogueSort, selectedId?: string) {
-  const available = BUILDS.filter(({ id }) => !isPoe1Deprecated(id) || id === selectedId);
-  return sortBuilds(available.map((entry) => isPoe1Deprecated(entry.id)
-    ? { ...entry, name: `${entry.name} (Deprecated)`, medal: undefined }
-    : entry), sort, 'desc');
-}
 
 type Copied = 'code' | null;
 
@@ -253,8 +244,8 @@ function FilterPageBody({
     ? ASCENDANCIES.find((entry) => entry.id === buildEntry.ascendancyId)
     : undefined;
   const buildOptions = useMemo(
-    () => poe1FilterBuildOptions(buildSort, state.mode === 'build' ? state.buildId : undefined),
-    [buildSort, state.mode, state.buildId],
+    () => sortBuilds(BUILDS, buildSort, 'desc'),
+    [buildSort],
   );
   // Saved builds are local storage, not reactive; saving, updating or deleting
   // one bumps the revision so the card badges follow.
@@ -702,12 +693,6 @@ function FilterPageBody({
       </div>
 
       <main id="main-content" tabIndex={-1} className="mt-8 flex-1 space-y-6">
-        {state.mode === 'build' && isPoe1Deprecated(state.buildId) && (
-          <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-            This filter belongs to a deprecated guide. You can still load and edit the filter, but the build is no longer recommended.{' '}
-            <a href={`./build.html#build=${state.buildId}`} className="underline underline-offset-2">View archived guide</a>.
-          </p>
-        )}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
           <FilterSelectionControls
             game="poe1"

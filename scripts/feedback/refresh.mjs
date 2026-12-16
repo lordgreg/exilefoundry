@@ -14,7 +14,7 @@
  * `fetchedAt` alone when no count moved, so a quiet day produces no PR.
  *
  * The two games share one forum because build ids are unique across them. PoE 1
- * contributes its active verified builds; every authored PoE 2 guide is published, so
+ * contributes its verified builds; every authored PoE 2 guide is published, so
  * all of them are included.
  *
  * Requires a bot with `View Channels`, `Read Message History`, `Create Posts`
@@ -28,7 +28,6 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isPoe1Deprecated } from '../../src/core/builds/deprecation.ts';
 import { DiscordRequestError, discordRequest } from '../discord.mjs';
 import {
   DOWN_REACTION,
@@ -49,13 +48,13 @@ const token = process.env.DISCORD_BOT_TOKEN;
 const guildId = process.env.DISCORD_GUILD_ID;
 const forumId = process.env.DISCORD_FORUM_CHANNEL_ID;
 
-/** PoE 1 ships a compiled index; only active builds that passed the gates vote. */
+/** PoE 1 ships a compiled index; only builds that passed the gates vote. */
 function readPoe1Builds() {
   const index = JSON.parse(
     readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
   );
   return index.builds
-    .filter((build) => build.status === 'verified' && !isPoe1Deprecated(build.id))
+    .filter((build) => build.status === 'verified')
     .map((build) => ({ id: build.id, name: build.name }));
 }
 
@@ -295,15 +294,7 @@ async function refreshGame({ game, outPath, builds, tags }) {
     };
   }
 
-  // Keep archived feedback records, but do not read, create or restyle their
-  // Discord posts while the guide is deprecated. Reactivation can reuse them.
-  if (game === 'poe1') {
-    for (const [id, entry] of Object.entries(known)) {
-      if (isPoe1Deprecated(id)) entries[id] = entry;
-    }
-  }
-  const orderedEntries = Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b)));
-  if (previous && JSON.stringify(previous.builds) === JSON.stringify(orderedEntries)) {
+  if (previous && JSON.stringify(previous.builds) === JSON.stringify(entries)) {
     console.log(`${game}: feedback unchanged; fetchedAt left alone`);
     return false;
   }
@@ -311,7 +302,7 @@ async function refreshGame({ game, outPath, builds, tags }) {
   writeFileSync(
     outPath,
     `${JSON.stringify(
-      { schemaVersion: 1, fetchedAt: new Date().toISOString(), builds: orderedEntries },
+      { schemaVersion: 1, fetchedAt: new Date().toISOString(), builds: entries },
       null,
       2,
     )}\n`,

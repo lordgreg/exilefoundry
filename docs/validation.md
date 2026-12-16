@@ -31,17 +31,6 @@ Guide snapshots — the passive tree, gear, gems and flasks shown per step — a
 authored or frozen. The numeric PoB report was removed; no damage, life or
 resistance figure gates a guide step or publication.
 
-## Editorial retirement and evidence retention
-
-A PoE 1 retirement is recorded separately in `src/core/builds/deprecation.ts`.
-It excludes a guide from active recommendations without modifying its seed,
-verification state, generated guide, or historical evidence. Retired IDs
-continue to participate in technical validation and historic evidence audits.
-For adoption reviews, use dated exact skill and ascendancy ladder filters in
-both Trade and SSF and historical snapshots where accessible. Ladder counts
-are not measures of gameplay correctness or proof of leveling viability;
-record missing evidence separately from confirmed defects.
-
 ## Patch facts and game isolation
 
 `src/generated/poe1/patch-facts.json` records the pinned PoE 1 tree and gem

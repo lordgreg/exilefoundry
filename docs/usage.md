@@ -8,7 +8,7 @@ ExileFoundry is a multi-page static application. The landing page asks which gam
 
 ## Build catalogue and guides
 
-The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"` and excluding PoE 1 editorial deprecations). The active count is derived from that index and the lifecycle manifest, not prose. Deprecated guides are excluded from active recommendations but remain available via their original direct guide links, with a retirement notice. Catalogue cards display descriptive chips — such as SSF, playstyle, defence and a defining trait — alongside the editorial medal.
+The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, defence and a defining trait — alongside the editorial medal.
 
 Opening a build guide presents:
 

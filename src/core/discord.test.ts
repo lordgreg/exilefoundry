@@ -13,7 +13,7 @@ import {
   reactionCounts,
 } from './discord.ts';
 
-const BUILD = { id: 'boneshatter-juggernaut', name: 'Boneshatter Juggernaut' };
+const BUILD = { id: 'flicker-strike-slayer', name: 'Flicker Strike Slayer' };
 
 describe('feedback reactions', () => {
   it('counts thumbs up and thumbs down and ignores every other reaction', () => {
@@ -63,7 +63,7 @@ describe('feedback post text', () => {
 
   it('reads the build back out of the posted guide link', () => {
     expect(parseGuideBuildId(feedbackThreadBody(BUILD, 'poe1'))).toBe(
-      'boneshatter-juggernaut',
+      'flicker-strike-slayer',
     );
     // Works for both site origins and for any message that links a guide.
     expect(
@@ -82,16 +82,16 @@ describe('feedback post text', () => {
     expect.soft(parseGuideBuildId(newLink)).toBe(build.id);
     expect(parseGuideBuildId(oldLink)).toBe(build.id);
     expect(forumThreadPayload(BUILD, 'poe1').message.content).toContain(
-      'https://exilefoundry.app/build.html#build=boneshatter-juggernaut',
+      'https://exilefoundry.app/build.html#build=flicker-strike-slayer',
     );
   });
 
   it('puts the game in the title so the forum reads without tags', () => {
     expect(feedbackThreadTitle(BUILD, 'poe1')).toBe(
-      '[PoE 1] Boneshatter Juggernaut',
+      '[PoE 1] Flicker Strike Slayer',
     );
     expect(feedbackThreadTitle(BUILD, 'poe2')).toBe(
-      '[PoE 2] Boneshatter Juggernaut',
+      '[PoE 2] Flicker Strike Slayer',
     );
     expect(gameLabel('poe2')).toBe('PoE 2');
   });
