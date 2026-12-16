@@ -187,7 +187,7 @@ function withLevelingFlasks(archetype: Archetype, phase: Phase): Archetype {
  */
 export function compileFilter(config: FilterConfig): CompiledFilter {
   const resolved = config.selection
-    ? resolveSelection(config.selection)
+    ? resolveSelection(config.selection, config.phase)
     : getArchetype(config.archetypeId ?? '');
   if (!resolved) {
     throw new Error(

@@ -3,7 +3,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { TreeView } from '../../core/builds/types.ts';
-import type { StepRoute } from '../../core/builds/tree-route.ts';
+import type { NotableProgressEntry } from '../../core/builds/notable-progression.ts';
 
 vi.mock('../../generated/poe1/tree-geometry.json', () => ({
   default: {
@@ -37,28 +37,10 @@ const tree: TreeView = {
   notables: [],
 };
 
-const route: StepRoute = {
-  limbs: [
-    {
-      rank: 1,
-      nodes: [22],
-      entry: 22,
-      payoff: { id: 22, name: 'First Notable' },
-      points: 1,
-      cost: 1,
-      direction: null,
-    },
-    {
-      rank: 2,
-      nodes: [33],
-      entry: 33,
-      payoff: { id: 33, name: 'Second Notable' },
-      points: 1,
-      cost: 1,
-      direction: null,
-    },
-  ],
-};
+const notableProgress: NotableProgressEntry[] = [
+  { id: 22, name: 'First Notable', addedNow: false },
+  { id: 33, name: 'Second Notable', addedNow: false },
+];
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 
@@ -80,7 +62,7 @@ async function mountTree() {
     root.render(createElement(PassiveTreePoe1, {
       tree,
       label: 'Focus fixture',
-      route,
+      notableProgress,
     }));
   });
   for (let attempt = 0; attempt < 200 && !host.querySelector('svg[role="group"]'); attempt += 1) {
@@ -113,6 +95,7 @@ describe('PassiveTreePoe1 click-to-focus', () => {
     const zoomedWidth = viewBoxWidth(host);
 
     act(() => host.querySelectorAll<HTMLButtonElement>('ol button')[0]!.click());
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 500)));
 
     const focused = svg.getAttribute('viewBox')!;
     expect(focused).not.toBe(zoomed);
@@ -122,14 +105,15 @@ describe('PassiveTreePoe1 click-to-focus', () => {
     expect(window.location.hash).toBe('#step-two');
   });
 
-  it('keeps the numbered progression rows and their rank markers intact', async () => {
+  it('keeps the progression rows intact when a notable is clicked', async () => {
     const host = await mountTree();
     const rows = host.querySelectorAll('ol li');
     const before = [...rows].map((row) => row.textContent);
 
     act(() => host.querySelectorAll<HTMLButtonElement>('ol button')[1]!.click());
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 500)));
 
+    expect(host.querySelectorAll('ol li')).toHaveLength(2);
     expect([...host.querySelectorAll('ol li')].map((row) => row.textContent)).toEqual(before);
-    expect(host.querySelectorAll('ol li .rounded-full')).toHaveLength(2);
   });
 });

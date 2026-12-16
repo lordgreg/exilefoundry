@@ -5,7 +5,9 @@ import type { Build } from '../../core/builds/types.ts';
 import { poe1WizardGuides, poe2WizardGuides, wizardGuides } from './find-my-build-data.ts';
 import { findMyBuildGame, findMyBuildHref, gameSelectionDestination } from '../site-header-navigation.ts';
 import {
-  availablePlaystyles, availablePreferences, rankCandidates, surpriseCandidate, wizardCandidates, recommendationHref,
+  FUN_FACTORS, FUN_FACTOR_IDS, MIN_FUN_FACTORS, availablePlaystyles, availablePreferences,
+  candidatesForPlaystyle, funMatchScore, rankCandidates, rankCandidatesByFun, surpriseCandidate, wizardCandidates,
+  recommendationHref,
 } from './find-my-build.ts';
 
 const candidates = wizardCandidates(poe2WizardGuides(POE2_GUIDES));
@@ -48,6 +50,48 @@ describe('Find my build catalogue', () => {
     expect(availablePreferences(pool, 'other')).toContain('New Skill');
     expect(rankCandidates(pool, 'other', 'New Skill')[0]?.guide.id).toBe(future.id);
     expect(pool.some(candidate => candidate.guide.id === 'no-leveling')).toBe(false);
+  });
+
+  it('detects single-guide playstyles that can skip the fun-factor picker', () => {
+    expect(candidatesForPlaystyle(candidates, 'traps').map(candidate => candidate.guide.id))
+      .toEqual(['infiltrator-traps']);
+    expect(candidatesForPlaystyle(candidates, 'minions').length).toBeGreaterThan(1);
+  });
+
+  it('ranks guides by picked fun factors with an optional playstyle filter', () => {
+    expect(MIN_FUN_FACTORS).toBe(3);
+    expect(FUN_FACTORS).toHaveLength(10);
+    expect(FUN_FACTORS.map(factor => factor.id)).toEqual([...FUN_FACTOR_IDS]);
+    for (const candidate of candidates) {
+      expect(candidate.guide.funRatings, candidate.guide.id).toBeDefined();
+      for (const id of FUN_FACTOR_IDS) {
+        const value = candidate.guide.funRatings?.[id];
+        expect(value, `${candidate.guide.id} ${id}`).toBeGreaterThanOrEqual(1);
+        expect(value, `${candidate.guide.id} ${id}`).toBeLessThanOrEqual(10);
+      }
+    }
+
+    const minionPick = rankCandidatesByFun(candidates, 'minions', ['smash', 'spectacle', 'progression'])[0];
+    expect(minionPick?.guide.id).toBe('minion-army-spirit-walker');
+    expect(funMatchScore(minionPick!, ['smash', 'spectacle', 'progression'])).toBeGreaterThan(8);
+
+    const comboPick = rankCandidatesByFun(candidates, undefined, ['combo', 'active', 'mastery'])[0];
+    expect(comboPick?.guide.id).toBe('assassin-shroud');
+    expect(rankCandidatesByFun(candidates, undefined, ['combo', 'active', 'mastery'])).toHaveLength(candidates.length);
+
+    const poe1 = wizardCandidates(wizardGuides('poe1'));
+    expect(poe1.length).toBeGreaterThan(0);
+    for (const candidate of poe1) {
+      expect(candidate.guide.funRatings, candidate.guide.id).toBeDefined();
+      for (const id of FUN_FACTOR_IDS) {
+        const value = candidate.guide.funRatings?.[id];
+        expect(value, `${candidate.guide.id} ${id}`).toBeGreaterThanOrEqual(1);
+        expect(value, `${candidate.guide.id} ${id}`).toBeLessThanOrEqual(10);
+      }
+    }
+    expect(rankCandidatesByFun(poe1, 'melee', ['combo', 'active', 'mastery'])[0]?.guide.id)
+      .toBe('meta-cyclone-of-tumult-slayer');
+    expect(rankCandidatesByFun(poe1, undefined, ['combo', 'active', 'mastery'])).toHaveLength(poe1.length);
   });
 
   it('surprise can select every eligible build and avoids immediate repetition', () => {
@@ -110,8 +154,8 @@ describe('Shared game wizard', () => {
   });
 
   it('uses game-specific skill facts and catalogue mechanics (including totems)', () => {
-    expect(rankCandidates(poe1, 'melee', 'Cyclone')[0]?.guide.id).toBe('cyclone-juggernaut');
-    expect(rankCandidates(poe1, 'totems').map(candidate => candidate.guide.id)).toContain('arc-totem-hierophant');
+    expect(rankCandidates(poe1, 'melee', 'Cyclone of Tumult')[0]?.guide.id).toBe('meta-cyclone-of-tumult-slayer');
+    expect(rankCandidates(poe1, 'totems').map(candidate => candidate.guide.id)).toContain('meta-storm-burst-repulsion-hierophant');
     expect(rankCandidates(poe1, 'dot').map(candidate => candidate.guide.id)).toContain('righteous-fire-chieftain');
     expect(availablePlaystyles(poe1)).not.toContain('traps');
     expect(availablePlaystyles(candidates)).toContain('traps');

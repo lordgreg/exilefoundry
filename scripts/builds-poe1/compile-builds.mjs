@@ -21,7 +21,7 @@ import {
   leagueWindowOpen,
 } from '../../src/core/builds/staleness.ts';
 import { buildCatalogueIndex } from './index.mjs';
-import { budgets, compileSeedFields, gearProfiles } from './seed-fields.mjs';
+import { budgets, compileSeedFields, deriveGearFilter, gearProfiles } from './seed-fields.mjs';
 import { withRoute } from './route.mjs';
 import { holdPipelineLock } from './lock.mjs';
 
@@ -315,16 +315,19 @@ for (const file of files) {
       };
     }
   }
+  const filter = deriveGearFilter(seed, carried.measurements ?? {});
   builds.push({
     ...fields.mechanics,
     ...carried,
     ratings: fields.ratings,
-    filter: fields.filter,
+    ...(fields.funRatings ? { funRatings: fields.funRatings } : {}),
+    filter,
     ...(carried.measurements ? {} : { status: 'draft' }),
     season: fields.season,
     changelog: fields.changelog,
     wickerman: fields.wickerman,
     stepPlans: fields.stepPlans,
+    ...(fields.gameplayVideo ? { gameplayVideo: fields.gameplayVideo } : {}),
     ...(fields.steps ? { steps: fields.steps } : {}),
     gemInfo: fields.gemInfo,
     seedHash,

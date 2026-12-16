@@ -33,12 +33,12 @@ const BUILD_CASES: {
   strictness: Strictness;
 }[] = [
   {
-    selection: { mode: 'build', buildId: 'summon-skeletons-necromancer' },
+    selection: { mode: 'build', buildId: 'summon-raging-spirit-necromancer' },
     phase: 'leveling',
     strictness: 'soft',
   },
   {
-    selection: { mode: 'build', buildId: 'summon-skeletons-necromancer' },
+    selection: { mode: 'build', buildId: 'summon-raging-spirit-necromancer' },
     phase: 'endgame',
     strictness: 'strict',
   },

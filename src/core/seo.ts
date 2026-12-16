@@ -105,7 +105,7 @@ export function breadcrumbNode(items: BreadcrumbItem[]): SchemaNode {
 
 export interface CatalogueItemInput {
   name: string;
-  /** Relative href as rendered, e.g. `./build.html#build=arc-elementalist`. */
+  /** Relative href as rendered, e.g. `./build.html#build=penance-brand-elementalist`. */
   href: string;
 }
 

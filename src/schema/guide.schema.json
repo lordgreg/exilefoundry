@@ -68,6 +68,53 @@
       "type": "string",
       "minLength": 20
     },
+    "gameplayVideo": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional external gameplay video shown as an Introduction card. The card opens YouTube in a new tab; it is never embedded.",
+      "required": [
+        "url",
+        "title",
+        "channel",
+        "patch",
+        "checkedAt"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://(?:www\\.)?(?:youtube\\.com/watch\\?v=|youtu\\.be/)[A-Za-z0-9_-]{11}$",
+          "description": "Public YouTube watch URL for the creator's video."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Patch and league the creator recorded, e.g. 1.0 · Conquerors of Wraeclast."
+        },
+        "duration": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-5][0-9]$",
+          "description": "Display duration, e.g. 37:33."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Caveat when the video shows a similar or different variant."
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the link and metadata were manually checked."
+        }
+      }
+    },
     "season": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -175,6 +222,35 @@
           "minimum": 1,
           "maximum": 10
         }
+      }
+    },
+    "funRatings": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Ten editorial 1–10 fun-factor ratings used by the Find my build fun-factor picker.",
+      "required": [
+        "smash",
+        "boom",
+        "survive",
+        "combo",
+        "active",
+        "flow",
+        "mastery",
+        "spectacle",
+        "progression",
+        "variety"
+      ],
+      "properties": {
+        "smash": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "boom": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "survive": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "combo": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "active": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "flow": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "mastery": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "spectacle": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "progression": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "variety": { "type": "integer", "minimum": 1, "maximum": 10 }
       }
     },
     "dad": {

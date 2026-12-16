@@ -12,7 +12,9 @@ export const EDITORIAL_SEED_KEYS = [
   'changelog',
   'wickerman',
   'ratings',
+  'funRatings',
   'notice',
+  'gameplayVideo',
 ] as const;
 
 export type EditorialSeedKey = (typeof EDITORIAL_SEED_KEYS)[number];

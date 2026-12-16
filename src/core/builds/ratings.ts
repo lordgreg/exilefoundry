@@ -42,3 +42,39 @@ export function medalFor(ratings: BuildRatings): BuildMedal {
   if (average > 5.5) return 'B';
   return 'C';
 }
+
+
+/** Ten playstyle factors used by the Find my build wizard. */
+export const FUN_FACTOR_IDS = [
+  'smash',
+  'boom',
+  'survive',
+  'combo',
+  'active',
+  'flow',
+  'mastery',
+  'spectacle',
+  'progression',
+  'variety',
+] as const;
+export type FunFactorId = (typeof FUN_FACTOR_IDS)[number];
+export type FunRatings = Record<FunFactorId, number>;
+
+export interface FunFactor {
+  id: FunFactorId;
+  label: string;
+  description: string;
+}
+
+export const FUN_FACTORS: readonly FunFactor[] = [
+  { id: 'smash', label: 'Smash', description: 'Heavy hits, screen wipes and power fantasy.' },
+  { id: 'boom', label: 'Boom', description: 'Chain explosions, shatters and overkill payoff.' },
+  { id: 'survive', label: 'Survive', description: 'Not dying: forgiving defence, recovery and panic buttons.' },
+  { id: 'combo', label: 'Combo', description: 'Active setup → payoff combos you trigger yourself.' },
+  { id: 'active', label: 'Active', description: 'Constant aiming, timing and decisions — not passive melt or run-around.' },
+  { id: 'flow', label: 'Flow', description: 'Pack-to-pack pace, movement feel and low downtime.' },
+  { id: 'mastery', label: 'Mastery', description: 'Easy to learn, rewarding to pilot; skill expression matters.' },
+  { id: 'spectacle', label: 'Spectacle', description: 'Visual and audio payoff plus a satisfying build fantasy.' },
+  { id: 'progression', label: 'Progression', description: 'Comes online smoothly and upgrades feel meaningful.' },
+  { id: 'variety', label: 'Variety', description: 'Keeps encounters and skills fresh across a long league.' },
+];

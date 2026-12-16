@@ -13,7 +13,7 @@ describe('tier list page', () => {
     expect(html).toContain('Endgame bossing');
     expect(html).toContain('SSF');
     expect(html).toContain('href="./build.html#build=absolution-guardian"');
-    expect(html).not.toContain('href="./build.html#build=arc-elementalist"');
+    expect(html).not.toContain('href="./build.html#build=meta-cyclone-of-tumult-slayer"');
     expect(html).not.toContain('Design draft');
     expect(html).toContain('href="./tier-list.html?game=poe1"');
     expect(html).toContain('Tier List');

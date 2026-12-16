@@ -16,7 +16,6 @@ import {
 import type { Poe2BuildFilterFocus } from '../../core/filter/poe2/presets.ts';
 import { DEFAULT_THEME, themeColors } from '../../core/filter/themes.ts';
 import {
-  POE2_FAMILY_GEAR_FOCUS,
   POE2_LOCAL_CATALOGUE,
   POE2_LOCAL_CATALOGUE_IDS,
   POE2_PRESET_VERSION,
@@ -24,87 +23,20 @@ import {
 import { validatePoe2CandidateState, type Poe2CandidateState } from './candidate-state.ts';
 import { encodePoe2CandidateHash } from './candidate-state.ts';
 import { encodePoe2FilterMetadata } from './filter-metadata.ts';
-import { getPoe2Registry, validatePoe2MyRules } from './poe2-registry.ts';
+import { validatePoe2MyRules } from './poe2-registry.ts';
 import generatedBuilds from '../../generated/poe2/filter-builds.json';
 
 const LOCAL_BUILD_ID = 'entangle-oracle';
-const reviewedClasses = new Set(getPoe2Registry().classes);
-type AuthoredBuildClasses =
-  | readonly string[]
-  | Readonly<Record<'campaign' | 'maps' | 'endgame', readonly string[]>>;
 
-// Authored builds whose gear focus is narrower than their family's.
-const AUTHORED_BUILD_CLASSES: Readonly<Record<string, AuthoredBuildClasses>> = {
-  'entangle-oracle': ['Staves'],
-  'charged-slash-master-of-arms': ['One Hand Swords', 'Two Hand Swords'],
-  'orb-of-storms-stormweaver': ['Staves'],
-  'spark-stormweaver': ['Staves'],
-  'ice-shot-deadeye-poe2': ['Bows', 'Quivers'],
-  'ravenous-swarm-infernalist': ['Sceptres', 'Crest Shields', 'Tower Shields'],
-  'assassin-shroud': {
-    campaign: ['Daggers', 'Traps'],
-    maps: ['Daggers'],
-    endgame: ['Daggers'],
-  },
-  'herald-of-chayula-acolyte-of-chayula': [
-    'Quarterstaves',
-    'One Hand Maces',
-    'Two Hand Maces',
-    'Spears',
-    'Bucklers',
-  ],
-};
-
-interface AuthoredBuildOverride {
-  familyId?: string;
-  armourTags?: readonly string[];
-  shieldTags?: readonly string[];
-}
-
-const AUTHORED_BUILD_OVERRIDES: Readonly<Record<string, AuthoredBuildOverride>> = {
-  'assassin-shroud': {
-    familyId: 'shadow',
-    armourTags: ['int_armour', 'dex_armour', 'dex_int_armour'],
-  },
-  'herald-of-chayula-acolyte-of-chayula': {
-    armourTags: ['str_int_armour', 'dex_int_armour', 'str_dex_armour'],
-  },
-};
-
-function authoredClasses(buildId: string, phase: 'campaign' | 'maps' | 'endgame'): readonly string[] {
-  const configured = AUTHORED_BUILD_CLASSES[buildId];
-  if (!configured) return [];
-  const names = Array.isArray(configured)
-    ? configured
-    : (configured as Readonly<Record<'campaign' | 'maps' | 'endgame', readonly string[]>>)[phase];
-  return names.filter((name) => reviewedClasses.has(name));
-}
-
-function familyClasses(familyId: string): readonly string[] {
-  const focus = POE2_FAMILY_GEAR_FOCUS[familyId];
-  if (!focus) return [];
-  return [...new Set([...focus.weaponClasses, ...focus.offhandClasses])].filter(
-    (name) => reviewedClasses.has(name),
-  );
-}
-
-function buildFocus(build: { id: string; familyId: string }): Poe2BuildFilterFocus {
-  const override = AUTHORED_BUILD_OVERRIDES[build.id] ?? {};
-  const classesFor = (phase: 'campaign' | 'maps' | 'endgame') => {
-    const authored = authoredClasses(build.id, phase);
-    const fallback = familyClasses(override.familyId ?? build.familyId);
-    return authored.length > 0 ? authored : fallback;
-  };
+function buildFocus(build: {
+  id: string;
+  familyId: string;
+  focus?: { phases: Poe2BuildFilterFocus['phases'] };
+}): Poe2BuildFilterFocus {
   return {
     id: build.id,
-    familyId: override.familyId ?? build.familyId,
-    ...(override.armourTags ? { armourTags: override.armourTags } : {}),
-    ...(override.shieldTags ? { shieldTags: override.shieldTags } : {}),
-    classesByPhase: {
-      campaign: classesFor('campaign'),
-      maps: classesFor('maps'),
-      endgame: classesFor('endgame'),
-    },
+    familyId: build.familyId,
+    phases: build.focus?.phases ?? {},
   };
 }
 

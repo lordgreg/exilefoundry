@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
+import { notableProgression } from '../../core/builds/notable-progression.ts';
 import { BUILDS, getBuildEntry, isBuildId } from '../../compiled-data/builds.ts';
 import { levelingPlan } from '../../core/builds/leveling.ts';
 import {
@@ -50,7 +51,7 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
 
 /**
  * Lazy glob: the map keys are known up front, but a guide body is fetched only
- * for the build being opened instead of bundling all 25 compiled guides.
+ * for the build being opened instead of bundling every compiled guide.
  */
 const builds = import.meta.glob<{ default: Build }>(
   '../../generated/poe1/builds/*.json',
@@ -219,7 +220,14 @@ function BuildGuideBody({ build }: { build: Build }) {
   const catalogueEntry = getBuildEntry(build.id);
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
+  const previousStep = stepIndex > 0 ? flatSteps[stepIndex - 1] : undefined;
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
+  const nextMeasured = nextStep
+    ? (build.measurements?.[nextStep.id] ? nextStep : measuredFallback(roots, nextStep.id))
+    : undefined;
+  const nextTree = nextMeasured
+    ? build.measurements?.[nextMeasured.measurementKey ?? nextMeasured.id]?.tree
+    : undefined;
   const comparisonContext = `${build.id}:${measurementKey}`;
   const comparisonOptions = checkpointTreeOptions(flatSteps, measurementKey, build.measurements);
   const comparisonTree = resolveCheckpointTree(
@@ -241,6 +249,23 @@ function BuildGuideBody({ build }: { build: Build }) {
     : undefined;
   const showLeveling = Boolean(leveling && !leveling.redundant);
   const showChanges = showLeveling || Boolean(current?.watch);
+  const notableProgress = useMemo(
+    () => notableProgression(
+      flatSteps.slice(0, stepIndex + 1).flatMap((entry) => {
+        if (!entry.measured) return [];
+        const key = entry.measurementKey ?? entry.id;
+        const tree = build.measurements?.[key]?.tree;
+        if (!tree) return [];
+        return [{
+          notables: tree.nodes
+            .filter((node) => node.notable)
+            .map((node) => ({ id: node.id, name: node.name })),
+          route: build.tree?.route?.[key],
+        }];
+      }),
+    ),
+    [build, flatSteps, stepIndex],
+  );
 
   const selectStep = (next: string) => {
     setStepOverride(next);
@@ -306,6 +331,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         <BuildIntroduction
           build={build}
           notice={build.notice}
+          artSrc={`./builds/${build.id}.webp`}
           showProgressionLink={!quickStart}
         />
         <FeedbackPanel game="poe1" buildId={build.id} />
@@ -407,10 +433,13 @@ function BuildGuideBody({ build }: { build: Build }) {
                 <PassiveTreePoe1
                   tree={measurement.tree}
                   previousTree={comparisonTree?.tree}
+                  nextTree={nextTree}
                   label={measuredStep ? stepRangeLabel(measuredStep) : step}
-                  route={build.tree?.route?.[measurementKey]}
+                  notableProgress={notableProgress}
                   treeArt={treeArt}
                   treeBackgrounds={treeBackgrounds}
+                  onPreviousStep={previousStep ? () => selectStep(previousStep.id) : undefined}
+                  onNextStep={nextStep ? () => selectStep(nextStep.id) : undefined}
                 />
               </div>
             </section>

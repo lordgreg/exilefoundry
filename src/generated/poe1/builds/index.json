@@ -1,5 +1,5 @@
 {
-  "version": "6808d69ebcd90b69",
+  "version": "e58225427dcb064c",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -11,7 +11,7 @@
       "summary": "Summon lightning sentinels with Absolution and let them attack while you move. Guardian relics and defensive tools make this a relaxed league starter without required uniques.",
       "status": "verified",
       "seedHash": "a3408a083c1e",
-      "editorialHash": "a30e1cd8e9bf2987",
+      "editorialHash": "6e7191a8350a6245",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:19:49.789Z",
@@ -21,6 +21,18 @@
         "clear": 6,
         "cost": 8,
         "leveling": 7
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 7,
+        "survive": 8,
+        "combo": 4,
+        "active": 3,
+        "flow": 6,
+        "mastery": 5,
+        "spectacle": 8,
+        "progression": 8,
+        "variety": 6
       },
       "medal": "A",
       "season": {
@@ -56,858 +68,190 @@
         "tradeoff": "Relies on minion AI"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand",
+                  "Driftwood Wand"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           }
-        }
-      }
-    },
-    {
-      "id": "animate-weapon-necromancer",
-      "name": "Animate Weapon Necromancer",
-      "class": "Witch",
-      "ascendancyId": "necromancer",
-      "family": "minion",
-      "mainSkill": "Animate Weapon",
-      "summary": "Animate dropped weapons into a temporary melee army that grows as you clear. Minion investment and Necromancer support carry the build without requiring unique equipment.",
-      "status": "verified",
-      "seedHash": "43d52ee67c13",
-      "editorialHash": "21470ed16d684bb3",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:19:50.806Z",
-      "ratings": {
-        "tankiness": 5,
-        "singleTarget": 7,
-        "clear": 6,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "A",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Minion",
-          "kind": "playstyle"
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "duration",
-          "minion",
-          "physical",
-          "spell"
-        ],
-        "tradeoff": "Needs dropped weapons"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "arc-elementalist",
-      "name": "Arc Elementalist",
-      "class": "Witch",
-      "ascendancyId": "elementalist",
-      "family": "caster",
-      "mainSkill": "Arc",
-      "summary": "Chain lightning through enemies with self-cast Arc. Elementalist shock and lightning exposure amplify damage, while armour, maximum resistances and two accessible uniques protect you during casts.",
-      "status": "verified",
-      "seedHash": "bde1ba6e572a",
-      "editorialHash": "80f8477d7d56eadb",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-12-05",
-      "verifiedAt": "2026-12-05T15:27:00.894Z",
-      "ratings": {
-        "tankiness": 8,
-        "singleTarget": 8,
-        "clear": 8,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "S",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets; the required uniques are cheap drops, not chase items."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Caster",
-          "kind": "playstyle"
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "chaining",
-          "lightning",
-          "spell"
-        ],
-        "tradeoff": "Must stand still to cast"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre",
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "bases": [
-              "Twig Spirit Shield",
-              "Yew Spirit Shield",
-              "Chiming Spirit Shield",
-              "Branded Kite Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "arc-totem-hierophant",
-      "name": "Arc Totem Hierophant",
-      "class": "Templar",
-      "ascendancyId": "hierophant",
-      "family": "caster",
-      "mainSkill": "Lightning Tendrils of Eccentricity",
-      "summary": "Let Lightning Tendrils totems channel into nearby packs while you move. Use Arc for open layouts, with guaranteed stronger-pulse critical strikes supporting boss damage.",
-      "status": "verified",
-      "seedHash": "acd2b3189557",
-      "editorialHash": "ef0744028831f152",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:19:54.485Z",
-      "ratings": {
-        "tankiness": 8,
-        "singleTarget": 8,
-        "clear": 7,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "S",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets; the required uniques are cheap drops, not chase items."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Caster",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Totems",
-          "kind": "playstyle",
-          "title": "The damage comes from summoned totems, not from self-casting."
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "channelling",
-          "critical",
-          "lightning",
-          "spell"
-        ],
-        "tradeoff": "Totems die to area damage"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre",
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ],
-            "bases": [
-              "Lapis Amulet",
-              "Coral Amulet",
-              "Onyx Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "bases": [
-              "Pinnacle Tower Shield",
-              "Chiming Spirit Shield",
-              "Twig Spirit Shield",
-              "Yew Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "boneshatter-juggernaut",
-      "name": "Boneshatter Juggernaut",
-      "class": "Marauder",
-      "ascendancyId": "juggernaut",
-      "family": "melee",
-      "mainSkill": "Boneshatter",
-      "summary": "Strike with a two-handed axe and build trauma stacks for damage. Juggernaut armour and recovery offset the self-damage, making Boneshatter a sturdy starter without required uniques.",
-      "status": "verified",
-      "seedHash": "4024331c6ad0",
-      "editorialHash": "2223fa24cff6256e",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-12-05",
-      "verifiedAt": "2026-12-05T15:27:04.156Z",
-      "ratings": {
-        "tankiness": 8,
-        "singleTarget": 8,
-        "clear": 6,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "S",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Melee",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        },
-        {
-          "label": "Tanky",
-          "kind": "note",
-          "title": "Armour, life and ascendancy defences carry the tank."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "attack",
-          "duration",
-          "melee",
-          "physical",
-          "strike"
-        ],
-        "tradeoff": "Trauma deals self-damage"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Axe"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      }
-    },
-    {
-      "id": "crushing-fist-gladiator",
-      "name": "Crushing Fist Gladiator",
-      "class": "Duelist",
-      "ascendancyId": "gladiator",
-      "family": "melee",
-      "mainSkill": "Crushing Fist",
-      "summary": "Block incoming attacks, then retaliate with a powerful Crushing Fist slam. The Gladiator's shield, armour and life provide strong defences without requiring a unique item.",
-      "status": "verified",
-      "seedHash": "b4f99778377d",
-      "editorialHash": "9fab5e2e1b1ac65f",
-      "createdAt": "2026-11-29",
-      "updatedAt": "2026-11-29",
-      "verifiedAt": "2026-12-05T09:19:56.467Z",
-      "ratings": {
-        "tankiness": 8,
-        "singleTarget": 8,
-        "clear": 6,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "S",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Melee",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        },
-        {
-          "label": "Tanky",
-          "kind": "note",
-          "title": "Armour, life and ascendancy defences carry the tank."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "attack",
-          "melee",
-          "retaliation",
-          "slam"
-        ],
-        "tradeoff": "Requires a block before attacking"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "One Hand Axe"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "cyclone-juggernaut",
-      "name": "Cyclone Juggernaut",
-      "class": "Marauder",
-      "ascendancyId": "juggernaut",
-      "family": "melee",
-      "mainSkill": "Cyclone",
-      "summary": "Deal melee damage while moving through packs with Cyclone. A rare two-handed axe, armour and Juggernaut endurance charges support a durable, accessible build without required uniques.",
-      "status": "verified",
-      "seedHash": "0f229ee7a5f9",
-      "editorialHash": "29f9f10aa38749e6",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-11-29T22:59:58.078Z",
-      "ratings": {
-        "tankiness": 7,
-        "singleTarget": 8,
-        "clear": 8,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "A",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Melee",
-          "kind": "playstyle"
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "attack",
-          "channelling",
-          "melee",
-          "movement"
-        ],
-        "tradeoff": "Melee range"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Axe"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
         }
       }
     },
@@ -921,7 +265,7 @@
       "summary": "Spread chaos damage over time through packs with Essence Drain and Contagion. Wither and Despair amplify damage while you reposition, without requiring any unique equipment.",
       "status": "verified",
       "seedHash": "c852582136ad",
-      "editorialHash": "bc5424db88c5602f",
+      "editorialHash": "1ee3e07e2b9dd214",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:00.072Z",
@@ -931,6 +275,18 @@
         "clear": 7,
         "cost": 8,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 5,
+        "boom": 7,
+        "survive": 5,
+        "combo": 5,
+        "active": 3,
+        "flow": 7,
+        "mastery": 5,
+        "spectacle": 6,
+        "progression": 7,
+        "variety": 6
       },
       "medal": "A",
       "season": {
@@ -970,75 +326,191 @@
         "tradeoff": "Delayed damage"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre",
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre",
+                  "Wand"
+                ],
+                "bases": [
+                  "Driftwood Wand",
+                  "Opal Sceptre"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Opal Sceptre",
+                  "Void Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -1053,7 +525,7 @@
       "summary": "Teleport from enemy to enemy with Flicker Strike, spending frenzy charges on consecutive attacks. Blood Rage and Slayer leech support the melee loop without required uniques.",
       "status": "verified",
       "seedHash": "1f71752de0ba",
-      "editorialHash": "e17358eeb870393f",
+      "editorialHash": "8887f87d053f8706",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-11-29T23:00:01.624Z",
@@ -1063,6 +535,18 @@
         "clear": 8,
         "cost": 7,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 8,
+        "boom": 7,
+        "survive": 5,
+        "combo": 6,
+        "active": 8,
+        "flow": 10,
+        "mastery": 6,
+        "spectacle": 9,
+        "progression": 5,
+        "variety": 7
       },
       "medal": "B",
       "season": {
@@ -1102,321 +586,176 @@
         "tradeoff": "Can teleport into danger"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Axe"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Two Hand Axe"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Cone Helmet",
+                  "Eternal Burgonet",
+                  "Reaver Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Chestplate",
+                  "Glorious Plate",
+                  "Sun Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Guarding Gauntlets",
+                  "Plated Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Antique Greaves",
+                  "Steel Greaves",
+                  "Titan Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      }
-    },
-    {
-      "id": "ice-nova-elementalist",
-      "name": "Ice Nova Elementalist",
-      "class": "Witch",
-      "ascendancyId": "elementalist",
-      "family": "caster",
-      "mainSkill": "Ice Nova",
-      "summary": "Cast Ice Nova around yourself to chill and freeze nearby enemies. A rare sceptre and spirit shield support critical strikes, with no required unique gear.",
-      "status": "verified",
-      "seedHash": "92c5d477ce0c",
-      "editorialHash": "d62a5fcde0e0b74a",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:20:03.598Z",
-      "ratings": {
-        "tankiness": 5,
-        "singleTarget": 6,
-        "clear": 8,
-        "cost": 6,
-        "leveling": 5
-      },
-      "medal": "C",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Caster",
-          "kind": "playstyle"
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "cold",
-          "nova",
-          "spell"
-        ],
-        "tradeoff": "Must approach enemies"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre",
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "ice-shot-deadeye",
-      "name": "Ice Shot Deadeye",
-      "class": "Ranger",
-      "ascendancyId": "deadeye",
-      "family": "bow",
-      "mainSkill": "Ice Shot",
-      "summary": "Freeze packs from range with Ice Shot and scale physical-to-cold bow damage. A rare bow and quiver carry the build through maps without required uniques.",
-      "status": "verified",
-      "seedHash": "ffef201b8596",
-      "editorialHash": "4db0ca4d4918b3ea",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-11-30T21:05:43.156Z",
-      "ratings": {
-        "tankiness": 4,
-        "singleTarget": 6,
-        "clear": 8,
-        "cost": 7,
-        "leveling": 5
-      },
-      "medal": "C",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Ranged",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Fast clear",
-          "kind": "note",
-          "title": "A single arrow clears packs at range."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "area",
-          "attack",
-          "bow",
-          "cold",
-          "projectile"
-        ],
-        "tradeoff": "Evasion can fail"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Bow"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Quiver"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "dexjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Two Hand Axe"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Conqueror's Helmet",
+                  "Eternal Burgonet",
+                  "Giantslayer Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Glorious Plate",
+                  "Legion Plate",
+                  "Royal Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Leviathan Gauntlets",
+                  "Precursor Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Brimstone Treads",
+                  "Leviathan Greaves",
+                  "Titan Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
           }
         }
       }
@@ -1431,7 +770,7 @@
       "summary": "Clear packs at range with Lightning Arrow and a rare physical bow. Added lightning and critical strikes scale damage, making this a fast starter without required uniques.",
       "status": "verified",
       "seedHash": "1d450b807d7f",
-      "editorialHash": "8e3b619b2ddb4aee",
+      "editorialHash": "cd8733fcb01ec8c9",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-11-30T21:05:43.187Z",
@@ -1441,6 +780,18 @@
         "clear": 8,
         "cost": 8,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 8,
+        "survive": 4,
+        "combo": 5,
+        "active": 7,
+        "flow": 10,
+        "mastery": 6,
+        "spectacle": 8,
+        "progression": 8,
+        "variety": 6
       },
       "medal": "B",
       "season": {
@@ -1480,71 +831,201 @@
         "tradeoff": "Evasion can fail"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Bow"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Bow"
+                ],
+                "bases": [
+                  "Long Bow",
+                  "Sniper Bow",
+                  "Spine Bow"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Hunter Hood",
+                  "Lion Pelt",
+                  "Tricorne"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Assassin's Garb",
+                  "Glorious Leather",
+                  "Strapped Leather"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Gripped Gloves",
+                  "Sharkskin Gloves",
+                  "Tinker Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Goathide Boots",
+                  "Sharkskin Boots",
+                  "Slink Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Quiver"
+                ],
+                "bases": [
+                  "Blazing Arrow Quiver",
+                  "Primal Arrow Quiver",
+                  "Sharktooth Arrow Quiver"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "dexjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Quiver"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "dexjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Bow"
+                ],
+                "bases": [
+                  "Spine Bow"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Quiver"
+                ],
+                "bases": [
+                  "Artillery Quiver",
+                  "Primal Arrow Quiver"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Grizzly Pelt",
+                  "Lion Pelt",
+                  "Majestic Pelt"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Assassin's Garb",
+                  "Astral Leather",
+                  "Syndicate's Garb"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Gripped Gloves",
+                  "Harpyskin Gloves",
+                  "Velour Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Slink Boots",
+                  "Stormrider Boots",
+                  "Velour Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "dexjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -1559,7 +1040,7 @@
       "summary": "Command animated bows that stack poison from range while spectres and an Animate Guardian support them. The trade version adds unique gear and a defensive block setup.",
       "status": "verified",
       "seedHash": "148f75f92f98",
-      "editorialHash": "3bd158326640234d",
+      "editorialHash": "8bc5335107dfebe6",
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29",
       "verifiedAt": "2026-12-05T09:20:08.312Z",
@@ -1569,6 +1050,18 @@
         "clear": 7,
         "cost": 4,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 7,
+        "survive": 7,
+        "combo": 4,
+        "active": 3,
+        "flow": 7,
+        "mastery": 5,
+        "spectacle": 7,
+        "progression": 4,
+        "variety": 6
       },
       "medal": "C",
       "season": {
@@ -1603,81 +1096,189 @@
         "tradeoff": "Needs ranged weapons on the ground"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ],
-            "bases": [
-              "Driftwood Wand",
-              "Convoking Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Driftwood Wand",
+                  "Convoking Wand"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "bases": [
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield",
+                  "Bone Spirit Shield",
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "bases": [
-              "Twig Spirit Shield",
-              "Yew Spirit Shield",
-              "Bone Spirit Shield",
-              "Chiming Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Driftwood Wand",
+                  "Convoking Wand"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "bases": [
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield",
+                  "Bone Spirit Shield",
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Spidersilk Robe",
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           }
         }
       }
@@ -1692,7 +1293,7 @@
       "summary": "Spin through enemies with a critical-strike staff Cyclone. Armour, life and stun immunity support melee uptime, with The Stampede as the trade build's core unique.",
       "status": "verified",
       "seedHash": "50783480cd42",
-      "editorialHash": "a8f3f91c875240b0",
+      "editorialHash": "9b0f64681098be78",
       "createdAt": "2026-11-29",
       "updatedAt": "2026-11-29",
       "verifiedAt": "2026-12-05T09:20:09.391Z",
@@ -1702,6 +1303,18 @@
         "clear": 8,
         "cost": 4,
         "leveling": 6
+      },
+      "funRatings": {
+        "smash": 8,
+        "boom": 7,
+        "survive": 7,
+        "combo": 7,
+        "active": 8,
+        "flow": 8,
+        "mastery": 7,
+        "spectacle": 8,
+        "progression": 4,
+        "variety": 6
       },
       "medal": "C",
       "season": {
@@ -1737,79 +1350,186 @@
         "tradeoff": "Costly staff and critical strike gear"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Staff",
-              "Warstaff"
-            ],
-            "bases": [
-              "Primitive Staff",
-              "Long Staff",
-              "Ezomyte Staff"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Staff",
+                  "Warstaff"
+                ],
+                "bases": [
+                  "Primitive Staff",
+                  "Long Staff",
+                  "Ezomyte Staff"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Cone Helmet",
+                  "Eternal Burgonet",
+                  "Reaver Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Chestplate",
+                  "Glorious Plate",
+                  "Sun Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Guarding Gauntlets",
+                  "Plated Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "bases": [
+                  "Steel Greaves",
+                  "Antique Greaves",
+                  "Titan Greaves",
+                  "Brimstone Treads",
+                  "Leviathan Greaves",
+                  "Assassin's Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "bases": [
-              "Steel Greaves",
-              "Antique Greaves",
-              "Titan Greaves",
-              "Brimstone Treads",
-              "Leviathan Greaves",
-              "Assassin's Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Staff",
+                  "Warstaff"
+                ],
+                "bases": [
+                  "Primitive Staff",
+                  "Long Staff",
+                  "Ezomyte Staff"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Eternal Burgonet",
+                  "Giantslayer Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Glorious Plate",
+                  "Royal Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Leviathan Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "bases": [
+                  "Steel Greaves",
+                  "Antique Greaves",
+                  "Titan Greaves",
+                  "Brimstone Treads",
+                  "Leviathan Greaves",
+                  "Assassin's Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
+          }
         }
       }
     },
@@ -1823,7 +1543,7 @@
       "summary": "Deploy Storm Burst of Repulsion totems that channel bouncing orbs while you move. A late critical-strike setup combines multiple totems with block and Mind over Matter.",
       "status": "verified",
       "seedHash": "43ec44441592",
-      "editorialHash": "7db1dfcb8e6cb4a7",
+      "editorialHash": "4a97e2b91b0f58bf",
       "createdAt": "2026-11-29",
       "updatedAt": "2026-12-01",
       "verifiedAt": "2026-12-05T09:20:10.663Z",
@@ -1833,6 +1553,18 @@
         "clear": 7,
         "cost": 4,
         "leveling": 6
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 8,
+        "survive": 8,
+        "combo": 6,
+        "active": 4,
+        "flow": 7,
+        "mastery": 6,
+        "spectacle": 8,
+        "progression": 4,
+        "variety": 6
       },
       "medal": "B",
       "season": {
@@ -1874,80 +1606,206 @@
         "tradeoff": "Boss damage needs active totems"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Driftwood Wand",
+                  "Imbued Wand"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Great Helmet",
+                  "Prophet Crown",
+                  "Soldier Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Chainmail Tunic",
+                  "Full Ringmail",
+                  "Saint's Hauberk"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Chain Gloves",
+                  "Crusader Gloves",
+                  "Ringmail Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Chain Boots",
+                  "Crusader Boots",
+                  "Mesh Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ],
+                "bases": [
+                  "Heavy Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "bases": [
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield",
+                  "Chiming Spirit Shield",
+                  "Titanium Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ],
-            "bases": [
-              "Heavy Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "bases": [
-              "Twig Spirit Shield",
-              "Yew Spirit Shield",
-              "Chiming Spirit Shield",
-              "Titanium Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Imbued Wand",
+                  "Prophecy Wand"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "bases": [
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield",
+                  "Chiming Spirit Shield",
+                  "Titanium Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Divine Crown",
+                  "Prophet Crown"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Sacred Chainmail",
+                  "Saint's Hauberk"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Crusader Gloves",
+                  "Paladin Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_int_armour"
+                ],
+                "bases": [
+                  "Crusader Boots",
+                  "Paladin Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ],
+                "bases": [
+                  "Heavy Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -1962,7 +1820,7 @@
       "summary": "Attach Penance Brand to enemies, let it charge, then ignite the pack with its detonation. The Elementalist supports damage while moving without requiring unique gear.",
       "status": "verified",
       "seedHash": "15a132690dba",
-      "editorialHash": "63118589d1f1e135",
+      "editorialHash": "6af7d91fa876ccf1",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:13.479Z",
@@ -1972,6 +1830,18 @@
         "clear": 7,
         "cost": 7,
         "leveling": 7
+      },
+      "funRatings": {
+        "smash": 6,
+        "boom": 9,
+        "survive": 5,
+        "combo": 8,
+        "active": 5,
+        "flow": 6,
+        "mastery": 7,
+        "spectacle": 8,
+        "progression": 7,
+        "variety": 6
       },
       "medal": "B",
       "season": {
@@ -2007,74 +1877,190 @@
         "tradeoff": "Brands need time to charge"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Driftwood Sceptre",
+                  "Opal Sceptre"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Opal Sceptre",
+                  "Void Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -2089,7 +2075,7 @@
       "summary": "Animate ranged weapons into a poison firing line that keeps attacking while you reposition. Necromancer minion support carries the build without requiring any unique item.",
       "status": "verified",
       "seedHash": "11ef818d2c3e",
-      "editorialHash": "07d5f2289714279e",
+      "editorialHash": "0e09be8e5b30d3c2",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:14.510Z",
@@ -2099,6 +2085,18 @@
         "clear": 6,
         "cost": 8,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 6,
+        "boom": 7,
+        "survive": 6,
+        "combo": 4,
+        "active": 3,
+        "flow": 7,
+        "mastery": 5,
+        "spectacle": 7,
+        "progression": 7,
+        "variety": 6
       },
       "medal": "A",
       "season": {
@@ -2132,71 +2130,201 @@
         "tradeoff": "Needs ranged weapons"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Bow"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Bow"
+                ],
+                "bases": [
+                  "Long Bow",
+                  "Sniper Bow",
+                  "Spine Bow"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Hunter Hood",
+                  "Lion Pelt",
+                  "Tricorne"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Assassin's Garb",
+                  "Glorious Leather",
+                  "Strapped Leather"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Gripped Gloves",
+                  "Sharkskin Gloves",
+                  "Tinker Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Goathide Boots",
+                  "Sharkskin Boots",
+                  "Slink Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Quiver"
+                ],
+                "bases": [
+                  "Blazing Arrow Quiver",
+                  "Primal Arrow Quiver",
+                  "Sharktooth Arrow Quiver"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "dexjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "dex_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Quiver"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "dexjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Bow"
+                ],
+                "bases": [
+                  "Spine Bow"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Quiver"
+                ],
+                "bases": [
+                  "Artillery Quiver",
+                  "Primal Arrow Quiver"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Grizzly Pelt",
+                  "Lion Pelt",
+                  "Majestic Pelt"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Assassin's Garb",
+                  "Astral Leather",
+                  "Syndicate's Garb"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Gripped Gloves",
+                  "Harpyskin Gloves",
+                  "Velour Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "dex_armour"
+                ],
+                "bases": [
+                  "Slink Boots",
+                  "Stormrider Boots",
+                  "Velour Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "dexjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -2208,19 +2336,31 @@
       "ascendancyId": "chieftain",
       "family": "caster",
       "mainSkill": "Righteous Fire",
-      "summary": "Burn nearby enemies while walking with Righteous Fire. Armour, fire resistance and life regeneration sustain the aura; Fire Trap handles leveling until the red-map gear is ready.",
+      "summary": "Walk through packs under Righteous Fire while Fire Trap melts bosses. Capped fire resistance, maximum fire resistance passives, life regeneration and Enduring Cry sustain the burn from Normal Lab onward.",
       "status": "verified",
-      "seedHash": "fbfc4e548895",
-      "editorialHash": "586396c994658eed",
+      "seedHash": "128813a24872",
+      "editorialHash": "f7d2e9be8d8640b3",
       "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:20:15.638Z",
+      "updatedAt": "2026-12-16",
+      "verifiedAt": "2026-12-16T13:42:14.315Z",
       "ratings": {
         "tankiness": 8,
-        "singleTarget": 7,
+        "singleTarget": 8,
         "clear": 7,
         "cost": 8,
-        "leveling": 6
+        "leveling": 7
+      },
+      "funRatings": {
+        "smash": 5,
+        "boom": 7,
+        "survive": 8,
+        "combo": 4,
+        "active": 2,
+        "flow": 7,
+        "mastery": 4,
+        "spectacle": 6,
+        "progression": 7,
+        "variety": 5
       },
       "medal": "S",
       "season": {
@@ -2255,208 +2395,220 @@
           "fire",
           "spell"
         ],
-        "tradeoff": "Late Righteous Fire switch"
+        "tradeoff": "Close-range bossing"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Abyssal Sceptre",
+                  "Carnal Sceptre",
+                  "Driftwood Sceptre",
+                  "Horned Sceptre",
+                  "Ochre Sceptre",
+                  "Shadow Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "str_armour",
+                  "str_dex_armour"
+                ],
+                "bases": [
+                  "Cedar Tower Shield",
+                  "Colossal Tower Shield",
+                  "Copper Tower Shield",
+                  "Crested Tower Shield",
+                  "Painted Tower Shield",
+                  "Rotted Round Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Close Helmet",
+                  "Cone Helmet",
+                  "Gladiator Helmet",
+                  "Royal Burgonet",
+                  "Samnite Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Bronze Plate",
+                  "Chestplate",
+                  "Full Plate",
+                  "Glorious Plate",
+                  "Majestic Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Bronze Gauntlets",
+                  "Goliath Gauntlets",
+                  "Plated Gauntlets",
+                  "Steel Gauntlets",
+                  "Vaal Gauntlets"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Antique Greaves",
+                  "Goliath Greaves",
+                  "Plated Greaves",
+                  "Steel Greaves",
+                  "Titan Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "str_dex_armour",
-              "str_int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "skeletons-of-mages-necromancer",
-      "name": "Skeletons of Mages Necromancer",
-      "class": "Witch",
-      "ascendancyId": "necromancer",
-      "family": "minion",
-      "mainSkill": "Summon Skeletons of Mages",
-      "summary": "Summon ranged skeleton mages to clear packs with projectiles. Bone Offering supports your block, while ordinary skeletons handle leveling until you acquire the transfigured gem.",
-      "status": "verified",
-      "seedHash": "3ccbd35abfb5",
-      "editorialHash": "ab1f10ba36039a09",
-      "createdAt": "2026-11-29",
-      "updatedAt": "2026-11-29",
-      "verifiedAt": "2026-11-29T23:00:05.352Z",
-      "ratings": {
-        "tankiness": 7,
-        "singleTarget": 8,
-        "clear": 8,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "A",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Minion",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "duration",
-          "minion",
-          "random_element",
-          "spell"
-        ],
-        "tradeoff": "Needs the transfigured gem"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Void Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Pinnacle Tower Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Conqueror's Helmet",
+                  "Giantslayer Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Legion Plate",
+                  "Royal Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Leviathan Gauntlets",
+                  "Precursor Gauntlets"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Leviathan Greaves",
+                  "Precursor Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              }
+            }
           }
         }
       }
@@ -2471,7 +2623,7 @@
       "summary": "Strike enemies with lightning and let a second bolt hit nearby targets. Inquisitor critical strikes bypass elemental resistance, with no unique equipment needed for the build.",
       "status": "verified",
       "seedHash": "97df1d78bf0d",
-      "editorialHash": "dbd90c04435065aa",
+      "editorialHash": "f80c407743ba6ac7",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:19.460Z",
@@ -2481,6 +2633,18 @@
         "clear": 6,
         "cost": 7,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 8,
+        "boom": 8,
+        "survive": 5,
+        "combo": 7,
+        "active": 7,
+        "flow": 7,
+        "mastery": 7,
+        "spectacle": 8,
+        "progression": 7,
+        "variety": 6
       },
       "medal": "B",
       "season": {
@@ -2515,68 +2679,187 @@
         "tradeoff": "Melee range"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Mace"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Two Hand Mace"
+                ],
+                "bases": [
+                  "Mallet",
+                  "Steelhead",
+                  "Terror Maul"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Cone Helmet",
+                  "Eternal Burgonet",
+                  "Reaver Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Chestplate",
+                  "Glorious Plate",
+                  "Sun Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Guarding Gauntlets",
+                  "Plated Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Antique Greaves",
+                  "Steel Greaves",
+                  "Titan Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Two Hand Mace"
+                ],
+                "bases": [
+                  "Coronal Maul",
+                  "Impact Force Propagator",
+                  "Terror Maul"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Conqueror's Helmet",
+                  "Eternal Burgonet",
+                  "Giantslayer Helmet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Glorious Plate",
+                  "Legion Plate",
+                  "Royal Plate"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Leviathan Gauntlets",
+                  "Precursor Gauntlets",
+                  "Spiked Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "str_armour"
+                ],
+                "bases": [
+                  "Brimstone Treads",
+                  "Leviathan Greaves",
+                  "Titan Greaves"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "strjewel"
+                ]
+              },
+              "offhand": null
+            }
+          }
         }
       }
     },
@@ -2590,7 +2873,7 @@
       "summary": "Raise a pack of Slave Driver spectres to fight from range while you move. Rare caster gear supports a low-input minion build without required unique items.",
       "status": "verified",
       "seedHash": "7be95a09bdf6",
-      "editorialHash": "36ac133c124be102",
+      "editorialHash": "54a4d6890c3cd760",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:20.334Z",
@@ -2600,6 +2883,18 @@
         "clear": 5,
         "cost": 8,
         "leveling": 6
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 7,
+        "survive": 6,
+        "combo": 4,
+        "active": 2,
+        "flow": 6,
+        "mastery": 5,
+        "spectacle": 7,
+        "progression": 6,
+        "variety": 5
       },
       "medal": "A",
       "season": {
@@ -2636,204 +2931,189 @@
         "tradeoff": "Must collect spectres"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand",
+                  "Driftwood Wand"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "summon-golem-elementalist",
-      "name": "Stone Golem Elementalist",
-      "class": "Witch",
-      "ascendancyId": "elementalist",
-      "family": "minion",
-      "mainSkill": "Summon Stone Golem",
-      "summary": "Keep a permanent pack of Stone Golems fighting while you move. Rare caster gear and minion investment support an accessible starter without required unique items.",
-      "status": "verified",
-      "seedHash": "ccf7d8f3128b",
-      "editorialHash": "976c96ae596a8c7f",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-12-05T09:20:22.987Z",
-      "ratings": {
-        "tankiness": 6,
-        "singleTarget": 6,
-        "clear": 5,
-        "cost": 8,
-        "leveling": 6
-      },
-      "medal": "A",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Minion",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "golem",
-          "minion",
-          "physical",
-          "spell"
-        ],
-        "tradeoff": "Less damage than skeletons"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           }
         }
       }
@@ -2848,7 +3128,7 @@
       "summary": "Summon temporary raging spirits that actively seek enemies while you reposition. Minion gem levels and affordable rare caster gear carry the damage without required uniques.",
       "status": "verified",
       "seedHash": "6457d34c7bcb",
-      "editorialHash": "0952e5781508a5de",
+      "editorialHash": "e78752b1ab47fd23",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-11-29T23:01:11.359Z",
@@ -2858,6 +3138,18 @@
         "clear": 6,
         "cost": 8,
         "leveling": 7
+      },
+      "funRatings": {
+        "smash": 8,
+        "boom": 7,
+        "survive": 5,
+        "combo": 4,
+        "active": 4,
+        "flow": 7,
+        "mastery": 5,
+        "spectacle": 8,
+        "progression": 8,
+        "variety": 6
       },
       "medal": "A",
       "season": {
@@ -2896,203 +3188,189 @@
         "tradeoff": "Spirits expire"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand",
+                  "Driftwood Wand"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "summon-skeletons-necromancer",
-      "name": "Summon Skeletons Necromancer",
-      "class": "Witch",
-      "ascendancyId": "necromancer",
-      "family": "minion",
-      "mainSkill": "Summon Skeletons",
-      "summary": "Summon skeletons to attack while you move, using zombies for protection. Minion gem levels and rare caster gear make this an accessible starter without required uniques.",
-      "status": "verified",
-      "seedHash": "289ed0cc8e23",
-      "editorialHash": "db1675a132c01857",
-      "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-27",
-      "verifiedAt": "2026-11-29T23:00:08.640Z",
-      "ratings": {
-        "tankiness": 5,
-        "singleTarget": 8,
-        "clear": 5,
-        "cost": 8,
-        "leveling": 7
-      },
-      "medal": "A",
-      "season": {
-        "id": "covens",
-        "name": "Covens"
-      },
-      "chips": [
-        {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
-          "label": "Covens",
-          "kind": "season",
-          "title": "Created for, or last updated for, the Covens league."
-        },
-        {
-          "label": "Minion",
-          "kind": "playstyle"
-        },
-        {
-          "label": "Dad",
-          "kind": "note",
-          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "wizard": {
-        "firstStepId": "leveling-1-12",
-        "tags": [
-          "duration",
-          "minion",
-          "spell"
-        ],
-        "tradeoff": "Relies on minion AI"
-      },
-      "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Wand"
+                ],
+                "bases": [
+                  "Convoking Wand"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "AbyssJewel"
+                ],
+                "tags": [
+                  "abyss_jewel_summoner"
+                ]
+              }
+            }
           }
         }
       }
@@ -3107,7 +3385,7 @@
       "summary": "Channel Winter Orb, then move while it fires cold projectiles at nearby enemies. Chill, freeze and rare caster gear support mapping without a required unique item.",
       "status": "verified",
       "seedHash": "f8e021d92131",
-      "editorialHash": "a53a6534558c3058",
+      "editorialHash": "ce27b4f499ded6e6",
       "createdAt": "2026-11-26",
       "updatedAt": "2026-11-27",
       "verifiedAt": "2026-12-05T09:20:27.609Z",
@@ -3117,6 +3395,18 @@
         "clear": 8,
         "cost": 7,
         "leveling": 5
+      },
+      "funRatings": {
+        "smash": 7,
+        "boom": 8,
+        "survive": 5,
+        "combo": 6,
+        "active": 5,
+        "flow": 8,
+        "mastery": 6,
+        "spectacle": 8,
+        "progression": 7,
+        "variety": 6
       },
       "medal": "B",
       "season": {
@@ -3153,75 +3443,191 @@
         "tradeoff": "Stationary channeling"
       },
       "filter": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre",
-              "Wand"
-            ]
+        "phases": {
+          "leveling": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre",
+                  "Wand"
+                ],
+                "bases": [
+                  "Driftwood Wand",
+                  "Opal Sceptre"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield",
+                  "Twig Spirit Shield",
+                  "Yew Spirit Shield"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
+          "endgame": {
+            "slots": {
+              "weapon": {
+                "itemClasses": [
+                  "Sceptre"
+                ],
+                "bases": [
+                  "Opal Sceptre",
+                  "Void Sceptre"
+                ]
+              },
+              "offhand": {
+                "itemClasses": [
+                  "Shield"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Chiming Spirit Shield"
+                ]
+              },
+              "helmet": {
+                "itemClasses": [
+                  "Helmet"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Hubris Circlet"
+                ]
+              },
+              "body": {
+                "itemClasses": [
+                  "Body Armour"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Vaal Regalia"
+                ]
+              },
+              "gloves": {
+                "itemClasses": [
+                  "Gloves"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Gloves"
+                ]
+              },
+              "boots": {
+                "itemClasses": [
+                  "Boots"
+                ],
+                "tags": [
+                  "int_armour"
+                ],
+                "bases": [
+                  "Sorcerer Boots"
+                ]
+              },
+              "belt": {
+                "itemClasses": [
+                  "Belt"
+                ]
+              },
+              "amulet": {
+                "itemClasses": [
+                  "Amulet"
+                ]
+              },
+              "ring": {
+                "itemClasses": [
+                  "Ring"
+                ]
+              },
+              "jewel": {
+                "itemClasses": [
+                  "Jewel"
+                ],
+                "tags": [
+                  "intjewel"
+                ]
+              }
+            }
           }
         }
       }

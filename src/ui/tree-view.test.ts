@@ -7,6 +7,7 @@ import {
   fitView,
   focalPoint,
   focusPoint,
+  interpolateView,
   panView,
   zoomView,
 } from './tree-view.ts';
@@ -159,8 +160,18 @@ describe('fitView', () => {
     expect(view.w).toBeLessThan(full.w);
   });
 
-  it('survives an empty tree', () => {
-    expect(inside(fitView([], full), full)).toBe(true);
+  it('falls back to the whole tree when nothing is taken', () => {
+    expect(fitView([], full)).toEqual(full);
+  });
+});
+
+describe('interpolateView', () => {
+  it('blends every view field and clamps progress', () => {
+    const from: View = { x: 0, y: 0, w: 100, h: 50 };
+    const to: View = { x: 20, y: -10, w: 40, h: 30 };
+    expect(interpolateView(from, to, 0.5)).toEqual({ x: 10, y: -5, w: 70, h: 40 });
+    expect(interpolateView(from, to, 2)).toEqual(to);
+    expect(interpolateView(from, to, -1)).toEqual(from);
   });
 });
 

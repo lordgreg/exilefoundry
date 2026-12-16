@@ -1,6 +1,6 @@
 import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
-import type { BuildMedal, BuildRatings } from './ratings.ts';
+import type { BuildMedal, BuildRatings, FunRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
 import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
@@ -107,6 +107,8 @@ export interface BuildIndexEntry {
   wizard?: { firstStepId: string; tags: string[]; tradeoff?: string };
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
+  /** Ten 1–10 fun-factor ratings used by the Find my build wizard. */
+  funRatings?: FunRatings;
   medal?: BuildMedal;
   /** Digest of the editorial content (ratings, guide, season); moves without the mechanics hash. */
   editorialHash?: string;
@@ -124,12 +126,16 @@ export interface BuildIndexEntry {
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
   /**
-   * Filter slots for the build. The compiler derives the equipment slots from
-   * the gear profile used for the pinned measurements; a seed may override any slot (D15),
+   * Filter slots per PoE 1 filter phase, derived from the authored Inventory
+   * (measurements) for each phase. A seed may still override any slot (D15),
    * and a null slot removes the default, e.g. a two-handed build has no
    * offhand.
    */
-  filter?: { slots: Partial<Record<ItemSlot, SlotSpec | null>> };
+  filter?: {
+    phases: Partial<Record<'leveling' | 'endgame', {
+      slots: Partial<Record<ItemSlot, SlotSpec | null>>;
+    }>>;
+  };
 }
 
 /**
@@ -351,8 +357,26 @@ export interface BuildTree {
   ascendancyAllocations?: Record<string, number[]>;
 }
 
+/** An external gameplay video linked from a guide's Introduction. */
+export interface GameplayVideo {
+  /** Public YouTube watch URL. The card links out; it is never embedded. */
+  url: string;
+  title: string;
+  channel: string;
+  /** Patch and league the creator recorded, e.g. "1.0 · Conquerors of Wraeclast". */
+  patch: string;
+  /** Display duration, e.g. "37:33". */
+  duration?: string;
+  /** Honest caveat when the video shows a similar or different variant. */
+  note?: string;
+  /** Date the link and metadata were manually checked (YYYY-MM-DD). */
+  checkedAt: string;
+}
+
 export interface Build extends BuildIndexEntry {
   schemaVersion: 1;
+  /** Optional external gameplay video rendered as an Introduction card. */
+  gameplayVideo?: GameplayVideo;
   skillGroups: SkillGroup[];
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */

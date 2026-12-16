@@ -21,10 +21,11 @@ import sparkStormweaver from '../builds-poe2/spark-stormweaver.json';
 import assassinShroud from '../builds-poe2/assassin-shroud.json';
 import heraldOfChayulaAcolyteOfChayula from '../builds-poe2/herald-of-chayula-acolyte-of-chayula.json';
 import type { StepRootId } from '../core/builds/steps.ts';
-import type { BuildRatings } from '../core/builds/ratings.ts';
+import type { BuildRatings, FunRatings } from '../core/builds/ratings.ts';
 import type {
   BuildChangelogEntry,
   BuildTradeoff,
+  GameplayVideo,
   GearItem,
   SkillGroup,
 } from '../core/builds/types.ts';
@@ -96,9 +97,12 @@ export interface Poe2Guide {
   family?: string;
   mainSkill: string;
   summary: string;
+  gameplayVideo?: GameplayVideo;
   pros?: BuildTradeoff[];
   cons?: BuildTradeoff[];
   ratings?: BuildRatings;
+  /** Ten editorial 1–10 fun-factor ratings for the tier list. */
+  funRatings?: FunRatings;
   tree: {
     targets: string[];
     checkpoints?: Record<string, number[]>;

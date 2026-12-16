@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { GameId } from '../../core/games/types.ts';
 import { TIER_LIST_CATEGORIES, rankTierList } from '../../core/tier-list/tier-list.ts';
-import { tierListBuilds } from './tier-list-data.ts';
+import { getBuildEntry } from '../../compiled-data/builds.ts';
+import { poe1TierBuild, tierListBuilds } from './tier-list-data.ts';
 
 const GAMES: GameId[] = ['poe1', 'poe2'];
 
@@ -26,9 +27,10 @@ describe('tier list game data', () => {
   });
 
   it('allows cheap PoE 1 uniques in SSF without calling them league starters', () => {
-    const arc = tierListBuilds('poe1').find((build) => build.id === 'arc-elementalist')!;
-    expect(arc.uniqueRequirement).toBe('common');
-    expect(arc.tags).toContain('ssf');
-    expect(arc.tags).not.toContain('league-start');
+    const guide = getBuildEntry('penance-brand-elementalist')!;
+    const cheapUnique = poe1TierBuild({ ...guide, chips: [{ label: 'SSF', kind: 'ssf', title: 'The required uniques are cheap drops.' }] });
+    expect(cheapUnique.uniqueRequirement).toBe('common');
+    expect(cheapUnique.tags).toContain('ssf');
+    expect(cheapUnique.tags).not.toContain('league-start');
   });
 });

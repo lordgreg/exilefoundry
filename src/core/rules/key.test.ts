@@ -9,8 +9,8 @@ describe('configKey', () => {
     expect(
       configKey({ mode: 'ascendancy', ascendancyId: 'necromancer' }),
     ).toBe('ascendancy:necromancer');
-    expect(configKey({ mode: 'build', buildId: 'arc-elementalist' })).toBe(
-      'build:arc-elementalist',
+    expect(configKey({ mode: 'build', buildId: 'penance-brand-elementalist' })).toBe(
+      'build:penance-brand-elementalist',
     );
   });
 

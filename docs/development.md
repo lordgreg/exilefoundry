@@ -76,7 +76,7 @@ guide:
 The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:
 
 ```bash
-npm run builds:sign:poe1 -- --build summon-skeletons-necromancer --section summary --by "your name"
+npm run builds:sign:poe1 -- --build summon-raging-spirit-necromancer --section summary --by "your name"
 npm run builds:build:poe1
 ```
 

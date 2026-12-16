@@ -19,20 +19,24 @@ function sha256Hex16(input: string): string {
  */
 export function editorialDigestFor(build: {
   ratings?: unknown;
+  funRatings?: unknown;
   season?: unknown;
   changelog?: unknown;
   wickerman?: unknown;
   stepPlans?: unknown;
   guide?: unknown;
+  gameplayVideo?: unknown;
 }): string {
   return sha256Hex16(
     JSON.stringify({
       ratings: build.ratings ?? null,
+      funRatings: build.funRatings ?? null,
       season: build.season ?? null,
       changelog: build.changelog ?? null,
       wickerman: build.wickerman ?? null,
       stepPlans: build.stepPlans ?? null,
       guide: build.guide ?? null,
+      ...(build.gameplayVideo ? { gameplayVideo: build.gameplayVideo } : {}),
     }),
   );
 }

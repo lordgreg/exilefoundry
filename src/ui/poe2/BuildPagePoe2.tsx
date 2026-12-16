@@ -35,6 +35,7 @@ import {
   type Poe2GuideStep,
 } from '../../compiled-data/poe2-guides.ts';
 import { guideChips, titleCase } from './guide-chips.ts';
+import { poe2CanonicalCheckpoint } from '../../core/poe2/guide-checkpoints.ts';
 import { allocatedAscendancyAwards } from './poe2-ascendancy.ts';
 import { usePoe2AscendancyIds } from './poe2-tree-geometry.ts';
 import { poe2TrialMilestone } from './poe2-trials.ts';
@@ -167,14 +168,32 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   const orderedSteps = poe2OrderedSteps(guide);
   const stepData = orderedSteps.find((entry) => entry.id === step);
   const stepIndex = orderedSteps.findIndex((entry) => entry.id === step);
-  const previousMain = stepIndex > 0 ? orderedSteps[stepIndex - 1]?.main : undefined;
+  const previousStepData = stepIndex > 0 ? orderedSteps[stepIndex - 1] : undefined;
+  const nextStepData = orderedSteps[stepIndex + 1];
+  const progressionAllocations = stepIndex >= 0
+    ? orderedSteps
+        .slice(0, stepIndex + 1)
+        .map((entry) => poe2CanonicalCheckpoint(guide, entry.id).tree)
+    : [];
+  const previousMain = previousStepData?.main;
   const plan = planFor(stepData);
   // Map and endgame checkpoints may still have the old Act 5 cap.
   const postCampaign = stepData?.band === 'maps' || stepData?.band === 'endgame';
   const chips = guideChips(guide);
   const snapshot = poe2StepSnapshot(guide, step);
   const selectedTree = snapshot.tree;
+  const canonicalTree = poe2CanonicalCheckpoint(guide, step).tree;
+  // The level-1 snapshot previews the next checkpoint. That opening route is
+  // the next-step preview, not an allocation the character already owns.
+  const openingPreview = canonicalTree.length === 0 && selectedTree.length > 0;
+  const displayedAllocated = openingPreview ? canonicalTree : selectedTree;
   const previousCheckpoint = snapshot.previousTree;
+  const currentAllocated = new Set(displayedAllocated);
+  const futureTree = orderedSteps
+    .slice(stepIndex + 1)
+    .map((entry) => poe2StepSnapshot(guide, entry.id).tree)
+    .find((tree) => tree.some((id) => !currentAllocated.has(id)));
+  const nextStepTree = openingPreview ? selectedTree : futureTree;
   const currentStepView = currentStep(roots, step);
   const treeLabel = currentStepView ? stepRangeLabel(currentStepView) : guide.name;
   const selectedAscendancy = snapshot.ascendancy;
@@ -197,6 +216,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     cons: guide.cons ?? [],
     guide: guide.guide as unknown as BuildGuide,
     ratings: guide.ratings,
+    gameplayVideo: guide.gameplayVideo,
   };
 
   return (
@@ -222,6 +242,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       <BuildIntroduction
         build={introduction}
         notice={guide.notice}
+        artSrc={`./builds/${guide.id}.webp`}
         showProgressionLink={!quickStart}
       />
       <FeedbackPanel game="poe2" buildId={guide.id} />
@@ -323,10 +344,15 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
         </p>
         <div className="mt-3">
           <PassiveTreePoe2
-            allocated={selectedTree}
+            allocated={displayedAllocated}
             previousAllocated={previousCheckpoint}
+            nextAllocated={nextStepTree}
+            progressionAllocations={progressionAllocations}
+            targets={guide.tree.targets}
             label={treeLabel}
             className={guide.className}
+            onPreviousStep={previousStepData ? () => selectStep(previousStepData.id) : undefined}
+            onNextStep={nextStepData ? () => selectStep(nextStepData.id) : undefined}
           />
         </div>
         <ul className="mt-3 flex flex-wrap gap-2">
