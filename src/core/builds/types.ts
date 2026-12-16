@@ -357,8 +357,26 @@ export interface BuildTree {
   ascendancyAllocations?: Record<string, number[]>;
 }
 
+/** An external gameplay video linked from a guide's Introduction. */
+export interface GameplayVideo {
+  /** Public YouTube watch URL. The card links out; it is never embedded. */
+  url: string;
+  title: string;
+  channel: string;
+  /** Patch and league the creator recorded, e.g. "1.0 · Conquerors of Wraeclast". */
+  patch: string;
+  /** Display duration, e.g. "37:33". */
+  duration?: string;
+  /** Honest caveat when the video shows a similar or different variant. */
+  note?: string;
+  /** Date the link and metadata were manually checked (YYYY-MM-DD). */
+  checkedAt: string;
+}
+
 export interface Build extends BuildIndexEntry {
   schemaVersion: 1;
+  /** Optional external gameplay video rendered as an Introduction card. */
+  gameplayVideo?: GameplayVideo;
   skillGroups: SkillGroup[];
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */

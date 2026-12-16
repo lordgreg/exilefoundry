@@ -216,6 +216,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     cons: guide.cons ?? [],
     guide: guide.guide as unknown as BuildGuide,
     ratings: guide.ratings,
+    gameplayVideo: guide.gameplayVideo,
   };
 
   return (
@@ -241,6 +242,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       <BuildIntroduction
         build={introduction}
         notice={guide.notice}
+        artSrc={`./builds/${guide.id}.webp`}
         showProgressionLink={!quickStart}
       />
       <FeedbackPanel game="poe2" buildId={guide.id} />

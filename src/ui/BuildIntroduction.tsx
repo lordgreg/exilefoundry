@@ -3,6 +3,7 @@ import type { GuideSectionId } from '../core/builds/guide.ts';
 import { RATING_METHODOLOGY_URL } from './rating-view.ts';
 import { tradeoffClass } from './build/tradeoff.ts';
 import RatingsLedger from './build/RatingsLedger.tsx';
+import GameplayVideoCard from './build/GameplayVideoCard.tsx';
 
 const PLAY_NOTE_LABEL: Record<Exclude<GuideSectionId, 'summary'>, string> = {
   leveling: 'Leveling',
@@ -100,10 +101,12 @@ function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
 export default function BuildIntroduction({
   build,
   notice,
+  artSrc,
   showProgressionLink = true,
 }: {
-  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings'>;
+  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings' | 'gameplayVideo'>;
   notice?: string;
+  artSrc?: string;
   showProgressionLink?: boolean;
 }) {
   const overview = overviewPreview(build.summary);
@@ -146,6 +149,10 @@ export default function BuildIntroduction({
         >
           {notice}
         </p>
+      )}
+
+      {build.gameplayVideo && (
+        <GameplayVideoCard video={build.gameplayVideo} artSrc={artSrc} />
       )}
 
       <div className="grid gap-3 md:grid-cols-2">

@@ -470,6 +470,7 @@ export function compileSeedFields(seed, file = seed.id) {
     if (steps?.errors.length) throw new Error(steps.errors.join('\n  '));
     const wickerman = resolveWickerman(seed);
     const stepPlans = resolveStepPlans(seed);
+    const gameplayVideo = seed.gameplayVideo ? { ...seed.gameplayVideo } : undefined;
     const ratings = canonicalRatings(seed.ratings);
     const funRatings = seed.funRatings ? { ...seed.funRatings } : undefined;
     const filter = deriveGearFilter(seed);
@@ -492,11 +493,13 @@ export function compileSeedFields(seed, file = seed.id) {
       changelog,
       wickerman,
       stepPlans,
+      gameplayVideo,
       steps: stepped,
       gemInfo,
       output: {
         ...outputBase,
         ...(seed.notice ? { notice: seed.notice } : {}),
+        ...(gameplayVideo ? { gameplayVideo } : {}),
         ...(stepped ? { steps: stepped } : {}),
         ratings,
         ...(funRatings ? { funRatings } : {}),

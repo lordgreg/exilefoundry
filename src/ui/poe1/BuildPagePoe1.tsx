@@ -331,6 +331,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         <BuildIntroduction
           build={build}
           notice={build.notice}
+          artSrc={`./builds/${build.id}.webp`}
           showProgressionLink={!quickStart}
         />
         <FeedbackPanel game="poe1" buildId={build.id} />
