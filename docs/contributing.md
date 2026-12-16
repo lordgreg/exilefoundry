@@ -15,7 +15,7 @@ Contributions to ExileFoundry are welcome via GitHub issues and pull requests at
 - **Generated data rules** — if you edit YAML presets (`src/presets/`), build seeds (`src/builds-poe1/`), or base-type overrides, recompile and commit the updated files under `src/generated/` so CI sees no uncommitted diff. Do not hand-edit compiled JSON.
 - **Preserve PoE 1 invariants** — `src/core/` must remain free of React imports, filter output must stay ASCII-only and deterministic, and unique item names must never appear in `BaseType` conditions.
 - **No PoE 2 rule widening** — unsupported Path of Exile 2 rules must fail closed (rejected or omitted whole with a notice). Never widen a rule, drop a condition, or fall back to Path of Exile 1 data or rules.
-- **No secrets or runtime network calls** — do not add analytics, trackers, API keys, or browser-side network requests. Do not add automated scraping of Path of Exile character ladders or GGG APIs (including in CI).
+- **No secrets or unauthorised runtime network calls** — do not add analytics, trackers, API keys, or browser-side network requests beyond the reviewed hotlinked YouTube thumbnails in `GameplayVideoCard`. Do not add automated scraping of Path of Exile character ladders or GGG APIs (including in CI).
 
 ## Pull request checklist
 
@@ -45,7 +45,7 @@ Before requesting review, verify that:
 
 Pull requests are checked by CI (`.github/workflows/ci.yml`). Its core job, `Core validation`, runs unit tests, build compilation and the schema validator on every pull request. The stable required job is `Required validation`; path-matched specialist checks (`validate-assets.yml`) run when their inputs change and comprehensively for promotion PRs. Reviewers check:
 
-1. **Boundary compliance** — no React imports in `src/core/`, no runtime network calls, and no PoE 1 fallback for PoE 2.
+1. **Boundary compliance** — no React imports in `src/core/`, no runtime network calls beyond the reviewed YouTube thumbnail hotlinks, and no PoE 1 fallback for PoE 2.
 2. **Evidence and reproducibility** — guide changes explain their evidence and keep authored data consistent with the compiled output.
 3. **Minimal diff** — changes stay scoped to the issue without unrelated refactoring.
 

@@ -20,7 +20,7 @@ ExileFoundry shares its framework-free domain core (`src/core/`) across games wi
 - **Explicit capability contracts** — [`src/core/games/capabilities.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/games/capabilities.ts) is the single machine-readable source of evidence and enablement states (`unverified`, `documented`, `parser-accepted`, `matching-verified`, `target-verified`, layered with `beta-enabled` or `production-enabled`).
 - **Nothing enabled by default** — missing observations stay `unverified`. `beta-enabled` requires an explicit assumption string and is typed to reject `target-verified` evidence; `production-enabled` requires `target-verified` evidence with no assumption. The public PoE 2 filter builder runs on the `beta` channel; nothing in the PoE 2 contract is production-enabled.
 - **Fail-closed rule emission** — an unsupported rule is rejected or omitted whole with a notice. ExileFoundry never drops a condition to force a rule to emit, and never widens a rule or falls back to Path of Exile 1 behaviour when handling Path of Exile 2.
-- **No GGG API automation** — the site stays account-free with no client runtime network calls, and no GGG API is called at build time or in CI.
+- **No GGG API automation** — the site stays account-free with no client runtime network calls beyond hotlinked YouTube guide thumbnails, and no GGG API is called at build time or in CI.
 - **Game-scoped registry accessors** — base types, item classes, economy tiers, and presets are fetched through game-scoped accessors (`getGameBaseTypes`, `getGameClassRegistry`, `getGameEconomy`, `getGamePresets`) that throw if a dataset is missing rather than returning Path of Exile 1 data.
 
 ## Separate data, economy, and state
