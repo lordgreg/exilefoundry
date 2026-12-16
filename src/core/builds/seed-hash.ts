@@ -12,6 +12,7 @@ export const EDITORIAL_SEED_KEYS = [
   'changelog',
   'wickerman',
   'ratings',
+  'funRatings',
   'notice',
 ] as const;
 

@@ -17,6 +17,7 @@ export function poe1WizardGuides(entries: readonly BuildIndexEntry[]): WizardGui
     mainSkill: build.mainSkill,
     summary: build.summary,
     ratings: build.ratings,
+    funRatings: build.funRatings,
     firstStepId: build.wizard?.firstStepId,
     tradeoff: build.wizard?.tradeoff,
     tags: [
@@ -40,6 +41,7 @@ export function poe2WizardGuides(guides: readonly Poe2Guide[]): WizardGuide[] {
       mainSkill: guide.mainSkill,
       summary: guide.summary,
       ratings: guide.ratings,
+      funRatings: guide.funRatings,
       firstStepId: guide.steps.leveling?.sub[0]?.id,
       tradeoff: guide.cons?.[0]?.text,
       tags: fact?.kind === 'skill' ? fact.tags : [],

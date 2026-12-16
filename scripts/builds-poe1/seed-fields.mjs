@@ -439,6 +439,7 @@ export function compileSeedFields(seed, file = seed.id) {
     const wickerman = resolveWickerman(seed);
     const stepPlans = resolveStepPlans(seed);
     const ratings = canonicalRatings(seed.ratings);
+    const funRatings = seed.funRatings ? { ...seed.funRatings } : undefined;
     const filter = deriveGearFilter(seed);
     const season = leaguesById.get(seed.season);
     const changelog = seed.changelog.map((entry) => ({
@@ -453,6 +454,7 @@ export function compileSeedFields(seed, file = seed.id) {
     return {
       mechanics,
       ratings,
+      funRatings,
       filter,
       season,
       changelog,
@@ -465,6 +467,7 @@ export function compileSeedFields(seed, file = seed.id) {
         ...(seed.notice ? { notice: seed.notice } : {}),
         ...(stepped ? { steps: stepped } : {}),
         ratings,
+        ...(funRatings ? { funRatings } : {}),
         filter,
         season,
         changelog,
