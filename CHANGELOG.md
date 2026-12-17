@@ -2,6 +2,12 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.7.0 — 2026-12-17
+
+Mobile pinch-to-zoom on both passive trees
+
+- **Mobile players can pinch to zoom either passive tree.** PoE 1 and PoE 2 passive trees now zoom around the pinch midpoint when two fingers spread or pinch together, pan with two fingers, hand back to one-finger pan when a finger lifts, and keep pinches from pinning node tooltips. Desktop wheel zoom and drag are unchanged.
+
 ## 1.6.0 — 2026-12-17
 
 PoE 2 filter refinements, Whirling Assault refresh and Discord cover art

@@ -9,9 +9,11 @@ import {
   focusPoint,
   interpolateView,
   panView,
+  pinchView,
+  pointerPair,
   zoomView,
 } from './tree-view.ts';
-import type { View } from './tree-view.ts';
+import type { PointerPair, View } from './tree-view.ts';
 
 const full: View = { x: -100, y: -100, w: 200, h: 200 };
 
@@ -121,6 +123,60 @@ describe('panView', () => {
 
   it('does nothing at the whole-tree view', () => {
     expect(panView(full, 300, 300, 1, full)).toEqual(full);
+  });
+});
+
+describe('pinchView', () => {
+  const rect = { left: 0, top: 0, width: 200, height: 200 };
+  const pair = (x: number, y: number, distance: number): PointerPair => ({ x, y, distance });
+
+  it('averages two pointers into a midpoint and pixel spread', () => {
+    expect(pointerPair({ x: 10, y: 20 }, { x: 50, y: 20 })).toEqual({
+      x: 30,
+      y: 20,
+      distance: 40,
+    });
+  });
+
+  it('zooms in around the midpoint when the fingers spread', () => {
+    const current: View = { x: -50, y: -50, w: 100, h: 100 };
+    const after = pinchView(current, pair(100, 100, 40), pair(100, 100, 80), rect, full);
+    expect(after.w).toBeCloseTo(50);
+    expect(after.h).toBeCloseTo(50);
+    expect(after.x + after.w / 2).toBeCloseTo(current.x + current.w / 2);
+    expect(after.y + after.h / 2).toBeCloseTo(current.y + current.h / 2);
+  });
+
+  it('zooms out when the fingers pinch together', () => {
+    const current: View = { x: -25, y: -25, w: 50, h: 50 };
+    const after = pinchView(current, pair(100, 100, 80), pair(100, 100, 40), rect, full);
+    expect(after.w).toBeCloseTo(100);
+    expect(inside(after, full)).toBe(true);
+  });
+
+  it('pans with the midpoint when both fingers move together', () => {
+    const current: View = { x: -50, y: -50, w: 100, h: 100 };
+    const after = pinchView(current, pair(100, 100, 40), pair(120, 110, 40), rect, full);
+    expect(after.w).toBeCloseTo(100);
+    expect(after.x).toBeCloseTo(-60);
+    expect(after.y).toBeCloseTo(-55);
+  });
+
+  it('keeps the anchored point under a moving midpoint while scaling', () => {
+    const current: View = { x: -50, y: -50, w: 100, h: 100 };
+    const after = pinchView(current, pair(100, 100, 40), pair(140, 110, 80), rect, full);
+    expect(after.w).toBeCloseTo(50);
+    // Midpoint moved (40, 10) px; at the new 4x scale that shifts the centre
+    // from (0, 0) to (-10, -2.5) so the old centre follows the fingers.
+    expect(after.x + after.w / 2).toBeCloseTo(-10);
+    expect(after.y + after.h / 2).toBeCloseTo(-2.5);
+    expect(inside(after, full)).toBe(true);
+  });
+
+  it('ignores a degenerate pair', () => {
+    const current: View = { x: -50, y: -50, w: 100, h: 100 };
+    expect(pinchView(current, pair(100, 100, 0), pair(100, 100, 80), rect, full)).toEqual(current);
+    expect(pinchView(current, pair(100, 100, 40), pair(100, 100, 0), rect, full)).toEqual(current);
   });
 });
 
