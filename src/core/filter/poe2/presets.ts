@@ -363,10 +363,26 @@ const GEAR_GATES: Record<PresetPhase, Record<PresetStrictness, GearGate>> = {
   },
 };
 
-const CURRENCY_MAX_TIER: Record<PresetPhase, Record<PresetStrictness, 1 | 2 | 3>> = {
-  campaign: { soft: 3, strict: 2, uber: 1 },
-  maps: { soft: 3, strict: 2, uber: 1 },
-  endgame: { soft: 3, strict: 2, uber: 1 },
+const CURRENCY_HIDE: Record<PresetStrictness, ReadonlySet<string>> = {
+  soft: new Set(),
+  strict: new Set([
+    'Lesser Jeweller\'s Orb',
+    'Orb of Augmentation',
+    'Orb of Transmutation',
+    'Scroll of Wisdom',
+  ]),
+  uber: new Set([
+    'Arcanist\'s Etcher',
+    'Artificer\'s Orb',
+    'Greater Orb of Augmentation',
+    'Greater Orb of Transmutation',
+    'Lesser Jeweller\'s Orb',
+    'Orb of Alchemy',
+    'Orb of Augmentation',
+    'Orb of Transmutation',
+    'Regal Orb',
+    'Scroll of Wisdom',
+  ]),
 };
 
 const GEM_MIN_LEVEL: Record<PresetPhase, Record<PresetStrictness, number>> = {
@@ -506,12 +522,12 @@ function goldRules(selection: Poe2PresetSelection): Poe2Rule[] {
 }
 
 function currencyTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
-  const maxTier = CURRENCY_MAX_TIER[selection.phase][selection.strictness];
+  const hidden = CURRENCY_HIDE[selection.strictness];
   const tiers = economy.tiers.currency as Record<string, number>;
   const rules: Poe2Rule[] = [];
   for (const [name, tier] of Object.entries(tiers)) {
     if (!Number.isInteger(tier)) continue;
-    const visible = tier <= maxTier;
+    const visible = !hidden.has(name);
     rules.push({
       action: visible ? 'Show' : 'Hide',
       conditions: [{ condition: 'BaseType', operator: '==', value: name }],
