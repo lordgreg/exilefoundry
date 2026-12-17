@@ -1,4 +1,5 @@
 import { BUILDS, publishedBuilds } from '../../compiled-data/builds.ts';
+import { buildGuidePath } from '../../core/build-urls.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import type { BuildIndexEntry } from '../../core/builds/types.ts';
 import type { GameId } from '../../core/games/types.ts';
@@ -41,9 +42,9 @@ export function poe1TierBuild(build: BuildIndexEntry): TierListBuild {
     ascendancy: titleCase(build.ascendancyId),
     mainSkill: build.mainSkill,
     summary: build.summary,
-    href: `./build.html#build=${build.id}`,
-    image: `./builds/${build.id}.webp`,
-    thumbnail: `./builds/thumbs/${build.id}.webp`,
+    href: buildGuidePath('poe1', build.id),
+    image: `/builds/${build.id}.webp`,
+    thumbnail: `/builds/thumbs/${build.id}.webp`,
     ratings: build.ratings,
     medal: build.medal,
     season: build.season?.name,
@@ -78,9 +79,9 @@ export function poe2TierBuild(guide: (typeof POE2_GUIDES)[number]): TierListBuil
     ascendancy: guide.ascendancy,
     mainSkill: guide.mainSkill,
     summary: guide.summary,
-    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
-    image: `./builds/${guide.id}.webp`,
-    thumbnail: `./builds/thumbs/${guide.id}.webp`,
+    href: buildGuidePath('poe2', guide.id),
+    image: `/builds/${guide.id}.webp`,
+    thumbnail: `/builds/thumbs/${guide.id}.webp`,
     ratings: guide.ratings,
     season: guide.season ? titleCase(guide.season) : undefined,
     uniqueRequirement,

@@ -73,7 +73,7 @@ describe('build catalogue cards and rows', () => {
 describe('shared catalogue wizard entry', () => {
   it.each(['poe1', 'poe2'] as const)('links the %s catalogue to its own wizard', game => {
     const html = renderToStaticMarkup(createElement(BuildsPage, { game }));
-    expect(html).toContain(`href="./find-my-build.html?game=${game}"`);
+    expect(html).toContain(`href="/find-my-build.html?game=${game}"`);
     expect(html).toContain('Find my build');
   });
 });

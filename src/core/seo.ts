@@ -1,3 +1,4 @@
+import { buildGuidePath, buildGuideSocialImageUrl } from './build-urls.ts';
 import { REPO_URL, SITE_NAME, SITE_ORIGIN } from './site.ts';
 
 const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
@@ -5,6 +6,25 @@ const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
 /** A schema.org node. Kept loose: every builder returns a plain JSON object. */
 export type SchemaNode = Record<string, unknown>;
+
+/**
+ * Search snippets are cut around 155-160 characters; truncate on a word
+ * boundary so a build summary becomes a usable description.
+ */
+export function truncateDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const boundary = cut.lastIndexOf(' ');
+  return `${cut.slice(0, boundary > 80 ? boundary : cut.length).trimEnd()}…`;
+}
+
+const SITE_TITLE = `${SITE_NAME} build guide`;
+
+/** Browser tab and search title for a build guide, with the build name first. */
+export function buildGuideTitle(buildName?: string | null): string {
+  return buildName ? `${buildName} Build Guide | ${SITE_NAME}` : SITE_TITLE;
+}
 
 export function organizationNode(): SchemaNode {
   return {
@@ -59,10 +79,7 @@ export function buildArticleNode({
   verifiedAt,
 }: ArticleInput): SchemaNode {
   const gameName = game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile 1';
-  const path =
-    game === 'poe2'
-      ? `/build.html?game=poe2#build=${encodeURIComponent(id)}`
-      : `/build.html#build=${id}`;
+  const path = buildGuidePath(game, id);
   const keywords = [mainSkill, className, ascendancy, `${gameName} build guide`].filter(
     (value): value is string => Boolean(value),
   );
@@ -72,7 +89,7 @@ export function buildArticleNode({
     '@type': 'Article',
     headline: `${name} ${gameName} build guide`,
     description: summary,
-    image: [`${SITE_ORIGIN}/builds/${id}.webp`],
+    image: [buildGuideSocialImageUrl(id)],
     url: `${SITE_ORIGIN}${path}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_ORIGIN}${path}` },
     isPartOf: { '@id': WEBSITE_ID },
@@ -105,7 +122,7 @@ export function breadcrumbNode(items: BreadcrumbItem[]): SchemaNode {
 
 export interface CatalogueItemInput {
   name: string;
-  /** Relative href as rendered, e.g. `./build.html#build=penance-brand-elementalist`. */
+  /** Root-relative href as rendered, e.g. `/build/poe1/penance-brand-elementalist.html`. */
   href: string;
 }
 
@@ -136,7 +153,7 @@ export function catalogueCollectionNode({
         '@type': 'ListItem',
         position: index + 1,
         name: item.name,
-        url: `${SITE_ORIGIN}/${item.href.replace(/^\.\//, '')}`,
+        url: `${SITE_ORIGIN}${item.href.startsWith('/') ? item.href : `/${item.href.replace(/^\.\//, '')}`}`,
       })),
     },
   };

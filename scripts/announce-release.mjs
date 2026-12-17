@@ -76,7 +76,7 @@ export function describeBuild(build) {
   return {
     name: clamp(build.name, EMBED_TITLE_LIMIT),
     value: clamp(
-      `${role}${skill}\n[Open the guide](${SITE}/build.html#build=${build.id})`,
+      `${role}${skill}\n[Open the guide](${SITE}/build/poe1/${build.id}.html)`,
       EMBED_DESCRIPTION_LIMIT,
     ),
   };

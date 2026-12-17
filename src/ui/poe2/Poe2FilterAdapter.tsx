@@ -859,7 +859,7 @@ export function Poe2FilterAdapter({
                   ? {
                       items: POE2_SIMULATOR_PREVIEW_ITEMS,
                       evaluate: previewEvaluate,
-                      href: `./filter-simulator.html${encodePoe2CandidateHash(state)}`,
+                      href: `/filter-simulator.html${encodePoe2CandidateHash(state)}`,
                       gameName: 'PoE 2',
                       countCaption: 'offline candidate preview',
                     }

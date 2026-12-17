@@ -18,7 +18,7 @@ describe('PoE 2 Build Planner export', () => {
         /^exilefoundry-[a-z0-9]+(?:-[a-z0-9]+)*\.build$/,
       );
       expect(exported.document.author).toBe('ExileFoundry');
-      expect(exported.document.link).toContain('/build.html?game=poe2');
+      expect(exported.document.link).toContain(`/build/poe2/${guide.id}.html`);
       expect(exported.document.link).not.toContain('step=');
       expect(exported.document.name).toContain(guide.name);
       expect(exported.document.ascendancy).toBeTruthy();

@@ -14,8 +14,8 @@ describe('landing game chooser', () => {
     const html = renderToStaticMarkup(createElement(LandingPage));
 
     expect(html).toContain('exilefoundry-icon-512.webp');
-    expect(html).toContain('href="./builds.html?game=poe1"');
-    expect(html).toContain('href="./builds.html?game=poe2"');
+    expect(html).toContain('href="/builds.html?game=poe1"');
+    expect(html).toContain('href="/builds.html?game=poe2"');
     expect(html).toContain('data-game="poe1"');
     expect(html).toContain('data-game="poe2"');
     expect(html).toContain('Path of Exile 1');

@@ -87,7 +87,7 @@ describe('site search', () => {
 
   it('links a PoE 1 build to the shared guide page', () => {
     const result = searchSite('lightning arrow', entries)[0];
-    expect(result?.href).toBe('./build.html#build=lightning-arrow-deadeye');
+    expect(result?.href).toBe('/build/poe1/lightning-arrow-deadeye.html');
   });
 
   it('matches a PoE 2 guide by name, skill and ascendancy and links the PoE 2 route', () => {
@@ -98,7 +98,7 @@ describe('site search', () => {
     }
     const result = searchSite('grim pillars', poe2Entries, searchPages('poe2'))[0];
     expect(result?.href).toBe(
-      './build.html?game=poe2#build=grim-pillars-spell-totem-oracle',
+      '/build/poe2/grim-pillars-spell-totem-oracle.html',
     );
   });
 
@@ -106,11 +106,11 @@ describe('site search', () => {
     const pages = searchPages('poe2');
     const href = (id: string) => pages.find((page) => page.id === id)?.href;
     expect(href('builds')).toBe(buildsPageHref('poe2'));
-    expect(href('tier-list')).toBe('./tier-list.html?game=poe2');
-    expect(href('filter')).toBe('./filter.html?game=poe2');
-    expect(href('demo')).toBe('./filter-simulator.html#game=poe2');
-    expect(href('tests')).toBe('./filter-audit.html#game=poe2');
-    expect(href('changelog')).toBe('./changelog.html');
+    expect(href('tier-list')).toBe('/tier-list.html?game=poe2');
+    expect(href('filter')).toBe('/filter.html?game=poe2');
+    expect(href('demo')).toBe('/filter-simulator.html#game=poe2');
+    expect(href('tests')).toBe('/filter-audit.html#game=poe2');
+    expect(href('changelog')).toBe('/changelog.html');
   });
 
   it('links the PoE 1 catalogue to the game catalogue route', () => {
@@ -119,7 +119,7 @@ describe('site search', () => {
       buildsPageHref('poe1'),
     );
     expect(pages.find((page) => page.id === 'builds')?.href).toBe(
-      './builds.html?game=poe1',
+      '/builds.html?game=poe1',
     );
   });
 });

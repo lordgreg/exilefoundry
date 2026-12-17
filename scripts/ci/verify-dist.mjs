@@ -6,7 +6,7 @@
  * production publish must assert the full package instead of silently shipping
  * placeholders. Runs after `npm run build`, before the Pages upload.
  */
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
@@ -34,6 +34,19 @@ const DIRECTORIES = [
   '__official-assets/poe2-passive',
   '__poe1-icons',
 ];
+
+const guideIds = [
+  ...JSON.parse(readFileSync('src/generated/poe1/builds/index.json', 'utf8')).builds.map(
+    (build) => ['poe1', build.id],
+  ),
+  ...readdirSync('src/builds-poe2')
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => ['poe2', JSON.parse(readFileSync(join('src/builds-poe2', name), 'utf8')).id]),
+];
+
+for (const [game, id] of guideIds) {
+  FILES.push(`build/${game}/${id}.html`, `builds/og/${id}.jpg`);
+}
 
 const failures = [];
 

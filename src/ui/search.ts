@@ -3,6 +3,7 @@ import type { GameId } from '../core/games/types.ts';
 import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
 import { guideChips, titleCase } from './poe2/guide-chips.ts';
+import { buildGuidePath } from '../core/build-urls.ts';
 import { buildsPageHref, filterToolHref, tierListPageHref } from './site-header-navigation.ts';
 
 export interface SearchPage {
@@ -52,7 +53,7 @@ const SEARCH_PAGE_DEFINITIONS: SearchPageDefinition[] = [
     title: 'Changelog',
     description: 'Release notes and commits',
     keywords: ['changelog', 'releases', 'notes', 'commits'],
-    href: () => './changelog.html',
+    href: () => '/changelog.html',
   },
   {
     id: 'demo',
@@ -112,7 +113,7 @@ export function poe1SearchEntry(build: BuildIndexEntry): SearchEntry {
     id: build.id,
     name: build.name,
     subtitle: `${build.class} / ${ascendancy} · ${build.mainSkill}`,
-    href: `./build.html#build=${build.id}`,
+    href: buildGuidePath('poe1', build.id),
     mainSkill: build.mainSkill,
     ascendancy,
     className: build.class,
@@ -130,7 +131,7 @@ export function poe2SearchEntry(guide: Poe2Guide): SearchEntry {
     id: guide.id,
     name: guide.name,
     subtitle: `${guide.className} / ${guide.ascendancy} · ${guide.mainSkill}`,
-    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
+    href: buildGuidePath('poe2', guide.id),
     mainSkill: guide.mainSkill,
     ascendancy: guide.ascendancy,
     className: guide.className,

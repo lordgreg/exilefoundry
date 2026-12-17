@@ -9,7 +9,13 @@ import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { parsePreviewInfo } from './src/ui/preview-info.ts';
 import { SITE_ORIGIN } from './src/core/site.ts';
 import { siteGraph } from './src/core/seo.ts';
+import { buildGuidePath, parseBuildGuidePath } from './src/core/build-urls.ts';
 import { RELEASES } from './src/content/changelog.ts';
+import {
+  buildGuidePagesPlugin,
+  loadBuildGuidePreviews,
+  type BuildGuidePreview,
+} from './scripts/build-guides/static-pages.ts';
 import { officialAssetsDevPlugin } from './scripts/assets/official-tree/vite-plugin.ts';
 import { gameLogosPlugin } from './scripts/assets/game-logos.ts';
 import { poe1ItemIconsDevPlugin } from './scripts/assets/poe1-icons/vite-plugin.ts';
@@ -27,6 +33,7 @@ const previewInfoPath = resolve(root, '.preview-info.json');
 const previewInfo = deployEnv === 'preview' && existsSync(previewInfoPath)
   ? parsePreviewInfo(readFileSync(previewInfoPath, 'utf8'))
   : null;
+const guidePages = loadBuildGuidePreviews(root);
 const officialAssetsPlugin = officialAssetsDevPlugin();
 const poe1ItemIconsPlugin = poe1ItemIconsDevPlugin();
 const poe2ItemIconsPlugin = poe1ItemIconsDevPlugin({ game: 'poe2' });
@@ -98,11 +105,16 @@ function docsIndexPlugin(): Plugin {
   };
 }
 
-function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'): Plugin {
+function deployEnvironmentPlugin(
+  env: 'production' | 'development' | 'preview',
+  guides: readonly BuildGuidePreview[],
+): Plugin {
   return {
     name: 'exilefoundry-deploy-env',
     transformIndexHtml(html, ctx) {
       const pageName = basename(ctx.filename);
+      const requestPath = (ctx.path ?? '').split(/[?#]/)[0] ?? '';
+      const guideRoute = parseBuildGuidePath(requestPath);
       if (env !== 'production') {
         const cleaned = html.replace(
           /\s*<meta\s+name=["']robots["'][^>]*>\s*/gi,
@@ -121,7 +133,11 @@ function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'):
         };
       }
 
-      const pagePath = pageName === 'index.html' ? '/' : `/${pageName}`;
+      const pagePath = guideRoute
+        ? buildGuidePath(guideRoute.game, guideRoute.id)
+        : pageName === 'index.html'
+          ? '/'
+          : `/${pageName}`;
       return [
         {
           tag: 'link',
@@ -137,6 +153,7 @@ function deployEnvironmentPlugin(env: 'production' | 'development' | 'preview'):
           ...Object.values(PAGE_FILES)
             .filter((page) => !NOINDEX_PAGES.has(page))
             .map((page) => `${SITE_ORIGIN}${page === 'index.html' ? '/' : `/${page}`}`),
+          ...guides.map((guide) => `${SITE_ORIGIN}${buildGuidePath(guide.game, guide.id)}`),
           ...DOC_PATHS.map((path) => `${SITE_ORIGIN}${path}`),
         ];
 
@@ -178,7 +195,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     docsIndexPlugin(),
-    deployEnvironmentPlugin(deployEnv),
+    deployEnvironmentPlugin(deployEnv, guidePages),
+    buildGuidePagesPlugin(root, guidePages),
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
     poe2ItemIconsPlugin,

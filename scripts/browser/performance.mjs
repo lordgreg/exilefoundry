@@ -91,8 +91,8 @@ try {
     { name: 'poe2-production-guides-route', path: '/builds.html?game=poe2', expectedHeading: 'Builds' },
     {
       name: 'poe1-guide-absolution-guardian',
-      path: '/build.html#build=absolution-guardian&step=endgame-pinnacle',
-      canonicalPath: '/build.html',
+      path: '/build/poe1/absolution-guardian.html#build=absolution-guardian&step=endgame-pinnacle',
+      canonicalPath: '/build/poe1/absolution-guardian.html',
       expectedHeading: 'Absolution Guardian',
       passiveTree: true,
     },

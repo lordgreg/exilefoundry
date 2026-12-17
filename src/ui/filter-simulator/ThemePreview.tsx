@@ -38,7 +38,7 @@ export default function ThemePreview({
   );
   return (
     <FilterLootPreview
-      href={href ?? `./filter-simulator.html#${hash}`}
+      href={href ?? `/filter-simulator.html#${hash}`}
       gameName={gameName}
       countCaption={countCaption}
       items={rows.map(({ item, result }) => ({

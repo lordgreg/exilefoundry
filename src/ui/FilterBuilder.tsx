@@ -1,3 +1,4 @@
+import { buildGuidePath } from '../core/build-urls.ts';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
@@ -718,7 +719,7 @@ function FilterPageBody({
             themeId="poe1-filter-theme"
             classOrder={CLASS_ORDER}
             scratchNote="Add rules under Advanced rules. Start from a template such as uniques, 6-links or T15 maps."
-            guideHref={(id) => `./build.html#build=${id}`}
+            guideHref={(id) => buildGuidePath('poe1', id)}
           />
 
           {filter && (

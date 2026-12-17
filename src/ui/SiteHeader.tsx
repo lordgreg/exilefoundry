@@ -115,7 +115,7 @@ export default function SiteHeader({
       <div className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <a
-            href="./"
+            href="/"
             className="group flex items-center gap-3"
             aria-label={`${SITE_NAME} home`}
           >
@@ -207,7 +207,7 @@ export default function SiteHeader({
             <DiscordIcon className="size-4" />
           </a>
           <a
-            href="./changelog.html"
+            href="/changelog.html"
             aria-current={active === 'changelog' ? 'page' : undefined}
             aria-label="Changelog"
             className={

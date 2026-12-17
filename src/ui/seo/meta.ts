@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
+import { truncateDescription } from '../../core/seo.ts';
 import { SITE_NAME, SITE_ORIGIN } from '../../core/site.ts';
+
+export { truncateDescription };
 
 export interface PageMeta {
   /** Browser tab and `og:title`. */
@@ -19,18 +22,6 @@ export interface PageMeta {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
-}
-
-/**
- * Search snippets are cut around 155-160 characters; truncate on a word
- * boundary so a build summary becomes a usable description.
- */
-export function truncateDescription(text: string, max = 155): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max - 1);
-  const boundary = cut.lastIndexOf(' ');
-  return `${cut.slice(0, boundary > 80 ? boundary : cut.length).trimEnd()}…`;
 }
 
 function metaTag(attribute: 'name' | 'property', key: string): HTMLMetaElement {
