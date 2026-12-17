@@ -966,14 +966,15 @@
           "id": "campaign-frozen-locus",
           "level": 6,
           "label": "Tempest Bell and the first combo",
-          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: build Combo with basic Quarterstaff Strikes, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Ice Bite adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
+          "summary": "Tempest Bell unlocks at level 6 and is the first skill that rewards combo: build Combo with basic Quarterstaff Strikes, then drop the bell. Every hit you land on the bell creates a shockwave, and knockback widens that shockwave. Concentrated Area and Rage I support Glacial Cascade, while Ice Bite I adds cold damage and freeze buildup to the crystal explosion, which is the setup for the shatter plan two steps later.",
           "main": "Glacial Cascade",
           "gems": [
             {
               "slot": "Clear",
               "gems": [
                 "Glacial Cascade",
-                "Concentrated Area"
+                "Concentrated Area",
+                "Rage I"
               ]
             },
             {
@@ -996,9 +997,9 @@
               ]
             }
           ],
-          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with a Strike skill first; use basic Quarterstaff Strikes. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration.",
+          "watch": "The bell is a hit object, not a minion: it does nothing until your own hits land on it, and the combo has to be built with a Strike skill first; use basic Quarterstaff Strikes. Keep Concentrated Area on the fissure, not on the bell, because the bell shockwave wants area rather than concentration. Rage I on Glacial Cascade generates Rage on hit; keep it on the fissure rather than the bell.",
           "goals": [
-            "Add Tempest Bell and Concentrated Area as the first two gem upgrades.",
+            "Keep Ice Bite I on Frozen Locus; add Tempest Bell, Concentrated Area and Rage I as the next gem upgrades.",
             "Take the four Attack Damage smalls, then Flow Like Water as the first notable on the path.",
             "Start a second resistance ring for the Act 2 boss."
           ],
@@ -1058,21 +1059,21 @@
                 "check": "support-compatibility",
                 "context": "step campaign-frozen-locus / linked supports",
                 "status": "inferred",
-                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 1 supports. Owner-authored links; inferred compatibility, not observed in game.",
+                "source": "Supports were checked against pinned PoB2 v0.26.0 skill-type requirements; highest authored link uses 2 supports. Owner-authored links; inferred compatibility, not observed in game.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
                 "context": "step campaign-frozen-locus / gems and supports",
                 "status": "inferred",
-                "source": "Tempest Bell unlocks at level 6 (Tier 3); Concentrated Area and Ice Bite I are Tier 1 supports available by level 6. No charm base drops by level 6, so charm slots stay empty.",
+                "source": "Tempest Bell unlocks at level 6 (Tier 3); Concentrated Area, Rage I and Ice Bite I are Tier 1 supports available by level 6. No charm base drops by level 6, so charm slots stay empty.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "step campaign-frozen-locus / support sockets",
                 "status": "inferred",
-                "source": "Highest authored link uses one support, within a fresh gem's two support sockets.",
+                "source": "Highest authored link uses two supports, within a fresh gem's two support sockets.",
                 "satisfied": true
               },
               {
@@ -1096,7 +1097,7 @@
           "id": "campaign-herald-ice",
           "level": 14,
           "label": "Herald of Ice and the shatter chain",
-          "summary": "Herald of Ice turns a shatter into a screen-wide cold explosion, and Glacial Cascade plus Frozen Locus is the campaign shatter engine. Elemental Armament and Magnified Area push both the fissure and the explosion, while Tempest Bell keeps the single-target damage honest against rares that will not freeze.",
+          "summary": "Herald of Ice turns a shatter into a screen-wide cold explosion, and Glacial Cascade plus Frozen Locus is the campaign shatter engine. Rage I and Concentrated Area drive the fissure, Elemental Armament I rides both the crystal and the shatter explosion, and Magnified Area I widens Herald of Ice while Tempest Bell keeps single-target damage honest against rares that will not freeze.",
           "main": "Glacial Cascade",
           "gems": [
             {
@@ -1104,7 +1105,7 @@
               "gems": [
                 "Glacial Cascade",
                 "Concentrated Area",
-                "Elemental Armament I"
+                "Rage I"
               ]
             },
             {
@@ -1119,7 +1120,8 @@
               "slot": "Spirit",
               "gems": [
                 "Herald of Ice",
-                "Magnified Area I"
+                "Magnified Area I",
+                "Elemental Armament I"
               ]
             },
             {
@@ -1131,17 +1133,16 @@
             {
               "slot": "Exposure",
               "gems": [
-                "Frost Bomb",
-                "Armour Break II"
+                "Frost Bomb"
               ]
             }
           ],
-          "watch": "Herald of Ice only fires on a shatter, so it is dead weight against anything that cannot be frozen. Two copies of Elemental Armament are intentional: one rides the fissure, one rides the crystal that actually causes the freeze.",
+          "watch": "Herald of Ice only fires on a shatter, so it is dead weight against anything that cannot be frozen. Two copies of Elemental Armament I are intentional: one rides Frozen Locus, which causes the freeze, and one rides the Herald of Ice shatter. If you only have one copy, keep it on Frozen Locus and leave Magnified Area I alone on Herald of Ice. Frost Bomb takes Potent Exposure once a Level 2 uncut support is owned; leave it unsupported until then.",
           "goals": [
             "Bank the Act 1 Spirit reward so Herald of Ice can be reserved.",
             "Keep the Act 1 cold resistance and Life rewards.",
             "Only swap the staff when the tooltip damage actually rises.",
-            "Keep Clear Glacial Cascade at two supports until a Lesser Jeweller's Orb (drop 25) adds a third socket."
+            "Keep each fresh gem at two supports until a Lesser Jeweller's Orb (drop 25) adds a third socket; add Potent Exposure to Frost Bomb from item level 16 when owned."
           ],
           "lookFor": [
             {
@@ -1208,14 +1209,14 @@
                 "check": "acquisition",
                 "context": "step campaign-herald-ice / gems and supports",
                 "status": "inferred",
-                "source": "Rage I was removed from Clear Glacial Cascade at level 14 so every fresh gem uses two supports or fewer. Armour Break II is Tier 0 and its acquisition is UNVERIFIED; fallback: use unsupported Frost Bomb until it is owned.",
+                "source": "Concentrated Area, Rage I, Ice Bite I, Elemental Armament I and Magnified Area I are Tier 1 supports available by level 14. Two copies of Elemental Armament I cover Frozen Locus and Herald of Ice; fall back to Magnified Area I alone on Herald of Ice if only one copy is owned. Potent Exposure is Tier 2 (item level 16) and replaces unsupported Frost Bomb once owned.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "step campaign-herald-ice / support sockets",
                 "status": "inferred",
-                "source": "Fresh gems have two support sockets; Glacial Cascade and Frozen Locus use two supports and no Jeweller's Orb is needed. Lesser Jeweller's Orb drops at level 25 for a third support socket.",
+                "source": "Fresh gems have two support sockets; Glacial Cascade, Frozen Locus and Herald of Ice use two supports each and no Jeweller's Orb is needed. Lesser Jeweller's Orb drops at level 25 for a third support socket.",
                 "satisfied": true
               },
               {
@@ -1239,7 +1240,7 @@
           "id": "campaign-storm-wave",
           "level": 22,
           "label": "Storm Wave through Hollow Form",
-          "summary": "Storm Wave unlocks at 22, and the first trial at 22 gives Hollow Form Technique: in 1.0 that grants Hollow Form, a channelled skill that creates fleeting images of your astral self, each of which performs the socketed melee attack once before it vanishes. Socket Storm Wave and the images cast it for you. Each image repeats the socketed melee attack once and pays 80% of that skill's mana cost; consuming a Power Charge creates two extra images. Hollow Form also prevents Power Charge gain while used.",
+          "summary": "Storm Wave unlocks at 22, and the first trial at 22 gives Hollow Form Technique: in 1.0 that grants Hollow Form, a channelled skill that creates fleeting images of your astral self, each of which performs the socketed melee attack once before it vanishes. Socket Storm Wave with Elemental Armament II and Innervate and the images cast it for you. Each image repeats the socketed melee attack once and pays 80% of that skill's mana cost; consuming a Power Charge creates two extra images. Hollow Form also prevents Power Charge gain while used.",
           "main": "Storm Wave",
           "gems": [
             {
@@ -1250,7 +1251,7 @@
                   "note": "Granted by Hollow Form Technique. Confirm its behaviour in game."
                 },
                 "Storm Wave",
-                "Elemental Armament I",
+                "Elemental Armament II",
                 "Innervate"
               ]
             },
@@ -1258,20 +1259,23 @@
               "slot": "Clear",
               "gems": [
                 "Glacial Cascade",
-                "Concentrated Area"
+                "Concentrated Area",
+                "Rage I"
               ]
             },
             {
               "slot": "Cold",
               "gems": [
                 "Frozen Locus",
-                "Ice Bite I"
+                "Ice Bite I",
+                "Elemental Armament II"
               ]
             },
             {
               "slot": "Freeze",
               "gems": [
                 "Wave of Frost",
+                "Freeze",
                 "Deep Freeze"
               ]
             },
@@ -1279,7 +1283,8 @@
               "slot": "Spirit",
               "gems": [
                 "Herald of Ice",
-                "Magnified Area I"
+                "Magnified Area I",
+                "Elemental Armament II"
               ]
             },
             {
@@ -1291,15 +1296,17 @@
             {
               "slot": "Exposure",
               "gems": [
-                "Frost Bomb"
+                "Frost Bomb",
+                "Potent Exposure"
               ]
             }
           ],
-          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while you use it, treat it as a burst window and stop channelling before you need charges anywhere else. Storm Wave, Glacial Cascade and the images are not Strikes, so build Combo for Tempest Bell with basic Quarterstaff Strikes. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
+          "watch": "The images cannot perform channelled or conditional skills, so Storm Wave is the right socket here and Whirling Assault becomes the right socket at 45. Because Hollow Form blocks Power Charge gain while you use it, treat it as a burst window and stop channelling before you need charges anywhere else. Storm Wave, Glacial Cascade and the images are not Strikes, so build Combo for Tempest Bell with basic Quarterstaff Strikes. Elemental Armament II, Freeze and Potent Exposure are Tier 2 (item level 16); until a Level 2 uncut support is owned, keep Elemental Armament I on Storm Wave, Frozen Locus and Herald of Ice, keep Deep Freeze on Wave of Frost and leave Frost Bomb unsupported. After the Lesser Jeweller's Orb at 25, add Elemental Armament II to Glacial Cascade, Freeze to Frozen Locus and Rage I to Storm Wave. If the 1.0 gem is unavailable in your client, fall back to self-cast Storm Wave: the rest of the loadout is unchanged.",
           "goals": [
             "Run the first Trial of the Sekhemas for Hollow Form Technique plus the Additional Power Charge Chance small.",
             "Take the Act 2 weapon-set points and the Lightning Resistance reward.",
-            "Keep Wave of Frost on the bar to extend a freeze before the fissure lands."
+            "Keep Wave of Frost on the bar to extend a freeze before the fissure lands.",
+            "After the Lesser Jeweller's Orb (drop 25), add Elemental Armament II to Glacial Cascade, Freeze to Frozen Locus and Rage I to Storm Wave."
           ],
           "lookFor": [
             {
@@ -1366,14 +1373,14 @@
                 "check": "acquisition",
                 "context": "step campaign-storm-wave / gems and supports",
                 "status": "inferred",
-                "source": "Storm Wave unlocks at level 22 (Tier 7); Herald of Ice, Innervate, Deep Freeze and Elemental Armament I are available by level 22. Hollow Form is granted by the first trial at level 22.",
+                "source": "Storm Wave unlocks at level 22 (Tier 7); Hollow Form is granted by the first trial at level 22. Elemental Armament II, Freeze and Potent Exposure are Tier 2 supports (item level 16) and Elemental Armament I, Rage I, Innervate and Deep Freeze are Tier 1, all available by level 22. Fallback until Level 2 uncut supports are owned: Elemental Armament I on Storm Wave, Frozen Locus and Herald of Ice; Deep Freeze alone on Wave of Frost; unsupported Frost Bomb.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
                 "context": "step campaign-storm-wave / support sockets",
                 "status": "inferred",
-                "source": "Highest authored link uses two supports, within a fresh gem's two sockets; no Jeweller's Orb is required at level 22.",
+                "source": "Highest authored link uses two supports, within a fresh gem's two sockets; no Jeweller's Orb is required at level 22. A Lesser Jeweller's Orb (drop level 25) adds the third support socket for Elemental Armament II on Glacial Cascade, Freeze on Frozen Locus and Rage I on Storm Wave.",
                 "satisfied": true
               },
               {
@@ -1565,7 +1572,7 @@
                 "check": "acquisition",
                 "context": "step maps-whirling-swap / gems and supports",
                 "status": "inferred",
-                "source": "Support tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Heft and Charge Profusion II are Tier 5 and deferred to level 62+; Tempest Bell uses Tier 3 Prolonged Duration II and Killing Palm uses Tier 1 Innervate until level 55. Armour Break II remains Tier 0 with UNVERIFIED acquisition and unsupported fallback.",
+                "source": "Support tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Heft and Charge Profusion II are Tier 5 and deferred to level 62+; Tempest Bell uses Tier 3 Prolonged Duration II and Killing Palm uses Tier 1 Innervate until level 55.",
                 "satisfied": true
               },
               {
@@ -2329,7 +2336,7 @@
               ]
             }
           ],
-          "watch": "Prioritize damage per hit, stun and daze over attack speed. Tier 0 supports (Armour Break II, Blindside, Pinpoint Critical) have unverified acquisition; keep the unsupported skill or use an owned ordinary support until they are acquired. If the Skills panel shows the unverified Hollow Focus or Hand of Chayula reservations overflow, drop Wind Dancer or Herald of Ash or add Spirit gear. Compare Herald of Ash and Herald of Ice in maps before selling either.",
+          "watch": "Prioritize damage per hit, stun and daze over attack speed. Tier 0 supports (Blindside, Pinpoint Critical) have unverified acquisition; keep the unsupported skill or use an owned ordinary support until they are acquired. If the Skills panel shows the unverified Hollow Focus or Hand of Chayula reservations overflow, drop Wind Dancer or Herald of Ash or add Spirit gear. Compare Herald of Ash and Herald of Ice in maps before selling either.",
           "goals": [
             "Reroll the staff around flat physical damage, critical hit chance and critical damage bonus.",
             "Refund Throatseeker and Echoing Flames for Daze Magnitude and Damage against Dazed Enemies.",
@@ -2472,12 +2479,13 @@
       ]
     },
     "leveling": {
-      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Add Tempest Bell at 6 (build Combo with basic Quarterstaff Strikes), Herald of Ice for shatters and Storm Wave at 22. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
+      "text": "Level with Glacial Cascade and Frozen Locus, detonating the crystal with the final spike. Link Glacial Cascade with Concentrated Area and Rage I, Frozen Locus with Ice Bite I and Elemental Armament I, and Herald of Ice with Magnified Area I and Elemental Armament I. Add Tempest Bell at 6 (build Combo with basic Quarterstaff Strikes), Herald of Ice for shatters and Storm Wave at 22, then upgrade to Elemental Armament II and add Freeze and Potent Exposure as Level 2 supports are owned. Take Hollow Form Technique at the first trial and socket Storm Wave, then Whirling Assault at 41. Channel briefly because Hollow Form blocks Power Charge gain. Skip Hollow Palm Technique because Fists of Stone occupy the glove slots.",
       "facts": [
         "A 1.0 character has no free class passives: level 1 is an empty tree and the first point is spent at level 2.",
         "Glacial Cascade detonates Frozen Locus with its final spike; Herald of Ice only fires on a shatter.",
         "Storm Wave and Whirling Assault are socketed into Hollow Form, whose images repeat the socketed attack.",
         "Hollow Palm Technique and Way of the Stonefist cannot be combined, because Fist of Stone occupies the glove slots.",
+        "Early support priority: Concentrated Area and Rage I on Glacial Cascade; Ice Bite I and Elemental Armament I on Frozen Locus; Magnified Area I and Elemental Armament I on Herald of Ice; Freeze and Deep Freeze on Wave of Frost; Elemental Armament II and Innervate on Storm Wave; Potent Exposure on Frost Bomb.",
         "Fresh skill gems have two support sockets; add a third only after a Lesser Jeweller's Orb (drop level 25), a fourth after a Greater Jeweller's Orb (45), and a fifth after a Perfect Jeweller's Orb (65). Keep the previous links until the orb is owned."
       ]
     },
@@ -2488,7 +2496,7 @@
         "Hits against Hollow Focus bells are always critical hits, which is where the tree critical damage bonus is spent.",
         "The 1.0 Fist of Stone values are +2% critical hit chance, 22% increased attack area of effect and 33% faster Energy Shield recharge.",
         "Critical hit chance has to come from gear and the Fist of Stone, because 1.0 removed almost all of it from the passive tree.",
-        "Support gem tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Tier 0 supports (Armour Break II, Blindside, Pinpoint Critical) have unverified acquisition; use an owned ordinary support or the unsupported skill as fallback.",
+        "Support gem tiers require the matching Uncut Support Gem (Level 1-5 drop levels 1/16/33/45/55). Tier 0 supports (Blindside, Pinpoint Critical) have unverified acquisition; use an owned ordinary support or the unsupported skill as fallback.",
         "Hollow Focus and Hand of Chayula reserve Spirit, but pinned PoB2 exposes no numeric cost for either; treat both as UNKNOWN until confirmed in the in-game Skills panel. Fallback: add Spirit on gear or drop Wind Dancer/Herald of Ash."
       ]
     },
@@ -2550,9 +2558,17 @@
         "Separated Hollow Focus and Hollow Resonance granted slots and the Hand of Chayula mark from self-cast Elemental Weakness; aligned the boss rotation, Whirling Assault mana, Clarity swap and Mantra of Destruction mechanics.",
         "Documented Tempest Bell Combo, Hollow Form and charge behavior, with Hollow Focus and Hand of Chayula Spirit reservations still unknown pending in-game confirmation."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-17",
+      "notes": [
+        "Refreshed campaign support links against 138 owner-supplied SSF and trade profiles and 1.0 leveling guides: Rage I on Glacial Cascade, Elemental Armament I/II on Frozen Locus and Herald of Ice, Freeze with Deep Freeze on Wave of Frost, and Potent Exposure on Frost Bomb.",
+        "Removed Armour Break II from Frost Bomb, restored Elemental Armament on the Lv 22 campaign links, upgraded Storm Wave, Frozen Locus and Herald of Ice to Elemental Armament II with Tier 1 fallbacks, and added the level-25 third-support priorities."
+      ]
     }
   ],
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "gear": {
     "campaign-clearfell": [
       {
@@ -3735,5 +3751,5 @@
       }
     ]
   },
-  "notice": "Not yet playtested. Progression is inferred from the owner-authored guide in this repository and pinned RePoE 1.0.0.2.4 items/gems, the official 1.0.0 passive tree and PoB2 v0.26.0 runtime data; no local external evidence or observed character snapshots back these checkpoints. Hollow Focus and Hand of Chayula Spirit reservations are UNKNOWN in pinned data—confirm both in the in-game Skills panel before committing to reservations."
+  "notice": "Not yet playtested. Progression is inferred from the owner-authored guide in this repository, pinned RePoE 1.0.0.2.4 items/gems, the official 1.0.0 passive tree, PoB2 v0.26.0 runtime data, and 138 owner-supplied offline SSF and trade profiles (levels 26-96); levels 2-22 are inferred, not observed snapshots. Hollow Focus and Hand of Chayula Spirit reservations are UNKNOWN in pinned data—confirm both in the in-game Skills panel before committing to reservations."
 }
