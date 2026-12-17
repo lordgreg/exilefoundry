@@ -5,9 +5,10 @@ import type { GameId } from '../games/types.ts';
  * One shared tier list for both games.
  *
  * Game adapters supply the same normalized build shape; this module owns the
- * category definitions, eligibility tags, weights and tier boundaries. Nothing
- * here branches on the game, so a PoE 1 and a PoE 2 build with the same ratings
- * and tags always land in the same tier.
+ * category definitions, weights and tier boundaries. Every published build is
+ * scored on every board; tags are reader hints only. Nothing here branches on
+ * the game, so a PoE 1 and a PoE 2 build with the same ratings always land in
+ * the same tier.
  */
 
 export const TIER_LIST_CATEGORY_IDS = ['league-start', 'endgame', 'ssf'] as const;
@@ -16,7 +17,7 @@ export type TierListCategoryId = (typeof TIER_LIST_CATEGORY_IDS)[number];
 export const TIER_GRADES = ['S+', 'S', 'A', 'B', 'C'] as const;
 export type TierGrade = (typeof TIER_GRADES)[number];
 
-/** Editorial role tags. Category tags gate eligibility; the others are reader hints. */
+/** Editorial role tags shown as compact reader hints on the tier board. */
 export const TIER_LIST_TAGS = [
   'league-start',
   'endgame',
@@ -78,8 +79,6 @@ export interface TierListCategory {
   shortLabel: string;
   kicker: string;
   description: string;
-  /** The tag a build must carry to be ranked in this category. */
-  eligibilityTag: TierListTag;
   weights: readonly CategoryWeight[];
   criteria: readonly string[];
 }
@@ -91,8 +90,7 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
     shortLabel: 'Start',
     kicker: 'Fresh league',
     description:
-      'Smooth from the first act into early maps, with no required unique and no trade-only shortcut.',
-    eligibilityTag: 'league-start',
+      'Weights leveling and cost most heavily, so smooth campaigns and affordable starts rise to the top.',
     weights: [
       { axis: 'leveling', weight: 40 },
       { axis: 'cost', weight: 30 },
@@ -100,8 +98,7 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
       { axis: 'tankiness', weight: 10 },
     ],
     criteria: [
-      'No required unique',
-      'Not trade-only',
+      'Every published build',
       '40% leveling · 30% cost · 20% clear · 10% tank',
     ],
   },
@@ -112,7 +109,6 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
     kicker: 'Bossing & pinnacle',
     description:
       'Boss damage leads the score, with enough defence and clear to reach and repeat top-end encounters.',
-    eligibilityTag: 'endgame',
     weights: [
       { axis: 'singleTarget', weight: 45 },
       { axis: 'tankiness', weight: 25 },
@@ -130,8 +126,7 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
     shortLabel: 'SSF',
     kicker: 'Self-found & crafted',
     description:
-      'Scales on gear you can find or craft yourself; trade-only builds and chase uniques are left out.',
-    eligibilityTag: 'ssf',
+      'Ranks every build on cost and survivability for self-found play; the SSF tag marks guides with self-found evidence.',
     weights: [
       { axis: 'cost', weight: 35 },
       { axis: 'tankiness', weight: 25 },
@@ -140,8 +135,8 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
       { axis: 'leveling', weight: 10 },
     ],
     criteria: [
-      'Self-found gear',
-      'No trade-only requirement',
+      'Every published build',
+      'SSF tag marks self-found evidence',
       '35% cost · 25% tank · 20% clear · 10% boss · 10% leveling',
     ],
   },
@@ -192,12 +187,10 @@ function ratingFor(ratings: BuildRatings | undefined, axis: RatingAxis): number 
  * instead of guessing a fill value.
  */
 export function scoreForCategory(
-  build: Pick<TierListBuild, 'ratings' | 'tags'>,
+  build: Pick<TierListBuild, 'ratings'>,
   categoryId: TierListCategoryId,
 ): number | undefined {
   const category = categoryFor(categoryId);
-  if (!build.tags.includes(category.eligibilityTag)) return undefined;
-
   let total = 0;
   for (const { axis, weight } of category.weights) {
     const value = ratingFor(build.ratings, axis);
@@ -207,16 +200,16 @@ export function scoreForCategory(
   return Math.round((total / 100) * 100) / 100;
 }
 
-/** Weighted category score and its letter grade, when the build is eligible. */
+/** Weighted category score and its letter grade, when the build is scorable. */
 export function gradeForCategory(
-  build: Pick<TierListBuild, 'ratings' | 'tags'>,
+  build: Pick<TierListBuild, 'ratings'>,
   categoryId: TierListCategoryId,
 ): { score: number; tier: TierGrade } | undefined {
   const score = scoreForCategory(build, categoryId);
   return score === undefined ? undefined : { score, tier: tierForScore(score) };
 }
 
-/** Rank every eligible build, highest score first with stable tie-breaks. */
+/** Rank every scorable build, highest score first with stable tie-breaks. */
 export function rankTierList(
   builds: readonly TierListBuild[],
   categoryId: TierListCategoryId,

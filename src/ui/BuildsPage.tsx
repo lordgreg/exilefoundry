@@ -58,7 +58,7 @@ interface CatalogueItem extends CatalogueEntry {
 
 /** Shared catalogue copy; only the entries differ between games. */
 const CATALOGUE_DESCRIPTION =
-  'Browse builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front.';
+  'Find a build that fits how you want to play. Filter by class or tag, compare ratings at a glance, then open the full guide for skills, gear, passive trees and step-by-step progression.';
 const EMPTY_CATALOGUE = 'No published builds yet.';
 
 function cardModel(item: CatalogueItem): CatalogueCardModel {
@@ -356,15 +356,15 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
         <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The optional medal is the Endgame tier grade, weighted from boss damage,
-          tankiness, clear and cost — campaign leveling never affects it.{' '}
+          The medal grades each build's Endgame tier from our editorial ratings: boss
+          damage, tankiness, clear and cost. Campaign leveling never affects it.{' '}
           <a
             href={RATING_METHODOLOGY_URL}
             target="_blank"
             rel="noreferrer noopener"
             className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
           >
-            Rating methodology
+            How ratings work
           </a>
           .
         </p>

@@ -173,7 +173,7 @@
     },
     "meta": {
       "type": "boolean",
-      "description": "A META build mirrors a current poe.ninja ladder build. It uses the trade budget, gets a META chip and never claims SSF."
+      "description": "A build that mirrors a current poe.ninja ladder setup. It uses the trade budget and never claims SSF."
     },
     "budgetOverrides": {
       "type": "object",
@@ -187,7 +187,7 @@
           "trade"
         ]
       },
-      "description": "Checkpoint-band budget overrides, e.g. { maps-red: trade, pinnacle: trade } for a META build."
+      "description": "Checkpoint-band budget overrides, e.g. { maps-red: trade, pinnacle: trade } for a trade-budget build."
     },
     "ratings": {
       "type": "object",
@@ -255,7 +255,7 @@
     },
     "dad": {
       "type": "boolean",
-      "description": "Tanky, low-APM, forgiving build, tagged Dad in the catalogue."
+      "description": "Legacy low-APM marker; no longer shown as a catalogue chip."
     },
     "gemQualityFrom": {
       "enum": [

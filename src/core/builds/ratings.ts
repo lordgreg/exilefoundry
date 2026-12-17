@@ -37,7 +37,7 @@ export interface EndgameRating {
 
 /** The Endgame tier grade and weighted score, when all four axes are rated. */
 export function endgameRatingFor(ratings: BuildRatings): EndgameRating | undefined {
-  const grade = gradeForCategory({ ratings, tags: ['endgame'] }, 'endgame');
+  const grade = gradeForCategory({ ratings }, 'endgame');
   return grade ? { medal: grade.tier, score: grade.score } : undefined;
 }
 
