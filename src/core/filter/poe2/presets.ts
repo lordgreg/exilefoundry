@@ -363,8 +363,6 @@ const GEAR_GATES: Record<PresetPhase, Record<PresetStrictness, GearGate>> = {
   },
 };
 
-// The two independent currency reviews agreed on these hides. Where they
-// disagreed, the currency stays visible. Exalted Orb is never hidden.
 const CURRENCY_HIDE: Record<PresetStrictness, ReadonlySet<string>> = {
   soft: new Set(),
   strict: new Set([
