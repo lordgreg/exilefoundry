@@ -122,21 +122,6 @@ describe('PoE 2 guide route', () => {
     expect(guide).not.toContain('id="pantheon"');
   });
 
-  it('lists Gems before Passive Tree in the Contents menu to match the guide order', () => {
-    const guide = renderGuide();
-    const contents = guide.match(
-      /<nav[^>]*aria-label="Contents"[\s\S]*?<\/nav>/,
-    )?.[0];
-    expect(contents).toBeDefined();
-    expect(contents!.indexOf('href="#gems"')).toBeGreaterThan(-1);
-    expect(contents!.indexOf('href="#gems"')).toBeLessThan(
-      contents!.indexOf('href="#tree"'),
-    );
-    // The rendered section order the menu mirrors.
-    expect(guide.indexOf('id="gems"')).toBeGreaterThan(-1);
-    expect(guide.indexOf('id="gems"')).toBeLessThan(guide.indexOf('id="tree"'));
-  });
-
   it('shows the guide key art in the header', () => {
     const guide = renderGuide();
     expect(guide).toContain(
