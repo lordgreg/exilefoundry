@@ -1,4 +1,6 @@
-import type { BuildRatings } from '../../core/builds/ratings.ts';
+import type { BuildRatings, EndgameRating } from '../../core/builds/ratings.ts';
+import { formatScore } from '../../core/tier-list/tier-list.ts';
+import { TierBadge } from '../tier-list/TierListPrimitives.tsx';
 
 const AXES = [
   { key: 'tankiness', label: 'Tank', description: 'Tankiness' },
@@ -73,7 +75,13 @@ function RatingIcon({ axis, className }: { axis: AxisKey; className?: string }) 
  * The five editorial axes as a compact spec table. Optional axes are omitted
  * rather than shown as zero, and the prose keeps the wider column on desktop.
  */
-export default function RatingsLedger({ ratings }: { ratings: BuildRatings }) {
+export default function RatingsLedger({
+  ratings,
+  endgame,
+}: {
+  ratings: BuildRatings;
+  endgame?: EndgameRating;
+}) {
   const rows = AXES.flatMap((axis) => {
     const value = ratings[axis.key];
     return typeof value === 'number' ? [{ ...axis, value }] : [];
@@ -87,6 +95,22 @@ export default function RatingsLedger({ ratings }: { ratings: BuildRatings }) {
       className="w-full rounded-md border border-ink-700 bg-ink-950/50 px-3 py-1.5"
     >
       <dl>
+        {endgame && (
+          <div
+            title="Endgame tier: 45% boss damage · 25% tank · 20% clear · 10% cost"
+            className="flex items-center gap-2 border-b border-ink-700/70 py-1"
+          >
+            <dt className="text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+              Endgame tier
+            </dt>
+            <dd className="ml-auto flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold tabular-nums text-zinc-300">
+                {formatScore(endgame.score)}
+              </span>
+              <TierBadge tier={endgame.medal} size="sm" />
+            </dd>
+          </div>
+        )}
         {rows.map((row, index) => {
           const tone = ratingTone(row.value);
           return (

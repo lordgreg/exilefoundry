@@ -356,8 +356,8 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
         <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The medal grades each build's tankiness and cost from our editorial ratings,
-          so you can compare guides at a glance.{' '}
+          The medal grades each build's Endgame tier from our editorial ratings: boss
+          damage, tankiness, clear and cost. Campaign leveling never affects it.{' '}
           <a
             href={RATING_METHODOLOGY_URL}
             target="_blank"
