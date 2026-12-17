@@ -19,12 +19,12 @@ export function pageGame(search: string): GameId {
 
 /** The one catalogue route; the game is selected by its query string. */
 export function buildsPageHref(game: GameId): string {
-  return `./builds.html?game=${game}`;
+  return `/builds.html?game=${game}`;
 }
 
 /** The shared tier list route; the game is selected by its query string. */
 export function tierListPageHref(game: GameId): string {
-  return `./tier-list.html?game=${game}`;
+  return `/tier-list.html?game=${game}`;
 }
 
 /** The bare legacy wizard URL originally meant PoE 2. */
@@ -33,7 +33,7 @@ export function findMyBuildGame(search: string): GameId {
 }
 
 export function findMyBuildHref(game: GameId): string {
-  return `./find-my-build.html?game=${game}`;
+  return `/find-my-build.html?game=${game}`;
 }
 
 /** Selecting another game starts at that game's matching tool or catalogue. */
@@ -41,25 +41,25 @@ export function gameSelectionDestination(game: GameId, active: SitePage): string
   if (active === 'tier-list') return tierListPageHref(game);
   if (active === 'find-my-build') return findMyBuildHref(game);
   if (game === 'poe1') {
-    if (active === 'filter') return './filter.html';
-    if (active === 'demo') return './filter-simulator.html';
+    if (active === 'filter') return '/filter.html';
+    if (active === 'demo') return '/filter-simulator.html';
     return buildsPageHref('poe1');
   }
 
-  if (active === 'filter') return './filter.html?game=poe2';
-  if (active === 'demo') return './filter-simulator.html#game=poe2';
+  if (active === 'filter') return '/filter.html?game=poe2';
+  if (active === 'demo') return '/filter-simulator.html#game=poe2';
   return buildsPageHref('poe2');
 }
 
 export function sharedNavHref(item: SharedNavItem, game: GameId): string {
   if (item === 'builds') return buildsPageHref(game);
-  return game === 'poe2' ? './filter.html?game=poe2' : './filter.html';
+  return game === 'poe2' ? '/filter.html?game=poe2' : '/filter.html';
 }
 
 export function filterToolHref(tool: FilterTool, game: GameId): string {
   if (tool === 'filter') return sharedNavHref('filter', game);
   if (tool === 'tests') {
-    return game === 'poe1' ? './filter-audit.html' : './filter-audit.html#game=poe2';
+    return game === 'poe1' ? '/filter-audit.html' : '/filter-audit.html#game=poe2';
   }
-  return game === 'poe1' ? './filter-simulator.html' : './filter-simulator.html#game=poe2';
+  return game === 'poe1' ? '/filter-simulator.html' : '/filter-simulator.html#game=poe2';
 }

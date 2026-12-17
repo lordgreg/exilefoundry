@@ -56,7 +56,7 @@ async function stopServer(server) {
 
 async function sample(page, viewport, outputDirectory, url) {
   await page.setViewportSize(viewport);
-  await page.goto(`${url}/build.html#build=absolution-guardian&step=endgame-pinnacle`, {
+  await page.goto(`${url}/build/poe1/absolution-guardian.html#build=absolution-guardian&step=endgame-pinnacle`, {
     waitUntil: 'load',
   });
   const tree = page.locator('svg[aria-label^="Passive tree at "]');

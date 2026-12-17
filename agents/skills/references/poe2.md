@@ -77,11 +77,14 @@ passive-budget baseline used by the verifier, not a campaign route.
 
 ### Delivery assets
 
-All three assets are required:
+All required assets:
 
-- **Cover art** at `public/builds/<id>.webp` and the **on-demand PoB2 export**
-  as defined in [verification.md](verification.md). The shared serializer uses
-  pinned metadata and opens on level 1; each authored checkpoint is a
+- **Cover art** at `public/builds/<id>.webp`, its **link-preview social card**
+  at `public/builds/og/<id>.jpg` (run `npm run assets:build-og` after cover
+  changes; the site build emits `/build/poe2/<id>.html` automatically), and the
+  **on-demand PoB2 export** as defined in [verification.md](verification.md).
+  The shared serializer uses pinned metadata and opens on level 1; each
+  authored checkpoint is a
   passive-tree spec, skill set and item set. Run
   `npm run pob:check:poe2 -- --guide src/builds-poe2/<id>.json` with pinned
   PoB2 when available to validate the live-generated import. Generic or
@@ -203,7 +206,8 @@ directional evidence only, not proof of performance.
 
 ### Delivery assets review
 
-Check that `public/builds/<id>.webp` exists at 1400 × 788; the guide has no
+Check that `public/builds/<id>.webp` exists at 1400 × 788 and
+`public/builds/og/<id>.jpg` exists as its link-preview card; the guide has no
 embedded `pob` block; the on-demand code opens at level 1, contains every
 authored step and its decoded build imports at the pinned PoB2 version (check
 for documented importer differences); and the Build Planner id map is current

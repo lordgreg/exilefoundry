@@ -35,7 +35,7 @@ try {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     let exporterRequests = 0;
     page.on('request', request => { if (/\/assets\/pob2-export-/.test(request.url())) exporterRequests++; });
-    await page.goto('http://127.0.0.1:4187/build.html?game=poe2#build=minion-army-spirit-walker&step=campaign-act2');
+    await page.goto('http://127.0.0.1:4187/build/poe2/minion-army-spirit-walker.html#build=minion-army-spirit-walker&step=campaign-act2');
     const generate = page.getByRole('button', { name: 'Generate PoB2 code', exact: true });
     await generate.waitFor();
     assert.equal(exporterRequests, 0, 'Metadata must not load before export is requested');

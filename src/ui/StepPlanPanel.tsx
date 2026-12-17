@@ -214,7 +214,7 @@ export default function StepPlanPanel({
         <p className="mt-2 text-xs text-zinc-400">
           {lateGame ? `All ${allRewards.length} rewards, by act.` : `${reachable.length} of ${allRewards.length} shown.`}{' '}
           <a
-            href={`./quest-checklist.html?game=${game}`}
+            href={`/quest-checklist.html?game=${game}`}
             className="text-gold-300 underline underline-offset-4 hover:text-gold-200"
           >
             Open the full reward checklist

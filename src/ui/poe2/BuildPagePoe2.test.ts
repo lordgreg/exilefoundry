@@ -125,7 +125,7 @@ describe('PoE 2 guide route', () => {
   it('shows the guide key art in the header', () => {
     const guide = renderGuide();
     expect(guide).toContain(
-      'src="./builds/minion-army-infernalist.webp"',
+      'src="/builds/minion-army-infernalist.webp"',
     );
     expect(guide).toContain('Minion Army Infernalist key art');
     expect(guide).toContain('Skeletal Arsonist · generated key art');

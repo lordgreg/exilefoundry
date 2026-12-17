@@ -130,7 +130,7 @@ describe('Shared game wizard', () => {
       for (const [index, candidate] of pool.entries()) {
         expect(candidate.guide.game).toBe(game);
         expect(recommendationHref(candidate)).toBe(
-          `./build.html?game=${game}#build=${candidate.guide.id}&step=${candidate.firstStepId}`,
+          `/build/${game}/${candidate.guide.id}.html#build=${candidate.guide.id}&step=${candidate.firstStepId}`,
         );
         expect(surpriseCandidate(pool, undefined, () => (index + 0.5) / pool.length)).toBe(candidate);
         for (const style of candidate.playstyles) {
@@ -165,7 +165,7 @@ describe('Shared game wizard', () => {
     expect(findMyBuildGame('')).toBe('poe2');
     for (const game of ['poe1', 'poe2'] as const) {
       expect(findMyBuildGame(`?game=${game}`)).toBe(game);
-      expect(findMyBuildHref(game)).toBe(`./find-my-build.html?game=${game}`);
+      expect(findMyBuildHref(game)).toBe(`/find-my-build.html?game=${game}`);
       expect(gameSelectionDestination(game, 'find-my-build')).toBe(findMyBuildHref(game));
     }
   });

@@ -41,9 +41,19 @@ A guide is not ready for review without its assets. Apply the game reference's
 specifics; these checks are shared:
 
 - **Cover art** at `public/builds/<id>.webp`, 1400 × 788, generated for this
-  guide's class, ascendancy and main skill. The guide header and OG metadata
-  load it, so a missing file is a broken guide. Use only permitted artwork and
-  check it on desktop and mobile.
+  guide's class, ascendancy and main skill. The guide header loads it, so a
+  missing file is a broken guide. Use only permitted artwork and check it on
+  desktop and mobile.
+- **Link-preview social card** at `public/builds/og/<id>.jpg`, a 1200 × 675
+  JPEG under 300 KB derived from the cover art. Run
+  `npm run assets:build-og` after adding or changing
+  `public/builds/<id>.webp`; `npm test` fails when a guide lacks its card.
+  The static `/build/<game>/<id>.html` page carrying the build's title,
+  description, canonical URL and Open Graph/Twitter tags is generated
+  automatically by `npm run build:site`/`npm run build` from the guide data;
+  never hand-author a per-guide HTML file. When cover art changes, also run
+  `npm run assets:build-thumbs` for the catalogue thumbnail. Use only
+  permitted artwork.
 - **On-demand PoB export** generated in the browser from the current guide or
   compiled guide. Never add a `pob` block, share code, generated hash or `.pob`
   delivery file to a guide. Keep source evidence and frozen canonical

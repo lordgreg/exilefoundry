@@ -39,9 +39,15 @@ import { checkpointTreeOptions, resolveCheckpointTree } from './tree-progression
 import { buildGuideTitle } from './build-title.ts';
 import { PageHeading } from '../PageHeading.tsx';
 import { JsonLd } from '../seo/JsonLd.tsx';
-import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { deployedSiteOrigin, truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
-import { SITE_ORIGIN } from '../../core/site.ts';
+import {
+  BUILD_GUIDE_OG_HEIGHT,
+  BUILD_GUIDE_OG_WIDTH,
+  buildGuidePath,
+  buildGuideSocialImageUrl,
+  parseBuildGuidePath,
+} from '../../core/build-urls.ts';
 import PageLoading from '../PageLoading.tsx';
 import { reloadOnStaleChunk } from '../reload-on-stale-chunk.ts';
 
@@ -66,6 +72,8 @@ function hashParam(name: string): string | null {
 }
 
 function currentId(): string {
+  const route = parseBuildGuidePath(window.location.pathname);
+  if (route?.game === 'poe1' && isBuildId(route.id)) return route.id;
   const wanted = hashParam('build');
   return wanted && isBuildId(wanted) ? wanted : (BUILDS[0]?.id ?? '');
 }
@@ -196,16 +204,22 @@ function BuildGuideBody({ build }: { build: Build }) {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  useEffect(() => {
+    const canonical = buildGuidePath('poe1', build.id);
+    if (window.location.pathname !== canonical) {
+      window.history.replaceState(null, '', `${canonical}${window.location.hash}`);
+    }
+  }, [build.id]);
+
   usePageMeta({
     title: buildGuideTitle(build.name),
     description: truncateDescription(build.summary),
-    canonicalPath: '/build.html',
-    sharePath: `/build.html#build=${build.id}`,
+    canonicalPath: buildGuidePath('poe1', build.id),
     ogType: 'article',
-    ogImage: `${SITE_ORIGIN}/builds/${build.id}.webp`,
+    ogImage: buildGuideSocialImageUrl(build.id, deployedSiteOrigin()),
     ogImageAlt: `${build.name} key art`,
-    ogImageWidth: 1400,
-    ogImageHeight: 788,
+    ogImageWidth: BUILD_GUIDE_OG_WIDTH,
+    ogImageHeight: BUILD_GUIDE_OG_HEIGHT,
   });
 
   const roots = stepView(build);
@@ -290,7 +304,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         data={breadcrumbNode([
           { name: 'Home', path: '/' },
           { name: 'Path of Exile 1 builds', path: '/builds.html?game=poe1' },
-          { name: build.name, path: `/build.html#build=${build.id}` },
+          { name: build.name, path: buildGuidePath('poe1', build.id) },
         ])}
       />
       <GuidePageLayout
@@ -302,7 +316,7 @@ function BuildGuideBody({ build }: { build: Build }) {
           <header>
             <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
               <img
-                src={`./builds/${build.id}.webp`}
+                src={`/builds/${build.id}.webp`}
                 alt={`${build.name} key art`}
                 width={1400}
                 height={788}
@@ -331,7 +345,7 @@ function BuildGuideBody({ build }: { build: Build }) {
         <BuildIntroduction
           build={build}
           notice={build.notice}
-          artSrc={`./builds/${build.id}.webp`}
+          artSrc={`/builds/${build.id}.webp`}
           showProgressionLink={!quickStart}
         />
         <FeedbackPanel game="poe1" buildId={build.id} />

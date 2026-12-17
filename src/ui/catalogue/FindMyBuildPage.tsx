@@ -43,7 +43,7 @@ function Recommendation({ pick, preference, factors, alternative = false }: {
       <article className="overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
         <img
           alt=""
-          src={`./builds/${guide.id}.webp`}
+          src={`/builds/${guide.id}.webp`}
           className="h-36 w-full object-cover object-top sm:h-52"
         />
         <div className="p-4 sm:p-5">

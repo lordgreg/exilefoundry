@@ -57,17 +57,21 @@ guide. Never hand-edit compiled JSON.
 
 ### Delivery assets
 
-- **Cover art** at `public/builds/<id>.webp` and the **on-demand PoB1 export**
-  are required as defined in [verification.md](verification.md). The browser
-  generates the code from the compiled guide; never add a `pob` block, share
-  code, generated hash or `.pob` delivery file to a guide.
+- **Cover art** at `public/builds/<id>.webp`, its **link-preview social card**
+  at `public/builds/og/<id>.jpg` (run `npm run assets:build-og` after cover
+  changes; the site build emits `/build/poe1/<id>.html` automatically), and the
+  **on-demand PoB1 export** are required as defined in
+  [verification.md](verification.md). The browser generates the code from the
+  compiled guide; never add a `pob` block, share code, generated hash or `.pob`
+  delivery file to a guide.
 
 ## Checks (generator)
 
 Run `npm run yaml:validate` and `npm run builds:build`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
-resource sustain, item parsing and guide facts. Confirm the cover art exists at
-the guide id and validate the on-demand PoB1 code with the pinned importer
+resource sustain, item parsing and guide facts. Confirm the cover art and
+link-preview social card exist at the guide id and validate the on-demand
+PoB1 code with the pinned importer
 (`npm run pob:check:poe1`), including every authored checkpoint, not just the
 default selection. Compare canonical snapshots as described in
 [verification.md](verification.md). Label unknown acquisition and use only

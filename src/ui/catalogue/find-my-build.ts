@@ -1,4 +1,5 @@
 import type { GameId } from '../../core/games/types.ts';
+import { buildGuidePath } from '../../core/build-urls.ts';
 import {
   FUN_FACTORS,
   FUN_FACTOR_IDS,
@@ -171,5 +172,5 @@ export function surpriseCandidate(
 
 /** Keep game and authored checkpoint in every recommendation link. */
 export function recommendationHref(candidate: Candidate): string {
-  return `./build.html?game=${candidate.guide.game}#build=${encodeURIComponent(candidate.guide.id)}&step=${encodeURIComponent(candidate.firstStepId)}`;
+  return `${buildGuidePath(candidate.guide.game, candidate.guide.id)}#build=${encodeURIComponent(candidate.guide.id)}&step=${encodeURIComponent(candidate.firstStepId)}`;
 }

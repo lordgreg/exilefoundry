@@ -1,3 +1,4 @@
+import { buildGuideUrl } from './build-urls.ts';
 import type { FeedbackCounts } from './feedback.ts';
 import { SITE_ORIGIN } from './site.ts';
 
@@ -60,8 +61,7 @@ export interface DiscordChannelTag {
  * literally, and a visible `<!-- -->` line is noise in a public thread.
  */
 export function guideUrl(buildId: string, game: GuideGame): string {
-  const query = game === 'poe2' ? '?game=poe2' : '';
-  return `${SITE_ORIGIN}/build.html${query}#build=${buildId}`;
+  return buildGuideUrl(game, buildId);
 }
 
 /** The guide cover Discord shows as the forum card thumbnail. */
@@ -71,8 +71,11 @@ export function guideCoverUrl(buildId: string): string {
 
 /** The build a starter message belongs to, parsed from its guide link. */
 export function parseGuideBuildId(content: string): string | undefined {
-  const match = /https?:\/\/[^\s)]*\/build\.html(?:\?[^\s)#]*)?#build=([a-z0-9-]+)/.exec(content);
-  return match?.[1];
+  const staticLink =
+    /https?:\/\/[^\s)]*\/build\/(?:poe1|poe2)\/([a-z0-9-]+)(?:\.html)?(?=[?#\s)>]|$)/.exec(content);
+  if (staticLink) return staticLink[1];
+  const legacyLink = /https?:\/\/[^\s)]*\/build\.html(?:\?[^\s)#]*)?#build=([a-z0-9-]+)/.exec(content);
+  return legacyLink?.[1];
 }
 
 /**
