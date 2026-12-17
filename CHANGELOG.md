@@ -2,6 +2,16 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.6.0 — 2026-12-17
+
+PoE 2 filter refinements, Whirling Assault refresh and Discord cover art
+
+- **PoE 2 filters keep Exalted Orb and disputed currencies visible.** Currency hides now apply only where the two reviews agreed: Strict hides Scroll of Wisdom, Orb of Transmutation, Orb of Augmentation and Lesser Jeweller's Orb; Uber adds Arcanist's Etcher, Artificer's Orb, Greater Orb of Augmentation, Greater Orb of Transmutation, Orb of Alchemy and Regal Orb. Exalted Orb and all conflicting currencies stay visible.
+- **Magic Life and Mana flasks use magic styling.** PoE 2 filters now show them with blue magic text, border and background, keeping the Blue triangle minimap icon without an alert instead of the rare yellow equipment style.
+- **Whirling Assault Martial Artist campaign links are refreshed.** Corrected support-gem links and fallbacks for Lv 6–22, including Rage I on Glacial Cascade and updated Frozen Locus, Herald of Ice, Storm Wave, Wave of Frost and Frost Bomb setups.
+- **Discord build-feedback cards show guide cover art.** Each `#build-feedback` forum post now embeds the guide's own cover image instead of the generic site fallback, and existing posts can be restyled without losing reactions.
+- **Batch evidence imports infer SSF or trade mode from filenames.** The evidence CLI shows the import context once and confirms it with a single prompt while explicit flags still override inference.
+
 ## 1.5.0 — 2026-12-16
 
 Hotlinked YouTube thumbnails on gameplay video cards
