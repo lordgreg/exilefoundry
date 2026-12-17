@@ -466,6 +466,45 @@ describe('PoE 2 preset rule composition', () => {
     }).match?.action).toBe('Hide');
   });
 
+  it('styles magic life and mana flasks as magic, not rare', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'campaign',
+      strictness: 'soft',
+      theme: 'rarity',
+    });
+    const expected = themeColors('rarity', 'magic');
+    for (const className of ['Life Flasks', 'Mana Flasks']) {
+      const rule = filter.rules.find((entry) =>
+        entry.action === 'Show' &&
+        entry.conditions.some(
+          (condition) => condition.condition === 'Class' && condition.value === className,
+        ) &&
+        entry.conditions.some(
+          (condition) => condition.condition === 'Rarity' && condition.value === 'Magic',
+        ),
+      );
+      expect(rule, className).toBeDefined();
+      expect(rule?.styles).toContainEqual({
+        action: 'SetTextColor',
+        values: expected.textColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'SetBorderColor',
+        values: expected.borderColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'SetBackgroundColor',
+        values: expected.backgroundColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'MinimapIcon',
+        values: [1, 'Blue', 'Triangle'],
+      });
+      expect(rule?.styles.some((style) => style.action === 'PlayAlertSound')).toBe(false);
+    }
+  });
+
   it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {
     const settings = {
       mode: 'family' as const,
@@ -501,6 +540,60 @@ describe('PoE 2 preset rule composition', () => {
       .toThrow('Unknown PoE 2 preset family');
     expect(() => buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'unknown' }))
       .toThrow('Unknown PoE 2 ascendancy');
+  });
+
+  it('keeps the Exalted Orb visible at every phase and strictness', () => {
+    for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        const filter = buildPoe2Preset({
+          mode: 'from-scratch',
+          phase,
+          strictness,
+        });
+        const match = matchPoe2StarterCandidate(filter, {
+          className: 'Stackable Currency',
+          baseType: 'Exalted Orb',
+        });
+        expect(match.match?.action, `${phase}/${strictness}`).toBe('Show');
+      }
+    }
+  });
+
+  it('hides only currency both reviews agreed on and shows conflicts', () => {
+    const hiddenAt = (strictness: 'soft' | 'strict' | 'uber') => {
+      const filter = buildPoe2Preset({
+        mode: 'from-scratch',
+        phase: 'endgame',
+        strictness,
+      });
+      return Object.keys(economy.tiers.currency)
+        .filter((baseType) =>
+          matchPoe2StarterCandidate(filter, {
+            className: 'Stackable Currency',
+            baseType,
+          }).match?.action === 'Hide',
+        )
+        .sort();
+    };
+    expect(hiddenAt('soft')).toEqual([]);
+    expect(hiddenAt('strict')).toEqual([
+      'Lesser Jeweller\'s Orb',
+      'Orb of Augmentation',
+      'Orb of Transmutation',
+      'Scroll of Wisdom',
+    ]);
+    expect(hiddenAt('uber')).toEqual([
+      'Arcanist\'s Etcher',
+      'Artificer\'s Orb',
+      'Greater Orb of Augmentation',
+      'Greater Orb of Transmutation',
+      'Lesser Jeweller\'s Orb',
+      'Orb of Alchemy',
+      'Orb of Augmentation',
+      'Orb of Transmutation',
+      'Regal Orb',
+      'Scroll of Wisdom',
+    ]);
   });
 
   it('uses the selected league economy order and applies the selected theme', () => {

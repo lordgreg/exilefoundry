@@ -22,9 +22,14 @@ to finish. Import automatically analyzes the entire accumulated local collection
 and compares against the authored PoE2 or compiled PoE1 guide if present.
 
 Use `--file path/to/codes.txt` for a batch of multiple codes (one per line).
-The same startup confirmation applies in a terminal. For piped input or
-non-interactive execution, repository defaults apply without consuming any
-code lines; pass `--patch` and `--league` to override. Optionally supply
+The resolved version, league and mode are shown before import and confirmed
+once interactively; non-interactive runs print the same summary once and
+continue. Pass `--patch`, `--league` or `--mode` to override. For `--file`
+imports, when `--mode` is omitted it is inferred from the filename: `ssf`
+after the league portion means `ssf`, otherwise `trade` (for example
+`poe2-conquerorsofwraeclastssf-hollow-focus-martial-artist.txt` is `ssf` and
+`poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt` is `trade`).
+Optionally supply
 `--source URL --league NAME --patch VERSION --mode MODE --snapshot hour-3
 --variant NAME --character ACCOUNT/CHARACTER` for provenance. Change defaults
 between pasted batches with e.g. `:set snapshot=hour-6`.

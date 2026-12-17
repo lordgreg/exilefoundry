@@ -1,6 +1,6 @@
 # Guide editorial style
 
-Shared by both generators and both reviewers. Keep guides useful at a glance:
+Shared by the build generator and guide reviewer skills for both games. Keep guides useful at a glance:
 write for a player who is deciding what to play or what to do next, not for
 the agent who researched the build. The gameplay and source contracts still
 apply; concise writing is not a substitute for correctness or evidence.

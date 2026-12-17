@@ -515,25 +515,41 @@ def context_defaults(game):
          str(path)], cwd=ROOT, text=True))
 
 
+def mode_from_filename(path, league):
+    """Infer ladder mode from a batch filename after the league portion."""
+    stem = re.sub(r"[^a-z0-9]", "", path.stem.lower())
+    league_key = re.sub(r"[^a-z0-9]", "", str(league).lower())
+    index = stem.find(league_key) if league_key else -1
+    tail = stem[index + len(league_key):] if index >= 0 else stem
+    return "ssf" if "ssf" in tail else "trade"
+
+
 def confirm_context(args, interactive):
     defaults = context_defaults(args.game)
-    for key in ("patch", "league"):
-        supplied = getattr(args, key)
-        value = supplied or str(defaults[key])
-        if interactive:
-            while True:
-                answer = input(f"Current {key}: {value}. Correct? [Y/n] ").strip().lower()
-                if answer in ("", "y", "yes"):
-                    break
-                if answer in ("n", "no"):
-                    replacement = input(f"Enter {key} for this import (or unknown): ").strip()
-                    if replacement:
-                        value = replacement
-                        break
-                print("Please confirm, or enter a replacement.")
-        elif not supplied:
-            print(f"Non-interactive import: using repository {key}={value}; override with --{key}.", flush=True)
+    values = {
+        "patch": args.patch or str(defaults["patch"]),
+        "league": args.league or str(defaults["league"]),
+    }
+    if getattr(args, "mode", None):
+        values["mode"] = args.mode
+    elif getattr(args, "file", None):
+        values["mode"] = mode_from_filename(args.file, values["league"])
+    else:
+        values["mode"] = "unknown"
+    print("Import context", flush=True)
+    print(f"  Version: {values['patch']}", flush=True)
+    print(f"  League:  {values['league']}", flush=True)
+    print(f"  Mode:    {values['mode']}", flush=True)
+    if interactive:
+        answer = input("Correct? [Y/n] ").strip().lower()
+        if answer in ("n", "no"):
+            print("Import cancelled. Override with --patch, --league or --mode and re-run.", flush=True)
+            return False
+    else:
+        print("Non-interactive import: using the above context; override with --patch, --league or --mode.", flush=True)
+    for key, value in values.items():
         setattr(args, key, value)
+    return True
 
 
 def main():
@@ -554,7 +570,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     if args.action == "import":
         try:
-            confirm_context(args, sys.stdin.isatty())
+            if not confirm_context(args, sys.stdin.isatty()):
+                return
         except (EOFError, KeyboardInterrupt):
             print("Import cancelled before confirmation.")
             return

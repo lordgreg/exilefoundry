@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { conflictBody, mergePreview } from './dev-preview.mjs';
+import { conflictBody, mergePreview } from './preview.mjs';
 
 test('cumulative preview sorts PRs, skips conflicts, and rebuilds without removed PRs', () => {
   const cwd = process.cwd();
