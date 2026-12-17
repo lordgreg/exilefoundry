@@ -1,4 +1,3 @@
-import type { BuildChip } from '../builds/types.ts';
 import type { BuildMedal, BuildRatings } from '../builds/ratings.ts';
 import type { GameId } from '../games/types.ts';
 
@@ -7,8 +6,8 @@ import type { GameId } from '../games/types.ts';
  *
  * Game adapters supply the same normalized build shape; this module owns the
  * category definitions, weights and tier boundaries. Every published build is
- * scored on every board; guide tags are presentation only. Nothing here branches
- * on the game, so a PoE 1 and a PoE 2 build with the same ratings always land in
+ * scored on every board; tags are reader hints only. Nothing here branches on
+ * the game, so a PoE 1 and a PoE 2 build with the same ratings always land in
  * the same tier.
  */
 
@@ -18,6 +17,17 @@ export type TierListCategoryId = (typeof TIER_LIST_CATEGORY_IDS)[number];
 export const TIER_GRADES = ['S+', 'S', 'A', 'B', 'C'] as const;
 export type TierGrade = (typeof TIER_GRADES)[number];
 
+/** Editorial role tags shown as compact reader hints on the tier board. */
+export const TIER_LIST_TAGS = [
+  'league-start',
+  'endgame',
+  'ssf',
+  'bosskiller',
+  'hardcore',
+] as const;
+export type TierListTag = (typeof TIER_LIST_TAGS)[number];
+
+export type UniqueRequirement = 'none' | 'common' | 'trade';
 export type RatingAxis = 'tankiness' | 'singleTarget' | 'clear' | 'cost' | 'leveling';
 
 export const RATING_AXIS_LABELS: Record<RatingAxis, string> = {
@@ -26,6 +36,14 @@ export const RATING_AXIS_LABELS: Record<RatingAxis, string> = {
   clear: 'Clear',
   cost: 'Cost',
   leveling: 'Leveling',
+};
+
+export const TAG_LABELS: Record<TierListTag, string> = {
+  'league-start': 'League start',
+  endgame: 'Endgame',
+  ssf: 'SSF',
+  bosskiller: 'Bosskiller',
+  hardcore: 'Hardcore',
 };
 
 export interface TierListBuild {
@@ -42,8 +60,11 @@ export interface TierListBuild {
   ratings?: BuildRatings;
   medal?: BuildMedal;
   season?: string;
-  /** Guide tags shown on the card, matching the game's catalogue style. */
-  chips: readonly BuildChip[];
+  /** Whether the guide requires a unique, and whether self-found can supply it. */
+  uniqueRequirement: UniqueRequirement;
+  /** Named required uniques when the game data exposes them. */
+  requiredUniques: readonly string[];
+  tags: readonly TierListTag[];
 }
 
 export interface CategoryWeight {
@@ -208,4 +229,13 @@ export function groupTierList(ranked: readonly RankedTierBuild[]): TierGroup[] {
 
 export function formatScore(score: number): string {
   return score.toFixed(1);
+}
+
+export function uniqueRequirementLabel(build: Pick<TierListBuild, 'uniqueRequirement' | 'requiredUniques'>): string {
+  if (build.uniqueRequirement === 'none') return 'No required unique';
+  const names = build.requiredUniques.filter(Boolean);
+  if (build.uniqueRequirement === 'trade') {
+    return names.length > 0 ? `Requires unique: ${names.join(', ')}` : 'Requires unique';
+  }
+  return names.length > 0 ? `Common unique: ${names.join(', ')}` : 'Common unique only';
 }

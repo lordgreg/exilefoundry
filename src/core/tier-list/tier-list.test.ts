@@ -8,6 +8,8 @@ import {
   scoreForCategory,
   tierForScore,
   type TierListBuild,
+  type TierListTag,
+  type UniqueRequirement,
 } from './tier-list.ts';
 
 function build(
@@ -15,6 +17,8 @@ function build(
   overrides: {
     game?: 'poe1' | 'poe2';
     ratings?: TierListBuild['ratings'];
+    tags?: TierListTag[];
+    uniqueRequirement?: UniqueRequirement;
   } = {},
 ): TierListBuild {
   return {
@@ -27,7 +31,9 @@ function build(
     summary: 'A sample build.',
     href: `./build.html#build=${id}`,
     ratings: overrides.ratings ?? { tankiness: 7, singleTarget: 8, clear: 7, cost: 7, leveling: 7 },
-    chips: [],
+    uniqueRequirement: overrides.uniqueRequirement ?? 'none',
+    requiredUniques: [],
+    tags: overrides.tags ?? ['league-start', 'endgame', 'ssf'],
   };
 }
 
@@ -59,8 +65,11 @@ describe('tier list categories', () => {
     }
   });
 
-  it('scores every build in every category', () => {
-    const candidate = build('every-board');
+  it('scores every build in every category regardless of role tags', () => {
+    const candidate = build('every-board', {
+      tags: ['endgame'],
+      uniqueRequirement: 'trade',
+    });
     for (const category of TIER_LIST_CATEGORIES) {
       expect(scoreForCategory(candidate, category.id)).toBeDefined();
       expect(rankTierList([candidate], category.id)).toHaveLength(1);
@@ -69,7 +78,7 @@ describe('tier list categories', () => {
 
   it('weights each category differently', () => {
     const ratings = { tankiness: 4, singleTarget: 10, clear: 8, cost: 5, leveling: 10 };
-    const candidate = build('weighted', { ratings });
+    const candidate = build('weighted', { ratings, tags: ['league-start', 'endgame', 'ssf'] });
     const start = scoreForCategory(candidate, 'league-start')!;
     const endgame = scoreForCategory(candidate, 'endgame')!;
     const ssf = scoreForCategory(candidate, 'ssf')!;

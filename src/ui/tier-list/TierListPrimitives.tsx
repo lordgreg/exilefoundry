@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react';
-import type { TierListBuild, TierGrade, TierListCategory, TierListCategoryId } from '../../core/tier-list/tier-list.ts';
-import { TIER_LIST_CATEGORIES, formatScore, rankTierList } from '../../core/tier-list/tier-list.ts';
+import type { TierListBuild, TierGrade, TierListCategory, TierListCategoryId, TierListTag } from '../../core/tier-list/tier-list.ts';
+import {
+  TIER_LIST_CATEGORIES,
+  TAG_LABELS,
+  formatScore,
+  rankTierList,
+  uniqueRequirementLabel,
+} from '../../core/tier-list/tier-list.ts';
 
 const TIER_STYLE: Record<TierGrade, string> = {
   'S+': 'border-fuchsia-400/60 bg-fuchsia-500/10 text-fuchsia-200',
@@ -17,6 +23,16 @@ const TIER_RAIL: Record<TierGrade, string> = {
   B: 'border-sky-400/20 bg-sky-500/[0.04]',
   C: 'border-zinc-600/40 bg-zinc-500/[0.04]',
 };
+
+const TAG_STYLE: Record<TierListTag, string> = {
+  'league-start': 'border-gold-400/35 bg-gold-400/10 text-gold-200',
+  endgame: 'border-violet-400/35 bg-violet-500/10 text-violet-200',
+  ssf: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200',
+  bosskiller: 'border-rose-400/35 bg-rose-500/10 text-rose-200',
+  hardcore: 'border-sky-400/35 bg-sky-500/10 text-sky-200',
+};
+
+const TAG_HINT_ORDER: TierListTag[] = ['bosskiller', 'hardcore', 'league-start', 'ssf'];
 
 export function TierBadge({
   tier,
@@ -69,6 +85,62 @@ export function ScoreBar({ score }: { score: number }) {
         style={{ width: `${percent}%` }}
       />
     </span>
+  );
+}
+
+export function roleHints(
+  build: Pick<TierListBuild, 'tags'>,
+  currentCategory?: TierListCategoryId,
+  max = 3,
+): TierListTag[] {
+  return TAG_HINT_ORDER.filter(
+    (tag) => tag !== currentCategory && build.tags.includes(tag),
+  ).slice(0, max);
+}
+
+export function TagPill({ tag }: { tag: TierListTag }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${TAG_STYLE[tag]}`}
+    >
+      {TAG_LABELS[tag]}
+    </span>
+  );
+}
+
+export function BuildTagRow({
+  build,
+  currentCategory,
+  maxHints = 2,
+  showUnique = true,
+  className = '',
+}: {
+  build: TierListBuild;
+  currentCategory?: TierListCategoryId;
+  maxHints?: number;
+  showUnique?: boolean;
+  className?: string;
+}) {
+  const hints = roleHints(build, currentCategory, maxHints);
+  const unique =
+    showUnique && build.uniqueRequirement !== 'none'
+      ? uniqueRequirementLabel(build)
+      : undefined;
+  if (hints.length === 0 && !unique) return null;
+  return (
+    <div className={`flex flex-wrap items-center gap-1.5 ${className}`}>
+      {hints.map((tag) => (
+        <TagPill key={tag} tag={tag} />
+      ))}
+      {unique && (
+        <span
+          title={unique}
+          className="inline-flex max-w-full items-center truncate rounded border border-ink-600 bg-ink-900/70 px-1.5 py-0.5 text-[10px] text-zinc-400"
+        >
+          {unique}
+        </span>
+      )}
+    </div>
   );
 }
 

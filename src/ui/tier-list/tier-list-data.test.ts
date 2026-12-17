@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameId } from '../../core/games/types.ts';
 import { TIER_LIST_CATEGORIES, rankTierList } from '../../core/tier-list/tier-list.ts';
 import { getBuildEntry } from '../../compiled-data/builds.ts';
-import { tierListBuilds } from './tier-list-data.ts';
+import { poe1TierBuild, tierListBuilds } from './tier-list-data.ts';
 
 const GAMES: GameId[] = ['poe1', 'poe2'];
 
@@ -26,15 +26,22 @@ describe('tier list game data', () => {
     }
   });
 
-  it('keeps the SSF tag on PoE 1 guides and omits META and Dad chips', () => {
-    const builds = tierListBuilds('poe1');
-    for (const build of builds) {
-      const labels = build.chips.map((chip) => chip.label);
-      expect(labels, build.id).not.toContain('META');
-      expect(labels, build.id).not.toContain('Dad');
-      expect(labels.includes('SSF'), build.id).toBe(
-        Boolean(getBuildEntry(build.id)?.chips?.some((chip) => chip.kind === 'ssf')),
-      );
+  it.each(GAMES)('keeps %s role tags aligned with unique requirements', (game) => {
+    for (const build of tierListBuilds(game)) {
+      if (build.tags.includes('league-start')) {
+        expect(build.uniqueRequirement, `${game} ${build.id} league start`).toBe('none');
+      }
+      if (build.tags.includes('ssf')) {
+        expect(build.uniqueRequirement, `${game} ${build.id} ssf`).not.toBe('trade');
+      }
     }
+  });
+
+  it('allows cheap PoE 1 uniques in SSF without calling them league starters', () => {
+    const guide = getBuildEntry('penance-brand-elementalist')!;
+    const cheapUnique = poe1TierBuild({ ...guide, chips: [{ label: 'SSF', kind: 'ssf', title: 'The required uniques are cheap drops.' }] });
+    expect(cheapUnique.uniqueRequirement).toBe('common');
+    expect(cheapUnique.tags).toContain('ssf');
+    expect(cheapUnique.tags).not.toContain('league-start');
   });
 });

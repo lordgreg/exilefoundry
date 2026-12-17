@@ -4,7 +4,7 @@ ExileFoundry is a multi-page static application. The landing page asks which gam
 
 ## Build tier list
 
-`tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank every published build on three boards: **League start** (leveling and cost lead), **Endgame bossing** (boss damage leads), and **SSF** (cost and survivability for self-found play). Each category weights the editorial 1–10 ratings with shared weights and `S+` to `C` thresholds for both games; guide tags such as SSF are shown on every card. Every entry links to its build guide.
+`tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank every published build on three boards: **League start** (leveling and cost lead), **Endgame bossing** (boss damage leads), and **SSF** (cost and survivability for self-found play). Each category weights the editorial 1–10 ratings with shared weights and `S+` to `C` thresholds for both games; role tags such as SSF and Bosskiller are shown on cards. Every entry links to its build guide.
 
 ## Build catalogue and guides
 

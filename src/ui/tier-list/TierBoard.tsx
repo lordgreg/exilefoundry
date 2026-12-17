@@ -5,8 +5,8 @@ import {
   groupTierList,
   rankTierList,
 } from '../../core/tier-list/tier-list.ts';
-import BuildChips from '../build/BuildChips.tsx';
 import {
+  BuildTagRow,
   CategorySummary,
   CategoryTabs,
   ScoreBar,
@@ -18,9 +18,11 @@ import {
 function BoardCard({
   build,
   score,
+  category,
 }: {
   build: TierListBuild;
   score: number;
+  category: TierListCategoryId;
 }) {
   return (
     <a
@@ -61,9 +63,12 @@ function BoardCard({
       <span className="relative mt-2 block">
         <ScoreBar score={score} />
       </span>
-      <div className="relative mt-2.5">
-        <BuildChips chips={[...build.chips]} bare />
-      </div>
+      <BuildTagRow
+        build={build}
+        currentCategory={category}
+        maxHints={2}
+        className="relative mt-2.5"
+      />
     </a>
   );
 }
@@ -135,7 +140,12 @@ export default function TierBoard({
               ) : (
                 <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
                   {group.builds.map(({ build, score }) => (
-                    <BoardCard key={build.id} build={build} score={score} />
+                    <BoardCard
+                      key={build.id}
+                      build={build}
+                      score={score}
+                      category={categoryId}
+                    />
                   ))}
                 </div>
               )}
