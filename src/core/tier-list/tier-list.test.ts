@@ -8,8 +8,6 @@ import {
   scoreForCategory,
   tierForScore,
   type TierListBuild,
-  type TierListTag,
-  type UniqueRequirement,
 } from './tier-list.ts';
 
 function build(
@@ -17,8 +15,6 @@ function build(
   overrides: {
     game?: 'poe1' | 'poe2';
     ratings?: TierListBuild['ratings'];
-    tags?: TierListTag[];
-    uniqueRequirement?: UniqueRequirement;
   } = {},
 ): TierListBuild {
   return {
@@ -31,9 +27,7 @@ function build(
     summary: 'A sample build.',
     href: `./build.html#build=${id}`,
     ratings: overrides.ratings ?? { tankiness: 7, singleTarget: 8, clear: 7, cost: 7, leveling: 7 },
-    uniqueRequirement: overrides.uniqueRequirement ?? 'none',
-    requiredUniques: [],
-    tags: overrides.tags ?? ['league-start', 'endgame', 'ssf'],
+    chips: [],
   };
 }
 
@@ -65,25 +59,17 @@ describe('tier list categories', () => {
     }
   });
 
-  it('uses category eligibility tags rather than game-specific rules', () => {
-    const noLeagueStart = build('trade-league-start', {
-      tags: ['endgame'],
-      uniqueRequirement: 'trade',
-    });
-    const commonUniqueSsf = build('common-ssf', {
-      tags: ['endgame', 'ssf'],
-      uniqueRequirement: 'common',
-    });
-
-    expect(scoreForCategory(noLeagueStart, 'league-start')).toBeUndefined();
-    expect(scoreForCategory(noLeagueStart, 'endgame')).toBeDefined();
-    expect(scoreForCategory(noLeagueStart, 'ssf')).toBeUndefined();
-    expect(scoreForCategory(commonUniqueSsf, 'ssf')).toBeDefined();
+  it('scores every build in every category', () => {
+    const candidate = build('every-board');
+    for (const category of TIER_LIST_CATEGORIES) {
+      expect(scoreForCategory(candidate, category.id)).toBeDefined();
+      expect(rankTierList([candidate], category.id)).toHaveLength(1);
+    }
   });
 
   it('weights each category differently', () => {
     const ratings = { tankiness: 4, singleTarget: 10, clear: 8, cost: 5, leveling: 10 };
-    const candidate = build('weighted', { ratings, tags: ['league-start', 'endgame', 'ssf'] });
+    const candidate = build('weighted', { ratings });
     const start = scoreForCategory(candidate, 'league-start')!;
     const endgame = scoreForCategory(candidate, 'endgame')!;
     const ssf = scoreForCategory(candidate, 'ssf')!;

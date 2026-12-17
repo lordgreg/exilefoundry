@@ -3,37 +3,11 @@ import { buildGuidePath } from '../../core/build-urls.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import type { BuildIndexEntry } from '../../core/builds/types.ts';
 import type { GameId } from '../../core/games/types.ts';
-import type { TierListBuild, TierListTag, UniqueRequirement } from '../../core/tier-list/tier-list.ts';
-import { titleCase } from '../poe2/guide-chips.ts';
+import type { TierListBuild } from '../../core/tier-list/tier-list.ts';
+import { guideChips, titleCase } from '../poe2/guide-chips.ts';
 
-const BOSSKILLER_MIN = 8;
-const HARDCORE_MIN = 7;
-
-function tagsFor(
-  ratings: BuildIndexEntry['ratings'] | undefined,
-  leagueStart: boolean,
-  ssf: boolean,
-): TierListTag[] {
-  const tags: TierListTag[] = ['endgame'];
-  if (leagueStart) tags.push('league-start');
-  if (ssf) tags.push('ssf');
-  if ((ratings?.singleTarget ?? 0) >= BOSSKILLER_MIN) tags.push('bosskiller');
-  if ((ratings?.tankiness ?? 0) >= HARDCORE_MIN) tags.push('hardcore');
-  return tags;
-}
-
-/** PoE 1's index carries the SSF claim on its chip and META trade builds on their flag. */
+/** PoE 1's index already carries SSF, playstyle and note chips; the season is shown in the header. */
 export function poe1TierBuild(build: BuildIndexEntry): TierListBuild {
-  const meta = Boolean(build.meta);
-  const ssfChip = build.chips?.find((chip) => chip.kind === 'ssf');
-  const mentionsRequiredUnique =
-    Boolean(ssfChip?.title) && !/no required unique/i.test(ssfChip?.title ?? '');
-  const uniqueRequirement: UniqueRequirement = meta
-    ? 'trade'
-    : mentionsRequiredUnique
-      ? 'common'
-      : 'none';
-
   return {
     id: build.id,
     game: 'poe1',
@@ -48,13 +22,7 @@ export function poe1TierBuild(build: BuildIndexEntry): TierListBuild {
     ratings: build.ratings,
     medal: build.medal,
     season: build.season?.name,
-    uniqueRequirement,
-    requiredUniques: [],
-    tags: tagsFor(
-      build.ratings,
-      !meta && uniqueRequirement === 'none',
-      !meta && Boolean(ssfChip),
-    ),
+    chips: (build.chips ?? []).filter((chip) => chip.kind !== 'season'),
   };
 }
 
@@ -68,8 +36,14 @@ export function poe2TierBuild(guide: (typeof POE2_GUIDES)[number]): TierListBuil
         .map((item) => item.base),
     ),
   ];
-  const uniqueRequirement: UniqueRequirement =
-    requiredUniques.length > 0 ? 'trade' : 'none';
+  const chips = guideChips(guide).filter((chip) => chip.kind !== 'season');
+  if (requiredUniques.length === 0) {
+    chips.push({
+      kind: 'ssf',
+      label: 'SSF',
+      title: 'No required unique; self-found gear can supply the setup.',
+    });
+  }
 
   return {
     id: guide.id,
@@ -84,13 +58,7 @@ export function poe2TierBuild(guide: (typeof POE2_GUIDES)[number]): TierListBuil
     thumbnail: `/builds/thumbs/${guide.id}.webp`,
     ratings: guide.ratings,
     season: guide.season ? titleCase(guide.season) : undefined,
-    uniqueRequirement,
-    requiredUniques,
-    tags: tagsFor(
-      guide.ratings,
-      uniqueRequirement === 'none',
-      uniqueRequirement === 'none',
-    ),
+    chips,
   };
 }
 
