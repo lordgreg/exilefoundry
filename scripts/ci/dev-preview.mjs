@@ -52,10 +52,10 @@ function main() {
   const candidates = [];
   const open = pages(`repos/${REPO}/pulls?state=open&base=develop&per_page=100`);
   for (const pr of open) {
-    if (pr.head.repo?.full_name !== REPO || !pr.labels.some(l => l.name === 'dev-preview')) continue;
+    if (pr.head.repo?.full_name !== REPO || !pr.labels.some(l => l.name === 'preview')) continue;
     // The label is an owner opt-in, not permission to build arbitrary PR code.
     const events = pages(`repos/${REPO}/issues/${pr.number}/events?per_page=100`);
-    const last = events.filter(e => ['labeled', 'unlabeled'].includes(e.event) && e.label?.name === 'dev-preview').at(-1);
+    const last = events.filter(e => ['labeled', 'unlabeled'].includes(e.event) && e.label?.name === 'preview').at(-1);
     if (last?.event !== 'labeled' || last.actor?.login !== OWNER) continue;
     candidates.push({ number: pr.number, title: pr.title, headSha: pr.head.sha });
   }

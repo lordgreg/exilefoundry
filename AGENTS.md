@@ -71,7 +71,7 @@ place review screenshots in `public/` or another production bundle.
 Feature branches target `develop`; the owner merges the green PR. `develop`
 deploys automatically to DEV (Cloudflare Pages,
 `https://dev.exilefoundry.app`). A derived `preview` branch is rebuilt from
-`develop` plus all eligible open PRs labelled `dev-preview` and is served on
+`develop` plus all eligible open PRs labelled `preview` and is served on
 `https://preview.exilefoundry.app`. `master` is the production baseline, and
 **merging to `master` never deploys**:
 
@@ -92,7 +92,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 - The required PR check is the `CI` workflow's `Required validation` job. Rename
   the workflow and the job together with the branch ruleset.
 - `preview` is rebuilt by `dev-preview.yml` from `develop` plus all eligible open
-  PRs labelled `dev-preview`, in ascending PR-number order; removing a label
+  PRs labelled `preview`, in ascending PR-number order; removing a label
   removes that PR from the preview. Validation runs with read-only permissions;
   the publish job alone can update the preview branch.
 - There is still one Cloudflare Pages project and one GitHub Pages site:
@@ -102,7 +102,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 
 ### On-demand DEV preview
 
-- The owner can add `dev-preview` to multiple open PRs targeting `develop`
+- The owner can add `preview` to multiple open PRs targeting `develop`
   from branches in this repository. The workflow rebuilds from the latest
   `develop`, attempting each eligible PR in ascending PR-number order.
 - A conflicting PR is skipped without removing its label. The workflow updates

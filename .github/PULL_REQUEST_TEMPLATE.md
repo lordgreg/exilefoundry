@@ -63,6 +63,6 @@ wait for CI; the owner merges when `Required validation` is green.
 
 ## Hosted acceptance steps
 
-1. With the `dev-preview` label: open `https://preview.exilefoundry.app/...`
+1. With the `preview` label: open `https://preview.exilefoundry.app/...`
 2. After merge: open `https://dev.exilefoundry.app/...`
 3. <!-- expected result -->
