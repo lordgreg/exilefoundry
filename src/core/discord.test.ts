@@ -83,15 +83,18 @@ describe('feedback post text', () => {
 
   it('routes new PoE 2 links to PoE 2 and adopts legacy posts for the same guide', () => {
     const build = { id: 'arc-stormweaver', name: 'Arc Stormweaver' };
-    const newLink = 'https://exilefoundry.app/build.html?game=poe2#build=arc-stormweaver';
+    const newLink = 'https://exilefoundry.app/build/poe2/arc-stormweaver.html';
     const oldLink = 'https://exilefoundry.app/build.html#build=arc-stormweaver';
     const { message } = forumThreadPayload(build, 'poe2');
 
     expect.soft(message.content).toContain(newLink);
     expect.soft(parseGuideBuildId(newLink)).toBe(build.id);
+    expect(
+      parseGuideBuildId('https://preview.exilefoundry.app/build/poe2/arc-stormweaver'),
+    ).toBe(build.id);
     expect(parseGuideBuildId(oldLink)).toBe(build.id);
     expect(forumThreadPayload(BUILD, 'poe1').message.content).toContain(
-      'https://exilefoundry.app/build.html#build=flicker-strike-slayer',
+      'https://exilefoundry.app/build/poe1/flicker-strike-slayer.html',
     );
   });
 

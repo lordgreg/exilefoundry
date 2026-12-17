@@ -202,7 +202,7 @@ export function buildPoe2AuditModel(input: Poe2AuditModelInput): AuditPageModel 
         title: cell.item.label,
         fields: poe2DetailFields(selectedRow, cell),
         link: {
-          href: `./filter.html?game=poe2${encodePoe2CandidateHash(selectedRow.state)}`,
+          href: `/filter.html?game=poe2${encodePoe2CandidateHash(selectedRow.state)}`,
           label: 'Open this candidate selection',
         },
       }

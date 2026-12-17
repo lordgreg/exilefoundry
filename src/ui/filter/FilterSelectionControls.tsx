@@ -1,3 +1,4 @@
+import { buildGuidePath } from '../../core/build-urls.ts';
 import type { ReactNode } from 'react';
 import type { ThemeId } from '../../core/filter/themes.ts';
 import type { GameId } from '../../core/games/types.ts';
@@ -207,7 +208,7 @@ export default function FilterSelectionControls({
   showLeague = false,
   leagueName = 'Current league',
   themeId,
-  guideHref = (id) => `./build.html?game=${game}#build=${encodeURIComponent(id)}`,
+  guideHref = (id) => buildGuidePath(game, id),
   classOrder,
   scratchNote,
   phaseAppliesToScratch = false,

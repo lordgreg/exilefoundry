@@ -1,5 +1,6 @@
 import type { Build } from '../core/builds/types.ts';
 import type { GuideSectionId } from '../core/builds/guide.ts';
+import { endgameRatingFor } from '../core/builds/ratings.ts';
 import { RATING_METHODOLOGY_URL } from './rating-view.ts';
 import { tradeoffClass } from './build/tradeoff.ts';
 import RatingsLedger from './build/RatingsLedger.tsx';
@@ -118,6 +119,7 @@ export default function BuildIntroduction({
         .filter((sentence) => !summarySentences.has(sentence.toLowerCase()))
         .join(' ')
     : '';
+  const endgame = build.ratings ? endgameRatingFor(build.ratings) : undefined;
   return (
     <section
       id="introduction"
@@ -239,7 +241,9 @@ export default function BuildIntroduction({
               </p>
             )}
           </div>
-          {build.ratings && <RatingsLedger ratings={build.ratings} />}
+          {build.ratings && (
+            <RatingsLedger ratings={build.ratings} endgame={endgame} />
+          )}
         </div>
       </section>
 

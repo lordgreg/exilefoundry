@@ -9,6 +9,17 @@ export const SITE_NAME = 'ExileFoundry';
 export const SITE_TAGLINE = 'Verified guides. Data-driven filters.';
 export const SITE_ORIGIN = 'https://exilefoundry.app';
 
+/** Origins for the deployment environments; link-preview assets must resolve on the origin serving the page. */
+export type SiteEnv = 'production' | 'development' | 'preview';
+export const SITE_ORIGINS: Record<SiteEnv, string> = {
+  production: SITE_ORIGIN,
+  development: 'https://dev.exilefoundry.app',
+  preview: 'https://preview.exilefoundry.app',
+};
+export function siteOriginForEnv(env: SiteEnv): string {
+  return SITE_ORIGINS[env];
+}
+
 export const REPO_SLUG = 'lordgreg/exilefoundry';
 export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 

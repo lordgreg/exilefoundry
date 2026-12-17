@@ -16,7 +16,7 @@ export type BuildStatus = 'draft' | 'verified' | 'stale';
 /** A short catalogue badge, e.g. SSF, Minion, HC-ready. */
 export interface BuildChip {
   label: string;
-  kind: 'ssf' | 'defence' | 'playstyle' | 'note' | 'season' | 'meta';
+  kind: 'ssf' | 'defence' | 'playstyle' | 'note' | 'season';
   title?: string;
 }
 
@@ -408,7 +408,7 @@ export interface Build extends BuildIndexEntry {
   changelog?: BuildChangelogEntry[];
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
-  /** Tanky, low-APM, forgiving build; tagged Dad in the catalogue. */
+  /** Legacy low-APM marker; no longer shown as a catalogue chip. */
   dad?: boolean;
   /** PoB spectre metadata ids, for a Raise Spectre build. */
   spectres?: string[];

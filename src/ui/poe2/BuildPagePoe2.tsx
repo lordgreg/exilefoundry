@@ -40,17 +40,23 @@ import { allocatedAscendancyAwards } from './poe2-ascendancy.ts';
 import { usePoe2AscendancyIds } from './poe2-tree-geometry.ts';
 import { poe2TrialMilestone } from './poe2-trials.ts';
 import { JsonLd } from '../seo/JsonLd.tsx';
-import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { deployedSiteOrigin, truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
-import { SITE_ORIGIN } from '../../core/site.ts';
+import {
+  BUILD_GUIDE_OG_HEIGHT,
+  BUILD_GUIDE_OG_WIDTH,
+  buildGuidePath,
+  buildGuideSocialImageUrl,
+  parseBuildGuidePath,
+} from '../../core/build-urls.ts';
 
 const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
   { id: 'introduction', label: 'Introduction' },
   { id: 'guide', label: 'Guide' },
+  { id: 'gems', label: 'Gems', nested: true },
   { id: 'tree', label: 'Passive Tree', nested: true },
   { id: 'gear', label: 'Gear', nested: true },
-  { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
@@ -144,7 +150,7 @@ function GuideKeyArt({ guide }: { guide: Poe2Guide }) {
   return (
     <figure className="relative mb-4 overflow-hidden rounded-xl border border-ink-700 bg-ink-900/50">
       <img
-        src={`./builds/${guide.id}.webp`}
+        src={`/builds/${guide.id}.webp`}
         alt={`${guide.name} key art`}
         width={1400}
         height={788}
@@ -242,7 +248,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
       <BuildIntroduction
         build={introduction}
         notice={guide.notice}
-        artSrc={`./builds/${guide.id}.webp`}
+        artSrc={`/builds/${guide.id}.webp`}
         showProgressionLink={!quickStart}
       />
       <FeedbackPanel game="poe2" buildId={guide.id} />
@@ -470,26 +476,38 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   );
 }
 
+function readPoe2Route(hash: string): { buildId: string | null; stepId: string | null } {
+  const route = parsePoe2GuideHash(hash);
+  const pathRoute = parseBuildGuidePath(window.location.pathname);
+  return pathRoute?.game === 'poe2' ? { ...route, buildId: pathRoute.id } : route;
+}
+
 export default function BuildPagePoe2() {
-  const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
+  const [route, setRoute] = useState(() => readPoe2Route(window.location.hash));
   const selected = (route.buildId ? getPoe2Guide(route.buildId) : undefined) ?? POE2_GUIDES[0]!;
 
   useEffect(() => {
-    const update = () => setRoute(parsePoe2GuideHash(window.location.hash));
+    const update = () => setRoute(readPoe2Route(window.location.hash));
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
 
+  useEffect(() => {
+    const canonical = buildGuidePath('poe2', selected.id);
+    if (window.location.pathname !== canonical) {
+      window.history.replaceState(null, '', `${canonical}${window.location.hash}`);
+    }
+  }, [selected.id]);
+
   usePageMeta({
     title: `${selected.name} Build Guide | ExileFoundry`,
     description: truncateDescription(selected.summary),
-    canonicalPath: '/build.html?game=poe2',
-    sharePath: `/build.html?game=poe2#build=${encodeURIComponent(selected.id)}`,
+    canonicalPath: buildGuidePath('poe2', selected.id),
     ogType: 'article',
-    ogImage: `${SITE_ORIGIN}/builds/${selected.id}.webp`,
+    ogImage: buildGuideSocialImageUrl(selected.id, deployedSiteOrigin()),
     ogImageAlt: `${selected.name} key art`,
-    ogImageWidth: 1400,
-    ogImageHeight: 788,
+    ogImageWidth: BUILD_GUIDE_OG_WIDTH,
+    ogImageHeight: BUILD_GUIDE_OG_HEIGHT,
   });
 
   return (
@@ -511,7 +529,7 @@ export default function BuildPagePoe2() {
           { name: 'Path of Exile 2 builds', path: '/builds.html?game=poe2' },
           {
             name: selected.name,
-            path: `/build.html?game=poe2#build=${encodeURIComponent(selected.id)}`,
+            path: buildGuidePath('poe2', selected.id),
           },
         ])}
       />

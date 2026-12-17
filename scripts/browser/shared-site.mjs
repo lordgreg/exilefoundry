@@ -91,11 +91,11 @@ try {
       await page.getByRole('button', { name: 'Reset', exact: true }).click();
       await assertNoOverflow(page, viewport.width);
 
-      const poe1Build = page.locator('article a[href^="./build.html#build="]').first();
+      const poe1Build = page.locator('article a[href^="/build/poe1/"]').first();
       const poe1Href = await poe1Build.getAttribute('href');
       assert(poe1Href, 'PoE 1 catalogue has no build details link');
       await poe1Build.click();
-      await page.waitForURL((url) => url.pathname.endsWith('/build.html') && !url.search);
+      await page.waitForURL((url) => /^\/build\/poe1\/[a-z0-9-]+\.html$/.test(url.pathname));
       await page.locator('button[aria-current="step"]').first().waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 1' }).getAttribute('aria-pressed'), 'true');
       await assertNoOverflow(page, viewport.width);
@@ -110,10 +110,10 @@ try {
       await guideLink.waitFor({ state: 'visible' });
       await assertNoOverflow(page, viewport.width);
 
-      assert((await guideLink.getAttribute('href'))?.startsWith('./build.html?game=poe2#build='),
+      assert((await guideLink.getAttribute('href'))?.startsWith('/build/poe2/'),
         'PoE 2 catalogue does not use the shared build details route');
       await guideLink.click();
-      await page.waitForURL((url) => url.pathname.endsWith('/build.html') && url.search === '?game=poe2');
+      await page.waitForURL((url) => /^\/build\/poe2\/[a-z0-9-]+\.html$/.test(url.pathname));
       await page.getByRole('heading', { name: 'Grim Pillars Spell Totem Oracle', exact: true }).waitFor();
       assert.match(await page.title(), /Grim Pillars Spell Totem Oracle/i);
 

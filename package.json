@@ -1,7 +1,7 @@
 {
   "name": "exilefoundry",
   "private": true,
-  "version": "1.7.0",
+  "version": "1.8.0",
   "type": "module",
   "description": "ExileFoundry \u2014 Build-specific Path of Exile loot filters in three clicks. Verified guides. Data-driven filters.",
   "scripts": {
@@ -45,6 +45,7 @@
     "assets:report:synthetic": "node scripts/assets/report-synthetic.mjs",
     "assets:upstream:refresh": "node scripts/assets/upstream-report.mjs",
     "assets:build-thumbs": "node scripts/assets/build-thumbnails.mjs",
+    "assets:build-og": "node scripts/assets/build-og-images.mjs",
     "assets:official:sync": "node scripts/assets/sync-official-tree.mjs",
     "assets:official:import": "node scripts/assets/import-official-tree.mjs",
     "icons:refresh:poe1": "node --experimental-strip-types scripts/assets/poe1-icons/cli.ts refresh",

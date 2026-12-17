@@ -1,5 +1,13 @@
 import { useEffect } from 'react';
+import { truncateDescription } from '../../core/seo.ts';
 import { SITE_NAME, SITE_ORIGIN } from '../../core/site.ts';
+
+export { truncateDescription };
+
+/** Origin serving this artifact, so preview/DEV metadata never points at unavailable production assets. */
+export function deployedSiteOrigin(): string {
+  return typeof __SITE_ORIGIN__ === 'string' ? __SITE_ORIGIN__ : SITE_ORIGIN;
+}
 
 export interface PageMeta {
   /** Browser tab and `og:title`. */
@@ -19,18 +27,6 @@ export interface PageMeta {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
-}
-
-/**
- * Search snippets are cut around 155-160 characters; truncate on a word
- * boundary so a build summary becomes a usable description.
- */
-export function truncateDescription(text: string, max = 155): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return clean;
-  const cut = clean.slice(0, max - 1);
-  const boundary = cut.lastIndexOf(' ');
-  return `${cut.slice(0, boundary > 80 ? boundary : cut.length).trimEnd()}…`;
 }
 
 function metaTag(attribute: 'name' | 'property', key: string): HTMLMetaElement {
@@ -57,7 +53,7 @@ export function usePageMeta({
   canonicalPath,
   sharePath = canonicalPath,
   ogType = 'website',
-  ogImage = `${SITE_ORIGIN}/brand/og-image.png`,
+  ogImage = `${deployedSiteOrigin()}/brand/og-image.png`,
   ogImageAlt = `${SITE_NAME} logo`,
   ogImageWidth = 1200,
   ogImageHeight = 630,
@@ -68,7 +64,7 @@ export function usePageMeta({
     metaTag('property', 'og:title').content = title;
     metaTag('property', 'og:description').content = description;
     metaTag('property', 'og:type').content = ogType;
-    metaTag('property', 'og:url').content = `${SITE_ORIGIN}${sharePath}`;
+    metaTag('property', 'og:url').content = `${deployedSiteOrigin()}${sharePath}`;
     metaTag('property', 'og:image').content = ogImage;
     metaTag('property', 'og:image:alt').content = ogImageAlt;
     metaTag('property', 'og:image:width').content = String(ogImageWidth);

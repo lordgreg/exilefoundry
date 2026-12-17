@@ -35,7 +35,7 @@ try {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     let exporterRequests = 0;
     page.on('request', request => { if (/\/assets\/pob1-export-/.test(request.url())) exporterRequests++; });
-    await page.goto('http://127.0.0.1:4187/build.html?game=poe1#build=absolution-guardian&step=maps-red');
+    await page.goto('http://127.0.0.1:4187/build/poe1/absolution-guardian.html#build=absolution-guardian&step=maps-red');
     const generate = page.getByRole('button', { name: 'Generate PoB code', exact: true });
     await generate.waitFor();
     assert.equal(exporterRequests, 0, 'Metadata must not load before export is requested');

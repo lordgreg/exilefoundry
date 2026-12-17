@@ -48,6 +48,17 @@ npm run icons:import:poe2    # import and verify the local PoE 2 artwork cache
 npm run icons:check:poe2     # offline coverage report, including gem fallback references
 ```
 
+## Build art scripts
+
+When adding or changing a guide cover at `public/builds/<id>.webp`, regenerate both local derivatives and commit them:
+
+```bash
+npm run assets:build-thumbs  # catalogue WebP thumbnails -> public/builds/thumbs/<id>.webp
+npm run assets:build-og      # 1200x675 JPEG link-preview cards -> public/builds/og/<id>.jpg
+```
+
+The site build automatically emits each guide's static `/build/<game>/<id>.html` page with build-specific title, description and link-preview metadata; no per-guide HTML file is authored by hand. `npm test` checks that every guide has both its thumbnail and JPEG social card.
+
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
 `gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 1.0.0.2.4 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. The shared icon pipeline looks up PoE 2 gem artwork by pinned base-item ID (not the display name), imports the matching PNG and verifies the decoded pixel hash. Missing artwork uses the shared category-specific AI icons in `public/assets/ai/`; official PNGs remain gitignored. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.

@@ -151,7 +151,7 @@ function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status
             Try a sample filter
           </button>
           <a
-            href="./filter.html"
+            href="/filter.html"
             className="rounded-lg border border-ink-600 px-4 py-2 text-sm text-zinc-300 hover:border-ink-500"
           >
             Open the builder

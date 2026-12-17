@@ -23,7 +23,7 @@ Guide snapshots describe the authored configuration. They do not prove a build i
 
 ## How editorial ratings work
 
-ExileFoundry publishes five independent 1–10 editorial ratings: **tankiness**, **single target**, **map clear**, **cost** (10 = cheapest), and **campaign leveling** (nullable). The four endgame axes derive a `C/B/A/S/S+` medal; campaign leveling is rated separately and never moves the medal.
+ExileFoundry publishes five independent 1–10 editorial ratings: **tankiness**, **single target**, **map clear**, **cost** (10 = cheapest), and **campaign leveling** (nullable). The four endgame axes derive the `C/B/A/S/S+` medal using the Endgame bossing tier weights (45% boss damage, 25% tankiness, 20% clear, 10% cost); campaign leveling is rated separately and never moves the medal.
 
 Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `ESTIMATED`, or `UNMEASURED`) with rationale, evidence, and limitations. Scores of 9 or 10 require dimension-specific evidence, a same-stage comparator, and a named human sign-off. See [Methodology](./methodology.html) and [Validation](./validation.html) for the full details.
 
@@ -45,7 +45,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 
 - **Build catalogue** (`builds.html?game=poe1` or `builds.html?game=poe2`, chosen from `index.html`) — browse builds, chips, and medals.
 - **Build tier list** (`tier-list.html?game=poe1` or `tier-list.html?game=poe2`) — compare builds for league start, endgame bossing, and SSF with one shared scoring rule.
-- **Build guides** (`build.html`) — inspect step plans, passive trees, inventory sheets, and gear snapshots.
+- **Build guides** (`build/<game>/<id>.html`) — inspect step plans, passive trees, inventory sheets, and gear snapshots. Each guide has its own static page so shared links preview the build title, summary and cover image; legacy `build.html#build=<id>` links forward to it.
 - **Filter builder** (`filter.html`) — generate, customise, and sync `.filter` files.
 - **Loot simulator** (`filter-simulator.html`) — test drops and `Ctrl+V` clipboard items against the active filter.
 - **Behaviour audit** (`filter-audit.html`) — inspect recorded drop-matching outcomes across builds.

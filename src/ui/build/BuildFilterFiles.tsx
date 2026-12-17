@@ -426,7 +426,7 @@ function Poe1Files(props: Props) {
       writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={save}
       className="mt-2" extraActions={<>
         <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
-      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html#${wizardHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
+      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`/filter.html#${wizardHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;
@@ -483,7 +483,7 @@ function Poe2Files(props: Props) {
       writeLabel={files.length > 1 ? `Save all (${files.length}) to folder` : 'Save to folder'} writeDisabled={!enabled || locked} onWrite={save}
       permissionHint={poe2PermissionHint(folder.platform)} className="mt-2" extraActions={<>
         <ClearGuideFilters game={props.game} buildId={props.buildId} folder={uiFolder} files={sync.owned} onStatus={setNotice} />
-      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`./filter.html?game=poe2${encodePoe2CandidateHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
+      </>} footerActions={<>{advancedState && <a className="self-center text-[11px] text-gold-300 underline underline-offset-2" href={`/filter.html?game=poe2${encodePoe2CandidateHash(advancedState)}`}>Advanced filter customization{files.length > 1 ? ` (${PHASE_LABELS[advancedState.phase]})` : ''}</a>}
       </>} />
     {notice && <p className="mt-2 text-[11px] text-zinc-300" role="status">{notice}</p>}
   </>;

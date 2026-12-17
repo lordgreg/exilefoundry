@@ -1,9 +1,10 @@
 import { BUILDS, publishedBuilds } from '../../compiled-data/builds.ts';
+import { buildGuidePath } from '../../core/build-urls.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import type { BuildIndexEntry } from '../../core/builds/types.ts';
 import type { GameId } from '../../core/games/types.ts';
 import type { TierListBuild, TierListTag, UniqueRequirement } from '../../core/tier-list/tier-list.ts';
-import { titleCase } from '../poe2/guide-chips.ts';
+import { poe2RequiredUniques, titleCase } from '../poe2/guide-chips.ts';
 
 const BOSSKILLER_MIN = 8;
 const HARDCORE_MIN = 7;
@@ -41,9 +42,9 @@ export function poe1TierBuild(build: BuildIndexEntry): TierListBuild {
     ascendancy: titleCase(build.ascendancyId),
     mainSkill: build.mainSkill,
     summary: build.summary,
-    href: `./build.html#build=${build.id}`,
-    image: `./builds/${build.id}.webp`,
-    thumbnail: `./builds/thumbs/${build.id}.webp`,
+    href: buildGuidePath('poe1', build.id),
+    image: `/builds/${build.id}.webp`,
+    thumbnail: `/builds/thumbs/${build.id}.webp`,
     ratings: build.ratings,
     medal: build.medal,
     season: build.season?.name,
@@ -59,14 +60,7 @@ export function poe1TierBuild(build: BuildIndexEntry): TierListBuild {
 
 /** PoE 2 gear records carry unique names directly; the draft treats any authored unique as required. */
 export function poe2TierBuild(guide: (typeof POE2_GUIDES)[number]): TierListBuild {
-  const requiredUniques = [
-    ...new Set(
-      Object.values(guide.gear ?? {})
-        .flat()
-        .filter((item) => item.rarity === 'UNIQUE')
-        .map((item) => item.base),
-    ),
-  ];
+  const requiredUniques = poe2RequiredUniques(guide);
   const uniqueRequirement: UniqueRequirement =
     requiredUniques.length > 0 ? 'trade' : 'none';
 
@@ -78,9 +72,9 @@ export function poe2TierBuild(guide: (typeof POE2_GUIDES)[number]): TierListBuil
     ascendancy: guide.ascendancy,
     mainSkill: guide.mainSkill,
     summary: guide.summary,
-    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
-    image: `./builds/${guide.id}.webp`,
-    thumbnail: `./builds/thumbs/${guide.id}.webp`,
+    href: buildGuidePath('poe2', guide.id),
+    image: `/builds/${guide.id}.webp`,
+    thumbnail: `/builds/thumbs/${guide.id}.webp`,
     ratings: guide.ratings,
     season: guide.season ? titleCase(guide.season) : undefined,
     uniqueRequirement,

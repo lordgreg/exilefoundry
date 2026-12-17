@@ -2,6 +2,16 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.8.0 — 2026-12-17
+
+Per-build link previews, tier list coverage and Endgame ratings
+
+- **Each build guide has its own static page with link-preview metadata.** Every PoE 1 and PoE 2 guide is emitted at `/build/<game>/<id>.html` with the build's title, summary and 1200x675 social card, so shared links unfurl the build instead of the generic site; legacy `build.html#build=<id>` links forward to the new page, and Cloudflare's extensionless redirects resolve to the same guide.
+- **The tier list ranks every published build on every board.** League start, Endgame bossing and SSF each score every guide with the shared category weights and thresholds; role tags such as SSF and Bosskiller are shown on cards as reader hints, and the catalogue no longer carries separate META or Dad chips.
+- **Catalogue medals now use the Endgame tier grade.** The medal and ratings table derive from the same weighted score as the Endgame tier board (45% boss damage, 25% tankiness, 20% clear, 10% cost), with the weighted score and tier badge shown alongside the editorial ratings; campaign leveling never affects it.
+- **Djinn Minion Disciple of Varashta is updated from 1.0 evidence.** Maps and endgame checkpoints follow the Conquerors of Wraeclast profiles, the endgame gear and links move to rare Vile Robe and Sandsworn Sandals, and the Build Planner id map and PoB2 import notes stay aligned.
+- **PoE 2 guides without a required unique show an SSF chip.** Catalogue chips now mark self-found-ready guides, and PoE 2 guide contents list Gems above the Passive Tree.
+
 ## 1.7.0 — 2026-12-17
 
 Mobile pinch-to-zoom on both passive trees

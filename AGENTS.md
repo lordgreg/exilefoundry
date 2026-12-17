@@ -214,8 +214,16 @@ npm run builds:build:poe1       # validate src/builds-poe1/*.yaml -> src/generat
 npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 npm run changelog:build         # CHANGELOG.md -> src/generated/changelog.json; --check to compare
+npm run assets:build-thumbs     # public/builds/*.webp -> catalogue thumbnails
+npm run assets:build-og         # public/builds/*.webp -> 1200x675 JPEG link-preview cards
 ```
 
+- When adding or changing build cover art at `public/builds/<id>.webp`, run
+  `npm run assets:build-og` (link-preview cards) and
+  `npm run assets:build-thumbs` (catalogue thumbnails); `npm test` checks both.
+  `npm run build:site` emits each guide's static `/build/<game>/<id>.html`
+  preview page automatically from guide data; do not hand-author per-guide
+  HTML.
 - Changelog entries are authored in `CHANGELOG.md`. `npm run changelog:build`
   compiles `src/generated/changelog.json`, `npm test` fails when the compiled
   data is stale, and `release.yml` copies the matching section into the GitHub

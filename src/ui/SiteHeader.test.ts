@@ -15,40 +15,40 @@ import {
 describe('site header game selection', () => {
   it('switches between matching filter tools', () => {
     expect(gameSelectionDestination('poe2', 'filter')).toBe(
-      './filter.html?game=poe2',
+      '/filter.html?game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'demo')).toBe(
-      './filter-simulator.html#game=poe2',
+      '/filter-simulator.html#game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'builds')).toBe(
-      './builds.html?game=poe2',
+      '/builds.html?game=poe2',
     );
   });
 
   it('switches detail pages to the other game catalogue, not an incompatible id', () => {
     expect(gameSelectionDestination('poe2', 'build')).toBe(
-      './builds.html?game=poe2',
+      '/builds.html?game=poe2',
     );
     expect(gameSelectionDestination('poe1', 'builds')).toBe(
-      './builds.html?game=poe1',
+      '/builds.html?game=poe1',
     );
-    expect(gameSelectionDestination('poe1', 'filter')).toBe('./filter.html');
-    expect(gameSelectionDestination('poe1', 'demo')).toBe('./filter-simulator.html');
-    expect(gameSelectionDestination('poe1', 'tier-list')).toBe('./tier-list.html?game=poe1');
-    expect(gameSelectionDestination('poe2', 'tier-list')).toBe('./tier-list.html?game=poe2');
+    expect(gameSelectionDestination('poe1', 'filter')).toBe('/filter.html');
+    expect(gameSelectionDestination('poe1', 'demo')).toBe('/filter-simulator.html');
+    expect(gameSelectionDestination('poe1', 'tier-list')).toBe('/tier-list.html?game=poe1');
+    expect(gameSelectionDestination('poe2', 'tier-list')).toBe('/tier-list.html?game=poe2');
   });
 
   it('keeps shared navigation game-aware', () => {
-    expect(sharedNavHref('builds', 'poe1')).toBe('./builds.html?game=poe1');
-    expect(sharedNavHref('builds', 'poe2')).toBe('./builds.html?game=poe2');
-    expect(tierListPageHref('poe1')).toBe('./tier-list.html?game=poe1');
-    expect(tierListPageHref('poe2')).toBe('./tier-list.html?game=poe2');
-    expect(sharedNavHref('filter', 'poe1')).toBe('./filter.html');
+    expect(sharedNavHref('builds', 'poe1')).toBe('/builds.html?game=poe1');
+    expect(sharedNavHref('builds', 'poe2')).toBe('/builds.html?game=poe2');
+    expect(tierListPageHref('poe1')).toBe('/tier-list.html?game=poe1');
+    expect(tierListPageHref('poe2')).toBe('/tier-list.html?game=poe2');
+    expect(sharedNavHref('filter', 'poe1')).toBe('/filter.html');
     expect(sharedNavHref('filter', 'poe2')).toBe(
-      './filter.html?game=poe2',
+      '/filter.html?game=poe2',
     );
-    expect(filterToolHref('tests', 'poe2')).toBe('./filter-audit.html#game=poe2');
-    expect(filterToolHref('demo', 'poe2')).toBe('./filter-simulator.html#game=poe2');
+    expect(filterToolHref('tests', 'poe2')).toBe('/filter-audit.html#game=poe2');
+    expect(filterToolHref('demo', 'poe2')).toBe('/filter-simulator.html#game=poe2');
   });
 
   it('resolves the selected game for the shared catalogue and guide routes', () => {
@@ -63,7 +63,7 @@ describe('site header game selection', () => {
     );
 
     expect(markup).toContain('exilefoundry-icon-512.webp');
-    expect(markup).toContain('href="./"');
+    expect(markup).toContain('href="/"');
     expect(markup).toContain('class="size-12 shrink-0 rounded-md"');
     expect(markup).toContain('aria-label="Game selection"');
     expect(markup).toContain('Path of Exile 1');
@@ -76,7 +76,7 @@ describe('site header game selection', () => {
     expect(markup.indexOf('aria-label="Game selection"')).toBeLessThan(
       markup.indexOf('aria-label="Site"'),
     );
-    expect(markup).toContain('href="./tier-list.html?game=poe1"');
+    expect(markup).toContain('href="/tier-list.html?game=poe1"');
     expect(markup).toContain('>Tier List</a>');
   });
 
@@ -89,15 +89,15 @@ describe('site header game selection', () => {
       expect(hrefIndex).toBeGreaterThan(-1);
       return markup.slice(markup.lastIndexOf('<a', hrefIndex), markup.indexOf('>', hrefIndex) + 1);
     };
-    expect(openingTag('./tier-list.html?game=poe2')).toContain('aria-current="page"');
-    expect(openingTag('./builds.html?game=poe2')).not.toContain('aria-current');
+    expect(openingTag('/tier-list.html?game=poe2')).toContain('aria-current="page"');
+    expect(openingTag('/builds.html?game=poe2')).not.toContain('aria-current');
   });
 
   it('always exposes the PoE 2 filter, demo and audit navigation', () => {
     const markup = renderToStaticMarkup(
       createElement(SiteHeader, { active: 'builds', game: 'poe2' }),
     );
-    expect(markup).toContain('href="./filter.html?game=poe2"');
+    expect(markup).toContain('href="/filter.html?game=poe2"');
     expect(markup).not.toContain('Filter unavailable');
     expect(markup).toContain('aria-pressed="true" data-game="poe2"');
     expect(markup).toContain('aria-pressed="false" data-game="poe1"');
@@ -111,12 +111,12 @@ describe('site header game selection', () => {
       expect(markup).toContain('aria-label="Search (Ctrl+K)"');
       expect(markup).not.toContain('Search unavailable');
       expect(markup).not.toContain('Search currently covers');
-      expect(markup).toContain('href="./changelog.html"');
+      expect(markup).toContain('href="/changelog.html"');
       expect(markup).toContain('aria-label="Changelog"');
       expect(markup).toContain(`>v${APP_VERSION}</kbd>`);
       expect(markup).not.toContain('>Changelog<');
       expect(markup.indexOf(`${SITE_NAME} on GitHub`)).toBeLessThan(
-        markup.indexOf('href="./changelog.html"'),
+        markup.indexOf('href="/changelog.html"'),
       );
       expect(markup).toContain(`href="${REPO_URL}"`);
       expect(markup).toContain(`href="${DISCORD_URL}"`);

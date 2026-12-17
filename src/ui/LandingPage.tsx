@@ -108,7 +108,7 @@ function ReleaseCard() {
           {latest.title}
         </h2>
       </div>
-      <a className="news-card-all" href="./changelog.html">
+      <a className="news-card-all" href="/changelog.html">
         All releases
         <ArrowIcon />
       </a>

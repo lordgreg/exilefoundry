@@ -8,6 +8,7 @@ import type { GameId } from '../core/games/types.ts';
 import { findMyBuildHref } from './site-header-navigation.ts';
 import { guideChips, titleCase } from './poe2/guide-chips.ts';
 import MedalBadge from './MedalBadge.tsx';
+import { buildGuidePath } from '../core/build-urls.ts';
 import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
 import CataloguePage from './catalogue/CataloguePage.tsx';
 import { DirectionIcon, ViewIcon } from './build/CatalogueIcons.tsx';
@@ -57,7 +58,7 @@ interface CatalogueItem extends CatalogueEntry {
 
 /** Shared catalogue copy; only the entries differ between games. */
 const CATALOGUE_DESCRIPTION =
-  'Browse builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front.';
+  'Find a build that fits how you want to play. Filter by class or tag, compare ratings at a glance, then open the full guide for skills, gear, passive trees and step-by-step progression.';
 const EMPTY_CATALOGUE = 'No published builds yet.';
 
 function cardModel(item: CatalogueItem): CatalogueCardModel {
@@ -102,7 +103,7 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     ascendancy: titleCase(build.ascendancyId),
     mainSkill: build.mainSkill,
     summary: build.summary,
-    href: `./build.html#build=${build.id}`,
+    href: buildGuidePath('poe1', build.id),
     chips: build.chips,
     medal: presentableMedal(build, build.medal),
     verifiedAt: build.verifiedAt,
@@ -110,8 +111,8 @@ function poe1Item(build: BuildIndexEntry): CatalogueItem {
     updatedAt: build.updatedAt,
     seasonId: build.season?.id,
     seasonName: build.season?.name,
-    image: `./builds/${build.id}.webp`,
-    thumbnail: `./builds/thumbs/${build.id}.webp`,
+    image: `/builds/${build.id}.webp`,
+    thumbnail: `/builds/thumbs/${build.id}.webp`,
   };
 }
 
@@ -124,15 +125,15 @@ function poe2Item(guide: Poe2Guide): CatalogueItem {
     ascendancy: guide.ascendancy,
     mainSkill: guide.mainSkill,
     summary: guide.summary,
-    href: `./build.html?game=poe2#build=${encodeURIComponent(guide.id)}`,
+    href: buildGuidePath('poe2', guide.id),
     chips: guideChips(guide),
     medal: guide.ratings ? medalFor(guide.ratings) : undefined,
     createdAt: guide.changelog?.[0]?.date,
     updatedAt: guide.updatedAt,
     seasonId: guide.season,
     seasonName: guide.season ? titleCase(guide.season) : undefined,
-    image: `./builds/${guide.id}.webp`,
-    thumbnail: `./builds/thumbs/${guide.id}.webp`,
+    image: `/builds/${guide.id}.webp`,
+    thumbnail: `/builds/thumbs/${guide.id}.webp`,
   };
 }
 
@@ -355,15 +356,15 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
         <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The optional medal summarizes the tankiness and cost ratings, not a performance
-          gate.{' '}
+          The medal grades each build's Endgame tier from our editorial ratings: boss
+          damage, tankiness, clear and cost. Campaign leveling never affects it.{' '}
           <a
             href={RATING_METHODOLOGY_URL}
             target="_blank"
             rel="noreferrer noopener"
             className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
           >
-            Rating methodology
+            How ratings work
           </a>
           .
         </p>

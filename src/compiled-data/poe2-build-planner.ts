@@ -8,7 +8,8 @@ import {
 } from '../core/data/poe2-build-planner.ts';
 import { poe2GemFacts } from '../core/data/poe2-gems.ts';
 import { slugify } from '../core/filter/name.ts';
-import { SITE_NAME, SITE_ORIGIN } from '../core/site.ts';
+import { buildGuideUrl } from '../core/build-urls.ts';
+import { SITE_NAME } from '../core/site.ts';
 import {
   poe2OrderedSteps,
   poe2StepSnapshot,
@@ -441,9 +442,7 @@ export function buildPoe2BuildPlannerFile(
     label: `All ${windows.length} ${stepWord} · Lv ${firstLevel}-${lastLevel}`,
   };
 
-  const link = `${SITE_ORIGIN}/build.html?game=poe2#build=${encodeURIComponent(
-    guide.id,
-  )}`;
+  const link = buildGuideUrl('poe2', guide.id);
   const document: BuildPlannerDocument = {
     name: `${guide.name} - Lv ${firstLevel}-${lastLevel}`,
     author: SITE_NAME,
