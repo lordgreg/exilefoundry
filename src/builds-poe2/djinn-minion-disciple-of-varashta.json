@@ -1456,7 +1456,7 @@
           "id": "maps-entry",
           "level": 52,
           "label": "Barya of Ruzhan and the second trial",
-          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn, and Ruzhan's Gambit unlocks his Command. Frost Bomb is the damaging spell that triggers Ruzhan's Strike; keep it in the rotation. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Reaver holds the melee slot at 52; Skeletal Cleric requires level 52 but its base gem drops at 53, so it joins at 68 once acquired.",
+          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn, and Ruzhan's Gambit unlocks his Command. Frost Bomb is the damaging spell that triggers Ruzhan's Zealotry; keep it in the rotation. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Reaver holds the melee slot at 52; Skeletal Cleric requires level 52 but its base gem drops at 53, so it joins at 68 once acquired.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1622,9 +1622,9 @@
               },
               {
                 "check": "socket-capacity",
-                "context": "Kelari, Ruzhan and Elemental Weakness each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); Reavers, Arsonists, Sniper and Frost Bomb use two supports each and Mark and Offering use one or two; no Greater Jeweller's Orb needed",
+                "context": "Kelari and Ruzhan each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); Arsonists, Reavers, Sniper, Frost Bomb, Elemental Weakness and Offering use two supports; Mark uses one; no Greater Jeweller's Orb needed",
                 "status": "inferred",
-                "source": "PoE 2 1.0 fresh skill gems have two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. Every group here uses three or fewer supports; three groups use three supports.",
+                "source": "PoE 2 1.0 fresh skill gems have two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. Every group here uses three or fewer supports; two groups use three supports.",
                 "satisfied": true
               },
               {
@@ -1856,7 +1856,7 @@
           "id": "endgame-ci",
           "level": 85,
           "label": "Chaos Inoculation and the fourth award",
-          "summary": "Chaos Inoculation is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. Refund Dead can Dance, Deadly Swarm, the minion-life branch and Command Skill Damage to make room; Pure Energy and Enhanced Barrier join Melding and Patient Barrier to grow the pool the keystone depends on, and the fourth award from an area-75 trial closes the Energy Shield branch with Sacred Rituals: 60% of your current Energy Shield is added to Armour for physical damage reduction.",
+          "summary": "Chaos Inoculation is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. Refund Dead can Dance, Deadly Swarm, Mentorship, the minion-damage cluster, Invigorating and Enduring Archon, one Energy Shield Delay filler and Command Skill Damage to make room; Pure Energy and Enhanced Barrier join Melding and Patient Barrier to grow the pool the keystone depends on, and the fourth award from an area-75 trial closes the Energy Shield branch with Sacred Rituals: 60% of your current Energy Shield is added to Armour for physical damage reduction.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -2012,7 +2012,7 @@
                 "context": "weapon set 1 / Spirit: available 360 = sceptre 100 x 1.60 = 160 + body +40 + amulet +60 + all three Spirit quests +100 (320 if Interlude Kriar Village is not done or the body has no Spirit; Enfolding Dawn +100 was an early Spirit bridge); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 19 (req 84) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
                 "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 19 (levelRequirement 84); SummonSkeletalWarriorsPlayer first two free; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored Vile Robe +40 and amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop the Storm Mage or extra skeleton copies first if short.",
-                "available": 420
+                "available": 360
               },
               {
                 "check": "skill-dependency",
@@ -2227,7 +2227,7 @@
                 "context": "weapon set 1 / Spirit: available 360 = sceptre 100 x 1.60 = 160 + body +40 + amulet +60 + all three Spirit quests +100 (320 if Interlude Kriar Village is not done or the body has no Spirit); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 20 (req 90) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Clarity II adds 20 flat Spirit to the supported Discipline; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
                 "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 20 (levelRequirement 90); SummonSkeletalWarriorsPlayer first two free; SupportClarityPlayerTwo spiritReservationFlat 20 at every level; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored Vile Robe +40 and amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop Clarity II or extra skeleton copies first if short.",
-                "available": 420
+                "available": 360
               },
               {
                 "check": "skill-dependency",
@@ -2408,7 +2408,7 @@
       "date": "2026-12-17",
       "notes": [
         "Added Frost Bomb to the maps and endgame links and allocated Ruzhan's Gambit with the second trial; Ruzhan now uses Bidding II and Long Fuse II, the curse uses Heightened Curse and Efficiency II, and the skeleton links use Last Gasp, Muster and Feeding Frenzy II.",
-        "Switched the endgame body and boots to a rare Vile Robe and Sandsworn Sandals, added a second Evergrasping Ring at level 100, and moved the Chaos Inoculation tree to Pure Energy and Enhanced Barrier."
+        "Switched the maps-archon boots to rare Bound Sandals and the endgame body and boots to a rare Vile Robe and Sandsworn Sandals, added a second Evergrasping Ring at level 100, and moved the Chaos Inoculation tree to Pure Energy and Enhanced Barrier."
       ]
     }
   ],
