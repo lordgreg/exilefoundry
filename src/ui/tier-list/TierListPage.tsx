@@ -44,7 +44,7 @@ export default function TierListPage({ game }: { game: GameId }) {
           <PageHeading
             eyebrow={`${gameName}${season ? ` · ${season}` : ''}`}
             title="Build tier list"
-            description="Compare every published build for a fresh league start, endgame bossing and SSF. Both games use the same category weights, eligibility rules and tier thresholds."
+            description="Compare every published build for a fresh league start, endgame bossing and SSF. Both games use the same category weights and tier thresholds, and every published guide is ranked on every board."
           />
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-700/70 pt-3 text-[11px] text-zinc-400">
             <span>

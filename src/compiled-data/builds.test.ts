@@ -921,11 +921,10 @@ describe('catalogue chips', () => {
       expect(entry.chips?.some((chip) => chip.kind === 'ssf'), entry.id).toBe(
         !entry.meta,
       );
-      expect(entry.chips?.some((chip) => chip.kind === 'meta'), entry.id).toBe(
-        Boolean(entry.meta),
-      );
       expect(entry.chips?.some((chip) => chip.kind === 'playstyle'), entry.id).toBe(true);
       const labels = entry.chips?.map((chip) => chip.label) ?? [];
+      expect(labels.includes('META'), entry.id).toBe(false);
+      expect(labels.includes('Dad'), entry.id).toBe(false);
       expect(new Set(labels).size, entry.id).toBe(labels.length);
 
       expect(labels.includes('Hardcore'), `${entry.id} has no threshold-derived claim`).toBe(false);

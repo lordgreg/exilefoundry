@@ -42,23 +42,15 @@ function noteChipFor(build) {
 }
 
 /**
- * Catalogue chips. SSF is the gate for every published build; the playstyle
- * comes from the family, with Totems layered on when the guide is built around
- * a totem skill.
+ * Catalogue chips. SSF marks a guide verified against self-found budgets; the
+ * playstyle comes from the family, with Totems layered on when the guide is
+ * built around a totem skill.
  *
  * The note chip follows the family or mechanic. A melee tank still needs a
  * tankiness rating of at least 8 to make the claim.
  */
 export function chipsFor(build) {
   const chips = [];
-  if (build.meta) {
-    chips.push({
-      label: 'META',
-      kind: 'meta',
-      title:
-        'Built from the current poe.ninja ladder. Uses the trade budget and does not claim SSF.',
-    });
-  }
   if (build.status === 'verified' && !build.meta) {
     chips.push({
       label: 'SSF',
@@ -88,13 +80,6 @@ export function chipsFor(build) {
       label: 'Totems',
       kind: 'playstyle',
       title: 'The damage comes from summoned totems, not from self-casting.',
-    });
-  }
-  if (build.dad) {
-    chips.push({
-      label: 'Dad',
-      kind: 'note',
-      title: 'Easy to play: low-APM, forgiving and a good build to learn the league with.',
     });
   }
   const note = noteChipFor(build);

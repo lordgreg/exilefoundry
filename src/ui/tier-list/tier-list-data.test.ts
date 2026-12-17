@@ -15,7 +15,18 @@ describe('tier list game data', () => {
     }
   });
 
-  it.each(GAMES)('keeps %s eligibility tags aligned with unique requirements', (game) => {
+  it('ranks every published guide on every category board for both games', () => {
+    for (const game of GAMES) {
+      const builds = tierListBuilds(game);
+      for (const category of TIER_LIST_CATEGORIES) {
+        expect(rankTierList(builds, category.id), `${game} ${category.id}`).toHaveLength(
+          builds.length,
+        );
+      }
+    }
+  });
+
+  it.each(GAMES)('keeps %s role tags aligned with unique requirements', (game) => {
     for (const build of tierListBuilds(game)) {
       if (build.tags.includes('league-start')) {
         expect(build.uniqueRequirement, `${game} ${build.id} league start`).toBe('none');

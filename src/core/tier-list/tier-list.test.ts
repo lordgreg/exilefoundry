@@ -65,20 +65,15 @@ describe('tier list categories', () => {
     }
   });
 
-  it('uses category eligibility tags rather than game-specific rules', () => {
-    const noLeagueStart = build('trade-league-start', {
+  it('scores every build in every category regardless of role tags', () => {
+    const candidate = build('every-board', {
       tags: ['endgame'],
       uniqueRequirement: 'trade',
     });
-    const commonUniqueSsf = build('common-ssf', {
-      tags: ['endgame', 'ssf'],
-      uniqueRequirement: 'common',
-    });
-
-    expect(scoreForCategory(noLeagueStart, 'league-start')).toBeUndefined();
-    expect(scoreForCategory(noLeagueStart, 'endgame')).toBeDefined();
-    expect(scoreForCategory(noLeagueStart, 'ssf')).toBeUndefined();
-    expect(scoreForCategory(commonUniqueSsf, 'ssf')).toBeDefined();
+    for (const category of TIER_LIST_CATEGORIES) {
+      expect(scoreForCategory(candidate, category.id)).toBeDefined();
+      expect(rankTierList([candidate], category.id)).toHaveLength(1);
+    }
   });
 
   it('weights each category differently', () => {

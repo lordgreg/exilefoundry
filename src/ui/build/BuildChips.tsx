@@ -6,7 +6,6 @@ const CHIP_STYLE: Record<BuildChip['kind'], string> = {
   playstyle: 'border-gold-400/40 bg-gold-400/10 text-gold-200',
   note: 'border-ink-600 bg-ink-900/70 text-zinc-400',
   season: 'border-violet-400/40 bg-violet-500/10 text-violet-200',
-  meta: 'border-rose-400/40 bg-rose-500/10 text-rose-200',
 };
 
 /** The catalogue's build tags, reused on the guide header. */

@@ -135,7 +135,7 @@ export default function TierBoard({
             <div className="p-3 md:p-4">
               {group.builds.length === 0 ? (
                 <p className="flex h-full min-h-14 items-center text-xs text-zinc-500">
-                  No eligible build lands in this tier.
+                  No build lands in this tier.
                 </p>
               ) : (
                 <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
