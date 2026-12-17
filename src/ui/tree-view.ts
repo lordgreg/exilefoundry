@@ -84,6 +84,49 @@ export function panView(view: View, dx: number, dy: number, scale: number, full:
   return clampView({ ...view, x: view.x - dx / scale, y: view.y - dy / scale }, full);
 }
 
+/** Midpoint and pixel distance between two active pointers. */
+export interface PointerPair {
+  x: number;
+  y: number;
+  distance: number;
+}
+
+export function pointerPair(
+  first: { x: number; y: number },
+  second: { x: number; y: number },
+): PointerPair {
+  return {
+    x: (first.x + second.x) / 2,
+    y: (first.y + second.y) / 2,
+    distance: Math.hypot(second.x - first.x, second.y - first.y),
+  };
+}
+
+/**
+ * Applies one pinch step: zooms around the previous midpoint, then carries that
+ * anchored point to the new midpoint so a two-finger gesture both scales and
+ * pans under the fingers. Degenerate pairs leave the view untouched.
+ */
+export function pinchView(
+  current: View,
+  before: PointerPair,
+  after: PointerPair,
+  rect: { left: number; top: number; width: number; height: number },
+  full: View,
+): View {
+  if (!(before.distance > 0) || !(after.distance > 0)) return current;
+  const { fx, fy } = focalPoint(current, rect, before.x, before.y);
+  const zoomed = zoomView(
+    current,
+    current.w * (before.distance / after.distance),
+    fx,
+    fy,
+    full,
+  );
+  const scale = Math.min(rect.width / zoomed.w, rect.height / zoomed.h);
+  return panView(zoomed, after.x - before.x, after.y - before.y, scale, full);
+}
+
 /** Frames the taken points, padded and never smaller than the zoom floor. */
 export function fitView(nodes: { x: number; y: number }[], full: View): View {
   if (nodes.length === 0) return full;
