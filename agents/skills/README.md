@@ -33,8 +33,12 @@ Read only what the task needs; always read the selected game reference.
 - [poe2.md](references/poe2.md) — PoE 2 format, ledger, Spirit/reservation, checks, delivery assets and review specifics.
 
 Every guide ships its delivery assets with the steps: cover art at
-`public/builds/<id>.webp`, an on-demand browser PoB export for either game,
-plus the in-game Build Planner for PoE 2. Source evidence stays separate from
+`public/builds/<id>.webp`, its 1200 × 675 JPEG link-preview card at
+`public/builds/og/<id>.jpg` generated with `npm run assets:build-og` whenever
+the cover changes, an on-demand browser PoB export for either game, plus the
+in-game Build Planner for PoE 2. Each guide's static `/build/<game>/<id>.html`
+preview page is emitted automatically by the site build; no hand-authored HTML
+is needed. Source evidence stays separate from
 the generated delivery code. Measurements inform improvements, not readiness
 scores or pass/fail floors. Historical calibration and gate reports under
 `poe-build-generator/references/gates.default.json` and

@@ -45,6 +45,10 @@ For review, use `poe-guide-reviewer` once.
    of Git, and never hand-edit compiled or generated JSON.
 4. **Delivery assets.** Produce the game contract's required assets and pass
    the shared delivery checks in [verification.md](../references/verification.md).
+   After adding or changing cover art at `public/builds/<id>.webp`, run
+   `npm run assets:build-og` to regenerate the JPEG link-preview card at
+   `public/builds/og/<id>.jpg`; the static `/build/<game>/<id>.html` preview
+   page is emitted automatically by the site build.
 5. **Self-check.** Run the game contract's checks and the shared verification
    contract. Fix findings and recheck affected data and evidence.
 6. **Handoff.** Report the guide path, asset paths, lifecycle action, pinned
