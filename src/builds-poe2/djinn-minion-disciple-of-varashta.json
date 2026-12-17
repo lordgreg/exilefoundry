@@ -361,14 +361,12 @@
         34553,
         41130,
         31644,
-        14739,
         59376,
         46358,
         50423,
         38856,
         49357,
         58651,
-        5777,
         30979,
         44733,
         1433,
@@ -392,7 +390,6 @@
         51052,
         761,
         22133,
-        39857,
         38972,
         14548,
         59541,
@@ -420,7 +417,6 @@
         26926,
         5695,
         32309,
-        59070,
         59362,
         62677,
         46554,
@@ -431,7 +427,6 @@
         40929,
         43633,
         10841,
-        41394,
         48736,
         61403,
         56349,
@@ -448,7 +443,6 @@
         15885,
         56956,
         54632,
-        36507,
         23382,
         59093,
         4140,
@@ -456,7 +450,13 @@
         49593,
         34493,
         54964,
-        23078
+        39037,
+        1826,
+        60685,
+        2254,
+        6006,
+        38105,
+        44299
       ],
       "endgame-max": [
         4739,
@@ -471,14 +471,12 @@
         34553,
         41130,
         31644,
-        14739,
         59376,
         46358,
         50423,
         38856,
         49357,
         58651,
-        5777,
         30979,
         44733,
         1433,
@@ -502,7 +500,6 @@
         51052,
         761,
         22133,
-        39857,
         38972,
         14548,
         59541,
@@ -518,7 +515,6 @@
         33240,
         1447,
         3443,
-        22393,
         25927,
         47168,
         54521,
@@ -541,7 +537,6 @@
         40929,
         43633,
         10841,
-        41394,
         48736,
         61403,
         56349,
@@ -558,7 +553,6 @@
         15885,
         56956,
         54632,
-        36507,
         23382,
         59093,
         4140,
@@ -566,7 +560,6 @@
         49593,
         34493,
         54964,
-        23078,
         55011,
         31773,
         39037,
@@ -581,7 +574,14 @@
         25893,
         51169,
         9065,
-        752
+        752,
+        1826,
+        60685,
+        2254,
+        6006,
+        38105,
+        44299,
+        14686
       ]
     },
     "attributeOverrides": {
@@ -767,7 +767,10 @@
           15885,
           23382,
           59093,
-          4140
+          4140,
+          39037,
+          1826,
+          60685
         ]
       },
       "endgame-max": {
@@ -820,7 +823,9 @@
           39037,
           6744,
           10156,
-          8616
+          8616,
+          1826,
+          60685
         ]
       }
     },
@@ -836,36 +841,36 @@
       "maps-entry": [
         13289,
         23265,
-        30265,
-        34207
+        34207,
+        64591
       ],
       "maps-archon": [
         13289,
         23265,
         30265,
         34207,
-        46091,
-        64223
+        64591,
+        46091
       ],
       "endgame-ci": [
         13289,
         23265,
         30265,
         34207,
-        35880,
+        64591,
         46091,
-        56857,
-        64223
+        64223,
+        56857
       ],
       "endgame-max": [
         13289,
         23265,
         30265,
         34207,
-        35880,
+        64591,
         46091,
-        56857,
-        64223
+        64223,
+        56857
       ]
     }
   },
@@ -1451,7 +1456,7 @@
           "id": "maps-entry",
           "level": 52,
           "label": "Barya of Ruzhan and the second trial",
-          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn that attacks whenever you cast a damaging spell, and the pair's second point is an Energy Shield small passive beside the Disciple start. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Reaver holds the melee slot at 52; Skeletal Cleric requires level 52 but its base gem drops at 53, so it joins at 68 once acquired.",
+          "summary": "Mapping starts with the second ascendancy award: Barya of Ruzhan adds a second Djinn, and Ruzhan's Gambit unlocks his Command. Frost Bomb is the damaging spell that triggers Ruzhan's Zealotry; keep it in the rotation. Elemental Weakness goes on Cursed Ground so the skeletons hit harder, Pain Offering buffs the whole Presence for bosses, and Lord of Horrors plus Necrotised Flesh turn the reviving skeletons into a permanent army. Skeletal Reaver holds the melee slot at 52; Skeletal Cleric requires level 52 but its base gem drops at 53, so it joins at 68 once acquired.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1467,6 +1472,7 @@
               "slot": "Second Djinn",
               "gems": [
                 "Ruzhan, the Blazing Sword",
+                "Bidding II",
                 "Magnified Area II",
                 "Fire Attunement"
               ]
@@ -1475,14 +1481,16 @@
               "slot": "Arsonists",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Muster"
+                "Muster",
+                "Last Gasp"
               ]
             },
             {
               "slot": "Reavers",
               "gems": [
                 "Skeletal Reaver Minion",
-                "Feeding Frenzy II"
+                "Feeding Frenzy II",
+                "Last Gasp"
               ]
             },
             {
@@ -1490,7 +1498,7 @@
               "gems": [
                 "Skeletal Sniper Minion",
                 "Multishot I",
-                "Pierce II"
+                "Last Gasp"
               ]
             },
             {
@@ -1501,6 +1509,14 @@
                   "maxLevel": 1
                 },
                 "Mark for Death I"
+              ]
+            },
+            {
+              "slot": "Trigger",
+              "gems": [
+                "Frost Bomb",
+                "Spell Echo",
+                "Potent Exposure"
               ]
             },
             {
@@ -1520,9 +1536,9 @@
               ]
             }
           ],
-          "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb or Elemental Weakness is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage. Keep Freezing Mark at gem level 1 with Mark for Death I while the break-armour ring is equipped. Confirm Kelari and Ruzhan's Spirit cost in the Skills panel and drop extra skeleton copies first if the bar is short. Attribute nodes: 6 Strength, 18 Intelligence.",
+          "watch": "Ruzhan only attacks when you cast a damaging spell, so Frost Bomb is the trigger, not the Command key. Do not raise a spectre to fill the last Spirit: the skeleton slots are the damage. Keep Freezing Mark at gem level 1 with Mark for Death I while the break-armour ring is equipped. Confirm Kelari and Ruzhan's Spirit cost in the Skills panel and drop extra skeleton copies first if the bar is short. Attribute nodes: 6 Strength, 18 Intelligence.",
           "goals": [
-            "Finish the second ascendancy and take Barya of Ruzhan plus the Energy Shield small passive.",
+            "Finish the second ascendancy and take Barya of Ruzhan and Ruzhan's Gambit.",
             "Cap fire, cold and lightning resistance at 75% before buying damage.",
             "Run Pain Offering on cooldown for bosses and keep Elemental Weakness and the Mark package up.",
             "Keep Skeletal Reaver at 52; add Skeletal Cleric at 68 once its level-52 gem (base drop 53) is acquired."
@@ -1578,37 +1594,37 @@
               },
               {
                 "check": "skill-dependency",
-                "context": "Ruzhan attacks whenever you cast a damaging spell; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Freezing Mark marks a target and Mark for Death I strengthens armour break applied to it; Skeletal Reaver enrages on Command; Kelari only acts on Command",
+                "context": "Ruzhan attacks whenever you cast a damaging spell such as Frost Bomb; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Freezing Mark marks a target and Mark for Death I strengthens armour break applied to it; Skeletal Reaver enrages on Command; Kelari only acts on Command",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions: SummonFireDjinnPlayer emerges when you use a damaging Skill; SupportCursedGroundPlayer requires AppliesCurse; PainOfferingPlayer skewers a Skeleton; FreezingMarkPlayer is a Mark; Mark for Death support strengthens Armour Break on affected marks; SummonSkeletalReaversPlayer enrages on Command; SummonSandDjinnPlayer acts only on Command.",
+                "source": "Pinned PoB2 v0.26.0 descriptions: SummonFireDjinnPlayer emerges when you use a damaging Skill; SupportCursedGroundPlayer requires AppliesCurse; PainOfferingPlayer skewers a Skeleton; FreezingMarkPlayer is a Mark; Mark for Death strengthens Armour Break on affected marks; SummonSkeletalReaversPlayer enrages on Command; SummonSandDjinnPlayer acts only on Command. Pinned src/generated/poe2/tree-geometry.json node 64591 grants Ruzhan's Gambit.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Pain Offering requires a living Skeleton in the same step (Skeletal Arsonist, Sniper and Reaver are present); Elemental Weakness targets enemies; Freezing Mark targets one enemy; Ruzhan triggers from damaging spells",
+                "context": "Frost Bomb applies Elemental Exposure and provides the damaging spell that triggers Ruzhan; Pain Offering requires a living Skeleton in the same step (Skeletal Arsonist, Sniper and Reaver are present); Elemental Weakness targets enemies; Freezing Mark targets one enemy",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer description and scripts/gameplay-checks.mjs skeleton check; ElementalWeaknessPlayer, FreezingMarkPlayer and SummonFireDjinnPlayer descriptions.",
+                "source": "Pinned PoB2 v0.26.0 FrostBombPlayer, PainOfferingPlayer, ElementalWeaknessPlayer and FreezingMarkPlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding II, Brutality II and Kurgal's Leash (CommandableMinion; three supports); Ruzhan + Magnified Area II (Area) and Fire Attunement (Hit); Arsonists + Muster (CreatesUndeadMinion); Reavers + Feeding Frenzy II (CreatesMinion); Sniper + Multishot I (Projectile) and Pierce II (Projectile); Elemental Weakness + Cursed Ground (AppliesCurse) and Efficiency I (not Persistent); Freezing Mark + Mark for Death I (Mark); Pain Offering + Prolonged Duration II (Duration) and Meat Shield II (CreatesMinion)",
+                "context": "Kelari + Bidding II, Brutality II and Kurgal's Leash (CommandableMinion, Hit); Ruzhan + Bidding II (CommandableMinion), Magnified Area II (Area) and Fire Attunement (Hit); Arsonists + Muster (CreatesUndeadMinion) and Last Gasp (CreatesMinion and Persistent; excludes MinionsAreUndamagable); Reavers + Feeding Frenzy II (CreatesMinion) and Last Gasp; Sniper + Multishot I (Projectile) and Last Gasp; Frost Bomb + Spell Echo (Cascadable) and Potent Exposure (Spell and Hit); Elemental Weakness + Cursed Ground (AppliesCurse) and Efficiency I (cost skill, not Persistent); Freezing Mark + Mark for Death I (Mark); Pain Offering + Prolonged Duration II (Duration) and Meat Shield II (CreatesMinion)",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Cursed Ground requires AppliesCurse; Efficiency I excludes Persistent and EW is not persistent; Feeding Frenzy II requires CreatesMinion and excludes MinionsAreUndamagable; Mark for Death I requires Mark; Meat Shield II requires CreatesMinion and excludes MinionsAreUndamagable.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link: Bidding II accepts CommandableMinion or CommandsMinions; Last Gasp requires CreatesMinion and Persistent and excludes MinionsAreUndamagable; Spell Echo requires Cascadable and excludes Triggered/UsedByProxy/Persistent; Potent Exposure accepts Hit, Spell, DamageOverTime or Attack; Efficiency excludes Persistent; Mark for Death I requires Mark.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Feeding Frenzy II is Tier 4 item level 45; Bidding II is Tier 4 item level 45; Pierce II is Tier 3 item level 33; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; Freezing Mark base dropLevel 23 and capped at gem level 1; Skeletal Cleric requires level 52 but its base drops at level 53, so it is deferred to level 68 and Skeletal Reaver remains in this step; named bases Whorl Focus 51/Int 73, Luxurious Robe 51/Int 82, Heirloom Cuffs 51/Str 35/Int 35, Gold Ring 40, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 52 and item level 55",
+                "context": "Feeding Frenzy II and Bidding II are Tier 4 item level 45; Magnified Area II is Tier 3 item level 33; Spell Echo, Potent Exposure, Multishot I and Last Gasp are available at item level 16 or lower; Frost Bomb dropLevel 1; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; Freezing Mark base dropLevel 23 and capped at gem level 1; Skeletal Cleric requires level 52 but its base drops at level 53, so it is deferred to level 68 and Skeletal Reaver remains in this step; named bases Whorl Focus 51/Int 73, Luxurious Robe 51/Int 82, Heirloom Cuffs 51/Str 35/Int 35, Gold Ring 40, Prismatic Ring 35, Plate Belt 25/req 24 are legal at level 52 and item level 55",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json: Skeletal Cleric dropLevel 53, Elemental Weakness and Freezing Mark 23, Pain Offering 15; pinned PoB2 v0.26.0 Gems.lua tiers (Tier 2=16, Tier 3=33, Tier 4=45, Tier 5=55) and the Skeletal Cleric level-52 requirement recorded in src/builds-poe2/ravenous-swarm-infernalist.json; pinned item/PoB2 base requirement levels.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and support gate conventions (Tier 1 item level 1, Tier 2 item level 16, Tier 3 item level 33, Tier 4 item level 45, Tier 5 item level 55); pinned src/generated/poe2/items.json dropLevels and PoB2 Bases requirements; scripts/builds-poe2/verify.mjs ascendancy trial gate level 40 for the second award.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Kelari uses three supports (Bidding II, Brutality II, Kurgal's Leash) requiring a Lesser Jeweller's Orb (pinned dropLevel 25); Reavers and Mark use one each and every other group uses two or fewer; no Greater Jeweller's Orb needed",
+                "context": "Kelari and Ruzhan each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); Arsonists, Reavers, Sniper, Frost Bomb, Elemental Weakness and Offering use two supports; Mark uses one; no Greater Jeweller's Orb needed",
                 "status": "inferred",
-                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. The maximum here is three supports on Kelari.",
+                "source": "PoE 2 1.0 fresh skill gems have two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. Every group here uses three or fewer supports; two groups use three supports.",
                 "satisfied": true
               },
               {
@@ -1620,9 +1636,9 @@
               },
               {
                 "check": "respec",
-                "context": "no refunds; 22 connected nodes added from 45 to 67 (level-52 budget 67)",
+                "context": "no normal-tree refunds; 22 connected nodes added from 45 to 67 (level-52 budget 67); the second trial award takes Barya of Ruzhan and Ruzhan's Gambit, connected to the Disciple start",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 51 level points plus 16 Act 1-4 quest points.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 51 level points plus 16 Act 1-4 quest points; ascendancy connectivity from the Disciple start (node 34207 and child 64591).",
                 "satisfied": true
               }
             ]
@@ -1632,7 +1648,7 @@
           "id": "maps-archon",
           "level": 68,
           "label": "Archon of Undeath and the third trial",
-          "summary": "Archon of Undeath is the mid-game payoff: every Command has a chance to grant the buff, which is why the rotation never stops. Enduring, Energising and Invigorating Archon keep it up, while Dead can Dance and the minion-life cluster keep the reviving skeletons alive. The third award is an endgame trial (a three-floor Djinn Barya at area level 60+ or a ten-room Inscribed Ultimatum), so it is taken here: The Fourth Teaching plus the Energy Shield small passive behind it.",
+          "summary": "Archon of Undeath is the mid-game payoff: every Command has a chance to grant the buff, which is why the rotation never stops. Enduring, Energising and Invigorating Archon keep it up, while Dead can Dance and the minion-life cluster keep the reviving skeletons alive. The third award is an endgame trial (a three-floor Djinn Barya at area level 60+ or a ten-room Inscribed Ultimatum), so it is taken here: The Fourth Teaching plus the Energy Shield small passive behind it. Frost Bomb stays in the rotation to trigger Ruzhan, and Heft plus Long Fuse II come online for the Djinn links.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1640,7 +1656,8 @@
               "gems": [
                 "Kelari, the Tainted Sands",
                 "Bidding II",
-                "Concentrated Area",
+                "Brutality II",
+                "Heft",
                 "Kurgal's Leash"
               ]
             },
@@ -1648,6 +1665,8 @@
               "slot": "Second Djinn",
               "gems": [
                 "Ruzhan, the Blazing Sword",
+                "Bidding II",
+                "Long Fuse II",
                 "Magnified Area II",
                 "Fire Attunement"
               ]
@@ -1656,21 +1675,24 @@
               "slot": "Arsonists",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Muster"
+                "Muster",
+                "Last Gasp"
               ]
             },
             {
               "slot": "Cleric",
               "gems": [
                 "Skeletal Cleric Minion",
-                "Last Gasp"
+                "Last Gasp",
+                "Meat Shield II"
               ]
             },
             {
               "slot": "Reavers",
               "gems": [
                 "Skeletal Reaver Minion",
-                "Feeding Frenzy II"
+                "Feeding Frenzy II",
+                "Last Gasp"
               ]
             },
             {
@@ -1678,7 +1700,8 @@
               "gems": [
                 "Skeletal Sniper Minion",
                 "Multishot I",
-                "Pierce III"
+                "Pierce III",
+                "Last Gasp"
               ]
             },
             {
@@ -1688,10 +1711,20 @@
               ]
             },
             {
+              "slot": "Trigger",
+              "gems": [
+                "Frost Bomb",
+                "Spell Echo",
+                "Potent Exposure"
+              ]
+            },
+            {
               "slot": "Curse",
               "gems": [
                 "Elemental Weakness",
-                "Cursed Ground"
+                "Cursed Ground",
+                "Heightened Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1699,7 +1732,8 @@
               "gems": [
                 "Pain Offering",
                 "Prolonged Duration II",
-                "Meat Shield II"
+                "Meat Shield II",
+                "Danse Macabre"
               ]
             }
           ],
@@ -1708,7 +1742,7 @@
             "Reach roughly 5,000 Energy Shield before considering Chaos Inoculation.",
             "Run Discipline permanently and put Spirit on the body armour and amulet.",
             "Take Archon of Undeath, then the Archon chain and Dead can Dance for the army.",
-            "Run the area-60 endgame trial for The Fourth Teaching and one Energy Shield small passive."
+            "Run the area-60 endgame trial for The Fourth Teaching and one Energy Shield small passive; add Heft and Long Fuse II with a Greater Jeweller's Orb."
           ],
           "lookFor": [
             {
@@ -1723,9 +1757,10 @@
             {
               "slot": "boots",
               "mods": [
-                "Bones of Ullr",
+                "rare Energy Shield boots",
                 "movement speed",
-                "reservation efficiency"
+                "energy shield",
+                "resistance"
               ]
             },
             {
@@ -1756,58 +1791,58 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: available 350 = sceptre 100 x 1.55 = 155 + body +40 + amulet +55 + all three Spirit quests +100 (310 if Interlude Kriar Village is not done); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 16 (req 66) are Arsonist 40, Cleric 21, Reaver 31 and Sniper 31 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills and Bones of Ullr gives 20-30% increased Reservation Efficiency of Skills which create Undead Minions; counts are not authored, so total required is UNKNOWN",
+                "context": "weapon set 1 / Spirit: available 350 = sceptre 100 x 1.55 = 155 + body +40 + amulet +55 + all three Spirit quests +100 (310 if Interlude Kriar Village is not done); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 16 (req 66) are Arsonist 40, Cleric 21, Reaver 31 and Sniper 31 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 40, SummonSkeletalClericsPlayer 21, SummonSkeletalReaversPlayer 31 and SummonSkeletalSnipersPlayer 31 at level 16 (levelRequirement 66); SummonSkeletalWarriorsPlayer first two free; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned PoB2 v0.26.0 Uniques/boots.lua Bones of Ullr gives 20-30% increased Reservation Efficiency of Skills which create Undead Minions; pinned Bases/sceptre.lua base spirit 100; authored body +40 and amulet +55; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total and reduce skeleton copies first if short.",
+                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 40, SummonSkeletalClericsPlayer 21, SummonSkeletalReaversPlayer 31 and SummonSkeletalSnipersPlayer 31 at level 16 (levelRequirement 66); SummonSkeletalWarriorsPlayer first two free; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored Vile Robe +40 and amulet +55; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total and reduce skeleton copies first if short.",
                 "available": 350
               },
               {
                 "check": "skill-dependency",
-                "context": "Ruzhan attacks on damaging spells; Pain Offering requires a living Skeleton; Skeletal Cleric heals and revives fallen Skeletons; Skeletal Reaver enrages on Command; Discipline is a persistent buff",
+                "context": "Ruzhan attacks on damaging spells such as Frost Bomb; Pain Offering requires a living Skeleton; Skeletal Cleric heals and revives fallen Skeletons; Skeletal Reaver enrages on Command; Discipline is a persistent buff; Danse Macabre requires an additional skeletal Minion when Pain Offering is cast",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, PainOfferingPlayer, SummonSkeletalClericsPlayer, SummonSkeletalReaversPlayer and DisciplinePlayer.",
+                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, FrostBombPlayer, PainOfferingPlayer, SummonSkeletalClericsPlayer, SummonSkeletalReaversPlayer, DisciplinePlayer and SupportDanseMacabrePlayer.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Reaver and Sniper are present); Elemental Weakness targets enemies; Ruzhan triggers from damaging spells",
+                "context": "Frost Bomb applies Elemental Exposure and triggers Ruzhan; Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Reaver and Sniper are present); Elemental Weakness targets enemies; Danse Macabre needs an additional Skeleton",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer description and scripts/gameplay-checks.mjs skeleton check; ElementalWeaknessPlayer and SummonFireDjinnPlayer descriptions.",
+                "source": "Pinned PoB2 v0.26.0 FrostBombPlayer, PainOfferingPlayer, ElementalWeaknessPlayer and SupportDanseMacabrePlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding II, Concentrated Area (Area) and Kurgal's Leash (CommandableMinion; three supports); Ruzhan + Magnified Area II and Fire Attunement; Arsonists + Muster; Cleric + Last Gasp; Reavers + Feeding Frenzy II (CreatesMinion); Sniper + Multishot I and Pierce III (Projectile); Elemental Weakness + Cursed Ground; Pain Offering + Prolonged Duration II (Duration) and Meat Shield II (CreatesMinion)",
+                "context": "Kelari + Bidding II, Brutality II, Heft and Kurgal's Leash; Ruzhan + Bidding II, Long Fuse II, Magnified Area II and Fire Attunement; Arsonists + Muster and Last Gasp; Cleric + Last Gasp and Meat Shield II; Reavers + Feeding Frenzy II and Last Gasp; Sniper + Multishot I, Pierce III and Last Gasp; Frost Bomb + Spell Echo and Potent Exposure; Elemental Weakness + Cursed Ground, Heightened Curse and Efficiency II; Pain Offering + Prolonged Duration II, Meat Shield II and Danse Macabre",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes; Concentrated Area requires Area or MinionsCanExplode and Kelari has Area in minionSkillTypes; Feeding Frenzy II requires CreatesMinion and excludes MinionsAreUndamagable; Pierce III requires Projectile.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link: Bidding II accepts CommandableMinion or CommandsMinions; Long Fuse II requires DetonatesAfterTime; Heft requires Hit; Last Gasp requires CreatesMinion and Persistent and excludes MinionsAreUndamagable; Meat Shield II requires CreatesMinion and excludes MinionsAreUndamagable; Spell Echo requires Cascadable and excludes Triggered/UsedByProxy/Persistent; Potent Exposure accepts Hit/Spell/Attack; Heightened Curse requires Curse; Efficiency II excludes Persistent; Danse Macabre requires Offering.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Skeletal Cleric requires level 52 and its base drops at level 53, legal at 68; Feeding Frenzy II is Tier 4 item level 45; Pierce III is Tier 5 item level 55; Kurgal's Leash base dropLevel 25; named bases Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 68 and item level 70; Bones of Ullr and Evergrasping Ring are unique targets",
+                "context": "Skeletal Cleric requires level 52 and its base drops at level 53, legal at 68; Feeding Frenzy II, Bidding II and Efficiency II are Tier 4 item level 45; Heft, Long Fuse II, Pierce III and Heightened Curse are Tier 5 item level 55; Spell Echo, Potent Exposure and Danse Macabre are Tier 2 item level 16; Prolonged Duration II, Meat Shield II, Cursed Ground and Muster are Tier 3 item level 33; Last Gasp is Tier 1; Frost Bomb dropLevel 1; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; named bases Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Bound Sandals 65/Int 86, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 68 and item level 70; Evergrasping Ring is a unique target",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json Skeletal Cleric dropLevel 53 and named base dropLevels and requirements; pinned PoB2 v0.26.0 Gems.lua tiers and the Skeletal Cleric level-52 requirement recorded in src/builds-poe2/ravenous-swarm-infernalist.json.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and support gate conventions (Tier 1 item level 1, Tier 2 item level 16, Tier 3 item level 33, Tier 4 item level 45, Tier 5 item level 55); pinned src/generated/poe2/items.json dropLevels and PoB2 Bases requirements; unique targets have no dropLevel in pinned items.json and are trade/drop upgrades.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "maximum three supports per gem (Kelari uses three and needs a Lesser Jeweller's Orb, pinned dropLevel 25); no Greater Jeweller's Orb needed",
+                "context": "Kelari and Ruzhan each use four supports and need a Greater Jeweller's Orb (pinned dropLevel 45); Sniper, Elemental Weakness and Pain Offering each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); every other group uses two or fewer; no Perfect Jeweller's Orb needed",
                 "status": "inferred",
-                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. Every group here uses three or fewer supports.",
+                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The maximum here is four supports on Kelari and Ruzhan.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Named bases legal at level 68: Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Plate Belt 25/req 24, Prismatic Ring 35; authored ring +30 Int plus Attribute nodes 8 Strength / 24 Intelligence give Str 47 / Dex 7 / Int 165, meeting Int 116 on level-16 active gems, Discipline Str 36 / Int 91, Vile Robe Int 121 and Bound Cuffs Str 44 / Int 44",
+                "context": "Named bases legal at level 68: Druidic Focus 65/Int 91, Vile Robe 65/Int 121, Bound Cuffs 65/Str 44/Int 44, Bound Sandals 65/Int 86, Plate Belt 25/req 24, Prismatic Ring 35; authored ring +30 Int plus Attribute nodes 8 Strength / 24 Intelligence give Str 47 / Dex 7 / Int 165, meeting Int 116 on level-16 active gems, Discipline Str 36 / Int 91, Vile Robe Int 121, Bound Cuffs Str 44 / Int 44 and Bound Sandals Int 86",
                 "status": "validated",
                 "source": "Pinned src/generated/poe2/items.json and PoB2 v0.26.0 Bases requirements; Sorceress base 7/7/15 plus authored Ring 2 +30 Intelligence and tree.attributeOverrides maps-archon (8 Strength, 24 Intelligence); PoB2 CalcTools.getGemStatRequirement at base gem level 16 (character requirement 66); generic rare defence bases are targets.",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "no refunds; 24 connected nodes added from 67 to 91 (level-68 budget 91)",
+                "context": "no normal-tree refunds; 24 connected nodes added from 67 to 91 (level-68 budget 91); the third trial award takes The Fourth Teaching and the Energy Shield small passive behind it",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 67 level points plus 24 campaign quest points.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 67 level points plus 24 campaign quest points; ascendancy connectivity from the Disciple start (node 46091 through 30265).",
                 "satisfied": true
               }
             ]
@@ -1821,7 +1856,7 @@
           "id": "endgame-ci",
           "level": 85,
           "label": "Chaos Inoculation and the fourth award",
-          "summary": "Chaos Inoculation is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. Refund Dead can Dance and the six Minion Damage nodes plus Command Skill Damage to make room; Melding and Patient Barrier grow the pool the keystone depends on, Vile Mending and Holy Protector keep the skeletons alive without gear, and the fourth award from an area-75 trial closes the Energy Shield branch with Sacred Rituals: 60% of your current Energy Shield is added to Armour for physical damage reduction.",
+          "summary": "Chaos Inoculation is the defensive ceiling: maximum life becomes 1, chaos damage and bleeding stop existing, and every point of Energy Shield is now the whole health bar. Refund Dead can Dance, Deadly Swarm, Mentorship, the minion-damage cluster, Invigorating and Enduring Archon, one Energy Shield Delay filler and Command Skill Damage to make room; Pure Energy and Enhanced Barrier join Melding and Patient Barrier to grow the pool the keystone depends on, and the fourth award from an area-75 trial closes the Energy Shield branch with Sacred Rituals: 60% of your current Energy Shield is added to Armour for physical damage reduction.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -1829,7 +1864,8 @@
               "gems": [
                 "Kelari, the Tainted Sands",
                 "Bidding II",
-                "Concentrated Area",
+                "Brutality II",
+                "Heft",
                 "Kurgal's Leash"
               ]
             },
@@ -1837,6 +1873,8 @@
               "slot": "Second Djinn",
               "gems": [
                 "Ruzhan, the Blazing Sword",
+                "Bidding II",
+                "Long Fuse II",
                 "Magnified Area II",
                 "Fire Attunement"
               ]
@@ -1845,28 +1883,35 @@
               "slot": "Arsonists",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Muster"
+                "Muster",
+                "Last Gasp",
+                "Feeding Frenzy II"
               ]
             },
             {
               "slot": "Cleric",
               "gems": [
                 "Skeletal Cleric Minion",
-                "Last Gasp"
+                "Last Gasp",
+                "Meat Shield II",
+                "Rapid Casting II"
               ]
             },
             {
               "slot": "Storm Mage",
               "gems": [
-                "Skeletal Storm Mage Minion"
+                "Skeletal Storm Mage Minion",
+                "Muster",
+                "Feeding Frenzy II"
               ]
             },
             {
               "slot": "Command core",
               "gems": [
                 "Skeletal Sniper Minion",
-                "Multishot I",
-                "Pierce III"
+                "Multishot II",
+                "Pierce III",
+                "Last Gasp"
               ]
             },
             {
@@ -1876,10 +1921,21 @@
               ]
             },
             {
+              "slot": "Trigger",
+              "gems": [
+                "Frost Bomb",
+                "Spell Echo",
+                "Overabundance II",
+                "Potent Exposure"
+              ]
+            },
+            {
               "slot": "Curse",
               "gems": [
                 "Elemental Weakness",
-                "Cursed Ground"
+                "Cursed Ground",
+                "Heightened Curse",
+                "Efficiency II"
               ]
             },
             {
@@ -1887,14 +1943,15 @@
               "gems": [
                 "Pain Offering",
                 "Prolonged Duration II",
-                "Brutus' Brain"
+                "Meat Shield II",
+                "Danse Macabre"
               ]
             }
           ],
-          "watch": "Nothing equipped may say damage taken bypasses Energy Shield once Chaos Inoculation is allocated. If the pool is under about 5,000, delay the keystone by a level rather than dying to the first physical pack. Check the Skills panel for the combined Kelari, Ruzhan, Discipline and skeleton Spirit cost; drop the Storm Mage or extra skeleton copies if short. Attribute nodes: 10 Strength, 32 Intelligence.",
+          "watch": "Nothing equipped may say damage taken bypasses Energy Shield once Chaos Inoculation is allocated. If the pool is under about 5,000, delay the keystone by a level rather than dying to the first physical pack. Use a rare Vile Robe and Sandsworn Sandals before the switch; Enfolding Dawn is only an optional Spirit bridge. Check the Skills panel for the combined Kelari, Ruzhan, Discipline and skeleton Spirit cost; drop the Storm Mage or extra skeleton copies if short. Attribute nodes: 10 Strength, 35 Intelligence.",
           "goals": [
-            "Allocate Chaos Inoculation only with a fully Energy Shield gear set.",
-            "Take Sacred Rituals and the Cast Speed small passive with the fourth award.",
+            "Allocate Chaos Inoculation only with a fully Energy Shield gear set: rare Vile Robe, Sandsworn Sandals and capped resistances.",
+            "Take Sacred Rituals and the Energy Shield small passive with the fourth award.",
             "If the physical max hit is low, push Energy Shield rather than a shield: Sacred Rituals turns the pool into physical mitigation.",
             "Check the Skills panel for the combined Djinn, Discipline and skeleton Spirit cost."
           ],
@@ -1910,9 +1967,19 @@
             {
               "slot": "body armour",
               "mods": [
-                "Enfolding Dawn",
-                "+100 to Spirit",
-                "increased Armour and Energy Shield"
+                "Vile Robe base or Silks of Veneration",
+                "high energy shield",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "rare Sandsworn Sandals",
+                "movement speed",
+                "energy shield",
+                "resistance"
               ]
             },
             {
@@ -1942,58 +2009,58 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: available 420 = sceptre 100 x 1.60 = 160 + Enfolding Dawn +100 + amulet +60 + all three Spirit quests +100 (380 without Interlude Kriar Village; 320 without Enfolding Dawn); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 19 (req 84) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Lord of Horrors 12% and Bones of Ullr 20-30% undead reservation efficiency apply; counts are not authored, so total required is UNKNOWN",
+                "context": "weapon set 1 / Spirit: available 360 = sceptre 100 x 1.60 = 160 + body +40 + amulet +60 + all three Spirit quests +100 (320 if Interlude Kriar Village is not done or the body has no Spirit; Enfolding Dawn +100 was an early Spirit bridge); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 19 (req 84) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 19 (levelRequirement 84); SummonSkeletalWarriorsPlayer first two free; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned PoB2 v0.26.0 Uniques/body.lua Enfolding Dawn gives +100 Spirit; Uniques/boots.lua Bones of Ullr gives 20-30% increased Reservation Efficiency of Skills which create Undead Minions; pinned tree node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop the Storm Mage or extra skeleton copies first if short.",
-                "available": 420
+                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 19 (levelRequirement 84); SummonSkeletalWarriorsPlayer first two free; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored Vile Robe +40 and amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop the Storm Mage or extra skeleton copies first if short.",
+                "available": 360
               },
               {
                 "check": "skill-dependency",
-                "context": "Ruzhan attacks on damaging spells; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Skeletal Storm Mage Command strikes dead Skeletons; Skeletal Cleric heals and revives fallen Skeletons; Discipline is a persistent buff",
+                "context": "Ruzhan attacks on damaging spells such as Frost Bomb; Frost Bomb applies Elemental Exposure; Elemental Weakness on Cursed Ground keeps curse ground; Pain Offering requires a living Skeleton; Skeletal Storm Mage Command strikes dead Skeletons; Skeletal Cleric heals and revives fallen Skeletons; Discipline is a persistent buff",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, SupportCursedGroundPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer, SummonSkeletalClericsPlayer and DisciplinePlayer.",
+                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, FrostBombPlayer, SupportCursedGroundPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer, SummonSkeletalClericsPlayer and DisciplinePlayer.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Storm Mage and Sniper are present); Storm Mage Command needs a dead Skeleton; Elemental Weakness targets enemies",
+                "context": "Frost Bomb applies Elemental Exposure and triggers Ruzhan; Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Storm Mage and Sniper are present); Storm Mage Command needs a dead Skeleton; Elemental Weakness targets enemies",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer and SummonSkeletalStormMagesPlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check; ElementalWeaknessPlayer description.",
+                "source": "Pinned PoB2 v0.26.0 FrostBombPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer and ElementalWeaknessPlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding II, Concentrated Area and Kurgal's Leash; Ruzhan + Magnified Area II and Fire Attunement; Arsonists + Muster; Cleric + Last Gasp; Storm Mage unsupported; Sniper + Multishot I and Pierce III; Elemental Weakness + Cursed Ground; Pain Offering + Prolonged Duration II (Duration) and Brutus' Brain (CreatesMinion; Pain Offering creates the bone-spike minion)",
+                "context": "Kelari + Bidding II, Brutality II, Heft and Kurgal's Leash; Ruzhan + Bidding II, Long Fuse II, Magnified Area II and Fire Attunement; Arsonists + Muster, Last Gasp and Feeding Frenzy II; Cleric + Last Gasp, Meat Shield II and Rapid Casting II; Storm Mage + Muster and Feeding Frenzy II; Sniper + Multishot II, Pierce III and Last Gasp; Frost Bomb + Spell Echo, Overabundance II and Potent Exposure; Elemental Weakness + Cursed Ground, Heightened Curse and Efficiency II; Pain Offering + Prolonged Duration II, Meat Shield II and Danse Macabre",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes; Brutus' Brain requires CreatesMinion and excludes MinionsAreUndamagable and SupportedByBrutusBrain; Pain Offering has CreatesMinion and no exclusion.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Bidding II accepts CommandableMinion or CommandsMinions; Long Fuse II requires DetonatesAfterTime; Heft requires Hit; Last Gasp requires CreatesMinion and Persistent and excludes MinionsAreUndamagable; Feeding Frenzy II and Meat Shield II require CreatesMinion and exclude MinionsAreUndamagable; Muster requires CreatesUndeadMinion; Multishot II and Pierce III require Projectile; Spell Echo requires Cascadable; Overabundance II and Potent Exposure match Frost Bomb; Heightened Curse requires Curse; Efficiency II excludes Persistent; Danse Macabre requires Offering; Clarity II supports Discipline.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Skeletal Storm Mage dropLevel 42 (level 41 requirement); Brutus' Brain dropLevel 65; Tasalian Focus 80/Int 115, Adherent Cuffs 80/Str 55/Int 55, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 85 and item level 84; Enfolding Dawn, Bones of Ullr and Evergrasping Ring are unique targets",
+                "context": "Skeletal Storm Mage dropLevel 42 (level 41 requirement); Multishot II is Tier 2 item level 16; Bidding II, Feeding Frenzy II, Efficiency II, Rapid Casting II, Overabundance II and Clarity II are Tier 4 item level 45; Pierce III, Heft, Long Fuse II and Heightened Curse are Tier 5 item level 55; Last Gasp is Tier 1; Danse Macabre, Spell Echo and Potent Exposure are Tier 2 item level 16; Muster, Prolonged Duration II, Meat Shield II and Cursed Ground are Tier 3 item level 33; Frost Bomb dropLevel 1; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; named bases Tasalian Focus 80/Int 115, Vile Robe 65/Int 121, Adherent Cuffs 80/Str 55/Int 55, Sandsworn Sandals 75/Int 101, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 85 and item level 84; Evergrasping Ring is a unique target",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json dropLevels and pinned PoB2 v0.26.0 Bases requirements; unique targets have no dropLevel in pinned items.json and are trade/drop upgrades.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and support gate conventions; pinned src/generated/poe2/items.json dropLevels and PoB2 v0.26.0 Bases requirements; unique targets have no dropLevel in pinned items.json and are trade/drop upgrades.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "maximum three supports per gem (Kelari uses three and needs a Lesser Jeweller's Orb, pinned dropLevel 25); no Greater Jeweller's Orb needed",
+                "context": "Kelari and Ruzhan each use four supports and need a Greater Jeweller's Orb (pinned dropLevel 45); Arsonists, Cleric, Sniper, Frost Bomb, Elemental Weakness and Pain Offering each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); every other group uses two or fewer; no Perfect Jeweller's Orb needed",
                 "status": "inferred",
-                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25 and Greater 45. Every group here uses three or fewer supports.",
+                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The maximum here is four supports on Kelari and Ruzhan.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Named bases legal at level 85: Tasalian Focus 80/Int 115, Adherent Cuffs 80/Str 55/Int 55; authored ring +40 Int and tree node 50816 +8 Int plus Attribute nodes 10 Strength / 32 Intelligence give Str 57 / Dex 7 / Int 223, meeting Int 147 on level-19 active gems, Discipline Str 45 / Int 114, Tasalian Focus Int 115 and Adherent Cuffs Str 55 / Int 55",
+                "context": "Named bases legal at level 85: Tasalian Focus 80/Int 115, Vile Robe 65/Int 121, Adherent Cuffs 80/Str 55/Int 55, Sandsworn Sandals 75/Int 101, Plate Belt 25/req 24, Prismatic Ring 35; authored Ring 2 +40 Int, tree node 50816 +8 Int and Pure Energy +10 Int plus Attribute nodes 10 Strength / 35 Intelligence give Str 57 / Dex 7 / Int 248, meeting Int 147 on level-19 active gems, Discipline Str 45 / Int 114, Tasalian Focus Int 115, Vile Robe Int 121, Adherent Cuffs Str 55 / Int 55 and Sandsworn Sandals Int 101",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json and PoB2 v0.26.0 Bases requirements; Sorceress base 7/7/15 plus authored Ring 2 +40 Intelligence, tree node 50816 +8 Intelligence and tree.attributeOverrides endgame-ci (10 Strength, 32 Intelligence); PoB2 CalcTools.getGemStatRequirement at base gem level 19 (character requirement 84); generic rare defence bases are targets.",
+                "source": "Pinned src/generated/poe2/items.json and PoB2 v0.26.0 Bases requirements; Sorceress base 7/7/15 plus authored Ring 2 +40 Intelligence, tree node 50816 +8 Intelligence, tree node 2254 Pure Energy +10 Intelligence and tree.attributeOverrides endgame-ci (10 Strength, 35 Intelligence); PoB2 CalcTools.getGemStatRequirement at base gem level 19 (character requirement 84); generic rare defence bases are targets.",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "refunded eight nodes (Dead can Dance, Command Skill Damage and six Minion Damage nodes) and allocated 25 connected nodes to reach 108 (level-85 budget 108); 1.0 refund gold cost is not recorded",
+                "context": "refunded the low-value minion and Archon branches and Command Skill Damage, and allocated Pure Energy, Enhanced Barrier and the Energy Shield path to reach 108 (level-85 budget 108); 1.0 refund gold cost is not recorded",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: removed nodes 28458, 30523, 32847, 33612, 44951, 47155, 50720, 63545; 84 level points plus 24 campaign quest points.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: removed nodes 5777, 14739, 28458, 30523, 32847, 33612, 39857, 41394, 44951, 47155, 50720, 59070, 63545; added nodes 1826, 2254, 3215, 4140, 4725, 6006, 11672, 11679, 15885, 23382, 29148, 34493, 34840, 37974, 38105, 39037, 44299, 48030, 48736, 49593, 50816, 54632, 54964, 56349, 56956, 59093, 60685, 61403, 62230, 62436; 84 level points plus 24 campaign quest points.",
                 "satisfied": true
               }
             ]
@@ -2003,7 +2070,7 @@
           "id": "endgame-max",
           "level": 100,
           "label": "Djinn commander min-max",
-          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Resurging Archon shortens the Archon recovery window, Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay, and Dampening Shield turns the pool into stun and ailment threshold while Devoted Protector converts armour into elemental mitigation. Gear moves to a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree fills at level 100 with the last 15 points, so plan those final passives and then chase jewels and rolls.",
+          "summary": "The level-100 target is the same shell with the last defensive and uptime multipliers: Pure Energy and Enhanced Barrier join Melding, Dampening Shield and Patient Barrier, Resurging Archon shortens the Archon recovery window, and Soul Bloom brings Energy Shield recharge back after the Patient Barrier delay. Gear moves to a rare Vile Robe, Sandsworn Sandals, a second Evergrasping Ring, a +3 minion sceptre, a minion-level focus and an instilled amulet; the tree fills at level 100 with the last 15 points, so plan those final passives and then chase jewels and rolls.",
           "main": "Kelari, the Tainted Sands",
           "gems": [
             {
@@ -2011,7 +2078,8 @@
               "gems": [
                 "Kelari, the Tainted Sands",
                 "Bidding II",
-                "Concentrated Area",
+                "Brutality II",
+                "Heft",
                 "Kurgal's Leash"
               ]
             },
@@ -2019,6 +2087,8 @@
               "slot": "Second Djinn",
               "gems": [
                 "Ruzhan, the Blazing Sword",
+                "Bidding II",
+                "Long Fuse II",
                 "Magnified Area II",
                 "Fire Attunement"
               ]
@@ -2027,20 +2097,26 @@
               "slot": "Arsonists",
               "gems": [
                 "Skeletal Arsonist Minion",
-                "Muster"
+                "Muster",
+                "Last Gasp",
+                "Feeding Frenzy II"
               ]
             },
             {
               "slot": "Cleric",
               "gems": [
                 "Skeletal Cleric Minion",
-                "Last Gasp"
+                "Last Gasp",
+                "Meat Shield II",
+                "Rapid Casting II"
               ]
             },
             {
               "slot": "Storm Mage",
               "gems": [
-                "Skeletal Storm Mage Minion"
+                "Skeletal Storm Mage Minion",
+                "Muster",
+                "Feeding Frenzy II"
               ]
             },
             {
@@ -2049,6 +2125,7 @@
                 "Skeletal Sniper Minion",
                 "Multishot II",
                 "Pierce III",
+                "Last Gasp",
                 "Feeding Frenzy II"
               ]
             },
@@ -2060,24 +2137,36 @@
               ]
             },
             {
+              "slot": "Trigger",
+              "gems": [
+                "Frost Bomb",
+                "Spell Echo",
+                "Overabundance II",
+                "Potent Exposure"
+              ]
+            },
+            {
               "slot": "Curse",
               "gems": [
                 "Elemental Weakness",
-                "Cursed Ground"
+                "Cursed Ground",
+                "Heightened Curse",
+                "Efficiency II"
               ]
             },
             {
               "slot": "Offering",
               "gems": [
                 "Pain Offering",
-                "Prolonged Duration III",
-                "Brutus' Brain"
+                "Prolonged Duration II",
+                "Meat Shield II",
+                "Danse Macabre"
               ]
             }
           ],
-          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive. Clarity II adds 20 Spirit to Discipline; drop Clarity II or extra skeleton copies if the Skills panel is short. The PoB export drops Prolonged Duration III, leaving Pain Offering with Brutus' Brain only; manually add Prolonged Duration II to the level-100 link until the exporter supports III. Attribute nodes: 9 Strength, 37 Intelligence.",
+          "watch": "Do not chase Baryanic Leylines without the Time-Lost Sapphire it is built around; on a plain jewel it gives nothing and costs the points that keep a one-life character alive. Clarity II adds 20 Spirit to Discipline; drop Clarity II or extra skeleton copies if the Skills panel is short. The second Evergrasping Ring replaces the rare Prismatic Ring; confirm fire, cold and lightning resistances are capped. Attribute nodes: 9 Strength, 39 Intelligence.",
           "goals": [
-            "Instill the amulet and replace the last rare ring with a second minion ring.",
+            "Instill the amulet and replace the last rare ring with a second Evergrasping Ring.",
             "Take Resurging Archon and Soul Bloom so the Chaos Inoculation pool recovers between packs.",
             "Keep one physical-mitigation swap for pinnacle invitations."
           ],
@@ -2088,6 +2177,24 @@
                 "+3 to Level of all Minion Skills",
                 "+ maximum stacks of Puppet Master",
                 "Spirit"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "Vile Robe base or Silks of Veneration",
+                "high energy shield",
+                "Spirit",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "rare Sandsworn Sandals",
+                "movement speed",
+                "energy shield",
+                "resistance"
               ]
             },
             {
@@ -2117,64 +2224,58 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "weapon set 1 / Spirit: available 420 = sceptre 100 x 1.60 = 160 + Enfolding Dawn +100 + amulet +60 + all three Spirit quests +100 (same fallbacks as level 85: 380 without Kriar Village, 320 without Enfolding Dawn); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 20 (req 90) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Clarity II adds 20 flat Spirit to the supported Discipline; Lord of Horrors 12% and Bones of Ullr 20-30% undead reservation efficiency apply; counts are not authored, so total required is UNKNOWN",
+                "context": "weapon set 1 / Spirit: available 360 = sceptre 100 x 1.60 = 160 + body +40 + amulet +60 + all three Spirit quests +100 (320 if Interlude Kriar Village is not done or the body has no Spirit); Kelari, Ruzhan and Discipline are persistent with no numeric cost in pinned RePoE or PoB2 v0.26.0; base skeleton costs at gem level 20 (req 90) are Arsonist 39, Cleric 20, Sniper 30 and Storm Mage 39 per copy and first two Skeletal Warriors 0; Clarity II adds 20 flat Spirit to the supported Discipline; Lord of Horrors gives 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier; counts are not authored, so total required is UNKNOWN",
                 "status": "unknown",
-                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 20 (levelRequirement 90); SummonSkeletalWarriorsPlayer first two free; SupportClarityPlayerTwo spiritReservationFlat 20 at every level; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned PoB2 v0.26.0 Uniques/body.lua Enfolding Dawn +100 Spirit; Uniques/boots.lua Bones of Ullr 20-30% undead reservation efficiency; pinned tree node 33240 Lord of Horrors 12%; pinned Bases/sceptre.lua base spirit 100; authored amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop Clarity II or extra skeleton copies first if short.",
-                "available": 420
+                "source": "Pinned PoB2 v0.26.0 src/Data/Skills/act_int.lua: SummonSkeletalArsonistsPlayer 39, SummonSkeletalClericsPlayer 20, SummonSkeletalSnipersPlayer 30 and SummonSkeletalStormMagesPlayer 39 at level 20 (levelRequirement 90); SummonSkeletalWarriorsPlayer first two free; SupportClarityPlayerTwo spiritReservationFlat 20 at every level; DisciplinePlayer and the two Djinn skills have HasReservation without a numeric spiritReservationFlat. Pinned src/generated/poe2/tree-geometry.json node 33240 Lord of Horrors 12% minion reservation efficiency; pinned Bases/sceptre.lua base spirit 100; authored Vile Robe +40 and amulet +60; pinned src/presets/poe2/quest-rewards.yaml. Confirm the Skills panel total; drop Clarity II or extra skeleton copies first if short.",
+                "available": 360
               },
               {
                 "check": "skill-dependency",
-                "context": "Ruzhan attacks on damaging spells; Elemental Weakness on Cursed Ground; Pain Offering requires a living Skeleton; Storm Mage Command strikes dead Skeletons; Cleric revives fallen Skeletons; Clarity II supports the persistent buff Discipline and adds 20 Spirit to it",
+                "context": "Ruzhan attacks on damaging spells such as Frost Bomb; Elemental Weakness on Cursed Ground; Pain Offering requires a living Skeleton; Storm Mage Command strikes dead Skeletons; Cleric revives fallen Skeletons; Discipline is a persistent buff supported by Clarity II; Danse Macabre requires an additional skeletal Minion",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, SupportCursedGroundPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer, SummonSkeletalClericsPlayer, DisciplinePlayer and SupportClarityPlayerTwo.",
+                "source": "Pinned PoB2 v0.26.0 descriptions for SummonFireDjinnPlayer, FrostBombPlayer, SupportCursedGroundPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer, SummonSkeletalClericsPlayer, DisciplinePlayer, SupportClarityPlayerTwo and SupportDanseMacabrePlayer.",
                 "satisfied": true
               },
               {
                 "check": "target",
-                "context": "Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Storm Mage and Sniper are present); Storm Mage Command needs a dead Skeleton; Elemental Weakness targets enemies",
+                "context": "Frost Bomb applies Elemental Exposure and triggers Ruzhan; Pain Offering requires a living Skeleton in the same step (Arsonist, Cleric, Storm Mage and Sniper are present); Storm Mage Command needs a dead Skeleton; Elemental Weakness targets enemies",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 PainOfferingPlayer and SummonSkeletalStormMagesPlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check; ElementalWeaknessPlayer description.",
+                "source": "Pinned PoB2 v0.26.0 FrostBombPlayer, PainOfferingPlayer, SummonSkeletalStormMagesPlayer and ElementalWeaknessPlayer descriptions; scripts/gameplay-checks.mjs Pain Offering skeleton check.",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Kelari + Bidding II, Concentrated Area and Kurgal's Leash; Ruzhan + Magnified Area II and Fire Attunement; Arsonists + Muster; Cleric + Last Gasp; Storm Mage unsupported; Sniper + Multishot II (Projectile), Pierce III (Projectile) and Feeding Frenzy II (CreatesMinion); Elemental Weakness + Cursed Ground; Discipline + Clarity II (Persistent AND Buff); Pain Offering + Prolonged Duration III (Duration) and Brutus' Brain (CreatesMinion)",
+                "context": "Kelari + Bidding II, Brutality II, Heft and Kurgal's Leash; Ruzhan + Bidding II, Long Fuse II, Magnified Area II and Fire Attunement; Arsonists + Muster, Last Gasp and Feeding Frenzy II; Cleric + Last Gasp, Meat Shield II and Rapid Casting II; Storm Mage + Muster and Feeding Frenzy II; Sniper + Multishot II, Pierce III, Last Gasp and Feeding Frenzy II; Frost Bomb + Spell Echo, Overabundance II and Potent Exposure; Elemental Weakness + Cursed Ground, Heightened Curse and Efficiency II; Discipline + Clarity II (Persistent AND Buff); Pain Offering + Prolonged Duration II, Meat Shield II and Danse Macabre",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Clarity II requires Persistent AND Buff and matches Discipline; Prolonged Duration III exists in pinned src/generated/poe2/gems.json with duration tag, but is absent from pinned PoB2 v0.26.0 metadata so the export drops it; manually add Prolonged Duration II as the level-100 fallback.",
+                "source": "Pinned PoB2 v0.26.0 support require/exclude skill types and active skill/minionSkillTypes for every link; Bidding II accepts CommandableMinion or CommandsMinions; Long Fuse II requires DetonatesAfterTime; Heft requires Hit; Last Gasp requires CreatesMinion and Persistent and excludes MinionsAreUndamagable; Feeding Frenzy II and Meat Shield II require CreatesMinion and exclude MinionsAreUndamagable; Muster requires CreatesUndeadMinion; Multishot II and Pierce III require Projectile; Spell Echo requires Cascadable; Overabundance II and Potent Exposure match Frost Bomb; Heightened Curse requires Curse; Efficiency II excludes Persistent; Danse Macabre requires Offering; Clarity II requires Persistent AND Buff and matches Discipline.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Multishot II Tier 2 item 16; Feeding Frenzy II and Clarity II Tier 4 item 45; Pierce III Tier 5 item 55; Brutus' Brain dropLevel 65; Tasalian Focus 80/Int 115, Adherent Cuffs 80/Str 55/Int 55, Plate Belt 25/req 24, Prismatic Ring 35 are legal at level 100 and item level 88; Enfolding Dawn, Bones of Ullr and Evergrasping Ring are unique targets",
+                "context": "Multishot II is Tier 2 item level 16; Bidding II, Feeding Frenzy II, Efficiency II, Rapid Casting II, Overabundance II and Clarity II are Tier 4 item level 45; Pierce III, Heft, Long Fuse II and Heightened Curse are Tier 5 item level 55; Last Gasp is Tier 1; Danse Macabre, Spell Echo and Potent Exposure are Tier 2 item level 16; Muster, Prolonged Duration II, Meat Shield II and Cursed Ground are Tier 3 item level 33; Frost Bomb dropLevel 1; Elemental Weakness dropLevel 23; Pain Offering dropLevel 15; named bases Tasalian Focus 80/Int 115, Vile Robe 65/Int 121, Adherent Cuffs 80/Str 55/Int 55, Sandsworn Sandals 75/Int 101, Plate Belt 25/req 24 are legal at level 100 and item level 88; Evergrasping Ring is a unique target",
                 "status": "validated",
-                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and pinned src/generated/poe2/items.json/PoB2 Base drop and requirement levels.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua tiers and support gate conventions; pinned src/generated/poe2/items.json dropLevels and PoB2 v0.26.0 Bases requirements; unique targets have no dropLevel in pinned items.json and are trade/drop upgrades.",
                 "satisfied": true
-              },
-              {
-                "check": "acquisition",
-                "context": "Prolonged Duration III is in pinned RePoE 1.0.0.2.4 but absent from pinned PoB2 v0.26.0 metadata, so the live PoB export drops it and leaves Pain Offering linked only to Brutus' Brain; manually add Prolonged Duration II to the level-100 Offering link until the exporter supports III",
-                "status": "unknown",
-                "source": "Pinned src/generated/poe2/gems.json has Prolonged Duration III id Metadata/Items/Gems/SupportGemPersistenceThree (duration support); pinned src/generated/poe2/pob2-metadata.json has no Prolonged Duration III entry; src/core/poe2/pob2-serializer.mjs omits a gem absent from the pinned table without auto-substitution and adds an export note. No in-game replacement is required."
               },
               {
                 "check": "socket-capacity",
-                "context": "maximum three supports per gem; Kelari and Skeletal Sniper each use three and need a Lesser Jeweller's Orb (pinned dropLevel 25); no Greater or Perfect Jeweller's Orb needed",
+                "context": "Kelari, Ruzhan and Skeletal Sniper each use four supports and need a Greater Jeweller's Orb (pinned dropLevel 45); Arsonists, Cleric, Frost Bomb, Elemental Weakness and Pain Offering each use three supports and need a Lesser Jeweller's Orb (pinned dropLevel 25); every other group uses two or fewer; no Perfect Jeweller's Orb needed",
                 "status": "inferred",
-                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. Every group here uses three or fewer supports.",
+                "source": "PoE 2 1.0 fresh gem has two support sockets; pinned items.json Lesser Jeweller's Orb dropLevel 25, Greater 45, Perfect 65. The maximum here is four supports on Kelari, Ruzhan and Skeletal Sniper.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Named bases legal at level 100: Tasalian Focus 80/Int 115, Adherent Cuffs 80/Str 55/Int 55, Plate Belt 25/req 24, Prismatic Ring 35; tree attributes +8 Intelligence and +5 Strength/Intelligence plus Attribute nodes 9 Strength / 37 Intelligence give Str 57 / Dex 7 / Int 213, meeting Int 157 on level-20 active gems, Discipline Str 48 / Int 122, Tasalian Focus Int 115 and Adherent Cuffs Str 55 / Int 55",
+                "context": "Named bases legal at level 100: Tasalian Focus 80/Int 115, Vile Robe 65/Int 121, Adherent Cuffs 80/Str 55/Int 55, Sandsworn Sandals 75/Int 101, Plate Belt 25/req 24; tree attributes +8 Intelligence from node 50816 and +5 Strength/Intelligence from node 28950 plus Pure Energy +10 Intelligence and Attribute nodes 9 Strength / 39 Intelligence give Str 57 / Dex 7 / Int 233, meeting Int 157 on level-20 active gems, Discipline Str 48 / Int 122, Tasalian Focus Int 115, Vile Robe Int 121, Adherent Cuffs Str 55 / Int 55 and Sandsworn Sandals Int 101; the two Evergrasping Rings are unique targets",
                 "status": "validated",
-                "source": "Pinned src/generated/poe2/items.json and PoB2 v0.26.0 Bases requirements; Sorceress base 7/7/15 plus tree nodes 50816 +8 Intelligence and 28950 Devoted Protector +5 Strength and Intelligence plus tree.attributeOverrides endgame-max (9 Strength, 37 Intelligence); PoB2 CalcTools.getGemStatRequirement at base gem level 20 (character requirement 90); generic rare defence bases are targets.",
+                "source": "Pinned src/generated/poe2/items.json and PoB2 v0.26.0 Bases requirements; Sorceress base 7/7/15 plus tree nodes 50816 +8 Intelligence, 28950 Devoted Protector +5 Strength and Intelligence, 2254 Pure Energy +10 Intelligence and tree.attributeOverrides endgame-max (9 Strength, 39 Intelligence); PoB2 CalcTools.getGemStatRequirement at base gem level 20 (character requirement 90); generic rare defence bases are targets.",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "no refunds; 15 connected nodes added from 108 to 123 (level-100 budget 123)",
+                "context": "adjusted the endgame-ci tree into the level-100 target; 16 connected nodes allocated and one refunded to reach 123 (level-100 budget 123)",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 99 level points plus 24 campaign quest points.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta and point budget: 99 level points plus 24 campaign quest points; removed nodes 22393; added nodes 517, 752, 6744, 8616, 9065, 9642, 10156, 14686, 25893, 28950, 31773, 36746, 40691, 51169, 55011, 59070.",
                 "satisfied": true
               }
             ]
@@ -2197,6 +2298,10 @@
       "award": 2
     },
     {
+      "node": "ruzhans-gambit",
+      "award": 2
+    },
+    {
       "node": "the-fourth-teaching",
       "award": 3
     },
@@ -2207,10 +2312,10 @@
   ],
   "guide": {
     "summary": {
-      "text": "Start with Firebolt and Spark until the first skeleton setup. Use Volcano for fire damage and ignite, and Skeletal Snipers for single-target Gas Arrows; pinned Gas Arrow clouds need a Detonator hit, so their explosion is unverified here. Kelari joins at the first trial; keep pressing his Command rather than resummoning. Arsonists clear packs and later a Cleric keeps the permanent army alive.",
+      "text": "Command Kelari and Ruzhan while skeletons handle the battlefield. A sceptre, Frost Bomb trigger and Energy Shield gear support an army that needs no mandatory unique or bound spectre.",
       "facts": [
         "uncertain in game: the exact 1.0 penalty to spectres and tamed beasts. The plan avoids both and keeps skeletons plus the Djinn.",
-        "Eight ascendancy points is the cap (four two-point trial awards), so the plan takes five notables and three small passives.",
+        "Eight ascendancy points is the cap (four two-point trial awards): the plan takes six named ascendancy nodes and two Energy Shield small passives.",
         "No required campaign unique; the listed uniques are upgrades.",
         "Kelari and Ruzhan reserve Spirit, but their exact cost is not verified here; confirm the total in the Skills panel before adding more skeletons."
       ]
@@ -2229,7 +2334,7 @@
       ]
     },
     "maps": {
-      "text": "Barya of Ruzhan joins at 52 and attacks when you cast a damaging spell. Skeletal Cleric requires level 52 and its base gem drops at 53; keep Skeletal Reaver through 52 and add Cleric at 68 once acquired. Apply Elemental Weakness on Cursed Ground, Pain Offering regularly, and Freezing Mark with Mark for Death I while the break-armour ring is equipped through 52. Lord of Horrors and Necrotised Flesh support reviving skeletons; Command skills feed Archon of Undeath. The fourth award grants Sacred Rituals, converting 60% of current Energy Shield into armour. Aim for roughly 5,000 Energy Shield before Chaos Inoculation near 85. Never combine it with Heavy Buffer.",
+      "text": "Barya of Ruzhan and Ruzhan's Gambit join at 52; cast Frost Bomb to trigger Ruzhan while Kelari and the skeletons hold the line. Skeletal Cleric requires level 52 and its base gem drops at 53; keep Skeletal Reaver through 52 and add Cleric at 68 once acquired. Apply Elemental Weakness on Cursed Ground, Pain Offering regularly, and Freezing Mark with Mark for Death I while the break-armour ring is equipped through 52. Lord of Horrors and Necrotised Flesh support reviving skeletons; Command skills feed Archon of Undeath. The fourth award grants Sacred Rituals, converting 60% of current Energy Shield into armour. Aim for roughly 5,000 Energy Shield before Chaos Inoculation near 85. Never combine it with Heavy Buffer.",
       "facts": [
         "Ruzhan attacks when you cast a damaging spell such as Frost Bomb.",
         "Heavy Buffer must never be allocated with Chaos Inoculation.",
@@ -2238,7 +2343,7 @@
         "Skeletal Cleric requires level 52, but its base gem drops at level 53; keep Skeletal Reaver through 52 and add Cleric at 68.",
         "Freezing Mark joins at 38 and stays at gem level 1 with Mark for Death I while the break-armour ring is equipped; drop the Mark link at 68 when Evergrasping Ring replaces it.",
         "Kelari, Ruzhan and Discipline reserve Spirit with no numeric cost in the pinned data; confirm the Skills panel total and drop extra skeleton copies first if short.",
-        "Bones of Ullr adds 20-30% increased Reservation Efficiency of Skills which create Undead Minions; Lord of Horrors adds 12% for minion skills."
+        "Lord of Horrors adds 12% increased Reservation Efficiency of Minion Skills; the recommended rare boots do not add a reservation multiplier."
       ]
     },
     "bossing": {
@@ -2297,9 +2402,17 @@
         "Marked Volcano-ignite Gas Arrow cloud detonation UNVERIFIED because pinned Gas Arrow requires a Detonator hit; moved Freezing Mark and Mark for Death I to level 38 with the break-armour ring, kept them at 52, deferred Skeletal Cleric to 68 and kept Skeletal Reaver at 52.",
         "Corrected bossing copy to Ruzhan's Gambit and pinned Kelari/Ruzhan mechanics with explicit UNVERIFIED notes, clarified the level-100 Prolonged Duration II manual fallback, and fixed the level-100 tree-fill wording."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-17",
+      "notes": [
+        "Added Frost Bomb to the maps and endgame links and allocated Ruzhan's Gambit with the second trial; Ruzhan now uses Bidding II and Long Fuse II, the curse uses Heightened Curse and Efficiency II, and the skeleton links use Last Gasp, Muster and Feeding Frenzy II.",
+        "Switched the maps-archon boots to rare Bound Sandals and the endgame body and boots to a rare Vile Robe and Sandsworn Sandals, added a second Evergrasping Ring at level 100, and moved the Chaos Inoculation tree to Pure Energy and Enhanced Barrier."
+      ]
     }
   ],
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "gear": {
     "campaign-spark": [
       {
@@ -2895,16 +3008,15 @@
       },
       {
         "slot": "Boots",
-        "base": "Bones of Ullr",
-        "rarity": "UNIQUE",
+        "base": "Rare Bound Sandals",
+        "rarity": "RARE",
         "ilvl": 70,
         "budget": "authored",
         "mods": [
-          "(5-15)% increased Movement Speed",
-          "(40-60)% increased Energy Shield",
-          "+(20-40) to maximum Life",
-          "+(20-40) to maximum Mana",
-          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+          "30% increased Movement Speed",
+          "+80 to maximum Energy Shield",
+          "+40% to Fire Resistance",
+          "+25% to Lightning Resistance"
         ]
       },
       {
@@ -2996,16 +3108,17 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Enfolding Dawn",
-        "rarity": "UNIQUE",
+        "base": "Rare Vile Robe",
+        "rarity": "RARE",
         "ilvl": 84,
         "budget": "authored",
         "mods": [
-          "(50-100)% increased Armour and Energy Shield",
-          "+100 to Spirit",
-          "+(10-20)% to all Elemental Resistances",
-          "Gain no inherent bonus from Intelligence"
-        ]
+          "300 to maximum Energy Shield",
+          "+40 to Spirit",
+          "+40% to Fire Resistance",
+          "+35% to Lightning Resistance"
+        ],
+        "note": "Silks of Veneration is an optional unique upgrade if the Spirit total allows it."
       },
       {
         "slot": "Gloves",
@@ -3021,16 +3134,15 @@
       },
       {
         "slot": "Boots",
-        "base": "Bones of Ullr",
-        "rarity": "UNIQUE",
+        "base": "Rare Sandsworn Sandals",
+        "rarity": "RARE",
         "ilvl": 84,
         "budget": "authored",
         "mods": [
-          "(5-15)% increased Movement Speed",
-          "(40-60)% increased Energy Shield",
-          "+(20-40) to maximum Life",
-          "+(20-40) to maximum Mana",
-          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+          "30% increased Movement Speed",
+          "+120 to maximum Energy Shield",
+          "+40% to Lightning Resistance",
+          "+35% to Cold Resistance"
         ]
       },
       {
@@ -3123,16 +3235,17 @@
       },
       {
         "slot": "Body Armour",
-        "base": "Enfolding Dawn",
-        "rarity": "UNIQUE",
+        "base": "Rare Vile Robe",
+        "rarity": "RARE",
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "(50-100)% increased Armour and Energy Shield",
-          "+100 to Spirit",
-          "+(10-20)% to all Elemental Resistances",
-          "Gain no inherent bonus from Intelligence"
-        ]
+          "350 to maximum Energy Shield",
+          "+40 to Spirit",
+          "+45% to Fire Resistance",
+          "+45% to Lightning Resistance"
+        ],
+        "note": "Silks of Veneration is an optional unique upgrade if the Spirit and resistance totals allow it."
       },
       {
         "slot": "Gloves",
@@ -3148,16 +3261,15 @@
       },
       {
         "slot": "Boots",
-        "base": "Bones of Ullr",
-        "rarity": "UNIQUE",
+        "base": "Rare Sandsworn Sandals",
+        "rarity": "RARE",
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "(5-15)% increased Movement Speed",
-          "(40-60)% increased Energy Shield",
-          "+(20-40) to maximum Life",
-          "+(20-40) to maximum Mana",
-          "(20-30)% increased Reservation Efficiency of Skills which create Undead Minions"
+          "35% increased Movement Speed",
+          "+150 to maximum Energy Shield",
+          "+45% to Lightning Resistance",
+          "+45% to Cold Resistance"
         ]
       },
       {
@@ -3173,14 +3285,13 @@
       },
       {
         "slot": "Ring 2",
-        "base": "Rare Prismatic Ring",
-        "rarity": "RARE",
+        "base": "Evergrasping Ring",
+        "rarity": "UNIQUE",
         "ilvl": 88,
         "budget": "authored",
         "mods": [
-          "+18% to all Elemental Resistances",
-          "Minions deal 20% increased Damage",
-          "120 to maximum Energy Shield"
+          "Allies in your Presence Gain (15-25)% of Damage as Extra Chaos Damage",
+          "Enemies in your Presence Gain (6-12)% of Damage as Extra Chaos Damage"
         ]
       },
       {
