@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { readDeployEnv } from './scripts/deploy-env.mjs';
 import { parsePreviewInfo } from './src/ui/preview-info.ts';
-import { SITE_ORIGIN } from './src/core/site.ts';
+import { SITE_ORIGIN, siteOriginForEnv } from './src/core/site.ts';
 import { siteGraph } from './src/core/seo.ts';
 import { buildGuidePath, parseBuildGuidePath } from './src/core/build-urls.ts';
 import { RELEASES } from './src/content/changelog.ts';
@@ -26,6 +26,7 @@ const pkg = JSON.parse(
 ) as { version: string };
 
 const deployEnv = readDeployEnv();
+const deployOrigin = siteOriginForEnv(deployEnv);
 const commitSha = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || '';
 // The preview branch records actual merge outcomes in its own commit. Cloudflare
 // supplies that commit's SHA separately; embedding it in the file would be circular.
@@ -196,7 +197,7 @@ export default defineConfig({
     tailwindcss(),
     docsIndexPlugin(),
     deployEnvironmentPlugin(deployEnv, guidePages),
-    buildGuidePagesPlugin(root, guidePages),
+    buildGuidePagesPlugin(root, guidePages, deployOrigin),
     officialAssetsPlugin,
     poe1ItemIconsPlugin,
     poe2ItemIconsPlugin,
@@ -205,6 +206,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ENV__: JSON.stringify(deployEnv),
+    __SITE_ORIGIN__: JSON.stringify(deployOrigin),
     __COMMIT_SHA__: JSON.stringify(commitSha),
     __PREVIEW_INFO__: JSON.stringify(previewInfo),
   },

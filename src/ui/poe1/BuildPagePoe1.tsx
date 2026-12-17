@@ -39,7 +39,7 @@ import { checkpointTreeOptions, resolveCheckpointTree } from './tree-progression
 import { buildGuideTitle } from './build-title.ts';
 import { PageHeading } from '../PageHeading.tsx';
 import { JsonLd } from '../seo/JsonLd.tsx';
-import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { deployedSiteOrigin, truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
 import {
   BUILD_GUIDE_OG_HEIGHT,
@@ -216,7 +216,7 @@ function BuildGuideBody({ build }: { build: Build }) {
     description: truncateDescription(build.summary),
     canonicalPath: buildGuidePath('poe1', build.id),
     ogType: 'article',
-    ogImage: buildGuideSocialImageUrl(build.id),
+    ogImage: buildGuideSocialImageUrl(build.id, deployedSiteOrigin()),
     ogImageAlt: `${build.name} key art`,
     ogImageWidth: BUILD_GUIDE_OG_WIDTH,
     ogImageHeight: BUILD_GUIDE_OG_HEIGHT,

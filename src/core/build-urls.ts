@@ -15,8 +15,8 @@ export function buildGuidePath(game: BuildGame, id: string): string {
   return `/build/${game}/${encodeURIComponent(id)}.html`;
 }
 
-export function buildGuideUrl(game: BuildGame, id: string): string {
-  return `${SITE_ORIGIN}${buildGuidePath(game, id)}`;
+export function buildGuideUrl(game: BuildGame, id: string, origin = SITE_ORIGIN): string {
+  return `${origin}${buildGuidePath(game, id)}`;
 }
 
 /** JPEG social card derived from the guide's WebP cover. */
@@ -24,8 +24,8 @@ export function buildGuideSocialImagePath(id: string): string {
   return `/builds/og/${encodeURIComponent(id)}.jpg`;
 }
 
-export function buildGuideSocialImageUrl(id: string): string {
-  return `${SITE_ORIGIN}${buildGuideSocialImagePath(id)}`;
+export function buildGuideSocialImageUrl(id: string, origin = SITE_ORIGIN): string {
+  return `${origin}${buildGuideSocialImagePath(id)}`;
 }
 
 export function parseBuildGuidePath(pathname: string): { game: BuildGame; id: string } | null {

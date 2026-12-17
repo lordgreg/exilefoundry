@@ -49,12 +49,16 @@ function upsertMetaTag(
  * only when the template already carries one, keeping development builds
  * canonical-free in the same way as every other page.
  */
-export function renderBuildGuideHtml(template: string, guide: BuildGuidePreview): string {
+export function renderBuildGuideHtml(
+  template: string,
+  guide: BuildGuidePreview,
+  origin = SITE_ORIGIN,
+): string {
   const title = buildGuideTitle(guide.name);
   const description = truncateDescription(guide.summary);
   const canonicalPath = buildGuidePath(guide.game, guide.id);
-  const url = buildGuideUrl(guide.game, guide.id);
-  const image = buildGuideSocialImageUrl(guide.id);
+  const url = buildGuideUrl(guide.game, guide.id, origin);
+  const image = buildGuideSocialImageUrl(guide.id, origin);
   const imageAlt = `${guide.name} key art`;
 
   let html = template;
@@ -78,7 +82,7 @@ export function renderBuildGuideHtml(template: string, guide: BuildGuidePreview)
   if (canonicalPattern.test(html)) {
     html = html.replace(
       canonicalPattern,
-      `<link rel="canonical" href="${escapeHtml(`${SITE_ORIGIN}${canonicalPath}`)}" />`,
+      `<link rel="canonical" href="${escapeHtml(`${origin}${canonicalPath}`)}" />`,
     );
   }
   return html;

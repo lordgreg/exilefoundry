@@ -87,6 +87,29 @@ describe('static build guide pages', () => {
     expect(html).not.toContain('/brand/og-image.png');
   });
 
+  it('uses the deployment origin for preview and DEV metadata', () => {
+    const html = renderBuildGuideHtml(
+      TEMPLATE,
+      {
+        game: 'poe2',
+        id: 'djinn-minion-disciple-of-varashta',
+        name: 'Djinn Minion Disciple of Varashta',
+        summary: 'Command Kelari and Ruzhan while skeletons handle the battlefield.',
+      },
+      'https://preview.exilefoundry.app',
+    );
+
+    expect(html).toContain(
+      '<meta property="og:url" content="https://preview.exilefoundry.app/build/poe2/djinn-minion-disciple-of-varashta.html" />',
+    );
+    expect(html).toContain(
+      '<meta property="og:image" content="https://preview.exilefoundry.app/builds/og/djinn-minion-disciple-of-varashta.jpg" />',
+    );
+    expect(html).toContain(
+      '<link rel="canonical" href="https://preview.exilefoundry.app/build/poe2/djinn-minion-disciple-of-varashta.html" />',
+    );
+  });
+
   it('escapes authored text and leaves development shells canonical-free', () => {
     const template = TEMPLATE.replace(/<link rel="canonical"[^>]*>/, '');
     const html = renderBuildGuideHtml(template, {

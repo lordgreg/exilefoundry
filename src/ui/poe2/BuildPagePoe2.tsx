@@ -40,7 +40,7 @@ import { allocatedAscendancyAwards } from './poe2-ascendancy.ts';
 import { usePoe2AscendancyIds } from './poe2-tree-geometry.ts';
 import { poe2TrialMilestone } from './poe2-trials.ts';
 import { JsonLd } from '../seo/JsonLd.tsx';
-import { truncateDescription, usePageMeta } from '../seo/meta.ts';
+import { deployedSiteOrigin, truncateDescription, usePageMeta } from '../seo/meta.ts';
 import { breadcrumbNode, buildArticleNode } from '../../core/seo.ts';
 import {
   BUILD_GUIDE_OG_HEIGHT,
@@ -504,7 +504,7 @@ export default function BuildPagePoe2() {
     description: truncateDescription(selected.summary),
     canonicalPath: buildGuidePath('poe2', selected.id),
     ogType: 'article',
-    ogImage: buildGuideSocialImageUrl(selected.id),
+    ogImage: buildGuideSocialImageUrl(selected.id, deployedSiteOrigin()),
     ogImageAlt: `${selected.name} key art`,
     ogImageWidth: BUILD_GUIDE_OG_WIDTH,
     ogImageHeight: BUILD_GUIDE_OG_HEIGHT,

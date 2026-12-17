@@ -6,6 +6,7 @@ import {
   renderBuildGuideHtml,
   type BuildGuidePreview,
 } from '../../src/core/build-guide-page.ts';
+import { SITE_ORIGIN } from '../../src/core/site.ts';
 
 export type { BuildGuidePreview };
 
@@ -50,6 +51,7 @@ export function loadBuildGuidePreviews(root: string): BuildGuidePreview[] {
 export function buildGuidePagesPlugin(
   root: string,
   guides: readonly BuildGuidePreview[],
+  origin = SITE_ORIGIN,
 ): Plugin {
   const templatePath = resolve(root, 'build.html');
   const byRoute = new Map(guides.map((guide) => [`${guide.game}/${guide.id}`, guide]));
@@ -69,7 +71,7 @@ export function buildGuidePagesPlugin(
         if (!guide) return next();
         try {
           const template = readFileSync(templatePath, 'utf8');
-          const html = renderBuildGuideHtml(template, guide);
+          const html = renderBuildGuideHtml(template, guide, origin);
           void server.transformIndexHtml(rawUrl, html).then((transformed) => {
             response.statusCode = 200;
             response.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -87,7 +89,7 @@ export function buildGuidePagesPlugin(
       for (const guide of guides) {
         const target = resolve(outDir, buildGuidePath(guide.game, guide.id).replace(/^\//, ''));
         mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, renderBuildGuideHtml(template, guide));
+        writeFileSync(target, renderBuildGuideHtml(template, guide, origin));
       }
     },
   };
