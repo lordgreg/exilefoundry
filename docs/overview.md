@@ -23,7 +23,7 @@ Guide snapshots describe the authored configuration. They do not prove a build i
 
 ## How editorial ratings work
 
-ExileFoundry publishes five independent 1–10 editorial ratings: **tankiness**, **single target**, **map clear**, **cost** (10 = cheapest), and **campaign leveling** (nullable). The four endgame axes derive a `C/B/A/S/S+` medal; campaign leveling is rated separately and never moves the medal.
+ExileFoundry publishes five independent 1–10 editorial ratings: **tankiness**, **single target**, **map clear**, **cost** (10 = cheapest), and **campaign leveling** (nullable). The four endgame axes derive the `C/B/A/S/S+` medal using the Endgame bossing tier weights (45% boss damage, 25% tankiness, 20% clear, 10% cost); campaign leveling is rated separately and never moves the medal.
 
 Each rating is backed by a `ratingEvidence` record (`VERIFIED`, `REVIEWED`, `ESTIMATED`, or `UNMEASURED`) with rationale, evidence, and limitations. Scores of 9 or 10 require dimension-specific evidence, a same-stage comparator, and a named human sign-off. See [Methodology](./methodology.html) and [Validation](./validation.html) for the full details.
 

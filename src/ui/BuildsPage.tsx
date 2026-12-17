@@ -356,8 +356,8 @@ export default function BuildsPage({ game = 'poe1' }: { game?: GameId }) {
       countLabel={`${entries.length} ${entries.length === 1 ? 'build' : 'builds'}`}
       note={
         <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-400">
-          The optional medal summarizes the tankiness and cost ratings, not a performance
-          gate.{' '}
+          The optional medal is the Endgame tier grade, weighted from boss damage,
+          tankiness, clear and cost — campaign leveling never affects it.{' '}
           <a
             href={RATING_METHODOLOGY_URL}
             target="_blank"

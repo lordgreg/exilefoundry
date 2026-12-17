@@ -207,6 +207,15 @@ export function scoreForCategory(
   return Math.round((total / 100) * 100) / 100;
 }
 
+/** Weighted category score and its letter grade, when the build is eligible. */
+export function gradeForCategory(
+  build: Pick<TierListBuild, 'ratings' | 'tags'>,
+  categoryId: TierListCategoryId,
+): { score: number; tier: TierGrade } | undefined {
+  const score = scoreForCategory(build, categoryId);
+  return score === undefined ? undefined : { score, tier: tierForScore(score) };
+}
+
 /** Rank every eligible build, highest score first with stable tie-breaks. */
 export function rankTierList(
   builds: readonly TierListBuild[],

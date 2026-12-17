@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalRatings, medalFor } from './ratings.ts';
+import { canonicalRatings, endgameRatingFor, medalFor } from './ratings.ts';
 
 describe('canonical ratings', () => {
   it('keeps the authored numbers, including optional axes', () => {
@@ -22,17 +22,28 @@ describe('canonical ratings', () => {
 });
 
 describe('medal', () => {
-  it('derives the medal from tankiness and cost', () => {
-    expect(medalFor({ tankiness: 10, cost: 10 })).toBe('S+');
-    expect(medalFor({ tankiness: 9, cost: 9 })).toBe('S');
-    expect(medalFor({ tankiness: 10, cost: 4 })).toBe('B');
-    expect(medalFor({ tankiness: 4, cost: 7 })).toBe('C');
+  it('derives the medal from the weighted Endgame tier grade', () => {
+    const perfect = { tankiness: 10, singleTarget: 10, clear: 10, cost: 10 };
+    expect(medalFor(perfect)).toBe('S+');
+    expect(endgameRatingFor(perfect)).toEqual({ medal: 'S+', score: 10 });
+
+    const strong = { tankiness: 8, singleTarget: 8, clear: 8, cost: 7 };
+    expect(medalFor(strong)).toBe('S');
+
+    const solid = { tankiness: 7, singleTarget: 7, clear: 7, cost: 7 };
+    expect(medalFor(solid)).toBe('A');
+
+    const steady = { tankiness: 6, singleTarget: 7, clear: 7, cost: 6 };
+    expect(medalFor(steady)).toBe('B');
+
+    const weak = { tankiness: 4, singleTarget: 5, clear: 6, cost: 3 };
+    expect(medalFor(weak)).toBe('C');
   });
 
-  it('ignores the optional editorial axes', () => {
-    const ratings = { tankiness: 8, cost: 8 };
-    expect(medalFor({ ...ratings, singleTarget: 1, clear: 10, leveling: 1 })).toBe(
-      medalFor(ratings),
-    );
+  it('ignores campaign leveling and requires all four endgame axes', () => {
+    const ratings = { tankiness: 8, singleTarget: 8, clear: 8, cost: 7 };
+    expect(medalFor({ ...ratings, leveling: 1 })).toBe(medalFor(ratings));
+    expect(medalFor({ ...ratings, leveling: 10 })).toBe(medalFor(ratings));
+    expect(medalFor({ tankiness: 8, cost: 8 })).toBeUndefined();
   });
 });
