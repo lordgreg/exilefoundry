@@ -36,6 +36,15 @@ describe('static build guide pages', () => {
       id: 'djinn-minion-disciple-of-varashta',
     });
     expect(parseBuildGuidePath('/build/poe1/absolution-guardian.html')?.game).toBe('poe1');
+    // Cloudflare Pages (dev/preview) redirects ".html" to the extensionless URL.
+    expect(parseBuildGuidePath('/build/poe2/djinn-minion-disciple-of-varashta')).toEqual({
+      game: 'poe2',
+      id: 'djinn-minion-disciple-of-varashta',
+    });
+    expect(parseBuildGuidePath('/build/poe1/absolution-guardian')).toEqual({
+      game: 'poe1',
+      id: 'absolution-guardian',
+    });
     expect(parseBuildGuidePath('/build.html')).toBeNull();
     expect(buildGuideSocialImagePath('absolution-guardian')).toBe(
       '/builds/og/absolution-guardian.jpg',

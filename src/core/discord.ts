@@ -71,7 +71,8 @@ export function guideCoverUrl(buildId: string): string {
 
 /** The build a starter message belongs to, parsed from its guide link. */
 export function parseGuideBuildId(content: string): string | undefined {
-  const staticLink = /https?:\/\/[^\s)]*\/build\/(?:poe1|poe2)\/([a-z0-9-]+)\.html/.exec(content);
+  const staticLink =
+    /https?:\/\/[^\s)]*\/build\/(?:poe1|poe2)\/([a-z0-9-]+)(?:\.html)?(?=[?#\s)>]|$)/.exec(content);
   if (staticLink) return staticLink[1];
   const legacyLink = /https?:\/\/[^\s)]*\/build\.html(?:\?[^\s)#]*)?#build=([a-z0-9-]+)/.exec(content);
   return legacyLink?.[1];

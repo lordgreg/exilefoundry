@@ -29,7 +29,9 @@ export function buildGuideSocialImageUrl(id: string): string {
 }
 
 export function parseBuildGuidePath(pathname: string): { game: BuildGame; id: string } | null {
-  const match = /^\/build\/(poe1|poe2)\/([a-z0-9-]+)\.html$/.exec(pathname);
+  // Cloudflare Pages redirects "*.html" URLs to their extensionless form
+  // (pretty URLs), while GitHub Pages serves the literal ".html" files.
+  const match = /^\/build\/(poe1|poe2)\/([a-z0-9-]+)(?:\.html)?$/.exec(pathname);
   if (!match) return null;
   return { game: match[1] as BuildGame, id: decodeURIComponent(match[2]!) };
 }

@@ -89,6 +89,9 @@ describe('feedback post text', () => {
 
     expect.soft(message.content).toContain(newLink);
     expect.soft(parseGuideBuildId(newLink)).toBe(build.id);
+    expect(
+      parseGuideBuildId('https://preview.exilefoundry.app/build/poe2/arc-stormweaver'),
+    ).toBe(build.id);
     expect(parseGuideBuildId(oldLink)).toBe(build.id);
     expect(forumThreadPayload(BUILD, 'poe1').message.content).toContain(
       'https://exilefoundry.app/build/poe1/flicker-strike-slayer.html',
