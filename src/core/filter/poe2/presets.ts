@@ -211,6 +211,8 @@ function mediaFor(priority: string): Poe2StyleAction[] {
         { action: 'PlayAlertSound', values: [3, 150] },
         { action: 'MinimapIcon', values: [1, 'Blue', 'Triangle'] },
       ];
+    case 'gear-magic-flask':
+      return [{ action: 'MinimapIcon', values: [1, 'Blue', 'Triangle'] }];
     case 'gear-unique-flask':
       return [
         { action: 'PlayAlertSound', values: [4, 200] },
@@ -276,7 +278,7 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
                     : priority === 'gear-unique' || priority === 'gear-unique-flask'
                       ? 'unique'
                       : priority === 'gear-flask' ? 'equipment'
-                        : priority === 'gear-magic' ? 'magic'
+                        : priority === 'gear-magic' || priority === 'gear-magic-flask' ? 'magic'
                           : priority === 'gear-normal' ? 'normal'
                             : 'fallback';
   const colors = themeColors(selection.theme ?? DEFAULT_THEME, role);
@@ -597,7 +599,7 @@ function gearStylePriority(
   const jewellery = (JEWELLERY_CLASSES as readonly string[]).includes(className);
   const armour = (ARMOUR_CLASSES as readonly string[]).includes(className);
   if (kind === 'unique') return flask ? 'gear-unique-flask' : 'gear-unique';
-  if (kind === 'magic') return flask ? 'gear-flask' : 'gear-magic';
+  if (kind === 'magic') return flask ? 'gear-magic-flask' : 'gear-magic';
   if (kind === 'normal') return 'gear-normal';
   if (flask) return 'gear-flask';
   if (jewellery) return 'gear-accessory';

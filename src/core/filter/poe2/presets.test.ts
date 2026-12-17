@@ -466,6 +466,45 @@ describe('PoE 2 preset rule composition', () => {
     }).match?.action).toBe('Hide');
   });
 
+  it('styles magic life and mana flasks as magic, not rare', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'campaign',
+      strictness: 'soft',
+      theme: 'rarity',
+    });
+    const expected = themeColors('rarity', 'magic');
+    for (const className of ['Life Flasks', 'Mana Flasks']) {
+      const rule = filter.rules.find((entry) =>
+        entry.action === 'Show' &&
+        entry.conditions.some(
+          (condition) => condition.condition === 'Class' && condition.value === className,
+        ) &&
+        entry.conditions.some(
+          (condition) => condition.condition === 'Rarity' && condition.value === 'Magic',
+        ),
+      );
+      expect(rule, className).toBeDefined();
+      expect(rule?.styles).toContainEqual({
+        action: 'SetTextColor',
+        values: expected.textColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'SetBorderColor',
+        values: expected.borderColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'SetBackgroundColor',
+        values: expected.backgroundColor,
+      });
+      expect(rule?.styles).toContainEqual({
+        action: 'MinimapIcon',
+        values: [1, 'Blue', 'Triangle'],
+      });
+      expect(rule?.styles.some((style) => style.action === 'PlayAlertSound')).toBe(false);
+    }
+  });
+
   it('adds sounds, effects and minimap icons, and strips them for the muted theme', () => {
     const settings = {
       mode: 'family' as const,
