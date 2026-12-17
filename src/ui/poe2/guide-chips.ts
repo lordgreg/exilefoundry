@@ -16,9 +16,31 @@ export function titleCase(slug: string): string {
     .join(' ');
 }
 
-/** The guide's family and season as catalogue-style chips. */
+/**
+ * Uniques authored anywhere in the guide. The draft treats any authored unique
+ * as a requirement, matching the tier list's SSF rule.
+ */
+export function poe2RequiredUniques(guide: Pick<Poe2Guide, 'gear'>): string[] {
+  return [
+    ...new Set(
+      Object.values(guide.gear ?? {})
+        .flat()
+        .filter((item) => item.rarity === 'UNIQUE')
+        .map((item) => item.base),
+    ),
+  ];
+}
+
+/** The guide's SSF claim, family and season as catalogue-style chips. */
 export function guideChips(guide: Poe2Guide): BuildChip[] {
   const chips: BuildChip[] = [];
+  if (poe2RequiredUniques(guide).length === 0) {
+    chips.push({
+      kind: 'ssf',
+      label: 'SSF',
+      title: 'No required unique; self-found gear can supply the setup.',
+    });
+  }
   if (guide.family) chips.push({ kind: 'playstyle', label: titleCase(guide.family) });
   if (guide.season) chips.push({ kind: 'season', label: titleCase(guide.season) });
   return chips;
