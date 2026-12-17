@@ -54,9 +54,9 @@ const ROOT_IDS = ['leveling', 'maps', 'endgame'] as const;
 const SECTIONS: readonly GuideSection[] = [
   { id: 'introduction', label: 'Introduction' },
   { id: 'guide', label: 'Guide' },
+  { id: 'gems', label: 'Gems', nested: true },
   { id: 'tree', label: 'Passive Tree', nested: true },
   { id: 'gear', label: 'Gear', nested: true },
-  { id: 'gems', label: 'Gems', nested: true },
   { id: 'ascendancy', label: 'Ascendancy', nested: true },
   { id: 'build-files', label: 'Build & Loot Filter' },
   { id: 'changelog', label: 'Changelog' },
