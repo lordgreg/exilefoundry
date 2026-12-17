@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: dev-preview
+  group: preview
   cancel-in-progress: true
 
 permissions:
@@ -49,7 +49,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # Execute the script from the trusted develop checkout, never from an
           # included PR. This job does not execute build or test scripts.
-          node scripts/ci/dev-preview.mjs
+          node scripts/ci/preview.mjs
       - uses: actions/upload-artifact@v7
         if: steps.merge.outputs.unchanged != 'true'
         with:

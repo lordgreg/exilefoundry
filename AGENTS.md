@@ -71,7 +71,7 @@ place review screenshots in `public/` or another production bundle.
 Feature branches target `develop`; the owner merges the green PR. `develop`
 deploys automatically to DEV (Cloudflare Pages,
 `https://dev.exilefoundry.app`). A derived `preview` branch is rebuilt from
-`develop` plus all eligible open PRs labelled `dev-preview` and is served on
+`develop` plus all eligible open PRs labelled `preview` and is served on
 `https://preview.exilefoundry.app`. `master` is the production baseline, and
 **merging to `master` never deploys**:
 
@@ -91,8 +91,8 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 
 - The required PR check is the `CI` workflow's `Required validation` job. Rename
   the workflow and the job together with the branch ruleset.
-- `preview` is rebuilt by `dev-preview.yml` from `develop` plus all eligible open
-  PRs labelled `dev-preview`, in ascending PR-number order; removing a label
+- `preview` is rebuilt by `preview.yml` from `develop` plus all eligible open
+  PRs labelled `preview`, in ascending PR-number order; removing a label
   removes that PR from the preview. Validation runs with read-only permissions;
   the publish job alone can update the preview branch.
 - There is still one Cloudflare Pages project and one GitHub Pages site:
@@ -102,7 +102,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 
 ### On-demand DEV preview
 
-- The owner can add `dev-preview` to multiple open PRs targeting `develop`
+- The owner can add `preview` to multiple open PRs targeting `develop`
   from branches in this repository. The workflow rebuilds from the latest
   `develop`, attempting each eligible PR in ascending PR-number order.
 - A conflicting PR is skipped without removing its label. The workflow updates
@@ -131,7 +131,7 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | every PR, `workflow_dispatch` | `Core validation`: `yaml:validate`, preset and build compilation, tests, `tsc -b`, build, generated-data integrity. Detects changed areas and calls the specialist checks below (comprehensive for `master` promotion PRs). Exposes the stable required check `Required validation`. |
-| `dev-preview.yml` | PR label/update/closure, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus all eligible labelled PRs in ascending PR-number order, reports and skips conflicts, validates the combined result, and force-pushes it for the `preview.exilefoundry.app` branch alias. |
+| `preview.yml` | PR label/update/closure, `develop` push, manual | Rebuilds the derived `preview` branch from `develop` plus all eligible labelled PRs in ascending PR-number order, reports and skips conflicts, validates the combined result, and force-pushes it for the `preview.exilefoundry.app` branch alias. |
 | `validate-assets.yml` | called by `ci`, weekly, manual | Asset registry, licensing and provenance tests plus the synthetic inventory coverage report. |
 | `deploy.yml` | called by `release.yml` only | Reusable production deploy: `npm test` + `npm run build` with `DEPLOY_ENV=production`, then publish to GitHub Pages. |
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog and announces it in the community Discord when `DISCORD_ANNOUNCEMENTS_WEBHOOK` is set. |
