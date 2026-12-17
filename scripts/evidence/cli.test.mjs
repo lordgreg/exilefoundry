@@ -47,6 +47,59 @@ test('batch import, metadata, deduplication, cross-game rejection, single target
     assert.ok(existsSync(folder + '/analysis.md'));
   } finally { rmSync(folder, { recursive: true, force: true }); }
 });
+test('file import infers mode from filename and explicit mode overrides it', () => {
+  for (const [filename, expected, extra] of [
+    ['poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt', 'trade', []],
+    ['poe2-conquerorsofwraeclastssf-hollow-focus-martial-artist.txt', 'ssf', []],
+    ['poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt', 'ssf', ['--mode', 'ssf']],
+  ]) {
+    const id = 'test-mode-' + randomUUID();
+    const folder = `.cache/evidence/poe2/${id}`;
+    try {
+      mkdirSync(folder, { recursive: true });
+      const file = `${folder}/${filename}`;
+      writeFileSync(file, code('poe2', 50, '1,2') + '\n');
+      const output = run('import', 'poe2', id, '', ['--file', file, ...extra]);
+      assert.match(output, /Version: 1\.0\.0/);
+      assert.match(output, new RegExp(`League:\\s+conquerors-of-wraeclast`));
+      assert.match(output, new RegExp(`Mode:\\s+${expected}`));
+      const result = read(folder + '/analysis.json');
+      assert.equal(result.cohorts[0].identity.mode, expected);
+    } finally { rmSync(folder, { recursive: true, force: true }); }
+  }
+});
+test('interactive context summary asks once and includes version, league and inferred mode', () => {
+  const r = spawnSync('python3', ['-c', `
+import io, sys
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, 'scripts/evidence')
+import cli
+args = cli.argparse.Namespace(game='poe2', patch=None, league=None, mode=None,
+    file=Path('poe2-conquerorsofwraeclastssf-hollow-focus-martial-artist.txt'))
+prompts = []
+def answer_yes(prompt):
+    prompts.append(prompt)
+    return 'y'
+out = io.StringIO()
+with redirect_stdout(out), patch.object(cli, 'context_defaults', return_value={'patch': '1.0.0', 'league': 'conquerors-of-wraeclast'}), patch('builtins.input', answer_yes):
+    assert cli.confirm_context(args, True) is True
+assert len(prompts) == 1, prompts
+assert prompts[0].startswith('Correct?')
+text = out.getvalue()
+assert 'Version: 1.0.0' in text
+assert 'League:  conquerors-of-wraeclast' in text
+assert 'Mode:    ssf' in text
+assert args.patch == '1.0.0' and args.league == 'conquerors-of-wraeclast' and args.mode == 'ssf'
+args2 = cli.argparse.Namespace(game='poe2', patch=None, league=None, mode=None,
+    file=Path('poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt'))
+with patch.object(cli, 'context_defaults', return_value={'patch': '1.0.0', 'league': 'conquerors-of-wraeclast'}), patch('builtins.input', lambda prompt: 'n'):
+    assert cli.confirm_context(args2, True) is False
+assert args2.mode is None
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
 test('both game formats and real authored guide comparison', () => {
   for (const [game, id, level] of [['poe1', 'absolution-guardian', 12], ['poe2', 'minion-army-spirit-walker', 1]]) {
     // Never touch owner evidence: use a temporary cloned guide ID.
@@ -87,20 +140,30 @@ test('repository PoB exports decode with active character level and gear coverag
     } finally { rmSync(local, { recursive: true, force: true }); }
   }
 });
-test('startup confirms pinned context, allows overrides, and file input needs no snapshot', () => {
+test('startup confirms pinned context once, allows overrides, and file input needs no snapshot', () => {
   const r = spawnSync('python3', ['-c', `
-import sys
+import io, sys
+from contextlib import redirect_stdout
 from unittest.mock import patch
 from argparse import Namespace
 sys.path.insert(0, 'scripts/evidence')
 from cli import confirm_context
-args = Namespace(game='poe2', patch=None, league=None)
-with patch('builtins.input', side_effect=['', 'n', 'historical-league']) as prompt:
-    confirm_context(args, True)
-    assert 'Current patch: 1.0.0' in prompt.call_args_list[0].args[0]
-    assert 'Current league: conquerors-of-wraeclast' in prompt.call_args_list[1].args[0]
+args = Namespace(game='poe2', patch=None, league=None, mode=None, file=None)
+out = io.StringIO()
+with redirect_stdout(out), patch('builtins.input', return_value='y') as prompt:
+    assert confirm_context(args, True) is True
+assert prompt.call_count == 1
 assert args.patch == '1.0.0'
-assert args.league == 'historical-league'
+assert args.league == 'conquerors-of-wraeclast'
+assert args.mode == 'unknown'
+assert 'Version: 1.0.0' in out.getvalue()
+assert 'League:  conquerors-of-wraeclast' in out.getvalue()
+assert 'Mode:    unknown' in out.getvalue()
+args_override = Namespace(game='poe2', patch='1.0.0', league='historical-league', mode='ssf', file=None)
+with redirect_stdout(io.StringIO()), patch('builtins.input', return_value='y'):
+    assert confirm_context(args_override, True) is True
+assert args_override.league == 'historical-league'
+assert args_override.mode == 'ssf'
 `], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const id = 'test-' + randomUUID();
@@ -113,6 +176,7 @@ assert args.league == 'historical-league'
     const report = read(local + '/analysis.json');
     assert.equal(report.cohorts[0].identity.patch, '1.0.0');
     assert.equal(report.cohorts[0].identity.league, 'conquerors-of-wraeclast');
+    assert.equal(report.cohorts[0].identity.mode, 'trade');
     assert.deepEqual(report.cohorts[0].levels.map(x => x.level), [17, 100]);
     assert.equal(report.cohorts[0].levels[0].provenance[0].metadata.snapshot, 'unknown');
   } finally { rmSync(file, { force: true }); rmSync(local, { recursive: true, force: true }); }
