@@ -12,8 +12,17 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react';
-import type { View } from '../tree-view.ts';
-import { boundsOf, centerView, fitView, focalPoint, panView, zoomView } from '../tree-view.ts';
+import type { PointerPair, View } from '../tree-view.ts';
+import {
+  boundsOf,
+  centerView,
+  fitView,
+  focalPoint,
+  panView,
+  pinchView,
+  pointerPair,
+  zoomView,
+} from '../tree-view.ts';
 import { useAnimatedView } from '../tree-view-animation.ts';
 import { directionForKey, nextNodeInDirection } from '../tree-keyboard.ts';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
@@ -156,6 +165,11 @@ export default function PassiveTreePoe2({
   const size = useElementSize(svg);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);
+  /** Active touches by pointerId; two drive pinch zoom, one drives pan and tap. */
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ ids: [number, number]; sample: PointerPair } | null>(null);
+  /** Suppresses the synthetic click after a multi-touch gesture. */
+  const pinched = useRef(false);
   const pinned = useRef(false);
   const fittedAllocation = useRef<string | null>(null);
 
@@ -1037,8 +1051,49 @@ export default function PassiveTreePoe2({
     return nearest ? { node: nearest, x: event.clientX, y: event.clientY } : null;
   }, [hitRadius, svg, tree, view]);
 
+  const startPinch = useCallback(() => {
+    const entries = [...pointers.current.entries()];
+    const first = entries[0];
+    const second = entries[1];
+    if (!first || !second) {
+      pinch.current = null;
+      return;
+    }
+    const [firstId, firstPoint] = first;
+    const [secondId, secondPoint] = second;
+    pinch.current = {
+      ids: [firstId, secondId],
+      sample: pointerPair(firstPoint, secondPoint),
+    };
+  }, []);
+
   const onPointerMove = useCallback(
     (event: ReactPointerEvent<SVGSVGElement>) => {
+      const activePointer = pointers.current.get(event.pointerId);
+      if (activePointer) {
+        activePointer.x = event.clientX;
+        activePointer.y = event.clientY;
+      }
+      const activePinch = pinch.current;
+      if (activePinch) {
+        const first = pointers.current.get(activePinch.ids[0]);
+        const second = pointers.current.get(activePinch.ids[1]);
+        const movingPinchPointer =
+          event.pointerId === activePinch.ids[0] || event.pointerId === activePinch.ids[1];
+        if (first && second && movingPinchPointer) {
+          const previous = activePinch.sample;
+          const next = pointerPair(first, second);
+          activePinch.sample = next;
+          const rect = event.currentTarget.getBoundingClientRect();
+          hideTooltip();
+          setView((current) => {
+            if (!current || !tree) return current;
+            const nextView = pinchView(current, previous, next, rect, tree.bounds);
+            return sameView(current, nextView) ? current : nextView;
+          });
+        }
+        return;
+      }
       const last = drag.current;
       if (last) {
         const dx = event.clientX - last.x;
@@ -1064,27 +1119,63 @@ export default function PassiveTreePoe2({
   );
 
   const onPointerLeave = useCallback(() => {
-    drag.current = null;
+    if (!pinch.current) drag.current = null;
     if (!pinned.current) setTooltip(null);
   }, []);
 
   const onPointerDown = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
-    down.current = { x: event.clientX, y: event.clientY };
-    drag.current = down.current;
-    event.currentTarget.setPointerCapture(event.pointerId);
-  }, []);
+    const point = { x: event.clientX, y: event.clientY };
+    pointers.current.set(event.pointerId, point);
+    if (pointers.current.size === 1) {
+      pinched.current = false;
+      down.current = point;
+      drag.current = point;
+    } else {
+      // A second touch starts a pinch instead of panning from the newest finger.
+      pinched.current = true;
+      down.current = null;
+      drag.current = null;
+      hideTooltip();
+      startPinch();
+    }
+    // Touch pointers already get implicit capture on their target. Keep
+    // explicit capture for mouse and pen, so a touch pinch never depends on
+    // recapturing a child target onto the SVG (which failed on iOS Safari).
+    if (event.pointerType !== 'touch') {
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Synthetic or already released pointers cannot be captured.
+      }
+    }
+  }, [hideTooltip, startPinch]);
 
-  const onPointerUp = useCallback(() => {
+  const onPointerUp = useCallback((event: ReactPointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(event.pointerId);
+    pinch.current = null;
     drag.current = null;
-  }, []);
+    if (pointers.current.size >= 2) {
+      startPinch();
+      return;
+    }
+    if (pointers.current.size === 1) {
+      const remaining = [...pointers.current.values()][0];
+      if (remaining) drag.current = { x: remaining.x, y: remaining.y };
+      down.current = null;
+    }
+  }, [startPinch]);
 
   const onPointerCancel = useCallback(() => {
     drag.current = null;
     down.current = null;
+    pointers.current.clear();
+    pinch.current = null;
   }, []);
 
   const onClick = useCallback(
     (event: ReactMouseEvent<SVGSVGElement>) => {
+      // A pinch or a finger left over from one must not select a node.
+      if (pinched.current) return;
       const start = down.current;
       down.current = null;
       // A drag that moved more than a few pixels is a pan, not a click.
@@ -1430,7 +1521,7 @@ export default function PassiveTreePoe2({
         {tree.pointCount} points and {tree.allocatedNotables.length} notables at {label}.
         Hover a node to read it; click to pin it, and scrolling or Escape dismisses
         it. With the tree focused, the arrow keys step between neighbouring nodes
-        and announce them. Scroll to zoom; drag pans once you are zoomed in.{' '}
+        and announce them. Pinch or scroll to zoom; drag pans once you are zoomed in.{' '}
         <span className="text-zinc-300">fit</span> frames the points you took; green
         marks the next step's additions.
       </figcaption>
