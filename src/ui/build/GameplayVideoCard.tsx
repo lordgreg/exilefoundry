@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import type { GameplayVideo } from '../../core/builds/types.ts';
 
 type ThumbnailSource = 'maxres' | 'hq' | 'local';
@@ -26,10 +26,19 @@ export default function GameplayVideoCard({
         : artSrc;
   const showThumbnail = Boolean(thumbnailSrc) && !(source === 'local' && artFailed);
 
-  const handleThumbnailError = () => {
+  const fallbackThumbnail = () => {
     if (source === 'maxres') setSource('hq');
     else if (source === 'hq') setSource('local');
     else setArtFailed(true);
+  };
+
+  const handleThumbnailLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = event.currentTarget;
+    // YouTube answers a missing rendition with HTTP 404 and a decodable 120x90 placeholder JPEG,
+    // so Chromium fires load instead of error and the broken image would otherwise render blank.
+    if (source !== 'local' && naturalWidth <= 120 && naturalHeight <= 90) {
+      fallbackThumbnail();
+    }
   };
 
   return (
@@ -46,7 +55,8 @@ export default function GameplayVideoCard({
             src={thumbnailSrc}
             alt=""
             className="absolute inset-0 h-full w-full object-cover object-center"
-            onError={handleThumbnailError}
+            onLoad={handleThumbnailLoad}
+            onError={fallbackThumbnail}
           />
         )}
         <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
