@@ -11,36 +11,30 @@ import { SITE_ORIGIN } from '../../src/core/site.ts';
 export type { BuildGuidePreview };
 
 /** Build metadata needed for static guide pages, in stable catalogue order. */
-export function loadBuildGuidePreviews(root: string): BuildGuidePreview[] {
-  const index = JSON.parse(
-    readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-  ) as { builds: { id: string; name: string; summary: string }[] };
-  const poe1: BuildGuidePreview[] = index.builds.map((build) => ({
-    game: 'poe1',
-    id: build.id,
-    name: build.name,
-    summary: build.summary,
-  }));
-
-  const poe2Dir = resolve(root, 'src/builds-poe2');
-  const poe2: BuildGuidePreview[] = readdirSync(poe2Dir)
+function previewsFor(game: 'poe1' | 'poe2', directory: string): BuildGuidePreview[] {
+  return readdirSync(directory)
     .filter((name) => name.endsWith('.json'))
     .sort()
     .map((name) => {
-      const guide = JSON.parse(readFileSync(join(poe2Dir, name), 'utf8')) as {
+      const guide = JSON.parse(readFileSync(join(directory, name), 'utf8')) as {
         id: string;
         name: string;
         summary: string;
       };
       return {
-        game: 'poe2' as const,
+        game,
         id: guide.id,
         name: guide.name,
         summary: guide.summary,
       };
     });
+}
 
-  return [...poe1, ...poe2];
+export function loadBuildGuidePreviews(root: string): BuildGuidePreview[] {
+  return [
+    ...previewsFor('poe1', resolve(root, 'src/builds-poe1')),
+    ...previewsFor('poe2', resolve(root, 'src/builds-poe2')),
+  ];
 }
 
 /**

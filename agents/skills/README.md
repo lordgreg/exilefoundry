@@ -8,7 +8,7 @@ maintain no separate scripts.
 
 | Role | Skill | Output |
 |---|---|---|
-| Author / revise | [poe-build-generator](poe-build-generator/SKILL.md) | PoE 1 `src/builds-poe1/<id>.yaml`; PoE 2 `src/builds-poe2/<id>.json` |
+| Author / revise | [poe-build-generator](poe-build-generator/SKILL.md) | PoE 1 `src/builds-poe1/<id>.json`; PoE 2 `src/builds-poe2/<id>.json` |
 | Independent review | [poe-guide-reviewer](poe-guide-reviewer/SKILL.md) | Markdown findings and lifecycle verdict |
 
 Use the generator for a new build or an authorized lifecycle change, and the
@@ -51,7 +51,7 @@ permitted asset provenance and explicit owner authorization still apply.
 If existing tooling still enforces a legacy performance threshold, report
 the mismatch rather than bypassing it or fabricating a passing result.
 
-The compiler and `npm run verify:poe2` enforce the passive point budget and the
-two-point ascendancy awards; the game references explain the rules, and the
+The game verifiers (`npm run builds:verify:poe1`, `npm run builds:verify:poe2`)
+enforce the passive point budget and the two-point ascendancy awards; the game references explain the rules, and the
 quest-reward presets (`src/presets/poe1/quest-rewards.yaml`,
 `src/presets/poe2/quest-rewards.yaml`) hold the patch data those checks read.

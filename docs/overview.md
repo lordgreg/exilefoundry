@@ -1,6 +1,6 @@
 # Overview
 
-ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
+ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides are committed as JSON build guides and generate matching `.filter` files from the same build data.
 
 The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics beyond hotlinked YouTube thumbnails on build guide gameplay video cards.
 
@@ -8,13 +8,13 @@ The site is static, account-free, and runs entirely in your browser with no runt
 
 - **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, and next actions, generate and copy a Path of Building code, and launch a build-specific loot filter.
 - **Players who only want a fast loot filter** — pick a skill family, an ascendancy, or one of our builds, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
-- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and compiled build data are committed for independent inspection.
+- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and build data are committed for independent inspection.
 
 ## What "validated" means
 
 Technical validation in ExileFoundry is a reproducible check, not a gameplay endorsement:
 
-1. **Seed compilation** — a hand-curated YAML seed defines the build's skills, passive tree, gear budget, and ordered step plan.
+1. **Build data** — a hand-curated JSON guide defines the build's skills, passive tree, gear budget, and ordered step plan.
 2. **Technical validation** — allocations, points, requirements, skills/supports, configuration, and data bindings must be valid.
 3. **Guide compilation** — the authored snapshots and prose are resolved into the committed build JSON.
 4. **On-demand PoB code** — the browser generates a full progression import from the current guide, with the level-1 opening tree, skill and item sets selected by default.

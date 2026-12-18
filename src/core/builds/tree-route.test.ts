@@ -211,7 +211,7 @@ describe('treeAllocationDelta', () => {
  * exactly one direction, and the numbering has no holes.
  */
 describe('committed routes', () => {
-  const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/poe1/builds');
+  const dir = resolve(dirname(fileURLToPath(import.meta.url)), '../../builds-poe1');
   const geometry = JSON.parse(readFileSync(
     resolve(dirname(fileURLToPath(import.meta.url)), '../../generated/poe1/tree-geometry.json'),
     'utf8',

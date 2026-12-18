@@ -48,12 +48,12 @@ const token = process.env.DISCORD_BOT_TOKEN;
 const guildId = process.env.DISCORD_GUILD_ID;
 const forumId = process.env.DISCORD_FORUM_CHANNEL_ID;
 
-/** PoE 1 ships a compiled index; only builds that passed the gates vote. */
+/** PoE 1 builds are committed JSON; only builds that passed the gates vote. */
 function readPoe1Builds() {
-  const index = JSON.parse(
-    readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-  );
-  return index.builds
+  const directory = resolve(root, 'src/builds-poe1');
+  return readdirSync(directory)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => JSON.parse(readFileSync(resolve(directory, name), 'utf8')))
     .filter((build) => build.status === 'verified')
     .map((build) => ({ id: build.id, name: build.name }));
 }

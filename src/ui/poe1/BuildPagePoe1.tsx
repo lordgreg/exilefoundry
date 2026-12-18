@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Build } from '../../core/builds/types.ts';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 import { notableProgression } from '../../core/builds/notable-progression.ts';
 import { BUILDS, getBuildEntry, isBuildId } from '../../compiled-data/builds.ts';
 import { levelingPlan } from '../../core/builds/leveling.ts';
@@ -59,12 +60,12 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
  * Lazy glob: the map keys are known up front, but a guide body is fetched only
  * for the build being opened instead of bundling every compiled guide.
  */
-const builds = import.meta.glob<{ default: Build }>(
-  '../../generated/poe1/builds/*.json',
+const builds = import.meta.glob<{ default: unknown }>(
+  '../../builds-poe1/*.json',
 );
 
 function buildModule(id: string) {
-  return builds[`../../generated/poe1/builds/${id}.json`];
+  return builds[`../../builds-poe1/${id}.json`];
 }
 
 function hashParam(name: string): string | null {
@@ -140,7 +141,7 @@ export default function BuildPagePoe1() {
     let cancelled = false;
     load()
       .then((module) => {
-        if (!cancelled) setBuild(module.default);
+        if (!cancelled) setBuild(enrichPoe1(module.default));
       })
       .catch((error) => {
         if (cancelled) return;
@@ -160,7 +161,7 @@ export default function BuildPagePoe1() {
     return (
       <main className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-zinc-400">
-          No build has been compiled yet. Run <code>npm run builds:build:poe1</code>.
+          No build guide could be loaded.
         </p>
       </main>
     );

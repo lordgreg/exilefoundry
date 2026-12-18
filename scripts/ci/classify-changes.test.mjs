@@ -25,7 +25,7 @@ test('data-only changes select only the affected suites', () => {
 });
 
 test('PoE 1 build inputs select the PoE 1 build suite', () => {
-  for (const file of ['src/builds-poe1/fireball.yaml', 'public/builds/fireball.pob']) {
+  for (const file of ['src/builds-poe1/fireball.json', 'public/builds/fireball.pob']) {
     assert.deepEqual(classifyChangedFiles([file]), { ...none, builds: true }, file);
   }
 });

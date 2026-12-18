@@ -6,9 +6,9 @@ performance requirement or publication verdict.
 
 ## Technical correctness
 
-The compiler and the PoE 2 verifier validate authored steps, legal connected
-trees, point budgets and ascendancy awards, gem availability at the step's
-level, capped-trigger links, item bases and pinned game data. A step may not
+The PoE 1 and PoE 2 verifiers validate authored steps, legal connected trees,
+point budgets and ascendancy awards, gem availability at the step's level,
+capped-trigger links, item bases and pinned game data. A step may not
 spend more passive points than its level and quests pay for, and its ascendancy
 list must hold both nodes each lab awards. PoE 1 points come from the Book of
 Skill rewards in `src/presets/poe1/quest-rewards.yaml`; PoE 2 points come from
@@ -23,9 +23,9 @@ It does not simulate the game: support-to-skill compatibility beyond a capped
 trigger, reservation and mana arithmetic, and any damage, life or resistance
 figure are not checked. Those claims are authored and reviewed, not compiled.
 
-Every authored YAML file and PoE 2 build seed is checked by
-`scripts/yaml-validator.mjs` against its JSON Schema before compilation; the
-compilers do not carry their own schema validators.
+Every authored YAML file and build guide JSON is checked by
+`scripts/yaml-validator.mjs` against its JSON Schema; the verifiers do not
+carry their own schema validators.
 
 Guide snapshots — the passive tree, gear, gems and flasks shown per step — are
 authored or frozen. The numeric PoB report was removed; no damage, life or
@@ -38,10 +38,10 @@ data used by the committed guides. PoE 2 filter data keeps its own generated
 tree, gem and preset namespaces, so changing one game's facts never substitutes
 or overwrites the other game's data.
 
-The shared `builds:*` dispatcher is PoE 1 only. PoE 2 has a structural verifier
-(`npm run builds:verify:poe2`) but no numerical one. The schema validator checks JSON
-guides in `src/builds-poe2/`, and the PoE 2 guide route is wired into the
-catalogue.
+The shared `builds:*` dispatcher is PoE 1 only. Each game has a structural
+verifier (`npm run builds:verify:poe1`, `npm run builds:verify:poe2`), and `npm test`
+runs both. The schema validator checks JSON guides in both
+`src/builds-poe1/` and `src/builds-poe2/`.
 
 ## Filter evidence
 
@@ -55,12 +55,14 @@ summary is pinned by golden tests.
 All checks run offline:
 
 ```bash
-npm test                 # compile presets + builds, PoE 2 verifier, unit + audit tests
-npm run builds:build:poe1     # validate YAML seeds -> src/generated/poe1/builds/
+npm test                 # compile presets, run both verifiers, unit + audit tests
+npm run builds:verify:poe1      # PoE 1 point, lab and structure checks (run by npm test)
 npm run builds:verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
 ```
 
-`npm test` runs `verify:poe2`. It checks node existence, connected checkpoints,
+`npm test` runs both `builds:verify:poe1` and `builds:verify:poe2`. Both share
+step, gem-group, changelog, gear-slot and embedded-PoB checks; the PoE 2
+verifier also checks node existence, connected checkpoints,
 legal checkpoint-to-checkpoint respecs, the passive point budget, ascendancy
 allocations of two points per trial, the trial level gates, gear slots and
 gem-link sizes against the pinned 1.0.0 tree geometry. It is not a Path of

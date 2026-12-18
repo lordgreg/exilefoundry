@@ -52,190 +52,21 @@
     }
   ],
   "gearProfile": "cyclone-staff",
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Staff",
-              "Warstaff"
-            ],
-            "bases": [
-              "Primitive Staff",
-              "Long Staff",
-              "Ezomyte Staff"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Cone Helmet",
-              "Eternal Burgonet",
-              "Reaver Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Chestplate",
-              "Glorious Plate",
-              "Sun Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Guarding Gauntlets",
-              "Plated Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "bases": [
-              "Steel Greaves",
-              "Antique Greaves",
-              "Titan Greaves",
-              "Brimstone Treads",
-              "Leviathan Greaves",
-              "Assassin's Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Staff",
-              "Warstaff"
-            ],
-            "bases": [
-              "Primitive Staff",
-              "Long Staff",
-              "Ezomyte Staff"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Eternal Burgonet",
-              "Giantslayer Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Glorious Plate",
-              "Royal Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Leviathan Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "bases": [
-              "Steel Greaves",
-              "Antique Greaves",
-              "Titan Greaves",
-              "Brimstone Treads",
-              "Leviathan Greaves",
-              "Assassin's Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      }
-    }
-  },
   "tree": {
+    "targets": [
+      "increased physical damage",
+      "increased attack speed",
+      "increased maximum life",
+      "increased armour",
+      "chance to block",
+      "increased critical strike chance",
+      "increased critical strike multiplier",
+      "increased area of effect"
+    ],
+    "keystones": [
+      "Unwavering Stance",
+      "Versatile Combatant"
+    ],
     "endgame": [
       476,
       1325,
@@ -1428,54 +1259,10 @@
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        3184,
-        10143,
-        15286,
-        42293,
-        45696,
-        62817
-      ],
-      "maps-white": [
-        3184,
-        10143,
-        15286,
-        20954,
-        38180,
-        42293,
-        45696,
-        62817
-      ],
-      "maps-red": [
-        3184,
-        10143,
-        15286,
-        20954,
-        38180,
-        42293,
-        45696,
-        62817
-      ],
-      "endgame-pinnacle": [
-        3184,
-        10143,
-        15286,
-        20954,
-        38180,
-        42293,
-        45696,
-        62817
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -1556,9 +1343,7 @@
               ],
               "note": "Prioritise movement speed."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
@@ -1660,9 +1445,7 @@
               ],
               "note": "Bench attack speed on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
@@ -1780,9 +1563,7 @@
               ],
               "note": "Bench attack speed on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
@@ -1922,14 +1703,11 @@
               ],
               "note": "Craft the missing resistance."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -2071,9 +1849,7 @@
               ],
               "note": "Bench attack speed until the crit staff."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
@@ -2214,14 +1990,11 @@
               ],
               "note": "Bench crit multi."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -2362,13 +2135,11 @@
               ],
               "note": "Bench chaos resistance."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "headsman",
@@ -2452,7 +2223,6 @@
     "pinnacle": "trade"
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -9693,1308 +9463,76 @@
     "progression": 4,
     "variety": 6
   },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-29",
       "notes": [
         "First META guide: staff Cyclone of Tumult Slayer."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "physical-melee",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "low",
-          "effect": "(10-15)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "Global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "low",
-          "effect": "(4-5)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction for Boneshatter."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "low",
-          "effect": "Adds (2-4) to (5-7) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Captain's Leg",
-          "tier": "low",
-          "effect": "(3-4)% increased Movement Speed",
-          "source": "Guard Captain",
-          "area": "Act 3",
-          "note": "Movement speed."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "med",
-          "effect": "(20-30)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "More global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "med",
-          "effect": "(6-7)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "med",
-          "effect": "Adds (8-12) to (15-18) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Pocked Leg",
-          "tier": "med",
-          "effect": "(35-50)% increased Armour from Equipped Helmet and Gloves",
-          "source": "Pikerivet",
-          "area": "Act 4",
-          "note": "Armour from helmet and gloves."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "high",
-          "effect": "Hits have (30-50)% chance to ignore Enemy Physical Damage Reduction",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "Hits can ignore enemy physical damage reduction."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "Physical hits are taken as fire, which you can resist."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "high",
-          "effect": "(10-12)% more Maximum Physical Attack Damage",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "More maximum physical attack damage."
-        },
-        "lowerLimb": {
-          "name": "Lithic Haunches",
-          "tier": "high",
-          "effect": "(10-15)% chance to Avoid Physical Damage from Hits",
-          "source": "Boulderback",
-          "area": "Act 9",
-          "note": "Chance to avoid physical damage from hits."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with Ground Slam; life and a 3-link come first.",
-        "Upgrade the staff whenever a higher physical-DPS base drops."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "A fast staff is the whole build."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Switch to Cyclone after the first lab; Ground Slam carries the first acts.",
-        "Keep Blood and Sand and Flesh and Stone up while the links fill out."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "The staff is the damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the campaign."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Fix resists before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed on a free suffix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Level 38 body links: Cyclone, Melee Physical Damage, Pulverise, Shockwave.",
-        "Add at 38: Autoexertion, General's Cry, Sunder, Desecrate, Purity of Elements, Blood Rage.",
-        "Keep Cyclone's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "The staff is the damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the campaign."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Fix resists before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed on a free suffix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Five-link Cyclone and reach 2,000 life; cap elemental resistances.",
-        "Add Brutality, Blood Rage and Molten Shell/Automation."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "The staff is still the main damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Five links."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed"
-          ],
-          "note": "Life before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Reach 3,000 life, cap resistances and start the crit swap.",
-        "The Stampede is the first trade unique and carries the movement speed."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "Crit multi is the first trade affix."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Start the six-link."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "The Stampede",
-            "Movement speed",
-            "Life"
-          ],
-          "note": "The Stampede is the core unique."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed until the crit staff."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
-        "Swap to Cyclone of Tumult and keep Unwavering Stance allocated; there is no block, so armour and life carry the hits."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "The staff is the damage."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Six-link."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed",
-            "Physical damage"
-          ],
-          "note": "Life first."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Critical strike multiplier"
-          ],
-          "note": "Bench crit multi."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life.",
-        "Use 21/20 gems and the bossing link; Mageblood/Headhunter are optional."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "The rare staff beats the bridge unique."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Critical strike multiplier",
-            "Life",
-            "Chaos resistance"
-          ],
-          "note": "The amulet fixes chaos resistance."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Physical damage",
-            "Attack speed"
-          ],
-          "note": "Keep life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance."
-        }
-      ]
-    }
+    "profile": "physical-melee"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=z_KdJJ-gQ0k",
     "title": "[3.30] Cyclone Slayer is one of the EASIEST League Starters - 3.30 League Starter - Path of Exile",
     "channel": "FGKorbyn21",
-    "patch": "3.30 · Covens",
+    "patch": "3.30 \u00b7 Covens",
     "duration": "29:40",
-    "note": "External creator video · warstaff Cyclone Slayer league starter guide.",
+    "note": "External creator video \u00b7 warstaff Cyclone Slayer league starter guide.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Assassin's Mark": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Curses a single enemy, making them more vulnerable to Critical Strikes. Killing the cursed enemy will grant life and mana, and a power charge. You can only have one Mark at a time.",
-      "effect": [
-        "Hits against Cursed Enemies have +1.5% to Critical Strike Chance",
-        "Cursed enemies have a 100% chance to grant a Power Charge when slain",
-        "Hits against Cursed Enemies have +49% to Critical Strike Multiplier",
-        "Cursed enemies grant 600 Life when Killed",
-        "Cursed enemies grant 80 Mana when Killed"
-      ],
-      "tags": [
-        "critical",
-        "curse",
-        "mark",
-        "spell"
-      ],
-      "qualityEffect": "Cursed Enemies have a % chance to grant a Power Charge when Hit",
-      "qualityWorth": "recommended"
-    },
-    "Autoexertion": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Reserves mana based on the supported warcries to cause those warcries to be repeatedly triggered.",
-      "effect": [
-        "Supported Warcries will Trigger when their Cooldown is over\nThis Skill's Mana Reservation is the total of the Mana Reservations of Supported Skills, and cannot be further modified"
-      ],
-      "tags": [
-        "spell",
-        "trigger",
-        "warcry"
-      ],
-      "qualityEffect": "",
-      "qualityWorth": "none"
-    },
-    "Automation": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "While this skill is active, supported spells will be repeatedly triggered.",
-      "effect": [
-        "Each Supported Spell will Trigger when its Cooldown is over"
-      ],
-      "tags": [
-        "spell",
-        "trigger"
-      ],
-      "qualityEffect": "",
-      "qualityWorth": "none"
-    },
-    "Blood Rage": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Adds a buff that deals Physical Damage over time, while increasing Attack Speed and Life Leech. Killing an enemy while this buff is active refreshes the buff duration, and can grant a Frenzy Charge.",
-      "effect": [
-        "1.2% of Attack Physical Damage Leeched as Life",
-        "You take 4% of your Maximum Life per second as Physical Damage",
-        "You take 4% of your Maximum Energy Shield per second as Physical Damage",
-        "25% chance to gain a Frenzy Charge on Kill",
-        "Grants 15% increased Attack Speed",
-        "Base duration is 10.80 seconds"
-      ],
-      "tags": [
-        "duration",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Grants % increased Attack Speed",
-      "qualityWorth": "recommended"
-    },
-    "Blood and Sand": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts a buff that grants different bonuses to melee skills depending on your stance. Using the skill again alternates between Blood Stance and Sand Stance.",
-      "effect": [
-        "Melee Skills have 5% less Area of Effect while in Blood Stance",
-        "Melee Skills deal 5% less Area Damage while in Sand Stance",
-        "190% increased Cooldown Recovery Rate",
-        "Melee Skills deal 27% more Area Damage while in Blood Stance",
-        "Melee Skills have 27% more Area of Effect while in Sand Stance"
-      ],
-      "tags": [
-        "low_max_level",
-        "spell",
-        "stance"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Brutality": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal no Elemental Damage",
-        "Supported Skills deal no Chaos Damage",
-        "Supported Skills deal 39% more Physical Damage"
-      ],
-      "tags": [
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Physical Damage",
-      "qualityWorth": "recommended"
-    },
-    "Chance to Bleed": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Attacks have 25% chance to cause Bleeding",
-        "Supported Attacks deal 29% more Damage with Bleeding"
-      ],
-      "tags": [
-        "attack",
-        "physical"
-      ],
-      "qualityEffect": "Supported Attacks deal % increased Damage with Bleeding",
-      "qualityWorth": "recommended"
-    },
-    "Cooldown Recovery": {
-      "requiredLevel": 72,
-      "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 30% increased Cooldown Recovery Rate"
-      ],
-      "tags": [
-        "exceptional",
-        "low_max_level"
-      ],
-      "qualityEffect": "Supported Skills have % increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Cyclone": {
-      "requiredLevel": 28,
-      "source": {
-        "kind": "reward",
-        "act": 3,
-        "quest": "Sever the Right Hand"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Channel this skill to move towards a targeted location while spinning constantly attacking enemies in an area around you. While channelling this skill, you cannot be knocked back.",
-      "effect": [
-        "15% increased Area of Effect per 0.1 metre additional Melee Strike Range",
-        "20% less Movement Speed"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "channelling",
-        "melee",
-        "movement"
-      ],
-      "qualityEffect": "% increased Area of Effect per 0.1 metre additional Melee Strike Range",
-      "qualityWorth": "recommended"
-    },
-    "Cyclone of Tumult": {
-      "requiredLevel": 28,
-      "source": {
-        "kind": "reward",
-        "act": 3,
-        "quest": "Sever the Right Hand"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Channel this skill to move towards a targeted location while spinning constantly attacking enemies in an area around you. While channelling this skill, you cannot be knocked back.",
-      "effect": [
-        "15% increased Area of Effect per 0.1 metre additional Melee Strike Range",
-        "Lose 1 Stage every 0.4 seconds while not Channelling",
-        "+0.1 metres to radius per Stage",
-        "10% less Movement Speed per Stage",
-        "25% more Attack Speed per Stage",
-        "Gains 1 Stage every 0.4 seconds while Channelling",
-        "Maximum 5 Stages"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "channelling",
-        "melee",
-        "movement"
-      ],
-      "qualityEffect": "% more Attack Speed per Stage",
-      "qualityWorth": "recommended"
-    },
-    "Decoy Totem": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Summons a totem that taunts nearby monsters to attack it.",
-      "effect": [
-        "Totem lasts 8 seconds",
-        "Totems Summoned by this Skill cannot Evade",
-        "Summons a Totem which uses this Skill"
-      ],
-      "tags": [
-        "area",
-        "spell",
-        "totem"
-      ],
-      "qualityEffect": "% more Totem Life",
-      "qualityWorth": "recommended"
-    },
-    "Desecrate": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Desecrates the ground, spawning corpses based on monsters in the current area and dealing chaos damage over time to enemies. If you are using the Raise Spectre skill there is a chance to spawn spectral corpses matching your most recently raised Spectres. Spectral corpses cannot be interacted with except by Minion skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Spawns 5 corpses",
-        "Maximum of 10 corpses allowed",
-        "Deals 294 Base Chaos Damage per second",
-        "Spawned corpses' level matches the area level, up to a maximum of Level 80"
-      ],
-      "tags": [
-        "area",
-        "chaos",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cast Speed",
-      "qualityWorth": "recommended"
-    },
-    "Faster Attacks": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 44% increased Attack Speed"
-      ],
-      "tags": [
-        "attack"
-      ],
-      "qualityEffect": "Supported Skills have % increased Attack Speed",
-      "qualityWorth": "recommended"
-    },
-    "Frostblink": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving Chilled ground in an area at both ends of the teleport. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 3.00 seconds",
-        "Deals 1144 to 1716 Cold Damage",
-        "19% increased Cooldown Recovery Rate for each Normal or Magic Enemy in Area\n99% increased Cooldown Recovery Rate for each Rare or Unique Enemy in Area",
-        "38% increased maximum travel distance",
-        "+0.3 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "blink",
-        "cold",
-        "duration",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased maximum travel distance",
-      "qualityWorth": "recommended"
-    },
-    "General's Cry": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Performs a warcry, taunting nearby enemies to attack the user, and summoning Mirage Warriors from nearby corpses. The Mirage Warriors each use a linked attack skill once before dissipating.",
-      "effect": [
-        "Summons Mirage Warriors from 2 corpses per 5 Power, minimum 1 corpse",
-        "Maximum 5 Summoned Mirage Warriors",
-        "Counts total Power of Enemies and Corpses in Range",
-        "38% increased Warcry Speed",
-        "Base duration is 4.90 seconds"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "warcry"
-      ],
-      "qualityEffect": "Maximum Summoned Mirage Warriors",
-      "qualityWorth": "recommended"
-    },
-    "Ground Slam": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Slams the ground in front of you, creating a wave that travels forward and damages enemies with an increased chance to stun. The wave deals more damage to closer enemies. Requires an Axe, Mace, Sceptre, Staff or Unarmed.",
-      "effect": [
-        "25% reduced Enemy Stun Threshold",
-        "+1 metre to radius",
-        "Deals up to 49% more Damage with Hits to closer targets"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "slam"
-      ],
-      "qualityEffect": "Deals up to % more Damage with Hits to closer targets",
-      "qualityWorth": "recommended"
-    },
-    "Herald of Ash": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Grants a buff providing fire damage based on your physical damage. While you have this buff, if you kill an enemy, other enemies near them will be burned based on the overkill damage. The burn inflicted by this skill can only be affected by modifiers to damage over time (burning damage is damage over time).",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Base Burning Damage is 25% of Overkill Damage",
-        "38% more Burning Damage",
-        "Buff grants 20% of your Physical Damage as Extra Fire Damage"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "fire",
-        "herald",
-        "spell"
-      ],
-      "qualityEffect": "Base burning damage is an additional % of Overkill Damage",
-      "qualityWorth": "recommended"
-    },
-    "Herald of Purity": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Grants a buff which lets you deal more physical damage. When you kill an enemy while you have this buff, this skill will summon a Sentinel of Purity, or refresh the duration and life of an existing one instead if you have the maximum number of them. The Sentinels of Purity have a single-target melee attack and an area melee attack.",
-      "effect": [
-        "Maximum 4 Summoned Sentinels of Purity",
-        "20% chance to Summon a Sentinel of Purity when you Hit a Rare or Unique Enemy",
-        "Base duration is 12.00 seconds",
-        "Summon a Sentinel of Purity when you Kill an Enemy",
-        "Buff grants 12% more Physical Damage",
-        "Minions deal 95% more Physical Damage",
-        "Minions have 38% more Maximum Life"
-      ],
-      "tags": [
-        "duration",
-        "herald",
-        "minion",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Minions have % increased Cooldown Recovery Rate",
-      "qualityWorth": "recommended"
-    },
-    "Increased Critical Strikes": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have +2% to Critical Strike Chance",
-        "Supported Skills have 117% increased Critical Strike Chance"
-      ],
-      "tags": [
-        "critical"
-      ],
-      "qualityEffect": "Supported Skills have % increased Critical Strike Chance",
-      "qualityWorth": "recommended"
-    },
-    "Intimidating Cry": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Performs a warcry, taunting nearby enemies to attack the user and exerting subsequent attacks. The user and nearby allies gain a buff that grants movement speed.",
-      "effect": [
-        "Buff grants 3% increased Movement Speed per 5 Power, counting a maximum of 30 Power",
-        "Exerts the next 2 Melee Attacks you perform",
-        "Counts total Power of Enemies in Range",
-        "Exerted Attacks deal Double Damage",
-        "Enemies Taunted by this Warcry are Intimidated",
-        "38% increased Warcry Speed",
-        "Base duration is 3.40 seconds"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "physical",
-        "warcry"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Leap Slam": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Jump through the air, damaging and knocking back enemies with your weapon where you land. Enemies you would land on are pushed out of the way. Requires an Axe, Mace, Sceptre, Sword or Staff.",
-      "effect": [
-        "+0.55 seconds to Attack Time",
-        "Base radius is 1.5 metres",
-        "Damaging Hits always Stun Enemies that are on Full Life",
-        "39% increased Stun Duration against Enemies that are on Full Life"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "movement",
-        "slam",
-        "travel"
-      ],
-      "qualityEffect": "% increased Stun Duration against Enemies that are on Full Life",
-      "qualityWorth": "recommended"
-    },
-    "Lifetap": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Lifetap lasts 4 seconds",
-        "Supported Skills Cost Life instead of Mana",
-        "Supported Skills deal 19% more Damage while you have Lifetap",
-        "Gain Lifetap after Spending a total of 273 Life on Upfront\nCosts and Effects of a Supported Skill"
-      ],
-      "tags": [
-        "duration"
-      ],
-      "qualityEffect": "Lifetap lasts seconds",
-      "qualityWorth": "recommended"
-    },
-    "Maim": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Attacks have 30% chance to Maim on Hit",
-        "Enemies Maimed by Supported Skills take 10% increased Physical Damage",
-        "Supported Skills deal 19% more Physical Damage"
-      ],
-      "tags": [
-        "attack",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills have % increased Effect of Maim",
-      "qualityWorth": "recommended"
-    },
-    "Mark On Hit": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Trigger Supported Skill when you Hit a Rare or Unique Enemy with an Attack",
-        "21% reduced Effect of Marks from Supported Skills"
-      ],
-      "tags": [
-        "mark",
-        "trigger"
-      ],
-      "qualityEffect": "% increased Effect of Marks from Supported Skills",
-      "qualityWorth": "recommended"
-    },
-    "Melee Physical Damage": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 10% less Attack Speed",
-        "Supported Skills deal 49% more Melee Physical Damage",
-        "Supported Skills deal 49% more Damage with Bleeding and Poison caused by Melee Hits"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Physical Damage",
-      "qualityWorth": "recommended"
-    },
-    "Molten Shell": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Applies a buff that adds to your armour, and can take some of the damage from hits for you before being depleted. When the buff expires or is depleted, the skill deals reflected damage to enemies around you based on the total damage that was taken from the buff. Shares a cooldown with other Guard skills.",
-      "effect": [
-        "75% of Damage from Hits is taken from the Buff before your Life or Energy Shield\nBuff can take Damage equal to 10% of your Armour, up to a maximum of 5000",
-        "Base duration is 3.00 seconds",
-        "This Skill's Cooldown does not recover during its effect",
-        "Buff grants +858 to Armour",
-        "Reflects 3000% of Damage taken from Buff as Fire Damage when Buff expires or is depleted"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "fire",
-        "guard",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "% increased Skill Effect Duration",
-      "qualityWorth": "recommended"
-    },
-    "More Duration": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 39% more Skill Effect Duration"
-      ],
-      "tags": [
-        "duration"
-      ],
-      "qualityEffect": "Supported Skills have % more Skill Effect Duration",
-      "qualityWorth": "recommended"
-    },
-    "Precision": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Casts an aura that grants accuracy and critical strike chance to you and your allies.",
-      "effect": [
-        "You and nearby allies gain +701 to Accuracy Rating",
-        "You and nearby allies gain 58% increased Critical Strike Chance",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "critical",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Pulverise": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 15% less Attack Speed",
-        "Supported Skills deal 49% more Melee Area Damage",
-        "Supported Skills have 34% increased Area of Effect"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills have % increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Purity of Elements": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that grants elemental resistances and elemental ailment immunity to you and your allies.",
-      "effect": [
-        "You and nearby allies are Immune to all Elemental Ailments",
-        "You and nearby allies gain +34% to all Elemental Resistances",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "You and nearby allies gain % to all Elemental Resistances",
-      "qualityWorth": "recommended"
-    },
-    "Ruthless": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Mercy Mission"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Every third Attack with Supported Melee Attacks deals a Ruthless Blow",
-        "Ruthless Blows with Supported Skills have a base Stun Duration of 0.8 seconds",
-        "Ruthless Blows with Supported Skills deal 98% more Melee Damage",
-        "Ruthless Blows with Supported Skills deal 98% more Damage with\nAilments caused by Melee Hits"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "slam",
-        "strike"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Attack Damage",
-      "qualityWorth": "recommended"
-    },
-    "Shockwave": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills will Trigger Shockwave on Melee Hit",
-        "Supported Skills can only be used with Maces, Sceptres or Staves"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    },
-    "Sunder": {
-      "requiredLevel": 12,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Siren's Cadence"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Slams the ground, creating a slow wave of churning terrain that damages enemies in a sequence of areas in front of you. A number of enemies hit by the wave will release a shockwave, damaging other enemies around them. Using the skill again will stop the previous wave. Requires a Mace, Sceptre, Axe, Staff or Unarmed.",
-      "effect": [
-        "Shockwaves deal 40% less Damage",
-        "Wave Areas gain +0.2 metres to radius for each previous Area in Wave",
-        "Wave Damages 5 Areas",
-        "Wave cannot stop before Damaging 2 Areas",
-        "Wave causes Shockwaves from up to 5 Enemies in each Area"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "slam"
-      ],
-      "qualityEffect": "Wave Areas gain metres to radius for each previous Area in Wave",
-      "qualityWorth": "recommended"
-    },
-    "Void Shockwave": {
-      "requiredLevel": 72,
-      "source": {
-        "kind": "level",
-        "act": null,
-        "quest": null
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills will Trigger Shockwave on Melee Hit",
-        "Supported Skills can only be used with Axes, Maces, Sceptres or Staves"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "exceptional",
-        "low_max_level",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    },
-    "Vulnerability": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Curse all targets in an area, causing them to take increased physical damage. Attacks against the cursed enemies have a chance to inflict bleeding.",
-      "effect": [
-        "Attack Hits against Cursed Enemies have 25% chance to inflict Bleeding",
-        "Base duration is 11.80 seconds",
-        "+1 metre to radius",
-        "Cursed enemies take 30% increased Physical Damage"
-      ],
-      "tags": [
-        "area",
-        "curse",
-        "duration",
-        "hex",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Attack Hits against Cursed Enemies have % chance to Aggravate Bleeding",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "50783480cd42",
   "guide": {
     "summary": {
       "text": "Unwavering Stance prevents stuns, but this setup does not rely on block. Prioritise physical staff damage, critical strikes and armour, then switch to Cyclone of Tumult once the transfigured gem is available. Lifetap pays the channel cost with life, so keep hitting for leech. Mageblood and Headhunter are optional upgrades, not prerequisites.",
-      "status": "auto-breadth",
-      "signed": null,
       "facts": [
         "mainSkill",
         "ascendancyId",
         "uniques.core"
-      ],
-      "factsHash": "bbdd3d41a11094a6"
+      ]
     },
     "leveling": {
       "text": "Level with Ground Slam and switch to Cyclone after the first Labyrinth.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "maps": {
       "text": "Upgrade the staff, keep the armour flask active and allocate Unwavering Stance.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "bossing": {
       "text": "Use the boss links and maintain staff critical strikes. Keep Frostblink at its listed cap. Lifetap spends life to channel; hit enemies for leech and stop spinning when nothing is in reach. Save mana for utility skills.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     }
   },
-  "medal": "A"
+  "filter": {
+    "slots": {
+      "weapon": {
+        "itemClasses": [
+          "Staff",
+          "Warstaff"
+        ],
+        "bases": [
+          "Primitive Staff",
+          "Long Staff",
+          "Ezomyte Staff"
+        ]
+      },
+      "boots": {
+        "itemClasses": [
+          "Boots"
+        ],
+        "bases": [
+          "Steel Greaves",
+          "Antique Greaves",
+          "Titan Greaves",
+          "Brimstone Treads",
+          "Leviathan Greaves",
+          "Assassin's Boots"
+        ]
+      }
+    }
+  }
 }

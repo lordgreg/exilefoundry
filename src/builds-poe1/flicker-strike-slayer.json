@@ -52,180 +52,6 @@
     }
   ],
   "gearProfile": "melee",
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Axe"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Cone Helmet",
-              "Eternal Burgonet",
-              "Reaver Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Chestplate",
-              "Glorious Plate",
-              "Sun Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Guarding Gauntlets",
-              "Plated Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Antique Greaves",
-              "Steel Greaves",
-              "Titan Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Axe"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Conqueror's Helmet",
-              "Eternal Burgonet",
-              "Giantslayer Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Glorious Plate",
-              "Legion Plate",
-              "Royal Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Leviathan Gauntlets",
-              "Precursor Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Brimstone Treads",
-              "Leviathan Greaves",
-              "Titan Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      }
-    }
-  },
   "config": [
     {
       "name": "useFrenzyCharges",
@@ -237,6 +63,16 @@
     }
   ],
   "tree": {
+    "targets": [
+      "increased physical damage",
+      "increased attack speed",
+      "increased maximum life",
+      "increased melee damage",
+      "increased area of effect"
+    ],
+    "keystones": [
+      "Resolute Technique"
+    ],
     "endgame": [
       476,
       487,
@@ -1300,54 +1136,10 @@
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        10143,
-        34215,
-        34484,
-        42293,
-        45696,
-        62817
-      ],
-      "maps-white": [
-        3184,
-        10143,
-        15286,
-        34215,
-        34484,
-        42293,
-        45696,
-        62817
-      ],
-      "maps-red": [
-        3184,
-        10143,
-        15286,
-        34215,
-        34484,
-        42293,
-        45696,
-        62817
-      ],
-      "endgame-pinnacle": [
-        3184,
-        10143,
-        15286,
-        34215,
-        34484,
-        42293,
-        45696,
-        62817
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -1440,9 +1232,7 @@
               ],
               "note": "Bench attack speed if the axe has a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
@@ -1547,9 +1337,7 @@
               ],
               "note": "Bench physical damage % on a free prefix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
@@ -1666,9 +1454,7 @@
               ],
               "note": "Bench physical damage % on a free prefix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
@@ -1786,14 +1572,11 @@
               ],
               "note": "Craft the missing resistance."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -1910,9 +1693,7 @@
               ],
               "note": "Bench attack speed if the weapon has a free suffix."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
@@ -2030,14 +1811,11 @@
               ],
               "note": "Bench physical damage %."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -2156,13 +1934,11 @@
               ],
               "note": "Bench chaos resistance."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "bane-of-legends",
@@ -2208,7 +1984,6 @@
     "optional": []
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -9262,790 +9037,64 @@
     "progression": 5,
     "variety": 7
   },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
       "date": "2026-11-27",
       "notes": [
         "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "physical-flicker",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "low",
-          "effect": "(10-15)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "Global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "low",
-          "effect": "(4-5)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "low",
-          "effect": "Adds (2-4) to (5-7) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Captain's Leg",
-          "tier": "low",
-          "effect": "(3-4)% increased Movement Speed",
-          "source": "Guard Captain",
-          "area": "Act 3",
-          "note": "Movement speed while learning the flicker chain."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "med",
-          "effect": "(20-30)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "More global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "med",
-          "effect": "(6-7)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "med",
-          "effect": "Adds (8-12) to (15-18) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Pocked Leg",
-          "tier": "med",
-          "effect": "(35-50)% increased Armour from Equipped Helmet and Gloves",
-          "source": "Pikerivet",
-          "area": "Act 4",
-          "note": "Armour from helmet and gloves."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Eater of Worlds' Head",
-          "tier": "fixed",
-          "effect": "(10-15)% chance to gain a Frenzy Charge for each Enemy you hit with a Critical Strike",
-          "source": "Eater of Worlds",
-          "area": "Pinnacle / Map Boss",
-          "note": "Frenzy charges on critical hits keep the chain alive."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "Physical hits are taken as fire."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "high",
-          "effect": "(10-12)% more Maximum Physical Attack Damage",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "More maximum physical attack damage."
-        },
-        "lowerLimb": {
-          "name": "Lithic Haunches",
-          "tier": "high",
-          "effect": "(10-15)% chance to Avoid Physical Damage from Hits",
-          "source": "Boulderback",
-          "area": "Act 9",
-          "note": "Chance to avoid physical damage from hits."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Replace the weapon when a higher physical-DPS one drops.",
-        "Use Flicker Strike as soon as it is available; do not chase attack speed over raw damage."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Highest physical DPS",
-            "Attack speed"
-          ],
-          "note": "A rare axe is better than any unique here."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed to dodge attacks."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed if the axe has a free suffix."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Swap to Flicker Strike; keep Enduring Cry on a movement or left-click bind.",
-        "Keep Blood Rage up; frenzy charge downtime stops the build."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "The weapon is the build."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "4-link is enough."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Fix resists before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %"
-          ],
-          "note": "Bench physical damage % on a free prefix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Level 38 body links: Flicker Strike, Melee Splash, Melee Physical Damage, Multistrike.",
-        "Add at 38: Cast when Damage Taken, Immortal Call.",
-        "Keep Flicker Strike's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Attack speed"
-          ],
-          "note": "The weapon is the build."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "4-link is enough."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Fix resists before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %"
-          ],
-          "note": "Bench physical damage % on a free prefix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Six-link Flicker Strike and reach 2,000 life; cap elemental resistances.",
-        "Complete each Labyrinth as it unlocks for stronger defences."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "The 6-link is the damage step."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage"
-          ],
-          "note": "Do not replace a good rare with a worse unique."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed"
-          ],
-          "note": "Life and leech are the defence."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "A 5-link clears white maps; start the 6-link and upgrade the weapon.",
-        "Reach 3,000 life and cap resistances."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Critical strike chance"
-          ],
-          "note": "The weapon is still the main damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Start the 6-link."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed"
-          ],
-          "note": "Life and leech are the defence."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed if the weapon has a free suffix."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
-        "Dodge dangerous hits even with armour."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Critical strike chance"
-          ],
-          "note": "Upgrade the weapon before the jewellery."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "6-link is the red-map gate."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed"
-          ],
-          "note": "Life and leech are the defence."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %"
-          ],
-          "note": "Bench physical damage %."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life.",
-        "Use 21/20 Flicker Strike and awakened supports; keep the defensive flasks."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Physical damage %",
-            "Added physical damage",
-            "Critical strike chance"
-          ],
-          "note": "The endgame weapon is the last big purchase."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Life",
-            "Chaos resistance"
-          ],
-          "note": "Fix chaos resistance on the amulet."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "Life and leech are the defence."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance."
-        }
-      ]
-    }
+    "profile": "physical-flicker"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=82C3AYWD9nc",
     "title": "[POE 3.30] Flicker Strike Slayer League Starter - Extremely Low Budget",
     "channel": "highwithoutcoke",
-    "patch": "3.30 · Covens",
+    "patch": "3.30 \u00b7 Covens",
     "duration": "6:19",
-    "note": "External creator video · low-budget Flicker Strike Slayer league starter.",
+    "note": "External creator video \u00b7 low-budget Flicker Strike Slayer league starter.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Blood Rage": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Adds a buff that deals Physical Damage over time, while increasing Attack Speed and Life Leech. Killing an enemy while this buff is active refreshes the buff duration, and can grant a Frenzy Charge.",
-      "effect": [
-        "1.2% of Attack Physical Damage Leeched as Life",
-        "You take 4% of your Maximum Life per second as Physical Damage",
-        "You take 4% of your Maximum Energy Shield per second as Physical Damage",
-        "25% chance to gain a Frenzy Charge on Kill",
-        "Grants 15% increased Attack Speed",
-        "Base duration is 10.80 seconds"
-      ],
-      "tags": [
-        "duration",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Grants % increased Attack Speed",
-      "qualityWorth": "recommended"
-    },
-    "Blood and Sand": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts a buff that grants different bonuses to melee skills depending on your stance. Using the skill again alternates between Blood Stance and Sand Stance.",
-      "effect": [
-        "Melee Skills have 5% less Area of Effect while in Blood Stance",
-        "Melee Skills deal 5% less Area Damage while in Sand Stance",
-        "190% increased Cooldown Recovery Rate",
-        "Melee Skills deal 27% more Area Damage while in Blood Stance",
-        "Melee Skills have 27% more Area of Effect while in Sand Stance"
-      ],
-      "tags": [
-        "low_max_level",
-        "spell",
-        "stance"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Cast when Damage Taken": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Trigger Supported Spells when you take 3272 total Damage from Hits",
-        "Supported Skills deal 27% less Damage",
-        "This Gem can only Support Skill Gems requiring Level 70 or lower"
-      ],
-      "tags": [
-        "spell",
-        "trigger"
-      ],
-      "qualityEffect": "Supported Skills require % reduced amount of Damage taken to Trigger",
-      "qualityWorth": "recommended"
-    },
-    "Close Combat": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills grant Combat Rush on Hit\nCombat Rush lasts 2 seconds or until you use a Travel Skill",
-        "Combat Rush grants 20% more Attack Speed to Travel Skills not Supported by Close Combat",
-        "Supported Skills can only be used with Axes or Swords",
-        "Supported Skills deal up to 39% more Melee Damage to Enemies, based on proximity"
-      ],
-      "tags": [
-        "attack",
-        "duration",
-        "melee"
-      ],
-      "qualityEffect": "% increased Damage with Hits to Close Range Enemies",
-      "qualityWorth": "recommended"
-    },
-    "Decoy Totem": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Summons a totem that taunts nearby monsters to attack it.",
-      "effect": [
-        "Totem lasts 8 seconds",
-        "Totems Summoned by this Skill cannot Evade",
-        "Summons a Totem which uses this Skill"
-      ],
-      "tags": [
-        "area",
-        "spell",
-        "totem"
-      ],
-      "qualityEffect": "% more Totem Life",
-      "qualityWorth": "recommended"
-    },
-    "Double Strike": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Performs two fast strikes with a melee weapon.",
-      "effect": [
-        "25% chance to cause Bleeding"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "physical",
-        "strike"
-      ],
-      "qualityEffect": "% chance to deal Double Damage to Bleeding Enemies",
-      "qualityWorth": "recommended"
-    },
-    "Faster Attacks": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 44% increased Attack Speed"
-      ],
-      "tags": [
-        "attack"
-      ],
-      "qualityEffect": "Supported Skills have % increased Attack Speed",
-      "qualityWorth": "recommended"
-    },
-    "Flicker Strike": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Teleports the character to a nearby monster and attacks with a melee weapon. If no specific monster is targeted, one is picked at random. Grants a buff that increases movement speed for a duration. The cooldown can be bypassed by expending a Frenzy Charge.",
-      "effect": [
-        "10% increased Attack Speed per Frenzy Charge",
-        "15% chance to gain a Frenzy Charge on Hit",
-        "Buff grants 20% increased Movement Speed",
-        "Base duration is 3.00 seconds"
-      ],
-      "tags": [
-        "attack",
-        "duration",
-        "melee",
-        "movement",
-        "strike"
-      ],
-      "qualityEffect": "% chance to gain a Frenzy Charge on Hit",
-      "qualityWorth": "optional"
-    },
-    "Immortal Call": {
-      "requiredLevel": 34,
-      "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "Breaking the Seal"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Take less Physical and Elemental Damage for a short time. Consumes up to 5 Endurance Charges to lengthen the buff and further lessen Physical Damage taken. Shares a cooldown with other Guard skills.",
-      "effect": [
-        "15% less Physical Damage taken per Endurance Charge removed",
-        "20% increased Buff Duration per Endurance Charge removed",
-        "Base duration is 1.00 second",
-        "This Skill's Cooldown does not recover during its effect",
-        "34% less Elemental Damage taken",
-        "35% less Physical Damage taken"
-      ],
-      "tags": [
-        "duration",
-        "guard",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Leap Slam": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Jump through the air, damaging and knocking back enemies with your weapon where you land. Enemies you would land on are pushed out of the way. Requires an Axe, Mace, Sceptre, Sword or Staff.",
-      "effect": [
-        "+0.55 seconds to Attack Time",
-        "Base radius is 1.5 metres",
-        "Damaging Hits always Stun Enemies that are on Full Life",
-        "39% increased Stun Duration against Enemies that are on Full Life"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "movement",
-        "slam",
-        "travel"
-      ],
-      "qualityEffect": "% increased Stun Duration against Enemies that are on Full Life",
-      "qualityWorth": "recommended"
-    },
-    "Melee Physical Damage": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 10% less Attack Speed",
-        "Supported Skills deal 49% more Melee Physical Damage",
-        "Supported Skills deal 49% more Damage with Bleeding and Poison caused by Melee Hits"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Physical Damage",
-      "qualityWorth": "recommended"
-    },
-    "Melee Splash": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal 40% less Splash Damage to surrounding targets",
-        "Supported Skills deal Splash Damage to surrounding targets"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "strike"
-      ],
-      "qualityEffect": "Supported Skills have % increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Multistrike": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "reward",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills Repeat 2 additional times",
-        "First Repeat of Supported Skills deals 22% more Damage",
-        "Second Repeat of Supported Skills deals 44% more Damage",
-        "Supported Skills have 44% more Melee Attack Speed",
-        "Supported Skills deal 20% less Attack Damage"
-      ],
-      "tags": [
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "1f71752de0ba",
   "guide": {
     "summary": {
       "text": "Keep Blood Rage active and build enough frenzy charges to sustain Flicker Strike. The setup clears quickly when enemies are plentiful, but the chain can stall against a lone target. Upgrade physical weapon damage and attack speed, cap resistances, and keep an alternative frenzy source for bosses. Teleporting can put you in danger, so do not rely on leech alone.",
-      "status": "auto-breadth",
-      "signed": null,
       "facts": [
         "mainSkill",
         "ascendancyId"
-      ],
-      "factsHash": "7ea45321bfb8ae8c"
+      ]
     },
     "leveling": {
       "text": "Use Double Strike until Flicker Strike and Blood Rage are available.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "maps": {
       "text": "Maintain Blood Rage and cap elemental resistances.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "bossing": {
       "text": "Keep a frenzy source for bosses and use leech while attacking; do not stand still in danger.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     }
   },
-  "medal": "B"
+  "filter": {
+    "slots": {
+      "weapon": {
+        "itemClasses": [
+          "Two Hand Axe"
+        ]
+      },
+      "offhand": null
+    }
+  }
 }

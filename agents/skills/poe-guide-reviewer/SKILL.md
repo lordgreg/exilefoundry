@@ -23,7 +23,7 @@ shared checkout.
 
 ## Inputs
 
-Read the authored guide, its compiled JSON when relevant, source PoB evidence
+Read the authored guide JSON, source PoB evidence
 or exact owner-supplied reference if available, the game contract and the
 cited patch and acquisition sources. Record the revision, build id, game,
 league, mode, URL, date and character or author behind each claim. Run the

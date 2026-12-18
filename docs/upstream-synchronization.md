@@ -17,8 +17,9 @@ source's output, not a stale independent snapshot.
 
 Only changed allowlisted paths are committed, one commit per source per run.
 A failure rolls back that source's tracked and untracked changes, retains
-ignored download caches, and reports the failure. Authored guide YAML,
-manual review decisions and gameplay configurations are not automation output.
+ignored download caches, and reports the failure. Authored guides (JSON build
+seeds and YAML presets), manual review decisions and gameplay configurations
+are not automation output.
 Each changed data transaction is staged, allowlist-checked and must pass the
 complete local test suite before committing; non-market candidates also run
 both pinned PoB importers. Validators may not modify staged or authored files.

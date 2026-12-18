@@ -69,6 +69,14 @@
     }
   ],
   "tree": {
+    "targets": [
+      "increased fire damage",
+      "burning damage",
+      "increased maximum life",
+      "life regeneration",
+      "increased armour",
+      "fire resistance"
+    ],
     "endgame": [
       476,
       1325,
@@ -972,72 +980,6 @@
         64210,
         65034,
         65108
-      ]
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-33": [
-        1731,
-        9971
-      ],
-      "leveling-28-38": [
-        1731,
-        9971
-      ],
-      "leveling-38-55": [
-        1731,
-        5643,
-        9971,
-        48480
-      ],
-      "leveling-38-68": [
-        1731,
-        5643,
-        9971,
-        10238,
-        48480,
-        61355
-      ],
-      "maps-white": [
-        1731,
-        5643,
-        9971,
-        10238,
-        32249,
-        42659,
-        48480,
-        61355
-      ],
-      "maps-red": [
-        1731,
-        5643,
-        9971,
-        10238,
-        32249,
-        42659,
-        48480,
-        61355
-      ],
-      "endgame-pinnacle": [
-        1731,
-        5643,
-        9971,
-        10238,
-        32249,
-        42659,
-        48480,
-        61355
-      ],
-      "endgame-level-100": [
-        1731,
-        5643,
-        9971,
-        10238,
-        32249,
-        42659,
-        48480,
-        61355
       ]
     },
     "route": {
@@ -2492,9 +2434,8 @@
       }
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -2594,9 +2535,7 @@
               "note": "Fill the needed attribute or life."
             }
           ],
-          "watch": "Ethereal Knives carries Act 1; Fire Trap takes over in Act 3 and Righteous Fire waits until Normal Lab.",
-          "root": "leveling",
-          "from": 1
+          "watch": "Ethereal Knives carries Act 1; Fire Trap takes over in Act 3 and Righteous Fire waits until Normal Lab."
         },
         {
           "id": "leveling-12-28",
@@ -2724,9 +2663,7 @@
               "note": "Fill the resistance or attribute gap."
             }
           ],
-          "watch": "Trap and Mine Damage beats Elemental Focus for Fire Trap; keep its mana cost covered.",
-          "root": "leveling",
-          "from": 13
+          "watch": "Trap and Mine Damage beats Elemental Focus for Fire Trap; keep its mana cost covered."
         },
         {
           "id": "leveling-28-33",
@@ -2877,9 +2814,7 @@
               "note": "Fill missing resistance."
             }
           ],
-          "watch": "Check the character panel: Righteous Fire needs capped elemental resistance and positive net life regeneration; do not wait for red maps.",
-          "root": "leveling",
-          "from": 29
+          "watch": "Check the character panel: Righteous Fire needs capped elemental resistance and positive net life regeneration; do not wait for red maps."
         },
         {
           "id": "leveling-28-38",
@@ -3026,9 +2961,7 @@
               "note": "Cap resistance."
             }
           ],
-          "watch": "The fifth link waits for level 68; do not change supports yet.",
-          "root": "leveling",
-          "from": 34
+          "watch": "The fifth link waits for level 68; do not change supports yet."
         },
         {
           "id": "leveling-38-55",
@@ -3187,9 +3120,7 @@
               "note": "Flat regeneration helps the aura."
             }
           ],
-          "watch": "Keep Vitality capped early; Purity of Fire adds maximum fire resistance from gem level five.",
-          "root": "leveling",
-          "from": 39
+          "watch": "Keep Vitality capped early; Purity of Fire adds maximum fire resistance from gem level five."
         },
         {
           "id": "leveling-38-68",
@@ -3342,14 +3273,11 @@
               "note": "Cap resistance."
             }
           ],
-          "watch": "Fire Trap stays on four-link; Lifetap on Fire Trap and utility skills keeps the damage buff active.",
-          "root": "leveling",
-          "from": 56
+          "watch": "Fire Trap stays on four-link; Lifetap on Fire Trap and utility skills keeps the damage buff active."
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -3502,9 +3430,7 @@
               "note": "Bench fire damage."
             }
           ],
-          "watch": "Valako applies maximum fire resistance modifiers to cold and lightning; keep all three resistances capped. Chaos resistance stays uncapped at the map penalty until trade suffixes; the Amethyst Flask only offsets it.",
-          "root": "maps",
-          "from": 69
+          "watch": "Valako applies maximum fire resistance modifiers to cold and lightning; keep all three resistances capped. Chaos resistance stays uncapped at the map penalty until trade suffixes; the Amethyst Flask only offsets it."
         },
         {
           "id": "maps-red",
@@ -3665,14 +3591,11 @@
               "note": "Eater implicit helps cap resistance."
             }
           ],
-          "watch": "Lifetap must stay linked to Fire Trap and utility skills to keep the damage buff active; do not rely on flasks for sustain. The helmet Eater Mana Reservation Efficiency implicit is required for high-level Vitality, and chaos stays uncapped in red maps until trade gear.",
-          "root": "maps",
-          "from": 81
+          "watch": "Lifetap must stay linked to Fire Trap and utility skills to keep the damage buff active; do not rely on flasks for sustain. The helmet Eater Mana Reservation Efficiency implicit is required for high-level Vitality, and chaos stays uncapped in red maps until trade gear."
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -3851,9 +3774,7 @@
               "note": "Keep suffixes for resistance and Dexterity."
             }
           ],
-          "watch": "With the trade suffixes, chaos resistance is capped without the Amethyst Flask; keep elemental resistance capped at the map penalty. The helmet Eater Mana Reservation Efficiency implicit is required for high-level Vitality.",
-          "root": "endgame",
-          "from": 91
+          "watch": "With the trade suffixes, chaos resistance is capped without the Amethyst Flask; keep elemental resistance capped at the map penalty. The helmet Eater Mana Reservation Efficiency implicit is required for high-level Vitality."
         },
         {
           "id": "endgame-level-100",
@@ -4013,13 +3934,11 @@
               "note": "Bench fire damage or life if a slot is open."
             }
           ],
-          "watch": "The level 100 extension adds passive points and keeps the caps; the helmet Eater Mana Reservation Efficiency implicit remains required for high-level Vitality.",
-          "root": "endgame",
-          "from": 97
+          "watch": "The level 100 extension adds passive points and keeps the caps; the helmet Eater Mana Reservation Efficiency implicit remains required for high-level Vitality."
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "hinekora-death-s-fury",
@@ -4096,7 +4015,6 @@
     ]
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -16043,233 +15961,14 @@
     "progression": 7,
     "variety": 5
   },
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ],
-            "bases": [
-              "Abyssal Sceptre",
-              "Carnal Sceptre",
-              "Driftwood Sceptre",
-              "Horned Sceptre",
-              "Ochre Sceptre",
-              "Shadow Sceptre"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "str_armour",
-              "str_dex_armour"
-            ],
-            "bases": [
-              "Cedar Tower Shield",
-              "Colossal Tower Shield",
-              "Copper Tower Shield",
-              "Crested Tower Shield",
-              "Painted Tower Shield",
-              "Rotted Round Shield"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Close Helmet",
-              "Cone Helmet",
-              "Gladiator Helmet",
-              "Royal Burgonet",
-              "Samnite Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Bronze Plate",
-              "Chestplate",
-              "Full Plate",
-              "Glorious Plate",
-              "Majestic Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Bronze Gauntlets",
-              "Goliath Gauntlets",
-              "Plated Gauntlets",
-              "Steel Gauntlets",
-              "Vaal Gauntlets"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Antique Greaves",
-              "Goliath Greaves",
-              "Plated Greaves",
-              "Steel Greaves",
-              "Titan Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          }
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ],
-            "bases": [
-              "Void Sceptre"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Pinnacle Tower Shield"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Conqueror's Helmet",
-              "Giantslayer Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Legion Plate",
-              "Royal Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Leviathan Gauntlets",
-              "Precursor Gauntlets"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Leviathan Greaves",
-              "Precursor Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          }
-        }
-      }
-    }
-  },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
@@ -16281,8 +15980,7 @@
         "Corrected jewel modifiers and updated the build's rating to S.",
         "Life regeneration offsets Righteous Fire at red maps and pinnacle. No unique or Awakened gem is required.",
         "The 28-38 step shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
@@ -16294,1233 +15992,24 @@
         "Levelling starts with Ethereal Knives and Act 1 Marauder gems, then Act 3 vendor gems; gear mods and affixes are legal for their item level and slot.",
         "The helmet Eater Mana Reservation Efficiency implicit is required for high-level Vitality; trade gear caps chaos without flasks.",
         "Updated ratings and fun ratings for the smoother early aura and stronger endgame sustain."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "fire-dot",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "low",
-          "effect": "(8-12)% increased Area of Effect",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "Area for the fire aura and Fire Trap."
-        },
-        "torso": {
-          "name": "Molten Core",
-          "tier": "low",
-          "effect": "+(14-18)% to Fire Resistance",
-          "source": "Hatebeat",
-          "area": "Act 3",
-          "note": "Fire resistance and a little maximum fire resistance."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "low",
-          "effect": "+(30-50) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life for a build that stands in packs."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "low",
-          "effect": "(10-15)% increased Fire Damage",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage from Act 6."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "med",
-          "effect": "(15-20)% increased Area of Effect",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "More area is more overlap."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "Physical, cold and lightning hits become fire."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "med",
-          "effect": "+(60-80) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life before damage scaling."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "med",
-          "effect": "(20-30)% increased Fire Damage",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage for the aura."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "high",
-          "effect": "Area Skills have (6-8)% chance to deal Double Damage",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "Area skills can deal double damage."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "The best defensive torso for a fire build."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "high",
-          "effect": "(5-7)% more Maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "More maximum life."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "high",
-          "effect": "1% increased Fire Damage per 20 Strength",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage per Strength."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with the three-link Ethereal Knives; add life, attributes and a movement flask first.",
-        "Take the Quicksilver Flask from Mercy Mission and keep your gems usable with attributes."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Spell Damage",
-            "Cast Speed"
-          ],
-          "note": "Magic sceptre."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Fire resistance"
-          ],
-          "note": "Three-link."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Magic boots take movement speed; rares can add life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Ring",
-          "mods": [
-            "Dexterity",
-            "Life"
-          ],
-          "note": "Fill the needed attribute or life."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Swap to the four-link Fire Trap with Efficacy, Concentrated Effect and Trap and Mine Damage.",
-        "Cap elemental resistance, keep Malevolence and Flammability up and carry enough attributes."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Fire Damage over Time Multiplier"
-          ],
-          "note": "Rare sceptre."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Tower shield."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Four-link."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Intelligence",
-            "Dexterity"
-          ],
-          "note": "Keep gem attributes met."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage"
-          ],
-          "note": "Bench fire damage."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Resistance",
-            "Attribute"
-          ],
-          "note": "Fill the resistance or attribute gap."
-        }
-      ]
-    },
-    "leveling-28-33": {
-      "goals": [
-        "Take both Normal Lab ascendancy points for Hinekora, Death's Fury and Life Regeneration, Fire Damage.",
-        "Switch to four-link Righteous Fire with Burning Damage, Elemental Focus and Efficacy, plus a four-link Fire Trap.",
-        "Wear Act 4 rares with life, capped fire, cold and lightning resistance, needed attributes and flat life regeneration."
-      ],
-      "lookFor": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Life",
-            "Elemental Resistances",
-            "Life Regeneration"
-          ],
-          "note": "Rare helmet."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Caps elemental resistances without uniques."
-        },
-        {
-          "slot": "Gloves",
-          "mods": [
-            "Life",
-            "Life Regeneration",
-            "Elemental Resistances"
-          ],
-          "note": "Four-link Fire Trap."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Fire Damage over Time Multiplier"
-          ],
-          "note": "Sceptre."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Ring",
-          "mods": [
-            "Life Regeneration",
-            "Resistance"
-          ],
-          "note": "Flat regeneration on gloves, amulet or ring keeps net regeneration positive."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Life",
-            "Resistance"
-          ],
-          "note": "Fill missing resistance."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Keep the four-link Righteous Fire and Fire Trap while upgrading rares to higher life and resistance.",
-        "Keep Normal Lab gear until Cruel Lab at level 55; keep attributes ahead of gem levels."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Fire Damage over Time Multiplier"
-          ],
-          "note": "Rare sceptre."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Tower shield."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Four-link."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement Speed",
-            "Life",
-            "Resistances"
-          ],
-          "note": "Keep moving."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement Speed"
-          ],
-          "note": "Bench movement speed."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Resistance",
-            "Life"
-          ],
-          "note": "Cap resistance."
-        }
-      ]
-    },
-    "leveling-38-55": {
-      "goals": [
-        "Complete Cruel Lab for Tasalio, Cleansing Water and Life Regeneration, Fire Resistance.",
-        "Add Purity of Fire to the helmet and keep Vitality at gem level 8 so the auras fit with Sovereignty.",
-        "Raise life and fire resistance; Tasalio applies half of fire-resistance modifiers to cold and lightning."
-      ],
-      "lookFor": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Three auras: Malevolence, Purity of Fire and level-capped Vitality."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Tower shield."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Life",
-            "Resistance",
-            "Attribute"
-          ],
-          "note": "Keep attributes met."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Four-link."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Resistance",
-            "Life"
-          ],
-          "note": "Fill resistance."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Resistance",
-            "Life Regeneration"
-          ],
-          "note": "Flat regeneration helps the aura."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Complete Merciless Lab for Ramako, Sun's Light and Life Regeneration, Fire Damage.",
-        "Upgrade to the five-link Righteous Fire with Lifetap and add two Crimson jewels with life, fire damage and resistance.",
-        "Keep Purity of Fire with Vitality at gem level 8; cap elemental resistance at the Act 10 penalty."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Five-link",
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Five-link Righteous Fire."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Rare sceptre."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Crimson jewels."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Resistance"
-          ],
-          "note": "Craft the missing resistance."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Resistance",
-            "Life"
-          ],
-          "note": "Cap resistance."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Complete the Eternal Lab for Valako, Storm's Embrace and the final ascendancy small passive.",
-        "Keep Purity of Fire, Vitality at gem level 10 and Sovereignty within the mana pool while elemental resistance stays capped at the map penalty.",
-        "Start working toward a six-link body armour and better sceptre and jewels.",
-        "Chaos resistance is not capped yet; the Amethyst Flask only offsets it until trade suffixes replace it."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Six-link",
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Six-link target."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Rare sceptre."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Crimson jewels."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Resistance"
-          ],
-          "note": "Craft the missing resistance."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage"
-          ],
-          "note": "Bench fire damage."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link Righteous Fire with Burning Damage, Elemental Focus, Efficacy, Swift Affliction and Lifetap.",
-        "Upgrade to ilvl 82 rares with life, resistance and attributes, add six Crimson jewels and useful armour Eldritch implicits.",
-        "Keep the helmet Eater Mana Reservation Efficiency implicit: it is required to run high-level Vitality with Malevolence and Purity of Fire; keep Vitality capped at its early level until you have it.",
-        "Cap elemental resistance at the map penalty; the Amethyst Flask offsets chaos but does not cap chaos in red maps."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Six-link",
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Six-link Righteous Fire."
-        },
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Life",
-            "Elemental Resistances",
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater Mana Reservation Efficiency implicit is required for high-level Vitality."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Life first."
-        },
-        {
-          "slot": "Gloves",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Eldritch spell suppression implicit."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater implicit is required for high-level Vitality."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Elemental Resistances"
-          ],
-          "note": "Eater implicit helps cap resistance."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Upgrade to trade rares with more life and elemental resistance; add chaos resistance suffixes to cap chaos without the flask.",
-        "Use 21/20 Righteous Fire and Fire Trap links and keep all six Crimson jewels.",
-        "Keep the helmet Eater Mana Reservation Efficiency implicit: it is required to run high-level Vitality with Malevolence and Purity of Fire; keep Vitality capped at its early level until you have it.",
-        "No unique is required; optional SSF finds and trade luxury items are not necessary for the caps."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Endgame sceptre."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Life",
-            "Chaos Resistance",
-            "Elemental Resistances"
-          ],
-          "note": "Fix chaos resistance."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Keep life."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement Speed",
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Movement speed and resistances."
-        },
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Life",
-            "Elemental Resistances",
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater Mana Reservation Efficiency implicit is required for high-level Vitality."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater implicit is required for high-level Vitality."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Chaos Resistance",
-            "Elemental Resistances"
-          ],
-          "note": "Chaos suffix brings chaos to cap without the flask."
-        },
-        {
-          "slot": "Gloves",
-          "mods": [
-            "Life",
-            "Elemental Resistances"
-          ],
-          "note": "Keep suffixes for resistance and Dexterity."
-        }
-      ]
-    },
-    "endgame-level-100": {
-      "goals": [
-        "Add Amplify and Holy Dominion for area damage, elemental resistance and ailment chance while keeping six Crimson jewels.",
-        "Hold the full 21/20 links with capped elemental and chaos resistance and positive net life regeneration.",
-        "Keep the helmet Eater Mana Reservation Efficiency implicit: it is required to run high-level Vitality with Malevolence and Purity of Fire; keep Vitality capped until you have it."
-      ],
-      "lookFor": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Life",
-            "Elemental Resistances",
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater Mana Reservation Efficiency implicit is required for high-level Vitality."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Finish the sceptre."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire Damage",
-            "Damage over Time Multiplier"
-          ],
-          "note": "Last jewel upgrades."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Life",
-            "Chaos Resistance"
-          ],
-          "note": "Keep chaos capped."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Helmet",
-          "mods": [
-            "Mana Reservation Efficiency"
-          ],
-          "note": "Eater implicit is required for high-level Vitality."
-        },
-        {
-          "slot": "Ring",
-          "mods": [
-            "Fire Damage",
-            "Life"
-          ],
-          "note": "Bench fire damage or life if a slot is open."
-        }
-      ]
-    }
+    "profile": "fire-dot"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=QHdav1bFVls",
     "title": "POE1 3.30 RF Chief League Start Guide | Covens of Umbra",
     "channel": "Pohx",
-    "patch": "3.30 · Covens",
+    "patch": "3.30 \u00b7 Covens",
     "duration": "12:10",
-    "note": "External creator video · Righteous Fire Chieftain 3.30 league start guide.",
+    "note": "External creator video \u00b7 Righteous Fire Chieftain 3.30 league start guide.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Added Fire Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills gain 39% of Physical Damage as Extra Fire Damage"
-      ],
-      "tags": [
-        "fire",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Fire Damage",
-      "qualityWorth": "recommended"
-    },
-    "Arcane Surge": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Arcane Surge lasts 4 seconds",
-        "Arcane Surge grants 20% increased Cast Speed\nArcane Surge grants 30% increased Mana Regeneration rate",
-        "Gain Arcane Surge after Spending a total of 400 Mana on\nUpfront Costs and Effects of a Supported Skill",
-        "Supported Skills deal 35% more Spell Damage while you have Arcane Surge"
-      ],
-      "tags": [
-        "arcane",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Spell Damage",
-      "qualityWorth": "recommended"
-    },
-    "Burning Damage": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal 34% more Burning Damage"
-      ],
-      "tags": [
-        "fire"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Burning Damage",
-      "qualityWorth": "recommended"
-    },
-    "Concentrated Effect": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 30% less Area of Effect",
-        "Supported Skills deal 39% more Area Damage"
-      ],
-      "tags": [
-        "area"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Area Damage",
-      "qualityWorth": "recommended"
-    },
-    "Efficacy": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal 24% more Damage over Time",
-        "Supported Skills have 24% increased Skill Effect Duration"
-      ],
-      "tags": [
-        "duration"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Damage over Time",
-      "qualityWorth": "recommended"
-    },
-    "Elemental Focus": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills cannot inflict Elemental Ailments",
-        "Supported Skills deal 34% more Elemental Damage"
-      ],
-      "tags": [],
-      "qualityEffect": "Supported Skills deal % increased Elemental Damage",
-      "qualityWorth": "recommended"
-    },
-    "Enduring Cry": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Performs a warcry, taunting all nearby enemies to attack the user and granting a buff to the user and nearby allies. The user and allied players also gain endurance charges.",
-      "effect": [
-        "Grants 1 Endurance Charge per 5 Power to you and Allied Players",
-        "Buff grants 2% of Life Regenerated per second per\n5 power, counting a maximum of 25 Power",
-        "Counts total Power of Enemies in Range",
-        "38% increased Warcry Speed",
-        "Base duration is 3.40 seconds"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "warcry"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Ethereal Knives": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Fires an arc of knives outwards in front of the caster which deal physical damage.",
-      "effect": [
-        "Deals 1104 to 1656 Physical Damage",
-        "Fires 15 Projectiles"
-      ],
-      "tags": [
-        "physical",
-        "projectile",
-        "spell"
-      ],
-      "qualityEffect": "% more Projectile Speed",
-      "qualityWorth": "recommended"
-    },
-    "Faster Attacks": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 44% increased Attack Speed"
-      ],
-      "tags": [
-        "attack"
-      ],
-      "qualityEffect": "Supported Skills have % increased Attack Speed",
-      "qualityWorth": "recommended"
-    },
-    "Fire Trap": {
-      "requiredLevel": 12,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Throws a trap that explodes when triggered, dealing fire damage to surrounding enemies and leaving an area of burning ground that damages enemies who walk through it.",
-      "effect": [
-        "Trap lasts 4 seconds",
-        "Base duration is 1.75 seconds",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 915 to 1373 Fire Damage",
-        "Deals 2566 Base Fire Damage per second",
-        "286 to 429 added Fire Damage against Burning Enemies",
-        "+0.8 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "fire",
-        "spell",
-        "trap"
-      ],
-      "qualityEffect": "% increased Trap Trigger Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Flame Dash": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving a trail of burning ground. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 659 to 988 Fire Damage",
-        "Deals 1999.3 Base Fire Damage per second",
-        "19% increased Cooldown Recovery Rate"
-      ],
-      "tags": [
-        "blink",
-        "duration",
-        "fire",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Flammability": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Curses all targets in an area, lowering their fire resistance and giving them a chance to be ignited when hit.",
-      "effect": [
-        "Hits against Cursed Enemies have +25% chance to Ignite",
-        "Base duration is 11.80 seconds",
-        "+1 metre to radius",
-        "Cursed enemies have -36% to Fire Resistance"
-      ],
-      "tags": [
-        "area",
-        "curse",
-        "duration",
-        "fire",
-        "hex",
-        "spell"
-      ],
-      "qualityEffect": "Ignite on Cursed enemies has % increased Duration",
-      "qualityWorth": "recommended"
-    },
-    "Frostblink": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving Chilled ground in an area at both ends of the teleport. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 3.00 seconds",
-        "Deals 1144 to 1716 Cold Damage",
-        "19% increased Cooldown Recovery Rate for each Normal or Magic Enemy in Area\n99% increased Cooldown Recovery Rate for each Rare or Unique Enemy in Area",
-        "38% increased maximum travel distance",
-        "+0.3 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "blink",
-        "cold",
-        "duration",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased maximum travel distance",
-      "qualityWorth": "recommended"
-    },
-    "Lifetap": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Lifetap lasts 4 seconds",
-        "Supported Skills Cost Life instead of Mana",
-        "Supported Skills deal 19% more Damage while you have Lifetap",
-        "Gain Lifetap after Spending a total of 273 Life on Upfront\nCosts and Effects of a Supported Skill"
-      ],
-      "tags": [
-        "duration"
-      ],
-      "qualityEffect": "Lifetap lasts seconds",
-      "qualityWorth": "recommended"
-    },
-    "Malevolence": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that multiplies damage over time and increases skill effect duration of you and your allies.",
-      "effect": [
-        "You and nearby allies deal 20% more Damage over Time",
-        "+1.9 metres to radius",
-        "You and nearby allies have 19% increased Skill Effect Duration"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Momentum": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Mercy Mission"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Swiftness grants 15% increased Movement Speed per Momentum lost",
-        "When you reach 5 Momentum, lose all Momentum and gain\nSwiftness for 1.5 seconds",
-        "Supported Skills have 20% increased Attack Speed per Momentum",
-        "Gain 1 Momentum when you Use a Supported Skill\nGain 1 Momentum every 0.51 seconds while Channelling a Supported Skill\nLose all Momentum if you Move"
-      ],
-      "tags": [
-        "attack",
-        "duration"
-      ],
-      "qualityEffect": "Swiftness lasts seconds",
-      "qualityWorth": "optional"
-    },
-    "Purity of Fire": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts an aura that grants fire resistance to you and your allies.",
-      "effect": [
-        "You and nearby allies gain 41% additional Fire Resistance",
-        "You and nearby allies gain 4% additional maximum Fire Resistance",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "fire",
-        "spell"
-      ],
-      "qualityEffect": "You and nearby allies gain % additional Fire Resistance",
-      "qualityWorth": "recommended"
-    },
-    "Righteous Fire": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Engulfs you in magical fire that rapidly burns you and nearby enemies. Your spell damage is substantially increased while under this effect. The effect ends when you have 1 life remaining.",
-      "effect": [
-        "Deals 70% of your Maximum Life as Base Fire Damage per second",
-        "You Burn for 90% of your Maximum Life per second as Fire Damage",
-        "Deals 70% of your Maximum Energy Shield as Base Fire Damage per second",
-        "You Burn for 70% of your Maximum Energy Shield per second as Fire Damage",
-        "Base radius is 2.3 metres",
-        "Grants 39% more Spell Damage"
-      ],
-      "tags": [
-        "area",
-        "fire",
-        "spell"
-      ],
-      "qualityEffect": "Base radius is metres",
-      "qualityWorth": "optional"
-    },
-    "Shield Charge": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Charges at a targeted location or enemy, pushing away enemies in your path and repeatedly dealing off-hand damage in a small area in front of you. You deal damage in a larger area when you reach the target. The further you travel, the more damage you deal, and the greater your chance of stunning enemies.",
-      "effect": [
-        "75% increased Stun Threshold reduction on enemies at Maximum charge distance",
-        "100% more Damage with Hits at Maximum Charge Distance",
-        "252 to 378 Base Off Hand Physical Damage",
-        "109% increased Movement Speed",
-        "8 to 12 Added Physical Damage per 15 Armour or Evasion Rating on Shield"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "movement",
-        "physical",
-        "travel"
-      ],
-      "qualityEffect": "% increased Movement Speed",
-      "qualityWorth": "optional"
-    },
-    "Swift Affliction": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "25% less Duration of Supported Skills and Damaging Ailments they inflict",
-        "Supported Skills deal 39% more Damage over Time"
-      ],
-      "tags": [
-        "duration"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Damage over Time",
-      "qualityWorth": "recommended"
-    },
-    "Trap and Mine Damage": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 10% less Trap Throwing Speed",
-        "Supported Skills have 10% less Mine Throwing Speed",
-        "Supported Skills deal 49% more Trap and Mine Damage"
-      ],
-      "tags": [
-        "mine",
-        "trap"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Damage",
-      "qualityWorth": "recommended"
-    },
-    "Vitality": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts an aura that grants life regeneration to you and your allies.",
-      "effect": [
-        "You and nearby Allies Regenerate 193.2 Life per second",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "128813a24872",
   "guide": {
     "summary": {
       "text": "Righteous Fire burns nearby enemies while you walk, and Fire Trap adds focused burning damage for bosses. After Normal Lab, capped fire resistance, maximum fire resistance passives, Hearty and Enduring Cry sustain the self-burn on ordinary campaign rares. Lifetap keeps the damage bonus active, and no unique item is required.",
-      "status": "signed",
-      "signed": {
-        "by": "lordgreg",
-        "at": "2026-12-16T13:42:12.812Z"
-      },
       "facts": [
         "mainSkill",
         "ascendancyId",
@@ -17528,45 +16017,41 @@
         "steps",
         "uniques"
       ],
-      "factsHash": "810d9b68c6602d81"
+      "signed": {
+        "by": "lordgreg",
+        "at": "2026-12-16T13:42:12.812Z"
+      }
     },
     "leveling": {
       "text": "Level with Ethereal Knives, Added Fire Damage and Lifetap from Nessa in Act 1, with Enduring Cry, Vitality and Shield Charge from the Act 1 Marauder quests. In Act 3, Siosa (A Fixture of Fate) sells Fire Trap, Malevolence, Trap and Mine Damage, Flame Dash, Arcane Surge and the other blue supports, while Clarissa sells Flammability, Burning Damage and Purity of Fire. Righteous Fire is available from Yeena in Act 2 (Intruders in Black). Fire Trap carries you through Act 3 and Normal Lab; in Act 4, the two-point ascendancy and a 4-link let you switch to Righteous Fire. Before the switch, cap fire, cold and lightning resistance and wear life regeneration on gloves, amulet and a ring. Keep Malevolence and Vitality running; add Purity of Fire at Act 7 and keep Vitality capped until the helmet Eater Mana Reservation Efficiency implicit is ready. No unique is required.",
-      "status": "signed",
-      "signed": {
-        "by": "lordgreg",
-        "at": "2026-12-16T13:42:12.812Z"
-      },
       "facts": [
         "config"
       ],
-      "factsHash": "a13805d37e1d5070"
+      "signed": {
+        "by": "lordgreg",
+        "at": "2026-12-16T13:42:12.812Z"
+      }
     },
     "maps": {
       "text": "Complete the Eternal Lab for Valako so maximum fire resistance carries cold and lightning too. Keep three Endurance Charges and Enduring Cry active, and let the Lifetap buff from Fire Trap and utility skills fuel Righteous Fire. The Amethyst Flask offsets chaos early, but chaos stays uncapped in red maps until trade suffixes cap it. The helmet Eater Mana Reservation Efficiency implicit is required to run high-level Vitality with Malevolence and Purity of Fire; keep Vitality capped until you have it. Upgrade to a six-link in red maps, then add life, elemental resistance and Eldritch implicits. Rare gear is enough; SSF finds such as Rise of the Phoenix, Cloak of Flame, Immortal Flesh or Kikazaru are optional, and trade adds luxury choices like Nebulis or Annihilation's Approach.",
-      "status": "signed",
-      "signed": {
-        "by": "lordgreg",
-        "at": "2026-12-16T13:42:12.812Z"
-      },
       "facts": [
         "config"
       ],
-      "factsHash": "a13805d37e1d5070"
-    },
-    "bossing": {
-      "text": "Keep the boss inside Righteous Fire and throw Fire Trap on cooldown; refresh Enduring Cry for its regeneration and three Endurance Charges. The build sustains the self-burn without flasks once resistances and regeneration are set, so keep flasks for emergencies. Stay close enough for the aura but move out of lethal mechanics. Lunaris and Gruthkul reduce physical damage, the usual killer of a close-range build, and killing all bandits awards the extra passive point.",
-      "status": "signed",
       "signed": {
         "by": "lordgreg",
         "at": "2026-12-16T13:42:12.812Z"
-      },
+      }
+    },
+    "bossing": {
+      "text": "Keep the boss inside Righteous Fire and throw Fire Trap on cooldown; refresh Enduring Cry for its regeneration and three Endurance Charges. The build sustains the self-burn without flasks once resistances and regeneration are set, so keep flasks for emergencies. Stay close enough for the aura but move out of lethal mechanics. Lunaris and Gruthkul reduce physical damage, the usual killer of a close-range build, and killing all bandits awards the extra passive point.",
       "facts": [
         "config",
         "ascendancyOrder"
       ],
-      "factsHash": "4015a044224594fc"
+      "signed": {
+        "by": "lordgreg",
+        "at": "2026-12-16T13:42:12.812Z"
+      }
     }
-  },
-  "medal": "S"
+  }
 }

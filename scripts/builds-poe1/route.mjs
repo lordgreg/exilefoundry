@@ -1,7 +1,7 @@
 /**
  * Which direction each step spends its points in (`docs/STEPS.md`).
  *
- * Shared by the compiler and any later rebuild: both write a build's `tree`,
+ * Shared by the guide route tests and any later rebuild: both describe a build's `tree`,
  * and the route has to describe the tree that ends up in the JSON. Deriving it
  * in one place keeps the route aligned with the frozen snapshots.
  *

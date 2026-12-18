@@ -61,7 +61,7 @@ describe('shared original item art fallback', () => {
   });
 
   it('provides skill/support fallback for every collected PoE 1 gem reference', async () => {
-    const root = fileURLToPath(new URL('../../generated/poe1/builds/', import.meta.url));
+    const root = fileURLToPath(new URL('../../builds-poe1/', import.meta.url));
     const refs = await collectPoe1IconRefs(root);
     // Every rendered gem is either a support or another skill; both paths
     // must use a real shared key, not depend on upstream art availability.
@@ -89,7 +89,7 @@ describe('shared original item art fallback', () => {
       }
     }
     const catalogues = [
-      ['poe1', new URL('../../generated/poe1/builds/', import.meta.url)],
+      ['poe1', new URL('../../builds-poe1/', import.meta.url)],
       ['poe2', new URL('../../builds-poe2/', import.meta.url)],
     ] as const;
     for (const [game, root] of catalogues) {

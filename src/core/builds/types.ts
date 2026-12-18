@@ -414,7 +414,7 @@ export interface Build extends BuildIndexEntry {
   spectres?: string[];
   /** Extra PoB config inputs, e.g. frenzy charges. */
   config?: { name: string; value: string }[];
-  /** Resolved, checked prose. The seed YAML is the authoring home. */
+  /** Resolved, checked prose. The seed JSON is the authoring home. */
   guide?: BuildGuide;
   /** Temporary in-page notice while the guide is re-authored for a new patch. */
   notice?: string;

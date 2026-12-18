@@ -1,47 +1,43 @@
 {
   "schemaVersion": 1,
-  "id": "spectre-necromancer",
-  "name": "Spectre Necromancer",
+  "id": "summon-raging-spirit-necromancer",
+  "name": "Summon Raging Spirit Necromancer",
   "class": "Witch",
   "ascendancyId": "necromancer",
   "family": "minion",
-  "mainSkill": "Raise Spectre",
+  "mainSkill": "Summon Raging Spirit",
+  "summary": "Summon temporary raging spirits that actively seek enemies while you reposition. Minion gem levels and affordable rare caster gear carry the damage without required uniques.",
   "dad": true,
-  "spectres": [
-    "Metadata/Monsters/TemplarSlaveDriver/TemplarSlaveDriver"
-  ],
-  "minionCount": 4,
-  "summary": "Raise a pack of Slave Driver spectres to fight from range while you move. Rare caster gear supports a low-input minion build without required unique items.",
   "pros": [
-    {
-      "weight": 3,
-      "text": "Low-input playstyle"
-    },
     {
       "weight": 3,
       "text": "No required uniques"
     },
     {
       "weight": 3,
-      "text": "Accessible caster gear"
+      "text": "Spirits seek enemies"
     },
     {
       "weight": 2,
-      "text": "Specific spectre setup"
+      "text": "High damage uptime"
+    },
+    {
+      "weight": 2,
+      "text": "Accessible caster gear"
     },
     {
       "weight": 1,
-      "text": "Portable minion setup"
+      "text": "Strong boss preparation"
     }
   ],
   "cons": [
     {
       "weight": 3,
-      "text": "Must collect spectres"
+      "text": "Spirits expire"
     },
     {
       "weight": 3,
-      "text": "Vulnerable without minions"
+      "text": "No minion body-blocking"
     },
     {
       "weight": 2,
@@ -49,15 +45,23 @@
     },
     {
       "weight": 2,
-      "text": "Relies on spectre AI"
+      "text": "Many gem sockets"
     },
     {
       "weight": 1,
-      "text": "Many gem sockets"
+      "text": "Clunky early leveling"
     }
   ],
-  "gearProfile": "caster",
+  "minionCount": 10,
   "tree": {
+    "targets": [
+      "minions deal increased damage",
+      "minions have increased attack speed",
+      "minions have increased maximum life",
+      "increased maximum life",
+      "increased skill effect duration",
+      "increased fire damage"
+    ],
     "endgame": [
       1006,
       1031,
@@ -66,6 +70,7 @@
       1822,
       3167,
       3656,
+      4184,
       4397,
       4502,
       5743,
@@ -98,7 +103,7 @@
       18865,
       19635,
       20546,
-      20551,
+      20852,
       21301,
       21330,
       21413,
@@ -108,7 +113,6 @@
       22062,
       25058,
       26196,
-      26523,
       26740,
       27203,
       27611,
@@ -122,9 +126,11 @@
       33740,
       33755,
       33783,
+      34661,
       34880,
       35894,
       36542,
+      36585,
       36634,
       36915,
       36949,
@@ -137,7 +143,7 @@
       41263,
       41472,
       41989,
-      44606,
+      42649,
       46408,
       46910,
       47251,
@@ -158,9 +164,7 @@
       58218,
       58244,
       58402,
-      58449,
       60398,
-      61198,
       61320,
       61419,
       61653,
@@ -185,8 +189,8 @@
       ],
       "leveling-12-28": [
         1031,
+        4184,
         4397,
-        7388,
         7938,
         8948,
         11420,
@@ -201,6 +205,7 @@
         31875,
         32210,
         33755,
+        34661,
         36542,
         37569,
         37671,
@@ -211,11 +216,11 @@
         57226,
         57264,
         60398,
-        61320,
-        63799
+        61320
       ],
       "leveling-28-38": [
         1031,
+        4184,
         4397,
         7388,
         7688,
@@ -238,6 +243,7 @@
         31875,
         32210,
         33755,
+        34661,
         36542,
         36634,
         37569,
@@ -251,18 +257,16 @@
         54447,
         57226,
         57264,
-        58402,
         60398,
         61320,
-        61419,
         63799
       ],
       "leveling-38-68": [
         1031,
         1203,
         1767,
-        1822,
         3656,
+        4184,
         4397,
         4502,
         6764,
@@ -272,13 +276,11 @@
         7688,
         7938,
         8948,
-        9386,
         10490,
         10575,
         10904,
         11420,
         13009,
-        13191,
         13885,
         14057,
         15064,
@@ -289,6 +291,7 @@
         18865,
         19635,
         20546,
+        20852,
         21301,
         21330,
         21678,
@@ -306,6 +309,7 @@
         33479,
         33755,
         33783,
+        34661,
         34880,
         35894,
         36542,
@@ -337,15 +341,14 @@
         63976
       ],
       "maps-white": [
-        1006,
         1031,
         1203,
         1767,
         1822,
         3656,
+        4184,
         4397,
         4502,
-        5743,
         6764,
         7112,
         7388,
@@ -371,6 +374,7 @@
         18865,
         19635,
         20546,
+        20852,
         21301,
         21330,
         21678,
@@ -389,9 +393,11 @@
         33479,
         33755,
         33783,
+        34661,
         34880,
         35894,
         36542,
+        36585,
         36634,
         36915,
         37569,
@@ -421,11 +427,9 @@
         60398,
         61320,
         61419,
-        61653,
         61834,
         63799,
-        63976,
-        65034
+        63976
       ],
       "maps-red": [
         1006,
@@ -433,8 +437,8 @@
         1203,
         1767,
         1822,
-        3167,
         3656,
+        4184,
         4397,
         4502,
         5743,
@@ -466,6 +470,7 @@
         18865,
         19635,
         20546,
+        20852,
         21301,
         21330,
         21678,
@@ -474,7 +479,6 @@
         22062,
         25058,
         26196,
-        26523,
         26740,
         27203,
         27611,
@@ -488,9 +492,11 @@
         33740,
         33755,
         33783,
+        34661,
         34880,
         35894,
         36542,
+        36585,
         36634,
         36915,
         36949,
@@ -503,7 +509,7 @@
         41263,
         41472,
         41989,
-        44606,
+        42649,
         46408,
         46910,
         47251,
@@ -511,8 +517,6 @@
         48362,
         48778,
         49254,
-        50862,
-        51212,
         53213,
         53279,
         54447,
@@ -541,6 +545,7 @@
         1822,
         3167,
         3656,
+        4184,
         4397,
         4502,
         5743,
@@ -573,7 +578,7 @@
         18865,
         19635,
         20546,
-        20551,
+        20852,
         21301,
         21330,
         21413,
@@ -583,7 +588,6 @@
         22062,
         25058,
         26196,
-        26523,
         26740,
         27203,
         27611,
@@ -597,9 +601,11 @@
         33740,
         33755,
         33783,
+        34661,
         34880,
         35894,
         36542,
+        36585,
         36634,
         36915,
         36949,
@@ -612,7 +618,7 @@
         41263,
         41472,
         41989,
-        44606,
+        42649,
         46408,
         46910,
         47251,
@@ -633,9 +639,7 @@
         58218,
         58244,
         58402,
-        58449,
         60398,
-        61198,
         61320,
         61419,
         61653,
@@ -651,8 +655,10 @@
           {
             "rank": 1,
             "nodes": [
+              4184,
               11420,
               27203,
+              34661,
               48362
             ],
             "entry": 11420,
@@ -660,7 +666,7 @@
               "id": 27203,
               "name": "Heart and Soul"
             },
-            "points": 3,
+            "points": 5,
             "cost": 3,
             "direction": "east"
           },
@@ -679,6 +685,19 @@
           {
             "rank": null,
             "nodes": [
+              13009,
+              39648,
+              60398
+            ],
+            "entry": 60398,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "west"
+          },
+          {
+            "rank": null,
+            "nodes": [
               1031,
               7938,
               19635,
@@ -693,30 +712,15 @@
           {
             "rank": null,
             "nodes": [
-              7388,
-              13009,
-              39648,
-              60398
-            ],
-            "entry": 60398,
-            "payoff": null,
-            "points": 4,
-            "cost": 4,
-            "direction": "south-west"
-          },
-          {
-            "rank": null,
-            "nodes": [
               21301,
               37671,
               48778,
-              61320,
-              63799
+              61320
             ],
             "entry": 37671,
             "payoff": null,
-            "points": 5,
-            "cost": 5,
+            "points": 4,
+            "cost": 4,
             "direction": "east"
           }
         ]
@@ -768,6 +772,17 @@
           {
             "rank": null,
             "nodes": [
+              17735
+            ],
+            "entry": 17735,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
               17821
             ],
             "entry": 17821,
@@ -790,17 +805,6 @@
           {
             "rank": null,
             "nodes": [
-              36634
-            ],
-            "entry": 36634,
-            "payoff": null,
-            "points": 1,
-            "cost": 1,
-            "direction": null
-          },
-          {
-            "rank": null,
-            "nodes": [
               41263
             ],
             "entry": 41263,
@@ -812,9 +816,9 @@
           {
             "rank": null,
             "nodes": [
-              47251
+              53279
             ],
-            "entry": 47251,
+            "entry": 53279,
             "payoff": null,
             "points": 1,
             "cost": 1,
@@ -823,26 +827,26 @@
           {
             "rank": null,
             "nodes": [
-              17735,
-              58402
+              63799
             ],
-            "entry": 17735,
+            "entry": 63799,
             "payoff": null,
-            "points": 2,
-            "cost": 2,
-            "direction": "west"
+            "points": 1,
+            "cost": 1,
+            "direction": null
           },
           {
             "rank": null,
             "nodes": [
-              53279,
-              61419
+              7388,
+              36634,
+              47251
             ],
-            "entry": 53279,
+            "entry": 7388,
             "payoff": null,
-            "points": 2,
-            "cost": 2,
-            "direction": "north"
+            "points": 3,
+            "cost": 3,
+            "direction": "south-east"
           }
         ]
       },
@@ -929,11 +933,11 @@
             "rank": 6,
             "nodes": [
               1767,
-              1822,
               3656,
               4502,
               7112,
               13885,
+              20852,
               33783,
               41989,
               53213,
@@ -953,7 +957,6 @@
             "nodes": [
               7614,
               10490,
-              13191,
               16775,
               26740,
               33479,
@@ -964,51 +967,17 @@
               "id": 63976,
               "name": "Shaper"
             },
-            "points": 7,
+            "points": 6,
             "cost": 3,
             "direction": "south"
           },
           {
             "rank": null,
             "nodes": [
-              6764,
-              9386,
-              14057
+              61419
             ],
-            "entry": 6764,
+            "entry": 61419,
             "payoff": null,
-            "points": 3,
-            "cost": 3,
-            "direction": "north"
-          },
-          {
-            "rank": null,
-            "nodes": [
-              10575,
-              15064,
-              29199,
-              37999
-            ],
-            "entry": 10575,
-            "payoff": null,
-            "points": 4,
-            "cost": 4,
-            "direction": "south-west"
-          }
-        ]
-      },
-      "maps-white": {
-        "limbs": [
-          {
-            "rank": 1,
-            "nodes": [
-              1006
-            ],
-            "entry": 1006,
-            "payoff": {
-              "id": 1006,
-              "name": "Potency of Will"
-            },
             "points": 1,
             "cost": 1,
             "direction": null
@@ -1016,9 +985,30 @@
           {
             "rank": null,
             "nodes": [
-              5743
+              6764,
+              10575,
+              14057,
+              15064,
+              29199,
+              37999,
+              58402
             ],
-            "entry": 5743,
+            "entry": 58402,
+            "payoff": null,
+            "points": 7,
+            "cost": 7,
+            "direction": "north-west"
+          }
+        ]
+      },
+      "maps-white": {
+        "limbs": [
+          {
+            "rank": null,
+            "nodes": [
+              9386
+            ],
+            "entry": 9386,
             "payoff": null,
             "points": 1,
             "cost": 1,
@@ -1038,6 +1028,17 @@
           {
             "rank": null,
             "nodes": [
+              13191
+            ],
+            "entry": 13191,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
               26196
             ],
             "entry": 26196,
@@ -1049,9 +1050,31 @@
           {
             "rank": null,
             "nodes": [
+              36585
+            ],
+            "entry": 36585,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
               40362
             ],
             "entry": 40362,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              46910
+            ],
+            "entry": 46910,
             "payoff": null,
             "points": 1,
             "cost": 1,
@@ -1093,26 +1116,14 @@
           {
             "rank": null,
             "nodes": [
-              38190,
-              61653
+              1822,
+              38190
             ],
-            "entry": 38190,
+            "entry": 1822,
             "payoff": null,
             "points": 2,
             "cost": 2,
             "direction": "east"
-          },
-          {
-            "rank": null,
-            "nodes": [
-              46910,
-              65034
-            ],
-            "entry": 46910,
-            "payoff": null,
-            "points": 2,
-            "cost": 2,
-            "direction": "south-west"
           }
         ]
       },
@@ -1120,20 +1131,6 @@
         "limbs": [
           {
             "rank": 1,
-            "nodes": [
-              18769
-            ],
-            "entry": 18769,
-            "payoff": {
-              "id": 18769,
-              "name": "Written in Blood"
-            },
-            "points": 1,
-            "cost": 1,
-            "direction": null
-          },
-          {
-            "rank": 2,
             "nodes": [
               27788
             ],
@@ -1147,7 +1144,7 @@
             "direction": null
           },
           {
-            "rank": 3,
+            "rank": 2,
             "nodes": [
               36949
             ],
@@ -1161,47 +1158,91 @@
             "direction": null
           },
           {
-            "rank": 4,
+            "rank": 3,
             "nodes": [
-              55485
-            ],
-            "entry": 55485,
-            "payoff": {
-              "id": 55485,
-              "name": "Constitution"
-            },
-            "points": 1,
-            "cost": 1,
-            "direction": null
-          },
-          {
-            "rank": 5,
-            "nodes": [
+              5743,
               58218
             ],
-            "entry": 58218,
+            "entry": 5743,
             "payoff": {
               "id": 58218,
               "name": "Purity of Flesh"
             },
+            "points": 2,
+            "cost": 2,
+            "direction": "south-east"
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              18769,
+              61653
+            ],
+            "entry": 61653,
+            "payoff": {
+              "id": 18769,
+              "name": "Written in Blood"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "north-west"
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              55485,
+              65034
+            ],
+            "entry": 65034,
+            "payoff": {
+              "id": 55485,
+              "name": "Constitution"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "south"
+          },
+          {
+            "rank": 6,
+            "nodes": [
+              1006
+            ],
+            "entry": 1006,
+            "payoff": {
+              "id": 1006,
+              "name": "Potency of Will"
+            },
             "points": 1,
             "cost": 1,
             "direction": null
           },
           {
-            "rank": 6,
+            "rank": 7,
+            "nodes": [
+              42649
+            ],
+            "entry": 42649,
+            "payoff": {
+              "id": 42649,
+              "name": "Snowforged"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 8,
             "nodes": [
               30338,
-              46408,
-              51212
+              46408
             ],
             "entry": 46408,
             "payoff": {
-              "id": 51212,
-              "name": "Entropy"
+              "id": 46408,
+              "name": "Fangs of the Viper"
             },
-            "points": 3,
-            "cost": 3,
+            "points": 2,
+            "cost": 1,
             "direction": "south-west"
           },
           {
@@ -1218,17 +1259,13 @@
           {
             "rank": null,
             "nodes": [
-              3167,
               15405,
-              26523,
-              33740,
-              44606,
-              50862
+              33740
             ],
             "entry": 33740,
             "payoff": null,
-            "points": 6,
-            "cost": 6,
+            "points": 2,
+            "cost": 2,
             "direction": "west"
           }
         ]
@@ -1238,96 +1275,52 @@
           {
             "rank": 1,
             "nodes": [
+              3167,
               6359,
-              21413
+              21413,
+              50862
             ],
-            "entry": 6359,
+            "entry": 50862,
             "payoff": {
               "id": 21413,
               "name": "Combat Stamina"
             },
-            "points": 2,
-            "cost": 2,
+            "points": 4,
+            "cost": 4,
             "direction": "north-west"
           },
           {
             "rank": 2,
             "nodes": [
-              20551,
-              58449,
-              61198
+              51212
             ],
-            "entry": 58449,
+            "entry": 51212,
             "payoff": {
-              "id": 61198,
-              "name": "Heart of the Warrior"
+              "id": 51212,
+              "name": "Entropy"
             },
-            "points": 3,
-            "cost": 3,
-            "direction": "south"
+            "points": 1,
+            "cost": 1,
+            "direction": null
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        5415,
-        14603,
-        26298,
-        36017,
-        54159,
-        55646
-      ],
-      "maps-white": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ],
-      "maps-red": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ],
-      "endgame-pinnacle": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
           "level": 12,
           "act": 1,
-          "main": "Summon Skeletons",
+          "main": "Summon Raging Spirit",
           "measure": true,
           "gems": [
             {
               "slot": "Body Armour",
               "gems": [
-                "Summon Skeletons",
+                "Summon Raging Spirit",
                 "Minion Damage",
                 "Added Fire Damage"
               ]
@@ -1361,7 +1354,7 @@
             {
               "slot": "mana",
               "name": "Small Mana Flask",
-              "note": "Skeletons are expensive early."
+              "note": "Spirits are expensive early."
             },
             {
               "slot": "utility",
@@ -1377,7 +1370,7 @@
           "gemQuality": 0,
           "enemyLevel": 13,
           "goals": [
-            "Level with Summon Skeletons; Raise Spectre needs character level 28, and life and a 3-link matter more than minion damage in Act 1.",
+            "Level with Summon Raging Spirit; life and a 3-link matter more than minion damage in Act 1.",
             "Upgrade dropped weapons; save currency for later."
           ],
           "lookFor": [
@@ -1405,28 +1398,25 @@
               ],
               "note": "Prioritise movement speed to dodge attacks."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
           "level": 28,
           "act": 3,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
-            "from": 12,
-            "skill": "Raise Spectre"
+            "from": 12
           },
           "measure": true,
           "gems": [
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Speed",
-                "Minion Life"
+                "Melee Physical Damage",
+                "Minion Speed"
               ]
             },
             {
@@ -1466,6 +1456,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "until-28",
@@ -1476,8 +1471,8 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "Swap to Raise Spectre and add Minion Damage; let minions handle packs.",
-            "Desecrate the right corpse and keep four spectres alive."
+            "Swap to Summon Raging Spirit and add Minion Damage; let minions handle packs.",
+            "Keep Flesh Offering and Desecrate for the offering buff."
           ],
           "lookFor": [
             {
@@ -1514,29 +1509,27 @@
               ],
               "note": "Bench minion damage on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
           "level": 38,
           "act": 4,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
             "from": 28
           },
           "points": 42,
           "measure": true,
-          "watch": "Keep the four-link at 38. Generosity, Desecrate and Cast when Damage Taken with Immortal Call become available; the fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Multistrike replaces Minion Speed in the four-link. Generosity, Desecrate and Cast when Damage Taken with Immortal Call become available; the fifth link waits for 68 and the sixth for red maps.",
           "gems": [
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Life",
-                "Minion Speed"
+                "Melee Physical Damage",
+                "Multistrike"
               ]
             },
             {
@@ -1586,6 +1579,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "until-38",
@@ -1595,9 +1593,9 @@
           "gemQuality": 0,
           "enemyLevel": 28,
           "goals": [
-            "Level 38 body links: Raise Spectre, Minion Damage, Minion Life, Minion Speed.",
+            "Level 38 body links: Summon Raging Spirit, Minion Damage, Melee Physical Damage, Multistrike.",
             "Add at 38: Generosity, Cast when Damage Taken, Immortal Call.",
-            "Keep Raise Spectre's links until level 68 and retain the 42-point tree."
+            "Keep Summon Raging Spirit's links until level 68 and retain the 42-point tree."
           ],
           "lookFor": [
             {
@@ -1634,15 +1632,13 @@
               ],
               "note": "Bench minion damage on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
           "level": 68,
           "act": 10,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
             "from": 38,
             "link": 5
@@ -1652,10 +1648,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Life",
-                "Minion Speed",
+                "Melee Physical Damage",
+                "Multistrike",
                 "Feeding Frenzy"
               ]
             },
@@ -1711,6 +1707,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "until-68",
@@ -1721,7 +1722,7 @@
           "gemQuality": 0,
           "enemyLevel": 68,
           "goals": [
-            "Six-link Raise Spectre and reach 2,000 life; cap elemental resistances first.",
+            "Six-link Summon Raging Spirit and reach 2,000 life; cap elemental resistances first.",
             "Prioritise six links over better chest modifiers."
           ],
           "lookFor": [
@@ -1750,7 +1751,7 @@
                 "Minion Life",
                 "Life"
               ],
-              "note": "Minion life keeps the spectres alive between packs."
+              "note": "Minion life is less important than minion damage for SRS."
             }
           ],
           "crafting": [
@@ -1762,20 +1763,17 @@
               ],
               "note": "Craft the missing resistance; do not chase minion mods on the chest."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
           "level": 80,
           "act": 10,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
             "from": 68
           },
@@ -1784,10 +1782,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Life",
-                "Minion Speed",
+                "Melee Physical Damage",
+                "Multistrike",
                 "Feeding Frenzy"
               ]
             },
@@ -1843,6 +1841,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "maps-early",
@@ -1893,15 +1896,13 @@
               ],
               "note": "Bench minion damage if the wand has a free suffix."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
           "level": 90,
           "act": 10,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
             "from": 80
           },
@@ -1910,12 +1911,12 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Life",
-                "Minion Speed",
+                "Melee Physical Damage",
+                "Multistrike",
                 "Feeding Frenzy",
-                "Elemental Focus"
+                "Added Fire Damage"
               ]
             },
             {
@@ -1970,6 +1971,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "maps-red",
@@ -2009,7 +2015,7 @@
                 "Minion Life",
                 "Life"
               ],
-              "note": "Minion life keeps the spectres alive between packs."
+              "note": "Minion life is less important than minion damage for SRS."
             }
           ],
           "crafting": [
@@ -2020,20 +2026,17 @@
               ],
               "note": "Bench minion damage; keep a spare before corrupting."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
           "level": 96,
           "act": 10,
-          "main": "Raise Spectre",
+          "main": "Summon Raging Spirit",
           "trigger": {
             "from": 90
           },
@@ -2042,12 +2045,12 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Raise Spectre",
+                "Summon Raging Spirit",
                 "Minion Damage",
-                "Minion Life",
-                "Minion Speed",
+                "Melee Physical Damage",
+                "Multistrike",
                 "Feeding Frenzy",
-                "Elemental Focus"
+                "Added Fire Damage"
               ]
             },
             {
@@ -2102,6 +2105,11 @@
               "slot": "utility",
               "name": "Amethyst Flask",
               "note": "Chaos resistance."
+            },
+            {
+              "slot": "utility",
+              "name": "Quicksilver Flask",
+              "note": "Movement."
             }
           ],
           "band": "pinnacle",
@@ -2113,7 +2121,7 @@
           "enemyLevel": 84,
           "goals": [
             "Cap chaos resistance at 75% and reach 5,000 life before pinnacle bosses.",
-            "Use 21/20 Raise Spectre and awakened minion supports; defence stays the priority."
+            "Use 21/20 Summon Raging Spirit and awakened minion supports; defence stays the priority."
           ],
           "lookFor": [
             {
@@ -2141,7 +2149,7 @@
                 "Minion Life",
                 "Life"
               ],
-              "note": "Minion life keeps the spectres alive between packs."
+              "note": "Minion life is less important than minion damage for SRS."
             }
           ],
           "crafting": [
@@ -2153,13 +2161,11 @@
               ],
               "note": "Bench chaos resistance if the amulet has a free suffix."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "mindless-aggression",
@@ -2178,19 +2184,19 @@
       "lab": 2
     },
     {
-      "node": "bone-barrier",
-      "lab": 3
-    },
-    {
-      "node": "minion-damage-and-life-c",
-      "lab": 3
-    },
-    {
       "node": "mistress-of-sacrifice",
-      "lab": 4
+      "lab": 3
     },
     {
       "node": "minion-damage-skill-duration",
+      "lab": 3
+    },
+    {
+      "node": "bone-barrier",
+      "lab": 4
+    },
+    {
+      "node": "minion-damage-and-life-c",
       "lab": 4
     }
   ],
@@ -2205,7 +2211,6 @@
     "optional": []
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -2444,8 +2449,8 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Summon Skeletons",
-              "level": 1
+              "name": "Summon Raging Spirit",
+              "level": 4
             },
             {
               "name": "Minion Damage",
@@ -2498,7 +2503,7 @@
         {
           "slot": "mana",
           "name": "Small Mana Flask",
-          "note": "Skeletons are expensive early."
+          "note": "Spirits are expensive early."
         },
         {
           "slot": "utility",
@@ -2518,6 +2523,14 @@
             19635
           ],
           [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
+          ],
+          [
             4397,
             36542
           ],
@@ -2528,10 +2541,6 @@
           [
             4397,
             7938
-          ],
-          [
-            7388,
-            60398
           ],
           [
             1031,
@@ -2620,10 +2629,6 @@
           [
             39648,
             60398
-          ],
-          [
-            61320,
-            63799
           ]
         ],
         "nodes": [
@@ -2635,18 +2640,18 @@
             "y": -6041
           },
           {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
+          },
+          {
             "id": 4397,
             "name": "Intelligence",
             "notable": false,
             "x": -1378,
             "y": -4501
-          },
-          {
-            "id": 7388,
-            "name": "Intelligence",
-            "notable": false,
-            "x": -2202,
-            "y": -3694
           },
           {
             "id": 7938,
@@ -2747,6 +2752,13 @@
             "y": -6605
           },
           {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
+          },
+          {
             "id": 36542,
             "name": "Intelligence",
             "notable": false,
@@ -2822,18 +2834,12 @@
             "notable": false,
             "x": 2643,
             "y": -3796
-          },
-          {
-            "id": 63799,
-            "name": "Life and Energy Shield",
-            "notable": false,
-            "x": 2864,
-            "y": -3737
           }
         ],
         "notables": [
           "Arcanist's Dominion",
-          "Heart and Soul"
+          "Heart and Soul",
+          "Fire Walker"
         ],
         "start": 54447,
         "jewels": []
@@ -2951,19 +2957,19 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
-              "level": 1
+              "name": "Summon Raging Spirit",
+              "level": 8
             },
             {
               "name": "Minion Damage",
               "level": 6
             },
             {
-              "name": "Minion Speed",
+              "name": "Melee Physical Damage",
               "level": 3
             },
             {
-              "name": "Minion Life",
+              "name": "Minion Speed",
               "level": 3
             }
           ]
@@ -3023,6 +3029,11 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": []
@@ -3035,6 +3046,14 @@
           [
             1031,
             19635
+          ],
+          [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
           ],
           [
             4397,
@@ -3079,10 +3098,6 @@
           [
             13009,
             17735
-          ],
-          [
-            17735,
-            58402
           ],
           [
             17821,
@@ -3185,10 +3200,6 @@
             60398
           ],
           [
-            53279,
-            61419
-          ],
-          [
             61320,
             63799
           ]
@@ -3200,6 +3211,13 @@
             "notable": false,
             "x": -1072,
             "y": -6041
+          },
+          {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
           },
           {
             "id": 4397,
@@ -3356,6 +3374,13 @@
             "y": -6605
           },
           {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
+          },
+          {
             "id": 36542,
             "name": "Intelligence",
             "notable": false,
@@ -3447,13 +3472,6 @@
             "y": -3470
           },
           {
-            "id": 58402,
-            "name": "Intelligence",
-            "notable": false,
-            "x": -5651,
-            "y": -3443
-          },
-          {
             "id": 60398,
             "name": "Intelligence",
             "notable": false,
@@ -3468,13 +3486,6 @@
             "y": -3796
           },
           {
-            "id": 61419,
-            "name": "Basic Jewel Socket",
-            "notable": false,
-            "x": 158,
-            "y": -6767
-          },
-          {
             "id": 63799,
             "name": "Life and Energy Shield",
             "notable": false,
@@ -3487,7 +3498,8 @@
           "Arcanist's Dominion",
           "Cruel Preparation",
           "Heart and Soul",
-          "Lord of the Dead"
+          "Lord of the Dead",
+          "Fire Walker"
         ],
         "start": 54447,
         "jewels": []
@@ -3605,20 +3617,20 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
-              "level": 4
+              "name": "Summon Raging Spirit",
+              "level": 10
             },
             {
               "name": "Minion Damage",
               "level": 9
             },
             {
-              "name": "Minion Life",
+              "name": "Melee Physical Damage",
               "level": 7
             },
             {
-              "name": "Minion Speed",
-              "level": 7
+              "name": "Multistrike",
+              "level": 1
             }
           ]
         },
@@ -3688,6 +3700,11 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": []
@@ -3718,16 +3735,20 @@
             58244
           ],
           [
-            1822,
-            4502
-          ],
-          [
             3656,
             58244
           ],
           [
             3656,
             33783
+          ],
+          [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
           ],
           [
             4397,
@@ -3782,14 +3803,6 @@
             60398
           ],
           [
-            7614,
-            13191
-          ],
-          [
-            9386,
-            14057
-          ],
-          [
             6764,
             14057
           ],
@@ -3816,6 +3829,10 @@
           [
             3656,
             20546
+          ],
+          [
+            4502,
+            20852
           ],
           [
             20546,
@@ -4025,18 +4042,18 @@
             "y": -2583
           },
           {
-            "id": 1822,
-            "name": "Life and Energy Shield",
-            "notable": false,
-            "x": 6086,
-            "y": -4755
-          },
-          {
             "id": 3656,
             "name": "Intelligence",
             "notable": false,
             "x": 5914,
             "y": -3362
+          },
+          {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
           },
           {
             "id": 4397,
@@ -4102,13 +4119,6 @@
             "y": -4501
           },
           {
-            "id": 9386,
-            "name": "Life and Energy Shield",
-            "notable": false,
-            "x": -6267,
-            "y": -5004
-          },
-          {
             "id": 10490,
             "name": "Intelligence",
             "notable": false,
@@ -4142,13 +4152,6 @@
             "notable": false,
             "x": -3446,
             "y": -3777
-          },
-          {
-            "id": 13191,
-            "name": "Skill Duration",
-            "notable": false,
-            "x": -617,
-            "y": -1322
           },
           {
             "id": 13885,
@@ -4219,6 +4222,13 @@
             "notable": false,
             "x": 4301,
             "y": -3362
+          },
+          {
+            "id": 20852,
+            "name": "Fire and Cold Damage",
+            "notable": false,
+            "x": 5027,
+            "y": -4755
           },
           {
             "id": 21301,
@@ -4338,6 +4348,13 @@
             "notable": false,
             "x": 5782,
             "y": -4328
+          },
+          {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
           },
           {
             "id": 34880,
@@ -4552,6 +4569,7 @@
           "Blood Siphon",
           "Heart and Soul",
           "Lord of the Dead",
+          "Fire Walker",
           "Trickery",
           "Sacrifice",
           "Discipline and Training",
@@ -4740,7 +4758,7 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
+              "name": "Summon Raging Spirit",
               "level": 19
             },
             {
@@ -4748,12 +4766,12 @@
               "level": 19
             },
             {
-              "name": "Minion Life",
+              "name": "Melee Physical Damage",
               "level": 19
             },
             {
-              "name": "Minion Speed",
-              "level": 19
+              "name": "Multistrike",
+              "level": 18
             },
             {
               "name": "Feeding Frenzy",
@@ -4832,15 +4850,20 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": [
         5415,
-        14603,
+        18309,
         26298,
         36017,
-        54159,
-        55646
+        48719,
+        54159
       ]
     },
     "maps-white": {
@@ -4848,10 +4871,6 @@
       "budget": "ssf-start (5-link)",
       "tree": {
         "edges": [
-          [
-            1006,
-            13191
-          ],
           [
             1031,
             19635
@@ -4889,6 +4908,14 @@
             33783
           ],
           [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
+          ],
+          [
             4397,
             36542
           ],
@@ -4919,10 +4946,6 @@
           [
             8948,
             27659
-          ],
-          [
-            5743,
-            9386
           ],
           [
             10031,
@@ -4987,6 +5010,14 @@
           [
             3656,
             20546
+          ],
+          [
+            20852,
+            36585
+          ],
+          [
+            4502,
+            20852
           ],
           [
             20546,
@@ -5101,16 +5132,8 @@
             37999
           ],
           [
-            38190,
-            61653
-          ],
-          [
             16775,
             46910
-          ],
-          [
-            46910,
-            65034
           ],
           [
             7388,
@@ -5207,13 +5230,6 @@
         ],
         "nodes": [
           {
-            "id": 1006,
-            "name": "Potency of Will",
-            "notable": true,
-            "x": -758,
-            "y": -1079
-          },
-          {
             "id": 1031,
             "name": "Intelligence",
             "notable": false,
@@ -5249,6 +5265,13 @@
             "y": -3362
           },
           {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
+          },
+          {
             "id": 4397,
             "name": "Intelligence",
             "notable": false,
@@ -5261,13 +5284,6 @@
             "notable": false,
             "x": 5535,
             "y": -4755
-          },
-          {
-            "id": 5743,
-            "name": "Life and Energy Shield",
-            "notable": false,
-            "x": -6327,
-            "y": -4783
           },
           {
             "id": 6764,
@@ -5445,6 +5461,13 @@
             "y": -3362
           },
           {
+            "id": 20852,
+            "name": "Fire and Cold Damage",
+            "notable": false,
+            "x": 5027,
+            "y": -4755
+          },
+          {
             "id": 21301,
             "name": "Strength",
             "notable": false,
@@ -5571,6 +5594,13 @@
             "y": -4328
           },
           {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
+          },
+          {
             "id": 34880,
             "name": "Minion Life",
             "notable": false,
@@ -5590,6 +5620,13 @@
             "notable": false,
             "x": -1278,
             "y": -4150
+          },
+          {
+            "id": 36585,
+            "name": "Cold Damage",
+            "notable": false,
+            "x": 4784,
+            "y": -4895
           },
           {
             "id": 36634,
@@ -5795,13 +5832,6 @@
             "y": -6767
           },
           {
-            "id": 61653,
-            "name": "Life and Energy Shield",
-            "notable": false,
-            "x": 6248,
-            "y": -5035
-          },
-          {
             "id": 61834,
             "name": "Basic Jewel Socket",
             "notable": false,
@@ -5821,17 +5851,9 @@
             "notable": true,
             "x": -1359,
             "y": -780
-          },
-          {
-            "id": 65034,
-            "name": "Life",
-            "notable": false,
-            "x": -1693,
-            "y": 651
           }
         ],
         "notables": [
-          "Potency of Will",
           "Enduring Bond",
           "Arcanist's Dominion",
           "Melding",
@@ -5840,6 +5862,7 @@
           "Blood Siphon",
           "Heart and Soul",
           "Lord of the Dead",
+          "Fire Walker",
           "Trickery",
           "Sacrifice",
           "Discipline and Training",
@@ -6028,7 +6051,7 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
+              "name": "Summon Raging Spirit",
               "level": 20
             },
             {
@@ -6036,11 +6059,11 @@
               "level": 20
             },
             {
-              "name": "Minion Life",
+              "name": "Melee Physical Damage",
               "level": 20
             },
             {
-              "name": "Minion Speed",
+              "name": "Multistrike",
               "level": 20
             },
             {
@@ -6120,6 +6143,11 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": [
@@ -6177,6 +6205,14 @@
           [
             3656,
             33783
+          ],
+          [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
           ],
           [
             4397,
@@ -6283,6 +6319,14 @@
             20546
           ],
           [
+            20852,
+            36585
+          ],
+          [
+            4502,
+            20852
+          ],
+          [
             20546,
             21301
           ],
@@ -6325,10 +6369,6 @@
           [
             15064,
             29199
-          ],
-          [
-            30338,
-            51212
           ],
           [
             30338,
@@ -6391,6 +6431,10 @@
             35894
           ],
           [
+            36585,
+            42649
+          ],
+          [
             10031,
             36949
           ],
@@ -6421,10 +6465,6 @@
           [
             27788,
             40362
-          ],
-          [
-            26523,
-            44606
           ],
           [
             16775,
@@ -6465,18 +6505,6 @@
           [
             17735,
             49254
-          ],
-          [
-            44606,
-            50862
-          ],
-          [
-            15405,
-            50862
-          ],
-          [
-            3167,
-            50862
           ],
           [
             53213,
@@ -6592,18 +6620,18 @@
             "y": -4755
           },
           {
-            "id": 3167,
-            "name": "Life Regeneration",
-            "notable": false,
-            "x": -4656,
-            "y": -189
-          },
-          {
             "id": 3656,
             "name": "Intelligence",
             "notable": false,
             "x": 5914,
             "y": -3362
+          },
+          {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
           },
           {
             "id": 4397,
@@ -6823,6 +6851,13 @@
             "y": -3362
           },
           {
+            "id": 20852,
+            "name": "Fire and Cold Damage",
+            "notable": false,
+            "x": 5027,
+            "y": -4755
+          },
+          {
             "id": 21301,
             "name": "Strength",
             "notable": false,
@@ -6877,13 +6912,6 @@
             "notable": false,
             "x": -6902,
             "y": -2419
-          },
-          {
-            "id": 26523,
-            "name": "Strength",
-            "notable": false,
-            "x": -4436,
-            "y": 1302
           },
           {
             "id": 26740,
@@ -6977,6 +7005,13 @@
             "y": -4328
           },
           {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
+          },
+          {
             "id": 34880,
             "name": "Minion Life",
             "notable": false,
@@ -6996,6 +7031,13 @@
             "notable": false,
             "x": -1278,
             "y": -4150
+          },
+          {
+            "id": 36585,
+            "name": "Cold Damage",
+            "notable": false,
+            "x": 4784,
+            "y": -4895
           },
           {
             "id": 36634,
@@ -7082,11 +7124,11 @@
             "y": -2223
           },
           {
-            "id": 44606,
-            "name": "Intelligence",
-            "notable": false,
-            "x": -4436,
-            "y": 687
+            "id": 42649,
+            "name": "Snowforged",
+            "notable": true,
+            "x": 4703,
+            "y": -4755
           },
           {
             "id": 46408,
@@ -7136,20 +7178,6 @@
             "notable": true,
             "x": -4436,
             "y": -2999
-          },
-          {
-            "id": 50862,
-            "name": "Strength",
-            "notable": false,
-            "x": -4436,
-            "y": 7
-          },
-          {
-            "id": 51212,
-            "name": "Entropy",
-            "notable": true,
-            "x": 5351,
-            "y": -1269
           },
           {
             "id": 53213,
@@ -7297,14 +7325,15 @@
           "Heart and Soul",
           "Lord of the Dead",
           "Blood Drinker",
+          "Fire Walker",
           "Trickery",
           "Sacrifice",
           "Devotion",
           "Discipline and Training",
           "Resourcefulness",
+          "Snowforged",
           "Fangs of the Viper",
           "Retribution",
-          "Entropy",
           "Constitution",
           "Purity of Flesh",
           "Shaper"
@@ -7584,7 +7613,7 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
+              "name": "Summon Raging Spirit",
               "level": 20,
               "quality": 20
             },
@@ -7594,12 +7623,12 @@
               "quality": 20
             },
             {
-              "name": "Minion Life",
+              "name": "Melee Physical Damage",
               "level": 20,
               "quality": 20
             },
             {
-              "name": "Minion Speed",
+              "name": "Multistrike",
               "level": 20,
               "quality": 20
             },
@@ -7609,7 +7638,7 @@
               "quality": 20
             },
             {
-              "name": "Elemental Focus",
+              "name": "Added Fire Damage",
               "level": 20,
               "quality": 20
             }
@@ -7693,6 +7722,11 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": [
@@ -7754,6 +7788,14 @@
           [
             3656,
             33783
+          ],
+          [
+            4184,
+            34661
+          ],
+          [
+            4184,
+            11420
           ],
           [
             4397,
@@ -7864,8 +7906,12 @@
             20546
           ],
           [
-            20551,
-            58449
+            20852,
+            36585
+          ],
+          [
+            4502,
+            20852
           ],
           [
             20546,
@@ -7976,6 +8022,10 @@
             35894
           ],
           [
+            36585,
+            42649
+          ],
+          [
             10031,
             36949
           ],
@@ -8006,10 +8056,6 @@
           [
             27788,
             40362
-          ],
-          [
-            26523,
-            44606
           ],
           [
             16775,
@@ -8050,10 +8096,6 @@
           [
             17735,
             49254
-          ],
-          [
-            44606,
-            50862
           ],
           [
             15405,
@@ -8116,16 +8158,8 @@
             58402
           ],
           [
-            26523,
-            58449
-          ],
-          [
             39648,
             60398
-          ],
-          [
-            20551,
-            61198
           ],
           [
             53279,
@@ -8197,6 +8231,13 @@
             "notable": false,
             "x": 5914,
             "y": -3362
+          },
+          {
+            "id": 4184,
+            "name": "Elemental Damage",
+            "notable": false,
+            "x": -1073,
+            "y": -5026
           },
           {
             "id": 4397,
@@ -8423,11 +8464,11 @@
             "y": -3362
           },
           {
-            "id": 20551,
-            "name": "Life",
+            "id": 20852,
+            "name": "Fire and Cold Damage",
             "notable": false,
-            "x": -4355,
-            "y": 2284
+            "x": 5027,
+            "y": -4755
           },
           {
             "id": 21301,
@@ -8491,13 +8532,6 @@
             "notable": false,
             "x": -6902,
             "y": -2419
-          },
-          {
-            "id": 26523,
-            "name": "Strength",
-            "notable": false,
-            "x": -4436,
-            "y": 1302
           },
           {
             "id": 26740,
@@ -8591,6 +8625,13 @@
             "y": -4328
           },
           {
+            "id": 34661,
+            "name": "Fire Walker",
+            "notable": true,
+            "x": -1408,
+            "y": -5361
+          },
+          {
             "id": 34880,
             "name": "Minion Life",
             "notable": false,
@@ -8610,6 +8651,13 @@
             "notable": false,
             "x": -1278,
             "y": -4150
+          },
+          {
+            "id": 36585,
+            "name": "Cold Damage",
+            "notable": false,
+            "x": 4784,
+            "y": -4895
           },
           {
             "id": 36634,
@@ -8696,11 +8744,11 @@
             "y": -2223
           },
           {
-            "id": 44606,
-            "name": "Intelligence",
-            "notable": false,
-            "x": -4436,
-            "y": 687
+            "id": 42649,
+            "name": "Snowforged",
+            "notable": true,
+            "x": 4703,
+            "y": -4755
           },
           {
             "id": 46408,
@@ -8843,25 +8891,11 @@
             "y": -3443
           },
           {
-            "id": 58449,
-            "name": "Born to Fight",
-            "notable": true,
-            "x": -4436,
-            "y": 1795
-          },
-          {
             "id": 60398,
             "name": "Intelligence",
             "notable": false,
             "x": -2452,
             "y": -4127
-          },
-          {
-            "id": 61198,
-            "name": "Heart of the Warrior",
-            "notable": true,
-            "x": -4274,
-            "y": 2424
           },
           {
             "id": 61320,
@@ -8926,18 +8960,18 @@
           "Heart and Soul",
           "Lord of the Dead",
           "Blood Drinker",
+          "Fire Walker",
           "Trickery",
           "Sacrifice",
           "Devotion",
           "Discipline and Training",
           "Resourcefulness",
+          "Snowforged",
           "Fangs of the Viper",
           "Retribution",
           "Entropy",
           "Constitution",
           "Purity of Flesh",
-          "Born to Fight",
-          "Heart of the Warrior",
           "Shaper"
         ],
         "start": 54447,
@@ -9217,7 +9251,7 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Raise Spectre",
+              "name": "Summon Raging Spirit",
               "level": 21,
               "quality": 20
             },
@@ -9227,12 +9261,12 @@
               "quality": 20
             },
             {
-              "name": "Minion Life",
+              "name": "Melee Physical Damage",
               "level": 21,
               "quality": 20
             },
             {
-              "name": "Minion Speed",
+              "name": "Multistrike",
               "level": 21,
               "quality": 20
             },
@@ -9242,7 +9276,7 @@
               "quality": 20
             },
             {
-              "name": "Elemental Focus",
+              "name": "Added Fire Damage",
               "level": 21,
               "quality": 20
             }
@@ -9326,6 +9360,11 @@
           "slot": "utility",
           "name": "Amethyst Flask",
           "note": "Chaos resistance."
+        },
+        {
+          "slot": "utility",
+          "name": "Quicksilver Flask",
+          "note": "Movement."
         }
       ],
       "ascendancyNodeIds": [
@@ -9345,1088 +9384,79 @@
     "pobRef": "v2.69.0",
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
-    "checkedAt": "2026-12-05T09:20:20.334Z"
+    "checkedAt": "2026-11-29T23:01:11.359Z"
   },
   "ratings": {
-    "tankiness": 6,
-    "singleTarget": 6,
-    "clear": 5,
+    "tankiness": 5,
+    "singleTarget": 8,
+    "clear": 6,
     "cost": 8,
-    "leveling": 6
+    "leveling": 7
   },
   "funRatings": {
-    "smash": 7,
+    "smash": 8,
     "boom": 7,
-    "survive": 6,
+    "survive": 5,
     "combo": 4,
-    "active": 2,
-    "flow": 6,
+    "active": 4,
+    "flow": 7,
     "mastery": 5,
-    "spectacle": 7,
-    "progression": 6,
-    "variety": 5
+    "spectacle": 8,
+    "progression": 8,
+    "variety": 6
   },
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ],
-            "bases": [
-              "Convoking Wand",
-              "Driftwood Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield",
-              "Twig Spirit Shield",
-              "Yew Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ],
-            "bases": [
-              "Convoking Wand"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      }
-    }
-  },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
       "date": "2026-11-27",
       "notes": [
         "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "minion-spectre",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Bandit Rogue's Head",
-          "tier": "low",
-          "effect": "(4-6)% increased Attack and Cast Speed",
-          "source": "Kraityn",
-          "area": "Act 2",
-          "note": "Cast speed for raising spectres."
-        },
-        "torso": {
-          "name": "Elemental Essence",
-          "tier": "low",
-          "effect": "+(14-18)% to Cold Resistance",
-          "source": "Stranglecharm",
-          "area": "Act 1",
-          "note": "Cold resistance while gearing."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "low",
-          "effect": "+(30-50) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life while the spectres take aggro."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "low",
-          "effect": "Minions deal (10-15)% increased Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "Minion damage from Act 1."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Bandit Rogue's Head",
-          "tier": "med",
-          "effect": "(8-10)% increased Attack and Cast Speed",
-          "source": "Kraityn",
-          "area": "Act 2",
-          "note": "Cast speed for re-raising spectres."
-        },
-        "torso": {
-          "name": "Ornate Torso",
-          "tier": "med",
-          "effect": "Minions have (20-30)% increased maximum Life",
-          "source": "Greust",
-          "area": "Act 7",
-          "note": "Minion life keeps the spectres alive."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "med",
-          "effect": "+(60-80) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life before damage scaling."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "med",
-          "effect": "Minions deal (20-30)% increased Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "The default minion damage leg."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Chimera's Head",
-          "tier": "fixed",
-          "effect": "Minions deal (35-50)% increased Damage if you've Hit Recently",
-          "source": "Chimera",
-          "area": "Pinnacle / Map Boss",
-          "note": "Minion damage if you have hit recently."
-        },
-        "torso": {
-          "name": "Nightmarish Wings of Catarina",
-          "tier": "fixed",
-          "effect": "+1 to maximum number of Spectres",
-          "source": "Nightmare of Catarina",
-          "area": "Pinnacle / Map Boss",
-          "note": "+1 to maximum Spectres is the whole slot."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "high",
-          "effect": "(5-7)% more Maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "More maximum life."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "high",
-          "effect": "Minions have (8-12)% chance to deal Double Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "Minions have a chance to deal double damage."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with Summon Skeletons; Raise Spectre needs character level 28, and life and a 3-link matter more than minion damage in Act 1.",
-        "Upgrade dropped weapons; save currency for later."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion gem levels",
-            "Cast speed"
-          ],
-          "note": "A +1 minion wand is the first real upgrade."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed to dodge attacks."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Swap to Raise Spectre and add Minion Damage; let minions handle packs.",
-        "Desecrate the right corpse and keep four spectres alive."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Gem levels beat added damage for minions."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Prioritise life and resistances."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life"
-          ],
-          "note": "Look for minion damage or life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage on a free suffix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Level 38 body links: Raise Spectre, Minion Damage, Minion Life, Minion Speed.",
-        "Add at 38: Generosity, Cast when Damage Taken, Immortal Call.",
-        "Keep Raise Spectre's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Gem levels beat added damage for minions."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Prioritise life and resistances."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life"
-          ],
-          "note": "Look for minion damage or life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage on a free suffix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Six-link Raise Spectre and reach 2,000 life; cap elemental resistances first.",
-        "Prioritise six links over better chest modifiers."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "The 6-link is the damage step."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Do not replace a +1 wand with a rare without it."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life keeps the spectres alive between packs."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance; do not chase minion mods on the chest."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Use a 5-link in white maps; save for six links.",
-        "Cap resistances and reach 3,000 life before red maps."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "The wand is the stable damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "5-link now, 6-link next."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances",
-            "Minion Damage"
-          ],
-          "note": "Rings fix resists cheaply."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage if the wand has a free suffix."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link the main skill and upgrade gems to 20% quality.",
-        "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "This is the last slot to downgrade for defence."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Get six links before red maps."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life keeps the spectres alive between packs."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage; keep a spare before corrupting."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life before pinnacle bosses.",
-        "Use 21/20 Raise Spectre and awakened minion supports; defence stays the priority."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "A +2 minion wand is the endgame goal."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Life",
-            "Chaos resistance"
-          ],
-          "note": "Use the amulet to fix chaos resistance."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life keeps the spectres alive between packs."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance if the amulet has a free suffix."
-        }
-      ]
-    }
+    "profile": "minion"
   },
   "gameplayVideo": {
-    "url": "https://www.youtube.com/watch?v=dXFBW2tpguk",
-    "title": "Path of Exile 3.29 Necromancer Slave Driver Spectre vs Uber Searing Exarch",
-    "channel": "SnoWyz",
-    "patch": "3.29",
-    "duration": "0:42",
-    "note": "Older 3.29 Slave Driver spectre showcase; the guide is updated for 3.30.",
+    "url": "https://www.youtube.com/watch?v=Az9S_0sLcEE",
+    "title": "PoE 3.30 SRS Necromancer League Starter \u2013 Full Leveling Guide",
+    "channel": "LugoHQ",
+    "patch": "3.30 \u00b7 Covens",
+    "duration": "49:56",
+    "note": "External creator video \u00b7 full SRS Necromancer leveling guide and endgame showcase.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Added Fire Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills gain 39% of Physical Damage as Extra Fire Damage"
-      ],
-      "tags": [
-        "fire",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Fire Damage",
-      "qualityWorth": "recommended"
-    },
-    "Arcane Surge": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Arcane Surge lasts 4 seconds",
-        "Arcane Surge grants 20% increased Cast Speed\nArcane Surge grants 30% increased Mana Regeneration rate",
-        "Gain Arcane Surge after Spending a total of 400 Mana on\nUpfront Costs and Effects of a Supported Skill",
-        "Supported Skills deal 35% more Spell Damage while you have Arcane Surge"
-      ],
-      "tags": [
-        "arcane",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Spell Damage",
-      "qualityWorth": "recommended"
-    },
-    "Cast when Damage Taken": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Trigger Supported Spells when you take 3272 total Damage from Hits",
-        "Supported Skills deal 27% less Damage",
-        "This Gem can only Support Skill Gems requiring Level 70 or lower"
-      ],
-      "tags": [
-        "spell",
-        "trigger"
-      ],
-      "qualityEffect": "Supported Skills require % reduced amount of Damage taken to Trigger",
-      "qualityWorth": "recommended"
-    },
-    "Clarity": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that grants mana regeneration to you and your allies.",
-      "effect": [
-        "You and nearby Allies Regenerate 33 Mana per second",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Convocation": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "w",
-      "support": false,
-      "description": "Recalls all minions that are following you to your location, and grants them a temporary life regeneration effect.",
-      "effect": [
-        "Base duration is 2.00 seconds",
-        "Regenerate 1.65% of Life per second"
-      ],
-      "tags": [
-        "duration",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "% increased Skill Effect Duration % increased Cooldown Recovery Rate",
-      "qualityWorth": "recommended"
-    },
-    "Desecrate": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Desecrates the ground, spawning corpses based on monsters in the current area and dealing chaos damage over time to enemies. If you are using the Raise Spectre skill there is a chance to spawn spectral corpses matching your most recently raised Spectres. Spectral corpses cannot be interacted with except by Minion skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Spawns 5 corpses",
-        "Maximum of 10 corpses allowed",
-        "Deals 294 Base Chaos Damage per second",
-        "Spawned corpses' level matches the area level, up to a maximum of Level 80"
-      ],
-      "tags": [
-        "area",
-        "chaos",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cast Speed",
-      "qualityWorth": "recommended"
-    },
-    "Elemental Focus": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills cannot inflict Elemental Ailments",
-        "Supported Skills deal 34% more Elemental Damage"
-      ],
-      "tags": [],
-      "qualityEffect": "Supported Skills deal % increased Elemental Damage",
-      "qualityWorth": "recommended"
-    },
-    "Feeding Frenzy": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Minions from Supported Skills are Aggressive",
-        "Minions from Supported Skills have 44% chance to grant Feeding Frenzy to you on Hit",
-        "Feeding Frenzy base Duration is 5.9 seconds"
-      ],
-      "tags": [
-        "duration",
-        "minion"
-      ],
-      "qualityEffect": "Supported Skills have % increased Minion Movement Speed",
-      "qualityWorth": "recommended"
-    },
-    "Flame Dash": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving a trail of burning ground. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 659 to 988 Fire Damage",
-        "Deals 1999.3 Base Fire Damage per second",
-        "19% increased Cooldown Recovery Rate"
-      ],
-      "tags": [
-        "blink",
-        "duration",
-        "fire",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Flesh Offering": {
-      "requiredLevel": 12,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Siren's Cadence"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Consumes a corpse, which temporarily empowers your minions with swiftness. The skill consumes other nearby corpses, increasing the duration for each corpse consumed.",
-      "effect": [
-        "Base duration is 5.00 seconds",
-        "Additional 1.00 seconds Base Duration per extra corpse Consumed",
-        "Grants Minions 30% increased Attack Speed",
-        "Grants Minions 29% increased Movement Speed",
-        "Grants Minions 30% increased Cast Speed"
-      ],
-      "tags": [
-        "duration",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "% increased Effect of Offering",
-      "qualityWorth": "recommended"
-    },
-    "Generosity": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Auras do not affect you",
-        "Non-Curse Auras from Supported Skills have 39% increased Effect"
-      ],
-      "tags": [
-        "aura"
-      ],
-      "qualityEffect": "Supported Skills have % increased Aura Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Immortal Call": {
-      "requiredLevel": 34,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Take less Physical and Elemental Damage for a short time. Consumes up to 5 Endurance Charges to lengthen the buff and further lessen Physical Damage taken. Shares a cooldown with other Guard skills.",
-      "effect": [
-        "15% less Physical Damage taken per Endurance Charge removed",
-        "20% increased Buff Duration per Endurance Charge removed",
-        "Base duration is 1.00 second",
-        "This Skill's Cooldown does not recover during its effect",
-        "34% less Elemental Damage taken",
-        "35% less Physical Damage taken"
-      ],
-      "tags": [
-        "duration",
-        "guard",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Minion Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Minions from Supported Skills have 25% less Maximum Life",
-        "Minions from Supported Skills deal 39% more Damage"
-      ],
-      "tags": [
-        "minion"
-      ],
-      "qualityEffect": "Minions from Supported Skills deal % increased Damage",
-      "qualityWorth": "recommended"
-    },
-    "Minion Life": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 49% more Minion maximum Life"
-      ],
-      "tags": [
-        "minion"
-      ],
-      "qualityEffect": "Supported Skills have % increased Minion maximum Life",
-      "qualityWorth": "recommended"
-    },
-    "Minion Speed": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 44% increased Minion Movement Speed",
-        "Supported Skills have 34% increased Minion Attack Speed",
-        "Supported Skills have 34% increased Minion Cast Speed"
-      ],
-      "tags": [
-        "minion",
-        "movement"
-      ],
-      "qualityEffect": "Supported Skills have % increased Minion Movement Speed",
-      "qualityWorth": "recommended"
-    },
-    "Raise Spectre": {
-      "requiredLevel": 28,
-      "source": {
-        "kind": "reward",
-        "act": 3,
-        "quest": "Sever the Right Hand"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Raises a spectral version of a defeated foe as a minion to fight for you in battle.",
-      "effect": [
-        "55% more Minion Movement Speed",
-        "Minion Movement Speed is Capped",
-        "Minions have +30% to all Elemental Resistances",
-        "Maximum 2 Raised Spectres",
-        "Raised Spectres are Level 70"
-      ],
-      "tags": [
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "Minions have % to all Elemental Resistances",
-      "qualityWorth": "recommended"
-    },
-    "Raise Zombie": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Raises a zombie minion from a corpse, which will follow you and attack enemies with a melee strike.",
-      "effect": [
-        "Maximum 6 Raised Zombies",
-        "Minions have 38% more Maximum Life"
-      ],
-      "tags": [
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "to Maximum Raised Zombies",
-      "qualityWorth": "recommended"
-    },
-    "Summon Skeletons": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Summon Skeleton Warrior minions at the targeted location. They use a melee attack and die after a duration. If made aggressive, Skeleton Warriors will also dash towards nearby enemies.",
-      "effect": [
-        "Base duration is 20.00 seconds",
-        "Summons 3 Skeleton Warriors",
-        "Maximum 7 Summoned Skeletons"
-      ],
-      "tags": [
-        "duration",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "to Maximum Summoned Skeletons",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "7be95a09bdf6",
   "guide": {
     "summary": {
-      "text": "Collect Slave Drivers from the Templar Courts and keep the spectre corpses available so you can replace lost minions. Start with skeletons until Raise Spectre unlocks. Invest in minion gem levels, damage and life while capping your own resistances. Flesh Offering supports the army, but you still need to dodge dangerous attacks yourself.",
-      "status": "auto-breadth",
-      "signed": null,
+      "text": "Keep casting often enough to maintain an active swarm, then use Flesh Offering to improve the spirits' attacks. Spirits cannot body-block or taunt enemies, so keep moving and cap your own resistances. A mana flask supports the repeated casts early on. Refresh minions before a boss damage window and after phase changes.",
       "facts": [
         "mainSkill",
         "ascendancyId"
       ],
-      "factsHash": "a2192bd9d3eac333"
+      "signed": {
+        "by": "maintainer",
+        "at": "2026-11-26T00:00:00Z"
+      }
     },
     "leveling": {
-      "text": "Use skeletons until Raise Spectre unlocks, then collect Slave Drivers.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "text": "Start with raging spirits and a minion damage support. Keep the mana flask for repeated summons.",
+      "facts": []
     },
     "maps": {
-      "text": "Keep spectres ahead and cap elemental resistances.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "text": "Spirits do not body-block or taunt. Keep moving and cap elemental resistances.",
+      "facts": []
     },
     "bossing": {
-      "text": "Refresh spectres before the burst and maintain Flesh Offering.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "text": "Refresh the swarm before bursts and after phase changes; keep Flesh Offering active.",
+      "facts": []
     }
-  },
-  "medal": "C"
+  }
 }
