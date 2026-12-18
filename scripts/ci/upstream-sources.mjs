@@ -137,7 +137,6 @@ const repoe1 = {
     if (read(basePinFile).meta.ref !== after) throw new Error('RePoE generator did not record the candidate SHA');
     run('gems:levels:extract:poe1');
     run('presets:build:poe1');
-    run('builds:build:poe1');
     assertFrozenBuilds(frozen, frozenBuilds());
     if (JSON.stringify(oldArt) !== JSON.stringify(newArt)) run('icons:refresh:poe1');
     run('test', { GOLDEN_WRITE: '1', AUDIT_WRITE: '1' });

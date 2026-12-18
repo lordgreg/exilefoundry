@@ -6,6 +6,7 @@ import type { ItemSlot } from '../core/archetypes/types.ts';
 import { resolveSlotBases } from '../core/data/resolve.ts';
 import { BUILDS } from './builds.ts';
 import { resolveSelection } from './resolve.ts';
+import { enrichPoe1 } from './poe1-guide.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -45,9 +46,9 @@ function slotKey(slot: string): ItemSlot | undefined {
 describe('build filters match the measured gear', () => {
   for (const entry of BUILDS) {
     it(`${entry.id} highlights every item it wears in each phase`, () => {
-      const build = JSON.parse(
+      const build = enrichPoe1(JSON.parse(
         readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
-      ) as CompiledBuild & {
+      )) as CompiledBuild & {
         steps?: { id: string; sub?: { id: string }[] }[];
       };
       const roots = Array.isArray(build.steps) ? build.steps : [];

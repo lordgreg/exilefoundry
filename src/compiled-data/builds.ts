@@ -12,14 +12,15 @@ import smiteDivineJudgementInquisitor from '../builds-poe1/smite-divine-judgemen
 import spectreNecromancer from '../builds-poe1/spectre-necromancer.json';
 import summonRagingSpiritNecromancer from '../builds-poe1/summon-raging-spirit-necromancer.json';
 import winterOrbElementalist from '../builds-poe1/winter-orb-elementalist.json';
-import type { Build, BuildIndexEntry } from '../core/builds/types.ts';
+import type { BuildIndexEntry } from '../core/builds/types.ts';
 import { buildCatalogue } from '../core/builds/catalogue.ts';
+import { enrichPoe1 } from './poe1-guide.ts';
 
 /**
  * Accessors over the committed PoE 1 guides. The complete guides live under
  * `src/builds-poe1/` and are imported directly, mirroring PoE 2.
  */
-const GUIDES: readonly Build[] = [
+const GUIDE_SOURCES = [
   absolutionGuardian,
   essenceDrainOccultist,
   flickerStrikeSlayer,
@@ -34,8 +35,9 @@ const GUIDES: readonly Build[] = [
   spectreNecromancer,
   summonRagingSpiritNecromancer,
   winterOrbElementalist,
-] as unknown as Build[];
+];
 
+const GUIDES = GUIDE_SOURCES.map(enrichPoe1);
 const catalogue = buildCatalogue(GUIDES);
 
 export const BUILDS = catalogue.builds;

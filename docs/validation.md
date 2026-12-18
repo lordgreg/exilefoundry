@@ -6,9 +6,9 @@ performance requirement or publication verdict.
 
 ## Technical correctness
 
-The PoE 1 compiler and both game verifiers validate authored steps, legal
-connected trees, point budgets and ascendancy awards, gem availability at the
-step's level, capped-trigger links, item bases and pinned game data. A step may not
+The PoE 1 and PoE 2 verifiers validate authored steps, legal connected trees,
+point budgets and ascendancy awards, gem availability at the step's level,
+capped-trigger links, item bases and pinned game data. A step may not
 spend more passive points than its level and quests pay for, and its ascendancy
 list must hold both nodes each lab awards. PoE 1 points come from the Book of
 Skill rewards in `src/presets/poe1/quest-rewards.yaml`; PoE 2 points come from
@@ -24,8 +24,8 @@ trigger, reservation and mana arithmetic, and any damage, life or resistance
 figure are not checked. Those claims are authored and reviewed, not compiled.
 
 Every authored YAML file and build guide JSON is checked by
-`scripts/yaml-validator.mjs` against its JSON Schema before compilation; the
-compilers and verifiers do not carry their own schema validators.
+`scripts/yaml-validator.mjs` against its JSON Schema; the verifiers do not
+carry their own schema validators.
 
 Guide snapshots — the passive tree, gear, gems and flasks shown per step — are
 authored or frozen. The numeric PoB report was removed; no damage, life or
@@ -55,14 +55,14 @@ summary is pinned by golden tests.
 All checks run offline:
 
 ```bash
-npm test                 # compile presets + builds, both verifiers, unit + audit tests
-npm run builds:build:poe1     # normalise src/builds-poe1/*.json in place
+npm test                 # compile presets, run both verifiers, unit + audit tests
 npm run builds:verify:poe1      # PoE 1 point, lab and structure checks (run by npm test)
 npm run builds:verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
 ```
 
-`npm test` runs both `builds:verify:poe1` and `builds:verify:poe2`. The PoE 2
-verifier checks node existence, connected checkpoints,
+`npm test` runs both `builds:verify:poe1` and `builds:verify:poe2`. Both share
+step, gem-group, changelog, gear-slot and embedded-PoB checks; the PoE 2
+verifier also checks node existence, connected checkpoints,
 legal checkpoint-to-checkpoint respecs, the passive point budget, ascendancy
 allocations of two points per trial, the trial level gates, gear slots and
 gem-link sizes against the pinned 1.0.0 tree geometry. It is not a Path of

@@ -1164,54 +1164,10 @@
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        662,
-        37486,
-        40059,
-        48214,
-        53884,
-        60769
-      ],
-      "maps-white": [
-        662,
-        10635,
-        37486,
-        39790,
-        40059,
-        48214,
-        53884,
-        60769
-      ],
-      "maps-red": [
-        662,
-        10635,
-        37486,
-        39790,
-        40059,
-        48214,
-        53884,
-        60769
-      ],
-      "endgame-pinnacle": [
-        662,
-        10635,
-        37486,
-        39790,
-        40059,
-        48214,
-        53884,
-        60769
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -1297,9 +1253,7 @@
               ],
               "note": "Prioritise movement speed."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
@@ -1398,9 +1352,7 @@
               ],
               "note": "Bench attack speed on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
@@ -1518,9 +1470,7 @@
               ],
               "note": "Bench attack speed on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
@@ -1654,14 +1604,11 @@
               ],
               "note": "Craft the missing resistance."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -1793,9 +1740,7 @@
               ],
               "note": "Bench the resistance the gear is missing."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
@@ -1927,14 +1872,11 @@
               ],
               "note": "Bench crit multi."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -2067,13 +2009,11 @@
               ],
               "note": "Bench chaos resistance."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "righteous-providence",
@@ -2119,7 +2059,6 @@
     "optional": []
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -9225,595 +9164,25 @@
     "progression": 7,
     "variety": 6
   },
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Mace"
-            ],
-            "bases": [
-              "Mallet",
-              "Steelhead",
-              "Terror Maul"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Cone Helmet",
-              "Eternal Burgonet",
-              "Reaver Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Chestplate",
-              "Glorious Plate",
-              "Sun Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Guarding Gauntlets",
-              "Plated Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Antique Greaves",
-              "Steel Greaves",
-              "Titan Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Two Hand Mace"
-            ],
-            "bases": [
-              "Coronal Maul",
-              "Impact Force Propagator",
-              "Terror Maul"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Conqueror's Helmet",
-              "Eternal Burgonet",
-              "Giantslayer Helmet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Glorious Plate",
-              "Legion Plate",
-              "Royal Plate"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Leviathan Gauntlets",
-              "Precursor Gauntlets",
-              "Spiked Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "str_armour"
-            ],
-            "bases": [
-              "Brimstone Treads",
-              "Leviathan Greaves",
-              "Titan Greaves"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "strjewel"
-            ]
-          },
-          "offhand": null
-        }
-      }
-    }
-  },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
       "date": "2026-11-27",
       "notes": [
         "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "physical-melee",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "low",
-          "effect": "(10-15)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "Global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "low",
-          "effect": "(4-5)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction for Boneshatter."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "low",
-          "effect": "Adds (2-4) to (5-7) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Captain's Leg",
-          "tier": "low",
-          "effect": "(3-4)% increased Movement Speed",
-          "source": "Guard Captain",
-          "area": "Act 3",
-          "note": "Movement speed."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "med",
-          "effect": "(20-30)% increased Global Physical Damage",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "More global physical damage."
-        },
-        "torso": {
-          "name": "Bonestalker's Ribcage",
-          "tier": "med",
-          "effect": "(6-7)% reduced Physical Damage taken over time",
-          "source": "Boneshaper",
-          "area": "Act 2",
-          "note": "Physical DoT reduction."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "med",
-          "effect": "Adds (8-12) to (15-18) Physical Damage to Attacks",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "Flat physical damage to attacks."
-        },
-        "lowerLimb": {
-          "name": "Pocked Leg",
-          "tier": "med",
-          "effect": "(35-50)% increased Armour from Equipped Helmet and Gloves",
-          "source": "Pikerivet",
-          "area": "Act 4",
-          "note": "Armour from helmet and gloves."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Cutthroat's Head",
-          "tier": "high",
-          "effect": "Hits have (30-50)% chance to ignore Enemy Physical Damage Reduction",
-          "source": "Calaf",
-          "area": "Act 2",
-          "note": "Hits can ignore enemy physical damage reduction."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "Physical hits are taken as fire, which you can resist."
-        },
-        "upperLimb": {
-          "name": "Crustacean's Claw",
-          "tier": "high",
-          "effect": "(10-12)% more Maximum Physical Attack Damage",
-          "source": "Dweller",
-          "area": "Act 1",
-          "note": "More maximum physical attack damage."
-        },
-        "lowerLimb": {
-          "name": "Lithic Haunches",
-          "tier": "high",
-          "effect": "(10-15)% chance to Avoid Physical Damage from Hits",
-          "source": "Boulderback",
-          "area": "Act 9",
-          "note": "Chance to avoid physical damage from hits."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with Smite of Divine Judgement; life and a 3-link first.",
-        "Keep a mana flask until leech and reduced cost are online."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage",
-            "Attack speed"
-          ],
-          "note": "Any fast two-hand mace."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Add Elemental Damage with Attacks and Ancestral Call.",
-        "Take the first two labs when they unlock; Righteous Providence is the crit."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Added physical damage"
-          ],
-          "note": "The weapon is the damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the clear."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed on a free suffix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "The body link is unchanged at 38.",
-        "Add at 38: Determination, Cast when Damage Taken, Immortal Call.",
-        "Keep Static Strike's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Added physical damage"
-          ],
-          "note": "The weapon is the damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the clear."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Attack speed"
-          ],
-          "note": "Bench attack speed on a free suffix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Five-link the strike and reach 2,000 life; cap elemental resistances first.",
-        "Add Increased Critical Strikes and Multistrike."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Added physical damage"
-          ],
-          "note": "A rare foil."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Five links."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Critical strike multiplier"
-          ],
-          "note": "Life before crit."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Reach 3,000 life and cap resistances in white maps.",
-        "Add Increased Critical Damage; keep Ancestral Protector for bosses."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Added physical damage"
-          ],
-          "note": "Rare crit foil."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Start the six-link."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Resistances before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Rings",
-          "mods": [
-            "Elemental resistances"
-          ],
-          "note": "Bench the resistance the gear is missing."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
-        "Critical multi on the weapon is the red-map damage upgrade."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "Crit multi is the damage suffix."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Six-link."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Critical strike multiplier",
-            "Life"
-          ],
-          "note": "Crit multi."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Critical strike multiplier"
-          ],
-          "note": "Bench crit multi."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life.",
-        "Use 21/20 gems and a foil with tier-one added lightning."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Added lightning damage to attacks",
-            "Attack speed",
-            "Critical strike multiplier"
-          ],
-          "note": "Flat lightning beats increased physical here."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Critical strike multiplier",
-            "Life",
-            "Added lightning damage to attacks"
-          ],
-          "note": "The amulet carries crit multi."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Critical strike multiplier",
-            "Life"
-          ],
-          "note": "Keep life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance."
-        }
-      ]
-    }
+    "profile": "physical-melee"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=UyrSP5dA2nM",
@@ -9824,402 +9193,25 @@
     "note": "Older 3.28 HCSSF showcase from the Maxroll guide author; the guide is updated for 3.30.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Added Lightning Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 19 to 358 added Lightning Damage"
-      ],
-      "tags": [
-        "lightning"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Lightning Damage",
-      "qualityWorth": "recommended"
-    },
-    "Ancestral Call": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Mercy Mission"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Strike Skills target 2 additional nearby Enemies"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "strike"
-      ],
-      "qualityEffect": "Extra Targets for Supported Skills can be found % further away",
-      "qualityWorth": "optional"
-    },
-    "Cast when Damage Taken": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Trigger Supported Spells when you take 3272 total Damage from Hits",
-        "Supported Skills deal 27% less Damage",
-        "This Gem can only Support Skill Gems requiring Level 70 or lower"
-      ],
-      "tags": [
-        "spell",
-        "trigger"
-      ],
-      "qualityEffect": "Supported Skills require % reduced amount of Damage taken to Trigger",
-      "qualityWorth": "recommended"
-    },
-    "Clarity": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that grants mana regeneration to you and your allies.",
-      "effect": [
-        "You and nearby Allies Regenerate 33 Mana per second",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Determination": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts an aura that grants armour to you and your allies.",
-      "effect": [
-        "You and nearby allies gain 49% more Armour",
-        "You and nearby allies gain 1026 additional Armour",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Elemental Damage with Attacks": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Attack Skills deal 34% more Elemental Damage"
-      ],
-      "tags": [
-        "attack"
-      ],
-      "qualityEffect": "% increased Elemental Damage with Attack Skills",
-      "qualityWorth": "recommended"
-    },
-    "Herald of Thunder": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Grants a buff which adds lightning damage to spells and attacks. If you kill a shocked enemy, this skill will create a storm, causing lightning bolts to strike enemies around you for a duration. The damage inflicted by this skill is not affected by modifiers to spell damage.",
-      "effect": [
-        "Base duration is 6.00 seconds",
-        "Storm Hits an Enemy every 0.25 Seconds",
-        "Cannot inflict Shock",
-        "Creates a storm when you Kill a Shocked Enemy",
-        "Buff grants 19 to 76 Added Spell Lightning Damage",
-        "Buff grants 19 to 76 Added Attack Lightning Damage",
-        "Deals 23 to 1108 Lightning Damage"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "herald",
-        "lightning",
-        "spell"
-      ],
-      "qualityEffect": "Storms Hit Enemies with % increased Frequency",
-      "qualityWorth": "recommended"
-    },
-    "Immortal Call": {
-      "requiredLevel": 34,
-      "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "Breaking the Seal"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Take less Physical and Elemental Damage for a short time. Consumes up to 5 Endurance Charges to lengthen the buff and further lessen Physical Damage taken. Shares a cooldown with other Guard skills.",
-      "effect": [
-        "15% less Physical Damage taken per Endurance Charge removed",
-        "20% increased Buff Duration per Endurance Charge removed",
-        "Base duration is 1.00 second",
-        "This Skill's Cooldown does not recover during its effect",
-        "34% less Elemental Damage taken",
-        "35% less Physical Damage taken"
-      ],
-      "tags": [
-        "duration",
-        "guard",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Increased Critical Strikes": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have +2% to Critical Strike Chance",
-        "Supported Skills have 117% increased Critical Strike Chance"
-      ],
-      "tags": [
-        "critical"
-      ],
-      "qualityEffect": "Supported Skills have % increased Critical Strike Chance",
-      "qualityWorth": "recommended"
-    },
-    "Leap Slam": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Jump through the air, damaging and knocking back enemies with your weapon where you land. Enemies you would land on are pushed out of the way. Requires an Axe, Mace, Sceptre, Sword or Staff.",
-      "effect": [
-        "+0.55 seconds to Attack Time",
-        "Base radius is 1.5 metres",
-        "Damaging Hits always Stun Enemies that are on Full Life",
-        "39% increased Stun Duration against Enemies that are on Full Life"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee",
-        "movement",
-        "slam",
-        "travel"
-      ],
-      "qualityEffect": "% increased Stun Duration against Enemies that are on Full Life",
-      "qualityWorth": "recommended"
-    },
-    "Multistrike": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "reward",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills Repeat 2 additional times",
-        "First Repeat of Supported Skills deals 22% more Damage",
-        "Second Repeat of Supported Skills deals 44% more Damage",
-        "Supported Skills have 44% more Melee Attack Speed",
-        "Supported Skills deal 20% less Attack Damage"
-      ],
-      "tags": [
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    },
-    "Shockwave": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills will Trigger Shockwave on Melee Hit",
-        "Supported Skills can only be used with Maces, Sceptres or Staves"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    },
-    "Smite of Divine Judgement": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "divine-font",
-        "act": null,
-        "quest": null
-      },
-      "color": "r",
-      "support": false,
-      "description": "Performs a melee attack, and causes lightning to strike nearby enemies, dealing damage in an area. Each target can only be hit once by this skill. Requires a Sword, Axe, Mace, Sceptre, Staff or Unarmed.",
-      "effect": [
-        "50% of Physical Damage Converted to Lightning Damage",
-        "Lightning strikes 3 targets within 5 metres",
-        "Base radius is 2.1 metres",
-        "38% more Area Damage"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "lightning",
-        "melee",
-        "strike"
-      ],
-      "qualityEffect": "Lightning strikes targets within metres",
-      "qualityWorth": "optional"
-    },
-    "Static Strike": {
-      "requiredLevel": 12,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Siren's Cadence"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Attack with a melee weapon, gaining static energy for a duration if you hit an enemy. While you have static energy, you'll frequently hit a number of nearby enemies with beams, dealing attack damage.",
-      "effect": [
-        "50% of Physical Damage Converted to Lightning Damage",
-        "Chains +1 Times",
-        "Beams deal 30% less Damage",
-        "Base duration is 4.00 seconds",
-        "Beams Hit Enemies every 0.32 seconds",
-        "6 maximum Beam Targets"
-      ],
-      "tags": [
-        "area",
-        "attack",
-        "chaining",
-        "duration",
-        "lightning",
-        "melee",
-        "strike"
-      ],
-      "qualityEffect": "% increased Beam frequency",
-      "qualityWorth": "optional"
-    },
-    "War Banner": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "r",
-      "support": false,
-      "description": "You must gain Valour from melee combat to use this skill, which will consume all Valour to place a banner with an aura. The aura will be larger and more powerful the more Valour was consumed. The banner lasts for a duration, but will end early if you leave the aura, or use the skill again while it's active.",
-      "effect": [
-        "Base duration is 10.00 seconds",
-        "Base radius is 2.4 metres",
-        "Banner grants 4% more Physical Damage with Melee Skills to You and Allies",
-        "Banner grants 8% increased Accuracy Rating to You and Allies",
-        "While you have no placed Banner, you can gain Valour",
-        "10% more Area of Effect per Valour consumed",
-        "10% more Aura effect per Valour consumed"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "banner",
-        "duration",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Base duration is seconds",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "97df1d78bf0d",
   "guide": {
     "summary": {
       "text": "Static Strike handles the campaign until you obtain the transfigured Smite gem. Ancestral Call and Shockwave give the early attack area coverage. Later, scale critical strikes and lightning damage while keeping Consecrated Ground and War Banner active. The two-handed setup lacks a shield, so position carefully and retain your mana flask for sustained attacks.",
-      "status": "auto-breadth",
-      "signed": null,
       "facts": [
         "mainSkill",
         "ascendancyId"
-      ],
-      "factsHash": "8fd82c80b2cd6a26"
+      ]
     },
     "leveling": {
       "text": "Static Strike, Shockwave and Ancestral Call carry the campaign. Obtain Smite of Divine Judgement from the Merciless Labyrinth Divine Font or trade after the campaign.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "maps": {
       "text": "Attack from the pack's edge and let the second bolt hit nearby enemies. Without a shield, positioning matters.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "bossing": {
       "text": "Stand in Consecrated Ground when safe, keep War Banner down and strike repeatedly. Keep Clarity at the listed cap and the mana flask equipped: regeneration alone cannot sustain full attack speed.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     }
-  },
-  "medal": "C"
+  }
 }

@@ -8,7 +8,7 @@ The site is static, account-free, and runs entirely in your browser with no runt
 
 - **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, and next actions, generate and copy a Path of Building code, and launch a build-specific loot filter.
 - **Players who only want a fast loot filter** — pick a skill family, an ascendancy, or one of our builds, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
-- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and compiled build data are committed for independent inspection.
+- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and build data are committed for independent inspection.
 
 ## What "validated" means
 

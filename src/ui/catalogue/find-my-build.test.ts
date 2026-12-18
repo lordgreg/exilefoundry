@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import { BUILDS, publishedBuilds } from '../../compiled-data/builds.ts';
 import type { Build } from '../../core/builds/types.ts';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 import { poe1WizardGuides, poe2WizardGuides, wizardGuides } from './find-my-build-data.ts';
 import { findMyBuildGame, findMyBuildHref, gameSelectionDestination } from '../site-header-navigation.ts';
 import {
@@ -114,7 +115,7 @@ describe('Shared game wizard', () => {
   it('uses the verified PoE1 catalogue and the actual authored checkpoint, tags and trade-off', () => {
     expect(poe1.map(candidate => candidate.guide.id)).toEqual(publishedBuilds().map(build => build.id));
     for (const candidate of poe1) {
-      const build = details[`../../builds-poe1/${candidate.guide.id}.json`]!;
+      const build = enrichPoe1(details[`../../builds-poe1/${candidate.guide.id}.json`]!);
       expect(candidate.firstStepId).toBe(build.steps?.find(root => root.id === 'leveling')?.sub[0]?.id);
       expect(candidate.guide.tradeoff).toBe(build.cons[0]?.text);
       expect(candidate.guide.tags).toEqual(expect.arrayContaining(build.gemInfo?.[build.mainSkill]?.tags ?? []));

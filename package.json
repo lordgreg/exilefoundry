@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "vite",
     "predev": "npm run docs:build",
-    "compile": "npm run yaml:validate && npm run presets:build:poe1 && npm run presets:build:poe2 && npm run filter:builds:poe2 && npm run builds:build:poe1 && npm run quest-rewards:build",
-    "compile:check": "npm run yaml:validate && npm run presets:build:poe1 -- --check && npm run presets:build:poe2 -- --check && npm run filter:builds:poe2 -- --check && npm run builds:build:poe1 -- --check && npm run quest-rewards:build -- --check",
+    "compile": "npm run yaml:validate && npm run presets:build:poe1 && npm run presets:build:poe2 && npm run filter:builds:poe2 && npm run quest-rewards:build",
+    "compile:check": "npm run yaml:validate && npm run presets:build:poe1 -- --check && npm run presets:build:poe2 -- --check && npm run filter:builds:poe2 -- --check && npm run quest-rewards:build -- --check",
     "build": "npm run test && npm run build:assets && npm run build:site",
     "build:assets": "npm run assets:official:sync -- --ensure && npm run icons:import:poe1 && npm run icons:import:poe2",
     "build:site": "npm run docs:build && vite build",
@@ -55,7 +55,6 @@
     "icons:refresh:poe2": "node --experimental-strip-types scripts/assets/poe1-icons/cli.ts poe2 refresh",
     "icons:import:poe2": "node --experimental-strip-types scripts/assets/poe1-icons/cli.ts poe2 import",
     "icons:check:poe2": "node --experimental-strip-types scripts/assets/poe1-icons/cli.ts poe2 check",
-    "builds:build:poe1": "node scripts/builds-poe1/dispatch.mjs build",
     "builds:sign:poe1": "node scripts/builds-poe1/dispatch.mjs sign",
     "gems:levels:extract:poe1": "node scripts/builds-poe1/extract-gem-levels.mjs",
     "feedback:refresh": "node scripts/feedback/refresh.mjs",

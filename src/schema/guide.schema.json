@@ -116,32 +116,9 @@
       }
     },
     "season": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-          "description": "League id this guide was created for or last updated for. Must match a season in src/presets/poe1/league.yaml and the newest changelog entry."
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "id",
-            "name"
-          ],
-          "description": "Resolved PoE 1 season.",
-          "properties": {
-            "id": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-            },
-            "name": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
-        }
-      ]
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "League id this guide was created for or last updated for. Must match a season in src/presets/poe1/league.yaml and the newest changelog entry."
     },
     "notice": {
       "type": "string",
@@ -176,10 +153,6 @@
               "type": "string",
               "minLength": 3
             }
-          },
-          "seasonName": {
-            "type": "string",
-            "minLength": 1
           }
         }
       }
@@ -195,10 +168,6 @@
         "profile": {
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-        },
-        "steps": {
-          "type": "object",
-          "description": "Resolved Wickerman recommendations per phase and slot."
         }
       }
     },
@@ -397,14 +366,6 @@
           "items": {
             "$ref": "#/$defs/stepSub"
           }
-        },
-        {
-          "type": "array",
-          "minItems": 1,
-          "description": "Compiled PoE 1 guide roots.",
-          "items": {
-            "$ref": "#/$defs/stepRoot"
-          }
         }
       ]
     },
@@ -478,7 +439,7 @@
     "filter": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Derived filter phases (and optional slot overrides) for this build.",
+      "description": "Filter slot overrides for this build (D15). A null slot removes the family/ascendancy default, e.g. no shield on a two-handed build.",
       "properties": {
         "slots": {
           "type": "object",
@@ -491,56 +452,6 @@
                 "$ref": "#/$defs/slotSpec"
               }
             ]
-          }
-        },
-        "phases": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "leveling": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "slots"
-              ],
-              "properties": {
-                "slots": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "oneOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "$ref": "#/$defs/slotSpec"
-                      }
-                    ]
-                  }
-                }
-              }
-            },
-            "endgame": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "slots"
-              ],
-              "properties": {
-                "slots": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "oneOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "$ref": "#/$defs/slotSpec"
-                      }
-                    ]
-                  }
-                }
-              }
-            }
           }
         }
       }
@@ -794,18 +705,6 @@
         }
       }
     },
-    "filterOverrides": {
-      "type": "object",
-      "additionalProperties": true,
-      "description": "Authored filter slot overrides (D15); the compiler derives filter phases from the measurement Inventory and applies these overrides."
-    },
-    "status": {
-      "enum": [
-        "draft",
-        "verified",
-        "stale"
-      ]
-    },
     "patch": {
       "type": "string",
       "minLength": 1
@@ -814,28 +713,6 @@
       "type": "object"
     },
     "pipeline": {
-      "type": "object"
-    },
-    "stepPlans": {
-      "type": "object"
-    },
-    "gemInfo": {
-      "type": "object"
-    },
-    "seedHash": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{12}$"
-    },
-    "medal": {
-      "enum": [
-        "C",
-        "B",
-        "A",
-        "S",
-        "S+"
-      ]
-    },
-    "stale": {
       "type": "object"
     }
   },
@@ -911,10 +788,6 @@
           "items": {
             "$ref": "#/$defs/stepSub"
           }
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         }
       }
     },
@@ -1222,18 +1095,6 @@
             }
           },
           "description": "Crafting advice for this step."
-        },
-        "root": {
-          "enum": [
-            "leveling",
-            "maps",
-            "endgame"
-          ]
-        },
-        "from": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100
         }
       }
     },
@@ -1431,40 +1292,21 @@
           "description": "Declared fact paths this prose was written against (D25)."
         },
         "signed": {
-          "anyOf": [
-            {
-              "type": "null"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "at"
+          ],
+          "properties": {
+            "by": {
+              "type": "string"
             },
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "by",
-                "at"
-              ],
-              "properties": {
-                "by": {
-                  "type": "string"
-                },
-                "at": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              }
+            "at": {
+              "type": "string",
+              "format": "date-time"
             }
-          ]
-        },
-        "status": {
-          "enum": [
-            "signed",
-            "auto-breadth",
-            "auto-retry",
-            "stale"
-          ]
-        },
-        "factsHash": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{16}$"
+          }
         }
       }
     },

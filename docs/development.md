@@ -63,16 +63,23 @@ The site build automatically emits each guide's static `/build/<game>/<id>.html`
 
 `gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 1.0.0.2.4 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. The shared icon pipeline looks up PoE 2 gem artwork by pinned base-item ID (not the display name), imports the matching PNG and verifies the decoded pixel hash. Missing artwork uses the shared category-specific AI icons in `public/assets/ai/`; official PNGs remain gitignored. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
 
-## Build compilation
+## Build guides
 
-Normalising PoE 1 build JSON (`npm run builds:build:poe1`) runs offline in Node and updates the files in place:
+PoE 1 and PoE 2 build guides are authored JSON in `src/builds-poe1/` and
+`src/builds-poe2/` and imported directly by the site. Both are verify-only:
+there is no build or normalisation step.
 
 ```bash
-npm run builds:build:poe1          # refresh derived fields in src/builds-poe1/*.json
+npm run yaml:validate
+npm run builds:verify:poe1
+npm run builds:verify:poe2
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 ```
 
-`builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/builds-poe1/` has only one writer at a time.
+PoE 1 presentation fields (filter phases, gem availability, step plans,
+Wickerman picks, guide facts hashes, medal and status) are derived at load time
+by `src/core/builds/poe1-guide.ts`. `builds:sign:poe1` edits the guide JSON in
+place under `.cache/builds/pipeline.lock`.
 
 ## Signing guide prose
 
@@ -86,14 +93,14 @@ Each guide section in `src/builds-poe1/<id>.json` can carry a sign-off:
 }
 ```
 
-The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:
+The helper stamps the sign-off in the source guide; loading the guide derives the section status and facts hash:
 
 ```bash
 npm run builds:sign:poe1 -- --build summon-raging-spirit-necromancer --section summary --by "your name"
-npm run builds:build:poe1
+npm run builds:verify:poe1
 ```
 
-If a declared fact moves, the section becomes `stale` and the build compiles back to `draft` until it is reviewed and signed again. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
+If a declared fact moves, review the section and sign it again; an unsigned summary cannot publish. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
 
 ## Release workflow
 

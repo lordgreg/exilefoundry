@@ -4,13 +4,12 @@
  *
  *   npm run builds:sign:poe1 -- --build summon-raging-spirit-necromancer --section summary --by "your name"
  *
- * The sign-off is written directly into the build JSON. Run
- * `npm run builds:build:poe1` to refresh derived fields and publication status.
+ * The sign-off is written directly into the build JSON; derived status and facts
+ * hash are computed when the guide is loaded.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { holdPipelineLock } from './lock.mjs';
-import { guideFactsHash } from './guide.mjs';
 import { readBuild, seedsDir } from './seeds.mjs';
 
 holdPipelineLock('builds:sign');
@@ -48,8 +47,5 @@ if (!source.guide[section]) {
   process.exit(1);
 }
 source.guide[section].signed = { by, at };
-source.guide[section].status = 'signed';
-source.guide[section].factsHash = guideFactsHash(source, source.guide[section].facts ?? []);
 writeFileSync(path, `${JSON.stringify(source, null, 2)}\n`);
 console.log(`${build}/guide.${section}: signed by ${by} at ${at}`);
-console.log('Run `npm run builds:build:poe1` to refresh derived build fields.');

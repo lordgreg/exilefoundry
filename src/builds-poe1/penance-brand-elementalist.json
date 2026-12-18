@@ -1257,54 +1257,10 @@
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        12738,
-        19595,
-        37114,
-        53123,
-        57197,
-        61259
-      ],
-      "maps-white": [
-        4917,
-        6052,
-        12738,
-        19595,
-        37114,
-        53123,
-        57197,
-        61259
-      ],
-      "maps-red": [
-        4917,
-        6052,
-        12738,
-        19595,
-        37114,
-        53123,
-        57197,
-        61259
-      ],
-      "endgame-pinnacle": [
-        4917,
-        6052,
-        12738,
-        19595,
-        37114,
-        53123,
-        57197,
-        61259
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -1387,9 +1343,7 @@
               ],
               "note": "Prioritise movement speed."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
@@ -1484,9 +1438,7 @@
               ],
               "note": "Bench fire damage on a free prefix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
@@ -1596,9 +1548,7 @@
               ],
               "note": "Bench fire damage on a free prefix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
@@ -1712,14 +1662,11 @@
               ],
               "note": "Craft the missing resistance."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -1830,9 +1777,7 @@
               ],
               "note": "Bench the resistance the gear is missing."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
@@ -1944,14 +1889,11 @@
               ],
               "note": "Bench DoT multiplier."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -2064,13 +2006,11 @@
               ],
               "note": "Bench chaos resistance."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "shaper-of-flames",
@@ -2116,7 +2056,6 @@
     "optional": []
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -9151,978 +9090,54 @@
     "progression": 7,
     "variety": 6
   },
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ],
-            "bases": [
-              "Driftwood Sceptre",
-              "Opal Sceptre"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield",
-              "Twig Spirit Shield",
-              "Yew Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
-          }
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Sceptre"
-            ],
-            "bases": [
-              "Opal Sceptre",
-              "Void Sceptre"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "Jewel"
-            ],
-            "tags": [
-              "intjewel"
-            ]
-          }
-        }
-      }
-    }
-  },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
       "date": "2026-11-27",
       "notes": [
         "A 28-38 step stays on Rolling Magma and adds Controlled Destruction; Penance Brand takes over at 39, once its supports are in the link."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "fire-dot",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "low",
-          "effect": "(8-12)% increased Area of Effect",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "Area for the fire aura and Fire Trap."
-        },
-        "torso": {
-          "name": "Molten Core",
-          "tier": "low",
-          "effect": "+(14-18)% to Fire Resistance",
-          "source": "Hatebeat",
-          "area": "Act 3",
-          "note": "Fire resistance and a little maximum fire resistance."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "low",
-          "effect": "+(30-50) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life for a build that stands in packs."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "low",
-          "effect": "(10-15)% increased Fire Damage",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage from Act 6."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "med",
-          "effect": "(15-20)% increased Area of Effect",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "More area is more overlap."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "Physical, cold and lightning hits become fire."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "med",
-          "effect": "+(60-80) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life before damage scaling."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "med",
-          "effect": "(20-30)% increased Fire Damage",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage for the aura."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Goatman's Horn",
-          "tier": "high",
-          "effect": "Area Skills have (6-8)% chance to deal Double Damage",
-          "source": "Ungulath",
-          "area": "Act 1",
-          "note": "Area skills can deal double damage."
-        },
-        "torso": {
-          "name": "Searing Exarch's Descry",
-          "tier": "fixed",
-          "effect": "(4-6)% of Cold Damage taken as Fire Damage (4-6)% of Lightning Damage taken as Fire Damage (4-6)% of Physical Damage taken as Fire Damage",
-          "source": "Searing Exarch",
-          "area": "Pinnacle / Map Boss",
-          "note": "The best defensive torso for a fire build."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "high",
-          "effect": "(5-7)% more Maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "More maximum life."
-        },
-        "lowerLimb": {
-          "name": "Flaming Goat Hoof",
-          "tier": "high",
-          "effect": "1% increased Fire Damage per 20 Strength",
-          "source": "Abberath",
-          "area": "Act 6",
-          "note": "Fire damage per Strength."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with Rolling Magma and Flame Wall; life and a 3-link first.",
-        "Do not buy brand gear before Penance Brand is available."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Spell damage"
-          ],
-          "note": "Any fire sceptre."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Switch to Penance Brand with Deadly Ailments and Unbound Ailments.",
-        "Take the first two labs when they unlock; Shaper of Flames ignites everything."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Cast speed"
-          ],
-          "note": "A rare fire sceptre."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Stay defensive; the ignite does the damage."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the brand."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage"
-          ],
-          "note": "Bench fire damage on a free prefix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Level 38 body links: Rolling Magma, Added Fire Damage, Arcane Surge, Controlled Destruction.",
-        "Add at 38: Flame Dash, Determination.",
-        "Keep Rolling Magma's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Cast speed"
-          ],
-          "note": "A rare fire sceptre."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Stay defensive; the ignite does the damage."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "4-link",
-            "Life"
-          ],
-          "note": "Four links carry the brand."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage"
-          ],
-          "note": "Bench fire damage on a free prefix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Five-link the brand and reach 2,000 life; cap elemental resistances first.",
-        "Add Burning Damage and keep Flame Wall for the added fire damage."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Damage over time multiplier",
-            "Cast speed"
-          ],
-          "note": "The sceptre is the damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Five links."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Life",
-            "Fire damage"
-          ],
-          "note": "Life before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Reach 3,000 life and cap resistances in white maps.",
-        "Add Determination and a mana flask until the cost is comfortable."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Fire damage",
-            "Damage over time multiplier",
-            "Cast speed"
-          ],
-          "note": "DoT sceptre."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Start the six-link."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Resistances before damage."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Rings",
-          "mods": [
-            "Elemental resistances"
-          ],
-          "note": "Bench the resistance the gear is missing."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link, 20% quality gems, 4,500 life and 6,000 max hit.",
-        "Ignite Proliferation is the clear link; Swiftbrand speeds the detonation."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Fire Skill Gems",
-            "Fire damage",
-            "Damage over time multiplier"
-          ],
-          "note": "+1 fire gems is the red-map goal."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Six-link."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Fire damage",
-            "Life"
-          ],
-          "note": "Damage over time first."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Damage over time multiplier"
-          ],
-          "note": "Bench DoT multiplier."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life.",
-        "Use 21/20 gems and keep a +1 fire gems sceptre for bosses."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Fire Skill Gems",
-            "Fire damage",
-            "Damage over time multiplier"
-          ],
-          "note": "Gem levels and DoT multi together."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "+1 to Level of all Fire Skill Gems",
-            "Damage over time multiplier",
-            "Life"
-          ],
-          "note": "The amulet carries gem levels."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Fire damage",
-            "Life"
-          ],
-          "note": "Keep life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance."
-        }
-      ]
-    }
+    "profile": "fire-dot"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=CqWuqGUPQak",
     "title": "Penance Brand Ignite Elementalist UPDATED FOR 3.30 Covens of Umbra - STILL EXPLODING EVERYTHING",
     "channel": "Goratha",
-    "patch": "3.30 · Covens",
+    "patch": "3.30 \u00b7 Covens",
     "duration": "7:07",
-    "note": "External creator video · Penance Brand Ignite Elementalist 3.30 update.",
+    "note": "External creator video \u00b7 Penance Brand Ignite Elementalist 3.30 update.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Added Fire Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills gain 39% of Physical Damage as Extra Fire Damage"
-      ],
-      "tags": [
-        "fire",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Fire Damage",
-      "qualityWorth": "recommended"
-    },
-    "Arcane Surge": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Arcane Surge lasts 4 seconds",
-        "Arcane Surge grants 20% increased Cast Speed\nArcane Surge grants 30% increased Mana Regeneration rate",
-        "Gain Arcane Surge after Spending a total of 400 Mana on\nUpfront Costs and Effects of a Supported Skill",
-        "Supported Skills deal 35% more Spell Damage while you have Arcane Surge"
-      ],
-      "tags": [
-        "arcane",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Spell Damage",
-      "qualityWorth": "recommended"
-    },
-    "Burning Damage": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal 34% more Burning Damage"
-      ],
-      "tags": [
-        "fire"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Burning Damage",
-      "qualityWorth": "recommended"
-    },
-    "Clarity": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that grants mana regeneration to you and your allies.",
-      "effect": [
-        "You and nearby Allies Regenerate 33 Mana per second",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Controlled Destruction": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 80% less Critical Strike Chance",
-        "Supported Skills deal 39% more Spell Damage"
-      ],
-      "tags": [
-        "critical",
-        "spell"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Spell Damage",
-      "qualityWorth": "recommended"
-    },
-    "Deadly Ailments": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "vendor",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills deal 80% less Damage with Hits",
-        "Supported Skills deal 44% more Damage with Ailments"
-      ],
-      "tags": [],
-      "qualityEffect": "Supported Skills deal % increased Damage over Time",
-      "qualityWorth": "recommended"
-    },
-    "Determination": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts an aura that grants armour to you and your allies.",
-      "effect": [
-        "You and nearby allies gain 49% more Armour",
-        "You and nearby allies gain 1026 additional Armour",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Flame Dash": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving a trail of burning ground. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 659 to 988 Fire Damage",
-        "Deals 1999.3 Base Fire Damage per second",
-        "19% increased Cooldown Recovery Rate"
-      ],
-      "tags": [
-        "blink",
-        "duration",
-        "fire",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Flame Wall": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Create a wall of fire for a duration, which deals burning damage to everything in its area. Each enemy that enters the wall also receives a secondary burning debuff which persists for a short duration after leaving the wall. Any projectiles fired through the wall by you and allies deal added fire damage and apply the wall's secondary debuff on hit.",
-      "effect": [
-        "Maximum 3 Flame Walls at a time",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 778.7 Base Fire Damage per second",
-        "Secondary Debuff Deals 2595.7 Base Fire Damage per second",
-        "Projectiles which pass through the wall deal 78 to 117 Added Fire Damage",
-        "Base secondary duration is 2.00 seconds",
-        "Wall will be 5.9 meters long",
-        "Base duration is 4.90 seconds"
-      ],
-      "tags": [
-        "area",
-        "duration",
-        "fire",
-        "spell"
-      ],
-      "qualityEffect": "Maximum Flame Walls at a time",
-      "qualityWorth": "recommended"
-    },
-    "Ignite Proliferation": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "vendor",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Ignites caused by Supported Skills spread to other Enemies within 2 metres",
-        "Supported Skills deal 24% more Damage with Ignite"
-      ],
-      "tags": [
-        "area",
-        "fire"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Fire Damage",
-      "qualityWorth": "recommended"
-    },
-    "Penance Brand": {
-      "requiredLevel": 28,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Sever the Right Hand"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Creates a magical brand which can attach to a nearby enemy. It periodically activates while attached, adding energy to the branded enemy. When the branded enemy reaches 20 energy, a large explosion occurs and the brand is removed. All energy is removed from the enemy when the brand is detached.",
-      "effect": [
-        "Activates every 0.1 seconds while Attached",
-        "Can be Detached for a total Duration of 6.00 seconds",
-        "50% of Physical Damage Converted to Lightning Damage",
-        "Increases and Reductions to Cast Speed also apply to this Skill's Activation frequency",
-        "Deals 2795 to 4192 Physical Damage"
-      ],
-      "tags": [
-        "area",
-        "brand",
-        "duration",
-        "lightning",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "Deals % more Damage with Hits against Branded Enemy",
-      "qualityWorth": "recommended"
-    },
-    "Rolling Magma": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Lob a fiery orb that deals area damage as it hits the ground. The skill chains, bouncing forward to deal damage multiple times.",
-      "effect": [
-        "Projectiles can Chain when impacting the ground\nProjectiles do not change direction when Chaining",
-        "Deals 1215 to 1822 Fire Damage",
-        "Chains +3 Times",
-        "+0.4 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "chaining",
-        "fire",
-        "projectile",
-        "spell"
-      ],
-      "qualityEffect": "Chains Times",
-      "qualityWorth": "optional"
-    },
-    "Swiftbrand": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 65% less Attached Duration",
-        "Supported Skills have 65% less Detached Duration",
-        "Supported Skills have 44% more Activation frequency"
-      ],
-      "tags": [
-        "brand"
-      ],
-      "qualityEffect": "Supported Skills have % more Activation frequency",
-      "qualityWorth": "optional"
-    },
-    "Unbound Ailments": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "54% increased Duration of Ailments inflicted with Supported Skills",
-        "Supported Skills deal 19% more Damage with Ailments",
-        "Supported Skills have 54% increased Effect of non-Damaging Ailments on Enemies"
-      ],
-      "tags": [],
-      "qualityEffect": "% increased Duration of Ailments inflicted with Supported Skills",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "15a132690dba",
   "guide": {
     "summary": {
       "text": "Shaper of Flames allows hits to ignite, and brand damage continues while you reposition. The charge time makes the build slower against enemies that move or phase frequently. Level with Rolling Magma and wait until the listed brand supports are ready before switching. Ignite proliferation improves pack coverage; invest in burning damage, links and life.",
-      "status": "auto-breadth",
-      "signed": null,
       "facts": [
         "mainSkill",
         "ascendancyId"
-      ],
-      "factsHash": "71ab01cea67193e4"
+      ]
     },
     "leveling": {
       "text": "Level with Rolling Magma and Flame Wall. Switch to Penance Brand when the checkpoint's supports are ready.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "maps": {
       "text": "Attach a brand, let it detonate and ignite the pack, then move on.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "bossing": {
       "text": "Place the brand before the boss becomes targetable and refresh it after immunity phases.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     }
-  },
-  "medal": "C"
+  }
 }

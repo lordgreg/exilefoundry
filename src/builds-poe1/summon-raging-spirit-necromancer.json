@@ -1305,54 +1305,10 @@
           }
         ]
       }
-    },
-    "ascendancyAllocations": {
-      "leveling-1-12": [],
-      "leveling-12-28": [],
-      "leveling-28-38": [],
-      "leveling-38-68": [
-        5415,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159
-      ],
-      "maps-white": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ],
-      "maps-red": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ],
-      "endgame-pinnacle": [
-        5415,
-        14603,
-        18309,
-        26298,
-        36017,
-        48719,
-        54159,
-        55646
-      ]
     }
   },
-  "steps": [
-    {
-      "id": "leveling",
+  "steps": {
+    "leveling": {
       "sub": [
         {
           "id": "leveling-1-12",
@@ -1442,9 +1398,7 @@
               ],
               "note": "Prioritise movement speed to dodge attacks."
             }
-          ],
-          "root": "leveling",
-          "from": 1
+          ]
         },
         {
           "id": "leveling-12-28",
@@ -1555,9 +1509,7 @@
               ],
               "note": "Bench minion damage on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 13
+          ]
         },
         {
           "id": "leveling-28-38",
@@ -1680,9 +1632,7 @@
               ],
               "note": "Bench minion damage on a free suffix."
             }
-          ],
-          "root": "leveling",
-          "from": 29
+          ]
         },
         {
           "id": "leveling-38-68",
@@ -1813,14 +1763,11 @@
               ],
               "note": "Craft the missing resistance; do not chase minion mods on the chest."
             }
-          ],
-          "root": "leveling",
-          "from": 39
+          ]
         }
       ]
     },
-    {
-      "id": "maps",
+    "maps": {
       "sub": [
         {
           "id": "maps-white",
@@ -1949,9 +1896,7 @@
               ],
               "note": "Bench minion damage if the wand has a free suffix."
             }
-          ],
-          "root": "maps",
-          "from": 69
+          ]
         },
         {
           "id": "maps-red",
@@ -2081,14 +2026,11 @@
               ],
               "note": "Bench minion damage; keep a spare before corrupting."
             }
-          ],
-          "root": "maps",
-          "from": 81
+          ]
         }
       ]
     },
-    {
-      "id": "endgame",
+    "endgame": {
       "sub": [
         {
           "id": "endgame-pinnacle",
@@ -2219,13 +2161,11 @@
               ],
               "note": "Bench chaos resistance if the amulet has a free suffix."
             }
-          ],
-          "root": "endgame",
-          "from": 91
+          ]
         }
       ]
     }
-  ],
+  },
   "ascendancyOrder": [
     {
       "node": "mindless-aggression",
@@ -2271,7 +2211,6 @@
     "optional": []
   },
   "game": "poe1",
-  "status": "verified",
   "measurements": {
     "leveling-1-12": {
       "level": 12,
@@ -9466,1057 +9405,58 @@
     "progression": 8,
     "variety": 6
   },
-  "filter": {
-    "phases": {
-      "leveling": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ],
-            "bases": [
-              "Convoking Wand",
-              "Driftwood Wand"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield",
-              "Twig Spirit Shield",
-              "Yew Spirit Shield"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      },
-      "endgame": {
-        "slots": {
-          "weapon": {
-            "itemClasses": [
-              "Wand"
-            ],
-            "bases": [
-              "Convoking Wand"
-            ]
-          },
-          "offhand": {
-            "itemClasses": [
-              "Shield"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Chiming Spirit Shield"
-            ]
-          },
-          "helmet": {
-            "itemClasses": [
-              "Helmet"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Hubris Circlet"
-            ]
-          },
-          "body": {
-            "itemClasses": [
-              "Body Armour"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Vaal Regalia"
-            ]
-          },
-          "gloves": {
-            "itemClasses": [
-              "Gloves"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Gloves"
-            ]
-          },
-          "boots": {
-            "itemClasses": [
-              "Boots"
-            ],
-            "tags": [
-              "int_armour"
-            ],
-            "bases": [
-              "Sorcerer Boots"
-            ]
-          },
-          "belt": {
-            "itemClasses": [
-              "Belt"
-            ]
-          },
-          "amulet": {
-            "itemClasses": [
-              "Amulet"
-            ]
-          },
-          "ring": {
-            "itemClasses": [
-              "Ring"
-            ]
-          },
-          "jewel": {
-            "itemClasses": [
-              "AbyssJewel"
-            ],
-            "tags": [
-              "abyss_jewel_summoner"
-            ]
-          }
-        }
-      }
-    }
-  },
-  "season": {
-    "id": "covens",
-    "name": "Covens"
-  },
+  "season": "covens",
   "changelog": [
     {
       "season": "covens",
       "date": "2026-11-26",
       "notes": [
         "First guide for the Covens league."
-      ],
-      "seasonName": "Covens"
+      ]
     },
     {
       "season": "covens",
       "date": "2026-11-27",
       "notes": [
         "A 28-38 step now shows the four-link and the gems that unlock at 38; the fifth link waits for 68 and the sixth for red maps."
-      ],
-      "seasonName": "Covens"
+      ]
     }
   ],
   "wickerman": {
-    "profile": "minion",
-    "steps": {
-      "leveling": {
-        "head": {
-          "name": "Bandit Rogue's Head",
-          "tier": "low",
-          "effect": "(4-6)% increased Attack and Cast Speed",
-          "source": "Kraityn",
-          "area": "Act 2",
-          "note": "Attack and cast speed for summoning."
-        },
-        "torso": {
-          "name": "Elemental Essence",
-          "tier": "low",
-          "effect": "+(14-18)% to Cold Resistance",
-          "source": "Stranglecharm",
-          "area": "Act 1",
-          "note": "Cold resistance while gearing."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "low",
-          "effect": "+(30-50) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life for you and your minions to hide behind."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "low",
-          "effect": "Minions deal (10-15)% increased Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "Minion damage from Act 1."
-        }
-      },
-      "maps": {
-        "head": {
-          "name": "Bandit Rogue's Head",
-          "tier": "med",
-          "effect": "(8-10)% increased Attack and Cast Speed",
-          "source": "Kraityn",
-          "area": "Act 2",
-          "note": "Keep the summoning speed."
-        },
-        "torso": {
-          "name": "Ornate Torso",
-          "tier": "med",
-          "effect": "Minions have (20-30)% increased maximum Life",
-          "source": "Greust",
-          "area": "Act 7",
-          "note": "Minion life; the aura stays on after they die."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "med",
-          "effect": "+(60-80) to maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "Life before damage scaling."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "med",
-          "effect": "Minions deal (20-30)% increased Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "The default minion damage leg."
-        }
-      },
-      "bossing": {
-        "head": {
-          "name": "Chimera's Head",
-          "tier": "fixed",
-          "effect": "Minions deal (35-50)% increased Damage if you've Hit Recently",
-          "source": "Chimera",
-          "area": "Pinnacle / Map Boss",
-          "note": "Swap to this only if you hit recently; otherwise keep Bandit Rogue's Head."
-        },
-        "torso": {
-          "name": "Ornate Torso",
-          "tier": "high",
-          "effect": "(3-5)% of Damage from Hits is taken from your Damagable Minions' Life before you",
-          "source": "Greust",
-          "area": "Act 7",
-          "note": "Damage from hits is taken from your minions first."
-        },
-        "upperLimb": {
-          "name": "Warden's Arm",
-          "tier": "high",
-          "effect": "(5-7)% more Maximum Life",
-          "source": "Brutus",
-          "area": "Act 1",
-          "note": "More maximum life is the best defensive arm."
-        },
-        "lowerLimb": {
-          "name": "Sea Witch's Tentacle",
-          "tier": "high",
-          "effect": "Minions have (8-12)% chance to deal Double Damage",
-          "source": "Brood Princess",
-          "area": "Act 1",
-          "note": "Minions have a chance to deal double damage."
-        }
-      }
-    }
-  },
-  "stepPlans": {
-    "leveling-1-12": {
-      "goals": [
-        "Level with Summon Raging Spirit; life and a 3-link matter more than minion damage in Act 1.",
-        "Upgrade dropped weapons; save currency for later."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion gem levels",
-            "Cast speed"
-          ],
-          "note": "A +1 minion wand is the first real upgrade."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "A 3-link is enough."
-        },
-        {
-          "slot": "Boots",
-          "mods": [
-            "Movement speed",
-            "Life"
-          ],
-          "note": "Prioritise movement speed to dodge attacks."
-        }
-      ]
-    },
-    "leveling-12-28": {
-      "goals": [
-        "Swap to Summon Raging Spirit and add Minion Damage; let minions handle packs.",
-        "Keep Flesh Offering and Desecrate for the offering buff."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Gem levels beat added damage for minions."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Prioritise life and resistances."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life"
-          ],
-          "note": "Look for minion damage or life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage on a free suffix."
-        }
-      ]
-    },
-    "leveling-28-38": {
-      "goals": [
-        "Level 38 body links: Summon Raging Spirit, Minion Damage, Melee Physical Damage, Multistrike.",
-        "Add at 38: Generosity, Cast when Damage Taken, Immortal Call.",
-        "Keep Summon Raging Spirit's links until level 68 and retain the 42-point tree."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Gem levels beat added damage for minions."
-        },
-        {
-          "slot": "Shield",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Prioritise life and resistances."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life"
-          ],
-          "note": "Look for minion damage or life."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage on a free suffix."
-        }
-      ]
-    },
-    "leveling-38-68": {
-      "goals": [
-        "Six-link Summon Raging Spirit and reach 2,000 life; cap elemental resistances first.",
-        "Prioritise six links over better chest modifiers."
-      ],
-      "lookFor": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "The 6-link is the damage step."
-        },
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "Do not replace a +1 wand with a rare without it."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life is less important than minion damage for SRS."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Craft the missing resistance; do not chase minion mods on the chest."
-        }
-      ]
-    },
-    "maps-white": {
-      "goals": [
-        "Use a 5-link in white maps; save for six links.",
-        "Cap resistances and reach 3,000 life before red maps."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "The wand is the stable damage slot."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "5-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "5-link now, 6-link next."
-        },
-        {
-          "slot": "Rings",
-          "mods": [
-            "Life",
-            "Elemental resistances",
-            "Minion Damage"
-          ],
-          "note": "Rings fix resists cheaply."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage if the wand has a free suffix."
-        }
-      ]
-    },
-    "maps-red": {
-      "goals": [
-        "Six-link the main skill and upgrade gems to 20% quality.",
-        "Reach 4,500 life and 6,000 physical max hit; dodge dangerous hits yourself."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "This is the last slot to downgrade for defence."
-        },
-        {
-          "slot": "Body Armour",
-          "mods": [
-            "6-link",
-            "Life",
-            "Elemental resistances"
-          ],
-          "note": "Get six links before red maps."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life is less important than minion damage for SRS."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "Minion Damage"
-          ],
-          "note": "Bench minion damage; keep a spare before corrupting."
-        }
-      ]
-    },
-    "endgame-pinnacle": {
-      "goals": [
-        "Cap chaos resistance at 75% and reach 5,000 life before pinnacle bosses.",
-        "Use 21/20 Summon Raging Spirit and awakened minion supports; defence stays the priority."
-      ],
-      "lookFor": [
-        {
-          "slot": "Weapon",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Minion Damage",
-            "Cast speed"
-          ],
-          "note": "A +2 minion wand is the endgame goal."
-        },
-        {
-          "slot": "Amulet",
-          "mods": [
-            "+1 to Level of all Minion Skill Gems",
-            "Life",
-            "Chaos resistance"
-          ],
-          "note": "Use the amulet to fix chaos resistance."
-        },
-        {
-          "slot": "Jewels",
-          "mods": [
-            "Minion Damage",
-            "Minion Life",
-            "Life"
-          ],
-          "note": "Minion life is less important than minion damage for SRS."
-        }
-      ],
-      "crafting": [
-        {
-          "slot": "Amulet",
-          "mods": [
-            "Chaos resistance",
-            "Life"
-          ],
-          "note": "Bench chaos resistance if the amulet has a free suffix."
-        }
-      ]
-    }
+    "profile": "minion"
   },
   "gameplayVideo": {
     "url": "https://www.youtube.com/watch?v=Az9S_0sLcEE",
-    "title": "PoE 3.30 SRS Necromancer League Starter – Full Leveling Guide",
+    "title": "PoE 3.30 SRS Necromancer League Starter \u2013 Full Leveling Guide",
     "channel": "LugoHQ",
-    "patch": "3.30 · Covens",
+    "patch": "3.30 \u00b7 Covens",
     "duration": "49:56",
-    "note": "External creator video · full SRS Necromancer leveling guide and endgame showcase.",
+    "note": "External creator video \u00b7 full SRS Necromancer leveling guide and endgame showcase.",
     "checkedAt": "2026-12-16"
   },
-  "gemInfo": {
-    "Added Fire Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills gain 39% of Physical Damage as Extra Fire Damage"
-      ],
-      "tags": [
-        "fire",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Fire Damage",
-      "qualityWorth": "recommended"
-    },
-    "Arcane Surge": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "vendor",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Arcane Surge lasts 4 seconds",
-        "Arcane Surge grants 20% increased Cast Speed\nArcane Surge grants 30% increased Mana Regeneration rate",
-        "Gain Arcane Surge after Spending a total of 400 Mana on\nUpfront Costs and Effects of a Supported Skill",
-        "Supported Skills deal 35% more Spell Damage while you have Arcane Surge"
-      ],
-      "tags": [
-        "arcane",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Spell Damage",
-      "qualityWorth": "recommended"
-    },
-    "Cast when Damage Taken": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Trigger Supported Spells when you take 3272 total Damage from Hits",
-        "Supported Skills deal 27% less Damage",
-        "This Gem can only Support Skill Gems requiring Level 70 or lower"
-      ],
-      "tags": [
-        "spell",
-        "trigger"
-      ],
-      "qualityEffect": "Supported Skills require % reduced amount of Damage taken to Trigger",
-      "qualityWorth": "recommended"
-    },
-    "Clarity": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Casts an aura that grants mana regeneration to you and your allies.",
-      "effect": [
-        "You and nearby Allies Regenerate 33 Mana per second",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Convocation": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "w",
-      "support": false,
-      "description": "Recalls all minions that are following you to your location, and grants them a temporary life regeneration effect.",
-      "effect": [
-        "Base duration is 2.00 seconds",
-        "Regenerate 1.65% of Life per second"
-      ],
-      "tags": [
-        "duration",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "% increased Skill Effect Duration % increased Cooldown Recovery Rate",
-      "qualityWorth": "recommended"
-    },
-    "Desecrate": {
-      "requiredLevel": 16,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Intruders in Black"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Desecrates the ground, spawning corpses based on monsters in the current area and dealing chaos damage over time to enemies. If you are using the Raise Spectre skill there is a chance to spawn spectral corpses matching your most recently raised Spectres. Spectral corpses cannot be interacted with except by Minion skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Spawns 5 corpses",
-        "Maximum of 10 corpses allowed",
-        "Deals 294 Base Chaos Damage per second",
-        "Spawned corpses' level matches the area level, up to a maximum of Level 80"
-      ],
-      "tags": [
-        "area",
-        "chaos",
-        "duration",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cast Speed",
-      "qualityWorth": "recommended"
-    },
-    "Feeding Frenzy": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Minions from Supported Skills are Aggressive",
-        "Minions from Supported Skills have 44% chance to grant Feeding Frenzy to you on Hit",
-        "Feeding Frenzy base Duration is 5.9 seconds"
-      ],
-      "tags": [
-        "duration",
-        "minion"
-      ],
-      "qualityEffect": "Supported Skills have % increased Minion Movement Speed",
-      "qualityWorth": "recommended"
-    },
-    "Flame Dash": {
-      "requiredLevel": 10,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Teleport to a location, damaging enemies and leaving a trail of burning ground. Shares a cooldown with other Blink skills.",
-      "effect": [
-        "Base duration is 4.00 seconds",
-        "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-        "Deals 659 to 988 Fire Damage",
-        "Deals 1999.3 Base Fire Damage per second",
-        "19% increased Cooldown Recovery Rate"
-      ],
-      "tags": [
-        "blink",
-        "duration",
-        "fire",
-        "movement",
-        "spell",
-        "travel"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Flesh Offering": {
-      "requiredLevel": 12,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Siren's Cadence"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Consumes a corpse, which temporarily empowers your minions with swiftness. The skill consumes other nearby corpses, increasing the duration for each corpse consumed.",
-      "effect": [
-        "Base duration is 5.00 seconds",
-        "Additional 1.00 seconds Base Duration per extra corpse Consumed",
-        "Grants Minions 30% increased Attack Speed",
-        "Grants Minions 29% increased Movement Speed",
-        "Grants Minions 30% increased Cast Speed"
-      ],
-      "tags": [
-        "duration",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "% increased Effect of Offering",
-      "qualityWorth": "recommended"
-    },
-    "Generosity": {
-      "requiredLevel": 31,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Auras do not affect you",
-        "Non-Curse Auras from Supported Skills have 39% increased Effect"
-      ],
-      "tags": [
-        "aura"
-      ],
-      "qualityEffect": "Supported Skills have % increased Aura Area of Effect",
-      "qualityWorth": "recommended"
-    },
-    "Immortal Call": {
-      "requiredLevel": 34,
-      "source": {
-        "kind": "lilly",
-        "act": 6,
-        "quest": "Fallen from Grace"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Take less Physical and Elemental Damage for a short time. Consumes up to 5 Endurance Charges to lengthen the buff and further lessen Physical Damage taken. Shares a cooldown with other Guard skills.",
-      "effect": [
-        "15% less Physical Damage taken per Endurance Charge removed",
-        "20% increased Buff Duration per Endurance Charge removed",
-        "Base duration is 1.00 second",
-        "This Skill's Cooldown does not recover during its effect",
-        "34% less Elemental Damage taken",
-        "35% less Physical Damage taken"
-      ],
-      "tags": [
-        "duration",
-        "guard",
-        "spell"
-      ],
-      "qualityEffect": "% increased Cooldown Recovery Rate",
-      "qualityWorth": "optional"
-    },
-    "Melee Physical Damage": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "siosa",
-        "act": 3,
-        "quest": "A Fixture of Fate"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 10% less Attack Speed",
-        "Supported Skills deal 49% more Melee Physical Damage",
-        "Supported Skills deal 49% more Damage with Bleeding and Poison caused by Melee Hits"
-      ],
-      "tags": [
-        "attack",
-        "melee",
-        "physical"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Physical Damage",
-      "qualityWorth": "recommended"
-    },
-    "Minion Damage": {
-      "requiredLevel": 8,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "The Caged Brute"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Minions from Supported Skills have 25% less Maximum Life",
-        "Minions from Supported Skills deal 39% more Damage"
-      ],
-      "tags": [
-        "minion"
-      ],
-      "qualityEffect": "Minions from Supported Skills deal % increased Damage",
-      "qualityWorth": "recommended"
-    },
-    "Minion Speed": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills have 44% increased Minion Movement Speed",
-        "Supported Skills have 34% increased Minion Attack Speed",
-        "Supported Skills have 34% increased Minion Cast Speed"
-      ],
-      "tags": [
-        "minion",
-        "movement"
-      ],
-      "qualityEffect": "Supported Skills have % increased Minion Movement Speed",
-      "qualityWorth": "recommended"
-    },
-    "Multistrike": {
-      "requiredLevel": 38,
-      "source": {
-        "kind": "reward",
-        "act": 4,
-        "quest": "The Eternal Nightmare"
-      },
-      "color": "r",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills Repeat 2 additional times",
-        "First Repeat of Supported Skills deals 22% more Damage",
-        "Second Repeat of Supported Skills deals 44% more Damage",
-        "Supported Skills have 44% more Melee Attack Speed",
-        "Supported Skills deal 20% less Attack Damage"
-      ],
-      "tags": [
-        "attack",
-        "melee"
-      ],
-      "qualityEffect": "Supported Skills deal % increased Melee Damage",
-      "qualityWorth": "recommended"
-    },
-    "Raise Zombie": {
-      "requiredLevel": 1,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Enemy at the Gate"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Raises a zombie minion from a corpse, which will follow you and attack enemies with a melee strike.",
-      "effect": [
-        "Maximum 6 Raised Zombies",
-        "Minions have 38% more Maximum Life"
-      ],
-      "tags": [
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "to Maximum Raised Zombies",
-      "qualityWorth": "recommended"
-    },
-    "Summon Raging Spirit": {
-      "requiredLevel": 4,
-      "source": {
-        "kind": "reward",
-        "act": 1,
-        "quest": "Breaking Some Eggs"
-      },
-      "color": "b",
-      "support": false,
-      "description": "Summons a short-lived flaming skull that rushes at nearby enemies and attacks them rapidly, converting all its physical damage to fire. Enemies will not directly engage these spirits, and can pass through them.",
-      "effect": [
-        "Base duration is 5.00 seconds",
-        "Maximum 20 Summoned Raging Spirits",
-        "Minions cannot Taunt Enemies"
-      ],
-      "tags": [
-        "duration",
-        "fire",
-        "minion",
-        "spell"
-      ],
-      "qualityEffect": "% chance to summon an extra Minion",
-      "qualityWorth": "recommended"
-    }
-  },
-  "seedHash": "6457d34c7bcb",
   "guide": {
     "summary": {
       "text": "Keep casting often enough to maintain an active swarm, then use Flesh Offering to improve the spirits' attacks. Spirits cannot body-block or taunt enemies, so keep moving and cap your own resistances. A mana flask supports the repeated casts early on. Refresh minions before a boss damage window and after phase changes.",
-      "status": "signed",
-      "signed": {
-        "by": "maintainer",
-        "at": "2026-11-26T00:00:00Z"
-      },
       "facts": [
         "mainSkill",
         "ascendancyId"
       ],
-      "factsHash": "7832a248ac7e5faa"
+      "signed": {
+        "by": "maintainer",
+        "at": "2026-11-26T00:00:00Z"
+      }
     },
     "leveling": {
       "text": "Start with raging spirits and a minion damage support. Keep the mana flask for repeated summons.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "maps": {
       "text": "Spirits do not body-block or taunt. Keep moving and cap elemental resistances.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     },
     "bossing": {
       "text": "Refresh the swarm before bursts and after phase changes; keep Flesh Offering active.",
-      "status": "auto-breadth",
-      "signed": null,
-      "facts": [],
-      "factsHash": "4f53cda18c2baa0c"
+      "facts": []
     }
-  },
-  "medal": "B"
+  }
 }

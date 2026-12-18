@@ -2,7 +2,7 @@
 /**
  * One writer at a time for `src/builds-poe1`.
  *
- * `builds:build` and `builds:sign` both rewrite the same directory. Two of
+ * `builds:sign` rewrites a guide in that directory. Two of
  * them at once do not fail: the faster one's output is simply overwritten, so
  * the committed data ends up a mix of two runs and looks legitimate. This is a
  * pid file that turns that race into a named error.

@@ -34,9 +34,11 @@ function collectBuild(value: unknown, refs: Map<string, Poe1IconRef>): void {
   };
 
   add('gem', build.mainSkill);
-  for (const gemName of Object.keys(asRecord(build.gemInfo))) add('gem', gemName);
-
-  for (const step of asArray(build.steps)) {
+  const steps = build.steps;
+  const stepRoots = Array.isArray(steps)
+    ? steps
+    : Object.values(asRecord(steps));
+  for (const step of stepRoots) {
     for (const sub of asArray(asRecord(step).sub)) {
       for (const group of asArray(asRecord(sub).gems)) {
         for (const gem of asArray(asRecord(group).gems)) {

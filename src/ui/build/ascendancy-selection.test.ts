@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import penance from '../../builds-poe1/penance-brand-elementalist.json';
-import absolution from '../../builds-poe1/absolution-guardian.json';
-import flicker from '../../builds-poe1/flicker-strike-slayer.json';
+import penanceRaw from '../../builds-poe1/penance-brand-elementalist.json';
+import absolutionRaw from '../../builds-poe1/absolution-guardian.json';
+import flickerRaw from '../../builds-poe1/flicker-strike-slayer.json';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 import type { Build } from '../../core/builds/types.ts';
 import { ascendancySelectionForStep } from './ascendancy-selection.ts';
 
 type SelectionBuild = Pick<Build, 'ascendancyId' | 'ascendancyOrder' | 'tree' | 'steps'>;
 
-const penanceBuild = penance as unknown as SelectionBuild;
-const absolutionBuild = absolution as unknown as SelectionBuild;
-const flickerBuild = flicker as unknown as SelectionBuild;
+const penanceBuild = enrichPoe1(penanceRaw) as unknown as SelectionBuild;
+const absolutionBuild = enrichPoe1(absolutionRaw) as unknown as SelectionBuild;
+const flickerBuild = enrichPoe1(flickerRaw) as unknown as SelectionBuild;
 
 describe('ascendancySelectionForStep', () => {
   it('uses the exact selected Penance Brand checkpoint allocation, including path nodes', () => {

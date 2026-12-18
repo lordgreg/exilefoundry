@@ -1,16 +1,15 @@
 /**
- * The mechanics identity of a seed, shared by the compiler and the signing
- * helper (compiler-only: `node:crypto`).
+ * The mechanics identity of a build seed, shared by browser and Node code.
  *
- * The compiler uses one computation so a build cannot disagree with itself
- * about what counts as the same mechanics.
+ * Browser enrichment and tests use one computation so a build cannot disagree
+ * with itself about what counts as the same mechanics.
  */
-import { createHash } from 'node:crypto';
+import { digestHex } from './digest.ts';
 import { mechanicsOf } from './seed-hash.ts';
 
-/** The compiler's 12-hex content hash. */
+/** The build's 12-hex mechanics content hash. */
 export function contentHash12(value: unknown): string {
-  return createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 12);
+  return digestHex(JSON.stringify(value), 12);
 }
 
 function mechanicsInput(
@@ -27,9 +26,8 @@ function mechanicsInput(
 }
 
 /**
- * The compiler also uses mechanicsOf to carry catalogue copy into the output.
- * That copy is not part of snapshot identity: changing a description or
- * trade-off must not discard frozen gameplay data.
+ * mechanicsOf also keeps editorial copy out of snapshot identity: changing a
+ * description or trade-off must not discard frozen gameplay data.
  */
 function snapshotMechanics(seed: Record<string, unknown>): Record<string, unknown> {
   const mechanics = mechanicsOf(seed);

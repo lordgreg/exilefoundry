@@ -12,7 +12,7 @@ Contributions to ExileFoundry are welcome via GitHub issues and pull requests at
 ## Code and data expectations
 
 - **Tests are required** — run `npm test` and `npm run typecheck` before opening a pull request.
-- **Generated data rules** — if you edit YAML presets (`src/presets/`), JSON build guides (`src/builds-poe1/`, `src/builds-poe2/`), or base-type overrides, run the matching generator or verifier and commit any updated files under `src/generated/` so CI sees no uncommitted diff. Do not hand-edit compiled JSON.
+- **Generated data rules** — if you edit YAML presets (`src/presets/`), JSON build guides (`src/builds-poe1/`, `src/builds-poe2/`), or base-type overrides, run the matching generator or verifier and commit any updated files under `src/generated/` so CI sees no uncommitted diff. Do not hand-edit generated JSON.
 - **Preserve PoE 1 invariants** — `src/core/` must remain free of React imports, filter output must stay ASCII-only and deterministic, and unique item names must never appear in `BaseType` conditions.
 - **No PoE 2 rule widening** — unsupported Path of Exile 2 rules must fail closed (rejected or omitted whole with a notice). Never widen a rule, drop a condition, or fall back to Path of Exile 1 data or rules.
 - **No secrets or unauthorised runtime network calls** — do not add analytics, trackers, API keys, or browser-side network requests beyond the reviewed hotlinked YouTube thumbnails in `GameplayVideoCard`. Do not add automated scraping of Path of Exile character ladders or GGG APIs (including in CI).

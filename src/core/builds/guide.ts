@@ -5,6 +5,8 @@
  * the formats are a closed set. This module is framework-free and deterministic
  * so the build compiler and the tests agree on what a valid guide is.
  */
+import { digestHex } from './digest.ts';
+
 export const GUIDE_SECTIONS = ['summary', 'leveling', 'maps', 'bossing'] as const;
 export type GuideSectionId = (typeof GUIDE_SECTIONS)[number];
 
@@ -130,4 +132,10 @@ export function validateFacts(build: unknown, facts: string[]): string[] {
     }
   }
   return errors;
+}
+
+/** Stable digest of the declared fact paths and their current values. */
+export function guideFactsHash(build: unknown, facts: readonly string[]): string {
+  const declared = [...facts].sort().map((path) => [path, getGuidePath(build, path)]);
+  return digestHex(JSON.stringify(declared), 16);
 }

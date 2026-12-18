@@ -1,5 +1,6 @@
 import { generatePob1 } from '../../src/core/builds/pob1-export.mjs';
 import { generatePob2 } from '../../src/core/poe2/pob2-export.mjs';
+import { readEnrichedGuide } from '../builds-poe1/enrich.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -118,7 +119,7 @@ test('both game formats and real authored guide comparison', () => {
 });
 test('repository PoB exports decode with active character level and gear coverage', async () => {
   for (const [game, code, expectedLevel] of [
-    ['poe1', (await generatePob1(read('src/builds-poe1/absolution-guardian.json'))).code, 1],
+    ['poe1', (await generatePob1(readEnrichedGuide('src/builds-poe1/absolution-guardian.json'))).code, 1],
     ['poe2', (await generatePob2(read('src/builds-poe2/minion-army-spirit-walker.json'))).code, 1],
   ]) {
     const id = 'test-' + randomUUID();

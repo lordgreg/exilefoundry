@@ -35,7 +35,7 @@ gear, requirements, meaningful transition and prioritized **What to work on
 next**. Explain the ordered legal tree changes, including refunds or no change,
 and select legal ascendancy allocations for gameplay value. Next actions are
 advice, not equip or use requirements. Keep step ids stable when updating a
-guide. Never hand-edit compiled JSON.
+guide. Edit the source JSON directly; derived fields are computed at load time.
 
 ### Point and ascendancy ledger
 
@@ -51,9 +51,9 @@ guide. Never hand-edit compiled JSON.
   have reached its level.
 - Respecs are allowed at any step; explain material transitions. A step may
   refund points and spend them elsewhere as long as the total stays legal.
-- Never exceed the budget. `npm run builds:build` fails a step that spends more
-  points than its level and quests pay for, lists a lab early or assigns the
-  wrong number of ascendancy nodes.
+- Never exceed the budget. `npm run builds:verify:poe1` fails a step that spends
+  more points than its level and quests pay for, lists a lab early or assigns
+  the wrong number of ascendancy nodes.
 
 ### Delivery assets
 
@@ -67,7 +67,7 @@ guide. Never hand-edit compiled JSON.
 
 ## Checks (generator)
 
-Run `npm run yaml:validate`, `npm run builds:verify:poe1` and `npm run builds:build:poe1`. Check connected
+Run `npm run yaml:validate` and `npm run builds:verify:poe1`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
 resource sustain, item parsing and guide facts. Confirm the cover art and
 link-preview social card exist at the guide id and validate the on-demand
@@ -98,14 +98,14 @@ Apply the shared checks in [verification.md](verification.md) and
   of `The Way Forward`, plus the bandit point when the guide takes `kill-all`.
 - Check that `ascendancyOrder` holds exactly two nodes per lab, both real nodes
   of the stated ascendancy, and eight in total; every published guide takes all
-  four labs, so the compiler requires the full plan.
+  four labs, so the verifier requires the full plan.
 - Check that each step that has cleared a lab meets the lab gate: 33, 55, 68
   and 75.
 - Accept a legal respec between steps with transition instructions; a step may
   refund and respend points. Do not require the order list to repeat a node
   that was refunded.
 - PoE 1 connectivity is a manual check: the official ascendancy topology is not
-  committed. The compiler checks node existence, two per lab and the lab gates.
+  committed. The verifier checks node existence, two per lab and the lab gates.
 - Quote the step id in every finding. Mark a fact that cannot be checked
   against the pinned data `UNVERIFIED`, not pass.
 

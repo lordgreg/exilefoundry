@@ -4,10 +4,12 @@ import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
 import type { Build } from './types.ts';
 import { generatePob1 } from './pob1-export.mjs';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 
 const guides = Object.values(import.meta.glob('../../builds-poe1/*.json', {
   eager: true, import: 'default',
-})).filter((entry): entry is Build => !!entry && typeof entry === 'object' && 'measurements' in entry);
+})).filter((entry): entry is Record<string, unknown> => !!entry && typeof entry === 'object' && 'measurements' in entry)
+  .map((entry) => enrichPoe1(entry)) as Build[];
 
 function parseXml(xml: string) {
   return new (new Window().DOMParser)().parseFromString(xml, 'application/xml');

@@ -2,58 +2,47 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { compileSeedFields, deriveGearFilter } from '../../../scripts/builds-poe1/seed-fields.mjs';
-import { readSeed, seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
+import { baseTypes } from '../data/base-types.ts';
+import { deriveGearFilter } from './poe1-guide.ts';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
+import { seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
 import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
-const buildsDir = resolve(root, 'src/builds-poe1');
+const readRaw = (name: string) =>
+  JSON.parse(readFileSync(resolve(seedsDir, name), 'utf8'));
 
-describe('seed-derived fields', () => {
-  it('derive exactly what the compiler published for every seed', () => {
+describe('derived guide fields', () => {
+  it('derives the presentation fields from every committed source guide', () => {
     const files = seedFiles();
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      const seed = readSeed(resolve(seedsDir, file));
-      const fields = compileSeedFields(seed, file);
-      const compiled = JSON.parse(
-        readFileSync(resolve(buildsDir, `${seed.id}.json`), 'utf8'),
-      );
-      for (const key of [
-        'ratings',
-        'funRatings',
-        'season',
-        'changelog',
-        'wickerman',
-        'stepPlans',
-        'gemInfo',
-        'steps',
-        'name',
-        'class',
-        'ascendancyId',
-        'family',
-        'mainSkill',
-        'summary',
-        'pros',
-        'cons',
-        'uniques',
-        'pantheon',
-        'bandit',
-        'ascendancyOrder',
-      ]) {
-        expect(compiled[key], `${seed.id}/${key}`).toEqual(fields.output[key]);
+      const raw = readRaw(file);
+      const build = enrichPoe1(raw);
+      expect(build.season?.id, `${file}/season`).toBe(raw.season);
+      expect(build.season?.name, `${file}/season name`).toBeTruthy();
+      expect(build.wickerman?.profile, `${file}/wickerman`).toBe(raw.wickerman.profile);
+      expect(build.guide?.summary?.factsHash, `${file}/factsHash`).toMatch(/^[0-9a-f]{16}$/);
+      expect(build.status, `${file}/status`).toBe('verified');
+      const stepIds = build.steps?.flatMap((root) => root.sub.map((step) => step.id)) ?? [];
+      expect(Object.keys(build.stepPlans ?? {}).sort(), `${file}/stepPlans`).toEqual([...stepIds].sort());
+      for (const step of build.steps?.flatMap((root) => root.sub) ?? []) {
+        expect(build.gemInfo?.[step.main], `${file}/${step.id} main gem`).toBeDefined();
+        for (const group of step.gems ?? []) {
+          for (const gem of group.gems) {
+            const name = typeof gem === 'string' ? gem : gem.name;
+            expect(build.gemInfo?.[name], `${file}/${step.id} ${name}`).toBeDefined();
+          }
+        }
       }
-      expect(
-        deriveGearFilter(seed, compiled.measurements ?? {}),
-        `${seed.id}/filter`,
-      ).toEqual(compiled.filter);
+      expect(build.filter?.phases?.leveling?.slots, `${file}/filter`).toBeDefined();
+      expect(build.filter?.phases?.endgame?.slots, `${file}/filter endgame`).toBeDefined();
     }
   });
 
   it('derives each phase filter from the authored measurement Inventory', () => {
-    const seed = readSeed(resolve(seedsDir, 'summon-raging-spirit-necromancer.json'));
+    const seed = readRaw('summon-raging-spirit-necromancer.json');
     const measurements = {
       'leveling-1-12': {
         gear: [{ slot: 'Weapon 1', base: 'Driftwood Wand' }],
@@ -71,7 +60,7 @@ describe('seed-derived fields', () => {
         ],
       },
     };
-    const filter = deriveGearFilter(seed, measurements);
+    const filter = deriveGearFilter(seed, measurements, baseTypes, seed.filter);
     expect(filter.phases?.leveling?.slots.weapon).toMatchObject({
       bases: ['Driftwood Wand'],
       itemClasses: ['Wand'],
@@ -84,27 +73,13 @@ describe('seed-derived fields', () => {
     });
   });
 
-  it('carries an authored update notice outside the mechanics view', () => {
-    const seed = readSeed(resolve(seedsDir, 'absolution-guardian.json'));
-    seed.notice = 'Being re-authored for the next patch.';
-    const fields = compileSeedFields(seed, 'absolution-guardian.json');
-    expect(fields.output.notice).toBe(seed.notice);
-    expect(fields.mechanics).not.toHaveProperty('notice');
-  });
-
-  it('does not include the measured tree in the refreshable seed view', () => {
-    const seed = readSeed(resolve(seedsDir, 'absolution-guardian.json'));
-    const fields = compileSeedFields(seed, 'absolution-guardian.json');
-    expect(fields.output).not.toHaveProperty('tree');
-  });
-
   it('keeps legacy level-100 endpoints on their existing band until opted into migration', () => {
-    const seed = readSeed(resolve(seedsDir, 'meta-storm-burst-repulsion-hierophant.json'));
-    const fields = compileSeedFields(seed, 'meta-storm-burst-repulsion-hierophant.json');
-    const endpoint = fields.output.steps
-      .flatMap((root: { sub: { id: string; band?: string }[] }) => root.sub)
-      .find((step: { id: string; band?: string }) => step.id === 'endgame-minmax');
+    const build = enrichPoe1(readRaw('meta-storm-burst-repulsion-hierophant.json'));
+    const steps = build.steps!;
+    const endpoint = steps
+      .flatMap((root) => root.sub)
+      .find((step) => step.id === 'endgame-minmax');
     expect(endpoint?.band).toBe('pinnacle');
-    expect(measuredSteps(fields.output.steps).map(resolveMeasuredStep).at(-1)?.band).toBe('pinnacle');
+    expect(measuredSteps(steps).map(resolveMeasuredStep).at(-1)?.band).toBe('pinnacle');
   });
 });

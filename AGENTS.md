@@ -210,7 +210,6 @@ npm run repoe:extract:poe2
 npm run economy:refresh:poe1    # poe.ninja tiers
 npm run economy:refresh:poe2
 npm run quest-rewards:refresh   # both games; --check to compare
-npm run builds:build:poe1       # normalise src/builds-poe1/*.json in place
 npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 npm run changelog:build         # CHANGELOG.md -> src/generated/changelog.json; --check to compare
@@ -228,12 +227,11 @@ npm run assets:build-og         # public/builds/*.webp -> 1200x675 JPEG link-pre
   compiles `src/generated/changelog.json`, `npm test` fails when the compiled
   data is stale, and `release.yml` copies the matching section into the GitHub
   Release.
-- The build compiler is offline and Node-only. `npm test` checks every seed;
-  there is no PoB oracle or measurement step.
-- `src/builds-poe1` has one writer at a time. `builds:build:poe1` and
-  `builds:sign:poe1` take `.cache/builds/pipeline.lock`; a second run stops with
-  the holder's name.
-- The `builds:*` dispatcher is PoE 1 only.
+- Both games' build guides are authored JSON and verify-only offline. `npm test`
+  checks every guide; there is no PoB oracle or measurement step.
+- `src/builds-poe1` has one writer at a time. `builds:sign:poe1` takes
+  `.cache/builds/pipeline.lock`; a second run stops with the holder's name.
+- The `builds:*` dispatcher is PoE 1 only and routes the sign operation.
 
 ## Architecture
 
