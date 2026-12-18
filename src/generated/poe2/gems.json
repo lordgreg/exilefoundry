@@ -732,6 +732,29 @@
         }
       }
     ],
+    "Burning Effigy": [
+      {
+        "name": "Burning Effigy",
+        "id": "Metadata/Items/Gem/SkillGemFlameEffigy",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "totem",
+          "spell",
+          "projectile",
+          "area",
+          "fire",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Bursting Plague": [
       {
         "name": "Bursting Plague",
@@ -786,6 +809,25 @@
         ],
         "requirements": {
           "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Cannibalism II": [
+      {
+        "name": "Cannibalism II",
+        "id": "Metadata/Items/Gems/SupportGemCannibalismTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "buff",
+          "persistent"
+        ],
+        "requirements": {
+          "strength": 100,
           "dexterity": 0,
           "intelligence": 0
         }
@@ -1822,6 +1864,25 @@
         }
       }
     ],
+    "Double Barrel I": [
+      {
+        "name": "Double Barrel I",
+        "id": "Metadata/Items/Gem/SupportGemDoubleBarrel",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "ammunition",
+          "projectile"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Durability II": [
       {
         "name": "Durability II",
@@ -2417,6 +2478,28 @@
         }
       }
     ],
+    "Fan The Flames II": [
+      {
+        "name": "Fan The Flames II",
+        "id": "Metadata/Items/Gems/SupportGemFanTheFlamesTwo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "red",
+        "attribute": "Strength",
+        "tags": [
+          "spell",
+          "attack",
+          "trigger",
+          "area",
+          "fire"
+        ],
+        "requirements": {
+          "strength": 100,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Feeding Frenzy I": [
       {
         "name": "Feeding Frenzy I",
@@ -2840,27 +2923,6 @@
           "duration",
           "orb",
           "remnant"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
-    "Frost Wall": [
-      {
-        "name": "Frost Wall",
-        "id": "Metadata/Items/Gems/SkillGemFrostWall",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "spell",
-          "area",
-          "cold",
-          "duration"
         ],
         "requirements": {
           "strength": 0,
@@ -5798,6 +5860,34 @@
         }
       }
     ],
+    "Shred": [
+      {
+        "name": "Shred",
+        "id": "Metadata/Items/Gem/SkillGemWolfShred",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "None",
+        "tags": [
+          "attack",
+          "shapeshift",
+          "wolf",
+          "trigger",
+          "melee",
+          "strike",
+          "projectile",
+          "area",
+          "cold",
+          "payoff",
+          "fragment"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
     "Shroud": [
       {
         "name": "Shroud",
@@ -5998,6 +6088,24 @@
         }
       }
     ],
+    "Slow Potency": [
+      {
+        "name": "Slow Potency",
+        "id": "Metadata/Items/Gems/SupportGemEncumbrance",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "spell"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Snipe": [
       {
         "name": "Snipe",
@@ -6165,28 +6273,6 @@
         }
       }
     ],
-    "Spellslinger": [
-      {
-        "name": "Spellslinger",
-        "id": "Metadata/Items/Gem/SkillGemSpellslinger",
-        "kind": "skill",
-        "gemType": "Spirit",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "buff",
-          "persistent",
-          "trigger",
-          "invocation",
-          "meta"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
     "Steadfast I": [
       {
         "name": "Steadfast I",
@@ -6288,6 +6374,25 @@
           "lightning",
           "duration",
           "repeatable"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Streamlined Rounds": [
+      {
+        "name": "Streamlined Rounds",
+        "id": "Metadata/Items/Gem/SupportGemStreamlinedRounds",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "ammunition",
+          "projectile"
         ],
         "requirements": {
           "strength": 0,
@@ -6603,6 +6708,32 @@
           "strength": 100,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Tornado": [
+      {
+        "name": "Tornado",
+        "id": "Metadata/Items/Gems/SkillGemTornado",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Intelligence",
+        "tags": [
+          "spell",
+          "area",
+          "physical",
+          "lightning",
+          "cold",
+          "fire",
+          "duration",
+          "wind",
+          "storm"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 0,
+          "intelligence": 50
         }
       }
     ],
