@@ -96,7 +96,7 @@ describe('PoE 2 candidate state', () => {
   it('rejects registry-invalid rules on encode', async () => {
     const rules = [
       { action: 'Show' as const, Class: 'Waystones' },
-      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'NotAClass' },
     ];
     const state = {
       mode: 'family' as const,

@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule, RuleSection } from '../../core/filter/types.ts';
 import { SLOT_STYLES } from '../../core/filter/types.ts';
+import {
+  DEFAULT_THEME,
+  themeColors,
+  type ThemeId,
+} from '../../core/filter/themes.ts';
 import { colorToHex, hexToColor } from '../../core/filter/style-utils.ts';
 import { getGameEquipmentClasses } from '../../core/data/classes.ts';
 import { getGameBaseTypeNames } from '../../core/data/game-base-registry.ts';
@@ -14,7 +19,10 @@ import { TEMPLATES } from '../../core/rules/templates.ts';
 import { rulesOverlap, templateIsCovered } from '../../core/rules/coverage.ts';
 import { emittedRuleOrder } from '../../core/rules/order.ts';
 import { focusTargetAt } from '../../core/rules/focus.ts';
-import { customRuleProblem } from '../../core/rules/sanitize.ts';
+import {
+  customRuleProblem,
+  type RuleVocabulary,
+} from '../../core/rules/sanitize.ts';
 import { hasEmptyListCondition } from '../../core/filter/rule-lists.ts';
 import {
   CHIPS,
@@ -54,6 +62,37 @@ const CLASS_OPTIONS = [
 
 const RARITIES = ['Any', 'Normal', 'Magic', 'Rare', 'Unique'] as const;
 const KNOWN_BASES = new Set(getGameBaseTypeNames('poe1'));
+
+interface ConditionLimits {
+  itemLevel: number;
+  sockets: number;
+  linkedSockets?: number;
+  mapTier: number;
+  quality: number;
+  stackSize: number;
+}
+
+const POE1_CONDITION_LIMITS: ConditionLimits = {
+  itemLevel: 100,
+  sockets: 6,
+  linkedSockets: 6,
+  mapTier: 17,
+  quality: 200,
+  stackSize: 50000,
+};
+
+const POE2_CONDITION_LIMITS: ConditionLimits = {
+  itemLevel: 100,
+  sockets: 4,
+  mapTier: 16,
+  quality: 50,
+  stackSize: 10000,
+};
+
+function autoRuleComment(rule: Rule): string {
+  const targets = [...(rule.classNames ?? []), ...(rule.baseTypes ?? [])];
+  return `${rule.action} ${targets.length > 0 ? targets.join(', ') : 'any item'}`;
+}
 
 /** Seeds the rule editor, e.g. when the demo asks to turn an item into a rule. */
 export interface RulePrefill {
@@ -153,6 +192,183 @@ function number(value: string): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+interface SearchOption {
+  value: string;
+  label: string;
+  group?: string;
+}
+
+function SearchableDropdown({
+  ariaLabel,
+  valueLabel,
+  placeholder,
+  searchLabel,
+  searchPlaceholder,
+  emptyLabel,
+  options,
+  selectedValues = [],
+  clearLabel,
+  onSelect,
+}: {
+  ariaLabel: string;
+  valueLabel: string;
+  placeholder: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  emptyLabel: string;
+  options: readonly SearchOption[];
+  selectedValues?: readonly string[];
+  clearLabel?: string;
+  onSelect: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    requestAnimationFrame(() => inputRef.current?.focus());
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const normalized = query.trim().toLowerCase();
+  const matchRank = (label: string): number => {
+    const value = label.toLowerCase();
+    if (value === normalized) return 0;
+    if (value.startsWith(normalized)) return 1;
+    if (value.split(/[\s-]+/).some((word) => word.startsWith(normalized))) {
+      return 2;
+    }
+    return 3;
+  };
+  const filtered = normalized
+    ? options
+        .filter((option) => option.label.toLowerCase().includes(normalized))
+        .sort(
+          (a, b) =>
+            matchRank(a.label) - matchRank(b.label) ||
+            a.label.localeCompare(b.label),
+        )
+    : options;
+  const groups = new Map<string, SearchOption[]>();
+  for (const option of filtered) {
+    const key = normalized ? '' : (option.group ?? '');
+    const list = groups.get(key) ?? [];
+    list.push(option);
+    groups.set(key, list);
+  }
+
+  return (
+    <div ref={rootRef} className="relative mt-1">
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => {
+          setQuery('');
+          setOpen((current) => !current);
+        }}
+        className="flex w-full items-center justify-between gap-2 rounded border border-ink-600 bg-ink-800 px-2 py-1 text-left text-xs normal-case text-zinc-200"
+      >
+        <span className={valueLabel ? 'truncate' : 'truncate text-zinc-400'}>
+          {valueLabel || placeholder}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.6}
+          className={cx(
+            'size-3 shrink-0 text-zinc-500 transition-transform',
+            open && 'rotate-180',
+          )}
+        >
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </button>
+      {open && (
+        <div className="absolute left-0 right-0 z-50 mt-1 rounded border border-ink-600 bg-ink-900 p-1 shadow-xl">
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={searchPlaceholder}
+            aria-label={searchLabel}
+            className="block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200"
+          />
+          <div
+            role="listbox"
+            aria-label={ariaLabel}
+            className="mt-1 max-h-64 overflow-y-auto"
+          >
+            {clearLabel !== undefined && (
+              <button
+                type="button"
+                role="option"
+                aria-selected={valueLabel === ''}
+                onClick={() => {
+                  onSelect('');
+                  setOpen(false);
+                }}
+                className="block w-full rounded px-2 py-1 text-left text-xs text-zinc-400 hover:bg-ink-700"
+              >
+                {clearLabel}
+              </button>
+            )}
+            {filtered.length === 0 && (
+              <p className="px-2 py-1 text-xs text-zinc-500">{emptyLabel}</p>
+            )}
+            {[...groups.entries()].map(([group, groupOptions]) => (
+              <div key={group}>
+                {group && (
+                  <p className="px-2 py-1 text-[9px] uppercase tracking-wide text-zinc-500">
+                    {group}
+                  </p>
+                )}
+                {groupOptions.map((option) => {
+                  const selected = selectedValues.includes(option.value);
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="option"
+                      aria-selected={selected}
+                      onClick={() => {
+                        onSelect(option.value);
+                        setOpen(false);
+                      }}
+                      className={cx(
+                        'block w-full rounded px-2 py-1 text-left text-xs hover:bg-ink-700',
+                        selected ? 'text-gold-200' : 'text-zinc-300',
+                      )}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function targetLabel(rule: Rule): string {
   if (hasEmptyListCondition(rule)) return 'nothing (empty list, not written)';
   if (rule.baseTypes?.length) return `${rule.baseTypes.length} base types`;
@@ -177,6 +393,7 @@ function ruleSummary(rule: Rule): string {
   }
   if (rule.quality?.min !== undefined) parts.push(`${rule.quality.min}%+ quality`);
   if (rule.stackSize?.min !== undefined) parts.push(`stack ${rule.stackSize.min}+`);
+  if (rule.stackSize?.max !== undefined) parts.push(`stack <=${rule.stackSize.max}`);
   if (rule.mapTier?.min !== undefined) parts.push(`T${rule.mapTier.min}+`);
   return parts.join(', ');
 }
@@ -259,12 +476,14 @@ function tidyRule(rule: Rule): Rule {
 function StyleEditor({
   rule,
   onChange,
+  defaultStyle,
 }: {
   rule: Rule;
   onChange: (patch: Partial<Rule>) => void;
+  defaultStyle: NonNullable<Rule['style']>;
 }) {
   const update = (style: Partial<NonNullable<Rule['style']>>) =>
-    onChange({ style: { ...(rule.style ?? {}), ...style } });
+    onChange({ style: { ...defaultStyle, ...rule.style, ...style } });
 
   return (
     <details className="mt-1">
@@ -276,7 +495,7 @@ function StyleEditor({
           Text
           <input
             type="color"
-            value={colorToHex(rule.style?.textColor)}
+            value={colorToHex(rule.style?.textColor ?? defaultStyle.textColor)}
             onChange={(event) =>
               update({ textColor: hexToColor(event.target.value) })
             }
@@ -287,7 +506,7 @@ function StyleEditor({
           Border
           <input
             type="color"
-            value={colorToHex(rule.style?.borderColor)}
+            value={colorToHex(rule.style?.borderColor ?? defaultStyle.borderColor)}
             onChange={(event) =>
               update({ borderColor: hexToColor(event.target.value) })
             }
@@ -298,7 +517,9 @@ function StyleEditor({
           Background
           <input
             type="color"
-            value={colorToHex(rule.style?.backgroundColor)}
+            value={colorToHex(
+              rule.style?.backgroundColor ?? defaultStyle.backgroundColor,
+            )}
             onChange={(event) =>
               update({ backgroundColor: hexToColor(event.target.value) })
             }
@@ -311,7 +532,7 @@ function StyleEditor({
             type="number"
             min={18}
             max={45}
-            value={rule.style?.fontSize ?? 40}
+            value={rule.style?.fontSize ?? defaultStyle.fontSize ?? 40}
             onChange={(event) => update({ fontSize: Number(event.target.value) })}
             className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1 py-1 text-xs text-zinc-200"
           />
@@ -355,10 +576,12 @@ function StyleEditor({
 function NumberField({
   label,
   value,
+  max,
   onChange,
 }: {
   label: string;
   value?: number;
+  max?: number;
   onChange: (value: number | undefined) => void;
 }) {
   return (
@@ -367,8 +590,16 @@ function NumberField({
       <input
         type="number"
         min={0}
+        max={max}
         value={value ?? ''}
-        onChange={(event) => onChange(number(event.target.value))}
+        onChange={(event) => {
+          const next = number(event.target.value);
+          onChange(
+            next !== undefined && max !== undefined
+              ? Math.min(next, max)
+              : next,
+          );
+        }}
         className="mt-0.5 block w-full rounded border border-ink-600 bg-ink-800 px-1.5 py-1 text-xs text-zinc-200"
       />
     </label>
@@ -383,6 +614,9 @@ function RuleFields({
   rule,
   onChange,
   classOptions,
+  basesByClass,
+  conditionLimits,
+  defaultStyle,
   chips,
   showChips = false,
   dropEmptyLists = false,
@@ -390,18 +624,94 @@ function RuleFields({
   rule: Rule;
   onChange: (patch: Partial<Rule>) => void;
   classOptions: readonly string[];
+  basesByClass?: Readonly<Record<string, readonly string[]>>;
+  conditionLimits: ConditionLimits;
+  defaultStyle: NonNullable<Rule['style']>;
   chips: typeof CHIPS;
   showChips?: boolean;
   dropEmptyLists?: boolean;
 }) {
   const classNames = rule.classNames ?? [];
+  const selectedBases = rule.baseTypes ?? [];
+  const classSet = new Set(classNames);
+  const hasTarget = classNames.length > 0 || selectedBases.length > 0;
+  const mapRelevant =
+    !hasTarget ||
+    classSet.has('Waystones') ||
+    classSet.has('Maps') ||
+    classSet.has('Map Fragments');
+  const stackRelevant =
+    !hasTarget ||
+    classSet.has('Stackable Currency') ||
+    classSet.has('Currency') ||
+    selectedBases.some(
+      (base) =>
+        base === 'Gold' ||
+        (basesByClass?.['Stackable Currency']?.includes(base) ?? false),
+    );
+  const pruneConditions = (
+    nextClassNames: readonly string[],
+    nextBases: readonly string[],
+  ): Partial<Rule> => {
+    const nextHasTarget = nextClassNames.length > 0 || nextBases.length > 0;
+    const nextClasses = new Set(nextClassNames);
+    const nextMap =
+      !nextHasTarget ||
+      nextClasses.has('Waystones') ||
+      nextClasses.has('Maps') ||
+      nextClasses.has('Map Fragments');
+    const nextStack =
+      !nextHasTarget ||
+      nextClasses.has('Stackable Currency') ||
+      nextClasses.has('Currency') ||
+      nextBases.some(
+        (base) =>
+          base === 'Gold' ||
+          (basesByClass?.['Stackable Currency']?.includes(base) ?? false),
+      );
+    return {
+      ...(nextMap || rule.mapTier === undefined ? {} : { mapTier: undefined }),
+      ...(nextStack || rule.stackSize === undefined
+        ? {}
+        : { stackSize: undefined }),
+    };
+  };
+  const baseGroups = basesByClass
+    ? (classNames.length > 0
+        ? classNames
+            .map((name) => ({ name, bases: basesByClass[name] ?? [] }))
+            .filter((group) => group.bases.length > 0)
+        : Object.entries(basesByClass)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([name, bases]) => ({ name, bases })))
+    : [];
+  const classDropdownOptions: SearchOption[] = classOptions.map((entry) => ({
+    value: entry,
+    label: entry,
+  }));
+  const baseDropdownOptions: SearchOption[] = baseGroups.flatMap((group) =>
+    group.bases.map((base) => ({
+      value: base,
+      label: base,
+      group: group.name,
+    })),
+  );
   const commitList = (key: 'classNames' | 'baseTypes', values: string[]) => {
     const next =
       values.length > 0 || (!dropEmptyLists && (rule[key]?.length ?? 0) > 0)
         ? values
         : undefined;
-    if (key === 'classNames') onChange({ classNames: next });
-    else onChange({ baseTypes: next });
+    if (key === 'classNames') {
+      onChange({
+        classNames: next,
+        ...pruneConditions(next ?? [], selectedBases),
+      });
+    } else {
+      onChange({
+        baseTypes: next,
+        ...pruneConditions(classNames, next ?? []),
+      });
+    }
   };
 
   return (
@@ -439,24 +749,21 @@ function RuleFields({
         <p className="text-[10px] uppercase tracking-wide text-zinc-400">
           Item classes
         </p>
-        <select
-          value=""
-          aria-label="Add item class"
-          onChange={(event) => {
-            const value = event.target.value;
+        <SearchableDropdown
+          ariaLabel="Add item class"
+          valueLabel={classNames.join(', ')}
+          placeholder="Add item class…"
+          searchLabel="Search item classes"
+          searchPlaceholder="Search item classes…"
+          emptyLabel="No matching item classes"
+          options={classDropdownOptions}
+          selectedValues={classNames}
+          onSelect={(value) => {
             if (value && !classNames.includes(value)) {
               commitList('classNames', [...classNames, value]);
             }
           }}
-          className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
-        >
-          <option value="">Add item class…</option>
-          {classOptions.map((entry) => (
-            <option key={entry} value={entry}>
-              {entry}
-            </option>
-          ))}
-        </select>
+        />
         {classNames.length > 0 && (
           <div className="mt-1.5 flex flex-wrap gap-1">
             {classNames.map((entry) => (
@@ -478,11 +785,41 @@ function RuleFields({
         )}
       </div>
 
-      <ListField
-        label="Base types (comma separated)"
-        value={rule.baseTypes}
-        onCommit={(values) => commitList('baseTypes', values)}
-      />
+      {basesByClass ? (
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+            Base type
+          </p>
+          <SearchableDropdown
+            ariaLabel="Select base type"
+            valueLabel={selectedBases[0] ?? ''}
+            placeholder={
+              baseGroups.length === 0
+                ? 'No base types for the selected item classes'
+                : 'Any base type'
+            }
+            searchLabel="Search base types"
+            searchPlaceholder="Search base types…"
+            emptyLabel="No matching base types"
+            options={baseDropdownOptions}
+            selectedValues={selectedBases}
+            clearLabel={baseGroups.length > 0 ? 'Any base type' : undefined}
+            onSelect={(value) => {
+              const nextBases = value ? [value] : [];
+              onChange({
+                baseTypes: value ? [value] : undefined,
+                ...pruneConditions(classNames, nextBases),
+              });
+            }}
+          />
+        </div>
+      ) : (
+        <ListField
+          label="Base types (comma separated)"
+          value={rule.baseTypes}
+          onCommit={(values) => commitList('baseTypes', values)}
+        />
+      )}
 
       {showChips && chips.length > 0 && (
         <div>
@@ -534,6 +871,7 @@ function RuleFields({
           <NumberField
             label="ilvl min"
             value={rule.itemLevel?.min}
+            max={conditionLimits.itemLevel}
             onChange={(min) =>
               onChange({ itemLevel: { ...rule.itemLevel, min } })
             }
@@ -541,6 +879,7 @@ function RuleFields({
           <NumberField
             label="ilvl max"
             value={rule.itemLevel?.max}
+            max={conditionLimits.itemLevel}
             onChange={(max) =>
               onChange({ itemLevel: { ...rule.itemLevel, max } })
             }
@@ -548,28 +887,51 @@ function RuleFields({
           <NumberField
             label="Sockets"
             value={rule.sockets?.min}
+            max={conditionLimits.sockets}
             onChange={(min) => onChange({ sockets: { min } })}
           />
-          <NumberField
-            label="Links"
-            value={rule.linkedSockets?.min}
-            onChange={(min) => onChange({ linkedSockets: { min } })}
-          />
-          <NumberField
-            label="Map tier"
-            value={rule.mapTier?.min}
-            onChange={(min) => onChange({ mapTier: { min } })}
-          />
+          {conditionLimits.linkedSockets !== undefined && (
+            <NumberField
+              label="Links"
+              value={rule.linkedSockets?.min}
+              max={conditionLimits.linkedSockets}
+              onChange={(min) => onChange({ linkedSockets: { min } })}
+            />
+          )}
+          {mapRelevant && (
+            <NumberField
+              label="Map tier"
+              value={rule.mapTier?.min}
+              max={conditionLimits.mapTier}
+              onChange={(min) => onChange({ mapTier: { min } })}
+            />
+          )}
           <NumberField
             label="Quality"
             value={rule.quality?.min}
+            max={conditionLimits.quality}
             onChange={(min) => onChange({ quality: { min } })}
           />
-          <NumberField
-            label="Stack"
-            value={rule.stackSize?.min}
-            onChange={(min) => onChange({ stackSize: { min } })}
-          />
+          {stackRelevant && (
+            <>
+              <NumberField
+                label="Stack min"
+                value={rule.stackSize?.min}
+                max={conditionLimits.stackSize}
+                onChange={(min) =>
+                  onChange({ stackSize: { ...rule.stackSize, min } })
+                }
+              />
+              <NumberField
+                label="Stack max"
+                value={rule.stackSize?.max}
+                max={conditionLimits.stackSize}
+                onChange={(max) =>
+                  onChange({ stackSize: { ...rule.stackSize, max } })
+                }
+              />
+            </>
+          )}
         </div>
       </div>
 
@@ -595,7 +957,11 @@ function RuleFields({
           />
           Continue to later rules
         </label>
-        <StyleEditor rule={rule} onChange={onChange} />
+        <StyleEditor
+          rule={rule}
+          onChange={onChange}
+          defaultStyle={defaultStyle}
+        />
       </div>
     </div>
   );
@@ -648,30 +1014,53 @@ export default function AdvancedRules({
   resetKey,
   classOptions = CLASS_OPTIONS,
   knownBases = KNOWN_BASES,
+  basesByClass,
+  ruleVocabulary,
+  preserveStyleOnCopy = true,
   chips = CHIPS,
   templates = TEMPLATES,
   parseItem = parseItemText,
   evaluate = evaluateRules,
-  defaultCustomStyle = SLOT_STYLES.accessory,
+  defaultCustomStyle,
+  game = 'poe1',
+  themeId = DEFAULT_THEME,
 }: {
   baseRules: Rule[];
   customRules: Rule[];
   /** Index into the emitted rule list to scroll to and highlight. */
   focusIndex?: number;
   prefill?: RulePrefill;
-  onChange: (rules: Rule[]) => void;
+  onChange: (rules: Rule[]) => string | null | void;
   resetKey?: number;
   classOptions?: readonly string[];
   knownBases?: ReadonlySet<string>;
+  /** When provided, base types use a dropdown grouped and filtered by class. */
+  basesByClass?: Readonly<Record<string, readonly string[]>>;
+  /** Game-specific registry names for validating edited conditions. */
+  ruleVocabulary?: RuleVocabulary;
+  /** False when the game cannot represent a preset's style on a custom rule. */
+  preserveStyleOnCopy?: boolean;
   chips?: typeof CHIPS;
   templates?: typeof TEMPLATES;
   parseItem?: (text: string, options?: { areaLevel?: number }) => PreviewItem[];
   evaluate?: (rules: readonly Rule[], item: PreviewItem) => MatchResult;
-  defaultCustomStyle?: Rule['style'];
+  /** `null` disables the default style for games without one. */
+  defaultCustomStyle?: Rule['style'] | null;
+  game?: 'poe1' | 'poe2';
+  themeId?: ThemeId;
 }) {
+  const customStyle =
+    defaultCustomStyle === undefined ? SLOT_STYLES.accessory : defaultCustomStyle;
+  const conditionLimits =
+    game === 'poe2' ? POE2_CONDITION_LIMITS : POE1_CONDITION_LIMITS;
+  const defaultStyle: NonNullable<Rule['style']> = {
+    ...themeColors(themeId, 'gold'),
+    fontSize: 40,
+  };
   const [draft, setDraft] = useState<Rule>(() => draftFromPrefill(prefill));
   const [adding, setAdding] = useState(prefill !== undefined);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState<Rule | null>(null);
   const [open, setOpen] = usePersistedOpen('advanced-rules-open');
   const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
@@ -695,6 +1084,7 @@ export default function AdvancedRules({
       setOpen(false);
       setAdding(false);
       setExpandedId(null);
+      setEditDraft(null);
       setDraft(defaultDraft());
       setMessage(null);
     }
@@ -770,6 +1160,7 @@ export default function AdvancedRules({
     const key = customRuleKey(rule, index);
     setAdding(false);
     setExpandedId(key);
+    setEditDraft(JSON.parse(JSON.stringify(rule)) as Rule);
     reveal(`custom-rule-${key}`, `custom:${key}`);
   };
 
@@ -801,30 +1192,47 @@ export default function AdvancedRules({
       .filter((template) => templateIsCovered(template, baseRules))
       .map((template) => template.id),
   );
-  const addRules = (rules: Rule[]) => {
-    onChange([...customRules, ...rules]);
+  const addRules = (rules: Rule[]): string | null => {
+    const error = onChange([...customRules, ...rules]);
+    return typeof error === 'string' ? error : null;
   };
 
   const copyRule = (rule: Rule) => {
-    addRules([
-      {
-        ...JSON.parse(JSON.stringify(rule)),
-        id: makeId(),
-        section: 'custom',
-        comment: `Copy: ${rule.comment ?? ruleSummary(rule)}`,
-      },
-    ]);
-    setMessage('Copied preset rule into My rules. It is evaluated first.');
+    const copy = JSON.parse(JSON.stringify(rule)) as Rule;
+    delete copy.id;
+    delete copy.disabled;
+    if (!preserveStyleOnCopy) delete copy.style;
+    copy.section = 'custom';
+    copy.comment = rule.comment?.trim()
+      ? `Copy: ${rule.comment.trim()}`
+      : `Copy: ${ruleSummary(rule)}`;
+    setExpandedId(null);
+    setEditDraft(null);
+    setDraft(tidyRule(copy));
+    setAdding(true);
+    setMessage(
+      'Loaded preset rule into the new rule form. Adjust it, then choose Add rule.',
+    );
+    requestAnimationFrame(() => {
+      editorRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    });
   };
 
   const copyGroup = (rules: Rule[]) => {
-    addRules(
+    const error = addRules(
       rules.map((rule) => ({
         ...JSON.parse(JSON.stringify(rule)),
         id: makeId(),
         section: 'custom' as RuleSection,
       })),
     );
+    if (error) {
+      setMessage(`Group not added: ${error}`);
+      return;
+    }
     setMessage(`Copied ${rules.length} preset rule(s) into My rules.`);
   };
 
@@ -844,21 +1252,25 @@ export default function AdvancedRules({
       ...draft,
       id: makeId(),
       section: 'custom',
-      comment: draft.comment?.trim() || 'Custom rule',
     };
     if (bases.length) rule.baseTypes = bases;
     else delete rule.baseTypes;
     if (!rule.chips?.length) delete rule.chips;
     if (!rule.continue) delete rule.continue;
-    if (rule.action === 'Show' && !rule.style && defaultCustomStyle) {
-      rule.style = defaultCustomStyle;
+    rule.comment = draft.comment?.trim() || autoRuleComment(rule);
+    if (rule.action === 'Show' && !rule.style && customStyle) {
+      rule.style = customStyle;
     }
-    const problem = customRuleProblem(rule);
+    const problem = customRuleProblem(rule, ruleVocabulary);
     if (problem) {
       setMessage(`Rule not added: ${problem}`);
       return;
     }
-    addRules([rule]);
+    const error = addRules([rule]);
+    if (error) {
+      setMessage(`Rule not added: ${error}`);
+      return;
+    }
     setDraft(defaultDraft());
     setAdding(false);
     setExpandedId(null);
@@ -878,6 +1290,7 @@ export default function AdvancedRules({
 
   const startAdding = () => {
     setExpandedId(null);
+    setEditDraft(null);
     setAdding(true);
     setMessage(null);
   };
@@ -887,7 +1300,13 @@ export default function AdvancedRules({
     if (!rule) return;
     const key = customRuleKey(rule, index);
     setAdding(false);
-    setExpandedId((current) => (current === key ? null : key));
+    if (expandedId === key) {
+      setExpandedId(null);
+      setEditDraft(null);
+      return;
+    }
+    setExpandedId(key);
+    setEditDraft(JSON.parse(JSON.stringify(rule)) as Rule);
   };
 
   const updateRule = (index: number, patch: Partial<Rule>) => {
@@ -896,6 +1315,39 @@ export default function AdvancedRules({
         ruleIndex === index ? tidyRule({ ...rule, ...patch }) : rule,
       ),
     );
+  };
+
+  const updateEditDraft = (patch: Partial<Rule>) => {
+    setEditDraft((current) =>
+      current ? tidyRule({ ...current, ...patch }) : current,
+    );
+  };
+
+  const finishEditing = () => {
+    const index = customRules.findIndex(
+      (rule, ruleIndex) => customRuleKey(rule, ruleIndex) === expandedId,
+    );
+    if (index < 0 || !editDraft) {
+      setExpandedId(null);
+      setEditDraft(null);
+      return;
+    }
+    const savedDraft: Rule = {
+      ...editDraft,
+      comment: editDraft.comment?.trim() || autoRuleComment(editDraft),
+    };
+    const error = onChange(
+      customRules.map((rule, ruleIndex) =>
+        ruleIndex === index ? savedDraft : rule,
+      ),
+    );
+    if (typeof error === 'string') {
+      setMessage(`Rule not saved: ${error}`);
+      return;
+    }
+    setExpandedId(null);
+    setEditDraft(null);
+    setMessage(null);
   };
 
   const move = (index: number, delta: number) => {
@@ -908,7 +1360,10 @@ export default function AdvancedRules({
 
   const remove = (index: number) => {
     const rule = customRules[index];
-    if (rule && customRuleKey(rule, index) === expandedId) setExpandedId(null);
+    if (rule && customRuleKey(rule, index) === expandedId) {
+      setExpandedId(null);
+      setEditDraft(null);
+    }
     onChange(customRules.filter((_, ruleIndex) => ruleIndex !== index));
   };
 
@@ -935,7 +1390,7 @@ export default function AdvancedRules({
 
   const warnings: string[] = [];
   const catchAll = customRules.findIndex(
-    (rule) => !hasConditions(rule) && !customRuleProblem(rule),
+    (rule) => !hasConditions(rule) && !customRuleProblem(rule, ruleVocabulary),
   );
   if (catchAll >= 0 && catchAll < customRules.length - 1) {
     warnings.push(
@@ -951,7 +1406,7 @@ export default function AdvancedRules({
     } else {
       seen.set(serialized, index);
     }
-    const problem = customRuleProblem(rule);
+    const problem = customRuleProblem(rule, ruleVocabulary);
     if (problem) {
       warnings.push(`My rules #${index + 1} is not written: ${problem}`);
       return;
@@ -1074,7 +1529,7 @@ export default function AdvancedRules({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-xs font-medium text-white">
-                            {rule.comment?.trim() || 'Custom rule'}
+                            {rule.comment?.trim() || autoRuleComment(rule)}
                           </span>
                           <span className="mt-0.5 block text-[11px] leading-4 text-zinc-400">
                             {ruleSummary(rule)}
@@ -1134,15 +1589,18 @@ export default function AdvancedRules({
                     {isOpen && (
                       <div className="mt-3 border-t border-ink-700/60 pt-3">
                         <RuleFields
-                          rule={rule}
-                          onChange={(patch) => updateRule(index, patch)}
+                          rule={editDraft ?? rule}
+                          onChange={updateEditDraft}
                           classOptions={classOptions}
+                          basesByClass={basesByClass}
+                          conditionLimits={conditionLimits}
+                          defaultStyle={defaultStyle}
                           chips={chips}
                         />
                         <div className="mt-3 flex justify-end">
                           <button
                             type="button"
-                            onClick={() => setExpandedId(null)}
+                            onClick={finishEditing}
                             className="rounded border border-ink-600 px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-ink-500"
                           >
                             Done
@@ -1215,7 +1673,11 @@ export default function AdvancedRules({
                               id: makeId(),
                               section: 'custom' as RuleSection,
                             }));
-                            addRules(added);
+                            const error = addRules(added);
+                            if (error) {
+                              setMessage(`Template not added: ${error}`);
+                              return;
+                            }
                             setMessage(
                               inPreset
                                 ? `Added ${template.name}. It is already in the preset; this copy overrides its style.`
@@ -1268,6 +1730,9 @@ export default function AdvancedRules({
                   rule={draft}
                   onChange={updateDraft}
                   classOptions={classOptions}
+                  basesByClass={basesByClass}
+                  conditionLimits={conditionLimits}
+                  defaultStyle={defaultStyle}
                   chips={chips}
                   showChips
                   dropEmptyLists

@@ -656,18 +656,26 @@ export function Poe2FilterAdapter({
   }, [compiled, state, rules, folder, dirty, ids]);
 
   const registry = getPoe2Registry();
+  const ruleVocabulary = useMemo(
+    () => ({
+      baseTypes: new Set(registry.bases),
+      classNames: new Set(registry.classes),
+    }),
+    [registry.bases, registry.classes],
+  );
   const editorBaseRules = compiled?.ok
-    ? poe2PresetRulesToRules(compiled.presetRules ?? [])
+    ? poe2PresetRulesToRules(
+        compiled.presetRules ?? [],
+        compiled.presetRuleMeta ?? [],
+      )
     : [];
   const editorCustomRules = poe2CustomRulesToRules(rules);
 
-  const handleSharedRulesChange = (nextRules: Rule[]) => {
+  const handleSharedRulesChange = (nextRules: Rule[]): string | null => {
     const converted = rulesToPoe2CustomRules(nextRules);
-    if (converted.error) {
-      setNotice(converted.error);
-      return;
-    }
+    if (converted.error) return converted.error;
     handleRulesChange(converted.rules);
+    return null;
   };
 
   const downloadCompiled = () => {
@@ -944,11 +952,16 @@ export function Poe2FilterAdapter({
                 resetKey={advancedResetKey}
                 onChange={handleSharedRulesChange}
                 classOptions={registry.classes}
-                knownBases={new Set(registry.bases)}
+                knownBases={ruleVocabulary.baseTypes}
+                basesByClass={registry.basesByClass}
+                ruleVocabulary={ruleVocabulary}
+                preserveStyleOnCopy={false}
                 chips={[]}
                 templates={[]}
                 parseItem={parsePoe2PreviewItem}
-                defaultCustomStyle={undefined}
+                defaultCustomStyle={null}
+                game="poe2"
+                themeId={state?.theme ?? DEFAULT_THEME}
               />
               <FilterPreview
                 text={compiled.artifact.text}
