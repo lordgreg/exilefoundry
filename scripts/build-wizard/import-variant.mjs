@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateRawSync, inflateSync } from 'node:zlib';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
-import { verifyPointBudget } from '../builds-poe2/verify.mjs';
+import { passivePointBudget, verifyPointBudget } from '../builds-poe2/verify.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DEFAULT_SCHEMA = resolve(ROOT, 'src/schema/guide.schema.json');
@@ -452,15 +452,16 @@ function flattenOpeningSteps(guide) {
 }
 
 function loadOpeningGuide(className, ascendancy, outputPath) {
-  const candidates = [];
+  let fallbackGuide;
   for (const name of readdirSync(AUTHORED_BUILDS_DIR).filter((file) => file.endsWith('.json')).sort()) {
     const fullPath = resolve(AUTHORED_BUILDS_DIR, name);
     if (fullPath === outputPath) continue;
     const guide = JSON.parse(readFileSync(fullPath, 'utf8'));
-    if (guide.className !== className || guide.ascendancy !== ascendancy) continue;
-    candidates.push({ guide, fullPath });
+    if (guide.className !== className) continue;
+    if (guide.ascendancy === ascendancy) return guide;
+    fallbackGuide ??= guide;
   }
-  return candidates[0]?.guide;
+  return fallbackGuide;
 }
 
 const ONE_HAND_CLASSES = new Set([
@@ -530,13 +531,24 @@ function deriveTargets(records, geometry, heatmap) {
     .slice(0, 12);
 }
 
+function resolvePrimarySkill(builds, trace) {
+  const filterSkill = String(builds.filters?.mainSkill ?? '').trim();
+  if (filterSkill) {
+    const traceSkills = new Set(
+      trace.records.flatMap((record) => record.info.groups.flatMap((group) => group.gems)),
+    );
+    if (traceSkills.has(filterSkill)) return filterSkill;
+  }
+  return trace.latestRecord.info.mainSkill;
+}
+
 function buildGuide(raw, geometry, items, outputPath) {
   const { builds, heatmap, pobs } = raw;
   if (!Array.isArray(pobs) || pobs.length === 0) throw new Error('PoB file has no entries');
 
   const trace = selectTrace(pobs, geometry);
   const latest = trace.latestRecord;
-  const primarySkill = latest.info.mainSkill;
+  const primarySkill = resolvePrimarySkill(builds, trace);
   const ascendancy = latest.info.ascendancy;
   const className = latest.info.className;
   const buildId = `${slugify(ascendancy)}-${slugify(primarySkill)}`;
@@ -574,15 +586,24 @@ function buildGuide(raw, geometry, items, outputPath) {
     }
   }
 
+  const usedStepIds = new Map();
   for (const record of trace.records) {
     const level = record.entry.level;
     const spec = parseSpec(record.xml, geometry, ascendancy);
+    if (spec.normal.length > passivePointBudget(level)) {
+      // Real characters can finish next-act quests before the verifier's
+      // conservative act-level rewards unlock; only emit authored-guide
+      // checkpoints within the repository's safe point budget.
+      continue;
+    }
     const parsedGear = parsePobGear(record.xml, items);
     if (hasMissingOffhand(parsedGear.gear, items)) {
       // Skip incomplete equipment snapshots instead of inventing an offhand.
       continue;
     }
-    const stepId = `level-${level}`;
+    const count = (usedStepIds.get(level) ?? 0) + 1;
+    usedStepIds.set(level, count);
+    const stepId = count === 1 ? `level-${level}` : `level-${level}-${count}`;
     const root = rootForLevel(level);
     const step = {
       id: stepId,
@@ -644,6 +665,7 @@ function buildGuide(raw, geometry, items, outputPath) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const updatedAt = String(builds.capturedAt ?? new Date().toISOString()).slice(0, 10);
+  const firstStepLevel = stepOrder[0]?.level ?? firstLevel;
   const levelLabels = stepOrder.map((step) => `${step.label} (level ${step.level}).`);
   const targets = deriveTargets(trace.records, geometry, heatmap);
   const guide = {
@@ -655,7 +677,7 @@ function buildGuide(raw, geometry, items, outputPath) {
       ],
     },
     leveling: {
-      text: `Follow the generated early steps into the level ${firstLevel} cold-leveling checkpoint, then use the trace-backed skill links to continue progressing ${primarySkill}.`,
+      text: `Follow the generated early steps into the level ${firstStepLevel} checkpoint, then use the trace-backed skill links to continue progressing ${primarySkill}.`,
       facts: levelLabels.filter((_, index) => stepOrder[index]?.level <= 52),
     },
     maps: {
@@ -669,6 +691,11 @@ function buildGuide(raw, geometry, items, outputPath) {
   };
   for (const section of Object.values(guide)) {
     if (section.facts.length === 0) section.facts = ['Generated from the capture trace; verify requirements in game.'];
+  }
+
+  const steps = {};
+  for (const root of ['leveling', 'maps', 'endgame']) {
+    if (roots[root].length > 0) steps[root] = { sub: roots[root] };
   }
 
   return {
@@ -688,11 +715,7 @@ function buildGuide(raw, geometry, items, outputPath) {
       checkpoints,
       ascendancyAllocations,
     },
-    steps: {
-      leveling: { sub: roots.leveling },
-      maps: { sub: roots.maps },
-      endgame: { sub: roots.endgame },
-    },
+    steps,
     ascendancyOrder,
     guide,
     changelog: [
@@ -729,14 +752,15 @@ function main() {
   const geometry = JSON.parse(readFileSync(GEOMETRY_PATH, 'utf8'));
   const items = JSON.parse(readFileSync(ITEMS_PATH, 'utf8'));
   const trace = selectTrace(raw.pobs, geometry);
-  const buildId = `${slugify(trace.ascendancy)}-${slugify(trace.latestRecord.info.mainSkill)}`;
+  const buildId = `${slugify(trace.ascendancy)}-${slugify(resolvePrimarySkill(raw.builds, trace))}`;
   const outPath = resolve(args.out ?? join(OUTPUT_DIR, `${buildId}.json`));
   const guide = buildGuide(raw, geometry, items, outPath);
   validateGuide(guide, outPath, resolve(args.schema ?? DEFAULT_SCHEMA));
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, `${JSON.stringify(guide, null, 2)}\n`);
+  const stepCount = Object.values(guide.steps).flatMap((root) => root.sub).length;
   console.log(
-    `imported ${guide.id} -> ${outPath} [${guide.steps.leveling.sub.length + guide.steps.maps.sub.length + guide.steps.endgame.sub.length} steps, ${Object.keys(guide.tree.checkpoints).length} checkpoints, ${Object.keys(guide.gear).length} gear snapshots]`,
+    `imported ${guide.id} -> ${outPath} [${stepCount} steps, ${Object.keys(guide.tree.checkpoints).length} checkpoints, ${Object.keys(guide.gear).length} gear snapshots]`,
   );
 }
 

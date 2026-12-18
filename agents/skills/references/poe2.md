@@ -42,9 +42,13 @@ npm run import -- --path <capture-directory>
 The importer derives the id (`<ascendancy>-<mainSkill>`), name, class,
 ascendancy, steps, tree checkpoints, ascendancy allocations, gear snapshots and
 the normal destination `src/builds-poe2/<id>.json`; no variant-mapping file or
-`--out` argument is required. It reuses an existing authored guide of the same
-class/ascendancy for pre-trace opening checkpoints when one exists and ignores
-duplicate snapshot rows. Raw capture directories stay local and out of Git.
+`--out` argument is required. It uses the capture filter's main skill as the
+build identity when that gem appears in the selected trace, skips trace
+snapshots that exceed the conservative authored-guide passive budget or lack a
+complete equipment setup, and reuses an existing authored guide of the same
+class (preferring the same ascendancy) for pre-trace opening checkpoints below
+level 21 when one exists. Duplicate snapshot rows are ignored; raw capture
+directories stay local and out of Git.
 
 After import the generator owns the editorial pass:
 
