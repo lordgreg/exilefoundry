@@ -15,7 +15,7 @@ const code = (game, level, nodes, version = '1_0') => {
 Test item</Item><ItemSet id="1"><Slot name="Weapon 1" itemId="1"/></ItemSet></Items></${tag}>`).toString('base64url');
 };
 const run = (action, game, id, input = '', extra = []) => {
-  const r = spawnSync('python3', [cli, action, game, '--build', id, ...extra], { input, encoding: 'utf8' });
+  const r = spawnSync('python3', [cli, action, game, ...(id ? ['--build', id] : []), ...extra], { input, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   return r.stdout;
 };
@@ -69,6 +69,51 @@ test('file import infers mode from filename and explicit mode overrides it', () 
     } finally { rmSync(folder, { recursive: true, force: true }); }
   }
 });
+test('file import infers build ID from filename when --build is omitted', () => {
+  const build = 'test-inferred-' + randomUUID();
+  const filename = `poe2-conquerorsofwraeclastssf-${build}.txt`;
+  const file = `.cache/evidence/${filename}`;
+  const local = `.cache/evidence/poe2/${build}`;
+  try {
+    mkdirSync('.cache/evidence', { recursive: true });
+    writeFileSync(file, code('poe2', 50, '1,2') + '\n');
+    const output = run('import', 'poe2', null, '', ['--file', file]);
+    assert.match(output, new RegExp(`Build:\\s+${build} \\(inferred from filename\\)`));
+    const result = read(local + '/analysis.json');
+    assert.equal(result.game, 'poe2');
+    assert.equal(result.cohorts[0].identity.mode, 'ssf');
+    assert.equal(result.sampleCount, 1);
+  } finally { rmSync(file, { force: true }); rmSync(local, { recursive: true, force: true }); }
+});
+test('directory import infers build and mode from each filename', () => {
+  const suffix = randomUUID();
+  const ssfBuild = `test-dir-ssf-${suffix}`;
+  const tradeBuild = `test-dir-trade-${suffix}`;
+  const dir = `.cache/evidence/test-dir-${suffix}`;
+  const ssfFolder = `.cache/evidence/poe2/${ssfBuild}`;
+  const tradeFolder = `.cache/evidence/poe2/${tradeBuild}`;
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(`${dir}/poe2-conquerorsofwraeclastssf-${ssfBuild}.txt`, code('poe2', 50, '1,2') + '\n');
+    writeFileSync(`${dir}/poe2-conquerorsofwraeclast-${tradeBuild}.txt`, code('poe2', 80, '1,3') + '\n');
+    const output = run('import', 'poe2', null, '', ['--file', dir]);
+    assert.match(output, /Mode:\s+from filename \(ssf or trade\)/);
+    assert.match(output, new RegExp(`poe2-conquerorsofwraeclastssf-${ssfBuild}\\.txt -> build ${ssfBuild}, mode ssf`));
+    assert.match(output, new RegExp(`poe2-conquerorsofwraeclast-${tradeBuild}\\.txt -> build ${tradeBuild}, mode trade`));
+    assert.match(output, new RegExp(`Importing \\S*${ssfBuild}\\.txt -> ${ssfBuild} \\(ssf\\)`));
+    assert.match(output, new RegExp(`Importing \\S*${tradeBuild}\\.txt -> ${tradeBuild} \\(trade\\)`));
+    const ssf = read(ssfFolder + '/analysis.json');
+    const trade = read(tradeFolder + '/analysis.json');
+    assert.equal(ssf.cohorts[0].identity.mode, 'ssf');
+    assert.equal(trade.cohorts[0].identity.mode, 'trade');
+    assert.equal(ssf.sampleCount, 1);
+    assert.equal(trade.sampleCount, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(ssfFolder, { recursive: true, force: true });
+    rmSync(tradeFolder, { recursive: true, force: true });
+  }
+});
 test('interactive context summary asks once and includes version, league and inferred mode', () => {
   const r = spawnSync('python3', ['-c', `
 import io, sys
@@ -98,6 +143,33 @@ args2 = cli.argparse.Namespace(game='poe2', patch=None, league=None, mode=None,
 with patch.object(cli, 'context_defaults', return_value={'patch': '1.0.0', 'league': 'conquerors-of-wraeclast'}), patch('builtins.input', lambda prompt: 'n'):
     assert cli.confirm_context(args2, True) is False
 assert args2.mode is None
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+test('directory plan is shown before the confirmation prompt', () => {
+  const r = spawnSync('python3', ['-c', `
+import io, sys, tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, 'scripts/evidence')
+import cli
+with tempfile.TemporaryDirectory() as temp:
+    folder = Path(temp)
+    (folder / 'poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt').write_text('')
+    (folder / 'bad.txt').write_text('')
+    args = cli.argparse.Namespace(game='poe2', patch=None, league=None, mode=None, build=None, file=folder)
+    plans = cli.scan_directory(folder, args, 'conquerors-of-wraeclast')
+    out = io.StringIO()
+    seen = []
+    def answer_yes(prompt):
+        seen.append(out.getvalue())
+        return 'y'
+    with redirect_stdout(out), patch.object(cli, 'context_defaults', return_value={'patch': '1.0.0', 'league': 'conquerors-of-wraeclast'}), patch('builtins.input', answer_yes):
+        assert cli.confirm_context(args, True, plans) is True
+    at_prompt = seen[0]
+    assert 'whirling-assault-martial-artist.txt -> build whirling-assault-martial-artist, mode trade' in at_prompt, at_prompt
+    assert 'bad.txt -> skipped' in at_prompt, at_prompt
 `], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });
