@@ -239,11 +239,11 @@ npm run assets:build-og         # public/builds/*.webp -> 1200x675 JPEG link-pre
 src/core/      framework-free domain (no React imports)
   archetypes/  build archetype types, validator, curated matrix
   assets/      asset registry, licensing, official tree assets
-  audit/       filter behaviour audit catalog, matcher report, goldens
+  audit/       filter behaviour audit catalog and matcher report
   builds/      guide steps, progression, tree routes, ratings, publish
   data/        base types (generated), economy, overrides
   demo/        loot simulator logic
-  filter/      rule model, presets, emit, validator, generator, goldens
+  filter/      rule model, presets, emit, validator, generator and tests
   games/       game capabilities and adapters
   poe2/        PoE 2 specifics
   preview/     first-match rule matcher and sample items
