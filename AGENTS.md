@@ -210,7 +210,7 @@ npm run repoe:extract:poe2
 npm run economy:refresh:poe1    # poe.ninja tiers
 npm run economy:refresh:poe2
 npm run quest-rewards:refresh   # both games; --check to compare
-npm run builds:build:poe1       # validate src/builds-poe1/*.json -> src/generated/poe1/builds/
+npm run builds:build:poe1       # normalise src/builds-poe1/*.json in place
 npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 npm run changelog:build         # CHANGELOG.md -> src/generated/changelog.json; --check to compare
@@ -230,7 +230,7 @@ npm run assets:build-og         # public/builds/*.webp -> 1200x675 JPEG link-pre
   Release.
 - The build compiler is offline and Node-only. `npm test` checks every seed;
   there is no PoB oracle or measurement step.
-- `src/generated/poe1/builds` has one writer at a time. `builds:build:poe1` and
+- `src/builds-poe1` has one writer at a time. `builds:build:poe1` and
   `builds:sign:poe1` take `.cache/builds/pipeline.lock`; a second run stops with
   the holder's name.
 - The `builds:*` dispatcher is PoE 1 only.
@@ -255,9 +255,9 @@ src/sync/      download, clipboard, File System Access (folder writing)
 src/compiled-data/      accessors over the generated presets
 src/presets/   authored data: poe1|poe2 filter presets, gear, quest rewards
 src/schema/    all JSON schemas
-src/builds-poe1/  JSON guide seeds per build (authored steps + frozen snapshots)
+src/builds-poe1/  complete JSON guides per build (read directly by the site)
 src/builds-poe2/  PoE 2 guide and config
-src/generated/    compiled JSON presets, economy, builds — committed
+src/generated/    compiled JSON presets, economy and supporting data — committed
 scripts/          data compilers, extractors, build pipeline, CI helpers
 agents/skills/    guide generator/reviewer instructions
 ```
@@ -268,8 +268,8 @@ agents/skills/    guide generator/reviewer instructions
   and `filter-audit.html` (behaviour audit).
   `npm run docs:build` renders `docs/*.md` into `public/docs/`.
 - No router: wizard state lives in the URL hash, which gives shareable links.
-- Presets are authored in YAML and build seeds in JSON; the browser only
-  imports the compiled JSON, validated against JSON Schema (Ajv) at build time.
+- Presets are authored in YAML and build guides in JSON; the browser imports the
+  committed build JSON directly, validated against JSON Schema (Ajv) at build time.
 
 ## Hard conventions (do not break)
 

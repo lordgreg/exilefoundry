@@ -2,7 +2,7 @@
  * Collect the PoE 1 guide item references that need artwork.
  *
  * The resolver and its tests live in `src/core/assets/poe1-icons-resolve.ts`;
- * this module only reads the committed compiled guides.
+ * this module only reads the committed guides.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -13,11 +13,9 @@ import {
 import type { Poe1IconKind } from '../../../src/core/assets/poe1-icons.ts';
 import { POE2_ICON_COMMIT } from '../../../src/core/assets/poe2-icons.ts';
 
-const SKIP_FILES = new Set(['index.json']);
-
 export async function collectPoe1IconRefs(buildsDirectory: string): Promise<Poe1IconRef[]> {
   const entries = (await readdir(buildsDirectory)).filter(
-    (name) => name.endsWith('.json') && !SKIP_FILES.has(name),
+    (name) => name.endsWith('.json'),
   ).sort();
   const refs = new Map<string, Poe1IconRef>();
   for (const entry of entries) {

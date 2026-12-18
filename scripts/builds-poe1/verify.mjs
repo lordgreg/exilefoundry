@@ -16,7 +16,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { checkGameplay } from '../gameplay-checks.mjs';
-import { readSeedSource, seedFiles, seedFromSource, seedsDir } from './seeds.mjs';
+import { readSeedSource, seedFiles, seedsDir } from './seeds.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PRESETS = resolve(ROOT, 'src/presets/poe1');
@@ -224,31 +224,26 @@ function main() {
   const pairs = new Map();
 
   for (const file of files) {
-    const source = readSeedSource(resolve(seedsDir, file));
-    const seed = seedFromSource(source);
+    const build = readSeedSource(resolve(seedsDir, file));
     const label = `src/builds-poe1/${file}`;
     const errors = [];
     if (!file.endsWith('.json')) {
       errors.push(`${label}: expected a .json source file`);
     }
-    if (`${seed.id}.json` !== file) {
-      errors.push(`${label}: id "${seed.id}" must match the file name`);
+    if (`${build.id}.json` !== file) {
+      errors.push(`${label}: id "${build.id}" must match the file name`);
     }
-    if (ids.has(seed.id)) errors.push(`${label}: duplicate id "${seed.id}"`);
-    ids.add(seed.id);
+    if (ids.has(build.id)) errors.push(`${label}: duplicate id "${build.id}"`);
+    ids.add(build.id);
 
-    const pair = `${String(seed.mainSkill ?? '').toLowerCase()}|${seed.ascendancyId}|${seed.meta ? 'meta' : 'ssf'}`;
+    const pair = `${String(build.mainSkill ?? '').toLowerCase()}|${build.ascendancyId}|${build.meta ? 'meta' : 'ssf'}`;
     if (pairs.has(pair)) {
       errors.push(
-        `${label}: ${seed.mainSkill} / ${seed.ascendancyId} is already ${pairs.get(pair)} (D26)`,
+        `${label}: ${build.mainSkill} / ${build.ascendancyId} is already ${pairs.get(pair)} (D26)`,
       );
     }
-    pairs.set(pair, seed.id);
+    pairs.set(pair, build.id);
 
-    const build = {
-      ...seed,
-      measurements: source.snapshot?.measurements,
-    };
     errors.push(...pointAndLabErrors(build, ascendancies, { quiet: true }));
 
     if (errors.length > 0) {

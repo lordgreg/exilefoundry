@@ -45,7 +45,7 @@ const client = () => createGithubClient({
 });
 const goldens = ['src/core/filter/__golden__', 'src/core/audit/__golden__'];
 const basePinFile = 'src/core/data/base-types.json';
-const buildsDir = 'src/generated/poe1/builds';
+const buildsDir = 'src/builds-poe1';
 const ggState = 'docs/review/asset-upstream-state.json';
 
 export function requireCommit(commit) {
@@ -109,9 +109,9 @@ export function assertFrozenBuilds(before, after) {
   }
 }
 function frozenBuilds() {
-  return Object.fromEntries(readdirSync(buildsDir).filter(name => name.endsWith('.json') && name !== 'index.json').sort().map(name => {
+  return Object.fromEntries(readdirSync(buildsDir).filter(name => name.endsWith('.json')).sort().map(name => {
     // Only the derived gem catalogue metadata may change. Guard the entire
-    // remaining compiled guide, including gear, ascendancy, bandit/Pantheon,
+    // remaining guide, including gear, ascendancy, bandit/Pantheon,
     // configuration, nested snapshots, ratings and future authored fields.
     const { gemInfo, ...frozen } = read(`${buildsDir}/${name}`);
     return [name, frozen];
@@ -124,7 +124,7 @@ const repoe1 = {
     basePinFile, 'src/core/data/known-base-types.json', 'src/core/data/known-classes.json',
     'src/generated/poe1/gem-levels.json', 'src/generated/poe1/icons.json', 'src/generated/poe1/presets.json',
   ],
-  dirs: [...goldens, buildsDir],
+  dirs: goldens,
   async run({ observe = () => {} } = {}) {
     const before = requireCommit(read(basePinFile).meta.ref);
     observe({ before });

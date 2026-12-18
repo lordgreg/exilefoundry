@@ -9,7 +9,7 @@ import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
-const buildsDir = resolve(root, 'src/generated/poe1/builds');
+const buildsDir = resolve(root, 'src/builds-poe1');
 
 describe('seed-derived fields', () => {
   it('derive exactly what the compiler published for every seed', () => {

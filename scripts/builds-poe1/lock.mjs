@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One writer at a time for `src/generated/poe1/builds`.
+ * One writer at a time for `src/builds-poe1`.
  *
  * `builds:build` and `builds:sign` both rewrite the same directory. Two of
  * them at once do not fail: the faster one's output is simply overwritten, so
@@ -107,7 +107,7 @@ export function holdPipelineLock(label, { game = 'poe1', root = repoRoot } = {})
         // Contention is a normal thing to hit with several terminals open, not
         // a crash: say who holds it and stop, without a stack trace.
         console.error(
-          `${label}: another build-pipeline run is writing src/generated/poe1/builds:\n` +
+          `${label}: another build-pipeline run is writing src/builds-poe1:\n` +
             `  ${describe(holder, lockPath)}\n` +
             `wait for it to finish. If that process is gone, remove ${lockPath}.`,
         );

@@ -1,6 +1,6 @@
 # Overview
 
-ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
+ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides are committed as JSON build guides and generate matching `.filter` files from the same build data.
 
 The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics beyond hotlinked YouTube thumbnails on build guide gameplay video cards.
 
@@ -14,7 +14,7 @@ The site is static, account-free, and runs entirely in your browser with no runt
 
 Technical validation in ExileFoundry is a reproducible check, not a gameplay endorsement:
 
-1. **Seed compilation** — a hand-curated JSON seed defines the build's skills, passive tree, gear budget, and ordered step plan.
+1. **Build data** — a hand-curated JSON guide defines the build's skills, passive tree, gear budget, and ordered step plan.
 2. **Technical validation** — allocations, points, requirements, skills/supports, configuration, and data bindings must be valid.
 3. **Guide compilation** — the authored snapshots and prose are resolved into the committed build JSON.
 4. **On-demand PoB code** — the browser generates a full progression import from the current guide, with the level-1 opening tree, skill and item sets selected by default.

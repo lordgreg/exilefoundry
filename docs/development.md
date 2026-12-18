@@ -65,14 +65,14 @@ The site build automatically emits each guide's static `/build/<game>/<id>.html`
 
 ## Build compilation
 
-Compiling PoE 1 build JSON (`npm run builds:build:poe1`) runs offline in Node:
+Normalising PoE 1 build JSON (`npm run builds:build:poe1`) runs offline in Node and updates the files in place:
 
 ```bash
-npm run builds:build:poe1          # validate src/builds-poe1/*.json -> src/generated/poe1/builds/
+npm run builds:build:poe1          # refresh derived fields in src/builds-poe1/*.json
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 ```
 
-`builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time.
+`builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/builds-poe1/` has only one writer at a time.
 
 ## Signing guide prose
 
@@ -134,7 +134,7 @@ Both are native GitHub badges linked to the workflow's Actions page; no third-pa
 | Task | Starting path |
 |---|---|
 | Presets, families, ascendancies | [`src/presets/`](https://github.com/lordgreg/exilefoundry/tree/master/src/presets) |
-| Build seeds and gear profiles | [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) |
+| Build guides and gear profiles | [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) |
 | PoE 2 guide seeds and config | [`src/builds-poe2/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe2) |
 | Guide steps and tree routing | [`src/core/builds/steps.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/steps.ts), [`src/core/builds/tree-route.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/tree-route.ts) |
 | Filter emission and matching | [`src/core/filter/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/filter), [`src/core/preview/match.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/preview/match.ts) |

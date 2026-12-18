@@ -1,11 +1,42 @@
-import { getGameBuildCatalogue } from '../core/data/game-build-catalogue.ts';
-import type { BuildIndexEntry } from '../core/builds/types.ts';
+import absolutionGuardian from '../builds-poe1/absolution-guardian.json';
+import essenceDrainOccultist from '../builds-poe1/essence-drain-occultist.json';
+import flickerStrikeSlayer from '../builds-poe1/flicker-strike-slayer.json';
+import lightningArrowDeadeye from '../builds-poe1/lightning-arrow-deadeye.json';
+import metaAnimateWeaponRangedArmsNecromancer from '../builds-poe1/meta-animate-weapon-ranged-arms-necromancer.json';
+import metaCycloneOfTumultSlayer from '../builds-poe1/meta-cyclone-of-tumult-slayer.json';
+import metaStormBurstRepulsionHierophant from '../builds-poe1/meta-storm-burst-repulsion-hierophant.json';
+import penanceBrandElementalist from '../builds-poe1/penance-brand-elementalist.json';
+import poisonRangedAnimateWeaponNecromancer from '../builds-poe1/poison-ranged-animate-weapon-necromancer.json';
+import righteousFireChieftain from '../builds-poe1/righteous-fire-chieftain.json';
+import smiteDivineJudgementInquisitor from '../builds-poe1/smite-divine-judgement-inquisitor.json';
+import spectreNecromancer from '../builds-poe1/spectre-necromancer.json';
+import summonRagingSpiritNecromancer from '../builds-poe1/summon-raging-spirit-necromancer.json';
+import winterOrbElementalist from '../builds-poe1/winter-orb-elementalist.json';
+import type { Build, BuildIndexEntry } from '../core/builds/types.ts';
+import { buildCatalogue } from '../core/builds/catalogue.ts';
 
 /**
- * Accessors over the compiled build seeds. Seeds are JSON under `src/builds-poe1/`,
- * compiled by `npm run builds:build:poe1`; the browser only ever sees this JSON.
+ * Accessors over the committed PoE 1 guides. The complete guides live under
+ * `src/builds-poe1/` and are imported directly, mirroring PoE 2.
  */
-const catalogue = getGameBuildCatalogue('poe1');
+const GUIDES: readonly Build[] = [
+  absolutionGuardian,
+  essenceDrainOccultist,
+  flickerStrikeSlayer,
+  lightningArrowDeadeye,
+  metaAnimateWeaponRangedArmsNecromancer,
+  metaCycloneOfTumultSlayer,
+  metaStormBurstRepulsionHierophant,
+  penanceBrandElementalist,
+  poisonRangedAnimateWeaponNecromancer,
+  righteousFireChieftain,
+  smiteDivineJudgementInquisitor,
+  spectreNecromancer,
+  summonRagingSpiritNecromancer,
+  winterOrbElementalist,
+] as unknown as Build[];
+
+const catalogue = buildCatalogue(GUIDES);
 
 export const BUILDS = catalogue.builds;
 

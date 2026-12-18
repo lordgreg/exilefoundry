@@ -332,7 +332,7 @@ def analyze(folder, game, build):
 
 
 def guide_path(game, build):
-    path = ROOT / ("src/builds-poe2" if game == "poe2" else "src/generated/poe1/builds") / (build + ".json")
+    path = ROOT / ("src/builds-poe2" if game == "poe2" else "src/builds-poe1") / (build + ".json")
     return path if path.is_file() else None
 
 

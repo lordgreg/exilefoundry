@@ -16,8 +16,7 @@ import {
   type BuildChip,
   type Build,
 } from '../core/builds/types.ts';
-// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
-import { chipsFor, TANKY_MIN } from '../../scripts/builds-poe1/index.mjs';
+import { chipsFor, TANKY_MIN } from '../core/builds/catalogue.ts';
 import { readSeed, seedFiles } from '../../scripts/builds-poe1/seeds.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
@@ -96,7 +95,7 @@ describe('compiled build seeds', () => {
         `${entry.id} season chip`,
       ).toBe(true);
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         changelog?: { season: string; seasonName?: string; date: string; notes: string[] }[];
         pros?: { text: string }[];
@@ -124,7 +123,7 @@ describe('compiled build seeds', () => {
   it('gives every guide a Covens Wickerman section', () => {
     for (const entry of BUILDS) {
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         wickerman?: {
           profile: string;
@@ -182,7 +181,7 @@ describe('compiled build seeds', () => {
     for (const entry of BUILDS) {
       const seed = readSeed<{ gemQualityFrom?: string }>(resolve(seedsDir, `${entry.id}.json`));
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         steps?: { sub: TestStep[] }[];
         measurements?: Record<string, { gems?: { gems: { name: string; quality?: number }[] }[] }>;
@@ -205,7 +204,7 @@ describe('compiled build seeds', () => {
   it('gives every guide goals, gear targets and crafting at every step', () => {
     for (const entry of BUILDS) {
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         steps: { sub: { id: string }[] }[];
         stepPlans?: Record<string, {
@@ -235,26 +234,18 @@ describe('compiled build seeds', () => {
     }
   });
 
-  it('keeps the committed index in step with the seeds', () => {
-    // The drift guard: a committed index that no longer matches the seeds means
-    // someone edited a seed without running `npm run builds:build:poe1`.
-    const committed = JSON.parse(
-      readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
-    ) as { version: string; builds: { id: string; seedHash: string }[] };
-    expect(committed.version).toBe(BUILD_VERSION);
-    expect(committed.builds.map((build) => build.id).sort()).toEqual(
-      BUILDS.map((build) => build.id).sort(),
+  it('derives the catalogue from the committed build files', () => {
+    expect(BUILD_VERSION).toMatch(/^[0-9a-f]{16}$/);
+    expect(BUILDS.map((build) => build.id).sort()).toEqual(
+      seedFiles().map((name) => name.slice(0, -'.json'.length)),
     );
     for (const build of BUILDS) {
-      const seed = readSeed<Record<string, unknown>>(resolve(seedsDir, `${build.id}.json`));
       const full = JSON.parse(
-        readFileSync(
-          resolve(root, `src/generated/poe1/builds/${build.id}.json`),
-          'utf8',
-        ),
+        readFileSync(resolve(root, `src/builds-poe1/${build.id}.json`), 'utf8'),
       ) as Record<string, unknown>;
       expect(full.seedHash, build.id).toBe(build.seedHash);
-      expect(full.id, build.id).toBe(seed.id);
+      expect(full.id, build.id).toBe(build.id);
+      expect(getBuildEntry(build.id), build.id).toBe(build);
     }
   });
 
@@ -278,7 +269,7 @@ describe('published build data', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         class: string;
@@ -587,7 +578,7 @@ describe('leveling tree derivation', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         tree?: { endgame: number[]; checkpoints: Record<string, number[]> };
@@ -693,7 +684,7 @@ describe('pantheon and bandit registry', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         pantheon: { major: string; minor: string; note?: string };
@@ -730,7 +721,7 @@ describe('full ascendancy graph', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         ascendancyId: string;
@@ -761,7 +752,7 @@ describe('labs and ascendancy points', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         ascendancyOrder: { node: string; lab: number }[];
@@ -801,7 +792,7 @@ describe('patch staleness', () => {
   it('keeps every published build on the current patch fact set', () => {
     for (const entry of BUILDS) {
       const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         status: string;
@@ -827,7 +818,7 @@ describe('guide prose', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         guide?: Record<
@@ -980,7 +971,7 @@ describe('catalogue note chips', () => {
   it('never grants an unearned note chip on the published builds', () => {
     for (const entry of BUILDS) {
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as NoteChipSource & { id: string };
       const tankiness = full.ratings?.tankiness ?? 0;
       const fastClearCandidate =
@@ -1066,7 +1057,7 @@ describe('measured snapshots', () => {
   it('stores measurements without performance verdicts or calibration metadata', () => {
     for (const entry of BUILDS) {
       const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         measurements?: Record<string, Record<string, unknown>>;
         gates?: unknown;
@@ -1104,7 +1095,7 @@ describe('build mode', () => {
   it('applies each phase filter slot over the ascendancy defaults (D15)', () => {
     for (const entry of BUILDS) {
       const full = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         filter?: {
           phases?: Partial<Record<'leveling' | 'endgame', {
@@ -1157,7 +1148,7 @@ describe('build mode', () => {
 /** The browser exports current snapshots; generated codes are not source evidence. */
 describe('PoB source checkpoints', () => {
   const compiled: Build[] = BUILDS.map((entry) =>
-    JSON.parse(readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8')),
+    JSON.parse(readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8')),
   );
 
   it('keeps canonical checkpoint snapshots and provenance, but no embedded or static exports', () => {
@@ -1169,7 +1160,7 @@ describe('PoB source checkpoints', () => {
       expect(seed, build.id).not.toHaveProperty('pob');
     }
     expect(readdirSync(resolve(root, 'public/builds')).filter((name) => name.endsWith('.pob'))).toEqual([]);
-    expect(existsSync(resolve(root, 'src/generated/poe1/builds/pob-links.json'))).toBe(false);
+    expect(existsSync(resolve(root, 'src/builds-poe1/pob-links.json'))).toBe(false);
   });
 
   it('uses the exact checkpoint ascendancy path, within each lab budget, even for guides without normal-tree allocation deltas', () => {
@@ -1248,7 +1239,7 @@ describe('leveling availability', () => {
   const compiled = BUILDS.map(
     (entry) =>
       JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as {
         id: string;
         class: string;

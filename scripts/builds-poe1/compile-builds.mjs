@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Compiles every JSON build seed under src/builds-poe1/ into committed JSON.
+ * Normalises every authored JSON build under src/builds-poe1/ in place.
  *
- * The browser only reads the compiled output, and the pipeline never invents a
- * build: this script compiles an authored JSON seed and adds the fields the
- * site needs. The seed carries its frozen checkpoint snapshot and provenance;
- * a build without a matching snapshot compiles as `draft`.
+ * Each build file is both the authored guide and the compiled object the
+ * browser imports, matching the PoE 2 layout. The compiler refreshes derived
+ * fields (guide facts, plans, gem metadata, filters, medal, status) and keeps
+ * frozen checkpoint snapshots and provenance untouched.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -19,18 +19,16 @@ import {
   applyBuildStaleness,
   leagueWindowOpen,
 } from '../../src/core/builds/staleness.ts';
-import { buildCatalogueIndex } from './index.mjs';
 import { budgets, compileSeedFields, deriveGearFilter, gearProfiles } from './seed-fields.mjs';
 import { withRoute } from './route.mjs';
 import { holdPipelineLock } from './lock.mjs';
 import { pointAndLabErrors } from './verify.mjs';
-import { readSeedSource, seedFiles, seedFromSource, seedsDir } from './seeds.mjs';
+import { readSeedSource, seedFiles, seedFromBuild, seedsDir } from './seeds.mjs';
 
 holdPipelineLock('builds:build');
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const presetsDir = resolve(root, 'src/presets/poe1');
-const outDir = resolve(root, 'src/generated/poe1/builds');
 
 const pantheon = parse(
   readFileSync(resolve(presetsDir, 'pantheon.yaml'), 'utf8'),
@@ -66,7 +64,7 @@ const patchFacts = existsSync(patchFactsPath)
 const files = seedFiles();
 
 if (files.length === 0) {
-  console.error('no build seeds found under src/builds-poe1/');
+  console.error('no build guides found under src/builds-poe1/');
   process.exit(1);
 }
 
@@ -74,9 +72,8 @@ const builds = [];
 const seedById = new Map();
 for (const file of files) {
   const source = readSeedSource(resolve(seedsDir, file));
-  const seed = seedFromSource(source);
-  const snapshot = source.snapshot;
-  // Every seed-derived field is built by the same helper for every seed.
+  const seed = seedFromBuild(source);
+  // Every derived field is rebuilt by the same helper for every build.
   let fields;
   try {
     fields = compileSeedFields(seed, file);
@@ -99,37 +96,33 @@ for (const file of files) {
   // never throw away measurements.
   const seedHash = seedHashFor(seed, gearProfiles, budgets);
   seedById.set(seed.id, seed);
-  // The checkpoint snapshots and provenance stamp stay in the source JSON. Use
-  // them when the seed mechanics still match, so editing prose never destroys
-  // a guide snapshot.
-  let carried = {};
-  if (snapshot?.seedHash === seedHash && snapshot.measurements) {
-    carried = {
-      status: snapshot.status ?? 'draft',
-      measurements: snapshot.measurements,
-      ...(snapshot.patch ? { patch: snapshot.patch } : {}),
-      ...(snapshot.tree
-        ? {
-            tree: withRoute({
-              tree: snapshot.tree,
-              measurements: snapshot.measurements,
-              seed,
-              geometry: treeGeometry,
-              treeVersion: snapshot.pipeline?.treeVersion,
-            }),
-          }
-        : {}),
-      ...(snapshot.pipeline ? { pipeline: snapshot.pipeline } : {}),
-    };
-  }
-  const filter = deriveGearFilter(seed, carried.measurements ?? {});
+  // Frozen snapshots and provenance are part of the source build; the route is
+  // refreshed from the current geometry while the authored tree data stays.
+  const carried = {
+    status: source.status ?? 'draft',
+    ...(source.measurements ? { measurements: source.measurements } : {}),
+    ...(source.patch ? { patch: source.patch } : {}),
+    ...(source.tree
+      ? {
+          tree: withRoute({
+            tree: source.tree,
+            measurements: source.measurements,
+            seed,
+            geometry: treeGeometry,
+            treeVersion: source.pipeline?.treeVersion,
+          }),
+        }
+      : {}),
+    ...(source.pipeline ? { pipeline: source.pipeline } : {}),
+  };
+  const filter = deriveGearFilter(seed, source.measurements ?? {});
   builds.push({
     ...fields.mechanics,
     ...carried,
     ratings: fields.ratings,
     ...(fields.funRatings ? { funRatings: fields.funRatings } : {}),
     filter,
-    ...(carried.measurements ? {} : { status: 'draft' }),
+    ...(source.measurements ? {} : { status: 'draft' }),
     season: fields.season,
     changelog: fields.changelog,
     wickerman: fields.wickerman,
@@ -138,6 +131,7 @@ for (const file of files) {
     ...(fields.steps ? { steps: fields.steps } : {}),
     gemInfo: fields.gemInfo,
     seedHash,
+    ...(seed.filter ? { filterOverrides: seed.filter } : {}),
   });
 }
 
@@ -157,7 +151,7 @@ for (const build of builds) {
   pairs.set(key, build.id);
 }
 
-// Resolve prose for every compiled build. The placeholders are authored facts,
+// Resolve prose for every build. The placeholders are authored facts,
 // not measurement output.
 for (const build of builds) {
   const seed = seedById.get(build.id);
@@ -212,16 +206,8 @@ if (!leagueOpen) {
   }
 }
 
-/** Catalogue chips live in `index.mjs`, derived from the same compiled guide. */
-
-// The catalogue version covers editorial content too: ratings and their
-// evidence no longer move `seedHash`, so a rating edit must still bust the
-// snapshot. `buildCatalogueIndex` owns that computation.
-const index = buildCatalogueIndex(builds);
-
 /** Every file this compile owns, keyed by its absolute path. */
 const outputs = new Map();
-outputs.set(resolve(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
 outputs.set(
   resolve(root, 'src/generated/poe1/pantheon.json'),
   `${JSON.stringify(pantheon, null, 2)}\n`,
@@ -232,7 +218,7 @@ outputs.set(
 );
 for (const build of builds) {
   outputs.set(
-    resolve(outDir, `${build.id}.json`),
+    resolve(seedsDir, `${build.id}.json`),
     `${JSON.stringify(build, null, 2)}\n`,
   );
 }
@@ -246,24 +232,12 @@ if (process.argv.includes('--check')) {
       stale = true;
     }
   }
-  const expected = new Set(outputs.keys());
-  if (existsSync(outDir)) {
-    for (const name of readdirSync(outDir)) {
-      const path = resolve(outDir, name);
-      if (!expected.has(path)) {
-        console.log(`${path}: unexpected`);
-        stale = true;
-      }
-    }
-  }
   if (stale) {
     process.exitCode = 1;
   } else {
     console.log(`builds: ${outputs.size} files up to date`);
   }
 } else {
-  rmSync(outDir, { recursive: true, force: true });
-  mkdirSync(outDir, { recursive: true });
   for (const [path, content] of outputs) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
@@ -271,5 +245,5 @@ if (process.argv.includes('--check')) {
 }
 
 console.log(
-  `builds: ${builds.length} compiled (version ${index.version}): ${builds.map((build) => build.id).join(', ')}`,
+  `builds: ${builds.length} compiled: ${builds.map((build) => build.id).join(', ')}`,
 );

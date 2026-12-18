@@ -104,7 +104,7 @@ test('both game formats and real authored guide comparison', () => {
   for (const [game, id, level] of [['poe1', 'absolution-guardian', 12], ['poe2', 'minion-army-spirit-walker', 1]]) {
     // Never touch owner evidence: use a temporary cloned guide ID.
     const fixture = id + '-test-' + randomUUID();
-    const dir = game === 'poe1' ? 'src/generated/poe1/builds' : 'src/builds-poe2';
+    const dir = game === 'poe1' ? 'src/builds-poe1' : 'src/builds-poe2';
     const target = `${dir}/${fixture}.json`;
     const local = `.cache/evidence/${game}/${fixture}`;
     try {
@@ -118,7 +118,7 @@ test('both game formats and real authored guide comparison', () => {
 });
 test('repository PoB exports decode with active character level and gear coverage', async () => {
   for (const [game, code, expectedLevel] of [
-    ['poe1', (await generatePob1(read('src/generated/poe1/builds/absolution-guardian.json'))).code, 1],
+    ['poe1', (await generatePob1(read('src/builds-poe1/absolution-guardian.json'))).code, 1],
     ['poe2', (await generatePob2(read('src/builds-poe2/minion-army-spirit-walker.json'))).code, 1],
   ]) {
     const id = 'test-' + randomUUID();
@@ -193,7 +193,7 @@ for game, tag in [('poe1', 'PathOfBuilding'), ('poe2', 'PathOfBuilding2')]:
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         folder = root / 'evidence'
-        guide_dir = root / ('src/builds-poe2' if game == 'poe2' else 'src/generated/poe1/builds')
+        guide_dir = root / ('src/builds-poe2' if game == 'poe2' else 'src/builds-poe1')
         guide_dir.mkdir(parents=True)
         guide = {'className': 'Huntress', 'ascendancy': 'Spirit Walker', 'season': 'test-league',
                  'tree': {'checkpoints': {'near': [1], 'exact': [1,2], 'far': []}},

@@ -60,11 +60,11 @@ export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): s
  * for the build being opened instead of bundling every compiled guide.
  */
 const builds = import.meta.glob<{ default: Build }>(
-  '../../generated/poe1/builds/*.json',
+  '../../builds-poe1/*.json',
 );
 
 function buildModule(id: string) {
-  return builds[`../../generated/poe1/builds/${id}.json`];
+  return builds[`../../builds-poe1/${id}.json`];
 }
 
 function hashParam(name: string): string | null {

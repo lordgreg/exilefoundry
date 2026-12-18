@@ -1,10 +1,9 @@
 /**
- * Authored PoE 1 build seeds are JSON files under src/builds-poe1/.
+ * Authored PoE 1 build guides are JSON files under src/builds-poe1/.
  *
- * Each file contains the authored seed plus an optional frozen `snapshot`
- * block (checkpoint measurements, passive tree and PoB provenance). The
- * compiler and tests always read the seed through this helper so the frozen
- * block never leaks into mechanics hashing or schema-validated seed fields.
+ * Each file is both the source guide and the compiled build the browser reads,
+ * matching the PoE 2 layout. `seedFromBuild` reconstructs the authored seed
+ * view used by the compiler, verifier and tests without duplicating data.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -22,12 +21,80 @@ export function readSeedSource(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-/** The authored mechanics/editorial seed, without its frozen snapshot block. */
-export function seedFromSource(source) {
-  const { snapshot: _snapshot, ...seed } = source;
+const DERIVED_BUILD_KEYS = [
+  'status',
+  'measurements',
+  'patch',
+  'pipeline',
+  'filter',
+  'stepPlans',
+  'gemInfo',
+  'seedHash',
+  'medal',
+];
+
+function rawGuide(guide) {
+  const raw = {};
+  for (const [id, section] of Object.entries(guide ?? {})) {
+    raw[id] = {
+      text: section.text,
+      ...(section.facts?.length ? { facts: section.facts } : {}),
+      ...(section.signed ? { signed: section.signed } : {}),
+    };
+  }
+  return raw;
+}
+
+function rawSteps(steps) {
+  if (!Array.isArray(steps)) return steps;
+  return Object.fromEntries(
+    steps.map((root) => [
+      root.id,
+      {
+        sub: (root.sub ?? []).map(({ root: _root, from: _from, ...step }) => step),
+      },
+    ]),
+  );
+}
+
+function rawTree(tree) {
+  const raw = {};
+  for (const key of ['targets', 'keystones', 'planSwap']) {
+    if (tree?.[key] !== undefined) raw[key] = tree[key];
+  }
+  return raw;
+}
+
+/**
+ * The authored seed view of a compiled build. Derived fields and compiled
+ * shapes are removed; fields that changed shape (season, Wickerman, tree,
+ * steps, guide, changelog) are mapped back to their source form.
+ */
+export function seedFromBuild(build) {
+  const seed = { ...build };
+  for (const key of DERIVED_BUILD_KEYS) delete seed[key];
+  delete seed.snapshot;
+  if (Array.isArray(build.steps)) seed.steps = rawSteps(build.steps);
+  if (build.guide) seed.guide = rawGuide(build.guide);
+  if (build.tree) seed.tree = rawTree(build.tree);
+  if (build.season && typeof build.season === 'object') seed.season = build.season.id;
+  if (build.wickerman && typeof build.wickerman === 'object') {
+    seed.wickerman = { profile: build.wickerman.profile };
+  }
+  if (Array.isArray(build.changelog)) {
+    seed.changelog = build.changelog.map(({ seasonName: _seasonName, ...entry }) => entry);
+  }
+  if (build.filterOverrides) {
+    seed.filter = build.filterOverrides;
+    delete seed.filterOverrides;
+  }
   return seed;
 }
 
 export function readSeed(path) {
-  return seedFromSource(readSeedSource(path));
+  return seedFromBuild(readSeedSource(path));
+}
+
+export function readBuild(path) {
+  return readSeedSource(path);
 }

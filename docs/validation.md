@@ -56,7 +56,7 @@ All checks run offline:
 
 ```bash
 npm test                 # compile presets + builds, both verifiers, unit + audit tests
-npm run builds:build:poe1     # validate JSON seeds -> src/generated/poe1/builds/
+npm run builds:build:poe1     # normalise src/builds-poe1/*.json in place
 npm run builds:verify:poe1      # PoE 1 point, lab and structure checks (run by npm test)
 npm run builds:verify:poe2      # PoE 2 budget, ascendancy and structure checks (run by npm test)
 ```

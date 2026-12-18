@@ -10,7 +10,7 @@ import { readSeed, seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
 const presetsDir = resolve(root, 'src/presets/poe1');
-const buildsDir = resolve(root, 'src/generated/poe1/builds');
+const buildsDir = resolve(root, 'src/builds-poe1');
 
 const profileDefs = parse(
   readFileSync(resolve(presetsDir, 'gear/profiles.yaml'), 'utf8'),

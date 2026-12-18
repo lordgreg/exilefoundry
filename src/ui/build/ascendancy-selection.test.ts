@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import penance from '../../generated/poe1/builds/penance-brand-elementalist.json';
-import absolution from '../../generated/poe1/builds/absolution-guardian.json';
-import flicker from '../../generated/poe1/builds/flicker-strike-slayer.json';
+import penance from '../../builds-poe1/penance-brand-elementalist.json';
+import absolution from '../../builds-poe1/absolution-guardian.json';
+import flicker from '../../builds-poe1/flicker-strike-slayer.json';
 import type { Build } from '../../core/builds/types.ts';
 import { ascendancySelectionForStep } from './ascendancy-selection.ts';
 

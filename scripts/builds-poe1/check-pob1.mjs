@@ -15,7 +15,7 @@ import { generatePob1 } from '../../src/core/builds/pob1-export.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PIN = JSON.parse(readFileSync(join(ROOT, 'src/core/builds/pob1-metadata.json'), 'utf8'));
-const BUILDS = join(ROOT, 'src/generated/poe1/builds');
+const BUILDS = join(ROOT, 'src/builds-poe1');
 const WORK = join(ROOT, '.cache/pob1-check');
 const LUA = join(ROOT, 'scripts/builds-poe1/pob1-runtime.lua');
 const flags = process.argv.slice(2);

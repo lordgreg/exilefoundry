@@ -31,7 +31,7 @@ import { pngPixelSha256 } from './png.ts';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const GAME = process.argv[2] === 'poe2' ? 'poe2' : 'poe1';
 const IS_POE2 = GAME === 'poe2';
-const BUILDS_DIR = resolve(ROOT, IS_POE2 ? 'src/builds-poe2' : 'src/generated/poe1/builds');
+const BUILDS_DIR = resolve(ROOT, IS_POE2 ? 'src/builds-poe2' : 'src/builds-poe1');
 const MANIFEST_PATH = resolve(ROOT, `src/generated/${GAME}/icons.json`);
 const CDN_ROOT = IS_POE2 ? POE2_ICON_CDN_ROOT : POE1_ICON_CDN_ROOT;
 const collectRefs = IS_POE2 ? collectPoe2IconRefs : collectPoe1IconRefs;

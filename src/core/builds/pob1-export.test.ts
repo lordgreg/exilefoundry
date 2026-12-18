@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Build } from './types.ts';
 import { generatePob1 } from './pob1-export.mjs';
 
-const guides = Object.values(import.meta.glob('../../generated/poe1/builds/*.json', {
+const guides = Object.values(import.meta.glob('../../builds-poe1/*.json', {
   eager: true, import: 'default',
 })).filter((entry): entry is Build => !!entry && typeof entry === 'object' && 'measurements' in entry);
 

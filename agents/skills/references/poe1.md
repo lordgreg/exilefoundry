@@ -84,10 +84,10 @@ verify. Editorial ratings are separate; use the reviewer rubric below.
 
 ## Reviewer specifics (PoE 1)
 
-Read the authored JSON in `src/builds-poe1/`, its compiled JSON, source PoB
+Read the authored JSON in `src/builds-poe1/`, source PoB
 evidence if available, the citations and the game contract above. For a
-catalogue review, use `src/generated/builds/index.json` as the snapshot and
-reconcile the reviewed IDs with its verified entries.
+catalogue review, use the `src/builds-poe1/*.json` guides as the snapshot and
+reconcile the reviewed IDs with their verified status.
 
 Apply the shared checks in [verification.md](verification.md) and
 [evidence.md](evidence.md), then verify the contract independently:

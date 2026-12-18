@@ -46,7 +46,7 @@ describe('build filters match the measured gear', () => {
   for (const entry of BUILDS) {
     it(`${entry.id} highlights every item it wears in each phase`, () => {
       const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
       ) as CompiledBuild & {
         steps?: { id: string; sub?: { id: string }[] }[];
       };

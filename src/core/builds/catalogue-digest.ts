@@ -1,15 +1,24 @@
 /**
- * Catalogue snapshot hashing (compiler-only).
+ * Catalogue snapshot hashing (browser-safe).
  *
- * `seedHash` covers what Path of Building measured; editorial content no longer
- * belongs to it, so the version needs its own editorial digest. SHA-256 keeps
- * the repository's existing content-hash convention. Browser code never imports
- * this module; it reads the committed `version` and `editorialHash` values.
+ * `seedHash` covers what Path of Building measured; editorial content no
+ * longer belongs to it, so the version needs its own editorial digest. A small
+ * deterministic 128-bit digest keeps the catalogue version stable across
+ * clients without importing Node's crypto module.
  */
-import { createHash } from 'node:crypto';
-
-function sha256Hex16(input: string): string {
-  return createHash('sha256').update(input).digest('hex').slice(0, 16);
+function digest16(input: string): string {
+  let h1 = 0xdeadbeef ^ input.length;
+  let h2 = 0x41c6ce57 ^ input.length;
+  for (let index = 0; index < input.length; index += 1) {
+    const code = input.charCodeAt(index);
+    h1 = Math.imul(h1 ^ code, 2654435761);
+    h2 = Math.imul(h2 ^ code, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  const high = (h2 >>> 0).toString(16).padStart(8, '0');
+  const low = (h1 >>> 0).toString(16).padStart(8, '0');
+  return `${high}${low}`;
 }
 
 /**
@@ -27,7 +36,7 @@ export function editorialDigestFor(build: {
   guide?: unknown;
   gameplayVideo?: unknown;
 }): string {
-  return sha256Hex16(
+  return digest16(
     JSON.stringify({
       ratings: build.ratings ?? null,
       funRatings: build.funRatings ?? null,
@@ -48,7 +57,7 @@ export interface CatalogueVersionEntry {
 }
 
 export function catalogueVersionFor(entries: CatalogueVersionEntry[]): string {
-  return sha256Hex16(
+  return digest16(
     JSON.stringify(entries.map((entry) => [entry.id, entry.seedHash, entry.editorialHash])),
   );
 }
