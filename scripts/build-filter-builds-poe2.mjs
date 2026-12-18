@@ -54,6 +54,7 @@ const FILTER_CLASS_BY_ITEM_CLASS = {
   Targe: 'Targes',
   Focus: 'Foci',
   TrapTool: 'Traps',
+  Talisman: 'Talismans',
   Helmet: 'Helmets',
   'Body Armour': 'Body Armours',
   Gloves: 'Gloves',
