@@ -47,8 +47,11 @@ build identity when that gem appears in the selected trace, skips trace
 snapshots that exceed the conservative authored-guide passive budget or lack a
 complete equipment setup, and reuses an existing authored guide of the same
 class (preferring the same ascendancy) for pre-trace opening checkpoints below
-level 21 when one exists. Duplicate snapshot rows are ignored; raw capture
-directories stay local and out of Git.
+level 21 when one exists. The best coherent alias is kept as the anchor trace;
+where its checkpoints are more than eight levels apart, the importer fills the
+gap with compatible snapshots from other captured aliases whose active skills
+match the anchor's nearby checkpoints. Duplicate snapshot rows are ignored;
+raw capture directories stay local and out of Git.
 
 After import the generator owns the editorial pass:
 

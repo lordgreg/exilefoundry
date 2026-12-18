@@ -426,7 +426,13 @@ function selectTrace(entries, geometry) {
       a.minLevel - b.minLevel ||
       a.alias.localeCompare(b.alias),
   );
-  return candidates[0];
+  const selected = candidates[0];
+  const cohort = candidates.filter(
+    (candidate) =>
+      candidate.className === selected.className &&
+      candidate.ascendancy === selected.ascendancy,
+  );
+  return { ...selected, cohort };
 }
 
 function actForLevel(level) {
@@ -483,13 +489,29 @@ function itemClassFor(base, items) {
   return items.bases?.[base]?.itemClass ?? items.uniques?.[base]?.itemClass ?? base;
 }
 
-function hasMissingOffhand(gear, items) {
+function hasIncompleteEquipment(gear, items) {
   const bySlot = new Map(gear.map((item) => [item.slot, item]));
+  const requiredSlots = [
+    'Helmet',
+    'Body Armour',
+    'Gloves',
+    'Boots',
+    'Amulet',
+    'Ring 1',
+    'Ring 2',
+    'Belt',
+  ];
+  if (requiredSlots.some((slot) => !bySlot.has(slot))) return true;
+  const hasWeapon = ['Weapon 1', 'Weapon 2', 'Weapon 1 Swap', 'Weapon 2 Swap'].some((slot) =>
+    bySlot.has(slot),
+  );
+  if (!hasWeapon) return true;
   for (const [mainSlot, offhandSlot] of [
     ['Weapon 1', 'Weapon 2'],
     ['Weapon 1 Swap', 'Weapon 2 Swap'],
   ]) {
     const main = bySlot.get(mainSlot);
+    if (!main && bySlot.has(offhandSlot)) return true;
     if (!main) continue;
     if (ONE_HAND_CLASSES.has(itemClassFor(main.base, items)) && !bySlot.has(offhandSlot)) {
       return true;
@@ -542,6 +564,36 @@ function resolvePrimarySkill(builds, trace) {
   return trace.latestRecord.info.mainSkill;
 }
 
+// Fill sparse level gaps with compatible cohort snapshots that share active
+// skills with the nearest anchor-trace checkpoints.
+const COHORT_MIN_SIMILARITY = 0.45;
+const COHORT_MAX_LEVEL_GAP = 8;
+
+function activeSkills(record) {
+  return record.info.groups.map((group) => group.gems[0]).filter(Boolean);
+}
+
+function jaccardSimilarity(a, b) {
+  const left = new Set(a);
+  const right = new Set(b);
+  let shared = 0;
+  for (const value of left) {
+    if (right.has(value)) shared += 1;
+  }
+  const union = new Set([...left, ...right]).size;
+  return union === 0 ? 0 : shared / union;
+}
+
+function compareCohortCandidates(a, b) {
+  return (
+    b.score - a.score ||
+    Number(b.isAnchor) - Number(a.isAnchor) ||
+    snapshotRank(b.record.entry.snapshot) - snapshotRank(a.record.entry.snapshot) ||
+    a.alias.localeCompare(b.alias) ||
+    a.record.index - b.record.index
+  );
+}
+
 function buildGuide(raw, geometry, items, outputPath) {
   const { builds, heatmap, pobs } = raw;
   if (!Array.isArray(pobs) || pobs.length === 0) throw new Error('PoB file has no entries');
@@ -586,24 +638,108 @@ function buildGuide(raw, geometry, items, outputPath) {
     }
   }
 
-  const usedStepIds = new Map();
-  for (const record of trace.records) {
+  const resolvedRecords = new Map();
+  const resolveRecord = (record) => {
+    let resolved = resolvedRecords.get(record);
+    if (!resolved) {
+      const level = record.entry.level;
+      const spec = parseSpec(record.xml, geometry, ascendancy);
+      const parsedGear = parsePobGear(record.xml, items);
+      resolved = {
+        level,
+        spec,
+        parsedGear,
+        valid:
+          Number.isInteger(level) &&
+          level >= 1 &&
+          spec.normal.length <= passivePointBudget(level) &&
+          !hasIncompleteEquipment(parsedGear.gear, items),
+      };
+      resolvedRecords.set(record, resolved);
+    }
+    return resolved;
+  };
+
+  const anchorRecords = [...trace.records].sort(
+    (a, b) => a.entry.level - b.entry.level || a.index - b.index,
+  );
+  const similarityToAnchor = (record) => {
     const level = record.entry.level;
-    const spec = parseSpec(record.xml, geometry, ascendancy);
-    if (spec.normal.length > passivePointBudget(level)) {
-      // Real characters can finish next-act quests before the verifier's
-      // conservative act-level rewards unlock; only emit authored-guide
-      // checkpoints within the repository's safe point budget.
-      continue;
+    const skills = activeSkills(record);
+    let lower;
+    let upper;
+    for (const anchor of anchorRecords) {
+      if (anchor.entry.level <= level) lower = anchor;
+      if (upper === undefined && anchor.entry.level >= level) upper = anchor;
     }
-    const parsedGear = parsePobGear(record.xml, items);
-    if (hasMissingOffhand(parsedGear.gear, items)) {
-      // Skip incomplete equipment snapshots instead of inventing an offhand.
-      continue;
+    lower ??= anchorRecords[0];
+    upper ??= anchorRecords.at(-1);
+    return Math.max(
+      jaccardSimilarity(skills, activeSkills(lower)),
+      jaccardSimilarity(skills, activeSkills(upper)),
+    );
+  };
+
+  const candidatesByLevel = new Map();
+  const seenPobs = new Set();
+  for (const cohortTrace of trace.cohort ?? [trace]) {
+    for (const record of cohortTrace.records) {
+      if (seenPobs.has(record.entry.pob)) continue;
+      seenPobs.add(record.entry.pob);
+      const resolved = resolveRecord(record);
+      if (!resolved.valid) continue;
+      const isAnchor = cohortTrace.alias === trace.alias;
+      const score = isAnchor ? 1 : similarityToAnchor(record);
+      if (score < COHORT_MIN_SIMILARITY) continue;
+      const candidate = { record, alias: cohortTrace.alias, isAnchor, score };
+      const current = candidatesByLevel.get(resolved.level);
+      if (!current || compareCohortCandidates(candidate, current) < 0) {
+        candidatesByLevel.set(resolved.level, candidate);
+      }
     }
-    const count = (usedStepIds.get(level) ?? 0) + 1;
-    usedStepIds.set(level, count);
-    const stepId = count === 1 ? `level-${level}` : `level-${level}-${count}`;
+  }
+
+  const selected = new Map();
+  for (const { step } of openingSteps) {
+    selected.set(step.level, { opening: true });
+  }
+  for (const record of anchorRecords) {
+    const resolved = resolveRecord(record);
+    if (!resolved.valid || selected.has(resolved.level)) continue;
+    const candidate = candidatesByLevel.get(resolved.level);
+    if (candidate) selected.set(resolved.level, candidate);
+  }
+
+  const availableLevels = [...candidatesByLevel.keys()].sort((a, b) => a - b);
+  for (;;) {
+    const levels = [...selected.keys()].sort((a, b) => a - b);
+    let fill;
+    for (let index = 0; index < levels.length - 1; index += 1) {
+      const start = levels[index];
+      const end = levels[index + 1];
+      if (end - start <= COHORT_MAX_LEVEL_GAP) continue;
+      const inside = availableLevels.filter(
+        (level) => level > start && level < end && !selected.has(level),
+      );
+      if (inside.length === 0) continue;
+      const midpoint = (start + end) / 2;
+      inside.sort((a, b) => Math.abs(a - midpoint) - Math.abs(b - midpoint) || a - b);
+      const pick = inside[0];
+      const span = end - start;
+      if (!fill || span > fill.span || (span === fill.span && start < fill.start)) {
+        fill = { start, end, span, pick };
+      }
+    }
+    if (!fill) break;
+    selected.set(fill.pick, candidatesByLevel.get(fill.pick));
+  }
+
+  for (const level of [...selected.keys()].sort((a, b) => a - b)) {
+    const candidate = selected.get(level);
+    if (!candidate || candidate.opening) continue;
+    const record = candidate.record;
+    const { spec, parsedGear } = resolveRecord(record);
+    const stepId = `level-${level}`;
     const root = rootForLevel(level);
     const step = {
       id: stepId,
@@ -667,13 +803,14 @@ function buildGuide(raw, geometry, items, outputPath) {
   const updatedAt = String(builds.capturedAt ?? new Date().toISOString()).slice(0, 10);
   const firstStepLevel = stepOrder[0]?.level ?? firstLevel;
   const levelLabels = stepOrder.map((step) => `${step.label} (level ${step.level}).`);
+  const selectedLevels = [...selected.keys()].sort((a, b) => a - b);
   const targets = deriveTargets(trace.records, geometry, heatmap);
   const guide = {
     summary: {
       text: `${buildName} generated from captured ${builds.league} ${builds.mode === 'ssf' ? 'SSF' : 'trade'} evidence.`,
       facts: [
         `Sample: ${builds.sample?.totalMatches ?? 'unknown'} matching characters; ${pobs.length} labeled PoB snapshots; ${heatmap.nodes.length} heatmap nodes.`,
-        `Coherent trace: ${trace.alias}, levels ${trace.minLevel}-${trace.maxLevel}, class ${className}, ascendancy ${ascendancy}.`,
+        `Anchor trace: ${trace.alias}, levels ${trace.minLevel}-${trace.maxLevel}, class ${className}, ascendancy ${ascendancy}; ${selectedLevels.length} checkpoints from compatible cohort snapshots.`,
       ],
     },
     leveling: {
