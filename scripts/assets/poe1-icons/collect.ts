@@ -54,6 +54,9 @@ function collectBuild(value: unknown, refs: Map<string, Poe1IconRef>): void {
     add('unique', asRecord(unique).displayName);
   }
 
+  for (const items of Object.values(asRecord(build.gear))) {
+    for (const item of asArray(items)) add('base', asRecord(item).base);
+  }
   for (const measurement of Object.values(asRecord(build.measurements))) {
     for (const item of asArray(asRecord(measurement).gear)) add('base', asRecord(item).base);
   }

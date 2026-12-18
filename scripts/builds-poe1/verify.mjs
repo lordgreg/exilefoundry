@@ -307,11 +307,15 @@ function verifyGuide(build, label, ascendancies) {
     if (!stepIds.has(checkpoint)) errors.push(`${label}: measurement "${checkpoint}" has no matching step`);
     if (!measurement || typeof measurement !== 'object') continue;
     if (measurement.gear !== undefined) {
-      const checked = verifyGearItems(checkpoint, measurement.gear, label);
-      errors.push(...checked.errors);
-      warnings.push(...checked.warnings);
+      errors.push(`${label}: measurement "${checkpoint}" must keep gear at the top-level gear map`);
     }
     errors.push(...connectedTree(measurement.tree, `${label}:${checkpoint}`));
+  }
+  for (const [checkpoint, gear] of Object.entries(build.gear ?? {})) {
+    if (!stepIds.has(checkpoint)) errors.push(`${label}: gear checkpoint "${checkpoint}" has no matching step`);
+    const checked = verifyGearItems(checkpoint, gear, label);
+    errors.push(...checked.errors);
+    warnings.push(...checked.warnings);
   }
   for (const checkpoint of Object.keys(build.tree?.checkpoints ?? {})) {
     if (!stepIds.has(checkpoint)) errors.push(`${label}: tree checkpoint "${checkpoint}" has no matching step`);

@@ -108,7 +108,6 @@ export function buildCatalogueEntry(build: Build): BuildIndexEntry {
     ...(build.season ? { season: build.season } : {}),
     ...(build.meta ? { meta: true } : {}),
     ...(build.budgetOverrides ? { budgetOverrides: build.budgetOverrides } : {}),
-    ...(build.filter ? { filter: build.filter } : {}),
   };
   const chips = chipsFor({ ...entry, uniques: build.uniques });
   if (chips?.length) entry.chips = chips;
