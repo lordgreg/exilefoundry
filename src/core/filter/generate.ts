@@ -47,7 +47,7 @@ export const DEFAULT_SECTIONS: Sections = {
 export const SECTION_KEYS = Object.keys(DEFAULT_SECTIONS) as (keyof Sections)[];
 
 export interface FilterConfig {
-  /** Legacy 12-build selector; kept for old links and goldens. */
+  /** Legacy 12-build selector; kept for old links. */
   archetypeId?: string;
   /** New family/ascendancy/meta selection. Takes precedence. */
   selection?: BuildSelection;

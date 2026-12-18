@@ -47,8 +47,9 @@ runs both. The schema validator checks JSON guides in both
 
 Filter quality is independently tested against a labelled drop catalogue in
 [`src/core/audit/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/audit).
-Generated filters are run through the real rule matcher, and the compact
-summary is pinned by golden tests.
+Generated filters are run through the real rule matcher, with expected outcomes
+asserted for each audit case and gear coverage checked across every family and
+ascendancy.
 
 ## Reproducible commands
 

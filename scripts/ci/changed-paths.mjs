@@ -7,7 +7,7 @@
  * Usage:
  *   node scripts/ci/changed-paths.mjs \
  *     --allow src/generated/poe1/economy.json \
- *     --allow-dir src/core/filter/__golden__ src/core/audit/__golden__
+ *     --allow-dir src/generated/poe1/presets
  */
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
