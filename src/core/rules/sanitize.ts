@@ -14,6 +14,7 @@ import type {
   StyleKind,
 } from '../filter/types.ts';
 import { migrateRuleClasses } from './class-migration.ts';
+import { isPoe2DefenceTag } from '../filter/poe2/defence.ts';
 
 const LIST_KEYS = ['classNames', 'baseTypes', 'hasExplicitMod'] as const;
 type ListKey = (typeof LIST_KEYS)[number];
@@ -56,6 +57,7 @@ const STRING_KEYS = [
   'rarity',
   'styleKind',
   'socketGroup',
+  'defence',
 ] as const;
 const BOOLEAN_KEYS = ['disabled', 'continue', 'corrupted', 'identified'] as const;
 
@@ -353,6 +355,9 @@ export function customRuleProblem(
   }
   if (rule.rarity !== undefined && !RARITIES.has(rule.rarity)) {
     return `its rarity "${rule.rarity}" is not one the game knows.`;
+  }
+  if (rule.defence !== undefined && !isPoe2DefenceTag(rule.defence)) {
+    return `its defence "${rule.defence}" is not a known PoE 2 base defence.`;
   }
   for (const key of RANGE_KEYS) {
     const range = rule[key];

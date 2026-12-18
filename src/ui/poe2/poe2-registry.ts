@@ -6,6 +6,7 @@ import {
   poe2BaseItemNames,
 } from '../../core/data/poe2-items.ts';
 import { isPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
+import { isPoe2DefenceTag } from '../../core/filter/poe2/defence.ts';
 import { validatePoe2Condition } from '../../core/filter/poe2/validation.ts';
 import type { Poe2Condition } from '../../core/filter/poe2/types.ts';
 
@@ -205,14 +206,18 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
 
   const hasClass = 'Class' in rule;
   const hasBaseType = 'BaseType' in rule;
+  const hasDefence = 'defence' in rule;
   const rangeKeys = Object.keys(MY_RULE_RANGES).filter(
     (key) => rule[key] !== undefined,
   );
   const hasCondition =
-    hasClass || hasBaseType || rule.rarity !== undefined || rangeKeys.length > 0;
+    hasClass || hasBaseType || hasDefence || rule.rarity !== undefined || rangeKeys.length > 0;
 
   if (!hasCondition) {
-    return { ok: false, message: 'Rule must have a Class, BaseType, rarity or range condition.' };
+    return {
+      ok: false,
+      message: 'Rule must have a Class, BaseType, rarity or range condition, or a defence tag.',
+    };
   }
 
   // Validate the condition value
@@ -234,6 +239,13 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     if (!isValidPoe2BaseType(baseType)) {
       return { ok: false, message: `BaseType "${baseType}" is not in the reviewed PoE 2 registry.` };
     }
+  }
+
+  if (hasDefence && !isPoe2DefenceTag(rule.defence)) {
+    return {
+      ok: false,
+      message: `Defence "${String(rule.defence)}" is not a known base defence tag.`,
+    };
   }
 
   if (rule.rarity !== undefined) {
@@ -267,6 +279,7 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     'action',
     'Class',
     'BaseType',
+    'defence',
     'rarity',
     'appearance',
     'comment',
@@ -276,7 +289,7 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
   ];
   const extraKeys = Object.keys(rule).filter((key) => !allowedKeys.includes(key));
   if (extraKeys.length > 0) {
-    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, rarity, range conditions, continue, a comment, and an exact-probe appearance are allowed.` };
+    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, defence, rarity, range conditions, continue, a comment, and an exact-probe appearance are allowed.` };
   }
   if ('appearance' in rule && !isPoe2CandidateAppearance(rule.appearance)) {
     return { ok: false, message: 'Appearance is not an exact reviewed PoE 2 probe variant.' };

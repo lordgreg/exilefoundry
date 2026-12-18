@@ -4,6 +4,10 @@ import {
   preparePoe2StarterFilter,
 } from '../../core/filter/poe2/starter.ts';
 import type { Poe2Rule, Poe2StyleAction } from '../../core/filter/poe2/types.ts';
+import {
+  isPoe2DefenceTag,
+  poe2DefenceConditions,
+} from '../../core/filter/poe2/defence.ts';
 import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2-file.ts';
 import { APP_VERSION } from '../../version.ts';
@@ -101,6 +105,9 @@ export function compileLocalPoe2Filter(input: {
     }
     if (typeof rule.BaseType === 'string') {
       conditions.push({ condition: 'BaseType', operator: '==', value: rule.BaseType });
+    }
+    if (isPoe2DefenceTag(rule.defence)) {
+      conditions.push(...poe2DefenceConditions(rule.defence));
     }
     if (typeof rule.rarity === 'string') {
       conditions.push({

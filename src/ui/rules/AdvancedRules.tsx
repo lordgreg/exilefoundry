@@ -25,6 +25,12 @@ import {
 } from '../../core/rules/sanitize.ts';
 import { hasEmptyListCondition } from '../../core/filter/rule-lists.ts';
 import {
+  POE2_DEFENCE_OPTIONS,
+  poe2DefenceLabel,
+  type Poe2DefenceOption,
+  type Poe2DefenceTag,
+} from '../../core/filter/poe2/defence.ts';
+import {
   CHIPS,
   chipLabel,
   type ChipId,
@@ -90,7 +96,11 @@ const POE2_CONDITION_LIMITS: ConditionLimits = {
 };
 
 function autoRuleComment(rule: Rule): string {
-  const targets = [...(rule.classNames ?? []), ...(rule.baseTypes ?? [])];
+  const targets = [
+    ...(rule.classNames ?? []),
+    ...(rule.baseTypes ?? []),
+    ...(rule.defence ? [poe2DefenceLabel(rule.defence)] : []),
+  ];
   return `${rule.action} ${targets.length > 0 ? targets.join(', ') : 'any item'}`;
 }
 
@@ -378,6 +388,7 @@ function targetLabel(rule: Rule): string {
 
 function ruleSummary(rule: Rule): string {
   const parts = [targetLabel(rule)];
+  if (rule.defence) parts.push(poe2DefenceLabel(rule.defence));
   if (rule.chips?.length) {
     parts.push(rule.chips.map((chip) => chipLabel(chip)).join(' + '));
   }
@@ -402,6 +413,7 @@ function hasConditions(rule: Rule): boolean {
   return Boolean(
     rule.classNames?.length ||
       rule.baseTypes?.length ||
+      rule.defence !== undefined ||
       rule.hasExplicitMod?.length ||
       rule.rarity ||
       rule.itemLevel ||
@@ -421,6 +433,7 @@ function conditionSignature(rule: Rule): string {
   return JSON.stringify({
     classNames: rule.classNames,
     baseTypes: rule.baseTypes,
+    defence: rule.defence,
     hasExplicitMod: rule.hasExplicitMod,
     rarity: rule.rarity,
     itemLevel: rule.itemLevel,
@@ -615,6 +628,7 @@ function RuleFields({
   onChange,
   classOptions,
   basesByClass,
+  defenceOptions,
   conditionLimits,
   defaultStyle,
   chips,
@@ -625,6 +639,7 @@ function RuleFields({
   onChange: (patch: Partial<Rule>) => void;
   classOptions: readonly string[];
   basesByClass?: Readonly<Record<string, readonly string[]>>;
+  defenceOptions?: readonly Poe2DefenceOption[];
   conditionLimits: ConditionLimits;
   defaultStyle: NonNullable<Rule['style']>;
   chips: typeof CHIPS;
@@ -819,6 +834,37 @@ function RuleFields({
           value={rule.baseTypes}
           onCommit={(values) => commitList('baseTypes', values)}
         />
+      )}
+
+      {defenceOptions && (
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-zinc-400">
+            Base defence
+          </p>
+          <select
+            aria-label="Base defence"
+            value={rule.defence ?? ''}
+            onChange={(event) =>
+              onChange({
+                defence: event.target.value
+                  ? (event.target.value as Poe2DefenceTag)
+                  : undefined,
+              })
+            }
+            className="mt-1 block w-full rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs normal-case text-zinc-200"
+          >
+            <option value="">Any defence</option>
+            {defenceOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1 text-[10px] text-zinc-500">
+            {defenceOptions.find((option) => option.id === rule.defence)?.hint ??
+              'Matches base defence types, e.g. Energy Shield only adds pure-ES bases.'}
+          </p>
+        </div>
       )}
 
       {showChips && chips.length > 0 && (
@@ -1593,6 +1639,9 @@ export default function AdvancedRules({
                           onChange={updateEditDraft}
                           classOptions={classOptions}
                           basesByClass={basesByClass}
+                          defenceOptions={
+                            game === 'poe2' ? POE2_DEFENCE_OPTIONS : undefined
+                          }
                           conditionLimits={conditionLimits}
                           defaultStyle={defaultStyle}
                           chips={chips}
@@ -1731,6 +1780,9 @@ export default function AdvancedRules({
                   onChange={updateDraft}
                   classOptions={classOptions}
                   basesByClass={basesByClass}
+                  defenceOptions={
+                    game === 'poe2' ? POE2_DEFENCE_OPTIONS : undefined
+                  }
                   conditionLimits={conditionLimits}
                   defaultStyle={defaultStyle}
                   chips={chips}

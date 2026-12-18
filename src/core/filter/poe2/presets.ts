@@ -1,5 +1,9 @@
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
+import {
+  isPoe2DefenceTag,
+  poe2DefenceConditions,
+} from './defence.ts';
 import type { Poe2Condition, Poe2Filter, Poe2Rule, Poe2StyleAction, Poe2Theme } from './types.ts';
 import type { RuleSection } from '../types.ts';
 import { DEFAULT_THEME, themeColors, type ThemeColorRole } from '../themes.ts';
@@ -461,43 +465,9 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   'Traps',
 ];
 
-const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {
-  str_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  dex_armour: [
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  int_armour: [
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-  ],
-  str_dex_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  str_int_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-  ],
-  dex_int_armour: [
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-  ],
-};
-
 function tagConditions(tag: string): Poe2Condition[] {
-  const conditions = ARMOUR_TAG_CONDITIONS[tag];
-  if (!conditions) throw new Error(`Unknown armour tag "${tag}"`);
-  return conditions;
+  if (!isPoe2DefenceTag(tag)) throw new Error(`Unknown armour tag "${tag}"`);
+  return poe2DefenceConditions(tag);
 }
 
 interface LabeledPoe2Rule extends Poe2Rule {
