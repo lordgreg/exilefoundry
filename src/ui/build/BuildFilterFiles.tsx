@@ -249,13 +249,15 @@ function FilterRowHeader({ status, enabled, locked, folder, onDownload, onSave }
   </div>;
 }
 
-function FilterStatus({ fileName, owned, pending, problems, folder, verified }: {
+function FilterStatus({ fileName, owned, pending, problems, folder, verified, onDelete, deleteDisabled }: {
   fileName: string;
   owned: FilterFileInfo[];
   pending: FilterFileInfo[];
   problems: FilterFileInfo[];
   folder: FolderSyncState;
   verified?: ManagedStatus;
+  onDelete?: (file: FilterFileInfo) => void;
+  deleteDisabled?: boolean;
 }) {
   const saved = owned.find((file) => sameFileName(file.name, fileName));
   return (
@@ -274,28 +276,66 @@ function FilterStatus({ fileName, owned, pending, problems, folder, verified }: 
           pending.includes(saved) ? <StoredFileBadge status="outdated">Update available</StoredFileBadge> :
           <StoredFileBadge status="current">Saved locally</StoredFileBadge>}
       </span>
+      {saved && onDelete && <button type="button" onClick={() => onDelete(saved)} disabled={deleteDisabled}
+        aria-label={`Delete ${fileName}`}
+        className="rounded border border-ink-600 px-1.5 py-0.5 text-[10px] text-red-300 hover:border-red-400/50 disabled:opacity-40">Delete</button>}
     </div>
   );
 }
 
-function FilterFileList({ names, sync, folder, statuses }: {
+function FilterFileList({ names, sync, folder, statuses, onDelete }: {
   names: string[];
   sync: ReturnType<typeof useBuildFilterSync>;
   statuses: Map<string, ManagedStatus>;
   folder: FolderSyncState;
+  onDelete: (file: FilterFileInfo) => void;
 }) {
   const otherSaved = sync.owned.filter((file) => !names.some((name) => sameFileName(file.name, name)));
+  const deleteDisabled = folder.busy || folder.permission !== 'granted';
   return <div className="mt-2">
     {names.length ? <ul aria-label="Selected filter files" className="space-y-1">
-      {names.map((name) => <li key={name}><FilterStatus fileName={name} folder={folder} verified={statuses.get(name) ?? 'checking'} {...sync} /></li>)}
+      {names.map((name) => <li key={name}><FilterStatus fileName={name} folder={folder} verified={statuses.get(name) ?? 'checking'} onDelete={onDelete} deleteDisabled={deleteDisabled} {...sync} /></li>)}
     </ul> : <p className="text-[11px] text-zinc-500">Select at least one progression phase to download or save.</p>}
     {otherSaved.length > 0 && <details className="mt-1 text-[11px] text-zinc-500">
       <summary className="cursor-pointer">Other saved filters for this guide ({otherSaved.length})</summary>
       <ul className="space-y-1">
-        {otherSaved.map((file) => <li key={file.name}><FilterStatus fileName={file.name} folder={folder} {...sync} /></li>)}
+        {otherSaved.map((file) => <li key={file.name}><FilterStatus fileName={file.name} folder={folder} onDelete={onDelete} deleteDisabled={deleteDisabled} {...sync} /></li>)}
       </ul>
     </details>}
   </div>;
+}
+
+async function isGuideFilterSafeToDelete(handle: FileSystemDirectoryHandle, game: Props['game'], buildId: string, file: FilterFileInfo) {
+  const current = await readFilterText(handle, file.name);
+  if (!current || !filterBelongsToGuide({ ...file, ...parseFilterHeader(current) }, game, buildId)) return false;
+  const backup = await readFilterText(handle, backupName(file.name));
+  if (backup !== null) {
+    const info = { ...file, ...parseFilterHeader(backup) };
+    if (isOwnedFilterFile(info, game) && !filterBelongsToGuide(info, game, buildId)) return false;
+  }
+  return true;
+}
+
+async function deleteGuideFilter({ game, buildId, file, folder, onStatus }: {
+  game: Props['game'];
+  buildId: string;
+  file: FilterFileInfo;
+  folder: Omit<FolderSyncState, 'files'> & { remove: (names: string[]) => Promise<void> };
+  onStatus: (message: string) => void;
+}) {
+  const handle = folder.handle;
+  if (!handle) return;
+  if (!window.confirm(`Remove ${file.name} and its ExileFoundry .bak copy from ${handle.name}?`)) return;
+  try {
+    if (!await isGuideFilterSafeToDelete(handle, game, buildId, file)) {
+      onStatus('Filter was left untouched because its guide or backup no longer matched.');
+      return;
+    }
+    await folder.remove([file.name]);
+    onStatus('');
+  } catch {
+    onStatus('Could not remove the local filter. Check folder access.');
+  }
 }
 
 function ClearGuideFilters({ game, buildId, folder, files, onStatus }: {
@@ -314,14 +354,7 @@ function ClearGuideFilters({ game, buildId, folder, files, onStatus }: {
       // and its backup before giving the names to the existing folder remover.
       const names: string[] = [];
       for (const file of files) {
-        const current = await readFilterText(handle, file.name);
-        if (!current || !filterBelongsToGuide({ ...file, ...parseFilterHeader(current) }, game, buildId)) continue;
-        const backup = await readFilterText(handle, backupName(file.name));
-        if (backup !== null) {
-          const info = { ...file, ...parseFilterHeader(backup) };
-          if (isOwnedFilterFile(info, game) && !filterBelongsToGuide(info, game, buildId)) continue;
-        }
-        names.push(file.name);
+        if (await isGuideFilterSafeToDelete(handle, game, buildId, file)) names.push(file.name);
       }
       if (names.length) await folder.remove(names);
       onStatus(names.length < files.length ? 'Some filters were left untouched because their guide or backup no longer matched.' : '');
@@ -415,10 +448,11 @@ function Poe1Files(props: Props) {
   const { status, statuses } = useSelectedFilterStatus(props.game, props.buildId, files, folder, locked);
   const download = () => { for (const file of files) downloadFilter(file.fileName, file.text); if (files.length > 1) setNotice('Multiple downloads requested. Your browser may ask you to allow them.'); };
   const save = () => void batch.save(files);
+  const removeFile = (file: FilterFileInfo) => void deleteGuideFilter({ game: props.game, buildId: props.buildId, file, folder: uiFolder, onStatus: setNotice });
   return <>
     <FilterRowHeader status={status} enabled={enabled} locked={locked} folder={folder} onDownload={download} onSave={save} />
     <FilterControls phases={['leveling', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
-    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} statuses={statuses} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={uiFolder} sync={sync} statuses={statuses} onDelete={removeFile} />
     {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no build-specific filter for the selected phase.</p>}
     <FolderSyncPanel compact statusActionsOnly title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}
@@ -472,10 +506,11 @@ function Poe2Files(props: Props) {
       files.length > 1 ? 'Multiple downloads requested. Your browser may ask you to allow them.' : results[0]?.message ?? '');
   };
   const save = () => void batch.save(files);
+  const removeFile = (file: FilterFileInfo) => void deleteGuideFilter({ game: props.game, buildId: props.buildId, file, folder: uiFolder, onStatus: setNotice });
   return <>
     <FilterRowHeader status={status} enabled={enabled} locked={locked} folder={folder} onDownload={download} onSave={save} />
     <FilterControls phases={['campaign', 'maps', 'endgame'] as const} choice={choice} recommended={recommendation} disabled={locked} />
-    <FilterFileList names={files.map((file) => file.fileName)} folder={folder} sync={sync} statuses={statuses} />
+    <FilterFileList names={files.map((file) => file.fileName)} folder={uiFolder} sync={sync} statuses={statuses} onDelete={removeFile} />
     {choice.phases.length > files.length && <p className="mt-1 text-[11px] text-red-300">This guide has no validated build-specific filter for the selected phase.</p>}
     <FolderSyncPanel compact statusActionsOnly title="Filters folder" folder={uiFolder} fileName={first?.fileName ?? ''} autoFileName={first?.fileName ?? ''} fileNamePrefix={POE2_FILTER_PREFIX} fileNameSuffix=".filter"
       downloadLabel={files.length > 1 ? `Download all (${files.length})` : 'Download .filter'} downloadDisabled={!enabled || locked}

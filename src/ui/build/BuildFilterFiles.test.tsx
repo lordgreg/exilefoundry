@@ -120,6 +120,50 @@ describe('BuildFilterFiles sync', () => {
     expect(remove).toHaveBeenCalledWith([artifacts[0]!.fileName]);
     expect(host.textContent).toContain('Some filters were left untouched');
   });
+
+  it('deletes one saved guide filter after confirmation and leaves the others alone', async () => {
+    const id = BUILDS[0]!.id;
+    const artifacts = [
+      generatePoe1BuildFilter(poe1BuildFilterState(id, 'leveling', 'soft')!),
+      generatePoe1BuildFilter(poe1BuildFilterState(id, 'endgame', 'uber')!),
+    ];
+    const files: FilterFileInfo[] = artifacts.map((artifact) => ({
+      name: artifact.fileName, ...parseFilterHeader(artifact.text), size: artifact.text.length, modified: 0,
+    }));
+    const disk = new Map(artifacts.map((artifact) => [artifact.fileName, artifact.text]));
+    const remove = vi.fn(async (_names: string[]) => undefined);
+    const handle = {
+      name: 'Path of Exile',
+      getFileHandle: async (name: string) => {
+        if (!disk.has(name)) throw new DOMException('Missing', 'NotFoundError');
+        return { getFile: async () => new File([disk.get(name)!], name) };
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    mocks.folder = {
+      supported: true, platform: 'linux', handle, permission: 'granted', files,
+      status: null, probe: 'ok', busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined,
+      write: async () => ({ ok: true, message: 'written' }),
+      autoWrite: async () => ({ ok: true }), remove, forget: async () => undefined,
+    };
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+    const confirm = vi.fn((_message: string) => false);
+    vi.stubGlobal('confirm', confirm);
+    cleanup.push(() => vi.unstubAllGlobals());
+    await act(async () => {
+      root.render(<BuildFilterFiles game="poe1" buildId={id} recommendedPhase="leveling" autoUpdate={false} syncRequest={0} onNotice={() => undefined} />);
+    });
+    const button = host.querySelector<HTMLButtonElement>(`button[aria-label="Delete ${artifacts[0]!.fileName}"]`)!;
+    await act(async () => { button.click(); });
+    expect(remove).not.toHaveBeenCalled();
+    expect(confirm.mock.calls[0]![0]).toContain(artifacts[0]!.fileName);
+    confirm.mockReturnValue(true);
+    await act(async () => { button.click(); });
+    expect(remove).toHaveBeenCalledWith([artifacts[0]!.fileName]);
+  });
 });
 
 describe('BuildFilterFiles batch export', () => {
