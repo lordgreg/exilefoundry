@@ -157,6 +157,45 @@ function parseBuildInfo(xml) {
   };
 }
 
+function allowedAscendancyAllocation(nodeIds, level, geometry, ascendancy) {
+  const limit = level < 22 ? 0 : level < 40 ? 2 : level < 60 ? 4 : level < 75 ? 6 : 8;
+  if (limit === 0) return [];
+  if (nodeIds.length <= limit) return nodeIds;
+  const nodes = geometry.nodes ?? [];
+  const allowed = new Set(nodeIds.map(String));
+  const start = nodes.find(
+    (node) => node.ascendancyName === ascendancy && (node.ascendancyStart || node.name === ascendancy),
+  );
+  if (!start) return nodeIds.slice(0, limit);
+  const adjacency = new Map();
+  const addEdge = (a, b) => {
+    if (!adjacency.has(a)) adjacency.set(a, new Set());
+    if (!adjacency.has(b)) adjacency.set(b, new Set());
+    adjacency.get(a).add(b);
+    adjacency.get(b).add(a);
+  };
+  for (const [a, b] of geometry.topologyEdges ?? []) addEdge(String(a), String(b));
+  for (const node of nodes) {
+    if (!allowed.has(String(node.id))) continue;
+    for (const connected of node.connections ?? []) {
+      if (allowed.has(String(connected))) addEdge(String(node.id), String(connected));
+    }
+  }
+  const selected = [];
+  const seen = new Set([String(start.id)]);
+  const queue = [String(start.id)];
+  for (let head = 0; head < queue.length && selected.length < limit; head += 1) {
+    for (const next of adjacency.get(queue[head]) ?? []) {
+      if (seen.has(next) || !allowed.has(next)) continue;
+      seen.add(next);
+      queue.push(next);
+      selected.push(Number(next));
+      if (selected.length >= limit) break;
+    }
+  }
+  return selected.length ? selected : nodeIds.slice(0, limit);
+}
+
 function parseSpec(xml, geometry, ascendancy) {
   const spec = xml.match(/<Spec ([^>]*)>/)?.[1] ?? '';
   const rawNodes = (spec.match(/nodes="([^"]*)"/)?.[1] ?? '').split(',').filter(Boolean);
@@ -335,8 +374,16 @@ function loadCaptureDirectory(path) {
 function selectTrace(entries, geometry) {
   const grouped = new Map();
   for (const [index, entry] of entries.entries()) {
-    const xml = decodePobXml(entry.pob);
-    const info = parseBuildInfo(xml);
+    let xml;
+    let info;
+    try {
+      xml = decodePobXml(entry.pob);
+      info = parseBuildInfo(xml);
+    } catch {
+      // A capture can include a malformed or empty skill-set row; skip it and
+      // keep the coherent trace candidates intact.
+      continue;
+    }
     const record = { entry, index, xml, info };
     if (!grouped.has(entry.alias)) grouped.set(entry.alias, []);
     grouped.get(entry.alias).push(record);
@@ -416,6 +463,40 @@ function loadOpeningGuide(className, ascendancy, outputPath) {
   return candidates[0]?.guide;
 }
 
+const ONE_HAND_CLASSES = new Set([
+  'One Hand Axe',
+  'One Hand Mace',
+  'One Hand Sword',
+  'Thrusting One Hand Sword',
+  'Wand',
+  'Sceptre',
+  'Spear',
+  'Dagger',
+  'Rune Dagger',
+  'Claw',
+  'Flail',
+  'Bow',
+]);
+
+function itemClassFor(base, items) {
+  return items.bases?.[base]?.itemClass ?? items.uniques?.[base]?.itemClass ?? base;
+}
+
+function hasMissingOffhand(gear, items) {
+  const bySlot = new Map(gear.map((item) => [item.slot, item]));
+  for (const [mainSlot, offhandSlot] of [
+    ['Weapon 1', 'Weapon 2'],
+    ['Weapon 1 Swap', 'Weapon 2 Swap'],
+  ]) {
+    const main = bySlot.get(mainSlot);
+    if (!main) continue;
+    if (ONE_HAND_CLASSES.has(itemClassFor(main.base, items)) && !bySlot.has(offhandSlot)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function deriveFamily(builds, primarySkill) {
   const config = String(builds.aggregates?.weaponConfigurations?.[0]?.name ?? '');
   if (/bow/i.test(config)) return 'bow';
@@ -462,8 +543,13 @@ function buildGuide(raw, geometry, items, outputPath) {
   const buildName = `${ascendancy} ${primarySkill}`;
   const firstLevel = trace.records[0].entry.level;
   const openingGuide = loadOpeningGuide(className, ascendancy, outputPath);
+  // Reuse only the generic pre-ascendancy opening from a matching authored
+  // guide. Steps from level 21 onward belong to that guide's own archetype and
+  // must not leak into a different captured variant.
   const openingSteps = openingGuide
-    ? flattenOpeningSteps(openingGuide).filter(({ step }) => step.level < firstLevel)
+    ? flattenOpeningSteps(openingGuide).filter(
+        ({ step }) => step.level < firstLevel && step.level < 21,
+      )
     : [];
 
   const roots = { leveling: [], maps: [], endgame: [] };
@@ -491,6 +577,11 @@ function buildGuide(raw, geometry, items, outputPath) {
   for (const record of trace.records) {
     const level = record.entry.level;
     const spec = parseSpec(record.xml, geometry, ascendancy);
+    const parsedGear = parsePobGear(record.xml, items);
+    if (hasMissingOffhand(parsedGear.gear, items)) {
+      // Skip incomplete equipment snapshots instead of inventing an offhand.
+      continue;
+    }
     const stepId = `level-${level}`;
     const root = rootForLevel(level);
     const step = {
@@ -507,10 +598,10 @@ function buildGuide(raw, geometry, items, outputPath) {
     };
     roots[root].push(step);
     checkpoints[stepId] = spec.normal;
-    if (level >= 22 && spec.ascendancy.length > 0) {
-      ascendancyAllocations[stepId] = spec.ascendancy;
+    const asc = allowedAscendancyAllocation(spec.ascendancy, level, geometry, ascendancy);
+    if (asc.length > 0) {
+      ascendancyAllocations[stepId] = asc;
     }
-    const parsedGear = parsePobGear(record.xml, items);
     if (parsedGear.gear.length) gear[stepId] = parsedGear.gear;
     if (parsedGear.charms.length) charms[stepId] = parsedGear.charms;
   }
