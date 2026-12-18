@@ -1,0 +1,2836 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "infiltrator-gas-arrow",
+  "name": "Infiltrator Gas Arrow",
+  "className": "Shadow",
+  "ascendancy": "Infiltrator",
+  "ascendancyId": "infiltrator",
+  "family": "bow",
+  "mainSkill": "Gas Arrow",
+  "summary": "Bow Gas Arrow Infiltrator that levels with cold skills, then switches to a Flame of Hope fire setup with Blazing Vortex and Projected Mirage behind hybrid evasion and energy shield.",
+  "funRatings": {
+    "smash": 6,
+    "boom": 8,
+    "survive": 5,
+    "combo": 8,
+    "active": 6,
+    "flow": 8,
+    "mastery": 7,
+    "spectacle": 8,
+    "progression": 5,
+    "variety": 8
+  },
+  "ratings": {
+    "tankiness": 6,
+    "singleTarget": 7,
+    "clear": 8,
+    "cost": 6,
+    "leveling": 5
+  },
+  "pros": [
+    {
+      "text": "Gas Arrow and Blazing Vortex cover clear and single-target",
+      "weight": 3
+    },
+    {
+      "text": "Projected Mirage repeats Gas Arrow for extra fire damage",
+      "weight": 2
+    },
+    {
+      "text": "Hybrid evasion and energy shield with Ghost Dance and Wind Dancer",
+      "weight": 2
+    },
+    {
+      "text": "Elemental Weakness and Frost Bomb add curse and exposure utility",
+      "weight": 2
+    },
+    {
+      "text": "The Flame of Hope grants Blazing Vortex without an extra socket cost",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "Switches from cold leveling skills to Gas Arrow late in the campaign",
+      "weight": 3
+    },
+    {
+      "text": "Requires The Flame of Hope unique bow for the mapped setup",
+      "weight": 3
+    },
+    {
+      "text": "Weapon-set swaps and several utility links add setup complexity",
+      "weight": 2
+    },
+    {
+      "text": "Attribute requirements and Spirit reservation need gear support",
+      "weight": 2
+    },
+    {
+      "text": "Hybrid evasion and energy shield gear leaves a smaller life pool",
+      "weight": 2
+    }
+  ],
+  "tree": {
+    "targets": [
+      "Flow Like Water",
+      "Target: Cadigan's Forge",
+      "Runic Ward",
+      "Cooldown Recovery Rate",
+      "Expert Planning",
+      "Mindful Awareness",
+      "Kite Runner",
+      "Harness the Elements",
+      "Spectral Ward",
+      "Sniper",
+      "Flow State",
+      "Catalysis"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-attack": [
+        7576,
+        10364,
+        14725,
+        33866,
+        34233,
+        36479,
+        36778,
+        42857,
+        49220
+      ],
+      "level-21": [
+        7576,
+        10364,
+        11604,
+        12925,
+        14725,
+        17088,
+        24647,
+        27910,
+        32683,
+        33866,
+        34233,
+        36479,
+        36778,
+        36931,
+        37691,
+        38676,
+        42750,
+        42857,
+        49220,
+        53149,
+        53938,
+        56045,
+        56453,
+        61196
+      ],
+      "level-69": [
+        144,
+        4664,
+        4959,
+        7576,
+        9421,
+        10364,
+        11604,
+        12611,
+        12925,
+        14446,
+        14725,
+        15975,
+        16387,
+        17088,
+        17854,
+        19722,
+        20380,
+        20916,
+        21336,
+        21746,
+        22713,
+        24647,
+        24958,
+        25700,
+        25971,
+        26598,
+        28086,
+        29408,
+        30643,
+        31765,
+        31888,
+        32155,
+        32701,
+        33866,
+        34233,
+        34300,
+        34912,
+        35901,
+        36479,
+        36778,
+        41096,
+        42750,
+        42857,
+        43691,
+        46782,
+        47976,
+        49220,
+        49652,
+        50121,
+        50635,
+        51741,
+        53287,
+        53698,
+        54557,
+        56045,
+        57088,
+        57821,
+        59538,
+        61196,
+        61246,
+        62464,
+        62984,
+        64213
+      ],
+      "level-87": [
+        1020,
+        7576,
+        7651,
+        8573,
+        10364,
+        10944,
+        11526,
+        11604,
+        11825,
+        12078,
+        12249,
+        12253,
+        12498,
+        12611,
+        12761,
+        12925,
+        14658,
+        14725,
+        15975,
+        16387,
+        17088,
+        17367,
+        21112,
+        21336,
+        21746,
+        21788,
+        24647,
+        24958,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        28061,
+        29408,
+        29517,
+        30132,
+        30341,
+        31433,
+        31888,
+        32701,
+        33366,
+        33729,
+        33866,
+        34015,
+        34233,
+        34300,
+        34324,
+        35696,
+        35878,
+        35901,
+        36479,
+        36778,
+        37389,
+        38993,
+        41877,
+        42794,
+        42805,
+        42857,
+        43691,
+        43877,
+        44204,
+        45712,
+        48116,
+        48198,
+        49220,
+        50884,
+        51522,
+        51741,
+        52361,
+        53771,
+        53941,
+        54631,
+        54984,
+        55193,
+        56045,
+        56493,
+        56838,
+        57821,
+        60505,
+        61196,
+        61356,
+        62984,
+        63888,
+        65009
+      ],
+      "level-90": [
+        1020,
+        7576,
+        7651,
+        8573,
+        10364,
+        10944,
+        11526,
+        11604,
+        11825,
+        12078,
+        12249,
+        12253,
+        12498,
+        12611,
+        12761,
+        12925,
+        14658,
+        14725,
+        15975,
+        16387,
+        17088,
+        17367,
+        19156,
+        21112,
+        21336,
+        21746,
+        21788,
+        24647,
+        24958,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        28061,
+        29408,
+        29517,
+        30132,
+        30341,
+        31433,
+        31683,
+        31888,
+        32671,
+        32701,
+        33366,
+        33729,
+        33866,
+        34015,
+        34233,
+        34300,
+        34324,
+        35696,
+        35878,
+        35901,
+        36479,
+        36778,
+        37389,
+        38993,
+        41877,
+        42794,
+        42805,
+        42857,
+        43691,
+        43877,
+        44204,
+        45712,
+        48116,
+        48198,
+        49220,
+        50884,
+        51522,
+        51741,
+        52361,
+        53771,
+        53941,
+        54631,
+        54984,
+        55193,
+        56045,
+        56493,
+        56838,
+        57821,
+        60505,
+        61196,
+        61356,
+        62984,
+        63888,
+        65009
+      ],
+      "level-92": [
+        3431,
+        5305,
+        7576,
+        7651,
+        8573,
+        10364,
+        10944,
+        11252,
+        11526,
+        11604,
+        11825,
+        12078,
+        12249,
+        12611,
+        12761,
+        12925,
+        13783,
+        14725,
+        15975,
+        16387,
+        17088,
+        17367,
+        19156,
+        19808,
+        21112,
+        21336,
+        21746,
+        21788,
+        24287,
+        24647,
+        24958,
+        25070,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        28061,
+        28992,
+        29408,
+        29517,
+        30695,
+        31433,
+        31683,
+        31888,
+        32671,
+        32701,
+        33366,
+        33729,
+        33866,
+        34015,
+        34233,
+        34300,
+        34324,
+        35878,
+        35901,
+        36479,
+        36634,
+        36778,
+        37389,
+        38993,
+        39911,
+        41877,
+        42794,
+        42805,
+        42857,
+        43082,
+        43691,
+        43877,
+        44204,
+        45712,
+        48116,
+        48198,
+        49220,
+        50884,
+        51522,
+        51741,
+        52361,
+        53771,
+        53941,
+        54984,
+        55193,
+        56045,
+        56493,
+        56838,
+        57821,
+        60505,
+        60764,
+        61196,
+        62984,
+        63888,
+        65009
+      ],
+      "level-94": [
+        3431,
+        5305,
+        7576,
+        7651,
+        8573,
+        10011,
+        10364,
+        10944,
+        11252,
+        11526,
+        11604,
+        11825,
+        11836,
+        11871,
+        12078,
+        12249,
+        12611,
+        12761,
+        12925,
+        14725,
+        15438,
+        15975,
+        16387,
+        17088,
+        17367,
+        17854,
+        19156,
+        19808,
+        21112,
+        21336,
+        21746,
+        21788,
+        24287,
+        24647,
+        24958,
+        25070,
+        26034,
+        26107,
+        26598,
+        27500,
+        28050,
+        28441,
+        29408,
+        29517,
+        30695,
+        31433,
+        31683,
+        31888,
+        32671,
+        32701,
+        32721,
+        33366,
+        33729,
+        33866,
+        34015,
+        34233,
+        34300,
+        34324,
+        35901,
+        36479,
+        36634,
+        36778,
+        38993,
+        39911,
+        41877,
+        42794,
+        42805,
+        42857,
+        43082,
+        43691,
+        43877,
+        44204,
+        45712,
+        48116,
+        48198,
+        49220,
+        51522,
+        51741,
+        52361,
+        53471,
+        53771,
+        53941,
+        53958,
+        54984,
+        55193,
+        56045,
+        56493,
+        56838,
+        57821,
+        60505,
+        60764,
+        61196,
+        62464,
+        62841,
+        62984,
+        63888,
+        65009
+      ]
+    },
+    "ascendancyAllocations": {
+      "level-69": [
+        36668,
+        38263,
+        56451,
+        58418
+      ],
+      "level-87": [
+        13317,
+        15622,
+        30803,
+        36668,
+        42151,
+        49902,
+        52001,
+        58418
+      ],
+      "level-90": [
+        13317,
+        15622,
+        30803,
+        36668,
+        42151,
+        49902,
+        52001,
+        58418
+      ],
+      "level-92": [
+        13317,
+        15622,
+        30803,
+        36668,
+        42151,
+        49902,
+        52001,
+        58418
+      ],
+      "level-94": [
+        1894,
+        13317,
+        15622,
+        27091,
+        36668,
+        42151,
+        49902,
+        58418
+      ]
+    }
+  },
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Quarterstaff starter and first uncut gem",
+          "summary": "Start on the quarterstaff with Killing Palm, then add Whirling Assault and the cold skill links that carry the first campaign checkpoints.",
+          "main": "Killing Palm",
+          "gems": [
+            {
+              "slot": "Starter",
+              "gems": [
+                "Killing Palm"
+              ]
+            }
+          ],
+          "watch": "Killing Palm needs a quarterstaff; Dexterity and Intelligence requirements increase with gem level. Take the early attribute nodes and keep the opening weapon updated.",
+          "goals": [
+            "Use the default quarterstaff attack until Killing Palm is equipped.",
+            "Buy a Wrapped or Long Quarterstaff and keep it current.",
+            "Do not spend a point at level 1; the tree starts at 2."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "quarterstaff",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "campaign-attack",
+          "level": 10,
+          "act": 1,
+          "band": "leveling",
+          "label": "Whirling Assault clears, Killing Palm finishes",
+          "summary": "The first nine points are attack damage and skill speed. Whirling Assault clears packs and Killing Palm finishes rares; both are Dexterity/Intelligence quarterstaff gems whose requirements rise with gem level, so the early +5 attribute smalls are part of the plan.",
+          "main": "Whirling Assault",
+          "gems": [
+            {
+              "slot": "Clear",
+              "gems": [
+                "Whirling Assault",
+                "Rapid Attacks I",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Single target",
+              "gems": [
+                "Killing Palm",
+                "Rapid Attacks I"
+              ]
+            }
+          ],
+          "watch": "Keep the quarterstaff updated and do not over-invest in weapon-specific nodes: the level 21 setup moves to a dagger and Herald of Ice.",
+          "goals": [
+            "Keep the Dexterity and Intelligence requirements of Whirling Assault and Killing Palm met as the gems level.",
+            "Take the attack damage and skill speed smalls before any defence.",
+            "Prepare the cold skill links and dagger base before level 21."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "quarterstaff",
+                "added physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "attack speed",
+                "life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "level-21",
+          "level": 21,
+          "act": 2,
+          "band": "leveling",
+          "label": "Cold setup: Herald of Ice and Frost Bomb",
+          "summary": "Herald of Ice with Elemental Armament I and Magnified Area I clears early packs; add Frost Bomb with Potent Exposure.",
+          "main": "Herald of Ice",
+          "gems": [
+            {
+              "slot": "Herald of Ice",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Herald of Ice",
+                "Elemental Armament I",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 21."
+          ],
+          "watch": "Herald of Ice needs Dexterity and Intelligence; keep a dagger base and enough attributes for Frost Bomb."
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "level-69",
+          "level": 69,
+          "act": 5,
+          "band": "maps",
+          "label": "Cold transition: Herald of Ice and curses",
+          "summary": "Keep Herald of Ice and layer Freezing Mark, Elemental Weakness and Frost Bomb while preparing the switch to a bow.",
+          "main": "Herald of Ice",
+          "gems": [
+            {
+              "slot": "Herald of Ice",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Herald of Ice",
+                "Elemental Armament II",
+                "Magnified Area I"
+              ]
+            },
+            {
+              "slot": "Elemental Weakness",
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Freezing Mark",
+              "gems": [
+                "Freezing Mark",
+                "Prolonged Duration I",
+                "Eternal Mark"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 69."
+          ],
+          "watch": "Keep resistances and attributes moving; Elemental Weakness and Frost Bomb need Intelligence."
+        },
+        {
+          "id": "level-87",
+          "level": 87,
+          "act": 5,
+          "band": "maps",
+          "label": "Gas Arrow comes online",
+          "summary": "Switch to Gas Arrow with Fire Attunement, Elemental Armament II, Fire Mastery and Longshot II; add Remnants of Kalguur and Wind Dancer.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Gas Arrow",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Fire Mastery",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Remnants of Kalguur",
+              "gems": [
+                "Remnants of Kalguur",
+                "Harmonic Remnants II"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Prolonged Duration II",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Elemental Weakness",
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Wind Dancer",
+                "Knockback",
+                "Clarity II"
+              ]
+            },
+            {
+              "slot": "Ghost Dance",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 87."
+          ],
+          "watch": "Gas Arrow needs Dexterity and a bow; The Flame of Hope is a unique bow, so verify its level requirement before switching."
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "level-90",
+          "level": 90,
+          "act": 5,
+          "band": "endgame",
+          "label": "Blazing Vortex and Projected Mirage online",
+          "summary": "Add Blazing Vortex, Projected Mirage, Shroud, Cadigan's Masterwork, Flamewalker and Leylines to the Gas Arrow setup.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Gas Arrow",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Heavy Projectiles II",
+                "Elemental Armament II",
+                "Fire Mastery",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Remnants of Kalguur",
+              "gems": [
+                "Remnants of Kalguur",
+                "Vitality II",
+                "Herbalism II",
+                "Precision II",
+                "Clarity II",
+                "Cool Headed"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Multishot II",
+                "Heavy Projectiles II",
+                "Durability II"
+              ]
+            },
+            {
+              "slot": "Flamewalker",
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Prolonged Duration II",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Elemental Weakness",
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Knockback"
+              ]
+            },
+            {
+              "slot": "Ghost Dance",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Shroud",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Shroud",
+                "Rapid Attacks II",
+                "Conceal"
+              ]
+            },
+            {
+              "slot": "Projected Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Leylines",
+              "gems": [
+                "Leylines"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork (2)",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex (2)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex"
+              ]
+            },
+            {
+              "slot": "Flamewalker (2)",
+              "gems": [
+                "Flamewalker"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 90."
+          ],
+          "watch": "Keep weapon-set assignments and Spirit reservation consistent for the added persistent skills."
+        },
+        {
+          "id": "level-92",
+          "level": 92,
+          "act": 5,
+          "band": "endgame",
+          "label": "Endgame links and Mana Remnants",
+          "summary": "Complete the Gas Arrow links with Vorana's Siege and add Mana Remnants for sustain.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Gas Arrow",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Heavy Projectiles II",
+                "Elemental Armament II",
+                "Vorana's Siege",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Remnants of Kalguur",
+              "gems": [
+                "Remnants of Kalguur",
+                "Vitality II",
+                "Herbalism II",
+                "Precision II",
+                "Clarity II",
+                "Cool Headed"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Multishot II",
+                "Heavy Projectiles II",
+                "Durability II"
+              ]
+            },
+            {
+              "slot": "Flamewalker",
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Prolonged Duration II",
+                "Potent Exposure",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Elemental Weakness",
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Knockback"
+              ]
+            },
+            {
+              "slot": "Mana Remnants",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II",
+                "Abundant Remnants II",
+                "Khatal's Rejuvenation",
+                "Remnant Potency"
+              ]
+            },
+            {
+              "slot": "Shroud",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Shroud",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Ghost Dance",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Projected Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork (2)",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Leylines",
+              "gems": [
+                "Leylines"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex (2)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex"
+              ]
+            },
+            {
+              "slot": "Flamewalker (2)",
+              "gems": [
+                "Flamewalker"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 92."
+          ],
+          "watch": "Check mana sustain and Spirit after adding Mana Remnants."
+        },
+        {
+          "id": "level-94",
+          "level": 94,
+          "act": 5,
+          "band": "endgame",
+          "label": "Endgame tree and mapped gear",
+          "summary": "Endgame tree and full Gas Arrow/Blazing Vortex links with the mapped evasion and energy shield gear.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Gas Arrow",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Heavy Projectiles II",
+                "Elemental Armament II",
+                "Vorana's Siege",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Remnants of Kalguur",
+              "gems": [
+                "Remnants of Kalguur",
+                "Vitality II",
+                "Herbalism II",
+                "Precision II",
+                "Clarity II",
+                "Cool Headed"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Multishot II",
+                "Heavy Projectiles II",
+                "Durability II"
+              ]
+            },
+            {
+              "slot": "Flamewalker",
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Frost Bomb",
+              "gems": [
+                "Frost Bomb",
+                "Prolonged Duration II",
+                "Potent Exposure",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Elemental Weakness",
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Wind Dancer",
+              "gems": [
+                "Wind Dancer",
+                "Knockback"
+              ]
+            },
+            {
+              "slot": "Mana Remnants",
+              "gems": [
+                "Mana Remnants",
+                "Harmonic Remnants II",
+                "Abundant Remnants II",
+                "Khatal's Rejuvenation",
+                "Remnant Potency"
+              ]
+            },
+            {
+              "slot": "Shroud",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Shroud",
+                "Rapid Attacks II"
+              ]
+            },
+            {
+              "slot": "Ghost Dance",
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Projected Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Cadigan's Masterwork (2)",
+              "gems": [
+                "Cadigan's Masterwork"
+              ]
+            },
+            {
+              "slot": "Leylines",
+              "gems": [
+                "Leylines"
+              ]
+            },
+            {
+              "slot": "Blazing Vortex (2)",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex"
+              ]
+            },
+            {
+              "slot": "Flamewalker (2)",
+              "gems": [
+                "Flamewalker"
+              ]
+            }
+          ],
+          "goals": [
+            "Verify attribute requirements, resistances and Spirit for level 94."
+          ],
+          "watch": "Verify attribute requirements, resistance caps and Spirit reservation before committing to the endgame setup."
+        }
+      ]
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "blind-effect",
+      "award": 1
+    },
+    {
+      "node": "runic-ward",
+      "award": 1
+    },
+    {
+      "node": "target-cadigans-forge",
+      "award": 2
+    },
+    {
+      "node": "stolen-sight",
+      "award": 2
+    },
+    {
+      "node": "cooldown-recovery-rate",
+      "award": 3
+    },
+    {
+      "node": "the-grand-heist",
+      "award": 3
+    },
+    {
+      "node": "expert-planning",
+      "award": 4
+    }
+  ],
+  "guide": {
+    "summary": {
+      "text": "A Shadow Infiltrator that opens on quarterstaff and cold skills before moving to a bow at maps. Gas Arrow becomes the main skill once The Flame of Hope and the required attributes are available; Blazing Vortex, Projected Mirage, curses and exposure cover bosses while Ghost Dance, Wind Dancer and hybrid evasion and energy shield gear keep the character alive.",
+      "facts": [
+        "Gas Arrow scales fire damage with Elemental Armament, Fire Attunement and Fire Mastery.",
+        "The Flame of Hope grants Blazing Vortex; Projected Mirage repeats Gas Arrow."
+      ]
+    },
+    "leveling": {
+      "text": "Start with Killing Palm and Whirling Assault, then move to Herald of Ice and Frost Bomb. Continue with cold skills, Elemental Weakness and Frost Bomb through early maps; keep Dexterity and Intelligence moving for the upcoming bow and curse links. Switch to Gas Arrow when The Flame of Hope and its supports are ready at level 87.",
+      "facts": [
+        "Killing Palm and Whirling Assault carry the opening quarterstaff levels.",
+        "Herald of Ice carries the level 21 and level 69 checkpoints before the bow switch."
+      ]
+    },
+    "maps": {
+      "text": "Use Gas Arrow with fire conversion and Elemental Armament supports, keep Remnants of Kalguur and the persistent defensive skills active, and apply Elemental Weakness and Frost Bomb before packs and bosses. Upgrade the rare quiver, hybrid evasion and energy shield armour and resistances as you move from maps into endgame.",
+      "facts": [
+        "Gas Arrow becomes the main skill at level 87 with Remnants of Kalguur active.",
+        "Hybrid evasion and energy shield gear supports Ghost Dance and Wind Dancer."
+      ]
+    },
+    "bossing": {
+      "text": "Apply Elemental Weakness and Frost Bomb, then maintain Gas Arrow while Blazing Vortex and Projected Mirage add extra fire damage. Add Mana Remnants for sustain and keep Spirit reservation and weapon-set assignments consistent as the setup fills out.",
+      "facts": [
+        "Blazing Vortex and Projected Mirage add fire damage alongside Gas Arrow.",
+        "Mana Remnants and Elemental Weakness are part of the endgame utility setup."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-18",
+      "notes": [
+        "Added the Infiltrator Gas Arrow build guide."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-18",
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Wrapped Quarterstaff",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      }
+    ],
+    "campaign-attack": [
+      {
+        "slot": "Weapon 1",
+        "base": "Long Quarterstaff",
+        "rarity": "MAGIC",
+        "ilvl": 4,
+        "budget": "authored",
+        "mods": [
+          "Adds 3 to 6 Physical Damage",
+          "8% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+25 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+20 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+15 to maximum Life"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "Adds 1 to 2 Physical Damage to Attacks"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 8,
+        "budget": "authored",
+        "mods": [
+          "+10 to maximum Life"
+        ]
+      }
+    ],
+    "level-21": [
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Crone Knife",
+        "rarity": "NORMAL",
+        "ilvl": 5,
+        "budget": "generated",
+        "mods": []
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Crone Knife",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "generated",
+        "mods": [
+          "Adds 1 to 4 Lightning Damage",
+          "Gain 3 Mana per enemy killed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Visored Helm",
+        "rarity": "RARE",
+        "ilvl": 20,
+        "budget": "generated",
+        "mods": [
+          "19% increased Armour and Evasion",
+          "+25 to Accuracy Rating",
+          "+14 to maximum Life",
+          "+11 to Strength",
+          "+5 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Mail Vestments",
+        "rarity": "RARE",
+        "ilvl": 24,
+        "budget": "generated",
+        "mods": [
+          "+3 to Armour",
+          "+3 to maximum Energy Shield",
+          "26% increased Armour and Energy Shield",
+          "+7 to maximum Life",
+          "+6% to Fire Resistance",
+          "+10% to Cold Resistance",
+          "12 to 21 Physical Thorns damage"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Stitched Gloves",
+        "rarity": "RARE",
+        "ilvl": 17,
+        "budget": "generated",
+        "mods": [
+          "+26 to maximum Energy Shield",
+          "31% increased Energy Shield",
+          "Adds 4 to 5 Cold damage to Attacks",
+          "+10% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Threaded Shoes",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "generated",
+        "mods": [
+          "10% increased Movement Speed",
+          "+11 to maximum Life",
+          "+8 to Dexterity",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 9,
+        "budget": "generated",
+        "mods": [
+          "+10 to Intelligence",
+          "+17 to maximum Mana",
+          "+8% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 11,
+        "budget": "generated",
+        "mods": [
+          "Adds 1 to 4 Physical Damage to Attacks",
+          "Adds 4 to 7 Cold damage to Attacks",
+          "+8 to Strength"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "generated",
+        "mods": [
+          "Adds 1 to 4 Physical Damage to Attacks",
+          "Adds 1 to 5 Lightning damage to Attacks",
+          "+8 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "RARE",
+        "ilvl": 7,
+        "budget": "generated",
+        "mods": [
+          "Has 1 Charm Slot",
+          "39% increased Life Recovery from Flasks",
+          "+20 to Armour",
+          "7% increased Flask Mana Recovery rate",
+          "+6 to Strength",
+          "Flasks gain 0.3 charges per Second"
+        ]
+      }
+    ],
+    "level-69": [
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Crone Knife",
+        "rarity": "NORMAL",
+        "ilvl": 5,
+        "budget": "generated",
+        "mods": []
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Crone Knife",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "generated",
+        "mods": [
+          "Adds 1 to 4 Lightning Damage",
+          "Gain 3 Mana per enemy killed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Solid Mask",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "generated",
+        "mods": [
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+10% to Fire Resistance",
+          "+72 to Evasion Rating",
+          "+22 to maximum Energy Shield",
+          "28% increased Evasion and Energy Shield",
+          "+31 to maximum Life",
+          "18% increased Rarity of Items found",
+          "+30% to Cold Resistance",
+          "+29% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Furtive Wraps",
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "generated",
+        "mods": [
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+6 to Strength",
+          "+35 to Evasion Rating",
+          "+10 to maximum Energy Shield",
+          "+97 to maximum Life",
+          "+20% to Cold Resistance",
+          "+28% to Lightning Resistance",
+          "+11% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Bladed Shoes",
+        "rarity": "RARE",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "+30 to maximum Life",
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "30% increased Movement Speed",
+          "33% increased Evasion and Energy Shield",
+          "+113 to maximum Life",
+          "25% reduced Attribute Requirements",
+          "+35% to Lightning Resistance",
+          "+331 to Stun Threshold"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 55,
+        "budget": "generated",
+        "mods": [
+          "+6 to all Attributes",
+          "22% increased Armour",
+          "34% increased maximum Energy Shield",
+          "+27 to maximum Life",
+          "+2 to Level of all Trap Skills",
+          "46% increased Mana Regeneration Rate",
+          "+32% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "generated",
+        "mods": [
+          "+23% to Lightning Resistance",
+          "+39 to Accuracy Rating",
+          "+112 to maximum Life",
+          "+20 to maximum Mana",
+          "+14 to Strength",
+          "+14% to all Elemental Resistances",
+          "Gain 5 Mana per enemy killed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "generated",
+        "mods": [
+          "+23% to Fire Resistance",
+          "+76 to maximum Mana",
+          "+7 to Strength",
+          "+22% to Fire Resistance",
+          "+19% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "generated",
+        "mods": [
+          "Has 2 Charm Slots",
+          "12% reduced Charm Charges used",
+          "+126 to maximum Life",
+          "+91 to maximum Mana",
+          "+33% to Cold Resistance",
+          "15% increased Flask Charges gained",
+          "Flasks gain 0.5 charges per Second",
+          "+34% to Fire Resistance"
+        ]
+      }
+    ],
+    "level-87": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "generated",
+        "mods": [
+          "Bonded: 20% increased Projectile Speed",
+          "Bow Attacks fire an additional Arrow",
+          "Bonded: +2% to Maximum Fire Resistance",
+          "Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Grants Skill: Level 15 Blazing Vortex",
+          "Adds 181 to 477 Fire Damage",
+          "14% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other",
+          "Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+          "Ignites you inflict deal Damage 77% faster",
+          "Avatar of Fire"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Penetrating Quiver",
+        "rarity": "RARE",
+        "ilvl": 81,
+        "budget": "generated",
+        "mods": [
+          "+100% Surpassing chance to Pierce a target",
+          "Adds 10 to 20 Physical Damage to Attacks",
+          "Adds 24 to 34 Fire damage to Attacks",
+          "Adds 2 to 35 Lightning damage to Attacks",
+          "28% increased Critical Hit Chance for Attacks",
+          "+31 to Dexterity",
+          "Gain 12 Mana per enemy killed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Solid Mask",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "generated",
+        "mods": [
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+18% to Cold Resistance",
+          "+72 to Evasion Rating",
+          "+22 to maximum Energy Shield",
+          "28% increased Evasion and Energy Shield",
+          "+31 to maximum Life",
+          "18% increased Rarity of Items found",
+          "+30% to Cold Resistance",
+          "+29% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Engraved Bracers",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "generated",
+        "mods": [
+          "+60 to maximum Life",
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "Adds 11 to 24 Fire damage to Attacks",
+          "+200 to Accuracy Rating",
+          "+125 to maximum Life",
+          "16% increased Attack Speed",
+          "+32% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "5% increased Movement Speed",
+          "Bonded: 10% increased Cooldown Recovery Rate",
+          "Grants Skill: Level 16 Flamewalker",
+          "20% increased Movement Speed",
+          "+55 to Armour",
+          "+58 to maximum Life",
+          "+28% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "RARE",
+        "ilvl": 53,
+        "budget": "generated",
+        "mods": [
+          "+13 to Dexterity",
+          "+68 to maximum Life",
+          "+64 to maximum Mana",
+          "+46 to Spirit",
+          "+1 to Level of all Projectile Skills",
+          "+18 to Intelligence",
+          "+23% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Topaz Ring",
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "generated",
+        "mods": [
+          "+23% to Lightning Resistance",
+          "+39 to Accuracy Rating",
+          "+112 to maximum Life",
+          "+20 to maximum Mana",
+          "+14 to Strength",
+          "+14% to all Elemental Resistances",
+          "Gain 5 Mana per enemy killed"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Ruby Ring",
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "generated",
+        "mods": [
+          "+23% to Fire Resistance",
+          "+76 to maximum Mana",
+          "+7 to Strength",
+          "+22% to Fire Resistance",
+          "+19% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Ornate Belt",
+        "rarity": "RARE",
+        "ilvl": 68,
+        "budget": "generated",
+        "mods": [
+          "Has 2 Charm Slots",
+          "12% reduced Charm Charges used",
+          "+126 to maximum Life",
+          "+91 to maximum Mana",
+          "+33% to Cold Resistance",
+          "15% increased Flask Charges gained",
+          "Flasks gain 0.5 charges per Second",
+          "+34% to Fire Resistance"
+        ]
+      }
+    ],
+    "level-90": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "generated",
+        "mods": [
+          "Bonded: 20% increased Projectile Speed",
+          "Bow Attacks fire an additional Arrow",
+          "Bonded: +2% to Maximum Fire Resistance",
+          "Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Grants Skill: Level 15 Blazing Vortex",
+          "Adds 170 to 495 Fire Damage",
+          "14% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other",
+          "Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+          "Ignites you inflict deal Damage 71% faster",
+          "Avatar of Fire"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Drillneck",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "generated",
+        "mods": [
+          "+100% Surpassing chance to Pierce a target",
+          "+80 to maximum Life",
+          "10% increased Attack Speed",
+          "Gain Deflection Rating equal to 30% of Evasion Rating",
+          "Attack Projectiles Return if they Pierced at least 2 times",
+          "Projectiles deal 58% increased Damage with Hits for each time they have Pierced",
+          "Projectiles have 45% increased Critical Hit chance for each time they have Pierced"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Charged Dirk",
+        "rarity": "RARE",
+        "ilvl": 66,
+        "budget": "generated",
+        "mods": [
+          "Impales inflicted with this Weapon are Electrified",
+          "63% increased Physical Damage",
+          "+142 to Accuracy Rating",
+          "+29 to Intelligence",
+          "Gain 27 Mana per enemy killed",
+          "26% increased Magnitude of Damaging Ailments you inflict"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Hexed Blade",
+        "rarity": "RARE",
+        "ilvl": 72,
+        "budget": "generated",
+        "mods": [
+          "52% increased Physical Damage",
+          "Adds 17 to 29 Cold Damage",
+          "Adds 2 to 49 Lightning Damage",
+          "+29 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "20% increased Armour, Evasion and Energy Shield",
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+72 to maximum Energy Shield",
+          "103% increased Energy Shield",
+          "+31 to maximum Mana",
+          "+7% to Fire Resistance",
+          "+32% to Cold Resistance",
+          "+36% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Sleek Jacket",
+        "rarity": "RARE",
+        "ilvl": 79,
+        "budget": "generated",
+        "mods": [
+          "40% increased Armour, Evasion and Energy Shield",
+          "Bonded: +40 to maximum Life",
+          "Bonded: +40 to maximum Mana",
+          "+157 to Evasion Rating",
+          "+44 to maximum Energy Shield",
+          "110% increased Evasion and Energy Shield",
+          "+30 to Dexterity",
+          "+38% to Fire Resistance",
+          "34% increased Evasion and Energy Shield",
+          "+40 to maximum Life",
+          "+34% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Engraved Bracers",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "generated",
+        "mods": [
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+18% to Cold Resistance",
+          "Adds 11 to 24 Fire damage to Attacks",
+          "+200 to Accuracy Rating",
+          "+125 to maximum Life",
+          "16% increased Attack Speed",
+          "+21% to Chaos Resistance",
+          "+24% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "5% increased Movement Speed",
+          "Bonded: 10% increased Cooldown Recovery Rate",
+          "Grants Skill: Level 16 Flamewalker",
+          "20% increased Movement Speed",
+          "+55 to Armour",
+          "+58 to maximum Life",
+          "+28% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Jade Amulet",
+        "rarity": "RARE",
+        "ilvl": 53,
+        "budget": "generated",
+        "mods": [
+          "+13 to Dexterity",
+          "+68 to maximum Life",
+          "+64 to maximum Mana",
+          "+46 to Spirit",
+          "+1 to Level of all Projectile Skills",
+          "+18 to Intelligence",
+          "+16% to Chaos Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "generated",
+        "mods": [
+          "+10% to all Elemental Resistances",
+          "Adds 15 to 29 Fire damage to Attacks",
+          "29% increased Lightning Damage",
+          "+136 to maximum Life",
+          "+12% to all Elemental Resistances",
+          "+14% to Lightning and Chaos Resistances",
+          "+31% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "generated",
+        "mods": [
+          "+7% to Chaos Resistance",
+          "Adds 15 to 26 Fire damage to Attacks",
+          "+107 to Evasion Rating",
+          "+122 to maximum Life",
+          "+32 to Intelligence",
+          "+31% to Cold Resistance",
+          "17% increased Mana Regeneration Rate",
+          "10% increased Light Radius"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Utility Belt",
+        "rarity": "RARE",
+        "ilvl": 74,
+        "budget": "generated",
+        "mods": [
+          "Has 2 Charm Slots",
+          "20% of Flask Recovery applied Instantly",
+          "+177 to maximum Life",
+          "15% increased Flask Mana Recovery rate",
+          "15% increased Charm Effect Duration",
+          "+22 to Strength",
+          "+35% to Lightning Resistance",
+          "+34% to Cold Resistance"
+        ]
+      }
+    ],
+    "level-92": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "generated",
+        "mods": [
+          "Bonded: 20% increased Projectile Speed",
+          "Bow Attacks fire an additional Arrow",
+          "Bonded: +2% to Maximum Fire Resistance",
+          "Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Grants Skill: Level 15 Blazing Vortex",
+          "Adds 170 to 495 Fire Damage",
+          "14% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other",
+          "Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+          "Ignites you inflict deal Damage 71% faster",
+          "Avatar of Fire"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Drillneck",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "generated",
+        "mods": [
+          "+100% Surpassing chance to Pierce a target",
+          "+80 to maximum Life",
+          "10% increased Attack Speed",
+          "Gain Deflection Rating equal to 30% of Evasion Rating",
+          "Attack Projectiles Return if they Pierced at least 2 times",
+          "Projectiles deal 58% increased Damage with Hits for each time they have Pierced",
+          "Projectiles have 45% increased Critical Hit chance for each time they have Pierced"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Charged Dirk",
+        "rarity": "RARE",
+        "ilvl": 66,
+        "budget": "generated",
+        "mods": [
+          "Impales inflicted with this Weapon are Electrified",
+          "63% increased Physical Damage",
+          "+142 to Accuracy Rating",
+          "+29 to Intelligence",
+          "Gain 27 Mana per enemy killed",
+          "26% increased Magnitude of Damaging Ailments you inflict"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Hexed Blade",
+        "rarity": "RARE",
+        "ilvl": 72,
+        "budget": "generated",
+        "mods": [
+          "52% increased Physical Damage",
+          "Adds 17 to 29 Cold Damage",
+          "Adds 2 to 49 Lightning Damage",
+          "+29 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "20% increased Armour, Evasion and Energy Shield",
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+72 to maximum Energy Shield",
+          "103% increased Energy Shield",
+          "+31 to maximum Mana",
+          "+7% to Fire Resistance",
+          "+32% to Cold Resistance",
+          "+36% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Sleek Jacket",
+        "rarity": "RARE",
+        "ilvl": 79,
+        "budget": "generated",
+        "mods": [
+          "40% increased Armour, Evasion and Energy Shield",
+          "Bonded: +40 to maximum Life",
+          "Bonded: +40 to maximum Mana",
+          "+157 to Evasion Rating",
+          "+44 to maximum Energy Shield",
+          "110% increased Evasion and Energy Shield",
+          "+30 to Dexterity",
+          "+38% to Fire Resistance",
+          "34% increased Evasion and Energy Shield",
+          "+40 to maximum Life",
+          "+34% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Engraved Bracers",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "generated",
+        "mods": [
+          "+13% to Chaos Resistance",
+          "90% increased Evasion Rating",
+          "Adds 11 to 24 Fire damage to Attacks",
+          "+125 to maximum Life",
+          "16% increased Attack Speed",
+          "+21% to Chaos Resistance",
+          "+24% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "5% increased Movement Speed",
+          "Bonded: 10% increased Cooldown Recovery Rate",
+          "Grants Skill: Level 16 Flamewalker",
+          "20% increased Movement Speed",
+          "+55 to Armour",
+          "+58 to maximum Life",
+          "+28% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 81,
+        "budget": "generated",
+        "mods": [
+          "Allocates Explosive Impact",
+          "+11 to Spirit",
+          "+3 to Level of all Projectile Skills",
+          "+153 to maximum Life",
+          "+45 to Spirit",
+          "+22 to all Attributes",
+          "+13% to Cold and Chaos Resistances",
+          "23% increased Global Armour, Evasion and Energy Shield"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "generated",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "Adds 18 to 34 Fire damage to Attacks",
+          "29% increased Lightning Damage",
+          "+136 to maximum Life",
+          "+14% to all Elemental Resistances",
+          "+14% to Lightning and Chaos Resistances",
+          "+37% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "generated",
+        "mods": [
+          "+7% to Chaos Resistance",
+          "Adds 15 to 26 Fire damage to Attacks",
+          "+107 to Evasion Rating",
+          "+122 to maximum Life",
+          "+32 to Intelligence",
+          "+31% to Cold Resistance",
+          "17% increased Mana Regeneration Rate",
+          "10% increased Light Radius"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Utility Belt",
+        "rarity": "RARE",
+        "ilvl": 74,
+        "budget": "generated",
+        "mods": [
+          "Has 2 Charm Slots",
+          "20% of Flask Recovery applied Instantly",
+          "+177 to maximum Life",
+          "15% increased Flask Mana Recovery rate",
+          "15% increased Charm Effect Duration",
+          "+22 to Strength",
+          "+35% to Lightning Resistance",
+          "+34% to Cold Resistance"
+        ]
+      }
+    ],
+    "level-94": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 67,
+        "budget": "generated",
+        "mods": [
+          "Bonded: 20% increased Projectile Speed",
+          "Bow Attacks fire an additional Arrow",
+          "Bonded: +2% to Maximum Fire Resistance",
+          "Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Grants Skill: Level 15 Blazing Vortex",
+          "Adds 170 to 495 Fire Damage",
+          "14% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other",
+          "Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+          "Ignites you inflict deal Damage 71% faster",
+          "Avatar of Fire"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Primed Quiver",
+        "rarity": "RARE",
+        "ilvl": 84,
+        "budget": "generated",
+        "mods": [
+          "9% increased Attack Speed",
+          "Adds 14 to 23 Cold damage to Attacks",
+          "40% increased Projectile Speed",
+          "+1 to Level of all Projectile Skills",
+          "+26 to Dexterity",
+          "Bow Attacks have +29% Surpassing chance to fire an additional Projectile",
+          "38% increased Damage with Bow Skills"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Charged Dirk",
+        "rarity": "RARE",
+        "ilvl": 66,
+        "budget": "generated",
+        "mods": [
+          "Impales inflicted with this Weapon are Electrified",
+          "63% increased Physical Damage",
+          "+142 to Accuracy Rating",
+          "+29 to Intelligence",
+          "Gain 27 Mana per enemy killed",
+          "26% increased Magnitude of Damaging Ailments you inflict"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Hexed Blade",
+        "rarity": "RARE",
+        "ilvl": 72,
+        "budget": "generated",
+        "mods": [
+          "52% increased Physical Damage",
+          "Adds 17 to 29 Cold Damage",
+          "Adds 2 to 49 Lightning Damage",
+          "+29 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "20% increased Armour, Evasion and Energy Shield",
+          "Bonded: +20 to maximum Life",
+          "Bonded: +20 to maximum Mana",
+          "+72 to maximum Energy Shield",
+          "103% increased Energy Shield",
+          "+31 to maximum Mana",
+          "+7% to Fire Resistance",
+          "+32% to Cold Resistance",
+          "+36% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Sleek Jacket",
+        "rarity": "RARE",
+        "ilvl": 79,
+        "budget": "generated",
+        "mods": [
+          "40% increased Armour, Evasion and Energy Shield",
+          "Bonded: +40 to maximum Life",
+          "Bonded: +40 to maximum Mana",
+          "+157 to Evasion Rating",
+          "+44 to maximum Energy Shield",
+          "110% increased Evasion and Energy Shield",
+          "+30 to Dexterity",
+          "+38% to Fire Resistance",
+          "34% increased Evasion and Energy Shield",
+          "+40 to maximum Life",
+          "+34% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Engraved Bracers",
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "generated",
+        "mods": [
+          "+13% to Chaos Resistance",
+          "90% increased Evasion Rating",
+          "Adds 11 to 24 Fire damage to Attacks",
+          "+125 to maximum Life",
+          "16% increased Attack Speed",
+          "+21% to Chaos Resistance",
+          "+24% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "5% increased Movement Speed",
+          "Bonded: 10% increased Cooldown Recovery Rate",
+          "Grants Skill: Level 16 Flamewalker",
+          "20% increased Movement Speed",
+          "+55 to Armour",
+          "+58 to maximum Life",
+          "+28% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 81,
+        "budget": "generated",
+        "mods": [
+          "Allocates Explosive Impact",
+          "+11 to Spirit",
+          "+3 to Level of all Projectile Skills",
+          "+153 to maximum Life",
+          "+45 to Spirit",
+          "+22 to all Attributes",
+          "+13% to Cold and Chaos Resistances",
+          "23% increased Global Armour, Evasion and Energy Shield"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 78,
+        "budget": "generated",
+        "mods": [
+          "+12% to all Elemental Resistances",
+          "Adds 18 to 34 Fire damage to Attacks",
+          "29% increased Lightning Damage",
+          "+136 to maximum Life",
+          "+14% to all Elemental Resistances",
+          "+14% to Lightning and Chaos Resistances",
+          "+37% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Amethyst Ring",
+        "rarity": "RARE",
+        "ilvl": 77,
+        "budget": "generated",
+        "mods": [
+          "+7% to Chaos Resistance",
+          "Adds 15 to 26 Fire damage to Attacks",
+          "+107 to Evasion Rating",
+          "+122 to maximum Life",
+          "+32 to Intelligence",
+          "+31% to Cold Resistance",
+          "17% increased Mana Regeneration Rate",
+          "10% increased Light Radius"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Utility Belt",
+        "rarity": "RARE",
+        "ilvl": 74,
+        "budget": "generated",
+        "mods": [
+          "Has 2 Charm Slots",
+          "20% of Flask Recovery applied Instantly",
+          "+177 to maximum Life",
+          "15% increased Flask Mana Recovery rate",
+          "15% increased Charm Effect Duration",
+          "+22 to Strength",
+          "+35% to Lightning Resistance",
+          "+34% to Cold Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-start": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "MAGIC",
+        "ilvl": 5,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Cold Damage"
+        ]
+      }
+    ],
+    "level-21": [
+      {
+        "slot": "Charm 1",
+        "base": "Sapphire Charm",
+        "rarity": "NORMAL",
+        "ilvl": 11,
+        "budget": "generated",
+        "mods": [
+          "Used when you take Cold damage from a Hit"
+        ]
+      }
+    ],
+    "level-69": [
+      {
+        "slot": "Charm 1",
+        "base": "Antidote Charm",
+        "rarity": "NORMAL",
+        "ilvl": 68,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Poisoned"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 37,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Frozen",
+          "15% reduced Charges per use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Ignited",
+          "55% increased maximum Charges"
+        ]
+      }
+    ],
+    "level-87": [
+      {
+        "slot": "Charm 1",
+        "base": "Silver Charm",
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "generated",
+        "mods": [
+          "Used when you are affected by a Slow",
+          "Recover 100 Mana when Used",
+          "47% increased Charges gained"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 37,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Frozen",
+          "Also grants 50 Guard",
+          "15% reduced Charges per use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Ignited",
+          "20% increased Duration",
+          "55% increased maximum Charges"
+        ]
+      }
+    ],
+    "level-90": [
+      {
+        "slot": "Charm 1",
+        "base": "The Fall of the Axe",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "Used when you are affected by a Slow",
+          "Grants Onslaught during effect"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 37,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Frozen",
+          "Also grants 50 Guard",
+          "15% reduced Charges per use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Ignited",
+          "20% increased Duration",
+          "55% increased maximum Charges"
+        ]
+      }
+    ],
+    "level-92": [
+      {
+        "slot": "Charm 1",
+        "base": "The Fall of the Axe",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "Used when you are affected by a Slow",
+          "Grants Onslaught during effect"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Nascent Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Frozen",
+          "25% Chance to gain a charge when you kill an enemy",
+          "Energy Shield Recharge starts on use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Ignited",
+          "20% increased Duration",
+          "55% increased maximum Charges"
+        ]
+      }
+    ],
+    "level-94": [
+      {
+        "slot": "Charm 1",
+        "base": "The Fall of the Axe",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "generated",
+        "mods": [
+          "Used when you are affected by a Slow",
+          "Grants Onslaught during effect"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Nascent Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 73,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Frozen",
+          "25% Chance to gain a charge when you kill an enemy",
+          "Energy Shield Recharge starts on use"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 69,
+        "budget": "generated",
+        "mods": [
+          "Used when you become Ignited",
+          "20% increased Duration",
+          "55% increased maximum Charges"
+        ]
+      }
+    ]
+  }
+}

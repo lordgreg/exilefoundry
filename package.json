@@ -69,12 +69,7 @@
     "tree:extract:poe2": "node scripts/extract-poe2-tree.mjs",
     "items:extract:poe2": "node scripts/extract-poe2-items.mjs",
     "quest-rewards:build": "node scripts/build-quest-rewards.mjs",
-    "evidence:import:poe1": "python3 scripts/evidence/cli.py import poe1",
-    "evidence:analyze:poe1": "python3 scripts/evidence/cli.py analyze poe1",
-    "evidence:compare:poe1": "python3 scripts/evidence/cli.py compare poe1",
-    "evidence:import:poe2": "python3 scripts/evidence/cli.py import poe2",
-    "evidence:analyze:poe2": "python3 scripts/evidence/cli.py analyze poe2",
-    "evidence:compare:poe2": "python3 scripts/evidence/cli.py compare poe2"
+    "import": "node scripts/build-wizard/import-variant.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
