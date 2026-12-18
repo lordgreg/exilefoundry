@@ -5,7 +5,7 @@ import type {
   SlotSpec,
 } from '../core/archetypes/types.ts';
 import { getAscendancy } from './ascendancies.ts';
-import { getBuildEntry } from './builds.ts';
+import { getBuildEntry, getBuildFilterProfile } from './builds.ts';
 import { getFamily } from './families.ts';
 import { isValidSelection } from './index.ts';
 import { ECONOMY } from '../core/data/economy.ts';
@@ -135,9 +135,9 @@ export function resolveScratch(selection: BuildSelection): Archetype {
 
 /**
  * A build's phase gear profile. It starts from the ascendancy's default
- * loadout and overlays the slots compiled from that phase's authored Inventory
- * (equipment bases choose the filter selection); inventory bases win over
- * ascendancy exclusions.
+ * loadout and overlays the shared generated focus compiled from that phase's
+ * authored Inventory; a null slot removes the default (a two-handed build has
+ * no offhand). Phases without Inventory fall back to the ascendancy.
  */
 export function resolveGuideBuild(
   selection: BuildSelection,
@@ -146,27 +146,21 @@ export function resolveGuideBuild(
   const build = getBuildEntry(selection.buildId ?? '');
   if (!build) throw new Error(`Unknown build "${selection.buildId}"`);
   const base = resolveAscendancy(build.ascendancyId);
-  // D15: the phase's authored Inventory slots win over the ascendancy's
-  // defaults, and a null slot removes one (a two-handed build has no shield
-  // to highlight). Phases without Inventory fall back to the ascendancy.
+  const phaseProfile = getBuildFilterProfile(build.id)?.focus.phases[phase];
   const slots: Archetype['slots'] = { ...base.slots };
-  const phaseSlots = build.filter?.phases?.[phase]?.slots;
-  for (const [slot, spec] of Object.entries(phaseSlots ?? {})) {
-    if (spec === null) delete slots[slot as keyof Archetype['slots']];
-    else slots[slot as keyof Archetype['slots']] = spec;
+  if (phaseProfile) {
+    for (const [slot, spec] of Object.entries(phaseProfile.slots ?? {})) {
+      if (spec === null) delete slots[slot as keyof Archetype['slots']];
+      else slots[slot as keyof Archetype['slots']] = spec;
+    }
   }
-  const inventoryBases = new Set(
-    Object.values(phaseSlots ?? {})
-      .flatMap((spec) => spec?.bases ?? []),
-  );
-  const notInInventory = (name: string) => !inventoryBases.has(name);
   return {
     ...base,
-    ...(base.excludedBases
-      ? { excludedBases: base.excludedBases.filter(notInInventory) }
+    ...(phaseProfile && base.excludedBases
+      ? { excludedBases: phaseProfile.excludedBases }
       : {}),
-    ...(base.excludedMagicBases
-      ? { excludedMagicBases: base.excludedMagicBases.filter(notInInventory) }
+    ...(phaseProfile && base.excludedMagicBases
+      ? { excludedMagicBases: phaseProfile.excludedMagicBases }
       : {}),
     slots,
     id: build.id,

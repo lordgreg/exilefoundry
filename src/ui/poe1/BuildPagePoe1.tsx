@@ -232,6 +232,7 @@ function BuildGuideBody({ build }: { build: Build }) {
   const measuredStep = build.measurements?.[step] ? current : measuredFallback(roots, step);
   const measurementKey = measuredStep?.measurementKey ?? step;
   const measurement = build.measurements?.[measurementKey];
+  const measurementGear = build.gear?.[measurementKey];
   const catalogueEntry = getBuildEntry(build.id);
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
@@ -460,7 +461,7 @@ function BuildGuideBody({ build }: { build: Build }) {
             </section>
           )}
 
-          {measurement?.gear && (
+          {measurement && measurementGear && (
             <section aria-labelledby="gear">
               <h3
                 id="gear"
@@ -475,7 +476,7 @@ function BuildGuideBody({ build }: { build: Build }) {
               </p>
               <div className="mt-3">
                 <InventoryPanel
-                  gear={measurement.gear}
+                  gear={measurementGear}
                   flasks={showFlasks ?? []}
                   uniques={[...build.uniques.core, ...build.uniques.optional]}
                   checkpointBand={measurementKey === 'pinnacle' ? 'pinnacle' : undefined}
@@ -498,7 +499,7 @@ function BuildGuideBody({ build }: { build: Build }) {
               level={measurement.level}
               showQuality={showGemQuality}
               gemInfo={build.gemInfo}
-              gear={measurement.gear}
+              gear={measurementGear}
               mainSkill={build.mainSkill}
             />
           )}

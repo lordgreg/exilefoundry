@@ -18,7 +18,7 @@ import {
 import { chipsFor, TANKY_MIN } from '../core/builds/catalogue.ts';
 import { readSeedSource, seedFiles } from '../../scripts/builds-poe1/seeds.mjs';
 import { enrichPoe1 } from './poe1-guide.ts';
-import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
+import { BUILDS, BUILD_VERSION, getBuildEntry, getBuildFilterProfile, isBuildId } from './builds.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 
@@ -287,12 +287,15 @@ describe('published build data', () => {
             flasks?: { name: string; slot: string }[];
           }[];
         };
+        gear?: Record<
+          string,
+          { slot: string; base: string; mods: string[]; ilvl: number }[]
+        >;
         measurements?: Record<
           string,
           {
             level: number;
             tree?: { nodes: { id: number; x: number; y: number }[]; edges: [number, number][]; notables: string[] };
-            gear?: { slot: string; base: string; mods: string[]; ilvl: number }[];
             gems?: {
               slot: string;
               gems: { name: string; level: number; maxLevel?: number }[];
@@ -360,10 +363,10 @@ describe('published build data', () => {
   it('carries Eldritch implicits on the endgame armour', () => {
     for (const build of compiled) {
       for (const checkpoint of ['maps-red', 'pinnacle']) {
-        const gate = build.measurements?.[checkpoint];
-        if (!gate?.gear) continue;
+        const gear = build.gear?.[checkpoint];
+        if (!gear) continue;
         for (const slot of ['Body Armour', 'Helmet', 'Gloves', 'Boots']) {
-          const item = gate.gear.find((entry) => entry.slot === slot);
+          const item = gear.find((entry) => entry.slot === slot);
           expect(item, `${build.class}/${checkpoint}/${slot}`).toBeDefined();
           // Unique armour carries its own mods; eldritch implicits only exist on
           // the synthesised rare slots.
@@ -383,7 +386,7 @@ describe('published build data', () => {
   it('gives every gem group the gear slot it references', () => {
     for (const build of compiled) {
       for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
-        const slots = new Set((gate.gear ?? []).map((item) => item.slot));
+        const slots = new Set((build.gear?.[checkpoint] ?? []).map((item) => item.slot));
         for (const group of gate.gems ?? []) {
           // PoB calls a shield or quiver Weapon 2; the guide's gem table keeps
           // the friendlier "Shield" label.
@@ -401,8 +404,9 @@ describe('published build data', () => {
         // Level 12 has a dozen points; later steps have far more.
         expect(gate.tree?.nodes.length ?? 0, checkpoint).toBeGreaterThan(5);
         // The guide shows the gear and gems used for this snapshot.
-        expect(gate.gear?.length ?? 0, checkpoint).toBeGreaterThan(5);
-        for (const item of gate.gear ?? []) {
+        const gear = build.gear?.[checkpoint] ?? [];
+        expect(gear.length, checkpoint).toBeGreaterThan(5);
+        for (const item of gear) {
           expect(item.base.trim(), item.slot).not.toBe('');
           expect(item.mods.length, item.slot).toBeGreaterThan(0);
         }
@@ -575,6 +579,7 @@ describe('leveling tree derivation', () => {
       readBuild(entry.id) as {
         id: string;
         tree?: { endgame: number[]; checkpoints: Record<string, number[]> };
+        gear?: Record<string, { slot: string }[]>;
         measurements?: Record<
           string,
           {
@@ -628,7 +633,7 @@ describe('leveling tree derivation', () => {
           expect(ids.has(jewel.node), `${build.id}/${checkpoint}: ${jewel.label}`).toBe(true);
           expect(jewel.base.trim(), `${build.id}/${checkpoint}: ${jewel.label}`).not.toBe('');
         }
-        const gearJewels = (build.measurements?.[checkpoint] as { gear?: { slot: string }[] })?.gear ?? [];
+        const gearJewels = build.gear?.[checkpoint] ?? [];
         expect(tree.jewels?.length ?? 0).toBe(
           gearJewels.filter((item) => item.slot.startsWith('Jewel')).length,
         );
@@ -1063,20 +1068,15 @@ describe('build mode', () => {
     ).toBe(false);
   });
 
-  it('applies each phase filter slot over the ascendancy defaults (D15)', () => {
+  it('applies each shared phase filter profile slot over the ascendancy defaults', () => {
     for (const entry of BUILDS) {
-      const full = readBuild(entry.id) as {
-        filter?: {
-          phases?: Partial<Record<'leveling' | 'endgame', {
-            slots: Record<string, { itemClasses: string[] } | null>;
-          }>>;
-        };
-      };
+      const profile = getBuildFilterProfile(entry.id);
+      expect(profile, entry.id).toBeDefined();
       for (const phase of ['leveling', 'endgame'] as const) {
-        const slots = full.filter?.phases?.[phase]?.slots;
-        if (!slots) continue;
+        const slots = profile?.focus.phases[phase]?.slots;
+        expect(slots, `${entry.id}/${phase}`).toBeDefined();
         const archetype = resolveSelection({ mode: 'build', buildId: entry.id }, phase);
-        for (const [slot, spec] of Object.entries(slots)) {
+        for (const [slot, spec] of Object.entries(slots ?? {})) {
           const key = slot as keyof typeof archetype.slots;
           if (spec === null) {
             // A two-handed build has no offhand to highlight.
@@ -1157,7 +1157,7 @@ describe('PoB source checkpoints', () => {
     const build = compiled.find(
       (entry) => entry.id === 'meta-storm-burst-repulsion-hierophant',
     )!;
-    const item = (step: string, slot: string) => build.measurements?.[step]?.gear?.find((entry) => entry.slot === slot);
+    const item = (step: string, slot: string) => build.gear?.[step]?.find((entry) => entry.slot === slot);
     expect(item('maps-red', 'Weapon 2')?.base).toBe('Titanium Spirit Shield');
     expect(item('maps-red', 'Weapon 2')?.mods).toContain('+1 to maximum number of Summoned Totems');
     expect(item('maps-red', 'Amulet')?.rarity).toBe('RARE');

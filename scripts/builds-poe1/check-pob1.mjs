@@ -162,7 +162,7 @@ const check = (state, parsed, build, checkpoints) => {
     // receives an ID in checkpoint/gear order. Independently compare identity,
     // rarity, modifiers and item level, then validate the exact equipped IDs.
     const expectedSlots = new Map();
-    for (const item of measurement.gear) {
+    for (const item of build.gear?.[expected.id] ?? measurement.gear ?? []) {
       const encoded = encodedItems[itemOffset++];
       const id = num(encoded, 'id');
       const actual = actualItems.get(id);

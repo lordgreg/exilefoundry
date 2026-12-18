@@ -210,7 +210,7 @@ npm run repoe:extract:poe2
 npm run economy:refresh:poe1    # poe.ninja tiers
 npm run economy:refresh:poe2
 npm run quest-rewards:refresh   # both games; --check to compare
-npm run filter:builds:poe2      # guides -> src/generated/poe2/filter-builds.json
+npm run filter:builds           # both games' guides -> src/generated/<game>/filter-builds.json
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 npm run changelog:build         # CHANGELOG.md -> src/generated/changelog.json; --check to compare
 npm run assets:build-thumbs     # public/builds/*.webp -> catalogue thumbnails

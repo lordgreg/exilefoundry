@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { baseTypes } from '../data/base-types.ts';
-import { deriveGearFilter } from './poe1-guide.ts';
+import { deriveBuildFilterFocus } from './build-filter-profile.ts';
 import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 import { seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
 import { measuredSteps, resolveMeasuredStep } from './steps.ts';
@@ -36,39 +36,53 @@ describe('derived guide fields', () => {
           }
         }
       }
-      expect(build.filter?.phases?.leveling?.slots, `${file}/filter`).toBeDefined();
-      expect(build.filter?.phases?.endgame?.slots, `${file}/filter endgame`).toBeDefined();
+      expect(build.gear, `${file}/gear`).toEqual(raw.gear);
+      for (const measurement of Object.values(raw.measurements ?? {})) {
+        expect(measurement, `${file}/measurements`).not.toHaveProperty('gear');
+      }
     }
   });
 
-  it('derives each phase filter from the authored measurement Inventory', () => {
+  it('derives each phase filter from the shared authored Inventory gear', () => {
     const seed = readRaw('summon-raging-spirit-necromancer.json');
-    const measurements = {
-      'leveling-1-12': {
-        gear: [{ slot: 'Weapon 1', base: 'Driftwood Wand' }],
-      },
-      'maps-white': {
-        gear: [
+    const baseMap = new Map(baseTypes.map((item) => [item.name, item]));
+    const focus = deriveBuildFilterFocus({
+      id: seed.id,
+      steps: seed.steps,
+      gear: {
+        'leveling-1-12': [{ slot: 'Weapon 1', base: 'Driftwood Wand' }],
+        'maps-white': [
+          { slot: 'Weapon 1', base: 'Convoking Wand' },
+          { slot: 'Weapon 2', base: 'Chiming Spirit Shield' },
+        ],
+        'endgame-pinnacle': [
           { slot: 'Weapon 1', base: 'Convoking Wand' },
           { slot: 'Weapon 2', base: 'Chiming Spirit Shield' },
         ],
       },
-      'endgame-pinnacle': {
-        gear: [
-          { slot: 'Weapon 1', base: 'Convoking Wand' },
-          { slot: 'Weapon 2', base: 'Chiming Spirit Shield' },
-        ],
+    }, {
+      phaseByRoot: { leveling: 'leveling', maps: 'endgame', endgame: 'endgame' },
+      phaseOrder: ['leveling', 'endgame'],
+      phaseRequiresEquipment: false,
+      exclusionScope: 'equipment',
+      resolveItem(item) {
+        const fact = baseMap.get(item.base);
+        return fact
+          ? { kind: 'base', name: fact.name, itemClass: fact.itemClass, tags: fact.tags }
+          : { kind: 'skip' };
       },
-    };
-    const filter = deriveGearFilter(seed, measurements, baseTypes, seed.filter);
-    expect(filter.phases?.leveling?.slots.weapon).toMatchObject({
+      filterClassFor(itemClass) {
+        return itemClass;
+      },
+    });
+    expect(focus.phases.leveling?.slots.weapon).toMatchObject({
       bases: ['Driftwood Wand'],
       itemClasses: ['Wand'],
     });
-    expect(filter.phases?.endgame?.slots.weapon).toMatchObject({
+    expect(focus.phases.endgame?.slots.weapon).toMatchObject({
       bases: ['Convoking Wand'],
     });
-    expect(filter.phases?.endgame?.slots.offhand).toMatchObject({
+    expect(focus.phases.endgame?.slots.offhand).toMatchObject({
       bases: ['Chiming Spirit Shield'],
     });
   });

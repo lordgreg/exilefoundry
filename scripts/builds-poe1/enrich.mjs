@@ -14,7 +14,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = (path) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
 
 const data = {
-  baseItems: readJson('src/core/data/base-types.json').items,
   gemLevels: readJson('src/generated/poe1/gem-levels.json').gems,
   support: readJson('src/generated/poe1/build-support.json'),
   patchFacts: readJson('src/generated/poe1/patch-facts.json'),

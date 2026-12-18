@@ -18,6 +18,7 @@ import {
   type Poe2BuildFilterOption,
 } from './catalogue.ts';
 import type { Poe2BuildFilterFocus } from '../../core/filter/poe2/presets.ts';
+import type { BuildFilterFocusProfile } from '../../core/builds/build-filter-profile.ts';
 import { DEFAULT_THEME, themeColors } from '../../core/filter/themes.ts';
 import {
   POE2_LOCAL_CATALOGUE,
@@ -35,12 +36,12 @@ const LOCAL_BUILD_ID = 'entangle-oracle';
 function buildFocus(build: {
   id: string;
   familyId: string;
-  focus?: { phases: Poe2BuildFilterFocus['phases'] };
+  focus?: BuildFilterFocusProfile;
 }): Poe2BuildFilterFocus {
   return {
     id: build.id,
     familyId: build.familyId,
-    phases: build.focus?.phases ?? {},
+    focus: build.focus ?? { phases: {} },
   };
 }
 

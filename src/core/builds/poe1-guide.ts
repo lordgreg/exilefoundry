@@ -2,12 +2,11 @@
  * Browser-safe derivation of PoE 1 presentation fields from the committed guide.
  *
  * The JSON files under `src/builds-poe1/` contain authored guide data plus the
- * frozen PoE 1 snapshot/provenance blocks. Derived fields (filter phases, gem
- * availability, step plans, Wickerman picks, guide facts hashes, medal and
- * publication status) are computed here at import time instead of being stored
- * or rewritten by a build script. Both games are therefore verify-only.
+ * frozen PoE 1 snapshot/provenance blocks. Derived fields (gem availability,
+ * step plans, Wickerman picks, guide facts hashes, medal and publication
+ * status) are computed here at import time instead of being stored or rewritten
+ * by a build script. Both games are therefore verify-only.
  */
-import type { BaseType } from '../data/base-types.ts';
 import type {
   Build,
   BuildWickerman,
@@ -70,7 +69,6 @@ export interface Poe1BuildSupport {
 }
 
 export interface Poe1GuideData {
-  baseItems: readonly BaseType[];
   gemLevels: Record<string, Poe1GemData>;
   support: Poe1BuildSupport;
   patchFacts?: PatchFacts;
@@ -78,122 +76,6 @@ export interface Poe1GuideData {
 }
 
 export type Poe1RawGuide = Record<string, any>;
-
-const ARMOUR_SLOTS = new Set(['helmet', 'body', 'gloves', 'boots']);
-const DEFENCE_TAGS = new Set([
-  'int_armour',
-  'str_armour',
-  'dex_armour',
-  'str_int_armour',
-  'str_dex_armour',
-  'dex_int_armour',
-]);
-const MEASUREMENT_SLOTS: Record<string, string> = {
-  'Weapon 1': 'weapon',
-  'Weapon 1 Swap': 'weapon',
-  'Weapon 2': 'offhand',
-  'Weapon 2 Swap': 'offhand',
-  Helmet: 'helmet',
-  'Body Armour': 'body',
-  Gloves: 'gloves',
-  Boots: 'boots',
-  Belt: 'belt',
-  Amulet: 'amulet',
-  'Ring 1': 'ring',
-  'Ring 2': 'ring',
-};
-
-function measurementSlot(slot: string): string | undefined {
-  if (slot.startsWith('Jewel ')) return 'jewel';
-  return MEASUREMENT_SLOTS[slot];
-}
-
-function slotsFromGear(
-  gear: { slot: string; base: string }[],
-  baseItems: Map<string, BaseType>,
-) {
-  const collected = new Map<string, Set<string>>();
-  for (const item of gear ?? []) {
-    const slot = measurementSlot(item.slot);
-    if (!slot || !baseItems.has(item.base)) continue;
-    if (!collected.has(slot)) collected.set(slot, new Set());
-    collected.get(slot)!.add(item.base);
-  }
-  const slots: Record<string, unknown> = {};
-  for (const [slot, names] of collected) {
-    const bases = [...names].sort();
-    const items = bases.map((name) => baseItems.get(name)).filter((item): item is BaseType => Boolean(item));
-    if (items.length === 0) continue;
-    const itemClasses = [...new Set(items.map((item) => item.itemClass))].sort();
-    const tags = new Set<string>();
-    if (ARMOUR_SLOTS.has(slot) || slot === 'offhand') {
-      for (const item of items) {
-        for (const tag of item.tags) {
-          if (DEFENCE_TAGS.has(tag)) tags.add(tag);
-        }
-      }
-    }
-    if (slot === 'jewel') {
-      for (const item of items) {
-        for (const tag of item.tags) {
-          if (tag === 'abyss_jewel') continue;
-          if (
-            tag.startsWith('abyss_jewel_') ||
-            ['strjewel', 'dexjewel', 'intjewel'].includes(tag)
-          ) {
-            tags.add(tag);
-          }
-        }
-      }
-    }
-    const equipmentSlot = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'].includes(slot);
-    slots[slot] = {
-      itemClasses,
-      ...(tags.size > 0 ? { tags: [...tags].sort() } : {}),
-      ...(equipmentSlot ? { bases } : {}),
-    };
-  }
-  if (!collected.has('offhand')) slots.offhand = null;
-  return slots;
-}
-
-function explicitSlots(filterOverrides: Poe1RawGuide | undefined) {
-  if (filterOverrides?.phases) return filterOverrides.phases;
-  if (filterOverrides?.slots) {
-    return { leveling: { slots: filterOverrides.slots }, endgame: { slots: filterOverrides.slots } };
-  }
-  return {};
-}
-
-/** Derive the filter phases from the measurement Inventory plus optional overrides. */
-export function deriveGearFilter(
-  seed: Poe1RawGuide,
-  measurements: Record<string, any> = {},
-  baseItems: readonly BaseType[],
-  filterOverrides?: Poe1RawGuide,
-): NonNullable<Build['filter']> {
-  const baseMap = new Map(baseItems.map((item) => [item.name, item]));
-  const roots = seed.steps ?? {};
-  const phaseSteps = {
-    leveling: (roots.leveling?.sub ?? []).map((step: { id: string }) => step.id),
-    endgame: [
-      ...(roots.maps?.sub ?? []),
-      ...(roots.endgame?.sub ?? []),
-    ].map((step: { id: string }) => step.id),
-  };
-  const explicit = explicitSlots(filterOverrides);
-  const phases: NonNullable<Build['filter']>['phases'] = {};
-  for (const [phase, stepIds] of Object.entries(phaseSteps)) {
-    const gear = stepIds.flatMap((id: string) => measurements?.[id]?.gear ?? []);
-    const derived = gear.length > 0 ? slotsFromGear(gear, baseMap) : undefined;
-    const override = (explicit as Record<string, any>)[phase]?.slots;
-    if (!derived && !override) continue;
-    phases[phase as 'leveling' | 'endgame'] = {
-      slots: { ...(derived ?? {}), ...(override ?? {}) } as any,
-    };
-  }
-  return { phases };
-}
 
 /** Per-step plans, read from each step's own authored goals and gear advice. */
 export function resolveStepPlans(steps: Poe1RawGuide | undefined): BuildStepPlans {
@@ -335,6 +217,7 @@ export function poe1SeedFromSource(source: Poe1RawGuide): Poe1RawGuide {
     seed.wickerman = { profile: source.wickerman.profile };
   }
   delete seed.measurements;
+  delete seed.gear;
   delete seed.patch;
   delete seed.pipeline;
   delete seed.status;
@@ -427,7 +310,6 @@ export function enrichPoe1Guide(source: Poe1RawGuide, data: Poe1GuideData): Buil
     ratings,
     ...(funRatings ? { funRatings } : {}),
     stepPlans: resolveStepPlans(seed.steps),
-    filter: deriveGearFilter(seed, source.measurements ?? {}, data.baseItems, source.filter),
     gemInfo: describeGems(seed, data.gemLevels, support.gemSources),
     seedHash: seedHashFor(seed, support.gearProfiles as any, support.budgets),
   };

@@ -1,7 +1,6 @@
 import support from '../generated/poe1/build-support.json';
 import gemLevels from '../generated/poe1/gem-levels.json';
 import patchFacts from '../generated/poe1/patch-facts.json';
-import { baseTypes } from '../core/data/base-types.ts';
 import type { Build } from '../core/builds/types.ts';
 import {
   enrichPoe1Guide,
@@ -11,7 +10,6 @@ import {
 } from '../core/builds/poe1-guide.ts';
 
 export const POE1_GUIDE_DATA = {
-  baseItems: baseTypes,
   gemLevels: gemLevels.gems as unknown as Record<string, Poe1GemData>,
   support: support as unknown as Poe1BuildSupport,
   patchFacts: patchFacts as any,

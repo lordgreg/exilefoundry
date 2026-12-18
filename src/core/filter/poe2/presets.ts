@@ -1,5 +1,12 @@
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
+import type { ItemSlot } from '../../archetypes/types.ts';
+import {
+  poe2FilterClass,
+  type BuildFilterFallbackGroup,
+  type BuildFilterFocusProfile,
+  type BuildFilterPhaseProfile,
+} from '../../builds/build-filter-profile.ts';
 import {
   isPoe2DefenceTag,
   poe2DefenceConditions,
@@ -24,36 +31,12 @@ export type Poe2PresetSelection = Poe2PresetProfile & {
   theme?: Poe2Theme;
 };
 
-export interface Poe2BuildFallbackGroup {
-  itemClasses: readonly string[];
-  tags?: readonly string[];
-}
-
-export interface Poe2BuildPhaseFocus {
-  weaponBases: readonly string[];
-  offhandBases: readonly string[];
-  armourBases: readonly string[];
-  weaponClasses: readonly string[];
-  offhandClasses: readonly string[];
-  armourClasses: readonly string[];
-  armourTags: readonly string[];
-  shieldTags: readonly string[];
-  fallbackGroups: readonly Poe2BuildFallbackGroup[];
-  excludedBases: readonly string[];
-  excludedMagicBases: readonly string[];
-  excludedClasses: readonly string[];
-}
-
 export interface Poe2BuildFilterFocus {
   id: string;
   /** The family the build belongs to; supplies fallback and exclusions. */
   familyId?: string;
-  /** Authored phase focus from the guide Inventory; null falls back to family. */
-  phases?: Readonly<Partial<Record<PresetPhase, Poe2BuildPhaseFocus | null>>>;
-  /** Legacy reviewed overrides, only used by direct preset tests. */
-  armourTags?: readonly string[];
-  shieldTags?: readonly string[];
-  classesByPhase?: Readonly<Record<PresetPhase, readonly string[]>>;
+  /** Shared generated build profile; a null phase falls back to the family. */
+  focus?: BuildFilterFocusProfile;
 }
 
 interface GearFocus {
@@ -73,7 +56,62 @@ interface GearFocus {
     weaponBases: readonly string[];
     offhandBases: readonly string[];
     armourBases: readonly string[];
-    fallbackGroups: readonly Poe2BuildFallbackGroup[];
+    fallbackGroups: readonly BuildFilterFallbackGroup[];
+  };
+}
+
+const ARMOUR_ITEM_SLOTS: readonly ItemSlot[] = ['helmet', 'body', 'gloves', 'boots'];
+
+function uniqueSorted(values: Iterable<string>): string[] {
+  return [...new Set(values)].sort();
+}
+
+/** Adapt one shared slot-based phase profile to the PoE 2 rule engine. */
+function gearFocusFromSharedPhase(phaseFocus: BuildFilterPhaseProfile): GearFocus {
+  const slots = phaseFocus.slots ?? {};
+  const classesFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(
+      itemSlots.flatMap((slot) =>
+        (slots[slot]?.itemClasses ?? []).map(poe2FilterClass),
+      ),
+    );
+  const basesFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(itemSlots.flatMap((slot) => slots[slot]?.bases ?? []));
+  const tagsFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(itemSlots.flatMap((slot) => slots[slot]?.tags ?? []));
+  const weaponBases = basesFor(['weapon']);
+  const offhandBases = basesFor(['offhand']);
+  const armourBases = basesFor(ARMOUR_ITEM_SLOTS);
+  const fallbackGroups = phaseFocus.fallbackGroups
+    .map((group) => ({
+      itemClasses: uniqueSorted(group.itemClasses.map(poe2FilterClass)),
+      ...(group.tags?.length ? { tags: uniqueSorted(group.tags) } : {}),
+    }))
+    .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  const hasBaseSelection =
+    weaponBases.length > 0 ||
+    offhandBases.length > 0 ||
+    armourBases.length > 0 ||
+    fallbackGroups.length > 0;
+  return {
+    weaponClasses: classesFor(['weapon']),
+    offhandClasses: classesFor(['offhand']),
+    armourClasses: classesFor(ARMOUR_ITEM_SLOTS),
+    armourTags: tagsFor(ARMOUR_ITEM_SLOTS),
+    shieldTags: tagsFor(['offhand']),
+    excludedBases: [...phaseFocus.excludedBases],
+    excludedMagicBases: [...phaseFocus.excludedMagicBases],
+    excludedClasses: [...phaseFocus.excludedClasses],
+    ...(hasBaseSelection
+      ? {
+          baseSelection: {
+            weaponBases,
+            offhandBases,
+            armourBases,
+            fallbackGroups,
+          },
+        }
+      : {}),
   };
 }
 
@@ -99,40 +137,8 @@ function familyFocus(
     const family = buildFocus.familyId
       ? catalogue.families.find(({ id }) => id === buildFocus.familyId)
       : undefined;
-    const phaseFocus = buildFocus.phases?.[selection.phase];
-    if (phaseFocus) {
-      return {
-        ...empty,
-        weaponClasses: [...phaseFocus.weaponClasses],
-        offhandClasses: [...phaseFocus.offhandClasses],
-        armourClasses: [...phaseFocus.armourClasses],
-        armourTags: [...phaseFocus.armourTags],
-        shieldTags: [...phaseFocus.shieldTags],
-        excludedBases: [...phaseFocus.excludedBases],
-        excludedMagicBases: [...phaseFocus.excludedMagicBases],
-        excludedClasses: [...phaseFocus.excludedClasses],
-        baseSelection: {
-          weaponBases: [...phaseFocus.weaponBases],
-          offhandBases: [...phaseFocus.offhandBases],
-          armourBases: [...phaseFocus.armourBases],
-          fallbackGroups: phaseFocus.fallbackGroups.map((group) => ({
-            itemClasses: [...group.itemClasses],
-            ...(group.tags ? { tags: [...group.tags] } : {}),
-          })),
-        },
-      };
-    }
-    if (buildFocus.classesByPhase) {
-      return {
-        ...empty,
-        weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
-        armourTags: buildFocus.armourTags ?? family?.armourTags ?? [],
-        shieldTags: buildFocus.shieldTags ?? family?.shieldTags ?? [],
-        excludedBases: family?.excludedBases ?? [],
-        excludedMagicBases: family?.excludedMagicBases ?? [],
-        excludedClasses: family?.excludedClasses ?? [],
-      };
-    }
+    const phaseFocus = buildFocus.focus?.phases?.[selection.phase];
+    if (phaseFocus) return gearFocusFromSharedPhase(phaseFocus);
     return {
       ...empty,
       weaponClasses: family?.gearFocus.weaponClasses ?? [],
