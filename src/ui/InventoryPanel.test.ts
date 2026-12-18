@@ -170,6 +170,18 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(markup.match(/aria-label="Switch to weapon set 2" aria-pressed="false"/g)).toHaveLength(2);
   });
 
+  it('opens on authored set II when set I has no weapon gear', () => {
+    const gear = [
+      ['Weapon 1 Swap', 'Crone Knife'], ['Weapon 2 Swap', 'Crone Knife'],
+    ].map(([slot, base]) => ({ slot: slot!, base: base!, mods: [], budget: 'authored', ilvl: 1 }));
+    const markup = renderToStaticMarkup(createElement(InventoryPanel, { game: 'poe2', gear }));
+    expect(markup).toContain('Weapon set II');
+    expect(markup).toContain('Crone Knife');
+    expect(markup).not.toContain('No equipment authored for this set at this checkpoint.');
+    expect(markup.match(/aria-label="Switch to weapon set 1" aria-pressed="false"/g)).toHaveLength(2);
+    expect(markup.match(/aria-label="Switch to weapon set 2" aria-pressed="true"/g)).toHaveLength(2);
+  });
+
   it('keeps the PoE 1 sheet structure, flasks and jewels', () => {
     const markup = renderToStaticMarkup(createElement(InventoryPanel, {
       gear: [

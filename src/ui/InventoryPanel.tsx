@@ -362,10 +362,14 @@ export function InventorySheet({
   game?: InventoryGame;
 }) {
   const [active, setActive] = useState<1 | 2>(1);
-  const names = weaponSetSlots(active);
   const bySlot = new Map(items.map(item => [normalizeSlotName(item.slot), item]));
-  const skills = weaponSkills?.filter(skill => skill.sets.includes(active)) ?? [];
-  const hasSet = names.some(name => bySlot.has(normalizeSlotName(name)));
+  const setHasGear = (set: 1 | 2) => weaponSetSlots(set).some(name => bySlot.has(normalizeSlotName(name)));
+  const activeSet = !setHasGear(active) && setHasGear(active === 1 ? 2 : 1)
+    ? (active === 1 ? 2 : 1)
+    : active;
+  const names = weaponSetSlots(activeSet);
+  const skills = weaponSkills?.filter(skill => skill.sets.includes(activeSet)) ?? [];
+  const hasSet = setHasGear(activeSet);
   const tracks = `repeat(${INVENTORY_COLUMNS}, minmax(0, 1fr))`;
   return (
     <div className="space-y-2 rounded-lg border border-[#5b4a28] bg-[#11161e] p-2">
@@ -383,8 +387,8 @@ export function InventorySheet({
               <div key={hand} className={`flex justify-center gap-1 ${hand === 0 ? 'col-span-2 col-start-1' : 'col-span-2 col-start-7'}`}
                 role="group" aria-label={hand === 0 ? 'Main hand weapon set' : 'Off hand weapon set'}>
                 {([1, 2] as const).map(index => (
-                  <button key={index} type="button" aria-label={`Switch to weapon set ${index}`} aria-pressed={active === index} onClick={() => setActive(index)}
-                    className={`h-8 min-w-0 flex-1 max-w-10 rounded-sm border text-xs font-semibold focus-visible:outline focus-visible:outline-gold-400 ${active === index ? 'border-gold-400 bg-[#302718] text-gold-400' : 'border-ink-700 text-zinc-400'}`}>
+                  <button key={index} type="button" aria-label={`Switch to weapon set ${index}`} aria-pressed={activeSet === index} onClick={() => setActive(index)}
+                    className={`h-8 min-w-0 flex-1 max-w-10 rounded-sm border text-xs font-semibold focus-visible:outline focus-visible:outline-gold-400 ${activeSet === index ? 'border-gold-400 bg-[#302718] text-gold-400' : 'border-ink-700 text-zinc-400'}`}>
                     {index === 1 ? 'I' : 'II'}
                   </button>
                 ))}
@@ -409,7 +413,7 @@ export function InventorySheet({
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-ink-700 pt-2 text-xs text-zinc-400" aria-live="polite">
-        <span className="text-gold-400">Weapon set {active === 1 ? 'I' : 'II'}</span>
+        <span className="text-gold-400">Weapon set {activeSet === 1 ? 'I' : 'II'}</span>
         {!hasSet && <span>No equipment authored for this set at this checkpoint.</span>}
         {skills.length > 0 && <span>Assigned skills: {skills.map(skill => skill.name).join(', ')}</span>}
         <span className="ml-auto text-[10px]">Hover or tap items for details</span>
