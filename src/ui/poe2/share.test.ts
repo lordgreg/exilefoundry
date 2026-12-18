@@ -58,7 +58,7 @@ describe('PoE 2 share decoding', () => {
   it('rejects a code with registry-invalid customRules', async () => {
     const customRules = [
       { action: 'Show' as const, Class: 'Crossbows' },
-      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'NotAClass' },
     ];
     const { code } = await encodeShare({
       v: 2,
@@ -76,7 +76,7 @@ describe('PoE 2 share decoding', () => {
     await expect(decodePoe2Share(code, ids)).resolves.toMatchObject({
       ok: false,
       reason: 'invalid',
-      message: expect.stringContaining('Hide'),
+      message: expect.stringContaining('NotAClass'),
     });
   });
 

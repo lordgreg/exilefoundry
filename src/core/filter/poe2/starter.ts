@@ -2,7 +2,7 @@ import catalogue from '../../../generated/poe2/presets.json';
 import { SITE_NAME, SITE_ORIGIN } from '../../site.ts';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate } from './candidate.ts';
 import {
-  buildPoe2Preset,
+  buildPoe2PresetWithMeta,
   type Poe2BuildFilterFocus,
   type Poe2PresetSelection,
 } from './presets.ts';
@@ -99,7 +99,7 @@ export function preparePoe2StarterFilter(
   header: string[],
   buildFocus?: Poe2BuildFilterFocus,
 ) {
-  const preset = buildPoe2Preset(selection, buildFocus);
+  const preset = buildPoe2PresetWithMeta(selection, buildFocus);
   const filter = { header, rules: [...rules, ...preset.rules] };
   const compiled = compilePoe2StarterCandidate(filter);
   if (!compiled.ok || compiled.value === undefined) {
@@ -112,5 +112,6 @@ export function preparePoe2StarterFilter(
     evaluate: (item: unknown) => matchPoe2StarterCandidate(filter, item),
     rules: filter.rules,
     presetRules: preset.rules,
+    presetRuleMeta: preset.ruleMeta,
   };
 }

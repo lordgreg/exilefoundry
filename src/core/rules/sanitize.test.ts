@@ -66,6 +66,28 @@ describe('customRuleProblem', () => {
       }),
     ).toBeNull();
   });
+
+  it('validates names against a game-specific vocabulary', () => {
+    const poe2 = {
+      baseTypes: new Set(['Rattling Sceptre', 'Shrine Sceptre']),
+      classNames: new Set(['Sceptres']),
+    };
+    expect(
+      customRuleProblem(
+        {
+          action: 'Show',
+          baseTypes: ['Rattling Sceptre', 'Shrine Sceptre'],
+        },
+        poe2,
+      ),
+    ).toBeNull();
+    expect(
+      customRuleProblem({ action: 'Show', classNames: ['Sceptres'] }, poe2),
+    ).toBeNull();
+    expect(
+      customRuleProblem({ action: 'Show', baseTypes: ['Unknown'] }, poe2),
+    ).not.toBeNull();
+  });
 });
 
 describe('custom rule values', () => {

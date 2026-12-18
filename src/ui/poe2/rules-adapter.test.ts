@@ -35,6 +35,94 @@ describe('PoE 2 shared rules adapter', () => {
     });
   });
 
+  it('combines one Class with each BaseType as PoE 2 My rules', () => {
+    const converted = rulesToPoe2CustomRules([
+      {
+        action: 'Show',
+        comment: 'Sceptres',
+        classNames: ['Sceptres'],
+        baseTypes: ['Rattling Sceptre', 'Shrine Sceptre'],
+      },
+    ]);
+    expect(converted.error).toBeUndefined();
+    expect(converted.rules).toEqual([
+      {
+        action: 'Show',
+        Class: 'Sceptres',
+        BaseType: 'Rattling Sceptre',
+        comment: 'Sceptres',
+      },
+      {
+        action: 'Show',
+        Class: 'Sceptres',
+        BaseType: 'Shrine Sceptre',
+        comment: 'Sceptres',
+      },
+    ]);
+    expect(poe2CustomRulesToRules(converted.rules)[0]).toMatchObject({
+      action: 'Show',
+      classNames: ['Sceptres'],
+      baseTypes: ['Rattling Sceptre'],
+      comment: 'Sceptres',
+    });
+  });
+
+  it('round-trips Hide Gold below 1000 stack and disabled rules', () => {
+    const converted = rulesToPoe2CustomRules([
+      {
+        action: 'Hide',
+        baseTypes: ['Gold'],
+        stackSize: { max: 999 },
+        comment: 'Hide small Gold',
+      },
+      {
+        action: 'Show',
+        baseTypes: ['Rattling Sceptre'],
+        disabled: true,
+      },
+    ]);
+    expect(converted.error).toBeUndefined();
+    expect(converted.rules).toEqual([
+      {
+        action: 'Hide',
+        BaseType: 'Gold',
+        stackSize: { max: 999 },
+        comment: 'Hide small Gold',
+      },
+      {
+        action: 'Show',
+        BaseType: 'Rattling Sceptre',
+        disabled: true,
+      },
+    ]);
+    const back = poe2CustomRulesToRules(converted.rules);
+    expect(back[0]).toMatchObject({
+      action: 'Hide',
+      baseTypes: ['Gold'],
+      stackSize: { max: 999 },
+    });
+    expect(back[1]?.disabled).toBe(true);
+  });
+
+  it('keeps My rule comments across the shared editor and selector split', () => {
+    const shared = poe2CustomRulesToRules([
+      { action: 'Show', BaseType: 'Shrine Sceptre', comment: 'Sceptres' },
+    ]);
+    expect(shared[0]?.comment).toBe('Sceptres');
+    const split = rulesToPoe2CustomRules([
+      {
+        action: 'Show',
+        comment: 'Sceptres',
+        baseTypes: ['Rattling Sceptre', 'Shrine Sceptre'],
+      },
+    ]);
+    expect(split.error).toBeUndefined();
+    expect(split.rules).toEqual([
+      { action: 'Show', BaseType: 'Rattling Sceptre', comment: 'Sceptres' },
+      { action: 'Show', BaseType: 'Shrine Sceptre', comment: 'Sceptres' },
+    ]);
+  });
+
   it('refuses a shared rule PoE 2 cannot compile', () => {
     const result = rulesToPoe2CustomRules([
       { action: 'Show', chips: ['attr:int'] as never },
@@ -57,5 +145,21 @@ describe('PoE 2 shared rules adapter', () => {
     expect(rule?.classNames).toEqual(['Waystones']);
     expect(rule?.mapTier).toEqual({ min: 15 });
     expect(rule?.style?.borderColor).toEqual([0, 240, 190, 255]);
+  });
+
+  it('uses preset metadata for the locked list name and section', () => {
+    const presets: Poe2Rule[] = [
+      {
+        action: 'Show',
+        conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }],
+        styles: [],
+      },
+    ];
+    const [rule] = poe2PresetRulesToRules(presets, [{
+      comment: 'Waystones - tier 15+',
+      section: 'maps',
+    }]);
+    expect(rule?.comment).toBe('Waystones - tier 15+');
+    expect(rule?.section).toBe('maps');
   });
 });

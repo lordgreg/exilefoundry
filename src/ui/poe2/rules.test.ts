@@ -69,7 +69,7 @@ describe('PoE 2 My rules', () => {
   it('rejects registry-invalid rules on save with clear diagnostics', () => {
     const rules = [
       { action: 'Show' as const, Class: 'Waystones' },
-      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'NotAClass' },
       { action: 'Show' as const, BaseType: 'NotABase' },
     ];
     const result = savePoe2Rules(crossbow, rules);
@@ -77,7 +77,7 @@ describe('PoE 2 My rules', () => {
     if (!result.ok) {
       expect(result.message).toContain('Rule 2:');
       expect(result.message).toContain('Rule 3:');
-      expect(result.message).toContain('Hide');
+      expect(result.message).toContain('NotAClass');
       expect(result.message).toContain('NotABase');
     }
     // Storage unchanged
@@ -100,7 +100,7 @@ describe('PoE 2 My rules', () => {
     const key = poe2SelectionKey(crossbow);
     const storedRules = [
       { action: 'Show', Class: 'Waystones' },
-      { action: 'Hide', Class: 'Crossbows' },
+      { action: 'Hide', Class: 'NotAClass' },
       { action: 'Show', BaseType: 'NotABase' },
     ];
     data.set(
@@ -113,7 +113,7 @@ describe('PoE 2 My rules', () => {
     expect(loaded.notices.some((n) => n.includes('Rule 3:'))).toBe(true);
     expect(loaded.notices.some((n) => n.includes('left in storage'))).toBe(true);
     // Storage unchanged
-    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain('Hide');
+    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain('NotAClass');
   });
 
   it('migrates legacy PoE 2 custom rules to the new key', () => {

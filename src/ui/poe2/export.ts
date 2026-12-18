@@ -2,6 +2,7 @@ import type { ValidatedPoe2Artifact } from '../../sync/poe2-file.ts';
 import type { Poe2CandidateState } from './candidate-state.ts';
 import type { Poe2Evaluator } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
+import type { Poe2PresetRuleMeta } from '../../core/filter/poe2/presets.ts';
 
 export interface Poe2Diagnostic {
   line: number;
@@ -27,6 +28,8 @@ export interface Poe2CompileResult {
   metrics?: { ruleCount: number; baseTypeCount: number };
   /** Read-only preset rules in output order, excluding user rules. */
   presetRules?: readonly Poe2Rule[];
+  /** UI labels and sections aligned with `presetRules`; never emitted. */
+  presetRuleMeta?: readonly Poe2PresetRuleMeta[];
   /** Ordered emitted rules, including user rules first. */
   rules?: readonly Poe2Rule[];
 }

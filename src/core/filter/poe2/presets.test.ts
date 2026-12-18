@@ -8,7 +8,11 @@ import {
   matchPoe2StarterCandidate,
   validatePoe2StarterCandidate,
 } from './candidate.ts';
-import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';
+import {
+  buildPoe2Preset,
+  buildPoe2PresetWithMeta,
+  type Poe2PresetProfile,
+} from './presets.ts';
 import { THEMES, themeColors } from '../themes.ts';
 import type { Poe2Condition, Poe2Rule } from './types.ts';
 
@@ -51,6 +55,20 @@ function hideRuleFor(
 }
 
 describe('PoE 2 preset rule composition', () => {
+  it('labels every generated preset rule for the locked list', () => {
+    const preset = buildPoe2PresetWithMeta({
+      mode: 'from-scratch',
+      phase: 'campaign',
+      strictness: 'soft',
+    });
+    expect(preset.ruleMeta).toHaveLength(preset.rules.length);
+    expect(
+      preset.ruleMeta.every(
+        ({ comment, section }) => comment.trim().length > 0 && section.length > 0,
+      ),
+    ).toBe(true);
+  });
+
   it('builds a full show/hide matrix that keeps the fallback visible', () => {
     for (const selection of selections) {
       const variants = new Set<string>();
