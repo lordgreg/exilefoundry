@@ -27,6 +27,55 @@ Use the shared source rules; for PoE 2, the reference-fidelity rules in
 effective pathing for originality. If a source is from another patch, say so
 and do not present its numbers as 1.0 tree or pinned gem/item proof.
 
+## Captured evidence import and model editorial decisions
+
+The owner may place a captured evidence directory anywhere local outside Git
+and ask the generator to create the build from that path. The directory
+contains the builds JSON, latest heatmap JSON and labeled PoB JSON for one
+filtered variant. Run:
+
+```bash
+npm run import -- --path <capture-directory>
+# same command: node scripts/build-wizard/import-variant.mjs --path <capture-directory>
+```
+
+The importer derives the id (`<ascendancy>-<mainSkill>`), name, class,
+ascendancy, steps, tree checkpoints, ascendancy allocations, gear snapshots and
+the normal destination `src/builds-poe2/<id>.json`; no variant-mapping file or
+`--out` argument is required. It reuses an existing authored guide of the same
+class/ascendancy for pre-trace opening checkpoints when one exists and ignores
+duplicate snapshot rows. Raw capture directories stay local and out of Git.
+
+After import the generator owns the editorial pass:
+
+- Review the generated steps, labels, notes and guide prose and refine them
+  with the truth of the capture; do not invent a progression that is not in the
+  trace or pinned facts.
+- The **model decides** `ratings` and `funRatings` for the generated PoE 2
+  guide from the evidence and build shape, using the game's editorial judgment
+  rather than a hidden formula. `ratings` carries 1-10 `tankiness`,
+  `singleTarget`, `clear`, `cost` (10 = cheapest to self-fund) and `leveling`;
+  `funRatings` carries all ten 1-10 factors (`smash`, `boom`, `survive`,
+  `combo`, `active`, `flow`, `mastery`, `spectacle`, `progression`, `variety`).
+  A published generated guide needs defined ratings/funRatings for the tier
+  list and Find my build; keep them defensible and consistent with the
+  evidence, and re-apply/preserve them if the capture is re-imported.
+  Optional `pros`/`cons` and section copy, when present, must be authored
+  prose and schema-valid.
+- A permitted cover image may be included in the capture directory (for
+  example `cover.webp`); copy it to `public/builds/<id>.webp` and run
+  `npm run assets:build-og` and `npm run assets:build-thumbs`. If no cover is
+  supplied, report the missing asset rather than reusing unauthorized art.
+- Refresh derived data for a new or changed build: gem metadata when new gem
+  names appear (`scripts/extract-poe2-gems.mjs` with its pinned source),
+  `npm run filter:builds:poe2`, the guide registry/import in
+  `src/compiled-data/poe2-guides.ts`, and the checks/tests named below.
+- If the import target already exists, inspect the existing guide first. Never
+  silently overwrite an authored guide; for an existing generated guide,
+  compare the before/after output with a colored unified diff or normal
+  `git diff` and preserve editorial fields. Do not hand-merge generated JSON
+  with git conflict markers.
+
 ## Generator: guide output
 
 Create or revise `src/builds-poe2/<id>.json` with `game: "poe2"`. Use the same

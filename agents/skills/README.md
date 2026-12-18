@@ -16,12 +16,21 @@ reviewer for one independent, read-only review. New and existing guides follow
 the same evidence-first workflow and lifecycle actions
 (`CREATE`, `KEEP`, `REFRESH`, `REWORK`, `REBUILD`, `REMOVE`).
 
+For PoE 2 the owner can place a captured evidence directory (builds JSON,
+latest heatmap JSON and labeled PoB JSON) anywhere local and ask the generator
+to create the build from that path. The generator runs
+`npm run import -- --path <capture-directory>`; the importer derives the normal
+`src/builds-poe2/<id>.json` entry, with no variant-mapping file or output path
+required. The generator then decides the editorial `ratings` and `funRatings`,
+handles any permitted cover supplied in the capture directory, and runs the
+normal validation and derived-data refreshes.
+
 ## Shared references
 
 Read only what the task needs; always read the selected game reference.
 
 - [lifecycle.md](references/lifecycle.md) — evidence-first workflow and lifecycle actions.
-- [evidence.md](references/evidence.md) — PoB analysis, reference fidelity, historical progression and pinned revisions.
+- [evidence.md](references/evidence.md) — captured PoE 2 evidence, PoB analysis, reference fidelity, historical progression and pinned revisions.
 - [verification.md](references/verification.md) — shared checks and delivery assets for self-check and review.
 - [gameplay-correctness.md](references/gameplay-correctness.md) — shared gameplay contract, resources, transitions and weapon sets.
 - [guide-editorial-style.md](references/guide-editorial-style.md) — player-facing copy and changelog style.

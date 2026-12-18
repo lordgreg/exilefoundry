@@ -26,10 +26,12 @@ shared checkout.
 Read the authored guide JSON, source PoB evidence
 or exact owner-supplied reference if available, the game contract and the
 cited patch and acquisition sources. Record the revision, build id, game,
-league, mode, URL, date and character or author behind each claim. Run the
-offline evidence commands in [evidence.md](../references/evidence.md) when owner
-PoB codes exist. For a catalogue review, follow the game contract's snapshot
-rules.
+league, mode, URL, date and character or author behind each claim. For a
+generated PoE 2 guide, inspect the owner-supplied capture directory referenced
+in the evidence and compare the generated step/tree/gear snapshots against its
+builds, heatmap and labeled PoB files. For PoE 1 or ad hoc PoB codes, inspect
+them offline per [evidence.md](../references/evidence.md). For a catalogue
+review, follow the game contract's snapshot rules.
 
 ## Independence
 
@@ -60,8 +62,11 @@ Apply the shared [verification contract](../references/verification.md) and
 [evidence contract](../references/evidence.md), the
 [gameplay-correctness contract](../references/gameplay-correctness.md), the
 [editorial review](../references/guide-editorial-style.md), and the selected game
-reference's review specifics, ledger and delivery assets. PoE 1 ratings are
-PoE 1 only; do not add them to PoE 2.
+reference's review specifics, ledger and delivery assets. For a generated PoE 2
+guide, check that the model-decided `ratings` and `funRatings` are present,
+defensible from the captured evidence and consistent with the build shape;
+flag unsupported or missing editorial fields. PoE 1 ratings are PoE 1 only; do
+not copy them into PoE 2 guides.
 
 ## Handoff
 

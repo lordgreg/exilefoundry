@@ -4,24 +4,38 @@ Shared by the build generator and guide reviewer skills. Apply the selected
 game's facts and commands from `poe1.md` or `poe2.md`; never substitute one
 game's data, commands or mechanics for the other.
 
-## Offline reference evidence (PoB)
+## Captured evidence (PoE 2)
 
-When owner-supplied PoB codes exist, run
-`npm run evidence:analyze:<game> -- --build <id>` and
-`npm run evidence:compare:<game> -- --build <id>` (if a guide exists), with
-`<game>` set to `poe1` or `poe2`. Read
-`.cache/evidence/<game>/<id>/analysis.json` and `comparison.json` alongside
-their Markdown summaries. See
-[offline evidence CLI](../../../scripts/evidence/README.md).
+The standard PoE 2 evidence input is an owner-supplied captured evidence
+directory placed anywhere local outside Git. It contains the three files for
+one filtered variant: builds JSON, latest heatmap JSON and labeled PoB JSON.
+Run:
 
-Read the comparison's compatibility details, signed level delta, linked skill
-groups, explicit weapon assignments and per-character observations before
-making changes or verdicts. Prefer exact-level compatible evidence; nearby
-levels are context only, not proof of checkpoint allocations or playable
-progression. Do not merge mismatched patch, league, class, ascendancy or
-archetype variants; unknown metadata and unclassified skill roles are review
-gaps. Persistent/minion tags and exported reservation stats do not establish
-legal reservation budgets. Missing equipment or set assignments stay unknown.
+```bash
+npm run import -- --path <capture-directory>
+# same command: node scripts/build-wizard/import-variant.mjs --path <capture-directory>
+```
+
+The importer derives the build identity, normal steps, tree checkpoints,
+ascendancy allocations, gear snapshots and output path
+`src/builds-poe2/<id>.json` from the directory itself. Do not create a variant
+mapping file or pass an output path; keep the raw capture directory local and
+out of Git. Before trusting the generated guide, check the capture's filter
+skill against the chosen primary skill, the selected coherent trace alias,
+duplicate/missing snapshot notes, and the raw evidence totals. If an existing
+target guide is present, follow the lifecycle and owner-authorization rules and
+review the before/after colored diff.
+
+For PoE 1 or ad hoc owner-supplied PoB codes, inspect them offline with
+repository tooling and record provenance; no legacy `evidence:*` npm commands
+are assumed. Read linked skill groups, explicit weapon assignments and
+per-character observations before making changes or verdicts. Prefer
+exact-level compatible evidence; nearby levels are context only, not proof of
+checkpoint allocations or playable progression. Do not merge mismatched patch,
+league, class, ascendancy or archetype variants; unknown metadata and
+unclassified skill roles are review gaps. Persistent/minion tags and exported
+reservation stats do not establish legal reservation budgets. Missing
+equipment or set assignments stay unknown.
 
 Treat same-level frequencies and representative complete active trees as
 **observed** only within compatible known patch, league, mode, class and

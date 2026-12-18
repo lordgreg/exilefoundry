@@ -88,6 +88,11 @@ the tree is a valid progression path.
 
 ## Checking the ladder for one guide
 
+Owner-supplied captured evidence directories are permitted local evidence for
+PoE 2. Keep the raw capture directory outside Git and pass its path to the
+generator's import command; do not turn it into automated scraping, loops, CI
+jobs or API calls.
+
 1. Identify the guide's main skill, ascendancy and intended league mode.
 2. Open the official ladder for the current league and mode. Filter by class;
    confirm the ascendancy on the character profile.

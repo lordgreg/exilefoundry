@@ -116,4 +116,5 @@ cost (10 = cheapest), and campaign leveling. Don't infer clear from single
 target or survivability from ratings alone. A new 9/10 needs dimension-specific
 evidence, a named lower-scoring comparator, limits and human sign-off; a 10
 also needs evidence that no published peer clearly does better on that axis.
-Do not add these ratings to PoE 2 guides.
+Do not copy these PoE 1 ratings into PoE 2 guides; decide PoE 2 `ratings` and
+`funRatings` independently under [poe2.md](poe2.md).

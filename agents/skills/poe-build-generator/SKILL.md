@@ -26,10 +26,16 @@ For review, use `poe-guide-reviewer` once.
 
 1. **Evidence first.** Identify the game, current patch, build identity,
    budget and Trade/SSF assumptions, available evidence and whether a guide
-   exists. When owner-supplied PoB codes exist, run the offline evidence
-   commands in [evidence.md](../references/evidence.md) before authoring and read
-   their outputs. Perform the required manual research and historical
-   progression review in [evidence.md](../references/evidence.md) and
+   exists. For a PoE 2 captured evidence directory, run
+   `npm run import -- --path <capture-directory>` (or
+   `node scripts/build-wizard/import-variant.mjs --path <capture-directory>`)
+   before authoring: the directory contains the builds JSON, latest heatmap
+   JSON and labeled PoB JSON, and the importer derives the normal
+   `src/builds-poe2/<id>.json` entry with no mapping or output-path input.
+   Keep raw captures outside Git. For PoE 1 or ad hoc owner-supplied PoB codes,
+   analyze them offline with repository tooling and record provenance. Perform
+   the required manual research and historical progression review in
+   [evidence.md](../references/evidence.md) and
    [sources.md](../references/sources.md).
 2. **Independent progression and lifecycle action.** Establish a viable
    playable progression from pinned mechanics and evidence before accepting an
@@ -37,22 +43,34 @@ For review, use `poe-guide-reviewer` once.
    and justify the lifecycle action (`CREATE`, `KEEP`, `REFRESH`, `REWORK`,
    `REBUILD` or `REMOVE`) per [lifecycle.md](../references/lifecycle.md).
    Insufficient evidence blocks the decision; do not force an action or invent
-   a fallback.
+   a fallback. If the import target already exists, inspect it first: never
+   silently overwrite an authored guide, and for an existing generated guide
+   compare the before/after files with a colored unified diff or `git diff`
+   rather than merging generated JSON by hand.
 3. **Author.** Follow the selected game contract for path, format, output
    rules and ledger; write player-facing copy using the editorial style;
-   construct every checkpoint with the gameplay contract. Keep step ids stable
-   where the lifecycle action requires it, keep raw codes and local reports out
-   of Git, and never hand-edit compiled or generated JSON.
+   construct every checkpoint with the gameplay contract. For an imported PoE 2
+   build, review the generated steps/prose and decide the editorial `ratings`
+   and `funRatings` (plus `pros`/`cons` when present) with the model under
+   [poe2.md](../references/poe2.md); preserve and re-apply those fields on
+   re-import. Keep step ids stable where the lifecycle action requires it, keep
+   raw codes and local reports out of Git, and never hand-edit compiled or
+   generated JSON.
 4. **Delivery assets.** Produce the game contract's required assets and pass
    the shared delivery checks in [verification.md](../references/verification.md).
-   After adding or changing cover art at `public/builds/<id>.webp`, run both
-   `npm run assets:build-og` (JPEG link-preview card at
-   `public/builds/og/<id>.jpg`) and `npm run assets:build-thumbs` (catalogue
-   thumbnail at `public/builds/thumbs/<id>.webp`) before self-check and PR
-   creation. The static `/build/<game>/<id>.html` preview page is emitted
-   automatically by the site build.
+   If the capture directory includes permitted cover art, copy it to
+   `public/builds/<id>.webp`; if it is absent, report the missing asset rather
+   than inventing or reusing unauthorized artwork. After adding or changing
+   cover art at `public/builds/<id>.webp`, run both `npm run assets:build-og`
+   (JPEG link-preview card at `public/builds/og/<id>.jpg`) and
+   `npm run assets:build-thumbs` (catalogue thumbnail at
+   `public/builds/thumbs/<id>.webp`) before self-check and PR creation. The
+   static `/build/<game>/<id>.html` preview page is emitted automatically by the
+   site build.
 5. **Self-check.** Run the game contract's checks and the shared verification
-   contract. Fix findings and recheck affected data and evidence.
+   contract, refresh derived data when a new guide or gem changes it (gem
+   metadata, filter-build profiles, catalogue import and compiled outputs), and
+   fix findings before rechecking affected data and evidence.
 6. **Handoff.** Report the guide path, asset paths, lifecycle action, pinned
    PoB import results, Build Planner result for PoE 2, checks run, trade-offs,
    unresolved gaps and evidence still needed. Hand off to
