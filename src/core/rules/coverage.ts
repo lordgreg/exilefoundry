@@ -74,6 +74,10 @@ export function ruleCovers(cover: Rule, target: Rule): boolean {
     if (cover.socketGroup !== target.socketGroup) return false;
   }
 
+  if (cover.defence !== undefined) {
+    if (cover.defence !== target.defence) return false;
+  }
+
   if (cover.classNames) {
     if (!target.classNames) return false;
     if (!namesCover(cover.classNames, target.classNames)) return false;
@@ -164,6 +168,9 @@ function targetsIntersect(a: Rule, b: Rule): boolean {
 export function rulesOverlap(a: Rule, b: Rule): boolean {
   if (a.disabled || b.disabled) return false;
   if (a.rarity && b.rarity && a.rarity !== b.rarity) return false;
+  if (a.defence !== undefined && b.defence !== undefined && a.defence !== b.defence) {
+    return false;
+  }
   if (
     a.corrupted !== undefined &&
     b.corrupted !== undefined &&
