@@ -1,10 +1,11 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { contentHash12, seedHashFor } from './seed-identity.ts';
 import { mechanicsOf } from './seed-hash.ts';
+import { readSeed, seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const seedsDir = resolve(root, 'src/builds-poe1');
@@ -53,11 +54,11 @@ describe('seed identity', () => {
   });
 
   it('matches every compiled seedHash, so signing cannot compare against another recipe', () => {
-    const files = readdirSync(seedsDir).filter((name) => name.endsWith('.yaml'));
+    const files = seedFiles();
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      const id = file.slice(0, -'.yaml'.length);
-      const seed = parse(readFileSync(resolve(seedsDir, file), 'utf8'));
+      const id = file.slice(0, -'.json'.length);
+      const seed = readSeed(resolve(seedsDir, file));
       const compiled = JSON.parse(
         readFileSync(resolve(buildsDir, `${id}.json`), 'utf8'),
       ) as { seedHash: string };
@@ -66,9 +67,7 @@ describe('seed identity', () => {
   });
 
   it('hashes the authored seed before the verifier injects ascendancyName', () => {
-    const seed = parse(
-      readFileSync(resolve(seedsDir, 'absolution-guardian.yaml'), 'utf8'),
-    );
+    const seed = readSeed(resolve(seedsDir, 'absolution-guardian.json'));
     const compiled = JSON.parse(
       readFileSync(resolve(buildsDir, 'absolution-guardian.json'), 'utf8'),
     ) as { seedHash: string };

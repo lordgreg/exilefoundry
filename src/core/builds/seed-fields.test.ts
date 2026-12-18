@@ -1,10 +1,10 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { compileSeedFields, deriveGearFilter } from '../../../scripts/builds-poe1/seed-fields.mjs';
+import { readSeed, seedFiles } from '../../../scripts/builds-poe1/seeds.mjs';
 import { measuredSteps, resolveMeasuredStep } from './steps.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -13,10 +13,10 @@ const buildsDir = resolve(root, 'src/generated/poe1/builds');
 
 describe('seed-derived fields', () => {
   it('derive exactly what the compiler published for every seed', () => {
-    const files = readdirSync(seedsDir).filter((name) => name.endsWith('.yaml'));
+    const files = seedFiles();
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
-      const seed = parse(readFileSync(resolve(seedsDir, file), 'utf8'));
+      const seed = readSeed(resolve(seedsDir, file));
       const fields = compileSeedFields(seed, file);
       const compiled = JSON.parse(
         readFileSync(resolve(buildsDir, `${seed.id}.json`), 'utf8'),
@@ -53,9 +53,7 @@ describe('seed-derived fields', () => {
   });
 
   it('derives each phase filter from the authored measurement Inventory', () => {
-    const seed = parse(
-      readFileSync(resolve(seedsDir, 'summon-raging-spirit-necromancer.yaml'), 'utf8'),
-    );
+    const seed = readSeed(resolve(seedsDir, 'summon-raging-spirit-necromancer.json'));
     const measurements = {
       'leveling-1-12': {
         gear: [{ slot: 'Weapon 1', base: 'Driftwood Wand' }],
@@ -87,28 +85,22 @@ describe('seed-derived fields', () => {
   });
 
   it('carries an authored update notice outside the mechanics view', () => {
-    const seed = parse(
-      readFileSync(resolve(seedsDir, 'absolution-guardian.yaml'), 'utf8'),
-    );
+    const seed = readSeed(resolve(seedsDir, 'absolution-guardian.json'));
     seed.notice = 'Being re-authored for the next patch.';
-    const fields = compileSeedFields(seed, 'absolution-guardian.yaml');
+    const fields = compileSeedFields(seed, 'absolution-guardian.json');
     expect(fields.output.notice).toBe(seed.notice);
     expect(fields.mechanics).not.toHaveProperty('notice');
   });
 
   it('does not include the measured tree in the refreshable seed view', () => {
-    const seed = parse(
-      readFileSync(resolve(seedsDir, 'absolution-guardian.yaml'), 'utf8'),
-    );
-    const fields = compileSeedFields(seed, 'absolution-guardian.yaml');
+    const seed = readSeed(resolve(seedsDir, 'absolution-guardian.json'));
+    const fields = compileSeedFields(seed, 'absolution-guardian.json');
     expect(fields.output).not.toHaveProperty('tree');
   });
 
   it('keeps legacy level-100 endpoints on their existing band until opted into migration', () => {
-    const seed = parse(
-      readFileSync(resolve(seedsDir, 'meta-storm-burst-repulsion-hierophant.yaml'), 'utf8'),
-    );
-    const fields = compileSeedFields(seed, 'meta-storm-burst-repulsion-hierophant.yaml');
+    const seed = readSeed(resolve(seedsDir, 'meta-storm-burst-repulsion-hierophant.json'));
+    const fields = compileSeedFields(seed, 'meta-storm-burst-repulsion-hierophant.json');
     const endpoint = fields.output.steps
       .flatMap((root: { sub: { id: string; band?: string }[] }) => root.sub)
       .find((step: { id: string; band?: string }) => step.id === 'endgame-minmax');

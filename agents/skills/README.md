@@ -8,7 +8,7 @@ maintain no separate scripts.
 
 | Role | Skill | Output |
 |---|---|---|
-| Author / revise | [poe-build-generator](poe-build-generator/SKILL.md) | PoE 1 `src/builds-poe1/<id>.yaml`; PoE 2 `src/builds-poe2/<id>.json` |
+| Author / revise | [poe-build-generator](poe-build-generator/SKILL.md) | PoE 1 `src/builds-poe1/<id>.json`; PoE 2 `src/builds-poe2/<id>.json` |
 | Independent review | [poe-guide-reviewer](poe-guide-reviewer/SKILL.md) | Markdown findings and lifecycle verdict |
 
 Use the generator for a new build or an authorized lifecycle change, and the

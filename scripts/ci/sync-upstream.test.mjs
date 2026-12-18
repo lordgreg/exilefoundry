@@ -10,7 +10,7 @@ test('allowlists prevent a generator from touching authored files or lookalike p
   const source = { paths: ['pin.json'], dirs: ['generated'] };
   assert.doesNotThrow(() => assertSourcePaths(source, ['pin.json', 'generated/catalog.json']));
   assert.throws(() => assertSourcePaths(source, ['pin.json/other']), /outside/);
-  assert.throws(() => assertSourcePaths(source, ['src/builds-poe1/a.yaml']), /outside/);
+  assert.throws(() => assertSourcePaths(source, ['src/builds-poe1/a.json']), /outside/);
   assert.throws(() => assertSourcePaths(source, ['generated-backup/catalog.json']), /outside/);
 });
 

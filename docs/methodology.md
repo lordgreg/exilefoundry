@@ -7,7 +7,7 @@ the same compiled build object.
 ## From seed to guide
 
 1. **Curated seed** — authors define skills, passive allocations, gear, notes,
-   and playable progression steps in YAML under [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1).
+   and playable progression steps in JSON under [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1).
 2. **Gear and skill validation** — the pipeline checks item parsing, gem/support
    compatibility, requirements, reservation, tree legality, and the available
    points: `level - 1` plus the quest points earned by then, read from the

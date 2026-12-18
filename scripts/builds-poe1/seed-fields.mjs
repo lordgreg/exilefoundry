@@ -1,5 +1,5 @@
 /**
- * Seed-derived build fields, shared by the compiler and the verifier.
+ * Seed-derived build fields, used by the compiler and covered by tests.
  *
  * `builds:build` writes these fields from the seed; the frozen snapshot fields
  * stay in the compiled JSON.

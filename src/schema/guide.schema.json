@@ -24,6 +24,43 @@
       "type": "boolean",
       "description": "Emit per-step allocation deltas only for guides whose routes have been reviewed."
     },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Frozen PoE 1 checkpoint snapshots and provenance stored beside the authored seed. The compiler emits these as top-level build fields.",
+      "required": [
+        "seedHash",
+        "measurements",
+        "tree",
+        "pipeline"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "verified",
+            "stale"
+          ]
+        },
+        "seedHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$"
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurements": {
+          "type": "object"
+        },
+        "tree": {
+          "type": "object"
+        },
+        "pipeline": {
+          "type": "object"
+        }
+      }
+    },
     "schemaVersion": {
       "const": 1
     },
@@ -1365,6 +1402,11 @@
         ]
       },
       "then": {
+        "not": {
+          "required": [
+            "snapshot"
+          ]
+        },
         "required": [
           "className",
           "ascendancy",

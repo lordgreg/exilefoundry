@@ -20,7 +20,7 @@ a character wholesale.
 
 ## Generator: guide output
 
-Create or revise `src/builds-poe1/<id>.yaml`: one stable id per main skill and
+Create or revise `src/builds-poe1/<id>.json`: one stable id per main skill and
 ascendancy. Use three roots (Leveling, Maps, Endgame) with at least five
 meaningful playable substeps total; target 8–12 where useful. End with a
 level-100 setup using a legal point budget; separate aspirational gear from
@@ -67,7 +67,7 @@ guide. Never hand-edit compiled JSON.
 
 ## Checks (generator)
 
-Run `npm run yaml:validate` and `npm run builds:build`. Check connected
+Run `npm run yaml:validate`, `npm run builds:verify:poe1` and `npm run builds:build:poe1`. Check connected
 allocations and budgets, gem/support compatibility, attributes, links,
 resource sustain, item parsing and guide facts. Confirm the cover art and
 link-preview social card exist at the guide id and validate the on-demand
@@ -84,7 +84,7 @@ verify. Editorial ratings are separate; use the reviewer rubric below.
 
 ## Reviewer specifics (PoE 1)
 
-Read the authored YAML in `src/builds-poe1/`, its compiled JSON, source PoB
+Read the authored JSON in `src/builds-poe1/`, its compiled JSON, source PoB
 evidence if available, the citations and the game contract above. For a
 catalogue review, use `src/generated/builds/index.json` as the snapshot and
 reconcile the reviewed IDs with its verified entries.

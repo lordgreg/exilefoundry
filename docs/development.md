@@ -65,10 +65,10 @@ The site build automatically emits each guide's static `/build/<game>/<id>.html`
 
 ## Build compilation
 
-Compiling build YAML (`npm run builds:build:poe1`) runs offline in Node:
+Compiling PoE 1 build JSON (`npm run builds:build:poe1`) runs offline in Node:
 
 ```bash
-npm run builds:build:poe1          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
+npm run builds:build:poe1          # validate src/builds-poe1/*.json -> src/generated/poe1/builds/
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 ```
 
@@ -76,12 +76,14 @@ npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 
 ## Signing guide prose
 
-Each guide section in `src/builds-poe1/<id>.yaml` can carry a sign-off:
+Each guide section in `src/builds-poe1/<id>.json` can carry a sign-off:
 
-```yaml
-guide:
-  summary:
-    signed: { by: "your name", at: "2026-11-26T00:00:00Z" }
+```json
+"guide": {
+  "summary": {
+    "signed": { "by": "your name", "at": "2026-11-26T00:00:00Z" }
+  }
+}
 ```
 
 The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:

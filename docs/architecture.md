@@ -13,10 +13,10 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/sync/` | Client-side download, clipboard helpers, and File System Access API folder writing |
 | `src/compiled-data/` | Typed accessors over compiled presets and build data |
 | `src/presets/` | Editable YAML preset sources (families, ascendancies, leagues) and JSON Schemas |
-| `src/builds-poe1/` | Hand-curated YAML build seeds plus gear budget, checkpoint, pantheon, and gem-source configs |
+| `src/builds-poe1/` | Hand-curated JSON build seeds plus frozen checkpoint snapshots and provenance |
 | `src/builds-poe2/` | PoE 2 guide seeds and config (ascendancies, gem sources, league) |
 | `src/generated/` | Committed compiled JSON for presets, economy snapshots, and verified builds |
-| `scripts/` | YAML compilers, RePoE and poe.ninja data extractors, build verification pipeline, and YAML schema validation |
+| `scripts/` | YAML/JSON compilers, RePoE and poe.ninja data extractors, build verification pipeline, and schema validation |
 
 `CHANGELOG.md` is the authored release log, `src/content/changelog.ts` is the typed accessor over its compiled `src/generated/changelog.json`, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
 
@@ -69,6 +69,6 @@ Wizard and filter state live in the URL hash, making every filter configuration 
 - **`BaseType` registry safety net** — Path of Exile rejects an entire `.filter` file if a single `BaseType` name is unknown. Every base name emitted by ExileFoundry must exist in [`src/core/data/known-base-types.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/data/known-base-types.json), derived from pinned RePoE exports and reviewed extra/removed lists. Unique item names are never placed in `BaseType` conditions.
 - **Filesystem sync instead of OAuth** — because official Path of Exile OAuth registration is closed to new applications, folder writing uses the browser's File System Access API with snapshot verification and `.bak` backups rather than account upload.
 - **Committed generated data** — presets, base-type registries, economy snapshots, and compiled build JSON are committed in the repository so builds and deploys never depend on external network availability.
-- **YAML as source, JSON Schema validated** — presets and build seeds are authored in YAML and validated with Ajv at compile time; the browser only imports compiled JSON.
+- **Authored sources are schema-validated** — presets are YAML and build seeds are JSON, all validated with Ajv at compile time; the browser only imports compiled JSON.
 
 See Architecture plan for the design rationale behind these constraints, and Deployment for how production and development environments are built.

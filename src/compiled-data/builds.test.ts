@@ -18,6 +18,7 @@ import {
 } from '../core/builds/types.ts';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { chipsFor, TANKY_MIN } from '../../scripts/builds-poe1/index.mjs';
+import { readSeed, seedFiles } from '../../scripts/builds-poe1/seeds.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
@@ -73,14 +74,11 @@ function bracketsOf(build: unknown): TestBracket[] {
 }
 
 describe('compiled build seeds', () => {
-  it('compiles every YAML seed, and nothing else', () => {
-    const seedIds = readdirSync(seedsDir)
-      .filter((name) => name.endsWith('.yaml'))
+  it('compiles every JSON seed, and nothing else', () => {
+    const seedIds = seedFiles()
       .map((name) => {
-        const seed = parse(readFileSync(resolve(seedsDir, name), 'utf8')) as {
-          id: string;
-        };
-        expect(`${seed.id}.yaml`, name).toBe(name);
+        const seed = readSeed<{ id: string }>(resolve(seedsDir, name));
+        expect(`${seed.id}.json`, name).toBe(name);
         return seed.id;
       })
       .sort();
@@ -182,9 +180,7 @@ describe('compiled build seeds', () => {
 
   it('assumes gem quality and Vaal levels only from maps-red', () => {
     for (const entry of BUILDS) {
-      const seed = parse(
-        readFileSync(resolve(seedsDir, `${entry.id}.yaml`), 'utf8'),
-      ) as { gemQualityFrom?: string };
+      const seed = readSeed<{ gemQualityFrom?: string }>(resolve(seedsDir, `${entry.id}.json`));
       const full = JSON.parse(
         readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
       ) as {
@@ -241,7 +237,7 @@ describe('compiled build seeds', () => {
 
   it('keeps the committed index in step with the seeds', () => {
     // The drift guard: a committed index that no longer matches the seeds means
-    // someone edited YAML without running `npm run builds:build:poe1`.
+    // someone edited a seed without running `npm run builds:build:poe1`.
     const committed = JSON.parse(
       readFileSync(resolve(root, 'src/generated/poe1/builds/index.json'), 'utf8'),
     ) as { version: string; builds: { id: string; seedHash: string }[] };
@@ -250,9 +246,7 @@ describe('compiled build seeds', () => {
       BUILDS.map((build) => build.id).sort(),
     );
     for (const build of BUILDS) {
-      const seed = parse(
-        readFileSync(resolve(seedsDir, `${build.id}.yaml`), 'utf8'),
-      ) as Record<string, unknown>;
+      const seed = readSeed<Record<string, unknown>>(resolve(seedsDir, `${build.id}.json`));
       const full = JSON.parse(
         readFileSync(
           resolve(root, `src/generated/poe1/builds/${build.id}.json`),
@@ -879,9 +873,7 @@ describe('guide prose', () => {
 
   it('keeps raw prose free of numbers outside the closed token set', () => {
     for (const entry of BUILDS) {
-      const seed = parse(
-        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.yaml`), 'utf8'),
-      ) as { guide: Record<string, { text: string }> };
+      const seed = readSeed<{ guide: Record<string, { text: string }> }>(resolve(root, `src/builds-poe1/${entry.id}.json`));
       for (const [id, section] of Object.entries(seed.guide)) {
         expect(validateProseDigits(section.text), `${entry.id}/${id}`).toEqual([]);
       }
@@ -1031,9 +1023,9 @@ describe('gear jewel affixes', () => {
 
 describe('gem level caps', () => {
   it('caps Awakened and exceptional supports at their game levels', () => {
-    const files = readdirSync(seedsDir).filter((name) => name.endsWith('.yaml'));
+    const files = seedFiles();
     for (const file of files) {
-      const seed = parse(readFileSync(resolve(seedsDir, file), 'utf8')) as {
+      const seed = readSeed<{
         id: string;
         leveling?: {
           brackets: Array<{
@@ -1042,7 +1034,7 @@ describe('gem level caps', () => {
             }>;
           }>;
         };
-      };
+      }>(resolve(seedsDir, file));
       // A seed that declares `steps` lists its gems there; the cap is checked
       // per bracket only while a seed still has brackets.
       for (const bracket of seed.leveling?.brackets ?? []) {
@@ -1173,7 +1165,7 @@ describe('PoB source checkpoints', () => {
       expect(build, build.id).not.toHaveProperty('pob');
       expect(build.pipeline?.pobRef, build.id).toBeTruthy();
       expect(build.measurements, build.id).toBeDefined();
-      const seed = parse(readFileSync(resolve(seedsDir, `${build.id}.yaml`), 'utf8'));
+      const seed = readSeed(resolve(seedsDir, `${build.id}.json`));
       expect(seed, build.id).not.toHaveProperty('pob');
     }
     expect(readdirSync(resolve(root, 'public/builds')).filter((name) => name.endsWith('.pob'))).toEqual([]);

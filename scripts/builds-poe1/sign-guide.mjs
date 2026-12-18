@@ -9,11 +9,9 @@
  * change replaces the old stamp, which is what clears a `stale` section.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { holdPipelineLock } from './lock.mjs';
-
-const seedsDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/builds-poe1');
+import { readSeedSource, seedsDir } from './seeds.mjs';
 
 holdPipelineLock('builds:sign');
 
@@ -39,36 +37,17 @@ if (!sections.has(section)) {
   process.exit(1);
 }
 
-const path = resolve(seedsDir, `${build}.yaml`);
-// Drop the existing trailing newline(s) before splitting: the single newline
-// added on write must not accumulate into a blank line on every sign.
-const lines = readFileSync(path, 'utf8').replace(/\n+$/, '').split('\n');
-const guideIndex = lines.findIndex((line) => line === 'guide:');
-if (guideIndex < 0) {
+const path = resolve(seedsDir, `${build}.json`);
+const source = readSeedSource(path);
+if (!source.guide || typeof source.guide !== 'object') {
   console.error(`${build}: no guide block`);
   process.exit(1);
 }
-const sectionIndex = lines.findIndex(
-  (line, index) => index > guideIndex && line === `  ${section}:`,
-);
-if (sectionIndex < 0) {
+if (!source.guide[section]) {
   console.error(`${build}: no guide.${section} section`);
   process.exit(1);
 }
-let end = sectionIndex + 1;
-while (end < lines.length && (lines[end] === '' || lines[end].startsWith('    '))) {
-  end += 1;
-}
-const stamp = `    signed: { by: ${JSON.stringify(by)}, at: ${JSON.stringify(at)} }`;
-const existing = lines.findIndex(
-  (line, index) =>
-    index > sectionIndex && index < end && line.trimStart().startsWith('signed:'),
-);
-if (existing >= 0) {
-  lines[existing] = stamp;
-} else {
-  lines.splice(sectionIndex + 1, 0, stamp);
-}
-writeFileSync(path, `${lines.join('\n')}\n`);
+source.guide[section].signed = { by, at };
+writeFileSync(path, `${JSON.stringify(source, null, 2)}\n`);
 console.log(`${build}/guide.${section}: signed by ${by} at ${at}`);
 console.log('Run `npm run builds:build:poe1` to resolve the prose and update the facts hash.');
