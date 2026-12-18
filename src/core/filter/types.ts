@@ -1,3 +1,5 @@
+import type { Poe2DefenceTag } from './poe2/defence.ts';
+
 export type FilterAction = 'Show' | 'Hide';
 
 export type RuleSection =
@@ -141,6 +143,8 @@ export interface Rule {
   comment?: string;
   classNames?: string[];
   baseTypes?: string[];
+  /** PoE 2 base defence tag, compiled to BaseArmour/Evasion/EnergyShield conditions. */
+  defence?: Poe2DefenceTag;
   /** Explicit mod names; the game matches a mod whose name contains the value. */
   hasExplicitMod?: string[];
   rarity?: Rarity;

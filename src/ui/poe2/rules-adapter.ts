@@ -5,6 +5,10 @@ import type {
   Poe2StyleAction,
 } from '../../core/filter/poe2/types.ts';
 import {
+  isPoe2DefenceTag,
+  poe2DefenceTagForConditions,
+} from '../../core/filter/poe2/defence.ts';
+import {
   getPoe2CandidateAppearance,
   POE2_CANDIDATE_APPEARANCES,
 } from '../../core/filter/poe2/appearance.ts';
@@ -90,10 +94,7 @@ function range(condition: Extract<Poe2Condition, { operator: '<=' | '>=' }>) {
 }
 
 function unsupportedCondition(condition: Poe2Condition): boolean {
-  return condition.condition === 'GemLevel' ||
-    condition.condition === 'BaseArmour' ||
-    condition.condition === 'BaseEvasion' ||
-    condition.condition === 'BaseEnergyShield';
+  return condition.condition === 'GemLevel';
 }
 
 function describePoe2Rule(rule: Poe2Rule): string {
@@ -119,8 +120,19 @@ export function ruleFromPoe2(
     ...(styleFromPoe2(rule.styles) ? { style: styleFromPoe2(rule.styles) } : {}),
   };
   const unsupported: string[] = [];
+  const defenceTag = poe2DefenceTagForConditions(rule.conditions);
+  if (defenceTag) mapped.defence = defenceTag;
   for (const condition of rule.conditions) {
     switch (condition.condition) {
+      case 'BaseArmour':
+      case 'BaseEvasion':
+      case 'BaseEnergyShield':
+        if (!defenceTag) {
+          unsupported.push(
+            `${condition.condition} ${condition.operator} ${condition.value}`,
+          );
+        }
+        break;
       case 'Class':
         mapped.classNames = [...(mapped.classNames ?? []), condition.value];
         break;
@@ -193,6 +205,7 @@ export function ruleFromPoe2MyRule(rule: Poe2MyRule, index: number): Rule {
     ...(rule.comment?.trim() ? { comment: rule.comment } : {}),
     ...(rule.Class ? { classNames: [rule.Class] } : {}),
     ...(rule.BaseType ? { baseTypes: [rule.BaseType] } : {}),
+    ...(isPoe2DefenceTag(rule.defence) ? { defence: rule.defence } : {}),
     ...(rule.rarity ? { rarity: rule.rarity } : {}),
     ...Object.fromEntries(
       MY_RULE_RANGE_KEYS.flatMap((key) =>
@@ -234,12 +247,13 @@ function rulesToPoe2MyRules(rules: readonly Rule[]): {
     if (
       classes.length === 0 &&
       bases.length === 0 &&
+      rule.defence === undefined &&
       rule.rarity === undefined &&
       Object.keys(ranges).length === 0
     ) {
       return {
         rules: [],
-        error: 'A PoE 2 My rule needs a Class, BaseType, rarity or range condition.',
+        error: 'A PoE 2 My rule needs a Class, BaseType, defence tag, rarity or range condition.',
       };
     }
     const appearance =
@@ -259,6 +273,7 @@ function rulesToPoe2MyRules(rules: readonly Rule[]): {
           action: rule.action,
           ...(className ? { Class: className } : {}),
           ...(baseType ? { BaseType: baseType } : {}),
+          ...(isPoe2DefenceTag(rule.defence) ? { defence: rule.defence } : {}),
           ...(rule.rarity ? { rarity: rule.rarity } : {}),
           ...(ranges as Partial<Record<(typeof MY_RULE_RANGE_KEYS)[number], Range>>),
           ...(rule.continue ? { continue: true } : {}),

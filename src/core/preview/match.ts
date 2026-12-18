@@ -1,4 +1,8 @@
 import type { Rule } from '../filter/types.ts';
+import {
+  isPoe2DefenceTag,
+  poe2DefenceConditions,
+} from '../filter/poe2/defence.ts';
 import { hasEmptyListCondition } from '../filter/rule-lists.ts';
 
 export type ItemRarity =
@@ -91,6 +95,22 @@ export function ruleMatches(rule: Rule, item: PreviewItem): boolean {
   if (hasEmptyListCondition(rule)) return false;
   if (rule.classNames && !rule.classNames.includes(item.itemClass)) return false;
   if (rule.baseTypes && !rule.baseTypes.includes(item.baseType)) return false;
+  if (rule.defence !== undefined) {
+    if (!isPoe2DefenceTag(rule.defence)) return false;
+    for (const condition of poe2DefenceConditions(rule.defence)) {
+      const actual =
+        condition.condition === 'BaseArmour'
+          ? item.baseArmour
+          : condition.condition === 'BaseEvasion'
+            ? item.baseEvasion
+            : condition.condition === 'BaseEnergyShield'
+              ? item.baseEnergyShield
+              : undefined;
+      if (actual === undefined) return false;
+      if (condition.operator === '>=' && actual < condition.value) return false;
+      if (condition.operator === '<=' && actual > condition.value) return false;
+    }
+  }
   if (!matchesRarity(item, rule.rarity)) return false;
 
   if (!inRange(item.itemLevel, rule.itemLevel)) return false;

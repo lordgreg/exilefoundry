@@ -29,7 +29,7 @@ PoE 2 share codes are generated on demand in the browser, never stored in guide 
 Inside `src/core/`, domain responsibilities are split into focused modules:
 
 - `archetypes/` — archetype types, validator, and curated matrix.
-- `filter/` — rule model, presets, emitter, validator, generator, and golden filters.
+- `filter/` — rule model, presets, emitter, validator, generator, and tests.
 - `preview/` — first-match rule matcher and sample items.
 - `audit/` — behaviour audit drop catalogue and report generator.
 - `data/` — generated base types, class registry, economy accessors, and overrides.

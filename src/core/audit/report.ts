@@ -178,27 +178,4 @@ export function buildAuditReport(
   };
 }
 
-/**
- * Compact, diff-friendly fingerprint of the whole matrix. Used as a behaviour
- * golden so an unintended rule reorder shows up as a reviewable change.
- */
-export function behaviourSummary(report = buildAuditReport()): string {
-  const lines: string[] = [];
-  for (const build of [...report.builds].sort((a, b) => a.label.localeCompare(b.label))) {
-    for (const variant of build.variants) {
-      const hidden = variant.cells
-        .filter((cell) => !cell.provenance.shown)
-        .map((cell) => cell.caseId)
-        .sort();
-      const byDefault = variant.cells.filter(
-        (cell) => cell.provenance.shown && cell.provenance.decidedBy === 'default',
-      ).length;
-      lines.push(
-        `${build.label}|${variant.phase}|${variant.strictness}|shown=${variant.shown}|hidden=${variant.hidden}|default=${byDefault}|hide=${hidden.join(',')}`,
-      );
-    }
-  }
-  return `${lines.join('\n')}\n`;
-}
-
 export type { AuditCase, PreviewItem };

@@ -45,14 +45,14 @@ test('parseAllowlist normalizes, drops blanks, and de-duplicates', () => {
 test('isAllowedPath matches exact files and directory descendants', () => {
   const allowlist = [
     'src/generated/poe1/economy.json',
-    'src/core/filter/__golden__',
+    'src/generated/poe1/presets',
   ];
   assert.equal(isAllowedPath('src/generated/poe1/economy.json', allowlist), true);
-  assert.equal(isAllowedPath('src/core/filter/__golden__/poe1.txt', allowlist), true);
-  assert.equal(isAllowedPath('src/core/filter/__golden__/nested/poe1.txt', allowlist), true);
+  assert.equal(isAllowedPath('src/generated/poe1/presets/poe1.json', allowlist), true);
+  assert.equal(isAllowedPath('src/generated/poe1/presets/nested/poe1.json', allowlist), true);
   assert.equal(isAllowedPath('src/generated/poe1/economy.json.bak', allowlist), false);
   assert.equal(isAllowedPath('src/generated/poe2/economy.json', allowlist), false);
-  assert.equal(isAllowedPath('src/core/filter/__golden__x/file', allowlist), false);
+  assert.equal(isAllowedPath('src/generated/poe1/presetsx/file', allowlist), false);
 });
 
 test('unexpectedPaths reports only paths the allowlist does not cover', () => {
