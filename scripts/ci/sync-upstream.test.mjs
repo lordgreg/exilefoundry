@@ -77,8 +77,10 @@ test('one commit per successful source, no empty commit, failed source rolls bac
 
 test('report includes source outcomes, prior pending commits and validation gate', () => {
   const body = reportBody([{ id: 'repoe', before: 'old', after: 'new', status: 'review', detail: 'a|b\nreason' }], ['abc prior']);
-  assert.match(body, /old \| new \| review/);
-  assert.ok(body.includes('a\\|b reason'));
+  assert.match(body, /\| Source \| Old \/ New \| Status \| Duration \| Candidate validation \|/);
+  assert.match(body, /\| repoe \| old → new \| review \|/);
+  assert.match(body, /Notes:\n\n- \*\*repoe\*\*: a\\\|b reason/);
+  assert.ok(body.indexOf('a\\|b reason') > body.indexOf('| repoe |'));
   assert.match(body, /abc prior/);
   assert.match(body, /requires successful full build/);
 });
