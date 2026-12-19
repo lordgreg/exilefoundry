@@ -8,8 +8,11 @@ const manifest = parsePoe2IconManifest(data);
 export function poe2IconUrl(kind: Poe1IconKind, name: string, baseUrl = '/'): string | undefined {
   const exact = manifest.icons[poe1IconKey(kind, name)];
   const normalized = kind === 'base' || kind === 'flask' ? manifest.icons[poe1IconKey('base', name.replace(/^Rare /, ''))] : undefined;
-  const file = (exact ?? normalized)?.file;
-  if (!file) return undefined;
+  const entry = exact ?? normalized;
+  if (!entry) return undefined;
   const root = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  return `${root}${POE2_ICON_URL_PREFIX.slice(1)}${file}`;
+  // The bundled filename is stable across deploys, while a pinned artwork
+  // update changes its pixel digest. Version the URL so a browser or CDN
+  // cache cannot serve the previous drawing for up to its four-hour TTL.
+  return `${root}${POE2_ICON_URL_PREFIX.slice(1)}${entry.file}?v=${entry.pixelSha256.slice(0, 16)}`;
 }

@@ -112,6 +112,16 @@ describe('PoE 2 guide route', () => {
     expect(guide).toContain('data-gem-colour="blue"');
   });
 
+  it('renders the authored flasks in the step inventory', () => {
+    const campaign = renderGuide('#build=essence-drain-lich&step=campaign-curse');
+    expect(campaign).toContain('data-inventory-slot="Life Flask"');
+    expect(campaign).toContain('Greater Life Flask');
+    expect(campaign).toContain('Greater Mana Flask');
+    const endgame = renderGuide('#build=essence-drain-lich&step=endgame-es');
+    expect(endgame).toContain('Ultimate Life Flask');
+    expect(endgame).toContain('Ultimate Mana Flask');
+  });
+
   it('does not render PoE 1 panels in the PoE 2 guide', () => {
     const guide = renderGuide();
     expect(guide).toContain('Second Arsonist, Blasphemy and curses');

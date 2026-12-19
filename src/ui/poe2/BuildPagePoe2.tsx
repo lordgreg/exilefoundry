@@ -211,6 +211,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
   );
   const selectedGear = snapshot.gear;
   const selectedCharms = snapshot.charms;
+  const selectedFlasks = snapshot.flasks;
 
   const selectStep = (next: string) => {
     window.location.hash = guideAnchorHash(guide.id, next);
@@ -385,10 +386,11 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
           targets; the guide sources record where they come from.
         </p>
         <div className="mt-3">
-          {(selectedGear.length > 0 || selectedCharms.length > 0) ? (
+          {(selectedGear.length > 0 || selectedCharms.length > 0 || selectedFlasks.length > 0) ? (
             <InventoryPanel
               gear={selectedGear}
               note="authored gear"
+              flasks={selectedFlasks}
               charms={selectedCharms}
               game="poe2"
               weaponSkills={stepData?.gems?.flatMap(group => {
