@@ -3,6 +3,7 @@ import type { Poe2CandidateState } from './candidate-state.ts';
 import type { Poe2Evaluator } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
 import type { Poe2PresetRuleMeta } from '../../core/filter/poe2/presets.ts';
+import type { SavedFilterVariant } from '../../core/filter/name.ts';
 
 export interface Poe2Diagnostic {
   line: number;
@@ -14,6 +15,10 @@ export interface Poe2CompileInput {
   rules: readonly Record<string, unknown>[];
   /** Optional user-edited filename stem; the adapter still validates ownership. */
   fileName?: string;
+  /** Append the `-custom` filename suffix for My-rules variants. */
+  customFile?: boolean;
+  /** Stable saved-build identity for a named custom variant. */
+  savedBuild?: SavedFilterVariant;
 }
 
 export interface Poe2CompileResult {

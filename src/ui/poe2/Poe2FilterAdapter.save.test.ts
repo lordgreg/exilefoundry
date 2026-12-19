@@ -42,6 +42,7 @@ describe('PoE 2 shared page folder restore', () => {
         strictness: 'soft',
       },
       rules: [{ action: 'Hide', Class: 'Waystones' }],
+      customFile: true,
     });
     expect(compiled.ok).toBe(true);
     if (!compiled.ok) return;
