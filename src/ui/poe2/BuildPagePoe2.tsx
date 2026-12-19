@@ -222,7 +222,7 @@ function GuidePage({ guide, stepId }: { guide: Poe2Guide; stepId: string | null 
     cons: guide.cons ?? [],
     guide: guide.guide as unknown as BuildGuide,
     ratings: guide.ratings,
-    gameplayVideo: guide.gameplayVideo,
+    gameplayVideos: guide.gameplayVideos,
   };
 
   return (
