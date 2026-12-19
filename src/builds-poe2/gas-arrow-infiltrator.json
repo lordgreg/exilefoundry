@@ -1,0 +1,4984 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "season": "conquerors-of-wraeclast",
+  "id": "gas-arrow-infiltrator",
+  "name": "Gas Arrow Infiltrator",
+  "className": "Shadow",
+  "ascendancy": "Infiltrator",
+  "ascendancyId": "infiltrator",
+  "family": "bow",
+  "mainSkill": "Gas Arrow",
+  "summary": "Blazing Vortex multiplies Gas Arrow clouds while Leave No Trace makes Gas Arrow a Detonator; the next shot detonates a cloud. The Flame of Hope bow, exposure setup and evasion carry maps and bosses.",
+  "notice": "Not yet playtested. Leave No Trace makes Gas Arrow the Detonator, not persistent Flamewalker; check Flamewalker's UNKNOWN Spirit cost in the Skills panel before using the full Spirit budget.",
+  "pros": [
+    {
+      "text": "Blazing Vortex turns one Gas Arrow into a ring of clouds",
+      "weight": 3
+    },
+    {
+      "text": "Leave No Trace makes Gas Arrow a Detonator",
+      "weight": 3
+    },
+    {
+      "text": "Exposure and Elemental Weakness shred boss resistance",
+      "weight": 3
+    },
+    {
+      "text": "Campaign uses a cheap rare bow until level 50",
+      "weight": 2
+    },
+    {
+      "text": "Evasion, Ghost Dance and Spectral Ward defend cheaply",
+      "weight": 2
+    }
+  ],
+  "cons": [
+    {
+      "text": "The Flame of Hope is mandatory from level 50",
+      "weight": 3
+    },
+    {
+      "text": "Blazing Vortex cooldown gates your burst",
+      "weight": 3
+    },
+    {
+      "text": "Needs 45 Strength and 89 Dexterity for the uniques",
+      "weight": 2
+    },
+    {
+      "text": "Needs a weapon swap for boss curse and exposure",
+      "weight": 2
+    },
+    {
+      "text": "Flamewalker Spirit cost is unconfirmed in pinned data",
+      "weight": 2
+    }
+  ],
+  "funRatings": {
+    "smash": 6,
+    "boom": 9,
+    "survive": 6,
+    "combo": 8,
+    "active": 7,
+    "flow": 8,
+    "mastery": 6,
+    "spectacle": 9,
+    "progression": 6,
+    "variety": 5
+  },
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 9,
+    "cost": 6,
+    "leveling": 5
+  },
+  "tree": {
+    "targets": [
+      "increased Elemental Damage with Attacks",
+      "increased Damage with Bows",
+      "increased Projectile Damage",
+      "increased Skill Speed",
+      "increased Attack Speed",
+      "increased Evasion Rating",
+      "increased maximum Energy Shield",
+      "Exposure Effect"
+    ],
+    "checkpoints": {
+      "campaign-start": [],
+      "campaign-bow": [
+        7576,
+        10364,
+        33866,
+        42857,
+        49220
+      ],
+      "campaign-gas-arrow": [
+        7576,
+        8975,
+        10364,
+        11604,
+        12078,
+        14725,
+        16387,
+        17088,
+        17248,
+        21336,
+        24647,
+        24958,
+        26107,
+        33866,
+        34233,
+        41877,
+        42857,
+        49220,
+        52361,
+        53771,
+        53960,
+        55342,
+        56045,
+        61196,
+        62984
+      ],
+      "campaign-trial-two": [
+        144,
+        7576,
+        8975,
+        10364,
+        11604,
+        11825,
+        12078,
+        12611,
+        14725,
+        16387,
+        17088,
+        17248,
+        19808,
+        21336,
+        21746,
+        24647,
+        24958,
+        26107,
+        26598,
+        27500,
+        28050,
+        29517,
+        30695,
+        31433,
+        32701,
+        33866,
+        34233,
+        35901,
+        41877,
+        42794,
+        42857,
+        43691,
+        43877,
+        47895,
+        49220,
+        52361,
+        53771,
+        53960,
+        55342,
+        56045,
+        60505,
+        61196,
+        61246,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "campaign-flame-of-hope": [
+        144,
+        4203,
+        7576,
+        8569,
+        8975,
+        10364,
+        11604,
+        11672,
+        11825,
+        12078,
+        12498,
+        12611,
+        14725,
+        16387,
+        17088,
+        17248,
+        19808,
+        21336,
+        21746,
+        24035,
+        24647,
+        24958,
+        26107,
+        26598,
+        27500,
+        28050,
+        29517,
+        30341,
+        30555,
+        30695,
+        31433,
+        32701,
+        33866,
+        33922,
+        34233,
+        35901,
+        40783,
+        41877,
+        42794,
+        42857,
+        43691,
+        43877,
+        47177,
+        47895,
+        49046,
+        49220,
+        52361,
+        53771,
+        53960,
+        55342,
+        56045,
+        56493,
+        60505,
+        60741,
+        61196,
+        61246,
+        61356,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "maps-entry": [
+        144,
+        4203,
+        7576,
+        8569,
+        8975,
+        10364,
+        11252,
+        11604,
+        11672,
+        11825,
+        12078,
+        12498,
+        12611,
+        14725,
+        16387,
+        17088,
+        17248,
+        19808,
+        21336,
+        21746,
+        24035,
+        24647,
+        24958,
+        25070,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        29517,
+        30341,
+        30555,
+        30695,
+        31433,
+        32701,
+        33866,
+        33922,
+        34233,
+        35901,
+        39911,
+        40783,
+        41877,
+        42794,
+        42857,
+        43691,
+        43877,
+        47177,
+        47895,
+        49046,
+        49220,
+        51741,
+        52361,
+        53771,
+        53960,
+        55342,
+        56045,
+        56493,
+        57821,
+        60505,
+        60741,
+        61196,
+        61246,
+        61356,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "maps-exposure": [
+        144,
+        1826,
+        4203,
+        5936,
+        7576,
+        8569,
+        8616,
+        8975,
+        10364,
+        11252,
+        11604,
+        11672,
+        11825,
+        12078,
+        12498,
+        12611,
+        14543,
+        14725,
+        16387,
+        17088,
+        17248,
+        19808,
+        21336,
+        21746,
+        22439,
+        24035,
+        24647,
+        24958,
+        25070,
+        25101,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        28061,
+        29517,
+        30341,
+        30555,
+        30695,
+        31433,
+        32701,
+        33866,
+        33922,
+        34233,
+        35878,
+        35901,
+        37389,
+        39037,
+        39911,
+        40783,
+        41877,
+        42736,
+        42794,
+        42805,
+        42857,
+        43691,
+        43877,
+        46819,
+        47177,
+        47895,
+        49046,
+        49220,
+        49512,
+        50884,
+        51741,
+        52199,
+        52361,
+        53771,
+        53960,
+        55342,
+        56045,
+        56493,
+        56838,
+        57710,
+        57821,
+        60505,
+        60685,
+        60741,
+        61196,
+        61246,
+        61356,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "maps-defence": [
+        144,
+        1826,
+        4203,
+        5936,
+        7576,
+        8569,
+        8616,
+        8975,
+        10364,
+        10944,
+        11252,
+        11604,
+        11672,
+        11825,
+        12078,
+        12498,
+        12611,
+        12761,
+        14543,
+        14725,
+        16387,
+        17088,
+        17248,
+        17367,
+        19808,
+        21336,
+        21746,
+        22439,
+        24035,
+        24647,
+        24958,
+        25070,
+        25101,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        28050,
+        28061,
+        29408,
+        29517,
+        30341,
+        30555,
+        30695,
+        31433,
+        31888,
+        32701,
+        33366,
+        33866,
+        33922,
+        34233,
+        34300,
+        34324,
+        35878,
+        35901,
+        37389,
+        39037,
+        39911,
+        40783,
+        41877,
+        42736,
+        42794,
+        42805,
+        42857,
+        43691,
+        43877,
+        46819,
+        47177,
+        47895,
+        49046,
+        49220,
+        49512,
+        50884,
+        51741,
+        52199,
+        52361,
+        53771,
+        53941,
+        53960,
+        54984,
+        55193,
+        55342,
+        56045,
+        56493,
+        56838,
+        57710,
+        57821,
+        60505,
+        60685,
+        60741,
+        61196,
+        61246,
+        61356,
+        62841,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "endgame-ward": [
+        144,
+        1826,
+        2582,
+        3431,
+        4203,
+        5305,
+        5936,
+        7576,
+        8569,
+        8616,
+        8975,
+        10364,
+        10944,
+        11252,
+        11604,
+        11672,
+        11825,
+        12078,
+        12253,
+        12498,
+        12611,
+        12761,
+        14543,
+        14658,
+        14725,
+        15975,
+        16387,
+        17088,
+        17248,
+        17367,
+        19808,
+        21112,
+        21336,
+        21746,
+        22439,
+        24035,
+        24287,
+        24647,
+        24958,
+        25070,
+        25101,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        27705,
+        28050,
+        28061,
+        29408,
+        29517,
+        30341,
+        30555,
+        30695,
+        31433,
+        31888,
+        32701,
+        33366,
+        33866,
+        33922,
+        34015,
+        34233,
+        34300,
+        34324,
+        35878,
+        35901,
+        37389,
+        39037,
+        39911,
+        40783,
+        41877,
+        42736,
+        42794,
+        42805,
+        42857,
+        43082,
+        43691,
+        43877,
+        46819,
+        47177,
+        47895,
+        48116,
+        48198,
+        48773,
+        49046,
+        49220,
+        49512,
+        50884,
+        51741,
+        52199,
+        52361,
+        53771,
+        53941,
+        53960,
+        54984,
+        55193,
+        55342,
+        56045,
+        56493,
+        56838,
+        57710,
+        57821,
+        60505,
+        60685,
+        60741,
+        61196,
+        61246,
+        61356,
+        62841,
+        62984,
+        63888,
+        64213,
+        65009
+      ],
+      "endgame-minmax": [
+        144,
+        328,
+        1826,
+        2582,
+        3431,
+        4203,
+        5305,
+        5936,
+        7576,
+        7651,
+        8569,
+        8616,
+        8975,
+        10364,
+        10944,
+        11252,
+        11604,
+        11672,
+        11825,
+        12078,
+        12253,
+        12498,
+        12611,
+        12761,
+        14262,
+        14543,
+        14658,
+        14725,
+        15671,
+        15975,
+        16387,
+        17088,
+        17248,
+        17367,
+        19808,
+        21112,
+        21336,
+        21746,
+        21788,
+        22439,
+        24035,
+        24287,
+        24647,
+        24958,
+        25070,
+        25101,
+        26034,
+        26068,
+        26107,
+        26598,
+        27500,
+        27705,
+        28050,
+        28061,
+        29408,
+        29517,
+        30341,
+        30555,
+        30634,
+        30695,
+        31433,
+        31888,
+        32701,
+        33366,
+        33866,
+        33922,
+        34015,
+        34233,
+        34300,
+        34324,
+        34612,
+        35878,
+        35901,
+        37389,
+        39037,
+        39911,
+        40783,
+        41017,
+        41877,
+        42736,
+        42794,
+        42805,
+        42857,
+        43082,
+        43691,
+        43877,
+        46819,
+        47177,
+        47895,
+        48116,
+        48198,
+        48773,
+        49046,
+        49220,
+        49512,
+        50884,
+        51741,
+        52199,
+        52361,
+        53771,
+        53941,
+        53960,
+        54984,
+        55193,
+        55342,
+        56045,
+        56493,
+        56838,
+        57710,
+        57821,
+        60505,
+        60685,
+        60741,
+        60764,
+        61196,
+        61246,
+        61356,
+        62841,
+        62984,
+        63064,
+        63888,
+        64213,
+        65009
+      ]
+    },
+    "ascendancyAllocations": {
+      "campaign-gas-arrow": [
+        30803,
+        52001
+      ],
+      "campaign-trial-two": [
+        30803,
+        52001,
+        36668,
+        58418
+      ],
+      "campaign-flame-of-hope": [
+        30803,
+        52001,
+        36668,
+        58418
+      ],
+      "maps-entry": [
+        30803,
+        52001,
+        36668,
+        58418
+      ],
+      "maps-exposure": [
+        30803,
+        52001,
+        36668,
+        58418,
+        13317,
+        15622
+      ],
+      "maps-defence": [
+        30803,
+        52001,
+        36668,
+        58418,
+        13317,
+        15622,
+        49902,
+        42151
+      ],
+      "endgame-ward": [
+        30803,
+        52001,
+        36668,
+        58418,
+        13317,
+        15622,
+        49902,
+        42151
+      ],
+      "endgame-minmax": [
+        30803,
+        52001,
+        36668,
+        58418,
+        13317,
+        15622,
+        49902,
+        42151
+      ]
+    },
+    "attributeOverrides": {
+      "campaign-gas-arrow": {
+        "strength": [
+          17088,
+          24647,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          11604,
+          24958,
+          53960,
+          55342
+        ],
+        "intelligence": [
+          8975,
+          16387,
+          17248,
+          41877
+        ]
+      },
+      "campaign-trial-two": {
+        "strength": [
+          11825,
+          17088,
+          21746,
+          24647,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          11604,
+          24958,
+          27500,
+          28050,
+          29517,
+          35901,
+          43691,
+          53960,
+          55342,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8975,
+          16387,
+          17248,
+          26598,
+          32701,
+          41877
+        ]
+      },
+      "campaign-flame-of-hope": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          11604,
+          24958,
+          27500,
+          28050,
+          29517,
+          35901,
+          43691,
+          53960,
+          55342,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8975,
+          11672,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          40783,
+          41877,
+          47177
+        ]
+      },
+      "maps-entry": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          11604,
+          24958,
+          27500,
+          28050,
+          29517,
+          35901,
+          43691,
+          53960,
+          55342,
+          57821,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8975,
+          11672,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          40783,
+          41877,
+          47177,
+          51741
+        ]
+      },
+      "maps-exposure": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          1826,
+          11604,
+          24958,
+          27500,
+          28050,
+          29517,
+          35901,
+          43691,
+          53960,
+          55342,
+          57821,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8616,
+          8975,
+          11672,
+          14543,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          39037,
+          40783,
+          41877,
+          42736,
+          46819,
+          47177,
+          49512,
+          51741,
+          57710,
+          60685
+        ]
+      },
+      "maps-defence": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          1826,
+          11604,
+          24958,
+          27500,
+          28050,
+          29517,
+          35901,
+          43691,
+          53960,
+          54984,
+          55342,
+          57821,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8616,
+          8975,
+          11672,
+          14543,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          39037,
+          40783,
+          41877,
+          42736,
+          46819,
+          47177,
+          49512,
+          51741,
+          57710,
+          60685
+        ]
+      },
+      "endgame-ward": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          1826,
+          2582,
+          11604,
+          12253,
+          14658,
+          24287,
+          24958,
+          27500,
+          27705,
+          28050,
+          29517,
+          34015,
+          35901,
+          43691,
+          48116,
+          48773,
+          53960,
+          54984,
+          55342,
+          57821,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8616,
+          8975,
+          11672,
+          14543,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          39037,
+          40783,
+          41877,
+          42736,
+          46819,
+          47177,
+          49512,
+          51741,
+          57710,
+          60685
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [
+          4203,
+          11825,
+          17088,
+          21746,
+          24647,
+          49046,
+          56045,
+          61196
+        ],
+        "dexterity": [
+          1826,
+          2582,
+          11604,
+          12253,
+          14658,
+          15671,
+          24287,
+          24958,
+          27500,
+          27705,
+          28050,
+          29517,
+          34015,
+          35901,
+          43691,
+          48116,
+          48773,
+          53960,
+          54984,
+          55342,
+          57821,
+          60505,
+          63888,
+          65009
+        ],
+        "intelligence": [
+          8569,
+          8616,
+          8975,
+          11672,
+          14262,
+          14543,
+          16387,
+          17248,
+          26598,
+          30555,
+          32701,
+          39037,
+          40783,
+          41017,
+          41877,
+          42736,
+          46819,
+          47177,
+          49512,
+          51741,
+          57710,
+          60685
+        ]
+      }
+    }
+  },
+  "ascendancyOrder": [
+    {
+      "node": "leave-no-trace",
+      "award": 1
+    },
+    {
+      "node": "expert-planning",
+      "award": 2
+    },
+    {
+      "node": "target-cadigans-forge",
+      "award": 3
+    },
+    {
+      "node": "the-grand-heist",
+      "award": 4
+    }
+  ],
+  "steps": {
+    "leveling": {
+      "sub": [
+        {
+          "id": "campaign-start",
+          "level": 1,
+          "act": 1,
+          "band": "leveling",
+          "label": "Bow Shot and the first uncut gem",
+          "summary": "A level-1 Shadow has no passive point and only the default Bow Shot. Take Escape Shot from the first uncut gem, equip a Crude Bow and Broadhead Quiver, and treat levels 1-5 as a basic bow character until Lightning Arrow arrives.",
+          "main": "Bow Shot",
+          "gems": [
+            {
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Bow Shot"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            }
+          ],
+          "watch": "Bow Shot needs a bow; Escape Shot is a Tier 1 bow skill available from the first uncut gem. Do not spend a point at level 1 because the tree opens at level 2. Keep a plain bow and quiver and do not buy damage at level 1.",
+          "goals": [
+            "Equip a Crude Bow and Broadhead Quiver from the Act 1 vendor.",
+            "Add Escape Shot from the first uncut skill gem.",
+            "Spend your first passive point at level 2 on Attack Damage."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "bow",
+                "added fire or physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added damage to attacks",
+                "life"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "movement speed",
+                "life"
+              ]
+            }
+          ],
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 base costs and authored gear Spirit at this step (0); available = 0 quest Spirit + 0 gear Spirit = 0; known required = 0. Not owner-verified in game.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 1",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 1",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 1",
+                "status": "inferred",
+                "source": "Bow Shot is the default bow attack; Escape Shot is a Tier 1 bow skill available at level 1 from an uncut skill gem. Starting bases Crude Bow, Broadhead Quiver, Shabby Hood, Leather Vest, Torn Gloves, Rawhide Boots, Rawhide Belt, Crimson Amulet and Iron Ring all have drop level 1 in pinned items.json. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 1",
+                "status": "validated",
+                "source": "Bow Shot and Escape Shot are single-gem groups; no support sockets are needed.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-bow",
+          "level": 6,
+          "act": 1,
+          "band": "leveling",
+          "label": "Lightning Arrow, Flow Like Water and the first supports",
+          "summary": "The first five points take four Attack Damage smalls and Flow Like Water on the way out of the Shadow start. Lightning Arrow clears packs while Escape Shot moves you out of danger; Rapid Attacks I and Elemental Armament I fit the fresh gem's two support sockets.",
+          "main": "Lightning Arrow",
+          "gems": [
+            {
+              "slot": "Clear",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Lightning Arrow",
+                "Rapid Attacks I",
+                "Elemental Armament I"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            }
+          ],
+          "watch": "Lightning Arrow is a Tier 1 bow skill available at level 1 from an uncut gem; switch to it at 6 when its two supports fit. Do not spend early attribute nodes on Strength yet; the tree and gear supply Dexterity and Intelligence for Gas Arrow, Frost Bomb and Elemental Weakness at 22.",
+          "goals": [
+            "Take the four Attack Damage smalls and Flow Like Water beside the Shadow start.",
+            "Add Lightning Arrow with Rapid Attacks I and Elemental Armament I.",
+            "Keep Escape Shot on a defensive key and upgrade the bow when damage slows."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "bow",
+                "added physical or lightning damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added damage to attacks",
+                "life"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "life",
+                "resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 1,
+            "skill": "Lightning Arrow"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 base costs and authored gear Spirit at this step (0); available = 0 quest Spirit + 0 gear Spirit = 0; known required = 0. Not owner-verified in game.",
+                "available": 0,
+                "required": 0
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 6",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 6",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 6",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Lightning Arrow and Escape Shot are Tier 1 bow skills; Rapid Attacks I and Elemental Armament I are Tier 1 supports (item level 1). The level-6 gear uses Shortbow, Broadhead Quiver, Shabby Hood, Quilted Vest, Suede Bracers, Rawhide Boots, Linen Belt, Crimson Amulet and Iron Ring bases whose drop levels are 5 or lower. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 6",
+                "status": "validated",
+                "source": "Lightning Arrow uses two supports on a fresh gem; Escape Shot is unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-gas-arrow",
+          "level": 22,
+          "act": 2,
+          "band": "leveling",
+          "label": "Gas Arrow, Leave No Trace and the first trial",
+          "summary": "At 22 swap the main skill to Gas Arrow and add Frost Bomb, Elemental Weakness and their supports. The first trial takes Leave No Trace and Detonator Area. Leave No Trace makes Gas Arrow itself a non-persistent area fire Detonator, so fire the next Gas Arrow into a cloud to set it off. Bank the Act 1 Spirit reward.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Elemental Weakness"
+              ]
+            }
+          ],
+          "watch": "Gas Arrow and Elemental Weakness are Tier 7 gems requiring level 22 and 41 Dexterity or Intelligence at gem level 7; the tree and gear at this step meet both. Elemental Armament II and Potent Exposure are Tier 2 supports (item level 16). Leave No Trace makes non-persistent area fire skills Detonators and adds 20% more damage to Detonated skills; Gas Arrow qualifies, and a fresh Gas Arrow into the cloud sets it off. No Spirit is reserved yet; bank the Act 1 Freythorn +30 Spirit.",
+          "goals": [
+            "Swap Lightning Arrow for Gas Arrow with Fire Attunement and Elemental Armament II.",
+            "Add Frost Bomb with Potent Exposure and Elemental Weakness.",
+            "Complete the first trial and take Leave No Trace with Detonator Area."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "composite bow or better",
+                "added fire damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "+1 to Level of all Projectile Skills"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Dexterity",
+                "Intelligence"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 6,
+            "skill": "Gas Arrow"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 base costs and authored gear Spirit at this step (0); available = 30 quest Spirit + 0 gear Spirit = 30; known required = 0. Not owner-verified in game.",
+                "available": 30,
+                "required": 0
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 22",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 22",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 22",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Gas Arrow and Elemental Weakness are Tier 7 skills requiring level 22; their gem level 7 requirements are 41 Dexterity and 41 Intelligence. Frost Bomb is Tier 1; Elemental Armament II and Potent Exposure are Tier 2 (item level 16). Composite Bow drop level 22, Fire Quiver 8, Felt Cap 10, Waxed Jacket 11, Suede Bracers 1, Rawhide Boots 1, Wide Belt 14, Lapis Amulet 8 and Iron Ring 1 are legal at level 22; first trial gate is level 22. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 22",
+                "status": "validated",
+                "source": "Gas Arrow, Frost Bomb and Elemental Weakness each use at most two supports, fitting fresh gem sockets; Escape Shot is single.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-trial-two",
+          "level": 40,
+          "act": 3,
+          "band": "leveling",
+          "label": "Catalysis, Wind Dancer and the second trial",
+          "summary": "Add Catalysis, Harness the Elements and Vile Wounds, finish the shared attribute spine and add Wind Dancer for 30 Spirit. Gas Arrow gets a third support (Heavy Projectiles II) with a Lesser Jeweller's Orb from level 25; Frost Bomb gains Prolonged Duration II. The second trial takes Expert Planning and Cooldown Recovery Rate.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            },
+            {
+              "slot": "Exposure",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Prolonged Duration I"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Heavy Projectiles II and Prolonged Duration II are Tier 3 supports (item level 33); Wind Dancer is a Tier 4 Spirit gem reserving 30 Spirit. The second trial unlocks at level 40; Expert Planning gives +1 Cooldown Use and 30% increased Cooldown Recovery Rate for cooldown skills, ready for Blazing Vortex at 50. Keep a rare bow: The Flame of Hope needs level 50 and 89 Dexterity.",
+          "goals": [
+            "Take Catalysis, Harness the Elements and Vile Wounds.",
+            "Add Heavy Projectiles II with a Lesser Jeweller's Orb and Prolonged Duration to the exposure links.",
+            "Run the second trial at 40 and take Expert Planning with Cooldown Recovery Rate.",
+            "Keep Wind Dancer active and bank the remaining 30 Spirit."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "cultist bow",
+                "added fire damage",
+                "increased physical damage",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "+1 to Level of all Projectile Skills",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+1 to Level of all Projectile Skills",
+                "Dexterity",
+                "Intelligence"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 22,
+            "skill": "Heavy Projectiles II"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 base costs and authored gear Spirit at this step (0); available = 60 quest Spirit + 0 gear Spirit = 60; known required = 30. Not owner-verified in game.",
+                "available": 60,
+                "required": 30
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 40",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 40",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 40",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Heavy Projectiles II and Prolonged Duration II are Tier 3 supports (item level 33); Wind Dancer is a Tier 4 Spirit gem reserving 30 Spirit. Cultist Bow drop level 33, Toxic Quiver 39, Wicker Tiara 10, Waxed Jacket 11, Suede Bracers 1, Frayed Shoes 5, Long Belt 20, Lapis Amulet 8, Iron Ring 1 and Sapphire Ring 12 are legal at level 40; second trial gate is level 40. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 40",
+                "status": "validated",
+                "source": "Gas Arrow uses three supports (Lesser Jeweller's Orb, drop level 25); Frost Bomb uses two; Elemental Weakness uses one; Wind Dancer and Escape Shot are unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-flame-of-hope",
+          "level": 50,
+          "act": 4,
+          "band": "leveling",
+          "label": "The Flame of Hope, Birth of Fury and Blazing Vortex",
+          "summary": "Equip The Flame of Hope (item level 51, level 12 Blazing Vortex) and optional Birth of Fury (item level 44, level 11 Flamewalker) at 50, add two swap daggers and move Frost Bomb and Elemental Weakness to weapon set II. Fire Gas Arrow into Blazing Vortex to ring the pack with gas clouds; the next Gas Arrow into a cloud detonates it under Leave No Trace. Projected Mirage triggers extra Gas Arrows on dodge roll for 60 Spirit, 90 known required with Wind Dancer.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "The Flame of Hope requires level 50 and 89 Dexterity; Birth of Fury requires level 33 and 45 Strength and is optional for extra burning ground. Fire Blazing Vortex into the pack, then fire Gas Arrow into the Vortex: arrows are copied around the ring. Leave No Trace makes Gas Arrow a Detonator, so fire the next Gas Arrow into a cloud to explode it; pinned PoB2 1.0 does not mark persistent Flamewalker as a Detonator. Projected Mirage triggers its socketed Gas Arrow when you dodge roll. Swap to weapon set II for Frost Bomb and Elemental Weakness. Greater Jeweller's Orb (level 45) allows four supports; keep the rare bow until the unique is owned, and keep rare boots if Birth of Fury is missing.",
+          "goals": [
+            "Equip The Flame of Hope, optional Birth of Fury and two swap daggers.",
+            "Move Frost Bomb and Elemental Weakness to weapon set II and add their supports.",
+            "Add Blazing Vortex and Projected Mirage links; keep Gas Arrow on weapon set I.",
+            "Use the next Gas Arrow to detonate clouds; treat Flamewalker as extra burning ground, not a Detonator."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Flame of Hope",
+                "Blazing Vortex"
+              ],
+              "note": "Mandatory unique bow; keep a rare composite or cultist bow until it drops or is bought."
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Birth of Fury",
+                "Flamewalker"
+              ],
+              "note": "Optional unique boots for extra burning ground; rare boots with movement speed, life and resistances are the fallback."
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire damage to attacks",
+                "+1 to Level of all Projectile Skills",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "+ to Spirit",
+                "attributes"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 40,
+            "slot": "weapon"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 60 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 92 gear Spirit = 152. Known required = 90; spare = 62. If the Act 3 The Azak Bog +30 Spirit reward is missing, available falls by 30; drop Wind Dancer (30) if the Skills panel shows Flamewalker above the remaining spare, keeping Projected Mirage (60). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 152,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 152; known required 30; spare 122. Not owner-verified in game.",
+                "available": 152,
+                "required": 30
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 50",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 50",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 50",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). The Flame of Hope requires level 50 and 89 Dexterity and grants Blazing Vortex; the authored item level 51 grants level 12 from the owner profile observations, while +skill-level gear can display 20. Birth of Fury requires level 33 and 45 Strength and grants Flamewalker; authored item level 44 grants level 11. Cooldown Recovery II and Efficiency II are Tier 4 supports (item level 45); Longshot II is Tier 3. Serrated Quiver drop level 44, Mail Breaker 45, Wicker Tiara 10, Waxed Jacket 11, Suede Bracers 1, Long Belt 20 and Stellar Amulet 25 are legal at level 50; the third trial is not available until 60. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 50",
+                "status": "validated",
+                "source": "Gas Arrow uses four supports (Greater Jeweller's Orb, drop level 45); Blazing Vortex uses three; Projected Mirage carries Gas Arrow with two supports; Frost Bomb uses three; Elemental Weakness uses two; Flamewalker uses one.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "maps": {
+      "sub": [
+        {
+          "id": "maps-entry",
+          "level": 52,
+          "act": 5,
+          "band": "maps",
+          "label": "Maps, Frantic Reach and the durable vortex",
+          "summary": "Maps start at 52 after the Act 4 campaign. Add Frantic Reach, add Durability II to Blazing Vortex (Cooldown Recovery II is already linked) and add Concentrated Area to Projected Mirage. The checkpoint spends the full normal budget; known Spirit is 90 on set I and 30 on set II with spare for the UNKNOWN Flamewalker cost.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Durability II"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Movement",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Escape Shot"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            }
+          ],
+          "watch": "Durability II and Efficiency II are Tier 4 supports (item level 45). Blazing Vortex's Vortex lasts until it copies its allowed number of projectiles or is hit three times; Durability II adds three more hits before it collapses. Projected Mirage is assigned to set I only; Wind Dancer is active on both sets. Three charms need the Act 2 Valley of Titans +1 Charm Slot reward plus a belt implicit with at least two Charm Slots; with fewer slots keep the defensive charms. Keep a second Vortex charge for the next pack and cap resistances before buying damage.",
+          "goals": [
+            "Add Frantic Reach and spend the full level-52 budget.",
+            "Add Durability II to Blazing Vortex and Concentrated Area to Projected Mirage; keep Gas Arrow and Blazing Vortex at five gems.",
+            "Keep the Vortex on the pack and fire Gas Arrow through it; detonate clouds with the next Gas Arrow.",
+            "Keep 90 known Spirit on set I and leave the spare for the UNKNOWN Flamewalker cost."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Flame of Hope",
+                "Blazing Vortex"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "+1 to Level of all Projectile Skills",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion",
+                "life",
+                "lightning resistance"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 50,
+            "skill": "Durability II"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 60 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 92 gear Spirit = 152. Known required = 90; spare = 62. If the Act 3 The Azak Bog +30 Spirit reward is missing, available falls by 30; drop Wind Dancer (30) if the Skills panel shows Flamewalker above the remaining spare, keeping Projected Mirage (60). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 152,
+                "required": 90
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 152; known required 30; spare 122. Not owner-verified in game.",
+                "available": 152,
+                "required": 30
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 52",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 52",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 52",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Primed Quiver drop level 51 and Phantom Kris 49 are legal at level 52; the map phase starts after level 52 in scripts/builds-poe2/verify.mjs. Durability II and Efficiency II are Tier 4 supports (item level 45). Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 52",
+                "status": "validated",
+                "source": "Gas Arrow and Blazing Vortex use four supports each (Greater Jeweller's Orb, drop level 45); Projected Mirage carries Gas Arrow with three supports (five gems); Frost Bomb uses three supports and Elemental Weakness uses three; Flamewalker uses one; the rest are unsupported.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-exposure",
+          "level": 64,
+          "act": 5,
+          "band": "maps",
+          "label": "Overexposure, Primal Sundering and the third trial",
+          "summary": "Add Overexposure, Stripped Defences and Primal Sundering for boss resistance shredding, then Ghost Dance and socketed Remnants of Kalguur at 64. The third trial takes Target: Cadigan's Forge with Runic Ward; choose the Leylines option (grants Leylines with no Reservation). Upgrade the amulet to +50 Spirit and swap Fire Mastery, Cold Mastery, Heightened Curse and Cursed Ground into the links.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Fire Mastery"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Durability II"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Cold Mastery"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Remnants",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Remnants of Kalguur"
+              ]
+            }
+          ],
+          "watch": "Frost Bomb and Elemental Weakness live on weapon set II with two daggers; Overexposure and Stripped Defences are normal passive points here. Target: Cadigan's Forge has four options: choose Leylines, which grants Leylines with no Reservation and 100% increased Runic Ward cost efficiency; keep Remnants of Kalguur as a socketed 30 Spirit gem. Known Spirit is 150 of 203 on set I (Projected Mirage 60 on set I only, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30); Flamewalker's cost is UNKNOWN in pinned data and not counted as zero. Without the Act 5 Blighted Crypt +40 Spirit reward, drop Ghost Dance (30) first and Remnants of Kalguur (30) if Flamewalker needs more; keep Projected Mirage and Wind Dancer. Mana Remnants is optional only if the Skills panel shows 30 spare after Flamewalker.",
+          "goals": [
+            "Take Overexposure, Stripped Defences and Primal Sundering.",
+            "Complete the third trial at 60 and take Target: Cadigan's Forge with Runic Ward; choose the Leylines option.",
+            "Upgrade the amulet to +50 Spirit and add Ghost Dance, Remnants of Kalguur, Fire Mastery, Cold Mastery, Heightened Curse and Cursed Ground.",
+            "Swap to weapon set II for Frost Bomb and Elemental Weakness on bosses."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "high Energy Shield",
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion and Energy Shield",
+                "Spirit",
+                "life",
+                "resistances"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+2 to Level of all Projectile Skills",
+                "+50 to Spirit",
+                "attributes"
+              ]
+            },
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Flame of Hope",
+                "Blazing Vortex"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 52,
+            "slot": "amulet"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 100 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 103 gear Spirit = 203. Known required = 150; spare = 53. Without the Act 5 Blighted Crypt +40 Spirit reward, available falls by 40; drop Ghost Dance (30) first and then Remnants of Kalguur (30) if the Skills panel shows a higher Flamewalker cost, keeping Projected Mirage (60) and Wind Dancer (30). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 203,
+                "required": 150
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 203; known required 90; spare 113. Not owner-verified in game.",
+                "available": 203,
+                "required": 90
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 64",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 64",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 64",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Fire Mastery, Cold Mastery and Heightened Curse are Tier 5 supports (item level 55); Cursed Ground is Tier 3; Ghost Dance is a Tier 4 Spirit gem. Noble Circlet drop level 54, Clandestine Jacket 54, Utility Wraps 61, Charged Dirk 58, Penetrating Quiver 54 and Heavy Belt 50 are legal at level 64. Third trial gate is level 60. Target: Cadigan's Forge options in pinned PoB2 1_0 tree: Leylines, Remnants of Kalguur, Conductive Runes or Fragments Of The Past; owner profiles with an identifiable choice use Leylines (87/87) and socket Remnants of Kalguur. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 64",
+                "status": "validated",
+                "source": "Perfect Jeweller's Orb is level 65, so at 64 Gas Arrow and Blazing Vortex stay at five gems (Greater orb, four supports); Projected Mirage carries Gas Arrow with three supports (five gems); Frost Bomb and Elemental Weakness use four supports each (five gems); Ghost Dance uses one support and the other groups are single or two gems.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "maps-defence",
+          "level": 76,
+          "act": 5,
+          "band": "maps",
+          "label": "Shimmering, Spectral Ward and the fourth trial",
+          "summary": "Take Shimmering, Spectral Ward and Subterfuge Mask for Evasion and Energy Shield, plus Conservative Casting for mana regeneration and cost efficiency, and finish the level-76 budget. The fourth trial takes The Grand Heist with a second Runic Ward; choose the Cadigan's Masterwork option. Perfect Jeweller's Orb allows five supports on Gas Arrow and Blazing Vortex; Projected Mirage carries Gas Arrow with four supports. Body Spirit reaches 206 available against 150 known required.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Fire Mastery",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Durability II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Concentrated Area",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II",
+                "Fire Mastery"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Cold Mastery"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Remnants",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Remnants of Kalguur"
+              ]
+            }
+          ],
+          "watch": "Perfect Jeweller's Orb drops from level 65 and unlocks the fifth support on Gas Arrow and Blazing Vortex; Projected Mirage carries Gas Arrow with four supports. The fourth trial unlocks at level 75; choose the Cadigan's Masterwork option on The Grand Heist. Subterfuge Mask grants +1 Evasion Rating per 1 Item Energy Shield on your helmet; Spectral Ward grants +1 maximum Energy Shield per 12 Item Evasion on your body armour, so wear an Energy Shield helmet and an evasion or hybrid chest. Body armour Spirit is +56 at this item level; with +50 amulet and 100 quest Spirit that gives 206 available against 150 known required, leaving room for the UNKNOWN Flamewalker cost. Without the Act 5 Blighted Crypt +40 Spirit reward, drop Ghost Dance and then Remnants of Kalguur if needed. Mana Remnants is optional if the Skills panel shows 30 spare after Flamewalker.",
+          "goals": [
+            "Take Shimmering, Spectral Ward, Subterfuge Mask and Conservative Casting.",
+            "Complete the fourth trial at 75 and take The Grand Heist with a second Runic Ward; choose Cadigan's Masterwork.",
+            "Add the fifth supports to Gas Arrow and Blazing Vortex and Ghost Dance with Cooldown Recovery II.",
+            "Keep an Energy Shield helmet and an evasion or hybrid chest for Spectral Ward and Subterfuge Mask; check Flamewalker's Spirit cost in the panel."
+          ],
+          "lookFor": [
+            {
+              "slot": "helmet",
+              "mods": [
+                "high Energy Shield",
+                "life",
+                "fire resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion and Energy Shield",
+                "Spirit",
+                "life",
+                "resistance"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "added fire damage to attacks",
+                "attack speed",
+                "life"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "+1 to Level of all Projectile Skills",
+                "attack speed"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 64,
+            "slot": "body"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 100 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 106 gear Spirit = 206. Known required = 150; spare = 56. Without the Act 5 Blighted Crypt +40 Spirit reward, available falls by 40; drop Ghost Dance (30) first and then Remnants of Kalguur (30) if the Skills panel shows a higher Flamewalker cost, keeping Projected Mirage (60) and Wind Dancer (30). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 206,
+                "required": 150
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 206; known required 90; spare 116. Not owner-verified in game.",
+                "available": 206,
+                "required": 90
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 76",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 76",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 76",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Perfect Jeweller's Orb drop level 65; Vorana's Siege needs level 65 and is deferred to the level-100 swap; Noble Circlet 54, Clandestine Jacket 54, Utility Wraps 61, Winged Dagger 61 and Penetrating Quiver 54 are legal at level 76. Fourth trial gate is level 75. The Grand Heist options in pinned PoB2 1_0 tree: Maligaro's Perfection, Izaro's Prototype or Cadigan's Masterwork; owner profiles with an identifiable choice use Cadigan's Masterwork (71/71). Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 76",
+                "status": "validated",
+                "source": "Gas Arrow and Blazing Vortex use five supports each (Perfect Jeweller's Orb, drop level 65; six gems); Projected Mirage carries Gas Arrow with four supports (six gems); Frost Bomb and Elemental Weakness use four supports each; Flamewalker uses two; the rest are single or two gems.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "endgame": {
+      "sub": [
+        {
+          "id": "endgame-ward",
+          "level": 90,
+          "act": 5,
+          "band": "endgame",
+          "label": "Acceleration, Step Like Mist and level-90 upgrades",
+          "summary": "Add Acceleration, Step Like Mist and the last offensive smalls, and upgrade the rings and attributes for level 90. Keep the same five-support Gas Arrow and Blazing Vortex links; use the second Vortex charge on the next pack and save one for boss movement. The level-90 checkpoint uses the full normal budget with 211 Spirit available on set I against 150 known required.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Fire Attunement",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Fire Mastery",
+                "Longshot II"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Durability II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Concentrated Area",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II",
+                "Fire Mastery"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Cold Mastery"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Remnants",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Remnants of Kalguur"
+              ]
+            }
+          ],
+          "watch": "The level-90 checkpoint adds Acceleration, Step Like Mist and the remaining elemental and attribute smalls; Mystic Stance, Feathered Fletching and Pierce the Heart wait for 100. Upgrade the rings and attributes while keeping +3 to Level of all Projectile Skills, +50 Spirit and resistance caps. Keep Projected Mirage on set I and Wind Dancer, Ghost Dance and Remnants of Kalguur on both sets. Body armour Spirit is +61 here; available Spirit is 211 against 150 known required, leaving room for the UNKNOWN Flamewalker cost. Mana Remnants is optional only if the Skills panel shows 30 spare after Flamewalker; Leylines is already granted by Cadigan's Forge.",
+          "goals": [
+            "Take Acceleration and Step Like Mist and fill the level-90 budget.",
+            "Upgrade rings and attributes while keeping +3 projectile skills, +50 Spirit and resistance caps.",
+            "Confirm the detonation loop: Blazing Vortex, Gas Arrow into the Vortex, then fire the next Gas Arrow into a cloud to detonate it.",
+            "Check Flamewalker's Spirit cost in the panel; add optional Mana Remnants only with 30 spare against 150 known required."
+          ],
+          "lookFor": [
+            {
+              "slot": "amulet",
+              "mods": [
+                "+3 to Level of all Projectile Skills",
+                "+50 to Spirit",
+                "attributes"
+              ]
+            },
+            {
+              "slot": "ring",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "life",
+                "elemental resistance"
+              ]
+            },
+            {
+              "slot": "boots",
+              "mods": [
+                "Birth of Fury",
+                "Flamewalker"
+              ],
+              "note": "Optional unique boots for extra burning ground; rare Energy Shield boots with movement speed, life and resistances are the fallback."
+            }
+          ],
+          "trigger": {
+            "from": 76,
+            "slot": "amulet"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 100 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 111 gear Spirit = 211. Known required = 150; spare = 61. Without the Act 5 Blighted Crypt +40 Spirit reward, available falls by 40; drop Ghost Dance (30) first and then Remnants of Kalguur (30) if the Skills panel shows a higher Flamewalker cost, keeping Projected Mirage (60) and Wind Dancer (30). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 211,
+                "required": 150
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 211; known required 90; spare 121. Not owner-verified in game.",
+                "available": 211,
+                "required": 90
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 90",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 90",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 90",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Ancestral Tiara drop level 80 and Storm Dagger drop level 77 are legal at level 90; gem level 20 at character level 90 raises Gas Arrow, Elemental Weakness and Frost Bomb attribute requirements to 157. Flame of Hope item level 82 grants level 19 Blazing Vortex and Birth of Fury item level 80 grants level 18 Flamewalker in the owner profile observations. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 90",
+                "status": "validated",
+                "source": "All target links stay at five supports or fewer (Perfect Jeweller's Orb, drop level 65); unsupported persistent skills remain single.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "endgame-minmax",
+          "level": 100,
+          "act": 5,
+          "band": "endgame",
+          "label": "Vorana's Siege, Feathered Fletching and level-100 min-max",
+          "summary": "Finish the level-100 tree with Feathered Fletching, Pierce the Heart, Mystic Stance and the last attribute and projectile smalls. Replace Fire Attunement on Gas Arrow with Vorana's Siege for 25% more damage against isolated targets, keeping Fire Mastery, Elemental Armament II, Heavy Projectiles II and Longshot II. This is the legal 123-point target distinct from starter gear.",
+          "main": "Gas Arrow",
+          "gems": [
+            {
+              "slot": "Main",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Gas Arrow",
+                "Elemental Armament II",
+                "Heavy Projectiles II",
+                "Fire Mastery",
+                "Longshot II",
+                "Vorana's Siege"
+              ]
+            },
+            {
+              "slot": "Vortex",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Blazing Vortex",
+                "Multishot II",
+                "Cooldown Recovery II",
+                "Concentrated Area",
+                "Durability II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Mirage",
+              "weaponSets": [
+                1
+              ],
+              "gems": [
+                "Projected Mirage",
+                "Gas Arrow",
+                "Concentrated Area",
+                "Cooldown Recovery II",
+                "Elemental Armament II",
+                "Heavy Projectiles II"
+              ]
+            },
+            {
+              "slot": "Burning ground (Birth of Fury)",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Flamewalker",
+                "Magnified Area II",
+                "Fire Mastery"
+              ]
+            },
+            {
+              "slot": "Exposure (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Frost Bomb",
+                "Potent Exposure",
+                "Prolonged Duration II",
+                "Magnified Area II",
+                "Cold Mastery"
+              ]
+            },
+            {
+              "slot": "Curse (second set)",
+              "weaponSets": [
+                2
+              ],
+              "gems": [
+                "Elemental Weakness",
+                "Efficiency II",
+                "Prolonged Duration II",
+                "Heightened Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Spirit",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Wind Dancer"
+              ]
+            },
+            {
+              "slot": "Defence",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Ghost Dance",
+                "Cooldown Recovery II"
+              ]
+            },
+            {
+              "slot": "Remnants",
+              "weaponSets": [
+                1,
+                2
+              ],
+              "gems": [
+                "Remnants of Kalguur"
+              ]
+            }
+          ],
+          "watch": "Vorana's Siege requires level 65 and drops from Medved, the Fallen Seer; pinned items.json records drop level 65. It supports area hits and grants 35% increased area and 25% more damage against isolated targets in 1.0. Fire Attunement gives 25% of damage as extra fire, so keep it if you prefer consistent conversion while mapping. Endgame gear uses The Flame of Hope (item level 82, level 19 Blazing Vortex), optional Birth of Fury (item level 80, level 18 Flamewalker), a rare Penetrating Quiver (+1 projectile skills), an Energy Shield helmet, an evasion/hybrid chest with +61 Spirit, a +50 Spirit amulet with +3 projectile skills and flat fire damage on rings and gloves. Drillneck, Pragmatism and Headhunter are optional and not required; Mana Remnants is optional only with 30 spare Spirit after the UNKNOWN Flamewalker cost.",
+          "goals": [
+            "Take Feathered Fletching, Pierce the Heart, Mystic Stance and the last attribute smalls.",
+            "Swap Fire Attunement for Vorana's Siege and keep the rest of the Gas Arrow link.",
+            "Settle the bow, quiver, helmet and chest before buying jewels; cap all elemental resistances.",
+            "Keep Projected Mirage on set I and the defensive Spirit skills on both sets; check Flamewalker's Spirit cost in the panel."
+          ],
+          "lookFor": [
+            {
+              "slot": "weapon",
+              "mods": [
+                "The Flame of Hope",
+                "Blazing Vortex"
+              ]
+            },
+            {
+              "slot": "quiver",
+              "mods": [
+                "added fire or physical damage to attacks",
+                "+1 to Level of all Projectile Skills",
+                "attack speed"
+              ]
+            },
+            {
+              "slot": "helmet",
+              "mods": [
+                "high Energy Shield",
+                "life",
+                "fire resistance"
+              ]
+            },
+            {
+              "slot": "body armour",
+              "mods": [
+                "evasion and Energy Shield",
+                "Spirit",
+                "life",
+                "lightning resistance"
+              ]
+            },
+            {
+              "slot": "amulet",
+              "mods": [
+                "+3 to Level of all Projectile Skills",
+                "+50 to Spirit",
+                "attributes"
+              ]
+            }
+          ],
+          "trigger": {
+            "from": 90,
+            "skill": "Vorana's Siege"
+          },
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "weapon set 1 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Pinned PoB2 v0.26.0 base costs: Projected Mirage 60, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30; Mana Remnants 30 is optional and not counted. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric spiritReservationFlat or reservation multiplier, so its cost is UNKNOWN and is not counted as zero; check the in-game Skills panel. Available = 100 quest Spirit (src/presets/poe2/quest-rewards.yaml; the Act 5 player-facing checklist names Blighted Crypt / The Blighted / Gemcrust Skull, while quest-rewards.yaml labels the same +40 reward Kriar Village) + 111 gear Spirit = 211. Known required = 150; spare = 61. Without the Act 5 Blighted Crypt +40 Spirit reward, available falls by 40; drop Ghost Dance (30) first and then Remnants of Kalguur (30) if the Skills panel shows a higher Flamewalker cost, keeping Projected Mirage (60) and Wind Dancer (30). Mana Remnants fits only if the panel shows 30 spare after Flamewalker. Not owner-verified in game.",
+                "available": 211,
+                "required": 150
+              },
+              {
+                "check": "reservation",
+                "context": "Flamewalker / Spirit cost is UNKNOWN",
+                "status": "unknown",
+                "source": "Pinned PoB2 v0.26.0 FlamewalkerPlayer has SkillType.HasReservation but no numeric spiritReservationFlat or reservation multiplier. The cost is not counted as zero; confirm the observed value in the in-game Skills panel and use the stated drop order if it exceeds the spare Spirit."
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit (known costs; Flamewalker UNKNOWN)",
+                "status": "inferred",
+                "source": "Persistent skills assigned on both sets reserve 30 each (Wind Dancer, Ghost Dance, Remnants of Kalguur); Projected Mirage 60 is assigned to weapon set 1 only. Flamewalker's cost is UNKNOWN and not counted as zero. Available 211; known required 90; spare 121. Not owner-verified in game.",
+                "available": 211,
+                "required": 90
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "weapon set 1 and gear bases / Strength, Dexterity and Intelligence meet gear bases, active gems and support-colour floors at level 100",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 headless requirement check of the authored step (2026-12-19); authored attribute nodes and gear attributes meet the displayed requirements. Rare and magic affixes were generated from pinned PoB2 v0.26.0 ModItem.lua tiers legal for each base and item level. Exact in-game attribute selection is player-controlled.",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "linked supports match active skills at level 100",
+                "status": "validated",
+                "source": "Pinned RePoE 1.0.0.2.4 gem tags (src/generated/poe2/gems.json) and poe2db.tw/us support pages read 2026-12-19: one active skill plus at most five supports per group; duplicate supports require separate gem copies; meta gems carry their triggered skill.",
+                "satisfied": true
+              },
+              {
+                "check": "acquisition",
+                "context": "gems, supports and gear available at character level 100",
+                "status": "inferred",
+                "source": "Pinned src/generated/poe2/items.json base drop levels and src/presets/poe2/quest-rewards.yaml; poe2db.tw/us front pages read 2026-12-19 (external reference). Tier 1 supports item level 1; Tier 2 item level 16; Tier 3 item level 33; Tier 4 item level 45; Tier 5 item level 55; Lesser, Greater and Perfect Jeweller's Orbs drop at levels 25, 45 and 65 (pinned items.json). Vorana's Siege requires level 65 and drops from Medved, the Fallen Seer; pinned items.json records drop level 65 (not 52). Ancestral Tiara 80, Storm Dagger 77 and Penetrating Quiver 54 are legal at level 100. Gem level 20 requires 157 Dexterity/Intelligence at character level 90 and above. Flame of Hope item level 82 grants level 19 Blazing Vortex and Birth of Fury item level 80 grants level 18 Flamewalker in the owner profile observations. Support item-level tiers, unique requirements and granted-skill levels come from external poe2db pages and owner 1.0 profiles, not from the pinned RePoE items.json/gems.json export; treat those specific thresholds as external references. Owner evidence: 158 supplied 1.0.0 Conquerors of Wraeclast Infiltrator imports (47 SSF levels 24-97; 111 trade levels 19-99; three level-98 and one level-99 trade observations; no level 100; no overall observation at levels 1-18) with unknown source, snapshot, variant and character metadata and no same-character progression; all checkpoints are authored inference.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "support sockets at character level 100",
+                "status": "validated",
+                "source": "All target links use at most five supports (Perfect Jeweller's Orb, drop level 65); unsupported persistent skills remain single.",
+                "satisfied": true
+              },
+              {
+                "check": "target",
+                "context": "usable targets and encounter conditions",
+                "status": "validated",
+                "source": "Pinned skill descriptions and poe2db.tw/us pages read 2026-12-19: Gas Arrow creates a ground gas cloud and detonates into a fiery explosion; Blazing Vortex copies arrows fired into it; Leave No Trace makes non-persistent area fire skills Detonators, and Gas Arrow qualifies. No minion or corpse prerequisite.",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "rotation prerequisites",
+                "status": "validated",
+                "source": "Blazing Vortex needs The Flame of Hope or its granted skill; Projected Mirage triggers on dodge roll and carries its own Gas Arrow link; Frost Bomb and Elemental Weakness can be cast on weapon set 2. Gas Arrow itself is the non-persistent area fire Detonator under Leave No Trace; Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator (its detonation claim is UNVERIFIED and not relied on).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "passive and ascendancy allocations",
+                "status": "validated",
+                "source": "npm run builds:verify:poe2 legal checkpoint, connectivity, point-budget, respec-delta and ascendancy-gate check (2026-12-19); allocations are additive with no refunds.",
+                "satisfied": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "guide": {
+    "summary": {
+      "text": "Gas Arrow Infiltrator fires Gas Arrow into Blazing Vortex, copying one arrow into a ring of gas clouds. Leave No Trace makes Gas Arrow a Detonator, so the next Gas Arrow into a cloud sets it off for 20% more damage. Projected Mirage triggers extra Gas Arrows on dodge roll for 60 Spirit. Frost Bomb, Elemental Weakness and Exposure nodes strip boss resistances behind evasion, Ghost Dance and Wind Dancer.",
+      "facts": [
+        "Pinned data split: passive tree geometry from GGG's official 1.0.0 export (src/generated/poe2/tree-geometry.json); gem and item facts from RePoE 1.0.0.2.4 (src/generated/poe2/gems.json, items.json) and pinned PoB2 v0.26.0 metadata.",
+        "The Flame of Hope is a level 50 Tribal Bow that grants Blazing Vortex and Avatar of Fire; it is the only mandatory unique. Birth of Fury is a level 33 Stone Greaves unique that grants Flamewalker for extra burning ground and has a rare-boots fallback. Granted skill levels follow item level in the owner 1.0 profiles (Flame of Hope ilvl 51 -> 12 up to ilvl 82 -> 19; Birth of Fury ilvl 44 -> 11 up to ilvl 80 -> 18); +skill-level gear can raise the displayed level. Item mods and requirements are from https://poe2db.tw/us/The_Flame_of_Hope and https://poe2db.tw/us/Birth_of_Fury (read 2026-12-19; external reference, not in pinned RePoE items.json).",
+        "Blazing Vortex fires seven additional projectiles and copies arrows fired into it; copied projectiles can be copied again by another Vortex, and return projectiles cannot be copied (https://poe2db.tw/us/Blazing_Vortex, read 2026-12-19).",
+        "Gas Arrow is a Tier 7 bow skill available at character level 22; its cloud detonates when hit by a Detonator and its explosion converts 100% of physical damage to fire (https://poe2db.tw/us/Gas_Arrow, read 2026-12-19).",
+        "Leave No Trace makes non-persistent area fire skills Detonators and adds 20% more damage to skills they detonate; Gas Arrow qualifies. Flamewalker is a persistent fire skill from Birth of Fury and pinned PoB2 1.0 does not mark it as a Detonator, so Gas Arrow is the reliable detonator.",
+        "Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric Spirit cost; its reservation is UNKNOWN and not counted as zero. Check the in-game Skills panel before relying on the full Spirit budget.",
+        "Not yet playtested; no DPS measurement is claimed. The supplied 1.0.0 profile snapshots are single-level observations with unknown source, snapshot, variant and character metadata and no same-character progression, so every checkpoint is an authored inference."
+      ]
+    },
+    "leveling": {
+      "text": "Start with Bow Shot and Escape Shot, then Lightning Arrow with tier-1 supports at 6. At 22 swap to Gas Arrow, Frost Bomb and Elemental Weakness; the first trial takes Leave No Trace and Detonator Area, and the second trial at 40 takes Expert Planning and Cooldown Recovery Rate. Add Wind Dancer at 40, then equip The Flame of Hope, optional Birth of Fury and two swap daggers at 50 to switch on Blazing Vortex, Flamewalker and Projected Mirage. Cap resistances and keep the rare bow until the unique drops.",
+      "facts": [
+        "Lightning Arrow and Escape Shot are Tier 1 bow skills available at level 1; Gas Arrow and Elemental Weakness are Tier 7 skills requiring level 22; Frost Bomb is Tier 1 (poe2db.tw/us/Gas_Arrow, Elemental_Weakness, Frost_Bomb, read 2026-12-19).",
+        "Tier 1 supports need item level 1; Tier 2 (Elemental Armament II, Multishot II, Potent Exposure) item level 16; Tier 3 (Heavy Projectiles II, Prolonged Duration II, Magnified Area II, Longshot II) item level 33; Tier 4 (Cooldown Recovery II, Efficiency II, Durability II) item level 45; Tier 5 (Fire Mastery, Cold Mastery, Heightened Curse) item level 55. These item-level thresholds are from external poe2db pages read 2026-12-19; pinned RePoE gems.json carries gem Tier values and items.json carries base drop levels, not this support item-level table.",
+        "The Flame of Hope requires level 50 and 89 Dexterity; Birth of Fury requires level 33 and 45 Strength. Neither is guaranteed; keep the level-40 rare bow and rare boots until owned. Granted skill levels scale with item level (see summary facts).",
+        "The first trial at level 22 takes Leave No Trace and Detonator Area; the second at 40 takes Expert Planning and Cooldown Recovery Rate. Leave No Trace makes Gas Arrow itself a non-persistent area fire Detonator; fire the next Gas Arrow into a cloud to detonate it. Pinned PoB2 1.0 does not mark persistent Flamewalker as a Detonator.",
+        "Level 1 has an empty tree; checkpoints follow the Shadow start through attack, projectile, skill speed, elemental attack and attribute nodes. Normal checkpoints spend the full normal budget. The campaign awards 24 normal and 24 weapon-set points total; weapon-set allocations are manual and not encoded in the checkpoints or PoB export. Split the 24 weapon-set points between set I attack/projectile nodes and set II exposure/attribute nodes around the Shadow start.",
+        "Projected Mirage is Tier 8 requiring level 26 and reserves 60 Spirit; Wind Dancer is a Tier 4 Spirit gem reserving 30 Spirit. The campaign gives 100 Spirit from Act 1 Freythorn (+30), Act 3 The Azak Bog (+30) and Act 5 Blighted Crypt (complete The Blighted and consume the Gemcrust Skull, +40).",
+        "Three charms from level 40 onward need the Act 2 Valley of Titans +1 Charm Slot reward plus a belt implicit with at least two Charm Slots; with fewer slots keep the defensive charms."
+      ]
+    },
+    "maps": {
+      "text": "Use Blazing Vortex on the pack, fire Gas Arrow into the Vortex and fire the next Gas Arrow into the gas cloud to detonate it; Leave No Trace makes Gas Arrow the Detonator, while Flamewalker adds burning ground. Swap to weapon set II for Frost Bomb and Elemental Weakness before bosses. At 52 add Durability II and Projected Mirage links; at 64 add Overexposure, Primal Sundering, Ghost Dance and socketed Remnants of Kalguur; at 76 take Shimmering, Spectral Ward, Subterfuge Mask and the fourth trial. Target: Cadigan's Forge grants Leylines with no Reservation; The Grand Heist grants Cadigan's Masterwork.",
+      "facts": [
+        "Blazing Vortex copies arrows fired into it and copied projectiles can be copied again; return projectiles cannot be copied. Leave No Trace adds 20% more damage to Detonated skills and makes non-persistent area fire skills Detonators; Gas Arrow qualifies. Flamewalker is persistent and pinned PoB2 1.0 does not mark it as a Detonator.",
+        "Frost Bomb applies 30% Elemental Exposure plus 2% per pulse up to 50%; Potent Exposure adds 30% increased Exposure effect, Overexposure adds 40%, and Stripped Defences lowers resistances by an additional 5%. These stack for boss fights (poe2db.tw/us/Frost_Bomb, Potent_Exposure, Overexposure, Stripped_Defences, read 2026-12-19).",
+        "The third trial at 60 takes Target: Cadigan's Forge and Runic Ward; its pinned options are Leylines, Remnants of Kalguur, Conductive Runes and Fragments Of The Past. Choose Leylines, which grants Leylines with no Reservation and 100% increased Runic Ward cost efficiency; owner profiles with an identifiable choice use Leylines (87/87) and socket a Remnants of Kalguur gem (30 Spirit). The fourth trial at 75 takes The Grand Heist with a second Runic Ward; its pinned options are Maligaro's Perfection, Izaro's Prototype and Cadigan's Masterwork, and owner profiles with a choice use Cadigan's Masterwork (71/71) (pinned PoB2 1_0 tree, read 2026-12-19).",
+        "Known Spirit at 64 is 150 (Projected Mirage 60 on set I only, Wind Dancer 30, Ghost Dance 30, Remnants of Kalguur 30) against 203 available with 100 quest Spirit, +50 amulet and +53 body Spirit; at 76+ it is 150 against 206-211 available. Flamewalker has SkillType.HasReservation in pinned PoB2 but no numeric Spirit cost, so its cost is UNKNOWN and not counted as zero. If the Skills panel shows a higher Flamewalker cost, drop Ghost Dance (30) then Remnants of Kalguur (30); without the Act 5 Blighted Crypt +40 Spirit reward do the same. Set II reserves 90 because Projected Mirage is set I only. Mana Remnants 30 is optional only with 30 spare after Flamewalker.",
+        "A Greater Jeweller's Orb (drop level 45) enables four supports per active skill; a Perfect Jeweller's Orb (drop level 65) enables five. Gas Arrow and Blazing Vortex use five supports at 76+, Projected Mirage carries Gas Arrow with four, and Flamewalker uses two. Keep prior links until the orbs and supports are owned; minimum working links are Gas Arrow alone, Blazing Vortex alone, Projected Mirage with Gas Arrow, and Frost Bomb and Elemental Weakness alone.",
+        "Ascendancy order: Leave No Trace with Detonator Area, Expert Planning with Cooldown Recovery Rate, Target: Cadigan's Forge with Runic Ward (choose Leylines), The Grand Heist with a second Runic Ward (choose Cadigan's Masterwork). Many high-level profiles allocate Leave No Trace; dated guides report some players drop it for Stolen Sight, so keep Leave No Trace unless you have confirmed in game that your clouds detonate without it.",
+        "Weapon-set points are manual and not encoded: split the 24 total between set I attack, projectile and skill speed and set II exposure and attributes.",
+        "Not yet playtested; no DPS measurement is claimed."
+      ]
+    },
+    "bossing": {
+      "text": "Swap to weapon set II, cast Elemental Weakness and place Frost Bomb on the boss, then swap back. Drop Blazing Vortex beside the boss, fire Gas Arrow into it and then fire the next Gas Arrow into the cloud to detonate it under Leave No Trace; keep the second Vortex charge for movement. Keep Frost Bomb and the curse up, and use a life flask early.",
+      "facts": [
+        "Boss rotation: weapon set II Elemental Weakness + Frost Bomb, weapon set I Blazing Vortex + Gas Arrow into the Vortex, then the next Gas Arrow into the cloud to detonate it under Leave No Trace; recast Vortex and exposure as they expire.",
+        "Elemental Weakness is a Tier 7 curse available at level 22 and lowers Elemental Resistances by 46% at gem level 7 to 59% at level 20; Frost Bomb's Elemental Exposure and the passive Exposure nodes apply separately (poe2db.tw/us/Elemental_Weakness and Frost_Bomb, read 2026-12-19).",
+        "Expert Planning gives non-instant cooldown skills +1 Cooldown Use and 30% increased Cooldown Recovery Rate; Cooldown Recovery II adds 40% increased cooldown recovery rate to Blazing Vortex (poe2db.tw/us/Cooldown_Recovery_II, read 2026-12-19).",
+        "Manual public checks on 2026-12-19: poe.ninja/poe2/builds Conquerors of Wraeclast (Infiltrator, Gas Arrow) returned only the page shell; poe.ninja/poe2/builds/time-machine returned 404; poebuilds.cc/poe2 and /poe2/shadow loaded index pages with no Gas Arrow Infiltrator progression snapshot inspected; pobarchives.com/builds returned 403. Dated public 1.0 guides (insanebuild.gg updated 2026-12-15/17; conquestcapped.com 2026-12-14/16; arpgdb.com 2026-12-16) agree on The Flame of Hope, Blazing Vortex, Gas Arrow, Leave No Trace and the exposure setup; they are directional cross-checks, not pinned 1.0.0 proof.",
+        "Vorana's Siege requires level 65 and drops from Medved, the Fallen Seer; pinned items.json records drop level 65. It is added at level 100 and replaces Fire Attunement on Gas Arrow.",
+        "Survival relies on evasion, Energy Shield, Ghost Dance, Wind Dancer, Spectral Ward and Subterfuge Mask; cap fire, cold and lightning resistances before adding damage.",
+        "Not yet playtested; confirm Gas Arrow's Detonator loop and the UNKNOWN Flamewalker Spirit cost in the client before spending currency."
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-19",
+      "notes": [
+        "Initial guide.",
+        "Ten steps across leveling, maps and endgame with The Flame of Hope, optional Birth of Fury, the Gas Arrow detonation loop, exposure setup and legal gear, gems and passive routes."
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-19",
+  "gear": {
+    "campaign-start": [
+      {
+        "slot": "Weapon 1",
+        "base": "Crude Bow",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Broadhead Quiver",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Leather Vest",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Gloves",
+        "base": "Torn Gloves",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Belt",
+        "base": "Rawhide Belt",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored",
+        "mods": []
+      }
+    ],
+    "campaign-bow": [
+      {
+        "slot": "Weapon 1",
+        "base": "Shortbow",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "49% increased Physical Damage",
+          "7% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Broadhead Quiver",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "7% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Shabby Hood",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "+29 to maximum Life",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Quilted Vest",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "26% increased Evasion Rating",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Fire damage to Attacks",
+          "7% increased Attack Speed"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "10% increased Movement Speed",
+          "+10% to Cold Resistance"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Linen Belt",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "+29 to maximum Life",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Crimson Amulet",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "+29 to maximum Life",
+          "+8 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Fire damage to Attacks",
+          "+10% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "Adds 2 to 3 Physical Damage to Attacks",
+          "+10% to Cold Resistance"
+        ]
+      }
+    ],
+    "campaign-gas-arrow": [
+      {
+        "slot": "Weapon 1",
+        "base": "Composite Bow",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "84% increased Physical Damage",
+          "Adds 11 to 21 Physical Damage",
+          "Adds 11 to 19 Fire Damage",
+          "13% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+16 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Fire Quiver",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 13 Fire damage to Attacks",
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "10% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+16 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Felt Cap",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "42% increased Evasion Rating",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance",
+          "+16 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Waxed Jacket",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "42% increased Evasion and Energy Shield",
+          "+15% to Lightning Resistance",
+          "+15% to Cold Resistance",
+          "+16 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 13 Fire damage to Attacks",
+          "+39 to maximum Life",
+          "10% increased Attack Speed",
+          "+16 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Rawhide Boots",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "15% increased Movement Speed",
+          "+39 to maximum Life",
+          "+15% to Cold Resistance",
+          "+16 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Wide Belt",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "+15% to Fire Resistance",
+          "+15% to Cold Resistance",
+          "+15% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "+39 to maximum Life",
+          "+1 to Level of all Projectile Skills",
+          "+16 to Dexterity",
+          "+16 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Adds 8 to 13 Fire damage to Attacks",
+          "+39 to maximum Life",
+          "+15% to Fire Resistance",
+          "+16 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Adds 4 to 8 Physical Damage to Attacks",
+          "+39 to maximum Life",
+          "+15% to Lightning Resistance",
+          "+16 to Intelligence"
+        ]
+      }
+    ],
+    "campaign-trial-two": [
+      {
+        "slot": "Weapon 1",
+        "base": "Cultist Bow",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "109% increased Physical Damage",
+          "Adds 16 to 28 Physical Damage",
+          "Adds 19 to 29 Fire Damage",
+          "19% increased Attack Speed",
+          "+2 to Level of all Projectile Skills",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Toxic Quiver",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 11 to 17 Fire damage to Attacks",
+          "Adds 6 to 11 Physical Damage to Attacks",
+          "13% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+99 to maximum Life",
+          "+41 to maximum Energy Shield",
+          "+25% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Waxed Jacket",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+99 to maximum Life",
+          "55% increased Evasion and Energy Shield",
+          "+25% to Lightning Resistance",
+          "+25% to Cold Resistance",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 11 to 17 Fire damage to Attacks",
+          "+99 to maximum Life",
+          "13% increased Attack Speed",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Frayed Shoes",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "20% increased Movement Speed",
+          "+99 to maximum Life",
+          "+25% to Cold Resistance",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+99 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% to Cold Resistance",
+          "+25% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Lapis Amulet",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "+99 to maximum Life",
+          "+1 to Level of all Projectile Skills",
+          "+20 to Dexterity",
+          "+20 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 11 to 17 Fire damage to Attacks",
+          "+99 to maximum Life",
+          "+25% to Fire Resistance",
+          "+20 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Sapphire Ring",
+        "rarity": "RARE",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Adds 6 to 11 Physical Damage to Attacks",
+          "+99 to maximum Life",
+          "+25% to Lightning Resistance",
+          "+20 to Intelligence"
+        ]
+      }
+    ],
+    "campaign-flame-of-hope": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 51,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 12 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Serrated Quiver",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "Adds 7 to 13 Physical Damage to Attacks",
+          "13% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+24 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Mail Breaker",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "134% increased Physical Damage",
+          "Adds 24 to 37 Fire Damage",
+          "22% increased Attack Speed",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Mail Breaker",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "134% increased Physical Damage",
+          "Adds 24 to 37 Fire Damage",
+          "22% increased Attack Speed",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "+47 to maximum Energy Shield",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Waxed Jacket",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "67% increased Evasion and Energy Shield",
+          "+46 to Spirit",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "+119 to maximum Life",
+          "13% increased Attack Speed",
+          "+24 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 44,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 11 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "+46 to Spirit",
+          "+119 to maximum Life",
+          "+2 to Level of all Projectile Skills",
+          "+24 to Dexterity",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "+119 to maximum Life",
+          "+30% to Fire Resistance",
+          "+24 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Iron Ring",
+        "rarity": "RARE",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Adds 7 to 13 Physical Damage to Attacks",
+          "+119 to maximum Life",
+          "+30% to Lightning Resistance",
+          "+24 to Intelligence"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 56,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 13 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Primed Quiver",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "Adds 7 to 13 Physical Damage to Attacks",
+          "13% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+24 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Phantom Kris",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "134% increased Physical Damage",
+          "Adds 24 to 37 Fire Damage",
+          "22% increased Attack Speed",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Phantom Kris",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "134% increased Physical Damage",
+          "Adds 24 to 37 Fire Damage",
+          "22% increased Attack Speed",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Wicker Tiara",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "+47 to maximum Energy Shield",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Smuggler Coat",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "67% increased Evasion Rating",
+          "+46 to Spirit",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Suede Bracers",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "+119 to maximum Life",
+          "13% increased Attack Speed",
+          "+24 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 53,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 13 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Long Belt",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+119 to maximum Life",
+          "+30% to Fire Resistance",
+          "+30% to Cold Resistance",
+          "+30% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "+46 to Spirit",
+          "+119 to maximum Life",
+          "+2 to Level of all Projectile Skills",
+          "+24 to Dexterity",
+          "+24 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 13 to 20 Fire damage to Attacks",
+          "+119 to maximum Life",
+          "+24 to Dexterity",
+          "+30% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Adds 7 to 13 Physical Damage to Attacks",
+          "+119 to maximum Life",
+          "+24 to Intelligence",
+          "+30% to Lightning Resistance"
+        ]
+      }
+    ],
+    "maps-exposure": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 65,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 14 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Penetrating Quiver",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Fire damage to Attacks",
+          "Adds 11 to 20 Physical Damage to Attacks",
+          "16% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+27 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Charged Dirk",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "154% increased Physical Damage",
+          "Adds 44 to 71 Fire Damage",
+          "25% increased Attack Speed",
+          "+27 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Charged Dirk",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "154% increased Physical Damage",
+          "Adds 44 to 71 Fire Damage",
+          "25% increased Attack Speed",
+          "+27 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Noble Circlet",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+159 to maximum Life",
+          "+73 to maximum Energy Shield",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+27 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Clandestine Jacket",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+159 to maximum Life",
+          "91% increased Evasion and Energy Shield",
+          "+53 to Spirit",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Utility Wraps",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Fire damage to Attacks",
+          "+159 to maximum Life",
+          "16% increased Attack Speed",
+          "+27 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 65,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 14 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+159 to maximum Life",
+          "+35% to Fire Resistance",
+          "+35% to Cold Resistance",
+          "+35% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "+50 to Spirit",
+          "+159 to maximum Life",
+          "+2 to Level of all Projectile Skills",
+          "+27 to Intelligence",
+          "+27 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Fire damage to Attacks",
+          "+139 to maximum Life",
+          "+27 to Dexterity",
+          "+35% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Adds 11 to 20 Physical Damage to Attacks",
+          "+139 to maximum Life",
+          "+27 to Intelligence",
+          "+35% to Lightning Resistance"
+        ]
+      }
+    ],
+    "maps-defence": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 17 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Penetrating Quiver",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 36 Fire damage to Attacks",
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "16% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Winged Dagger",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "169% increased Physical Damage",
+          "Adds 85 to 129 Fire Damage",
+          "25% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Winged Dagger",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "169% increased Physical Damage",
+          "Adds 85 to 129 Fire Damage",
+          "25% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Noble Circlet",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+90 to maximum Energy Shield",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Clandestine Jacket",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+224 to maximum Life",
+          "110% increased Evasion and Energy Shield",
+          "+56 to Spirit",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Utility Wraps",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+159 to maximum Life",
+          "16% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 17 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+40% to Fire Resistance",
+          "+40% to Cold Resistance",
+          "+40% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "+50 to Spirit",
+          "+159 to maximum Life",
+          "+3 to Level of all Projectile Skills",
+          "+33 to Intelligence",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Dexterity",
+          "+40% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Intelligence",
+          "+40% to Lightning Resistance"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 19 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Penetrating Quiver",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 36 Fire damage to Attacks",
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "16% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Storm Dagger",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Storm Dagger",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+96 to maximum Energy Shield",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+36 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Clandestine Jacket",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+250 to maximum Life",
+          "110% increased Evasion and Energy Shield",
+          "+61 to Spirit",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Utility Wraps",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+159 to maximum Life",
+          "16% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 18 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "+50 to Spirit",
+          "+159 to maximum Life",
+          "+3 to Level of all Projectile Skills",
+          "+33 to Intelligence",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Dexterity",
+          "+45% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Intelligence",
+          "+45% to Lightning Resistance"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Weapon 1",
+        "base": "The Flame of Hope",
+        "rarity": "UNIQUE",
+        "ilvl": 82,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 19 Blazing Vortex",
+          "Targets can be affected by +1 of your Poisons at the same time",
+          "Adds 152 to 449 Fire Damage",
+          "15% increased Attack Speed",
+          "Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds",
+          "Modifiers which make Ignite deal damage faster also affect how quickly this Spreads",
+          "Ignites you inflict deal Damage 75% faster",
+          "Avatar of Fire"
+        ],
+        "note": "Tribal Bow unique; requires level 50 and 89 Dexterity (poe2db.tw/us/The_Flame_of_Hope, read 2026-12-19). Grants Blazing Vortex and Avatar of Fire; mandatory for the build. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 51 -> level 12, 65 -> 14, 76 -> 17, 82 -> 19); +skill-level gear can raise the displayed level to 20. Fallback: none; keep the rare bow until you own it."
+      },
+      {
+        "slot": "Weapon 2",
+        "base": "Penetrating Quiver",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 24 to 36 Fire damage to Attacks",
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "16% increased Attack Speed",
+          "+1 to Level of all Projectile Skills",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Weapon 1 Swap",
+        "base": "Storm Dagger",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Weapon 2 Swap",
+        "base": "Storm Dagger",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "179% increased Physical Damage",
+          "Adds 101 to 154 Fire Damage",
+          "28% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Helmet",
+        "base": "Ancestral Tiara",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+96 to maximum Energy Shield",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+36 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Body Armour",
+        "base": "Clandestine Jacket",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+250 to maximum Life",
+          "110% increased Evasion and Energy Shield",
+          "+61 to Spirit",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Gloves",
+        "base": "Utility Wraps",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+159 to maximum Life",
+          "16% increased Attack Speed",
+          "+33 to Intelligence"
+        ]
+      },
+      {
+        "slot": "Boots",
+        "base": "Birth of Fury",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "budget": "authored",
+        "mods": [
+          "Grants Skill: Level 18 Flamewalker",
+          "20% increased Movement Speed",
+          "+50 to Armour",
+          "+50 to maximum Life",
+          "+25% to Fire Resistance",
+          "+25% of Armour also applies to Fire Damage",
+          "Flammability cannot be inflicted on you"
+        ],
+        "note": "Stone Greaves unique; requires level 33 and 45 Strength (poe2db.tw/us/Birth_of_Fury, read 2026-12-19). Grants Flamewalker for extra burning ground; optional because Gas Arrow under Leave No Trace is the reliable Detonator. Authored item level and granted level follow the owner 1.0 profile observations (ilvl 44 -> level 11, 53 -> 13, 65 -> 14, 76 -> 17, 80 -> 18). Fallback: rare evasion or Energy Shield boots with movement speed, life and resistances.",
+        "optional": true
+      },
+      {
+        "slot": "Belt",
+        "base": "Heavy Belt",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+179 to maximum Life",
+          "+45% to Fire Resistance",
+          "+45% to Cold Resistance",
+          "+45% to Lightning Resistance"
+        ]
+      },
+      {
+        "slot": "Amulet",
+        "base": "Stellar Amulet",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "+50 to Spirit",
+          "+159 to maximum Life",
+          "+3 to Level of all Projectile Skills",
+          "+33 to Intelligence",
+          "+33 to Dexterity"
+        ]
+      },
+      {
+        "slot": "Ring 1",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 29 to 45 Fire damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Dexterity",
+          "+45% to Fire Resistance"
+        ]
+      },
+      {
+        "slot": "Ring 2",
+        "base": "Prismatic Ring",
+        "rarity": "RARE",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Adds 19 to 32 Physical Damage to Attacks",
+          "+139 to maximum Life",
+          "+33 to Intelligence",
+          "+45% to Lightning Resistance"
+        ]
+      }
+    ]
+  },
+  "charms": {
+    "campaign-start": [],
+    "campaign-bow": [
+      {
+        "slot": "Charm 1",
+        "base": "Ruby Charm",
+        "rarity": "MAGIC",
+        "ilvl": 6,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Fire damage from a Hit"
+        ]
+      }
+    ],
+    "campaign-gas-arrow": [
+      {
+        "slot": "Charm 1",
+        "base": "Ruby Charm",
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Fire damage from a Hit"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      }
+    ],
+    "campaign-trial-two": [
+      {
+        "slot": "Charm 1",
+        "base": "Ruby Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when you take Fire damage from a Hit"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 40,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "campaign-flame-of-hope": [
+      {
+        "slot": "Charm 1",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 50,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-entry": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 52,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-exposure": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 64,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "maps-defence": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 76,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "endgame-ward": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 90,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ],
+    "endgame-minmax": [
+      {
+        "slot": "Charm 1",
+        "base": "Dousing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Ignited"
+        ]
+      },
+      {
+        "slot": "Charm 2",
+        "base": "Thawing Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when you become Frozen"
+        ]
+      },
+      {
+        "slot": "Charm 3",
+        "base": "Stone Charm",
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored",
+        "mods": [
+          "Used when Stunned"
+        ]
+      }
+    ]
+  }
+}
