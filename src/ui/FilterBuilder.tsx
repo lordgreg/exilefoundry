@@ -818,6 +818,7 @@ function FilterPageBody({
               focusIndex={focusIndex}
               prefill={prefill}
               onChange={setRules}
+              themeId={state.theme}
             />
 
             <FilterPreview

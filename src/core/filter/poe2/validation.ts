@@ -4,6 +4,7 @@ import {
 } from '../../games/capabilities.ts';
 import type { CapabilityId } from '../../games/capabilities.ts';
 import { isPoe2RegistryName } from './registry.ts';
+import { isPoe2ItemBaseName } from '../../data/poe2-items.ts';
 import type {
   Poe2Condition,
   Poe2Color,
@@ -127,7 +128,11 @@ export function validatePoe2Condition(input: unknown): Poe2Condition | string {
   if (input.condition === 'Class' || input.condition === 'BaseType') {
     if (input.operator !== '==' || typeof input.value !== 'string' ||
         input.value.trim() !== input.value || !/^[\x20-\x7E]+$/.test(input.value) ||
-        input.value.includes('"') || !isPoe2RegistryName(input.condition, input.value)) {
+        input.value.includes('"') ||
+        !(
+          isPoe2RegistryName(input.condition, input.value) ||
+          (input.condition === 'BaseType' && isPoe2ItemBaseName(input.value))
+        )) {
       return `Invalid or unknown ${String(input.condition)} condition name/operator`;
     }
     return { condition: input.condition, operator: '==', value: input.value };

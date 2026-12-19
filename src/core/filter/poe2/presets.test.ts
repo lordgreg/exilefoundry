@@ -8,7 +8,11 @@ import {
   matchPoe2StarterCandidate,
   validatePoe2StarterCandidate,
 } from './candidate.ts';
-import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';
+import {
+  buildPoe2Preset,
+  buildPoe2PresetWithMeta,
+  type Poe2PresetProfile,
+} from './presets.ts';
 import { THEMES, themeColors } from '../themes.ts';
 import type { Poe2Condition, Poe2Rule } from './types.ts';
 
@@ -51,6 +55,20 @@ function hideRuleFor(
 }
 
 describe('PoE 2 preset rule composition', () => {
+  it('labels every generated preset rule for the locked list', () => {
+    const preset = buildPoe2PresetWithMeta({
+      mode: 'from-scratch',
+      phase: 'campaign',
+      strictness: 'soft',
+    });
+    expect(preset.ruleMeta).toHaveLength(preset.rules.length);
+    expect(
+      preset.ruleMeta.every(
+        ({ comment, section }) => comment.trim().length > 0 && section.length > 0,
+      ),
+    ).toBe(true);
+  });
+
   it('builds a full show/hide matrix that keeps the fallback visible', () => {
     for (const selection of selections) {
       const variants = new Set<string>();
@@ -265,7 +283,7 @@ describe('PoE 2 preset rule composition', () => {
     const focus = {
       id: generated.id,
       familyId: generated.familyId,
-      phases: generated.focus.phases,
+      focus: generated.focus,
     };
     const evaluate = (
       phase: 'campaign' | 'maps' | 'endgame',
@@ -393,15 +411,25 @@ describe('PoE 2 preset rule composition', () => {
   });
 
   it('shows early-campaign used-slot gear and hides off-focus gear', () => {
+    const phase = {
+      slots: {
+        weapon: { itemClasses: ['Wand'] },
+        offhand: { itemClasses: ['Sceptre', 'Focus'] },
+        helmet: { itemClasses: ['Helmet'], tags: ['int_armour'] },
+        body: { itemClasses: ['Body Armour'], tags: ['int_armour'] },
+        gloves: { itemClasses: ['Gloves'], tags: ['int_armour'] },
+        boots: { itemClasses: ['Boots'], tags: ['int_armour'] },
+      },
+      fallbackGroups: [],
+      excludedBases: [],
+      excludedMagicBases: [],
+      excludedClasses: ['Traps'],
+    };
     const focus = {
       id: 'oracle',
       familyId: 'caster',
-      classesByPhase: {
-        campaign: ['Wands', 'Sceptres', 'Foci'],
-        maps: ['Wands', 'Sceptres', 'Foci'],
-        endgame: ['Wands', 'Sceptres', 'Foci'],
-      },
-    } as const;
+      focus: { phases: { campaign: phase, maps: phase, endgame: phase } },
+    };
     const evaluate = (
       filter: ReturnType<typeof buildPoe2Preset>,
       item: Record<string, unknown>,
@@ -450,8 +478,8 @@ describe('PoE 2 preset rule composition', () => {
     const focus = {
       id: 'minion-army-spirit-walker',
       familyId: 'minion',
-      phases: { campaign: null, maps: null, endgame: null },
-    } as const;
+      focus: { phases: { campaign: null, maps: null, endgame: null } },
+    };
     const filter = buildPoe2Preset(
       { mode: 'build', buildId: focus.id, phase: 'campaign', strictness: 'soft' },
       focus,

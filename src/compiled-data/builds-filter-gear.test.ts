@@ -6,6 +6,7 @@ import type { ItemSlot } from '../core/archetypes/types.ts';
 import { resolveSlotBases } from '../core/data/resolve.ts';
 import { BUILDS } from './builds.ts';
 import { resolveSelection } from './resolve.ts';
+import { enrichPoe1 } from './poe1-guide.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -15,7 +16,7 @@ interface GateGear {
 }
 
 interface CompiledBuild {
-  measurements?: Record<string, { gear: GateGear[] }>;
+  gear?: Record<string, GateGear[]>;
 }
 
 const SLOT_KEYS: Record<string, ItemSlot> = {
@@ -40,14 +41,15 @@ function slotKey(slot: string): ItemSlot | undefined {
  * The build page says the filter highlights the bases the gates measured. This
  * is the guard: every item a build wears, at every checkpoint, must resolve to
  * a base its own filter slot shows, and a two-hander must not leave an offhand
- * slot behind. `deriveGearFilter` in the compiler is what keeps this true.
+ * slot behind. The shared build-filter profile derivation is what keeps this
+ * true.
  */
 describe('build filters match the measured gear', () => {
   for (const entry of BUILDS) {
     it(`${entry.id} highlights every item it wears in each phase`, () => {
-      const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/poe1/builds/${entry.id}.json`), 'utf8'),
-      ) as CompiledBuild & {
+      const build = enrichPoe1(JSON.parse(
+        readFileSync(resolve(root, `src/builds-poe1/${entry.id}.json`), 'utf8'),
+      )) as CompiledBuild & {
         steps?: { id: string; sub?: { id: string }[] }[];
       };
       const roots = Array.isArray(build.steps) ? build.steps : [];
@@ -61,10 +63,10 @@ describe('build filters match the measured gear', () => {
         endgame: resolveSelection({ mode: 'build', buildId: entry.id }, 'endgame'),
       };
 
-      for (const [checkpoint, gate] of Object.entries(build.measurements ?? {})) {
+      for (const [checkpoint, gear] of Object.entries(build.gear ?? {})) {
         const phase = phaseByStep.get(checkpoint) ?? (checkpoint.startsWith('leveling') ? 'leveling' : 'endgame');
         const archetype = archetypes[phase];
-        for (const item of gate.gear) {
+        for (const item of gear) {
           const key = slotKey(item.slot);
           if (!key) continue;
           const spec = archetype.slots[key];
@@ -76,7 +78,7 @@ describe('build filters match the measured gear', () => {
           ).toContain(item.base);
         }
 
-        const offhand = gate.gear.find((item) => item.slot === 'Weapon 2');
+        const offhand = gear.find((item) => item.slot === 'Weapon 2');
         if (!offhand) {
           expect(
             archetype.slots.offhand,

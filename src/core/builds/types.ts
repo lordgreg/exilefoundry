@@ -1,4 +1,4 @@
-import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
+import type { CharacterClass } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
 import type { BuildMedal, BuildRatings, FunRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
@@ -125,17 +125,6 @@ export interface BuildIndexEntry {
   verifiedAt?: string;
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
-  /**
-   * Filter slots per PoE 1 filter phase, derived from the authored Inventory
-   * (measurements) for each phase. A seed may still override any slot (D15),
-   * and a null slot removes the default, e.g. a two-handed build has no
-   * offhand.
-   */
-  filter?: {
-    phases: Partial<Record<'leveling' | 'endgame', {
-      slots: Partial<Record<ItemSlot, SlotSpec | null>>;
-    }>>;
-  };
 }
 
 /**
@@ -282,7 +271,6 @@ export interface GemGroup {
 export interface CheckpointMeasurement {
   level: number;
   budget: string;
-  gear?: GearItem[];
   gems?: GemGroup[];
   flasks?: FlaskChoice[];
   /** Exact allocated ascendancy path nodes; excludes the free ascendancy start. */
@@ -381,6 +369,8 @@ export interface Build extends BuildIndexEntry {
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */
   gemInfo?: Record<string, GemAvailability>;
+  /** Per-step authored inventory snapshots, shared with the build filter profile. */
+  gear?: Record<string, GearItem[]>;
   measurements?: Record<string, CheckpointMeasurement>;
   tree?: BuildTree;
   pipeline?: BuildPipelineInfo;
@@ -414,7 +404,7 @@ export interface Build extends BuildIndexEntry {
   spectres?: string[];
   /** Extra PoB config inputs, e.g. frenzy charges. */
   config?: { name: string; value: string }[];
-  /** Resolved, checked prose. The seed YAML is the authoring home. */
+  /** Resolved, checked prose. The seed JSON is the authoring home. */
   guide?: BuildGuide;
   /** Temporary in-page notice while the guide is re-authored for a new patch. */
   notice?: string;

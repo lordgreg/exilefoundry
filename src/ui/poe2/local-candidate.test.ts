@@ -449,9 +449,9 @@ describe('local PoE 2 filter candidate', () => {
       index: 0,
       action: 'Show',
       style: {
-        textColor: themeColors('rarity', 'fallback').textColor,
-        borderColor: themeColors('rarity', 'fallback').borderColor,
-        backgroundColor: themeColors('rarity', 'fallback').backgroundColor,
+        textColor: themeColors('rarity', 'gold').textColor,
+        borderColor: themeColors('rarity', 'gold').borderColor,
+        backgroundColor: themeColors('rarity', 'gold').backgroundColor,
       },
     });
     expect(compiled.evaluate({ className: 'Waystones' })).toMatchObject({ status: 'matched', action: 'Show' });
@@ -463,6 +463,32 @@ describe('local PoE 2 filter candidate', () => {
     if (!compiled.ok) return;
     expect(compiled.rules).toEqual(compiled.presetRules);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
+  });
+
+  it('hides low-stack Gold with a StackSize max condition', () => {
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [{
+        action: 'Hide',
+        BaseType: 'Gold',
+        stackSize: { max: 999 },
+        comment: 'Hide small Gold',
+      }],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.rules?.[0]).toMatchObject({
+      action: 'Hide',
+      conditions: [
+        { condition: 'BaseType', operator: '==', value: 'Gold' },
+        { condition: 'StackSize', operator: '<=', value: 999 },
+      ],
+    });
+    expect(compiled.artifact.text).toContain(
+      'Hide\n    BaseType == "Gold"\n    StackSize <= 999',
+    );
+    expect(compiled.evaluate({ className: 'Stackable Currency', baseType: 'Gold', stackSize: 999 }))
+      .toMatchObject({ status: 'matched', index: 0, action: 'Hide' });
   });
 
   it('compiles and previews only the exact offline Hide Waystones variant', () => {

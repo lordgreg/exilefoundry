@@ -2,12 +2,12 @@
 
 ExileFoundry treats a build as the single source of truth. Guide pages,
 Path of Building exports, and build-specific loot filters are produced from
-the same compiled build object.
+the same build object.
 
-## From seed to guide
+## From source guide to page
 
-1. **Curated seed** — authors define skills, passive allocations, gear, notes,
-   and playable progression steps in YAML under [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1).
+1. **Authored guide** — authors define skills, passive allocations, gear, notes,
+   and playable progression steps in JSON under [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1).
 2. **Gear and skill validation** — the pipeline checks item parsing, gem/support
    compatibility, requirements, reservation, tree legality, and the available
    points: `level - 1` plus the quest points earned by then, read from the
@@ -15,8 +15,9 @@ the same compiled build object.
    PoE 1, `src/presets/poe2/quest-rewards.yaml` for PoE 2). Unknown acquisition
    details are explained with alternatives rather than treated as automatic
    level unlocks.
-3. **Guide compilation** — prose placeholders resolve against declared facts.
-   If a declared fact changes, its signed section becomes stale until reviewed.
+3. **Guide derivation** — prose placeholders resolve against declared facts and
+   PoE 1 presentation fields are computed from the source guide at load time.
+   If a declared fact changes, its signed section must be reviewed and signed again.
 4. **On-demand Path of Building export** — the browser uses the same canonical
    snapshots as the guide, preserving the actual checkpoints rather than serving
    a separate static code. The import starts at level 1; where the guide starts
@@ -52,7 +53,7 @@ levels and budgets when useful; the process imposes no numerical floor.
 ## Pinned data and derived filters
 
 PoE1 guides use pinned game data. PoE2 guides remain isolated to their own
-pinned game data. The loot filter is derived from the same compiled build
+pinned game data. The loot filter is derived from the same build
 object through the shared filter resolver and emitter.
 
 ## What guide snapshots establish

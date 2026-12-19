@@ -18,6 +18,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { checkGameplay } from '../gameplay-checks.mjs';
 import { treeAllocationDelta } from '../../src/core/builds/tree-route.ts';
+import {
+  flattenSteps,
+  verifyChangelog,
+  verifyGearItems,
+  verifyNoEmbeddedPob,
+  verifyStepStructure,
+} from '../builds/shared-verify.mjs';
+
+export { verifyChangelog } from '../builds/shared-verify.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const GEOMETRY = resolve(ROOT, 'src/generated/poe2/tree-geometry.json');
@@ -37,20 +46,6 @@ const ASCENDANCY_TRIAL_GATES = [
 
 /** Last Act 4 area level; the Interlude is optional, so a legal maps step starts at 52. */
 const CAMPAIGN_END_LEVEL = 52;
-const KNOWN_SLOTS = new Set([
-  'Weapon 1',
-  'Weapon 2',
-  'Weapon 1 Swap',
-  'Weapon 2 Swap',
-  'Helmet',
-  'Body Armour',
-  'Gloves',
-  'Boots',
-  'Belt',
-  'Amulet',
-  'Ring 1',
-  'Ring 2',
-]);
 
 function parseArgs(args) {
   const result = { guide: null };
@@ -73,21 +68,6 @@ function allGuides() {
     .filter((name) => name.endsWith('.json'))
     .sort()
     .map((name) => resolve(BUILDS, name));
-}
-
-function flattenSteps(steps) {
-  const roots = ['leveling', 'maps', 'endgame'];
-  const out = [];
-  if (Array.isArray(steps)) {
-    for (const step of steps) out.push({ root: 'legacy', ...step });
-    return out;
-  }
-  for (const root of roots) {
-    const subs = steps?.[root]?.sub;
-    if (!Array.isArray(subs)) continue;
-    for (const step of subs) out.push({ root, ...step });
-  }
-  return out;
 }
 
 /**
@@ -418,23 +398,6 @@ function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-/** One update per date and season, with separate seasons allowed on the same date. */
-export function verifyChangelog(guide, label = 'guide') {
-  const errors = [];
-  const firstByKey = new Map();
-  for (const [index, entry] of (guide.changelog ?? []).entries()) {
-    const key = JSON.stringify([entry.date, entry.season]);
-    if (firstByKey.has(key)) {
-      errors.push(
-        `${label}: duplicate changelog date/season ${entry.date} / ${entry.season} (entries ${firstByKey.get(key) + 1} and ${index + 1}); consolidate into one entry`,
-      );
-    } else {
-      firstByKey.set(key, index);
-    }
-  }
-  return errors;
-}
-
 function verifyGuide(guidePath) {
   const guide = JSON.parse(readFileSync(guidePath, 'utf8'));
   const helpers = loadGeometry();
@@ -453,55 +416,12 @@ function verifyGuide(guidePath) {
     errors.push(`${idLabel}: unknown class "${guide.className ?? ''}" for the pinned tree`);
   }
 
-  const steps = flattenSteps(guide.steps);
-  if (steps.length === 0) errors.push(`${idLabel}: no steps found`);
-
-  const stepIds = new Set();
-  let previousLevel = 0;
-  for (const step of steps) {
-    if (!step.id) {
-      errors.push(`${idLabel}: step without id (level ${step.level ?? '?'})`);
-      continue;
-    }
-    if (stepIds.has(step.id)) errors.push(`${idLabel}: duplicate step id "${step.id}"`);
-    stepIds.add(step.id);
-    if (!Number.isInteger(step.level) || step.level < 1 || step.level > 100) {
-      errors.push(`${idLabel}: step "${step.id}" has invalid level ${step.level}`);
-    }
-    if (step.level < previousLevel) {
-      warnings.push(`${idLabel}: step "${step.id}" goes backwards from level ${previousLevel} to ${step.level}`);
-    }
-    previousLevel = step.level;
-    const phase = phaseError(step.root, step.level);
-    if (phase) errors.push(`${idLabel}: step "${step.id}" ${phase}`);
-    if (!step.label) warnings.push(`${idLabel}: step "${step.id}" has no label`);
-    if (!Array.isArray(step.gems) || step.gems.length === 0) {
-      errors.push(`${idLabel}: step "${step.id}" has no gem groups`);
-    } else {
-      for (const group of step.gems) {
-        const sets = group?.weaponSets;
-        if (sets !== undefined && (!Array.isArray(sets) || sets.length === 0
-          || sets.some((set) => set !== 1 && set !== 2) || new Set(sets).size !== sets.length)) {
-          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has invalid weaponSets (expected [1], [2], or [1, 2])`);
-        }
-        const gems = group?.gems;
-        if (!Array.isArray(gems) || gems.length === 0) {
-          errors.push(`${idLabel}: step "${step.id}" has an empty gem group`);
-          continue;
-        }
-        if (gems.length > 6) {
-          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has ${gems.length} gems (max 6)`);
-        }
-        const names = gems.map((gem) => (typeof gem === 'string' ? gem : gem?.name)).filter(Boolean);
-        if (new Set(names).size !== names.length) {
-          errors.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" repeats a gem`);
-        }
-        if (names.length !== gems.length) {
-          warnings.push(`${idLabel}: step "${step.id}" gem group "${group.slot}" has an unreadable gem entry`);
-        }
-      }
-    }
-  }
+  const structure = verifyStepStructure(guide, idLabel, {
+    phaseError: (root, level) => phaseError(root, level),
+  });
+  errors.push(...structure.errors);
+  warnings.push(...structure.warnings);
+  const { steps, stepIds } = structure;
 
   const checkpoints = guide.tree?.checkpoints ?? {};
   const gameplay = checkGameplay(steps, { gemData: JSON.parse(readFileSync(resolve(ROOT, "src/generated/poe2/gems.json"), "utf8")), checkpoints, label: idLabel });
@@ -601,31 +521,9 @@ function verifyGuide(guidePath) {
 
   for (const [checkpoint, items] of Object.entries(guide.gear ?? {})) {
     if (!checkpoints[checkpoint]) warnings.push(`${idLabel}: gear checkpoint "${checkpoint}" has no tree checkpoint`);
-    if (!Array.isArray(items)) {
-      errors.push(`${idLabel}: gear checkpoint "${checkpoint}" is not an array`);
-      continue;
-    }
-    const seenSlots = new Set();
-    for (const item of items) {
-      if (!item?.slot) {
-        errors.push(`${idLabel}: gear checkpoint "${checkpoint}" has an item without a slot`);
-        continue;
-      }
-      if (seenSlots.has(item.slot)) {
-        errors.push(`${idLabel}: gear checkpoint "${checkpoint}" repeats slot "${item.slot}"`);
-      }
-      seenSlots.add(item.slot);
-      if (!KNOWN_SLOTS.has(item.slot)) {
-        warnings.push(`${idLabel}: gear checkpoint "${checkpoint}" uses unknown slot "${item.slot}"`);
-      }
-      if (!item.base) errors.push(`${idLabel}: gear checkpoint "${checkpoint}" slot "${item.slot}" has no base`);
-      if (
-        ['RARE', 'UNIQUE'].includes(String(item.rarity).toUpperCase()) &&
-        (!Array.isArray(item.mods) || item.mods.length === 0)
-      ) {
-        warnings.push(`${idLabel}: gear checkpoint "${checkpoint}" slot "${item.slot}" is ${item.rarity} without mods`);
-      }
-    }
+    const checked = verifyGearItems(checkpoint, items, idLabel);
+    errors.push(...checked.errors);
+    warnings.push(...checked.warnings);
   }
 
   for (const [checkpoint, charms] of Object.entries(guide.charms ?? {})) {
@@ -633,7 +531,7 @@ function verifyGuide(guidePath) {
     if (!Array.isArray(charms)) errors.push(`${idLabel}: charm checkpoint "${checkpoint}" is not an array`);
   }
 
-  if (Object.hasOwn(guide, 'pob')) errors.push(`${idLabel}: remove embedded PoB block; PoB2 is generated on demand`);
+  errors.push(...verifyNoEmbeddedPob(guide, idLabel, 'PoB2'));
 
   const prose = Object.values(guide.guide ?? {})
     .map((section) => section?.text ?? '')

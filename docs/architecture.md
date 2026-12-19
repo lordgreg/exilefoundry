@@ -13,10 +13,10 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/sync/` | Client-side download, clipboard helpers, and File System Access API folder writing |
 | `src/compiled-data/` | Typed accessors over compiled presets and build data |
 | `src/presets/` | Editable YAML preset sources (families, ascendancies, leagues) and JSON Schemas |
-| `src/builds-poe1/` | Hand-curated YAML build seeds plus gear budget, checkpoint, pantheon, and gem-source configs |
+| `src/builds-poe1/` | Complete JSON build guides read directly by the site, matching `src/builds-poe2/` |
 | `src/builds-poe2/` | PoE 2 guide seeds and config (ascendancies, gem sources, league) |
-| `src/generated/` | Committed compiled JSON for presets, economy snapshots, and verified builds |
-| `scripts/` | YAML compilers, RePoE and poe.ninja data extractors, build verification pipeline, and YAML schema validation |
+| `src/generated/` | Committed compiled JSON for presets, economy snapshots, icons and supporting data |
+| `scripts/` | YAML/JSON compilers, RePoE and poe.ninja data extractors, build verification pipeline, and schema validation |
 
 `CHANGELOG.md` is the authored release log, `src/content/changelog.ts` is the typed accessor over its compiled `src/generated/changelog.json`, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
 
@@ -29,7 +29,7 @@ PoE 2 share codes are generated on demand in the browser, never stored in guide 
 Inside `src/core/`, domain responsibilities are split into focused modules:
 
 - `archetypes/` — archetype types, validator, and curated matrix.
-- `filter/` — rule model, presets, emitter, validator, generator, and golden filters.
+- `filter/` — rule model, presets, emitter, validator, generator, and tests.
 - `preview/` — first-match rule matcher and sample items.
 - `audit/` — behaviour audit drop catalogue and report generator.
 - `data/` — generated base types, class registry, economy accessors, and overrides.
@@ -45,7 +45,7 @@ Two Path of Exile constraints shape the filter architecture:
 
 - **Filters cannot match mod rolls** — `.filter` blocks match item properties (`BaseType`, `Class`, `Rarity`, `ItemLevel`, `DropLevel`, `AreaLevel`, `Sockets`, `LinkedSockets`, `SocketGroup`, `Quality`, `StackSize`, `HasExplicitMod`, `HasEnchantment`, `Corrupted`, `Mirrored`, and influence flags), not rolled item affixes. Archetypes therefore select base types, item classes, and tags.
 - **No character-level condition** — leveling progression is inferred from `AreaLevel` rather than character level.
-- **Build profiles follow authored Inventory** — each build filter phase derives its base/item-class/defence selection from the Inventory shown on that phase's guide steps; phases or slots without Inventory fall back to the family/ascendancy profile. Explicit seed filter overrides stay in authored source rather than hard-coded runtime maps.
+- **Build profiles follow authored Inventory** — each build filter phase derives its slot-based base/item-class/defence focus from the shared per-step `gear` snapshots for both games; phases or slots without Inventory fall back to the family/ascendancy profile. One shared profile generator compiles `src/generated/<game>/filter-builds.json`; game-specific filter engines still emit their own rules.
 
 ## Multi-page build and state
 
@@ -68,7 +68,7 @@ Wizard and filter state live in the URL hash, making every filter configuration 
 - **Deterministic filter emit** — for fixed inputs (app version, format version, preset hash, and economy snapshot), `emit` produces byte-identical output with stable section/rule ordering, LF line endings, and ASCII-only characters (asserted in tests).
 - **`BaseType` registry safety net** — Path of Exile rejects an entire `.filter` file if a single `BaseType` name is unknown. Every base name emitted by ExileFoundry must exist in [`src/core/data/known-base-types.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/data/known-base-types.json), derived from pinned RePoE exports and reviewed extra/removed lists. Unique item names are never placed in `BaseType` conditions.
 - **Filesystem sync instead of OAuth** — because official Path of Exile OAuth registration is closed to new applications, folder writing uses the browser's File System Access API with snapshot verification and `.bak` backups rather than account upload.
-- **Committed generated data** — presets, base-type registries, economy snapshots, and compiled build JSON are committed in the repository so builds and deploys never depend on external network availability.
-- **YAML as source, JSON Schema validated** — presets and build seeds are authored in YAML and validated with Ajv at compile time; the browser only imports compiled JSON.
+- **Committed generated data** — presets, base-type registries and economy snapshots are committed in the repository so builds and deploys never depend on external network availability.
+- **Authored sources are schema-validated** — presets are YAML and build guides are JSON, all validated with Ajv at compile time; the browser imports build guides directly.
 
 See Architecture plan for the design rationale behind these constraints, and Deployment for how production and development environments are built.

@@ -332,7 +332,7 @@ def analyze(folder, game, build):
 
 
 def guide_path(game, build):
-    path = ROOT / ("src/builds-poe2" if game == "poe2" else "src/generated/poe1/builds") / (build + ".json")
+    path = ROOT / ("src/builds-poe2" if game == "poe2" else "src/builds-poe1") / (build + ".json")
     return path if path.is_file() else None
 
 
@@ -524,14 +524,64 @@ def mode_from_filename(path, league):
     return "ssf" if "ssf" in tail else "trade"
 
 
-def confirm_context(args, interactive):
+def build_from_filename(path, league):
+    """Infer a guide ID from a batch filename after the league and optional mode."""
+    stem = path.stem
+    normalized = []
+    positions = []
+    for index, char in enumerate(stem.lower()):
+        if "a" <= char <= "z" or "0" <= char <= "9":
+            normalized.append(char)
+            positions.append(index)
+    league_key = re.sub(r"[^a-z0-9]", "", str(league).lower())
+    if not league_key:
+        return None
+    start = "".join(normalized).find(league_key)
+    if start < 0:
+        return None
+    tail = stem[positions[start + len(league_key) - 1] + 1:]
+    tail = re.sub(r"^[^A-Za-z0-9]+", "", tail)
+    if tail.lower().startswith("ssf"):
+        tail = re.sub(r"^[^A-Za-z0-9]+", "", tail[3:])
+    return tail.strip("-_. ") or None
+
+
+def scan_directory(path, args, league):
+    plans = []
+    for file_path in sorted(p for p in path.iterdir() if p.is_file() and not p.name.startswith(".")):
+        build = args.build or build_from_filename(file_path, league) or build_from_filename(path, league)
+        if not build or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", build):
+            plans.append((file_path, None, None, None))
+            continue
+        mode = args.mode or mode_from_filename(file_path, league)
+        file_args = argparse.Namespace(**{**vars(args), "build": build, "mode": mode})
+        plans.append((file_path, build, mode, file_args))
+    return plans
+
+
+def print_directory_plan(plans):
+    print("  Directory files:", flush=True)
+    if not plans:
+        print("    (none found)", flush=True)
+        return
+    for path, build, mode, _ in plans:
+        if build:
+            print(f"    {path.name} -> build {build}, mode {mode}", flush=True)
+        else:
+            print(f"    {path.name} -> skipped (could not infer a valid build ID; pass --build)", flush=True)
+
+
+def confirm_context(args, interactive, directory_plans=None):
     defaults = context_defaults(args.game)
     values = {
         "patch": args.patch or str(defaults["patch"]),
         "league": args.league or str(defaults["league"]),
     }
+    directory = bool(getattr(args, "file", None)) and args.file.is_dir()
     if getattr(args, "mode", None):
         values["mode"] = args.mode
+    elif directory:
+        values["mode"] = "from filename (ssf or trade)"
     elif getattr(args, "file", None):
         values["mode"] = mode_from_filename(args.file, values["league"])
     else:
@@ -540,6 +590,8 @@ def confirm_context(args, interactive):
     print(f"  Version: {values['patch']}", flush=True)
     print(f"  League:  {values['league']}", flush=True)
     print(f"  Mode:    {values['mode']}", flush=True)
+    if directory_plans is not None:
+        print_directory_plan(directory_plans)
     if interactive:
         answer = input("Correct? [Y/n] ").strip().lower()
         if answer in ("n", "no"):
@@ -548,7 +600,8 @@ def confirm_context(args, interactive):
     else:
         print("Non-interactive import: using the above context; override with --patch, --league or --mode.", flush=True)
     for key, value in values.items():
-        setattr(args, key, value)
+        if not directory or key != "mode" or getattr(args, "mode", None):
+            setattr(args, key, value)
     return True
 
 
@@ -556,7 +609,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["import", "analyze", "compare"])
     parser.add_argument("game", choices=["poe1", "poe2"])
-    parser.add_argument("--build", required=True)
+    parser.add_argument("--build")
     parser.add_argument("--file", type=Path)
     parser.add_argument("--level-window", type=int, default=DEFAULT_LEVEL_WINDOW, help="Nearby comparison distance (0 = exact only)")
     for key in META:
@@ -564,27 +617,63 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.level_window <= 10:
         parser.error("--level-window must be between 0 and 10")
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
-        parser.error("build must be a lowercase guide ID")
-    folder = ROOT / ".cache/evidence" / args.game / args.build
-    folder.mkdir(parents=True, exist_ok=True)
+    if not args.build and (args.action != "import" or not args.file):
+        parser.error("--build is required unless importing --file")
+    directory = bool(args.file and args.file.is_dir())
+    inputs = []
     if args.action == "import":
+        directory_plans = None
+        if directory:
+            scan_league = args.league or str(context_defaults(args.game)["league"])
+            directory_plans = scan_directory(args.file, args, scan_league)
+            if not any(build for _, build, _, _ in directory_plans):
+                print_directory_plan(directory_plans)
+                parser.error("no importable files found; pass --build or check filenames")
         try:
-            if not confirm_context(args, sys.stdin.isatty()):
+            if not confirm_context(args, sys.stdin.isatty(), directory_plans):
                 return
         except (EOFError, KeyboardInterrupt):
             print("Import cancelled before confirmation.")
             return
-        print("Paste one PoB code per line. :status, :set field=value, :done or EOF.", flush=True)
-        if args.file:
-            with args.file.open() as stream:
-                import_lines(stream, folder, args)
+        if directory:
+            inputs = [(path, build, file_args) for path, build, _, file_args in directory_plans if build]
         else:
-            import_lines(sys.stdin, folder, args)
-    report = analyze(folder, args.game, args.build)
-    if args.action in ("import", "compare"):
-        compare(folder, args.game, args.build, report, args.level_window)
-    print(f"Reports: {folder}")
+            if not args.build:
+                args.build = build_from_filename(args.file, args.league)
+                if not args.build:
+                    parser.error("could not infer --build from filename; pass --build")
+                print(f"Build:   {args.build} (inferred from filename)", flush=True)
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
+                parser.error("build must be a lowercase guide ID")
+            inputs = [(args.file, args.build, args)]
+    else:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
+            parser.error("build must be a lowercase guide ID")
+        inputs = [(None, args.build, args)]
+    folders = []
+    if args.action == "import":
+        print("Paste one PoB code per line. :status, :set field=value, :done or EOF.", flush=True)
+        for path, build, file_args in inputs:
+            folder = ROOT / ".cache/evidence" / args.game / build
+            if directory:
+                print(f"Importing {path.name} -> {build} ({file_args.mode})", flush=True)
+            folder.mkdir(parents=True, exist_ok=True)
+            if path:
+                with path.open() as stream:
+                    import_lines(stream, folder, file_args)
+            else:
+                import_lines(sys.stdin, folder, file_args)
+            if (build, folder) not in folders:
+                folders.append((build, folder))
+    else:
+        folder = ROOT / ".cache/evidence" / args.game / args.build
+        folder.mkdir(parents=True, exist_ok=True)
+        folders = [(args.build, folder)]
+    for build, folder in folders:
+        report = analyze(folder, args.game, build)
+        if args.action in ("import", "compare"):
+            compare(folder, args.game, build, report, args.level_window)
+        print(f"Reports: {folder}")
 
 
 if __name__ == "__main__":
