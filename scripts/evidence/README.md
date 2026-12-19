@@ -6,6 +6,7 @@ Requires Python 3 (standard library only). From the repository root:
 npm run evidence:import:poe2 -- --build minion-army-spirit-walker
 npm run evidence:analyze:poe2 -- --build minion-army-spirit-walker
 npm run evidence:compare:poe2 -- --build minion-army-spirit-walker
+npm run evidence:pack:poe2 -- --build minion-army-spirit-walker
 ```
 
 Replace poe2 with poe1 and supply a PoE1 guide ID for the other game.
@@ -44,8 +45,17 @@ Other unknown values remain unknown; repeat optional metadata changes before the
 Duplicate imports retain the original provenance. Do not mix unrelated build
 archetypes under one ID; use distinct variants for different builds.
 
+`evidence:pack` writes `.cache/evidence/<game>/<build>/review-packet.md`: a
+compact local generator-to-reviewer handoff with guide changes against the base
+revision (default `origin/develop`, else `HEAD`; override with `--base`),
+evidence cohort coverage, checkpoint comparison excerpts and recorded read-only
+preflight checks. Pass `--stdout` to print it without writing files (read-only
+reviewer use). The packet is a derived pointer, never proof, and is ignored by
+Git.
+
 Outputs under `.cache/evidence/<game>/<build>/`: individual JSON records with
-raw code, analysis.json / analysis.md, comparison.json / comparison.md.
+raw code, analysis.json / analysis.md, comparison.json / comparison.md,
+review-packet.md.
 All are ignored by Git. Never force-add raw or individual third-party data;
 only separately reviewed rights-cleared derived summaries may be committed.
 No external calls or AI are made; the generator/reviewer consumes the reports.

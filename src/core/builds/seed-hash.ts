@@ -14,7 +14,7 @@ export const EDITORIAL_SEED_KEYS = [
   'ratings',
   'funRatings',
   'notice',
-  'gameplayVideo',
+  'gameplayVideos',
 ] as const;
 
 export type EditorialSeedKey = (typeof EDITORIAL_SEED_KEYS)[number];

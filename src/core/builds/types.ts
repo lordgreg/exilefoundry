@@ -363,8 +363,8 @@ export interface GameplayVideo {
 
 export interface Build extends BuildIndexEntry {
   schemaVersion: 1;
-  /** Optional external gameplay video rendered as an Introduction card. */
-  gameplayVideo?: GameplayVideo;
+  /** Optional external gameplay videos rendered as an Introduction card; multiple rotate. */
+  gameplayVideos?: GameplayVideo[];
   skillGroups: SkillGroup[];
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */
