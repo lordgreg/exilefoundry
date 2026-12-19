@@ -25,6 +25,7 @@ import type { BuildRatings, FunRatings } from '../core/builds/ratings.ts';
 import type {
   BuildChangelogEntry,
   BuildTradeoff,
+  FlaskChoice,
   GameplayVideo,
   GearItem,
   SkillGroup,
@@ -48,6 +49,7 @@ export interface Poe2GuideStep {
   summary?: string;
   main?: string;
   gems?: SkillGroup[];
+  flasks?: FlaskChoice[];
   watch?: string;
   reason?: string;
   /** The authored condition for switching the guide's main skill at this step. */
@@ -115,6 +117,7 @@ export interface Poe2Guide {
   };
   gear?: Record<string, GearItem[]>;
   charms?: Record<string, GearItem[]>;
+  flasks?: Partial<Record<StepRootId, FlaskChoice[]>>;
   steps: Partial<Record<StepRootId, Poe2GuideRoot>>;
   ascendancyOrder: Poe2AscendancyAward[];
   guide: Poe2GuideSections;
@@ -179,6 +182,7 @@ export interface Poe2StepSnapshot {
   ascendancy: number[];
   gear: GearItem[];
   charms: GearItem[];
+  flasks: FlaskChoice[];
 }
 
 export function poe2StepSnapshot(
@@ -222,5 +226,6 @@ export function poe2StepSnapshot(
     ascendancy: canonical.ascendancy,
     gear: canonical.gear,
     charms: canonical.charms,
+    flasks: canonical.flasks,
   };
 }
