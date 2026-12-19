@@ -61,14 +61,14 @@ Eight themes are available. **Rarity** is the base theme, and the other seven re
 ## Custom rules, saved builds, and share codes
 
 - **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them.
-- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. The selection cards show how many saved filters each family, ascendancy or build has, with a badge for current, older presets or needing attention.
+- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. The selection cards show how many saved filters each family, ascendancy or build has, counting saved builds plus connected-folder files by variant (including the guide default and custom copies), with a badge for current, older presets or needing attention.
 - **Share codes** — copy or import **full-build** or **rules-only** share codes, or share the URL directly (wizard state is stored in the URL hash).
 
 ## Download, copy, and folder writing
 
 You can download the `.filter` file, copy its text, or write it directly to your Path of Exile filter folder using the File System Access API.
 
-- **Stable filenames and headers** — filenames are generated from your selection and cannot be changed in the builder. Previously saved custom filenames remain available for in-place updates. The file header includes a version and preset hash.
+- **Stable filenames and headers** — official filenames are generated from your selection and cannot be changed in the builder. My-rules variants add `-custom`; each saved custom build adds a stable saved-build token (`-custom-<label>-<token>`), so the official filter and multiple custom filters never overwrite each other. Previously saved custom filenames remain available for in-place updates. The file header includes a version and preset hash.
 - **Safe rewrites and backups** — connected filters are rewritten automatically only when a stored snapshot confirms the file belongs to the same build and has not been edited externally; otherwise the panel prompts you to check and save, creating `.bak` backups.
 - **OS-aware hints and read/write check** — the panel displays OS-aware path hints and verifies read/write access.
 - **Autosave details** — the popups, the verified rewrite checks, and the cleanup of outdated files are explained in [Filter autosave and folder sync](./filter-folder-sync.html). The PoE 2 equivalent is [PoE 2 Build Planner autosave](./poe2-build-planner-sync.html).

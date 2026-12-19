@@ -9,6 +9,7 @@ import type {
 import type { Poe2SavedBuild } from '../poe2/saved-builds.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { WizardState } from '../wizard-state.ts';
+import { poe1VariantFileName } from './filter-variants.ts';
 
 export type StoredFilterStatus = 'current' | 'outdated' | 'problem';
 
@@ -29,6 +30,14 @@ export interface StoredFilterSummary {
   builds: Record<string, StoredFilterCounts>;
 }
 
+/** A connected-folder filter file that should count on the selection cards. */
+export interface StoredFolderFilterFile {
+  identity: string;
+  fileName: string;
+  /** False when the file needs an app or preset update. */
+  current: boolean;
+}
+
 interface StoredFilterRecord {
   mode: string;
   familyId?: string;
@@ -41,6 +50,11 @@ interface StoredFilterRecord {
   broken?: boolean;
   /** A current filter in the connected folder already covers this selection. */
   currentFile?: boolean;
+  /** Selection identity and canonical filename used to reconcile folder files. */
+  identity?: string;
+  fileName?: string;
+  /** This record comes from a connected-folder file rather than a saved build. */
+  folderFile?: boolean;
 }
 
 function emptyCounts(): StoredFilterCounts {
@@ -77,6 +91,7 @@ function statusOf(
 ): StoredFilterStatus {
   if (record.broken || !record.resolves) return 'problem';
   if (record.currentFile) return 'current';
+  if (record.folderFile) return 'outdated';
   return record.presetVersion === currentPresetVersion ? 'current' : 'outdated';
 }
 
@@ -92,7 +107,7 @@ export function storedFilterStatus(
 
 /** The full breakdown for a badge tooltip and aria-label. */
 export function describeStoredCounts(counts: StoredFilterCounts): string {
-  if (counts.total === 0) return 'No filters saved in this browser.';
+  if (counts.total === 0) return 'No filters saved.';
   const parts = [
     `${counts.current} current`,
     counts.outdated > 0 ? `${counts.outdated} with older presets` : null,
@@ -100,6 +115,36 @@ export function describeStoredCounts(counts: StoredFilterCounts): string {
   ].filter((part): part is string => part !== null);
   const noun = counts.total === 1 ? 'filter' : 'filters';
   return `${counts.total} saved ${noun}: ${parts.join(', ')}.`;
+}
+
+function variantKey(identity: string, fileName: string): string {
+  return `${identity}\u0000${fileName.toLowerCase()}`;
+}
+
+function mergeFolderFiles(
+  records: readonly StoredFilterRecord[],
+  folderFiles: readonly StoredFolderFilterFile[],
+  toFileRecord: (file: StoredFolderFilterFile) => StoredFilterRecord | null,
+): StoredFilterRecord[] {
+  const used = new Set<number>();
+  const merged = records.map((record) => {
+    if (!record.identity || !record.fileName) return record;
+    const index = folderFiles.findIndex(
+      (file, candidate) =>
+        !used.has(candidate) &&
+        file.identity === record.identity &&
+        variantKey(file.identity, file.fileName) === variantKey(record.identity!, record.fileName!),
+    );
+    if (index < 0) return record;
+    used.add(index);
+    return { ...record, currentFile: Boolean(record.currentFile || folderFiles[index]!.current) };
+  });
+  folderFiles.forEach((file, index) => {
+    if (used.has(index)) return;
+    const record = toFileRecord(file);
+    if (record) merged.push(record);
+  });
+  return merged;
 }
 
 function summarizeStoredFilters(
@@ -205,13 +250,67 @@ function poe1Record(
   };
 }
 
+function poe1SavedFileName(build: SavedBuild): string | null {
+  const state = build.state as Partial<WizardState> | null | undefined;
+  if (!state || typeof state !== 'object' || poe1SelectionId(state) === null) return null;
+  const rulesCount = Array.isArray(build.customRules) ? build.customRules.length : 0;
+  return poe1VariantFileName(
+    state as WizardState,
+    rulesCount,
+    rulesCount > 0 ? { id: build.id, name: build.name } : undefined,
+  );
+}
+
+function poe1FileRecord(file: StoredFolderFilterFile): StoredFilterRecord | null {
+  if (file.identity === 'scratch') {
+    return { mode: 'scratch', resolves: true, folderFile: true, currentFile: file.current };
+  }
+  const separator = file.identity.indexOf(':');
+  if (separator < 1) return null;
+  const kind = file.identity.slice(0, separator);
+  const id = file.identity.slice(separator + 1);
+  if (kind === 'family') {
+    return {
+      mode: 'family', familyId: id,
+      resolves: FAMILY_BY_ID.has(id as FamilyId),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  if (kind === 'ascendancy') {
+    return {
+      mode: 'ascendancy', ascendancyId: id,
+      resolves: ASCENDANCY_BY_ID.has(id),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  if (kind === 'build') {
+    return {
+      mode: 'build', buildId: id,
+      resolves: isBuildId(id),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  return null;
+}
+
 export function summarizePoe1SavedBuilds(
   builds: readonly SavedBuild[],
   currentPresetVersion: string,
   currentFileSelections: ReadonlySet<string> = new Set(),
+  folderFiles: readonly StoredFolderFilterFile[] = [],
 ): StoredFilterSummary {
+  const records = builds.map((build): StoredFilterRecord => {
+    const record = poe1Record(build, currentFileSelections);
+    const identity = poe1SelectionId(build.state) ?? undefined;
+    const fileName = poe1SavedFileName(build) ?? undefined;
+    return {
+      ...record,
+      ...(identity ? { identity } : {}),
+      ...(fileName ? { fileName } : {}),
+    };
+  });
   return summarizeStoredFilters(
-    builds.map((build) => poe1Record(build, currentFileSelections)),
+    mergeFolderFiles(records, folderFiles, poe1FileRecord),
     currentPresetVersion,
   );
 }
@@ -292,14 +391,61 @@ function poe2Record(
   return { mode: state.mode, resolves: true, broken, currentFile, ...base };
 }
 
+function poe2FileRecord(
+  file: StoredFolderFilterFile,
+  ids: Poe2CatalogueIds,
+): StoredFilterRecord | null {
+  if (file.identity === 'scratch') {
+    return { mode: 'scratch', resolves: true, folderFile: true, currentFile: file.current };
+  }
+  const separator = file.identity.indexOf(':');
+  if (separator < 1) return null;
+  const kind = file.identity.slice(0, separator);
+  const id = file.identity.slice(separator + 1);
+  if (kind === 'family') {
+    return {
+      mode: 'family', familyId: id,
+      resolves: ids.families.includes(id),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  if (kind === 'ascendancy') {
+    return {
+      mode: 'ascendancy', ascendancyId: id,
+      resolves: ids.ascendancies.includes(id),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  if (kind === 'build') {
+    return {
+      mode: 'build', buildId: id,
+      resolves: (ids.builds ?? []).includes(id),
+      folderFile: true, currentFile: file.current,
+    };
+  }
+  return null;
+}
+
 export function summarizePoe2SavedBuilds(
   builds: readonly Poe2SavedBuild[],
   currentPresetVersion: string | undefined,
   ids: Poe2CatalogueIds,
   currentFileSelections: ReadonlySet<string> = new Set(),
+  folderFiles: readonly StoredFolderFilterFile[] = [],
+  savedFileNames: ReadonlyMap<string, string> = new Map(),
 ): StoredFilterSummary {
+  const records = builds.map((build): StoredFilterRecord => {
+    const record = poe2Record(build, ids, currentFileSelections);
+    const identity = build.state ? poe2SelectionId(build.state) : undefined;
+    const fileName = savedFileNames.get(build.id);
+    return {
+      ...record,
+      ...(identity ? { identity } : {}),
+      ...(fileName ? { fileName } : {}),
+    };
+  });
   return summarizeStoredFilters(
-    builds.map((build) => poe2Record(build, ids, currentFileSelections)),
+    mergeFolderFiles(records, folderFiles, (file) => poe2FileRecord(file, ids)),
     currentPresetVersion,
   );
 }

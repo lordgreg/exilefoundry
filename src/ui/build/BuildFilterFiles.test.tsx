@@ -371,7 +371,10 @@ describe('BuildFilterFiles custom origins', () => {
     });
     expect(mocks.download).toHaveBeenCalledWith(liveArtifact.fileName, liveArtifact.text);
 
-    const savedArtifact = generatePoe1BuildFilter(savedState, rules);
+    const savedArtifact = generatePoe1BuildFilter(savedState, rules, { id: saved.id, name: saved.name });
+    expect(liveArtifact.fileName).toMatch(/-custom\.filter$/);
+    expect(savedArtifact.fileName).toContain('-custom-absolution-endgame-');
+    expect(savedArtifact.fileName).not.toBe(liveArtifact.fileName);
     await act(async () => {
       [...shelf.querySelectorAll<HTMLButtonElement>('button')].find((button) => button.textContent === 'Save to folder')!.click();
       await Promise.resolve();

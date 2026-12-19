@@ -102,7 +102,11 @@ export function collectPoe1CustomFilters({
     const rules = Array.isArray(build.customRules)
       ? shapeRules(build.customRules).rules
       : [];
-    const artifact = generatePoe1BuildFilter(state, rules);
+    const artifact = generatePoe1BuildFilter(
+      state,
+      rules,
+      rules.length > 0 ? { id: build.id, name: build.name } : undefined,
+    );
     const selection = wizardHash(state);
     filters.push({
       game: 'poe1',
@@ -139,7 +143,7 @@ export function collectPoe2CustomFilters({
   const filters: Poe2GuideCustomFilter[] = [];
   const liveRules = loadPoe2Rules(liveState).rules;
   if (liveRules.length > 0) {
-    const compiled = compileLocalPoe2Filter({ state: liveState, rules: liveRules });
+    const compiled = compileLocalPoe2Filter({ state: liveState, rules: liveRules, customFile: true });
     if (compiled.ok) {
       const selection = encodePoe2CandidateHash(liveState).slice(1);
       filters.push({
@@ -163,7 +167,13 @@ export function collectPoe2CustomFilters({
   const saved = listPoe2SavedBuilds({ ...catalogue, builds: poe2BuildIds(POE2_LOCAL_BUILDS) });
   for (const build of saved) {
     if (build.problem || !build.state || build.state.mode !== 'build' || build.state.buildId !== buildId) continue;
-    const compiled = compileLocalPoe2Filter({ state: build.state, rules: build.rules });
+    const compiled = compileLocalPoe2Filter({
+      state: build.state,
+      rules: build.rules,
+      ...(build.rules.length > 0
+        ? { customFile: true, savedBuild: { id: build.id, name: build.name } }
+        : {}),
+    });
     if (!compiled.ok) continue;
     const selection = encodePoe2CandidateHash(build.state).slice(1);
     filters.push({
