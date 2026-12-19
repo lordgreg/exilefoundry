@@ -51,14 +51,19 @@ For review, use `poe-guide-reviewer` once.
    thumbnail at `public/builds/thumbs/<id>.webp`) before self-check and PR
    creation. The static `/build/<game>/<id>.html` preview page is emitted
    automatically by the site build.
-5. **Self-check.** Run the game contract's checks and the shared verification
-   contract. Fix findings and recheck affected data and evidence.
+5. **Self-check.** Run targeted checks while editing and the full relevant test
+   suite once before handoff. Then generate the local review packet with
+   `npm run evidence:pack:<game> -- --build <id>`: it records the guide change
+   summary against the base revision, evidence coverage, and read-only
+   preflight check results in `.cache/evidence/<game>/<id>/review-packet.md`
+   (local and ignored; never commit it). Fix findings and recheck affected data
+   and evidence.
 6. **Handoff.** Report the guide path, asset paths, lifecycle action, pinned
    PoB import results, Build Planner result for PoE 2, checks run, trade-offs,
-   unresolved gaps and evidence still needed. Hand off to
-   `poe-guide-reviewer` for one independent read-only review (use a separate
-   subagent or session when available), then fix material findings and recheck
-   affected data.
+   unresolved gaps, evidence still needed, and the review-packet path. Hand off
+   to `poe-guide-reviewer` for one independent read-only review (use a separate
+   subagent or session when available) and tell it to start from the packet,
+   then fix material findings and recheck affected data.
 
 Only the owner authorizes publication, removal or merging. Preserve asset
 provenance, patch pinning, evidence integrity and drafts isolation.

@@ -504,6 +504,291 @@ def compare(folder, game, build, analysis, window=DEFAULT_LEVEL_WINDOW):
 
 
 
+def git_text(*args):
+    result = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def flatten_guide_steps(guide):
+    flattened = {}
+    for root, phase in (guide.get("steps") or {}).items():
+        for step in (phase or {}).get("sub", []) or []:
+            if isinstance(step, dict) and step.get("id"):
+                flattened[step["id"]] = (root, step)
+    return flattened
+
+
+def gem_slots(step):
+    return {
+        (group.get("slot"), tuple(group.get("weaponSets") or [])): list(group.get("gems", []))
+        for group in guide_groups(step)
+    }
+
+
+def item_slots(guide, section, step_id):
+    items = (guide.get(section) or {}).get(step_id, [])
+    return {item.get("slot"): item for item in items if isinstance(item, dict)}
+
+
+def changed_slots(old_items, new_items):
+    changes = []
+    for slot in sorted(set(old_items) | set(new_items)):
+        old, new = old_items.get(slot), new_items.get(slot)
+        if old == new:
+            continue
+        if old is None:
+            changes.append(f"{slot}: added {new.get('base')} ({new.get('rarity', '?')})")
+        elif new is None:
+            changes.append(f"{slot}: removed {old.get('base')}")
+        elif old.get("base") != new.get("base") or old.get("rarity") != new.get("rarity"):
+            changes.append(f"{slot}: {old.get('base')} ({old.get('rarity', '?')}) -> {new.get('base')} ({new.get('rarity', '?')})")
+        else:
+            old_mods = set(old.get("mods") or [])
+            new_mods = set(new.get("mods") or [])
+            removed = sorted(old_mods - new_mods)
+            added = sorted(new_mods - old_mods)
+            if removed or added:
+                changes.append(f"{slot}: " + "; ".join(filter(None, [
+                    "removed " + ", ".join(removed) if removed else "",
+                    "added " + ", ".join(added) if added else "",
+                ])))
+            else:
+                changes.append(f"{slot}: metadata changed")
+    return changes
+
+
+def guide_change_summary(guide, base_guide):
+    lines = []
+    if base_guide is None:
+        lines.append("- New guide: not present in the comparison base; review the complete guide and assets.")
+    else:
+        top_fields = ("name", "summary", "season", "className", "ascendancy", "family", "mainSkill",
+                      "pros", "cons", "ratings", "funRatings", "updatedAt", "gameplayVideo")
+        changed = [field for field in top_fields if guide.get(field) != base_guide.get(field)]
+        if guide.get("guide") != base_guide.get("guide"):
+            changed.append("guide sections")
+        if guide.get("ascendancyOrder") != base_guide.get("ascendancyOrder"):
+            changed.append("ascendancyOrder")
+        if changed:
+            lines.append("- Top-level changed: " + ", ".join(changed))
+        old_steps = flatten_guide_steps(base_guide)
+        new_steps = flatten_guide_steps(guide)
+        for sid in sorted(set(old_steps) | set(new_steps)):
+            if sid not in old_steps:
+                root, step = new_steps[sid]
+                lines.append(f"- Step added `{sid}` ({root}, Lv {step.get('level')}): {step.get('label', '')}")
+                continue
+            if sid not in new_steps:
+                lines.append(f"- Step removed `{sid}`")
+                continue
+            old_root, old = old_steps[sid]
+            new_root, new = new_steps[sid]
+            fields = [field for field in ("level", "label", "main", "summary", "watch", "goals", "lookFor",
+                                          "trigger", "band", "act", "gameplay") if old.get(field) != new.get(field)]
+            if old_root != new_root:
+                fields.insert(0, f"root {old_root}->{new_root}")
+            old_gems, new_gems = gem_slots(old), gem_slots(new)
+            if old_gems != new_gems:
+                fields.append("gems")
+            if fields:
+                lines.append(f"- Step `{sid}` changed: " + ", ".join(fields))
+            for key in sorted(set(old_gems) | set(new_gems)):
+                old_gems_list, new_gems_list = old_gems.get(key, []), new_gems.get(key, [])
+                if old_gems_list == new_gems_list:
+                    continue
+                slot = key[0] or "unnamed"
+                old_txt = ", ".join(old_gems_list) or "(none)"
+                new_txt = ", ".join(new_gems_list) or "(none)"
+                lines.append(f"  - `{sid}` gems [{slot}]: {old_txt} -> {new_txt}")
+            for section in ("gear", "charms"):
+                old_items = item_slots(base_guide, section, sid)
+                new_items = item_slots(guide, section, sid)
+                if old_items != new_items:
+                    slots = changed_slots(old_items, new_items)
+                    if slots:
+                        lines.append(f"  - `{sid}` {section}: " + "; ".join(slots))
+        old_tree = {key: (base_guide.get("tree") or {}).get(key) for key in ("targets", "checkpoints", "attributeOverrides", "ascendancyAllocations", "keystones")}
+        new_tree = {key: (guide.get("tree") or {}).get(key) for key in ("targets", "checkpoints", "attributeOverrides", "ascendancyAllocations", "keystones")}
+        if old_tree != new_tree:
+            if old_tree.get("targets") != new_tree.get("targets"):
+                lines.append("- Tree targets changed: " + ", ".join(new_tree.get("targets") or []))
+            old_cp, new_cp = old_tree.get("checkpoints") or {}, new_tree.get("checkpoints") or {}
+            for sid in sorted(set(old_cp) | set(new_cp)):
+                old_nodes, new_nodes = old_cp.get(sid), new_cp.get(sid)
+                if old_nodes == new_nodes:
+                    continue
+                if old_nodes is None:
+                    lines.append(f"- Tree checkpoint `{sid}` added ({len(new_nodes or [])} nodes)")
+                elif new_nodes is None:
+                    lines.append(f"- Tree checkpoint `{sid}` removed ({len(old_nodes or [])} nodes)")
+                else:
+                    old_set, new_set = set(old_nodes), set(new_nodes)
+                    lines.append(f"- Tree checkpoint `{sid}` changed: {len(new_nodes)} nodes (+{len(new_set - old_set)} -{len(old_set - new_set)})")
+            if old_tree.get("attributeOverrides") != new_tree.get("attributeOverrides"):
+                lines.append("- Tree attributeOverrides changed")
+            if old_tree.get("ascendancyAllocations") != new_tree.get("ascendancyAllocations"):
+                lines.append("- Ascendancy allocations changed")
+        old_entries = {(entry.get("date"), entry.get("season")): entry.get("notes") for entry in base_guide.get("changelog", [])}
+        new_entries = {(entry.get("date"), entry.get("season")): entry.get("notes") for entry in guide.get("changelog", [])}
+        for key in sorted(set(old_entries) | set(new_entries)):
+            if old_entries.get(key) != new_entries.get(key):
+                state = "added" if key not in old_entries else "removed" if key not in new_entries else "changed"
+                lines.append(f"- Changelog {state}: {key[0]} ({key[1]})")
+    if not lines:
+        lines.append("- No differences from base were detected; review the current guide state as requested.")
+    return lines
+
+
+def evidence_summary(folder, guide):
+    lines = []
+    analysis_path = folder / "analysis.json"
+    comparison_path = folder / "comparison.json"
+    if not analysis_path.is_file():
+        return ["- No local `analysis.json`; run `npm run evidence:analyze:<game> -- --build <id>` first."]
+    analysis = json.loads(analysis_path.read_text())
+    lines.append(f"- Samples: **{analysis.get('sampleCount', 0)}**; status: {analysis.get('status', 'unknown')}")
+    lines.append("- Cohorts:")
+    metadata_unknown = Counter()
+    total_provenance = 0
+    for cohort in analysis.get("cohorts", []):
+        ident = cohort.get("identity", {})
+        levels = [entry.get("level") for entry in cohort.get("levels", []) if entry.get("level") is not None]
+        level_range = f"{min(levels)}-{max(levels)}" if levels else "none"
+        gaps = "; ".join(cohort.get("coverageGaps", [])) or "none"
+        lines.append(
+            f"  - {ident.get('patch')}/{ident.get('league')}/{ident.get('mode')}/{ident.get('variant')}/"
+            f"{ident.get('class')}/{ident.get('ascendancy')} — {cohort.get('sampleCount')} samples, levels {level_range}, gaps: {gaps}"
+        )
+        for entry in cohort.get("levels", []):
+            for observation in entry.get("provenance", []):
+                total_provenance += 1
+                metadata = observation.get("metadata", {})
+                for key in ("source", "snapshot", "variant", "character"):
+                    if metadata.get(key) in (None, "unknown"):
+                        metadata_unknown[key] += 1
+    if total_provenance:
+        lines.append("- Metadata gaps: " + ", ".join(f"{key} unknown {metadata_unknown[key]}/{total_provenance}" for key in ("source", "snapshot", "variant", "character")))
+    if comparison_path.is_file():
+        comparison = json.loads(comparison_path.read_text())
+        lines.append(f"- Checkpoint comparison (window ±{comparison.get('levelWindow')} levels):")
+        for row in comparison.get("checkpoints", []):
+            matches = row.get("matches", [])
+            lines.append(f"  - `{row.get('step')}` (Lv {row.get('level')}) — {row.get('coverage')}; {len(matches)} matches")
+            for match in matches:
+                cohort = match.get("cohort", {})
+                details = match.get("compatibilityDetails", {})
+                mismatch = ",".join(details.get("mismatches", [])) or "none"
+                unknown = ",".join(details.get("unknown", [])) or "none"
+                top_groups = "; ".join(f"{entry.get('value')} ({entry.get('frequency', 0):.0%})" for entry in match.get("referenceGroups", [])[:3])
+                linked = "; ".join(f"{entry.get('main')} {entry.get('matchingSamples')}/{entry.get('sampleCount')}" for entry in match.get("linkedSkillComparison", []))
+                guide_only = ", ".join(match.get("guideOnlyGems", [])[:10]) or "none"
+                reference_only = ", ".join(match.get("referenceOnlyGems", [])[:10]) or "none"
+                lines.append(
+                    f"    - Lv {match.get('referenceLevel')} ({match.get('levelDelta'):+d}) {match.get('compatibility')} "
+                    f"[{cohort.get('mode')}/{cohort.get('patch')}/{cohort.get('league')}] n={match.get('sampleCount')}; "
+                    f"mismatch={mismatch}; unknown={unknown}; linked={linked}"
+                )
+                if top_groups:
+                    lines.append(f"      observed groups: {top_groups}")
+                lines.append(f"      guide-only gems: {guide_only} | reference-only gems: {reference_only}")
+    else:
+        lines.append("- No local `comparison.json`; run `npm run evidence:compare:<game> -- --build <id>` first.")
+    return lines
+
+
+def run_preflight(game, guide_path):
+    commands = [
+        ["npm", "run", "--silent", "yaml:validate"],
+        ["npm", "run", "--silent", f"builds:verify:{game}", "--", "--guide", str(guide_path.relative_to(ROOT))],
+    ]
+    if game == "poe2":
+        commands.extend([
+            ["npm", "run", "--silent", "build-planner:check:poe2"],
+            ["npm", "run", "--silent", "icons:check:poe2"],
+        ])
+    else:
+        commands.append(["npm", "run", "--silent", "icons:check:poe1"])
+    lines = ["- Read-only preflight recorded by the generator; re-run a command only if a finding needs confirmation."]
+    for command in commands:
+        label = " ".join(command)
+        try:
+            result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=90)
+            status = "PASS" if result.returncode == 0 else f"FAIL (exit {result.returncode})"
+            output = "\n".join(line for line in (result.stdout + "\n" + result.stderr).splitlines() if line.strip())
+            tail = output.splitlines()[-10:]
+        except subprocess.TimeoutExpired:
+            status = "TIMEOUT"
+            tail = []
+        except OSError as exc:
+            status = f"UNAVAILABLE ({exc})"
+            tail = []
+        lines.append(f"- `{label}` — **{status}**")
+        if tail:
+            lines.extend(["", "```text", *tail, "```"])
+    return lines
+
+
+def write_review_packet(game, build, base=None):
+    path = guide_path(game, build)
+    if not path:
+        raise FileNotFoundError(f"No guide found for {game}/{build}")
+    guide = json.loads(path.read_text())
+    folder = ROOT / ".cache" / "evidence" / game / build
+    folder.mkdir(parents=True, exist_ok=True)
+    base_ref = base or ("origin/develop" if git_text("rev-parse", "--verify", "origin/develop") else "HEAD")
+    base_commit = git_text("rev-parse", "--short", base_ref) or base_ref
+    status = git_text("status", "--short") or "(clean)"
+    diff_stat = git_text("diff", "--stat", base_ref) or "(no diff)"
+    prefix = f"src/builds-{'poe2' if game == 'poe2' else 'poe1'}/{build}.json"
+    base_text = git_text("show", f"{base_ref}:{prefix}")
+    base_guide = json.loads(base_text) if base_text else None
+    lines = [
+        f"# Review packet: {game}/{build}",
+        "",
+        f"- Generated: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+        f"- Guide: `{path.relative_to(ROOT)}`",
+        f"- Guide updatedAt: {guide.get('updatedAt', 'unknown')}",
+        f"- Base revision: `{base_ref}` ({base_commit})",
+        f"- Branch: `{git_text('branch', '--show-current') or 'detached'}`",
+        f"- Local evidence report: `.cache/evidence/{game}/{build}/review-packet.md` (local; not committed)",
+        "",
+        "## Changed files / working tree",
+        "",
+        "```text",
+        status,
+        "```",
+        "",
+        "Diff stat against base:",
+        "",
+        "```text",
+        diff_stat,
+        "```",
+        "",
+        "## Guide change summary",
+        "",
+        *guide_change_summary(guide, base_guide),
+        "",
+        "## Evidence summary",
+        "",
+        *evidence_summary(folder, guide),
+        "",
+        "## Generator preflight",
+        "",
+        *run_preflight(game, path),
+        "",
+        "## Reviewer focus",
+        "",
+        "- Start from this packet and the guide/diff; treat the packet as a derived pointer, not proof.",
+        "- Focus on changed steps and high-risk claims: gear/base legality, attributes, Spirit ledger, support compatibility, socket/orb capacity, acquisition and prose-to-data accuracy.",
+        "- Open raw profiles or re-run read-only checks only where a finding or gap needs confirmation; do not rebuild all generator validation scripts or repeat broad external research.",
+        "- Record what was independently checked, what was sampled, and any remaining unknowns in the final Markdown report.",
+        "",
+    ]
+    packet = folder / "review-packet.md"
+    packet.write_text("\n".join(lines))
+    return packet
+
+
 def context_defaults(game):
     """Use the repository's pinned league/patch, not stale economy snapshots."""
     path = ROOT / "src/presets" / game / "league.yaml"
@@ -607,16 +892,26 @@ def confirm_context(args, interactive, directory_plans=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["import", "analyze", "compare"])
+    parser.add_argument("action", choices=["import", "analyze", "compare", "pack"])
     parser.add_argument("game", choices=["poe1", "poe2"])
     parser.add_argument("--build")
     parser.add_argument("--file", type=Path)
+    parser.add_argument("--base", help="Git revision for the review packet diff (default origin/develop, else HEAD)")
     parser.add_argument("--level-window", type=int, default=DEFAULT_LEVEL_WINDOW, help="Nearby comparison distance (0 = exact only)")
     for key in META:
         parser.add_argument("--" + key)
     args = parser.parse_args()
     if not 0 <= args.level_window <= 10:
         parser.error("--level-window must be between 0 and 10")
+    if args.action == "pack":
+        if not args.build or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
+            parser.error("pack requires --build with a lowercase guide ID")
+        try:
+            packet = write_review_packet(args.game, args.build, args.base)
+        except FileNotFoundError as exc:
+            parser.error(str(exc))
+        print(f"Review packet: {packet.relative_to(ROOT)}")
+        return
     if not args.build and (args.action != "import" or not args.file):
         parser.error("--build is required unless importing --file")
     directory = bool(args.file and args.file.is_dir())
