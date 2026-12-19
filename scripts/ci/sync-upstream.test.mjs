@@ -130,6 +130,50 @@ test('prepare retains bot-only pending PR and publisher refuses a stale develop 
 });
 
 
+test('prepare drops bot edits to synchronized paths retired on develop', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'upstream-retired-'));
+  const checkout = join(temp, 'checkout');
+  const remote = join(temp, 'remote.git');
+  const cli = join(import.meta.dirname, 'sync-upstream.mjs');
+  const gitAt = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  const git = (...args) => gitAt(checkout, ...args);
+  const retiredPath = 'src/core/filter/__golden__/retired.filter';
+  try {
+    gitAt(temp, 'init', '--bare', remote);
+    gitAt(temp, 'clone', remote, checkout);
+    git('switch', '-c', 'develop');
+    git('config', 'user.name', 'test');
+    git('config', 'user.email', 'test@example.com');
+    execFileSync('mkdir', ['-p', join(checkout, 'src/core/filter/__golden__')]);
+    writeFileSync(join(checkout, retiredPath), 'old');
+    writeFileSync(join(checkout, 'README.md'), 'base');
+    git('add', '.');
+    git('commit', '-qm', 'base');
+    git('push', '-q', 'origin', 'develop');
+    git('switch', '-c', 'automation/refresh-economy');
+    git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
+    writeFileSync(join(checkout, retiredPath), 'bot update');
+    git('add', '.');
+    git('commit', '-qm', 'bot change');
+    const pending = git('rev-parse', 'HEAD');
+    git('push', '-q', 'origin', 'automation/refresh-economy');
+    git('switch', 'develop');
+    git('rm', '-q', retiredPath);
+    git('commit', '-qm', 'retire golden');
+    git('push', '-q', 'origin', 'develop');
+    const fakeGh = join(temp, 'gh');
+    writeFileSync(fakeGh, `#!/bin/sh\ncase "$*" in\n*refresh-assets*) echo '[]';;\n*) echo '[{"number":42,"headRefName":"automation/refresh-economy","headRefOid":"${pending}","isCrossRepository":false}]';;\nesac\n`, { mode: 0o755 });
+    const env = { ...process.env, RUNNER_TEMP: temp, PATH: temp + ':' + process.env.PATH };
+    execFileSync(process.execPath, [cli, '--prepare'], { cwd: checkout, env, encoding: 'utf8', stdio: 'pipe' });
+    assert.equal(git('ls-files', retiredPath), '');
+    assert.equal(existsSync(join(checkout, retiredPath)), false);
+    assert.doesNotThrow(() => git('merge-base', '--is-ancestor', pending, 'HEAD'));
+    assert.doesNotThrow(() => git('merge-base', '--is-ancestor', 'origin/develop', 'HEAD'));
+    const state = JSON.parse(readFileSync(join(temp, 'upstream-state.json'), 'utf8'));
+    assert.equal(state.remote, pending);
+  } finally { rmSync(temp, { recursive: true, force: true }); }
+});
+
 test('summary distinguishes no-change, unavailable market metrics, skipped validation and rollback', () => {
   const body = runSummary([
     { id: 'repoe2', status: 'not checked' },

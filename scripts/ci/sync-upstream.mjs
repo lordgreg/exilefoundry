@@ -33,13 +33,23 @@ const allPaths = () => [...new Set(sources.flatMap(source => [...source.paths, .
 function clean() {
   if (git('status', '--porcelain', '--untracked-files=all')) throw new Error('Refresh checkout is not clean.');
 }
-function checkHistory(baseSha, head) {
+const pathExists = (rev, path) => git('ls-tree', '--name-only', rev, '--', path).length > 0;
+function checkHistory(baseSha, head, { allowRetired = false } = {}) {
   const foreign = findNonBotCommits(parseCommitLines(git('log', '--format=%H%x1f%ae%x1f%ce', `${baseSha}..${head}`)));
   if (foreign.length) throw new Error('Rolling branch contains non-bot commits; refusing to modify human work.');
   const mergeBase = git('merge-base', baseSha, head);
   const paths = git('diff', '--name-only', '--no-renames', '-z', mergeBase, head).split('\0').filter(Boolean);
   const unexpected = unexpectedPaths(paths, allPaths());
-  if (unexpected.length) throw new Error('Rolling branch contains unexpected paths: ' + unexpected.join(', '));
+  if (!unexpected.length) return [];
+  // Retiring a synchronized path on develop (for example removing a golden
+  // snapshot) turns historical bot edits to it into obsolete changes. Drop
+  // those instead of rejecting the whole rolling branch.
+  const retired = allowRetired
+    ? unexpected.filter(path => pathExists(mergeBase, path) && !pathExists(baseSha, path))
+    : [];
+  const invalid = unexpected.filter(path => !retired.includes(path));
+  if (invalid.length) throw new Error('Rolling branch contains unexpected paths: ' + invalid.join(', '));
+  return retired;
 }
 function prepare() {
   clean();
@@ -65,10 +75,16 @@ function prepare() {
   if (remote) {
     git('fetch', '--no-tags', 'origin', branch);
     if (git('rev-parse', 'FETCH_HEAD') !== remote) throw new Error('Rolling branch advanced during preparation.');
-    checkHistory(baseSha, remote);
+    const retired = checkHistory(baseSha, remote, { allowRetired: true });
     git('checkout', '--detach', remote);
+    const present = retired.filter(path => pathExists('HEAD', path));
+    if (present.length) {
+      git('--literal-pathspecs', 'rm', '--', ...present);
+      git('commit', '-m', 'chore: drop retired synchronized paths');
+    }
     try { git('merge', '--no-edit', baseSha); }
     catch (error) { command('git', ['merge', '--abort'], [0, 128]); throw error; }
+    checkHistory(baseSha, git('rev-parse', 'HEAD'));
   }
   saveState({ baseSha, branch, remote, pr: open[0]?.number ?? null, prepared: git('rev-parse', 'HEAD') });
   clean();
