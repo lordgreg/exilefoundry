@@ -97,7 +97,7 @@ export interface Poe2Guide {
   family?: string;
   mainSkill: string;
   summary: string;
-  gameplayVideo?: GameplayVideo;
+  gameplayVideos?: GameplayVideo[];
   pros?: BuildTradeoff[];
   cons?: BuildTradeoff[];
   ratings?: BuildRatings;

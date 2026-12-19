@@ -106,12 +106,47 @@ test('directory import infers build and mode from each filename', () => {
     const trade = read(tradeFolder + '/analysis.json');
     assert.equal(ssf.cohorts[0].identity.mode, 'ssf');
     assert.equal(trade.cohorts[0].identity.mode, 'trade');
+    assert.equal(ssf.cohorts[0].identity.patch, '1.0.0');
+    assert.equal(ssf.cohorts[0].identity.league, 'conquerors-of-wraeclast');
+    assert.equal(ssf.cohorts[0].levels[0].provenance[0].metadata.patch, '1.0.0');
+    assert.equal(ssf.cohorts[0].levels[0].provenance[0].metadata.league, 'conquerors-of-wraeclast');
+    assert.equal(trade.cohorts[0].identity.patch, '1.0.0');
+    assert.equal(trade.cohorts[0].identity.league, 'conquerors-of-wraeclast');
     assert.equal(ssf.sampleCount, 1);
     assert.equal(trade.sampleCount, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
     rmSync(ssfFolder, { recursive: true, force: true });
     rmSync(tradeFolder, { recursive: true, force: true });
+  }
+});
+test('filename league is inferred per directory file while patch stays pinned latest', () => {
+  const suffix = randomUUID();
+  const tradeBuild = `test-league-${suffix}`;
+  const ssfBuild = `test-league-ssf-${suffix}`;
+  const dir = `.cache/evidence/test-league-${suffix}`;
+  const tradeFolder = `.cache/evidence/poe2/${tradeBuild}`;
+  const ssfFolder = `.cache/evidence/poe2/${ssfBuild}`;
+  try {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(`${dir}/poe2-covens-${tradeBuild}.txt`, code('poe2', 40, '1,2') + '\n');
+    writeFileSync(`${dir}/poe2-covensssf-${ssfBuild}.txt`, code('poe2', 50, '1,2') + '\n');
+    const output = run('import', 'poe2', null, '', ['--file', dir]);
+    assert.match(output, /League:\s+covens/);
+    const trade = read(tradeFolder + '/analysis.json');
+    const ssf = read(ssfFolder + '/analysis.json');
+    assert.equal(trade.cohorts[0].identity.league, 'covens');
+    assert.equal(trade.cohorts[0].identity.mode, 'trade');
+    assert.equal(trade.cohorts[0].identity.patch, '1.0.0');
+    assert.equal(ssf.cohorts[0].identity.league, 'covens');
+    assert.equal(ssf.cohorts[0].identity.mode, 'ssf');
+    assert.equal(ssf.cohorts[0].identity.patch, '1.0.0');
+    assert.equal(ssf.cohorts[0].levels[0].provenance[0].metadata.league, 'covens');
+    assert.equal(ssf.cohorts[0].levels[0].provenance[0].metadata.patch, '1.0.0');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(tradeFolder, { recursive: true, force: true });
+    rmSync(ssfFolder, { recursive: true, force: true });
   }
 });
 test('interactive context summary asks once and includes version, league and inferred mode', () => {

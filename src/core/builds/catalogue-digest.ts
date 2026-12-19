@@ -19,7 +19,7 @@ export function editorialDigestFor(build: {
   wickerman?: unknown;
   stepPlans?: unknown;
   guide?: unknown;
-  gameplayVideo?: unknown;
+  gameplayVideos?: unknown;
 }): string {
   return digestHex(
     JSON.stringify({
@@ -30,7 +30,7 @@ export function editorialDigestFor(build: {
       wickerman: build.wickerman ?? null,
       stepPlans: build.stepPlans ?? null,
       guide: build.guide ?? null,
-      ...(build.gameplayVideo ? { gameplayVideo: build.gameplayVideo } : {}),
+      ...(build.gameplayVideos ? { gameplayVideos: build.gameplayVideos } : {}),
     }),
   );
 }

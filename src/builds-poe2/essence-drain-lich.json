@@ -9,16 +9,36 @@
   "ascendancyId": "lich",
   "family": "caster",
   "mainSkill": "Essence Drain",
-  "summary": "Spread chaos damage through packs with Contagion and Essence Drain, then use Dark Effigy against bosses. The Lich spends Energy Shield for damage and protects life with recharge.",
-  "gameplayVideo": {
-    "url": "https://www.youtube.com/watch?v=FqrRgIs6a9g",
-    "title": "PoE 2 1.0 – ESSENCE DRAIN LICH: The Ultimate League Starter Build!",
-    "channel": "Path of Exile Builds",
-    "patch": "1.0 · Conquerors of Wraeclast",
-    "duration": "15:45",
-    "note": "External creator video · Essence Drain Lich league starter.",
-    "checkedAt": "2026-12-16"
-  },
+  "summary": "Spread chaos damage with Contagion and Essence Drain, then drop Dark Effigy on bosses. Eternal Life locks life behind Energy Shield, while Crystalline Phylactery doubles a socketed jewel for more damage.",
+  "gameplayVideos": [
+    {
+      "url": "https://www.youtube.com/watch?v=FqrRgIs6a9g",
+      "title": "PoE 2 1.0 – ESSENCE DRAIN LICH: The Ultimate League Starter Build!",
+      "channel": "Path of Exile Builds",
+      "patch": "1.0 · Conquerors of Wraeclast",
+      "duration": "15:45",
+      "note": "External creator video · Essence Drain Lich league starter.",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vnK49-TUHUg",
+      "title": "THE MOST OP ESSENCE DRAIN WITCH BUILD I'VE EVER PLAYED! POE 2 ED Contagion Build 1.0",
+      "channel": "KaidGames2",
+      "patch": "1.0 · Conquerors of Wraeclast",
+      "duration": "9:19",
+      "note": "External creator video · Essence Drain Lich overview with Dark Effigy and Contagion.",
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aBquSEcoOEw",
+      "title": "The Lich That Refuses to Die: ED Contagion League Starter | PoE2 1.0",
+      "channel": "Volta's Grimoire",
+      "patch": "1.0 · Conquerors of Wraeclast",
+      "duration": "6:48",
+      "note": "External creator video · ED Contagion Lich league starter.",
+      "checkedAt": "2026-12-19"
+    }
+  ],
   "pros": [
     {
       "text": "Two-debuff spreading clear",
@@ -29,7 +49,7 @@
       "weight": 3
     },
     {
-      "text": "Energy Shield recharge defence",
+      "text": "Energy Shield protects life with Eternal Life",
       "weight": 3
     },
     {
@@ -37,7 +57,7 @@
       "weight": 2
     },
     {
-      "text": "Dark Effigy adds single-target pressure",
+      "text": "Rupture the Soul explodes cursed kills",
       "weight": 2
     }
   ],
@@ -47,19 +67,19 @@
       "weight": 3
     },
     {
-      "text": "Casting consumes Energy Shield",
+      "text": "Soulless Form removes inherent mana regeneration",
       "weight": 3
     },
     {
-      "text": "Life-based mana regeneration",
-      "weight": 2
+      "text": "Damage bypasses Energy Shield",
+      "weight": 3
     },
     {
       "text": "Dark Effigy requires active chaos debuffs",
       "weight": 2
     },
     {
-      "text": "Several buffs compete for Spirit",
+      "text": "Curses and buffs compete for Spirit",
       "weight": 3
     }
   ],
@@ -84,589 +104,788 @@
   },
   "tree": {
     "targets": [
+      "increased Spell Damage",
       "increased Chaos Damage",
       "increased maximum Energy Shield",
-      "faster start of Energy Shield Recharge",
       "increased Skill Effect Duration",
-      "increased Spell Damage",
-      "increased Curse Magnitudes"
+      "increased Curse Magnitudes",
+      "increased Mana Cost Efficiency"
     ],
     "checkpoints": {
       "campaign-contagion": [],
       "campaign-drain": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314
       ],
       "campaign-es": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
         29502,
-        51184
+        36302
       ],
       "campaign-trial": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
-        29502,
+        4739,
+        18845,
+        1755,
+        41965,
         51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063
       ],
       "campaign-curse": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
-        29502,
+        4739,
+        18845,
+        1755,
+        41965,
         51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        8616,
+        46819,
+        14543,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        47307,
+        2254,
+        15408,
+        34006,
+        14666
       ],
       "campaign-soulless": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
-        29502,
+        4739,
+        18845,
+        1755,
+        41965,
         51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934,
-        56090,
-        59136,
-        17729,
-        56466,
-        22691,
-        39037,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
         57710,
-        8616,
-        46819,
-        14543,
-        5314,
-        29009,
-        59362,
-        62677,
-        47759
-      ],
-      "maps-entry": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
+        53975,
+        33254,
+        55104,
+        19125,
         29502,
-        51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934,
-        56090,
-        59136,
-        17729,
-        56466,
-        22691,
+        36302,
         39037,
-        57710,
-        8616,
-        46819,
-        14543,
-        5314,
-        29009,
-        59362,
-        62677,
-        47759,
         11672,
         47177,
         39987,
         18913,
         12419,
         56063,
-        36639,
-        32009,
-        36814,
-        16499,
-        49512,
-        15885,
-        12367,
-        36358,
-        19112,
-        3492
-      ],
-      "maps-es": [
-        44871,
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        59636,
-        14666,
-        9642,
-        29502,
-        51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934,
-        56090,
-        59136,
-        17729,
-        56466,
-        22691,
-        39037,
-        57710,
         8616,
         46819,
         14543,
-        5314,
-        29009,
-        59362,
-        62677,
-        47759,
-        11672,
-        47177,
-        39987,
-        18913,
-        12419,
-        56063,
-        36639,
-        32009,
-        36814,
-        16499,
         49512,
         15885,
         12367,
         36358,
         19112,
         3492,
-        59376,
-        34058,
-        31644,
-        14739,
-        49235,
-        42077,
-        36746,
-        40691,
-        25893,
-        51169,
-        48030,
-        62436,
-        3215,
-        46554,
-        10131,
-        3251,
-        48736,
-        61403,
-        14446,
-        58022,
-        5186,
-        6800,
-        32438,
-        55149
-      ],
-      "endgame-es": [
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
         47307,
-        36302,
-        13769,
+        2254,
+        15408,
+        34006,
         14666,
-        9642,
-        29502,
-        51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934,
-        56090,
-        59136,
-        17729,
-        22691,
-        39037,
-        57710,
-        8616,
-        46819,
-        14543,
         5314,
         29009,
         59362,
         62677,
         47759,
-        11672,
-        47177,
-        39987,
-        18913,
-        12419,
-        56063,
-        36639,
-        32009,
-        36814,
-        16499,
-        49512,
-        15885,
-        12367,
-        36358,
-        19112,
-        3492,
-        59376,
-        34058,
-        31644,
-        14739,
-        49235,
-        42077,
-        36746,
-        40691,
-        25893,
-        51169,
-        48030,
-        62436,
-        3215,
         46554,
-        10131,
-        3251,
-        48736,
-        61403,
-        14446,
-        58022,
-        5186,
-        6800,
-        32438,
-        55149,
-        53756,
-        59795,
-        10156,
-        41372,
-        6715,
-        116,
-        11679,
-        29148,
-        34840,
-        27674,
-        44082,
-        4931,
-        7424,
-        36994,
-        27491,
-        44373,
-        26762,
-        35380,
-        44871
-      ],
-      "endgame-minmax": [
-        30346,
-        29695,
-        43736,
-        2254,
-        4748,
-        17973,
-        47307,
-        36302,
-        13769,
-        14666,
-        9642,
-        29502,
-        51184,
-        47555,
-        53697,
-        3041,
-        858,
-        58387,
-        52454,
-        46604,
-        2138,
-        19240,
-        46358,
-        50423,
-        38856,
-        21081,
-        25745,
-        31890,
-        38827,
-        1546,
-        4847,
-        6294,
-        52429,
-        58930,
-        14934,
-        56090,
-        59136,
-        17729,
-        22691,
-        39037,
-        57710,
-        8616,
-        46819,
-        14543,
-        5314,
-        29009,
-        59362,
-        62677,
-        47759,
-        11672,
-        47177,
-        39987,
-        18913,
-        12419,
-        56063,
-        36639,
-        32009,
-        36814,
-        16499,
-        49512,
-        15885,
-        12367,
-        36358,
-        19112,
-        3492,
-        59376,
-        34058,
-        31644,
-        14739,
-        49235,
-        42077,
-        36746,
-        40691,
-        25893,
-        51169,
-        48030,
-        62436,
-        3215,
-        46554,
-        10131,
-        3251,
-        48736,
-        61403,
-        14446,
-        58022,
-        5186,
-        6800,
-        32438,
-        55149,
-        53756,
-        59795,
-        10156,
-        41372,
-        6715,
-        116,
-        11679,
-        29148,
-        34840,
-        27674,
-        44082,
-        4931,
-        7424,
-        36994,
-        27491,
-        44669,
-        39280,
-        32951,
-        1823,
-        17602,
-        59798,
-        5335,
-        44373,
         42999,
         4925,
         19779,
         63891,
         63074,
-        50755,
-        19355,
+        42064,
+        56176,
+        33104,
+        14799,
+        9642
+      ],
+      "maps-entry": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        8616,
+        46819,
+        14543,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        47307,
+        2254,
+        15408,
+        34006,
+        14666,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        46554,
+        42999,
+        4925,
+        19779,
+        63891,
+        63074,
+        42064,
+        56176,
+        33104,
+        14799,
+        9642,
+        11679,
+        7424,
+        36994,
+        27491,
+        4061,
+        50816,
+        37974,
         62230,
+        48030,
+        62436,
+        3215,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        517
+      ],
+      "maps-es": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        8616,
+        46819,
+        14543,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        47307,
+        2254,
+        15408,
+        34006,
+        14666,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        46554,
+        42999,
+        4925,
+        19779,
+        63891,
+        63074,
+        42064,
+        56176,
+        33104,
+        14799,
+        9642,
+        11679,
+        7424,
+        36994,
+        27491,
+        4061,
+        50816,
+        37974,
+        62230,
+        48030,
+        62436,
+        3215,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        517,
+        45885,
+        54521,
+        13537,
+        49455,
+        44299,
         26762,
         35380,
-        44871
+        44373,
+        5186,
+        6800,
+        32438,
+        55149,
+        53756,
+        21377,
+        44669,
+        39280,
+        32951,
+        45319,
+        26135,
+        2335
+      ],
+      "endgame-es": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        8616,
+        46819,
+        14543,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        47307,
+        2254,
+        15408,
+        34006,
+        14666,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        46554,
+        42999,
+        4925,
+        19779,
+        63891,
+        63074,
+        42064,
+        56176,
+        33104,
+        14799,
+        9642,
+        11679,
+        7424,
+        36994,
+        27491,
+        4061,
+        50816,
+        37974,
+        62230,
+        48030,
+        62436,
+        3215,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        517,
+        45885,
+        54521,
+        13537,
+        49455,
+        44299,
+        26762,
+        35380,
+        44373,
+        5186,
+        6800,
+        32438,
+        55149,
+        53756,
+        21377,
+        44669,
+        39280,
+        32951,
+        45319,
+        26135,
+        2335,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        8569,
+        8540,
+        45230,
+        28229,
+        50485,
+        47055,
+        41372
+      ],
+      "endgame-minmax": [
+        4739,
+        18845,
+        1755,
+        41965,
+        51184,
+        22314,
+        45522,
+        64046,
+        55909,
+        60230,
+        56935,
+        57710,
+        53975,
+        33254,
+        55104,
+        19125,
+        29502,
+        36302,
+        39037,
+        11672,
+        47177,
+        39987,
+        18913,
+        12419,
+        56063,
+        8616,
+        46819,
+        14543,
+        49512,
+        15885,
+        12367,
+        36358,
+        19112,
+        3492,
+        47307,
+        2254,
+        15408,
+        34006,
+        14666,
+        5314,
+        29009,
+        59362,
+        62677,
+        47759,
+        46554,
+        42999,
+        4925,
+        19779,
+        63891,
+        63074,
+        42064,
+        56176,
+        33104,
+        14799,
+        9642,
+        11679,
+        7424,
+        36994,
+        27491,
+        4061,
+        50816,
+        37974,
+        62230,
+        48030,
+        62436,
+        3215,
+        10131,
+        3251,
+        48736,
+        61403,
+        14446,
+        58022,
+        517,
+        45885,
+        54521,
+        13537,
+        49455,
+        44299,
+        26762,
+        35380,
+        44373,
+        5186,
+        6800,
+        32438,
+        55149,
+        53756,
+        21377,
+        44669,
+        39280,
+        32951,
+        45319,
+        26135,
+        2335,
+        47555,
+        53697,
+        3041,
+        858,
+        58387,
+        52454,
+        46604,
+        2138,
+        8569,
+        8540,
+        45230,
+        28229,
+        50485,
+        47055,
+        41372,
+        65393,
+        2732,
+        16790,
+        6715,
+        116,
+        36639,
+        32009,
+        36814,
+        16499,
+        3025,
+        38732,
+        42290,
+        52254,
+        37991,
+        40345
       ]
+    },
+    "attributeOverrides": {
+      "campaign-contagion": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "campaign-drain": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": []
+      },
+      "campaign-es": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          56935,
+          57710
+        ]
+      },
+      "campaign-trial": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          11672,
+          39037,
+          47177,
+          56935,
+          57710
+        ]
+      },
+      "campaign-curse": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          8616,
+          11672,
+          14543,
+          15885,
+          39037,
+          46819,
+          47177,
+          49512,
+          56935,
+          57710
+        ]
+      },
+      "campaign-soulless": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          5314,
+          8616,
+          11672,
+          14543,
+          15885,
+          29009,
+          39037,
+          46554,
+          46819,
+          47177,
+          49512,
+          56935,
+          57710,
+          59362,
+          62677
+        ]
+      },
+      "maps-entry": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          3251,
+          5314,
+          8616,
+          10131,
+          11672,
+          11679,
+          14446,
+          14543,
+          15885,
+          29009,
+          39037,
+          46554,
+          46819,
+          47177,
+          48736,
+          49512,
+          56935,
+          57710,
+          59362,
+          61403,
+          62677
+        ]
+      },
+      "maps-es": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          3251,
+          5314,
+          8616,
+          10131,
+          11672,
+          11679,
+          14446,
+          14543,
+          15885,
+          29009,
+          39037,
+          45885,
+          46554,
+          46819,
+          47177,
+          48736,
+          49512,
+          54521,
+          56935,
+          57710,
+          59362,
+          61403,
+          62677
+        ]
+      },
+      "endgame-es": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          3041,
+          3251,
+          5314,
+          8569,
+          8616,
+          10131,
+          11672,
+          11679,
+          14446,
+          14543,
+          15885,
+          29009,
+          39037,
+          45885,
+          46554,
+          46819,
+          47177,
+          47555,
+          48736,
+          49512,
+          53697,
+          54521,
+          56935,
+          57710,
+          59362,
+          61403,
+          62677
+        ]
+      },
+      "endgame-minmax": {
+        "strength": [],
+        "dexterity": [],
+        "intelligence": [
+          3025,
+          3041,
+          3251,
+          5314,
+          8569,
+          8616,
+          10131,
+          11672,
+          11679,
+          14446,
+          14543,
+          15885,
+          29009,
+          38732,
+          39037,
+          45885,
+          46554,
+          46819,
+          47177,
+          47555,
+          48736,
+          49512,
+          53697,
+          54521,
+          56935,
+          57710,
+          59362,
+          61403,
+          62677
+        ]
+      }
     },
     "ascendancyAllocations": {
       "campaign-trial": [
-        39241,
-        58932
+        33141,
+        33570
       ],
       "campaign-curse": [
-        39241,
-        58932
+        33141,
+        33570
       ],
       "campaign-soulless": [
-        39241,
-        58932,
-        33141,
-        33570
-      ],
-      "maps-entry": [
-        39241,
-        58932,
-        33141,
-        33570
-      ],
-      "maps-es": [
-        39241,
-        58932,
         33141,
         33570,
         36696,
         28431
       ],
-      "endgame-es": [
-        39241,
-        58932,
+      "maps-entry": [
+        33141,
+        33570,
+        36696,
+        28431
+      ],
+      "maps-es": [
         33141,
         33570,
         36696,
@@ -674,15 +893,25 @@
         58751,
         17788
       ],
-      "endgame-minmax": [
-        39241,
-        58932,
+      "endgame-es": [
         33141,
         33570,
         36696,
         28431,
         58751,
-        17788
+        17788,
+        62797,
+        23352
+      ],
+      "endgame-minmax": [
+        33141,
+        33570,
+        36696,
+        28431,
+        58751,
+        17788,
+        62797,
+        23352
       ]
     }
   },
@@ -693,7 +922,7 @@
           "id": "campaign-contagion",
           "level": 1,
           "label": "Contagion before Essence Drain",
-          "summary": "Start with Contagion. On death, an afflicted enemy spreads Contagion, curses and other chaos DoTs to nearby enemies; each spread boosts its damage by 100%, up to 300%. Essence Drain unlocks at 6 and Unearth at 7. Cast both DoTs while moving.",
+          "summary": "Start with Contagion. On death, an afflicted enemy spreads Contagion, curses and other chaos DoTs to nearby enemies; each spread boosts its damage by 100%, up to 300%. Essence Drain unlocks at 6. Cast both DoTs while moving.",
           "main": "Contagion",
           "gems": [
             {
@@ -704,25 +933,25 @@
               ]
             }
           ],
-          "watch": "Finish the Contagion target so its death spreads the debuff. Use Unearth for bodies and corpse utility. Spend the first passive point on Energy Shield to prepare Eldritch Empowerment. Add Magnified Area I only after acquiring an uncut support gem.",
+          "watch": "Finish the Contagion target so its death spreads the debuff. Spend the first passive point on the Spell Damage node next to the Witch start. Add Magnified Area I only after acquiring an uncut support gem.",
           "goals": [
             "Pick Contagion from your first uncut skill gem; it is the only damage you need at level 1.",
-            "Spend the first point at level 2 on the Energy Shield cluster next to the Witch start.",
-            "Put your first uncut support gem into Magnified Area I; there is no support socket before it drops."
+            "Spend the first point at level 2 on the Spell Damage node next to the Witch start.",
+            "Put your first uncut support gem into Magnified Area I once it drops; a fresh gem has two support sockets but no support gem until then."
           ],
           "lookFor": [
             {
               "slot": "wand",
               "mods": [
-                "increased Spell Damage",
+                "more Spell Damage",
                 "+ to maximum Mana"
               ]
             },
             {
               "slot": "focus",
               "mods": [
-                "maximum Energy Shield",
-                "+ to Level of all Chaos Spell Skills"
+                "increased Cast Speed",
+                "more Spell Damage"
               ],
               "note": "Keep the focus in the same weapon set as the wand."
             },
@@ -743,7 +972,7 @@
                 "check": "acquisition",
                 "context": "Contagion at character level 1",
                 "status": "validated",
-                "source": "poe2db.tw/us/Contagion: tier 1 and usable at level 1 (read 2026-12-13); Unearth is tier 1 and joins at level 7 in the next step.",
+                "source": "poe2db.tw/us/Contagion: tier 1 and usable at level 1 (read 2026-12-13); Essence Drain is tier 3 and arrives at character level 6 in the next step.",
                 "satisfied": true
               },
               {
@@ -775,6 +1004,13 @@
                 "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "available": 2,
                 "required": 1
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 1",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 1 with mod levels at or below ilvl 1 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns no Attribute choice nodes. Flat totals Str 7 / Dex 7 / Int 15 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 0; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
               }
             ]
           }
@@ -801,18 +1037,12 @@
                 "Contagion",
                 "Magnified Area I"
               ]
-            },
-            {
-              "slot": "Corpses",
-              "gems": [
-                "Unearth"
-              ]
             }
           ],
-          "watch": "The order matters: Contagion only spreads chaos DoTs that are already on the target when it dies, so put Essence Drain on the same enemy rather than a neighbour. Chain I is a clear support, not a boss support; the 30% less hit damage is irrelevant because the damage is the debuff. Considered Casting and Swift Affliction II are item level 16 and 33 supports and do not exist yet.",
+          "watch": "The order matters: Contagion only spreads chaos DoTs that are already on the target when it dies, so put Essence Drain on the same enemy rather than a neighbour. Chain I is a clear support, not a boss support; the 30% less hit damage is irrelevant because the damage is the debuff. Considered Casting and Acrimony are item level 16 supports and do not exist yet; Swift Affliction II needs item level 33.",
           "goals": [
             "Level Essence Drain and Contagion together; Essence Drain is the skill that kills rares.",
-            "Take Rapid Recharge before any chaos damage node.",
+            "Follow the Spell Damage path toward Raw Power before taking chaos damage.",
             "Cap fire and cold resistance before buying a damage wand."
           ],
           "lookFor": [
@@ -820,7 +1050,7 @@
               "slot": "wand",
               "mods": [
                 "+1 to Level of all Chaos Spell Skills",
-                "increased Spell Damage"
+                "more Spell Damage"
               ]
             },
             {
@@ -891,6 +1121,13 @@
                 "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
                 "available": 2,
                 "required": 2
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 7",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 7 with mod levels at or below ilvl 7 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns no Attribute choice nodes. Flat totals Str 7 / Dex 7 / Int 25 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 11; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
               }
             ]
           }
@@ -898,8 +1135,8 @@
         {
           "id": "campaign-es",
           "level": 15,
-          "label": "Energy Shield shell and the first damage",
-          "summary": "Level 15 is where the defensive shell exists: Pure Energy, Dampening Shield and Rapid Recharge with the recharge smalls between them, plus Raw Power on the spell damage side. Withering Presence unlocks at level 10, reserves 30 Spirit and is exactly the Act 1 King in the Mists reward; it is the build's first reservation and the only source of Withered until Wither Away much later. Convalescence also unlocks at 10 but has to wait for a second Spirit source at level 32.",
+          "label": "Spell damage cluster and Withering Presence",
+          "summary": "Level 15 turns the Witch start into a spell damage shell: the Spell Damage path passes Raw Power to Principal Infusion and Potent Incantation, adding Infused Spell Damage and Elemental Damage on the way. Withering Presence unlocks at level 10 from an Uncut Spirit Gem (Level 4), reserves 30 Spirit, and the Act 1 King in the Mists reward supplies exactly +30 Spirit; it is the build's first reservation and the only source of Withered until Wither Away much later.",
           "main": "Essence Drain",
           "gems": [
             {
@@ -907,8 +1144,7 @@
               "gems": [
                 "Essence Drain",
                 "Chain I",
-                "Rapid Casting I",
-                "Arcane Surge"
+                "Rapid Casting I"
               ]
             },
             {
@@ -926,10 +1162,10 @@
               ]
             }
           ],
-          "watch": "Withering Presence is 30 Spirit, so with one +30 campaign reward you cannot also run Convalescence: choose the damage aura now and add the defensive cooldown at 32. Keep the pool comfortably above the Energy Shield that Eldritch Empowerment will later sacrifice per cast. Unleash seals Contagion casts and repeats them, which is what turns a single spread into a pack clear.",
+          "watch": "Withering Presence is 30 Spirit, so with one +30 campaign reward you cannot reserve anything else yet; Convalescence (also level 10, Uncut Spirit Gem Level 4) and Blasphemy (level 26, Uncut Spirit Gem Level 8) both wait. Unleash seals Contagion casts and repeats them, which is what turns a single spread into a pack clear. Keep two supports on Essence Drain and Contagion until a Lesser Jeweller's Orb drops.",
           "goals": [
-            "Hold both energy shield clusters and Rapid Recharge before taking chaos damage.",
-            "Reserve the first 30 Spirit on Withering Presence; do not add Convalescence until a second Spirit source.",
+            "Take the Spell Damage path to Principal Infusion and Potent Incantation.",
+            "Reserve the first 30 Spirit on Withering Presence; do not add Convalescence or Blasphemy yet.",
             "Wear a focus with maximum Energy Shield: it is the largest single Energy Shield slot you can buy at this level.",
             "Take no critical nodes; the build never scales critical hits."
           ],
@@ -937,8 +1173,8 @@
             {
               "slot": "focus",
               "mods": [
-                "maximum Energy Shield",
-                "+ to Level of all Chaos Spell Skills",
+                "more Spell Damage",
+                "+ to Level of all Spell Skills",
                 "cast speed"
               ],
               "note": "Kept in the same weapon set as the wand."
@@ -973,38 +1209,45 @@
                 "check": "reservation",
                 "context": "Withering Presence / Spirit at level 15",
                 "status": "inferred",
-                "source": "Pinned quest rewards: +30 Spirit from King in the Mists (Act 1). Withering Presence is 30 Spirit. Convalescence (30) does not fit until the Act 3 +30 reward and a Spirit amulet.",
+                "source": "Pinned quest rewards: +30 Spirit from King in the Mists (Act 1). Withering Presence is 30 Spirit; Convalescence (30) and Blasphemy (60) do not fit yet.",
                 "available": 30,
                 "required": 30
               },
               {
                 "check": "acquisition",
-                "context": "Withering Presence, Unleash and Arcane Surge at level 15",
+                "context": "Withering Presence and Unleash at level 15",
                 "status": "validated",
-                "source": "poe2db.tw/us/Withering_Presence (level 10, 30 Spirit), poe2db.tw/us/Unleash (tier 1), poe2db.tw/us/Arcane_Surge (tier 1) (read 2026-12-13).",
+                "source": "poe2db.tw/us/Withering_Presence (level 10, 30 Spirit, from Uncut Spirit Gem Level 4), poe2db.tw/us/Unleash (tier 1) (read 2026-12-13 and 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Unleash on Contagion, Arcane Surge on Essence Drain",
+                "context": "Unleash on Contagion; Chain I and Rapid Casting I on Essence Drain",
                 "status": "validated",
-                "source": "poe2db.tw/us/Unleash supports repeatable self-cast spells; Contagion is repeatable without a cooldown. poe2db.tw/us/Arcane_Surge supports self-cast spells (read 2026-12-13).",
+                "source": "poe2db.tw/us/Unleash supports repeatable self-cast spells; Contagion is repeatable without a cooldown. poe2db.tw/us/Chain_I and poe2db.tw/us/Rapid_Casting_I are tier-1 projectile and spell supports (read 2026-12-13).",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 15 holds 18/18 passive points.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "context": "Essence Drain and Contagion support slots (fresh gems)",
                 "status": "inferred",
                 "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
-                "available": 3,
-                "required": 3
+                "available": 2,
+                "required": 2
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 15",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 15 with mod levels at or below ilvl 15 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 2 Attribute nodes assigned to Intelligence. Flat totals Str 7 / Dex 7 / Int 35 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 23; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
               }
             ]
           }
@@ -1012,17 +1255,16 @@
         {
           "id": "campaign-trial",
           "level": 22,
-          "label": "Eldritch Empowerment and the Spiral cluster",
-          "summary": "The first trial buys Eldritch Empowerment: each spell sacrifices 5% of maximum Energy Shield and that spell deals 30% more damage, and the sacrifice does not interrupt recharge. The tree spends this stretch walking the attribute bridges to the Spiral cluster, where chaos damage, cast speed and chaos resistance sit together. Considered Casting (item level 16) becomes legal here and is the first real single-target support: 35% more damage for 15% less cast speed.",
+          "label": "Soulless Form and Lingering Horror",
+          "summary": "The first trial buys Soulless Form: mana regenerates from 6% of maximum life, inherent mana regeneration is removed and 10% of damage bypasses Energy Shield. The tree finishes the Spell Damage cluster and walks to Lingering Horror, where chaos damage and skill effect duration sit together. Chain II and Considered Casting (both item level 16) become the two Essence Drain supports.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain I",
-                "Considered Casting",
-                "Arcane Surge"
+                "Chain II",
+                "Considered Casting"
               ]
             },
             {
@@ -1040,11 +1282,11 @@
               ]
             }
           ],
-          "watch": "The trial is gated at level 22, so run it as soon as the level is reached. Eldritch Empowerment only pays when the 5% sacrifice was fully made, so keep Energy Shield above zero; a broken pool is also a damage loss. The tree ends this step on Spiral into Insanity; the Armour and Energy Shield smalls and Spiral into Depression are next, and they are the only armour the build takes.",
+          "watch": "The trial is gated at level 22, so run it as soon as the level is reached. Soulless Form makes mana a life-based resource: keep a mana flask and do not reserve the pool away. Keep two supports per skill until a Lesser Jeweller's Orb drops; Chain II and Considered Casting are the damage pair.",
           "goals": [
-            "Run the first trial at level 22 and take Eldritch Empowerment.",
-            "Finish Spiral into Insanity, then take the Armour and Energy Shield smalls toward Spiral into Depression.",
-            "Put Considered Casting on Essence Drain and keep intelligence high for Despair at 31."
+            "Run the first trial at level 22 and take Soulless Form through Life.",
+            "Take Lingering Horror and its Chaos Damage and Duration smalls.",
+            "Put Chain II and Considered Casting on Essence Drain."
           ],
           "lookFor": [
             {
@@ -1084,38 +1326,45 @@
                 "check": "reservation",
                 "context": "Withering Presence / Spirit at level 22",
                 "status": "inferred",
-                "source": "Pinned quest rewards: +30 Spirit from Act 1. Withering Presence is 30 Spirit; Convalescence and Blasphemy are deliberately not taken yet.",
+                "source": "Pinned quest rewards: +30 Spirit from Act 1. Withering Presence is 30 Spirit; Blasphemy (60) and Convalescence (30) do not fit yet.",
                 "available": 30,
                 "required": 30
               },
               {
                 "check": "acquisition",
-                "context": "Considered Casting at level 22",
+                "context": "Soulless Form at level 22; Chain II and Considered Casting at level 22",
                 "status": "validated",
-                "source": "poe2db.tw/us/Considered_Casting: tier 2, item level 16, level 22 meets the drop tier (read 2026-12-13).",
+                "source": "Pinned src/generated/poe2/tree-geometry.json Lich ascendancy (Soulless Form at the level-22 first trial); poe2db.tw/us/Chain_II and poe2db.tw/us/Considered_Casting (tier 2, item level 16, read 2026-12-13).",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Considered Casting on Essence Drain",
+                "context": "Chain II and Considered Casting on Essence Drain",
                 "status": "validated",
-                "source": "poe2db.tw/us/Considered_Casting supports spells that hit and are cast by you; Essence Drain has a projectile hit and applies the DoT (read 2026-12-13).",
+                "source": "Chain II supports projectile skills that chain; Considered Casting supports self-cast spells that hit; Essence Drain is a projectile spell with a hit and a duration DoT (poe2db.tw/us/Essence_Drain, Chain_II and Considered_Casting, read 2026-12-13; pinned RePoE 1.0.0.2.4 tags).",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 22 holds 25/25 passive points.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
+                "context": "Essence Drain and Contagion support slots (fresh gems)",
                 "status": "inferred",
                 "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
-                "available": 3,
-                "required": 3
+                "available": 2,
+                "required": 2
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 22",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 22 with mod levels at or below ilvl 22 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 5 Attribute nodes assigned to Intelligence. Flat totals Str 7 / Dex 7 / Int 60 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 37; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
               }
             ]
           }
@@ -1123,155 +1372,17 @@
         {
           "id": "campaign-curse",
           "level": 32,
-          "label": "Despair, Dark Effigy and Convalescence",
-          "summary": "Add Despair and Dark Effigy at 31. Despair lowers chaos resistance by 41–49%, takes 1.5 seconds to land and costs 89 mana at gem level 9; Focused Curse halves the delay. Dark Effigy lasts eight seconds and only attacks afflicted targets. Add Convalescence after another 30 Spirit.",
+          "label": "Despair, Dark Effigy and Void",
+          "summary": "Add Despair and Dark Effigy at 31. Despair lowers chaos resistance by 41% at gem level 9 (up to 49% as it levels), takes 1.5 seconds to land and has an 89 base mana cost; Focused Curse halves the delay with a 120% cost multiplier. Dark Effigy lasts eight seconds, attacks only afflicted targets, and takes Concentrated Area and Controlled Destruction. The tree finishes Void and opens the Energy Shield path toward Pure Energy.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain I",
+                "Chain II",
                 "Considered Casting",
-                "Arcane Surge"
-              ]
-            },
-            {
-              "slot": "Spread",
-              "gems": [
-                "Contagion",
-                "Magnified Area I",
-                "Unleash"
-              ]
-            },
-            {
-              "slot": "Curse",
-              "gems": [
-                "Despair",
-                "Focused Curse"
-              ]
-            },
-            {
-              "slot": "Effigy",
-              "gems": [
-                "Dark Effigy",
-                "Concentrated Area"
-              ]
-            },
-            {
-              "slot": "Wither",
-              "gems": [
-                "Withering Presence"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Convalescence"
-              ]
-            }
-          ],
-          "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Despair's activation delay and mana cost are why it goes down first, from range, before the DoTs. Only one curse can be on a target until Whispers of Doom at 45, so Temporal Chains waits: Despair is the curse that pays. Blasphemy is not taken yet because it costs 60 Spirit for a single curse and this level cannot afford it.",
-          "goals": [
-            "Take Despair, Dark Effigy and Convalescence in that order.",
-            "Finish Spiral into Mania for the cast speed and chaos resistance.",
-            "Keep 60 Spirit for Withering Presence plus Convalescence and do not add a second reservation yet."
-          ],
-          "lookFor": [
-            {
-              "slot": "wand",
-              "mods": [
-                "+1 to Level of all Chaos Spell Skills",
-                "spell damage",
-                "cast speed"
-              ]
-            },
-            {
-              "slot": "amulet",
-              "mods": [
-                "+ to Level of all Chaos Spell Skills",
-                "Spirit"
-              ]
-            },
-            {
-              "slot": "gloves",
-              "mods": [
-                "maximum Energy Shield",
-                "chaos resistance"
-              ]
-            }
-          ],
-          "band": "leveling",
-          "trigger": {
-            "from": 22,
-            "skill": "Despair"
-          },
-          "act": 2,
-          "gameplay": {
-            "playable": true,
-            "facts": [
-              {
-                "check": "reservation",
-                "context": "Withering Presence + Convalescence / Spirit at level 32",
-                "status": "inferred",
-                "source": "Pinned quest rewards: +30 Spirit from Act 1, plus +30 on the authored level-32 amulet = 60. Withering Presence 30 + Convalescence 30 = 60; the Act 3 +30 and Blasphemy (60) are headroom that does not exist yet.",
-                "available": 60,
-                "required": 60
-              },
-              {
-                "check": "acquisition",
-                "context": "Despair, Dark Effigy, Convalescence and Focused Curse at level 32",
-                "status": "validated",
-                "source": "poe2db.tw/us/Despair (level 31), poe2db.tw/us/Dark_Effigy (level 31), poe2db.tw/us/Convalescence (level 10), poe2db.tw/us/Focused_Curse (tier 2, item level 16) (read 2026-12-13).",
-                "satisfied": true
-              },
-              {
-                "check": "skill-dependency",
-                "context": "Dark Effigy totem needs a chaos DoT on the target",
-                "status": "validated",
-                "source": "poe2db.tw/us/Dark_Effigy: bombards enemies afflicted by chaos damage over time debuffs (read 2026-12-13).",
-                "satisfied": true
-              },
-              {
-                "check": "support-compatibility",
-                "context": "Focused Curse on Despair, Concentrated Area on Dark Effigy",
-                "status": "validated",
-                "source": "poe2db.tw/us/Focused_Curse supports curse skills; poe2db.tw/us/Concentrated_Area supports area skills; Dark Effigy is an area totem (read 2026-12-13).",
-                "satisfied": true
-              },
-              {
-                "check": "respec",
-                "context": "no respec at this step",
-                "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
-                "satisfied": true
-              },
-              {
-                "check": "socket-capacity",
-                "context": "Essence Drain support slots (Lesser Jeweller’s Orb)",
-                "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
-                "available": 3,
-                "required": 3
-              }
-            ]
-          }
-        },
-        {
-          "id": "campaign-soulless",
-          "level": 45,
-          "label": "Soulless Form and Whispers of Doom",
-          "summary": "Soulless Form regenerates mana from 6% maximum life, removes inherent mana regeneration and makes 10% of damage bypass Energy Shield. Whispers of Doom allows two curses but doubles their delay. Add Temporal Chains, Swift Affliction II (item level 33, fourth socket) and Rapid Casting II (45). Refund Night’s Bite later at 85.",
-          "main": "Essence Drain",
-          "gems": [
-            {
-              "slot": "Essence Drain",
-              "gems": [
-                "Essence Drain",
-                "Chain I",
-                "Considered Casting",
-                "Swift Affliction II",
-                "Arcane Surge"
+                "Acrimony"
               ]
             },
             {
@@ -1295,13 +1406,7 @@
               "gems": [
                 "Dark Effigy",
                 "Concentrated Area",
-                "Rapid Casting II"
-              ]
-            },
-            {
-              "slot": "Hex",
-              "gems": [
-                "Temporal Chains"
+                "Controlled Destruction"
               ]
             },
             {
@@ -1309,11 +1414,156 @@
               "gems": [
                 "Withering Presence"
               ]
+            }
+          ],
+          "watch": "Dark Effigy is a totem, not a minion army, and it only fires at enemies that already carry a chaos DoT: cast it after Contagion and Essence Drain, never before. Despair's activation delay and 89 base mana cost (120% with Focused Curse) are why it goes down first, from range, before the DoTs. Only one curse can be on a target until Whispers of Doom at 45, so Temporal Chains waits. Both Essence Drain and Contagion now use three supports and need a Lesser Jeweller's Orb; keep two supports on either until one drops. Blasphemy (60 Spirit) does not fit alongside Withering Presence (30) on 60 Spirit at this level.",
+          "goals": [
+            "Take Despair and Dark Effigy at 31, then finish Void.",
+            "Add Focused Curse to Despair and Controlled Destruction to Dark Effigy.",
+            "Take the Spell Damage and Energy Shield path to Pure Energy; keep Temporal Chains and Blasphemy for 45."
+          ],
+          "lookFor": [
+            {
+              "slot": "wand",
+              "mods": [
+                "+1 to Level of all Chaos Spell Skills",
+                "more Spell Damage",
+                "cast speed"
+              ]
             },
             {
-              "slot": "Defence",
+              "slot": "amulet",
+              "mods": [
+                "+ to Level of all Spell Skills",
+                "Spirit"
+              ]
+            },
+            {
+              "slot": "gloves",
+              "mods": [
+                "maximum Energy Shield",
+                "chaos resistance"
+              ]
+            }
+          ],
+          "band": "leveling",
+          "trigger": {
+            "from": 22,
+            "skill": "Despair"
+          },
+          "act": 2,
+          "gameplay": {
+            "playable": true,
+            "facts": [
+              {
+                "check": "reservation",
+                "context": "Withering Presence / Spirit at level 32",
+                "status": "inferred",
+                "source": "Pinned quest rewards: +30 Spirit from Act 1, plus +30 on the authored level-32 amulet = 60. Withering Presence 30 fits; Blasphemy 60 would make 90 and does not fit; Convalescence is not used in the campaign.",
+                "available": 60,
+                "required": 30
+              },
+              {
+                "check": "acquisition",
+                "context": "Despair, Dark Effigy, Acrimony, Controlled Destruction and Focused Curse at level 32",
+                "status": "validated",
+                "source": "poe2db.tw/us/Despair (level 31), poe2db.tw/us/Dark_Effigy (level 31), poe2db.tw/us/Focused_Curse (tier 2, item level 16), poe2db.tw/us/Acrimony (tier 2, item level 16), poe2db.tw/us/Controlled_Destruction (tier 1) (read 2026-12-13 and 2026-12-18).",
+                "satisfied": true
+              },
+              {
+                "check": "skill-dependency",
+                "context": "Dark Effigy totem needs a chaos DoT on the target",
+                "status": "validated",
+                "source": "poe2db.tw/us/Dark_Effigy: bombards enemies afflicted by chaos damage over time debuffs (read 2026-12-13).",
+                "satisfied": true
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Focused Curse on Despair; Concentrated Area and Controlled Destruction on Dark Effigy; Acrimony on Essence Drain; Magnified Area I, Unleash and Rapid Casting I on Contagion",
+                "status": "validated",
+                "source": "poe2db.tw/us/Focused_Curse supports curse skills (120% cost multiplier); Concentrated_Area supports area skills and Dark Effigy is an area totem; Controlled_Destruction supports spells that hit and Dark Effigy hits; Acrimony supports non-ailment damage over time and Essence Drain applies chaos DoT; Magnified Area I supports area skills, Unleash repeats repeatable spells and Rapid Casting I supports spells (read 2026-12-13 and 2026-12-18).",
+                "satisfied": true
+              },
+              {
+                "check": "respec",
+                "context": "no respec at this step",
+                "status": "validated",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 32 holds 39/39 passive points.",
+                "satisfied": true
+              },
+              {
+                "check": "socket-capacity",
+                "context": "Essence Drain and Contagion support slots (Lesser Jeweller's Orb); Dark Effigy fresh",
+                "status": "inferred",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; Lesser Jeweller's Orb drop level 25. Essence Drain and Contagion use three supports each, so each needs a Lesser Orb; Dark Effigy's two supports fit a fresh gem. Orb tiers are authored targets, not observed acquisitions. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "available": 3,
+                "required": 3
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 32",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 32 with mod levels at or below ilvl 32 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 10 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes. Flat totals Str 12 / Dex 12 / Int 90 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 47; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "campaign-soulless",
+          "level": 45,
+          "label": "Blasphemy, Whispers of Doom and Decay",
+          "summary": "Run the second trial at level 40 for Eternal Life: while Energy Shield holds, your life cannot change. Whispers of Doom doubles curse delay; move Temporal Chains into Blasphemy (60 Spirit) and keep Focused Curse on Despair. Upgrade Contagion to Magnified Area II plus Chaotic Freeze, swap Dark Effigy to Overabundance II plus Urgent Totems II, add Swift Affliction II and Cursed Ground, and finish Decay.",
+          "main": "Essence Drain",
+          "gems": [
+            {
+              "slot": "Essence Drain",
               "gems": [
-                "Convalescence"
+                "Essence Drain",
+                "Chain II",
+                "Considered Casting",
+                "Swift Affliction II",
+                "Acrimony"
+              ]
+            },
+            {
+              "slot": "Spread",
+              "gems": [
+                "Contagion",
+                "Unleash",
+                "Magnified Area II",
+                "Chaotic Freeze"
+              ]
+            },
+            {
+              "slot": "Curse",
+              "gems": [
+                "Despair",
+                "Focused Curse",
+                "Cursed Ground"
+              ]
+            },
+            {
+              "slot": "Effigy",
+              "gems": [
+                "Dark Effigy",
+                "Controlled Destruction",
+                "Urgent Totems II",
+                "Overabundance II"
+              ]
+            },
+            {
+              "slot": "Blasphemy",
+              "gems": [
+                "Blasphemy",
+                "Temporal Chains",
+                "Slow Potency"
+              ]
+            },
+            {
+              "slot": "Wither",
+              "gems": [
+                "Withering Presence"
               ]
             },
             {
@@ -1326,18 +1576,20 @@
               ]
             }
           ],
-          "watch": "Soulless Form makes mana a life-based resource: keep a mana flask, watch the Despair and Temporal Chains mana costs (89 and 76 at their lowest gem levels, and higher as the gems level) and do not reserve the last of your mana. Whispers of Doom doubles the delay: Temporal Chains takes three seconds to land, while Focused Curse keeps Despair at 1.5 seconds, so cast curses before the pack reaches you. Do not move Temporal Chains into Blasphemy yet: 60 Spirit is not available at this level.",
+          "watch": "Soulless Form makes mana a life-based resource: keep a mana flask and watch Despair's cast cost (89 base at gem level 9, 120% with Focused Curse). Temporal Chains is now a Blasphemy aura and costs no mana to cast. With 100 Spirit from the Act 1 and Act 3 rewards plus the +40 amulet, Withering Presence 30 + Blasphemy 60 = 90 fits; Convalescence waits for maps. Essence Drain needs a Greater Jeweller's Orb; Contagion and Dark Effigy each need a Lesser Orb, so keep lower links until they drop.",
           "goals": [
-            "Run the second trial at level 40 and take Soulless Form.",
-            "Allocate Whispers of Doom, then keep Despair and Temporal Chains self-cast.",
-            "Add Swift Affliction II to Essence Drain and Rapid Casting II to Dark Effigy."
+            "Run the second trial at level 40 and take Eternal Life.",
+            "Move Temporal Chains into Blasphemy with Slow Potency; keep 90 Spirit for Withering Presence and Blasphemy.",
+            "Add Swift Affliction II to Essence Drain and Cursed Ground to Despair.",
+            "Upgrade Contagion to Magnified Area II plus Chaotic Freeze and swap Dark Effigy to Overabundance II plus Urgent Totems II.",
+            "Finish the Decay cluster for the damage bonus."
           ],
           "lookFor": [
             {
               "slot": "wand",
               "mods": [
                 "+2 to Level of all Chaos Spell Skills",
-                "spell damage"
+                "more Spell Damage"
               ]
             },
             {
@@ -1368,47 +1620,62 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Withering Presence + Convalescence / Spirit at level 45",
+                "context": "weapon set 1 / Spirit: Withering Presence 30 + Blasphemy 60 = 90 at level 45",
                 "status": "inferred",
-                "source": "Pinned quest rewards: +30 Spirit Act 1 and +30 Act 3, plus +35 on the authored amulet = 95. Withering Presence 30 + Convalescence 30 = 60. Temporal Chains is self-cast and reserves nothing.",
-                "available": 95,
-                "required": 60
+                "source": "Pinned quest rewards: +30 Spirit Act 1 and +30 Act 3 = 60, plus +40 to Spirit (IncreasedSpirit3, +38-42 range) on the authored level-45 Stellar Amulet = 100. Withering Presence 30 + Blasphemy 60 (one socketed curse) = 90; Slow Potency adds no Spirit reservation; Convalescence 30 would make 120 and does not fit. Sigil of Power reserves 0. poe2db.tw/us/Blasphemy, Withering_Presence, Slow_Potency and Sigil_of_Power (read 2026-12-18).",
+                "available": 100,
+                "required": 90
               },
               {
                 "check": "acquisition",
-                "context": "Swift Affliction II, Rapid Casting II, Temporal Chains and Sigil of Power at level 45",
+                "context": "Eternal Life, Swift Affliction II, Magnified Area II, Chaotic Freeze, Cursed Ground, Urgent Totems II, Overabundance II and Slow Potency at level 45",
                 "status": "validated",
-                "source": "poe2db.tw/us/Swift_Affliction_II (tier 3, item level 33), poe2db.tw/us/Rapid_Casting_II (tier 4, item level 45), poe2db.tw/us/Temporal_Chains (level 22), poe2db.tw/us/Sigil_of_Power (level 1, granted by the Chiming Staff) (read 2026-12-13).",
+                "source": "Pinned src/generated/poe2/tree-geometry.json Lich ascendancy (Eternal Life); poe2db.tw/us/Swift_Affliction_II (tier 3, item level 33), Magnified_Area_II (tier 3, item level 33), Chaotic_Freeze (tier 3, item level 33), Cursed_Ground (tier 3, item level 33), Urgent_Totems_II (tier 3, item level 33), Overabundance_II (tier 4, item level 45), Slow_Potency (tier 1), Blasphemy (tier 8, level 26, Uncut Spirit Gem Level 8), Temporal_Chains (level 22) (read 2026-12-13 and 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Swift Affliction II on Essence Drain, Rapid Casting II on Dark Effigy",
+                "context": "Swift Affliction II and Acrimony on Essence Drain; Magnified Area II and Chaotic Freeze on Contagion; Cursed Ground on Despair; Urgent Totems II and Overabundance II on Dark Effigy; Temporal Chains in Blasphemy",
                 "status": "validated",
-                "source": "poe2db.tw/us/Swift_Affliction_II supports non-ailment damage over time; poe2db.tw/us/Rapid_Casting_II supports spells (read 2026-12-13).",
+                "source": "poe2db.tw/us pages (read 2026-12-13 and 2026-12-18): Swift Affliction II supports non-ailment damage over time; Acrimony supports non-ailment damage over time; Magnified Area II supports area skills; Chaotic Freeze supports spells with non-ailment chaos DoT; Cursed Ground supports curse skills; Urgent Totems II supports totem skills; Overabundance II supports limit skills; Slow Potency supports any skill; Blasphemy sockets one curse for 60 Spirit and Temporal Chains is that curse. Pinned RePoE 1.0.0.2.4 gem tags agree.",
                 "satisfied": true
               },
               {
                 "check": "equipment-requirement",
-                "context": "Chiming Staff in weapon set 2 grants Sigil of Power",
-                "status": "inferred",
-                "source": "Authored level-45 gear places a Chiming Staff in weapon set 2; the base grants Sigil of Power. The focus in set 1 is authored in the Weapon 2 slot.",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 45",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 45 with mod levels at or below ilvl 45 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 15 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes. Flat totals Str 12 / Dex 12 / Int 132 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 64; poe2db +5 support requirements are met by base attributes.",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 45 holds 55/56 passive points (one point left unspent).",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "context": "Essence Drain (Greater, 4); Contagion and Dark Effigy (Lesser, 3); Blasphemy + Temporal Chains + Slow Potency (fresh, 2); Despair (fresh, 1); Withering Presence and Sigil of Power (fresh)",
                 "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; drop levels 25/45/65. Essence Drain uses four supports (Greater Orb), Contagion and Dark Effigy use three each (Lesser Orbs), and Temporal Chains with Blasphemy plus Slow Potency uses two support sockets (Blasphemy counts as the meta/support gem); the orb tiers are authored targets, not observed acquisitions. Keep the lower links until they drop. 2026-12-18 and 2026-12-19 owner-supplied offline profiles imported under .cache/evidence/poe2/essence-drain-lich (local, raw codes not committed) show common multi-support links but not orb ownership.",
                 "available": 4,
                 "required": 4
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Withering Presence 30 + Blasphemy 60 = 90 plus Sigil of Power 0 at level 45",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets; Sigil of Power reserves 0 Spirit and is cast from the Chiming Staff in set II. poe2db.tw/us/Sigil_of_Power and Blasphemy (read 2026-12-18).",
+                "available": 100,
+                "required": 90
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Chiming Staff in weapon set 2 grants Sigil of Power",
+                "status": "validated",
+                "source": "Authored level-45 gear places a Chiming Staff (req level 25, Int 46) in the Weapon 1 Swap slot; its base implicit grants Sigil of Power. The focus in set 1 is authored in the Weapon 2 slot.",
+                "satisfied": true
               }
             ]
           }
@@ -1420,18 +1687,18 @@
         {
           "id": "maps-entry",
           "level": 58,
-          "label": "Void, Lingering Horror and the first recharge cluster",
-          "summary": "Take Void, Lingering Horror and Energy Shield recharge. Heightened Curse (item level 55) adds 140% mana cost; with Focused Curse (120%) use Efficiency II for roughly base cost. Add Chaos Mastery to Dark Effigy first; Essence Drain needs a Perfect Jeweller’s Orb for its fifth support. Set II’s Chiming Staff supplies Sigil of Power. Ravenous Swarm summons three to five swarms that poison and break armour within four metres.",
+          "label": "Energy Shield shell, Wither Away bridge and Blasphemy links",
+          "summary": "Maps open the Energy Shield shell and the bridge toward Wither Away. Heavy Buffer, Patient Barrier and Melding join the tree; Chain III (item level 55) upgrades Essence Drain, Contagion adds Rapid Casting II, Dark Effigy gets a four-support link, and Despair moves to Heightened Curse, Cursed Ground and Efficiency II. Withering Presence takes Prolonged Duration II and Clarity I; Blasphemy carries Ritualistic Curse, Slow Potency and Magnified Area II.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain II",
+                "Chain III",
                 "Considered Casting",
                 "Swift Affliction II",
-                "Arcane Surge"
+                "Acrimony"
               ]
             },
             {
@@ -1440,7 +1707,8 @@
                 "Contagion",
                 "Unleash",
                 "Magnified Area II",
-                "Rapid Casting II"
+                "Rapid Casting II",
+                "Chaotic Freeze"
               ]
             },
             {
@@ -1448,7 +1716,7 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Focused Curse",
+                "Cursed Ground",
                 "Efficiency II"
               ]
             },
@@ -1456,33 +1724,28 @@
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
+                "Overabundance II",
+                "Urgent Totems II",
                 "Concentrated Area",
-                "Rapid Casting II"
+                "Controlled Destruction"
               ]
             },
             {
-              "slot": "Hex",
+              "slot": "Blasphemy",
               "gems": [
-                "Temporal Chains"
+                "Blasphemy",
+                "Temporal Chains",
+                "Ritualistic Curse",
+                "Slow Potency",
+                "Magnified Area II"
               ]
             },
             {
               "slot": "Wither",
               "gems": [
-                "Withering Presence"
-              ]
-            },
-            {
-              "slot": "Defence",
-              "gems": [
-                "Convalescence"
-              ]
-            },
-            {
-              "slot": "Swarm",
-              "gems": [
-                "Ravenous Swarm"
+                "Withering Presence",
+                "Prolonged Duration II",
+                "Clarity I"
               ]
             },
             {
@@ -1495,12 +1758,12 @@
               ]
             }
           ],
-          "watch": "Place Sigil of Power using Chiming Staff in set II, stand inside and spend mana for stages, then swap back. Keep Convalescence active in both sets. Skip 60-Spirit Blink. Use a Greater Jeweller’s Orb on Essence Drain and a Lesser each on Contagion, Despair and Dark Effigy. Perfect Orb opens Essence Drain’s fifth support at 85. Drop Ravenous Swarm first if Spirit is short.",
+          "watch": "With 105 Spirit from the +45 amulet, Withering Presence 30 + Clarity I 10 + Blasphemy 60 = 100 fits with 5 spare; Convalescence 30 would need 130 and waits for the level-70 Spirit budget. Removing Focused Curse means Whispers of Doom doubles Despair's delay to 3.0 seconds from maps on; pre-cast it from range. Heightened Curse (140% cost) on self-cast Despair with Efficiency II (40% less cost) costs 84% of base; Cursed Ground keeps the curse under enemies but does not reduce the delay. Keep a mana flask for Soulless Form, place Sigil of Power on weapon set II, and use Greater Jeweller's Orbs on Essence Drain, Dark Effigy, Contagion and the Temporal Chains/Blasphemy group; keep lower links until they drop.",
           "goals": [
-            "Take Void before any further spell damage.",
-            "Buy a Chiming Staff for weapon set 2 and put Sigil of Power on the bar.",
-            "Hold 75% elemental resistance and real chaos resistance before entering red maps.",
-            "Keep Convalescence active in both weapon sets before you start swapping to the staff."
+            "Take Heavy Buffer, Patient Barrier and Melding; start the bridge to Wither Away.",
+            "Link Despair with Heightened Curse, Cursed Ground and Efficiency II; pre-cast it early because the delay becomes 3.0 seconds.",
+            "Add Rapid Casting II to Contagion and use Greater Jeweller's Orbs on Essence Drain, Dark Effigy, Contagion and the Blasphemy group; put Prolonged Duration II and Clarity I on Withering Presence.",
+            "Keep 100 Spirit for Withering Presence, Clarity I and Blasphemy; do not add Convalescence yet."
           ],
           "lookFor": [
             {
@@ -1523,8 +1786,8 @@
               "slot": "ring",
               "mods": [
                 "chaos resistance",
-                "life",
-                "Spirit"
+                "mana",
+                "life"
               ]
             }
           ],
@@ -1539,47 +1802,62 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Withering Presence + Convalescence + Ravenous Swarm / Spirit at level 58",
+                "context": "weapon set 1 / Spirit: Withering Presence 30 + Clarity I 10 + Blasphemy 60 = 100 at level 58",
                 "status": "inferred",
-                "source": "Pinned quest rewards: +30 Spirit in Act 1 and +30 in Act 3 = 60 before the Act 5 +40; authored amulet +40 and ring +15 = 55, so 115. Withering Presence 30 + Convalescence 30 + Ravenous Swarm 30 = 90. Blasphemy 60 still does not fit.",
-                "available": 115,
-                "required": 90
+                "source": "Pinned quest rewards: +30 Spirit Act 1 and +30 Act 3 = 60, plus +45 to Spirit (IncreasedSpirit4, +43-46 range) on the authored level-58 Stellar Amulet = 105. Withering Presence 30 + Clarity I 10 (support-added reservation) + Blasphemy 60 = 100; Convalescence 30 would make 130 and does not fit. Sigil of Power reserves 0; Heightened Curse sits on self-cast Despair and does not reserve Spirit. poe2db.tw/us/Clarity_I (additional reservation 10 Spirit) and Blasphemy (60 Spirit per socketed curse) (read 2026-12-18).",
+                "available": 105,
+                "required": 100
               },
               {
                 "check": "acquisition",
-                "context": "Heightened Curse, Efficiency II, Chain II and Chaos Mastery at level 58",
+                "context": "Chain III, Heightened Curse, Ritualistic Curse, Magnified Area II, Rapid Casting II, Prolonged Duration II, Clarity I and Efficiency II at level 58",
                 "status": "validated",
-                "source": "poe2db.tw/us/Heightened_Curse (tier 5, item level 55), poe2db.tw/us/Efficiency_II (tier 4, item level 45), poe2db.tw/us/Chain_II (tier 2, item level 16), poe2db.tw/us/Chaos_Mastery (tier 5, item level 55; placed on Dark Effigy until the fifth Essence Drain slot) (read 2026-12-13).",
+                "source": "poe2db.tw/us/Chain_III (tier 5, item level 55), Heightened_Curse (tier 5, item level 55), Ritualistic_Curse (tier 3, item level 33), Magnified_Area_II (tier 3, item level 33), Rapid_Casting_II (tier 4, item level 45), Prolonged_Duration_II (tier 3, item level 33), Clarity_I (tier 1, additional reservation 10 Spirit), Efficiency_II (tier 4, item level 45) (read 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Heightened + Focused + Efficiency II on Despair; Chaos Mastery on Essence Drain and Dark Effigy",
+                "context": "Chain III and Acrimony on Essence Drain; Magnified Area II, Rapid Casting II and Chaotic Freeze on Contagion; Heightened Curse, Cursed Ground and Efficiency II on Despair; Overabundance II, Urgent Totems II, Concentrated Area and Controlled Destruction on Dark Effigy; Blasphemy with Temporal Chains, Ritualistic Curse, Slow Potency and Magnified Area II; Prolonged Duration II and Clarity I on Withering Presence",
                 "status": "validated",
-                "source": "poe2db.tw/us/Heightened_Curse (curse support, 140% cost), poe2db.tw/us/Focused_Curse (curse support, 120% cost), poe2db.tw/us/Efficiency_II (40% less cost, cannot support Spirit-reserving skills), poe2db.tw/us/Chaos_Mastery (+1 level to chaos skills) (read 2026-12-13).",
+                "source": "poe2db.tw/us pages (read 2026-12-18): Chain III supports projectile skills that chain; Heightened Curse supports curse skills for 25% increased magnitudes at 140% cost and reservation multiplier; Ritualistic Curse supports curse skills with 50% increased area and 30% more curse-zone delay; Cursed Ground supports curse skills; Rapid Casting II supports spells; Slow Potency supports any skill; Prolonged Duration II supports duration skills for 35% more duration; Clarity I supports persistent buff skills and adds 10 Spirit reservation; Efficiency II supports skills with a cost for 40% less Cost and cannot support Spirit-reserving skills. Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 support types agree.",
                 "satisfied": true
               },
               {
                 "check": "skill-dependency",
-                "context": "Sigil of Power needs the caster to stand in the sigil",
+                "context": "Sigil of Power needs the caster to stand in the sigil; Temporal Chains applies as a Blasphemy aura",
                 "status": "validated",
-                "source": "poe2db.tw/us/Sigil_of_Power: 3 m radius, buff while standing in it, 10 s cooldown, up to four stages (read 2026-12-13).",
+                "source": "poe2db.tw/us/Sigil_of_Power: 3 m radius, buff while standing in it, 10 s cooldown, up to four stages; poe2db.tw/us/Blasphemy: socketed curse becomes an aura and reserves 60 Spirit per curse (read 2026-12-13 and 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 58 holds 73/73 passive points.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "context": "Essence Drain, Dark Effigy and Contagion (Greater, 4); Blasphemy with Temporal Chains, Ritualistic Curse, Slow Potency and Magnified Area II (Greater, 4); Despair (Lesser, 3); Withering Presence (fresh, 2)",
                 "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; drop levels 25/45/65. Essence Drain, Dark Effigy, Contagion each use four supports; the Blasphemy meta gem plus Ritualistic Curse, Slow Potency and Magnified Area II occupies four support sockets on Temporal Chains; Despair uses three supports. Multiple Greater Jeweller's Orbs are authored targets, not observed drops: put one on Essence Drain first, then Dark Effigy, Contagion and Temporal Chains, and keep lower links until they drop. 2026-12-18 and 2026-12-19 owner-supplied offline profiles imported under .cache/evidence/poe2/essence-drain-lich (local, raw codes not committed) show common multi-support links but not orb ownership.",
                 "available": 4,
                 "required": 4
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Withering Presence 30 + Clarity I 10 + Blasphemy 60 = 100 plus Sigil of Power 0 at level 58",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets; Sigil of Power reserves 0 Spirit and is cast from the Chiming Staff in set II. poe2db.tw/us/Sigil_of_Power, Clarity_I and Blasphemy (read 2026-12-18).",
+                "available": 105,
+                "required": 100
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 58",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 58 with mod levels at or below ilvl 58 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 21 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes. Flat totals Str 12 / Dex 12 / Int 174 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 87; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
               }
             ]
           }
@@ -1587,18 +1865,19 @@
         {
           "id": "maps-es",
           "level": 70,
-          "label": "Melding, Pure Chaos and the Spirit budget",
-          "summary": "Build Energy Shield and faster recharge through Essence Infusion, Soul Bloom, Melding and Pure Chaos. Aim for 193 Spirit to run Blasphemy with Temporal Chains, self-cast Despair, Ravenous Swarm and Convalescence.",
+          "label": "Wither Away, Pure Chaos and the Spirit budget",
+          "summary": "Finish the Energy Shield and chaos shell: Enhanced Barrier, Wither Away, Pure Chaos, Preservation and the duration cluster come online. Run the third trial at level 60 for Crystalline Phylactery. At 70, add Convalescence and finish the links: Essence Drain takes Chaos Mastery with a Perfect Jeweller's Orb, Despair adds Decaying Hex, and Sigil of Power takes Magnified Area II and Prolonged Duration II.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain II",
+                "Chain III",
                 "Considered Casting",
                 "Swift Affliction II",
-                "Arcane Surge"
+                "Chaos Mastery",
+                "Acrimony"
               ]
             },
             {
@@ -1607,7 +1886,8 @@
                 "Contagion",
                 "Unleash",
                 "Magnified Area II",
-                "Rapid Casting II"
+                "Rapid Casting II",
+                "Chaotic Freeze"
               ]
             },
             {
@@ -1615,7 +1895,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Focused Curse",
+                "Cursed Ground",
+                "Decaying Hex",
                 "Efficiency II"
               ]
             },
@@ -1623,35 +1904,35 @@
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
+                "Overabundance II",
+                "Urgent Totems II",
                 "Concentrated Area",
-                "Rapid Casting II"
+                "Controlled Destruction"
               ]
             },
             {
               "slot": "Blasphemy",
               "gems": [
-                "Temporal Chains",
                 "Blasphemy",
+                "Temporal Chains",
+                "Ritualistic Curse",
+                "Slow Potency",
                 "Magnified Area II"
               ]
             },
             {
               "slot": "Wither",
               "gems": [
-                "Withering Presence"
+                "Withering Presence",
+                "Prolonged Duration II",
+                "Clarity I"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
-                "Convalescence"
-              ]
-            },
-            {
-              "slot": "Swarm",
-              "gems": [
-                "Ravenous Swarm"
+                "Convalescence",
+                "Prolonged Duration II"
               ]
             },
             {
@@ -1660,15 +1941,19 @@
                 2
               ],
               "gems": [
-                "Sigil of Power"
+                "Sigil of Power",
+                "Magnified Area II",
+                "Prolonged Duration II"
               ]
             }
           ],
-          "watch": "Aura Temporal Chains has 41–47% less magnitude; self-cast Despair for damage. Keep a mana flask because Melding lowers maximum mana and Soulless Form removes inherent regeneration. Add Chaos Mastery to Essence Drain only after a Perfect Jeweller’s Orb at 85. Drop Ravenous Swarm first if Spirit is tight, then choose Convalescence for burst survival or Blasphemy for slowing enemies.",
+          "watch": "Aim for 200 Spirit: Withering Presence 30 + Clarity I 10 + Convalescence 30 + Blasphemy 60 = 130. If Spirit gear is lower, drop Convalescence first or Clarity I; Withering Presence + Blasphemy is the 90-Spirit core. Crystalline Phylactery doubles a non-unique Sapphire basic jewel with 18% increased maximum Energy Shield; the jewel and tree Jewel Socket 47055 are not carried by the PoB2 or Build Planner exports, so socket them manually. Crystalline Phylactery also adds 50% more mana cost without Energy Shield, so keep Energy Shield up. Sigil of Power reserves 0 Spirit; place it from set II's Chiming Staff, stand inside, spend mana for stages, then swap back.",
           "goals": [
-            "Finish the recharge cluster and Melding before buying damage gear.",
-            "Move Temporal Chains into Blasphemy only when the Spirit budget reaches 150.",
-            "With this order, run the third trial at level 60 for Eternal Life; it can be taken with the second award instead of Soulless Form."
+            "Run the third trial as soon as level 60 is reached and take Crystalline Phylactery before this checkpoint.",
+            "Finish Enhanced Barrier, Wither Away, Pure Chaos and the duration cluster.",
+            "Add Convalescence with Prolonged Duration II; add Magnified Area II and Prolonged Duration II to Sigil of Power.",
+            "Use a Perfect Jeweller's Orb on Essence Drain for Chaos Mastery; give Despair Heightened Curse, Cursed Ground, Decaying Hex and Efficiency II with a Greater Jeweller's Orb.",
+            "Socket a non-unique Sapphire basic jewel with 18% increased maximum Energy Shield in Crystalline Phylactery manually; the exports do not carry tree jewels."
           ],
           "lookFor": [
             {
@@ -1682,7 +1967,7 @@
             {
               "slot": "amulet",
               "mods": [
-                "+ to Level of all Chaos Spell Skills",
+                "+ to Level of all Spell Skills",
                 "Spirit",
                 "mana"
               ]
@@ -1707,47 +1992,69 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 70",
+                "context": "weapon set 1 / Spirit: Withering Presence 30 + Clarity I 10 + Convalescence 30 + Blasphemy 60 = 130 at level 70",
                 "status": "inferred",
-                "source": "Pinned quest rewards: 30 + 30 + 40 = 100 Spirit; the authored body +30, amulet +45 and ring +18 are target gear, not observed. Total 193: Withering 30 + Convalescence 30 + Ravenous Swarm 30 + Blasphemy 60 = 150. Without the gear rolls, 100 cannot hold all four: keep Withering + one of Convalescence/Blasphemy (90) and drop the rest.",
-                "available": 193,
-                "required": 150
+                "source": "Pinned quest rewards: 30 + 30 + 40 = 100 Spirit; the authored body +50 (IncreasedSpirit5, +47-50 range) and amulet +50 (IncreasedSpirit5, +47-50 range) are target gear, not observed. Total 200: Withering Presence 30 + Clarity I 10 + Convalescence 30 + Blasphemy 60 = 130. Without the gear rolls, 100 cannot hold all four: keep Withering Presence + Blasphemy (90) and drop Convalescence first, then Clarity I if needed. Sigil of Power reserves 0. poe2db.tw/us/Clarity_I (read 2026-12-18).",
+                "available": 200,
+                "required": 130
               },
               {
                 "check": "acquisition",
-                "context": "Blasphemy at level 70",
+                "context": "Crystalline Phylactery, Chaos Mastery, Decaying Hex, Convalescence and Sigil of Power supports at level 70",
                 "status": "validated",
-                "source": "poe2db.tw/us/Blasphemy: tier 8, level 26, 60 Spirit per socketed curse (read 2026-12-13).",
+                "source": "Pinned src/generated/poe2/tree-geometry.json Lich ascendancy (Crystalline Phylactery); poe2db.tw/us/Chaos_Mastery (tier 5, item level 55), Decaying_Hex (tier 3, item level 33), Convalescence (level 10, 30 Spirit, Uncut Spirit Gem Level 4), Sigil_of_Power (level 1, granted by the Chiming Staff), Magnified_Area_II (tier 3, item level 33), Prolonged_Duration_II (tier 3, item level 33) (read 2026-12-13 and 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "support-compatibility",
-                "context": "Magnified Area II on the Blasphemy curse and Contagion",
+                "context": "Chaos Mastery on Essence Drain; Decaying Hex on Despair; Prolonged Duration II on Convalescence and Sigil of Power; Magnified Area II on Sigil of Power; Blasphemy with Temporal Chains, Ritualistic Curse, Slow Potency and Magnified Area II",
                 "status": "validated",
-                "source": "poe2db.tw/us/Magnified_Area_II supports area skills; Temporal Chains and Contagion are area skills; support gems can be used in more than one skill (read 2026-12-13).",
+                "source": "poe2db.tw/us pages (read 2026-12-13 and 2026-12-18): Chaos Mastery supports chaos skills (+1 to level of supported chaos skills); Decaying Hex supports curse skills and triggers Profane Decay on each cursed target; Prolonged Duration II supports duration skills (35% more duration, 120% cost multiplier); Magnified Area II supports area skills; Convalescence is a duration buff, and Sigil of Power is an area duration skill; support gems can be used in more than one skill. Pinned RePoE 1.0.0.2.4 tags agree.",
                 "satisfied": true
               },
               {
                 "check": "target",
                 "context": "two curses need Whispers of Doom",
                 "status": "validated",
-                "source": "poe2db.tw/us/Whispers_of_Doom: an additional curse, and doubled curse activation delay; the default limit is one curse per target (read 2026-12-13).",
+                "source": "poe2db.tw/us/Whispers_of_Doom: an additional curse and doubled curse activation delay; the default limit is one curse per target (read 2026-12-13).",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 70 holds 93/93 passive points.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Greater Jeweller’s Orb)",
+                "context": "Essence Drain (Perfect, 5); Contagion, Despair, Dark Effigy and the Blasphemy + Temporal Chains group (Greater, 4 each); Withering Presence, Convalescence and Sigil of Power (fresh, 2 each)",
                 "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
-                "available": 4,
-                "required": 4
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; drop levels 25/45/65. Essence Drain uses five supports (Perfect Orb); Contagion, Despair, Dark Effigy and the Temporal Chains group with Blasphemy plus three supports each use four (Greater Orbs); Withering Presence (Prolonged Duration II, Clarity I), Convalescence (Prolonged Duration II) and Sigil of Power (Magnified Area II, Prolonged Duration II) each use two supports and fit fresh gems. Orb tiers are authored targets, not observed drops; keep lower links until they drop. 2026-12-18 and 2026-12-19 owner-supplied offline profiles imported under .cache/evidence/poe2/essence-drain-lich (local, raw codes not committed) show common four- and five-support links but not orb ownership.",
+                "available": 5,
+                "required": 5
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Withering Presence 30 + Clarity I 10 + Convalescence 30 + Blasphemy 60 = 130 plus Sigil of Power 0 at level 70",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets; Sigil of Power reserves 0 Spirit and is cast from the Chiming Staff in set II; Convalescence must stay active in both weapon sets. poe2db.tw/us/Sigil_of_Power, Clarity_I, Blasphemy and Convalescence (read 2026-12-18).",
+                "available": 200,
+                "required": 130
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 70",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 70 with mod levels at or below ilvl 70 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 23 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes. Flat totals Str 12 / Dex 12 / Int 188 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 91; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Crystalline Phylactery basic jewel and tree Jewel Socket 47055",
+                "status": "validated",
+                "source": "Pinned tree geometry: Crystalline Phylactery doubles a socketed non-Unique Basic Jewel and Jewel Socket 47055 is a separate tree socket. Authored target: non-unique Sapphire basic jewel with 18% increased maximum Energy Shield (JewelEnergyShield, level 1, 12-18% range, intjewel weight 1; pinned PoB2 ModJewel.lua; doubled to 36%). The PoB2 and Build Planner exports only encode gear and charm slots, so neither jewel is exported; socket them manually in game. Read 2026-12-18.",
+                "satisfied": true
               }
             ]
           }
@@ -1759,19 +2066,19 @@
         {
           "id": "endgame-es",
           "level": 85,
-          "label": "Eternal Life and Crystalline Phylactery",
-          "summary": "Finish Eternal Life and Crystalline Phylactery, which protect life while Energy Shield remains and double a socketed jewel. Refund Night’s Bite and Open Mind; invest the eighteen points in recharge, Energy Shield, Heavy Buffer and Withered Effect. Wither Away applies Withered for eight seconds to nearby unwithered enemies and improves magnitude by 20%. Add Chaos Mastery using a Perfect Jeweller’s Orb.",
+          "label": "Rupture the Soul and the curse wheel",
+          "summary": "Run the fourth trial at level 75 for Rupture the Soul: cursed enemies you or your allies kill have a 33% chance to explode for a quarter of their maximum life as chaos damage, and Curse Area sits on the path. Finish the Spiral cluster and the curse area wheel, buy the jewel socket, and upgrade links: Clarity II and Chaos Mastery on Withering Presence, Cooldown Recovery II on Convalescence and Rapid Casting II on Sigil of Power.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain II",
+                "Chain III",
                 "Considered Casting",
                 "Swift Affliction II",
                 "Chaos Mastery",
-                "Arcane Surge"
+                "Acrimony"
               ]
             },
             {
@@ -1780,7 +2087,8 @@
                 "Contagion",
                 "Unleash",
                 "Magnified Area II",
-                "Rapid Casting II"
+                "Rapid Casting II",
+                "Chaotic Freeze"
               ]
             },
             {
@@ -1788,7 +2096,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Focused Curse",
+                "Cursed Ground",
+                "Decaying Hex",
                 "Efficiency II"
               ]
             },
@@ -1796,35 +2105,37 @@
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
+                "Overabundance II",
+                "Urgent Totems II",
                 "Concentrated Area",
-                "Rapid Casting II"
+                "Controlled Destruction"
               ]
             },
             {
               "slot": "Blasphemy",
               "gems": [
-                "Temporal Chains",
                 "Blasphemy",
+                "Temporal Chains",
+                "Ritualistic Curse",
+                "Slow Potency",
                 "Magnified Area II"
               ]
             },
             {
               "slot": "Wither",
               "gems": [
-                "Withering Presence"
+                "Withering Presence",
+                "Prolonged Duration II",
+                "Clarity II",
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
-                "Convalescence"
-              ]
-            },
-            {
-              "slot": "Swarm",
-              "gems": [
-                "Ravenous Swarm"
+                "Convalescence",
+                "Prolonged Duration II",
+                "Cooldown Recovery II"
               ]
             },
             {
@@ -1833,16 +2144,20 @@
                 2
               ],
               "gems": [
-                "Sigil of Power"
+                "Sigil of Power",
+                "Magnified Area II",
+                "Prolonged Duration II",
+                "Rapid Casting II"
               ]
             }
           ],
-          "watch": "Crystalline Phylactery doubles the socketed jewel’s effect but adds 50% more mana cost without Energy Shield. Keep chaos resistance because damage bypassing Energy Shield can still move life under Eternal Life. Defer the two refunds until the Wither Away route is affordable.",
+          "watch": "Rupture the Soul only triggers on cursed enemies killed by you or allies in your Presence, so keep Despair on rares and Temporal Chains in Blasphemy before the pack dies. The ascendancy order is Soulless Form, Eternal Life, Crystalline Phylactery and Rupture the Soul; no ascendancy or passive respec is needed for this route. Crystalline Phylactery doubles a non-unique Sapphire basic jewel with 18% increased maximum Energy Shield; the jewel and tree Jewel Socket 47055 are not carried by the exports. Keep Energy Shield above zero for Crystalline Phylactery's 50% mana cost penalty. Clarity II raises Withering Presence's Spirit cost to 50.",
           "goals": [
-            "Run the fourth trial at level 75 and take Crystalline Phylactery.",
-            "Refund Night's Bite and Open Mind, then take the Withered Effect smalls and Wither Away.",
-            "Socket a maximum Energy Shield jewel in the phylactery.",
-            "Keep Convalescence active in both weapon sets while the staff swap is part of your rotation."
+            "Run the fourth trial as soon as level 75 is reached and take Rupture the Soul with Curse Area before this checkpoint.",
+            "Finish the Spiral cluster and the Curse Area wheel, and buy the jewel socket.",
+            "Upgrade Withering Presence to Clarity II and add Chaos Mastery; add Cooldown Recovery II to Convalescence and Rapid Casting II to Sigil of Power.",
+            "Keep 140 Spirit reserved at 205 available: Withering Presence 50 (30 + Clarity II 20) + Convalescence 30 + Blasphemy 60.",
+            "Keep a non-unique Sapphire basic jewel with 18% increased maximum Energy Shield socketed manually in Crystalline Phylactery; the exports do not carry tree jewels."
           ],
           "lookFor": [
             {
@@ -1878,40 +2193,69 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 85",
+                "context": "weapon set 1 / Spirit: Withering Presence 30 + Clarity II 20 + Convalescence 30 + Blasphemy 60 = 140 at level 85",
                 "status": "inferred",
-                "source": "Pinned quest Spirit 100 plus authored body 35 + amulet 50 + ring 20 = 205. Requirement 150.",
+                "source": "Pinned quest Spirit 100 plus authored body +55 (IncreasedSpirit7, +54-56 range) and amulet +50 (IncreasedSpirit5, +47-50 range) = 205. Withering Presence 30 + Clarity II 20 (additional reservation) + Convalescence 30 + Blasphemy 60 = 140. Sigil of Power reserves 0. poe2db.tw/us/Clarity_II (read 2026-12-18).",
                 "available": 205,
-                "required": 150
+                "required": 140
               },
               {
                 "check": "acquisition",
-                "context": "Wither Away and the refunded nodes at level 85",
+                "context": "Rupture the Soul, Clarity II, Cooldown Recovery II and Rapid Casting II at level 85",
                 "status": "validated",
-                "source": "Pinned tree: Wither Away (44373) is three points from the allocated chaos wheel through the two Withered Effect smalls (26762, 35380); Night's Bite (56466) and Open Mind (59636) only affect hits and mana regeneration. poe2db.tw/us/Chaos_Mastery plus the fifth Essence Drain slot from a Perfect Jeweller's Orb (read 2026-12-13).",
+                "source": "Pinned src/generated/poe2/tree-geometry.json Lich ascendancy (Rupture the Soul and Curse Area); poe2db.tw/us/Clarity_II (tier 4, item level 45, additional reservation 20 Spirit), Cooldown_Recovery_II (tier 4, item level 45), Rapid_Casting_II (tier 4, item level 45), Chaos_Mastery (tier 5, item level 55) (read 2026-12-13 and 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "respec",
-                "context": "two refunds and eighteen allocations between level 70 and 85",
+                "context": "no respec at this step",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs ordered tree delta (92 - 2 + 18 = 108); the 1.0 gold cost of a refund is UNKNOWN at the pin.",
+                "source": "scripts/builds-poe2/verify.mjs ordered tree delta; level 85 holds 108/108 passive points.",
                 "satisfied": true
               },
               {
                 "check": "skill-dependency",
-                "context": "Wither Away depends on Withering Presence or another Withered source",
+                "context": "Rupture the Soul triggers on cursed enemies killed in your Presence; Wither Away depends on a Withered source",
                 "status": "validated",
-                "source": "poe2db.tw/us/Withering_Presence withers enemies in your Presence; the Wither Away notable withers enemies that enter it (read 2026-12-13).",
+                "source": "poe2db.tw/us/Rupture_the_Soul (cursed enemies killed by you or allies in your Presence have a 33% chance to explode for a quarter of maximum life as chaos damage); poe2db.tw/us/Withering_Presence withers enemies in your Presence and Wither_Away withers enemies that enter it (read 2026-12-18).",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "context": "Essence Drain (Perfect, 5); Contagion, Despair, Dark Effigy and the Blasphemy + Temporal Chains group (Greater, 4 each); Withering Presence and Sigil of Power (Lesser, 3 each); Convalescence (fresh, 2)",
                 "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; drop levels 25/45/65. Essence Drain uses five supports (Perfect Orb); Contagion, Despair, Dark Effigy and the Temporal Chains group with Blasphemy plus three supports each use four (Greater Orbs); Withering Presence (Prolonged Duration II, Clarity II, Chaos Mastery) and Sigil of Power (Magnified Area II, Prolonged Duration II, Rapid Casting II) each use three supports (Lesser Orbs); Convalescence uses two and fits a fresh gem. Orb tiers are authored targets, not observed drops; 2026-12-18 and 2026-12-19 owner-supplied offline profiles imported under .cache/evidence/poe2/essence-drain-lich (local, raw codes not committed) show common four- and five-support links but not orb ownership.",
                 "available": 5,
                 "required": 5
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Withering Presence 30 + Clarity II 20 + Convalescence 30 + Blasphemy 60 = 140 plus Sigil of Power 0 at level 85",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets; Sigil of Power reserves 0 Spirit and is cast from the Chiming Staff in set II; Convalescence must stay active in both weapon sets. poe2db.tw/us/Sigil_of_Power, Clarity_II, Blasphemy and Convalescence (read 2026-12-18).",
+                "available": 205,
+                "required": 140
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Essence Drain with Chain III, Considered Casting, Swift Affliction II, Chaos Mastery and Acrimony; Contagion with Unleash, Magnified Area II, Rapid Casting II and Chaotic Freeze; Despair with Heightened Curse, Cursed Ground, Decaying Hex and Efficiency II; Dark Effigy with Overabundance II, Urgent Totems II, Concentrated Area and Controlled Destruction; Temporal Chains in Blasphemy with Ritualistic Curse, Slow Potency and Magnified Area II; Withering Presence with Prolonged Duration II, Clarity II and Chaos Mastery; Convalescence with Prolonged Duration II and Cooldown Recovery II; Sigil of Power with Magnified Area II, Prolonged Duration II and Rapid Casting II",
+                "status": "validated",
+                "source": "poe2db.tw/us pages and pinned RePoE 1.0.0.2.4 / PoB2 v0.26.0 support types (read 2026-12-18): all supports match their skill tags and restrictions (Efficiency II cannot support Spirit-reserving skills, so it sits only on self-cast Despair; Clarity I/II support persistent buff skills; Overabundance II supports limit skills; Urgent Totems II supports totem skills; Chaotic Freeze supports non-ailment chaos DoT spells; Cooldown Recovery II supports cooldown skills).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 85",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 85 with mod levels at or below ilvl 85 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 27 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes. Flat totals Str 12 / Dex 12 / Int 214 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 121; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Crystalline Phylactery basic jewel and tree Jewel Socket 47055",
+                "status": "validated",
+                "source": "Pinned tree geometry: Crystalline Phylactery doubles a socketed non-Unique Basic Jewel and Jewel Socket 47055 is a separate tree socket. Authored target: non-unique Sapphire basic jewel with 18% increased maximum Energy Shield (JewelEnergyShield, level 1, 12-18% range, intjewel weight 1; pinned PoB2 ModJewel.lua; doubled to 36%). The PoB2 and Build Planner exports only encode gear and charm slots, so neither jewel is exported; socket them manually in game. Read 2026-12-18.",
+                "satisfied": true
               }
             ]
           }
@@ -1920,18 +2264,18 @@
           "id": "endgame-minmax",
           "level": 100,
           "label": "Level 100 min-max",
-          "summary": "The level-100 target is the same shell at the top of its range: a +3 chaos wand with cast speed, a Chiming Staff with 100% increased Spell Damage in the second set, a doubled maximum Energy Shield jewel and 20% quality on Essence Drain, Contagion and Despair. Dark Entries (+1 to all chaos skills) and Patient Barrier (50% maximum Energy Shield, 20% slower recharge start) are the last two notables.",
+          "summary": "The level-100 target finishes the remaining curse effect and mana efficiency nodes and reaches 123 passive points: Efficient Casting, Insightfulness, Lingering Whispers and Master of Hexes. Keep the same eight ascendancy points and max the main links with 20% quality on Essence Drain, Contagion and Despair; a +3 chaos wand, a 90% more Spell Damage Chiming Staff in set II, and a doubled Energy Shield jewel in Crystalline Phylactery are the last gear goals.",
           "main": "Essence Drain",
           "gems": [
             {
               "slot": "Essence Drain",
               "gems": [
                 "Essence Drain",
-                "Chain II",
+                "Chain III",
                 "Considered Casting",
                 "Swift Affliction II",
                 "Chaos Mastery",
-                "Arcane Surge"
+                "Acrimony"
               ]
             },
             {
@@ -1940,7 +2284,8 @@
                 "Contagion",
                 "Unleash",
                 "Magnified Area II",
-                "Rapid Casting II"
+                "Rapid Casting II",
+                "Chaotic Freeze"
               ]
             },
             {
@@ -1948,7 +2293,8 @@
               "gems": [
                 "Despair",
                 "Heightened Curse",
-                "Focused Curse",
+                "Cursed Ground",
+                "Decaying Hex",
                 "Efficiency II"
               ]
             },
@@ -1956,35 +2302,37 @@
               "slot": "Effigy",
               "gems": [
                 "Dark Effigy",
-                "Chaos Mastery",
+                "Overabundance II",
+                "Urgent Totems II",
                 "Concentrated Area",
-                "Rapid Casting II"
+                "Controlled Destruction"
               ]
             },
             {
               "slot": "Blasphemy",
               "gems": [
-                "Temporal Chains",
                 "Blasphemy",
+                "Temporal Chains",
+                "Ritualistic Curse",
+                "Slow Potency",
                 "Magnified Area II"
               ]
             },
             {
               "slot": "Wither",
               "gems": [
-                "Withering Presence"
+                "Withering Presence",
+                "Prolonged Duration II",
+                "Clarity II",
+                "Chaos Mastery"
               ]
             },
             {
               "slot": "Defence",
               "gems": [
-                "Convalescence"
-              ]
-            },
-            {
-              "slot": "Swarm",
-              "gems": [
-                "Ravenous Swarm"
+                "Convalescence",
+                "Prolonged Duration II",
+                "Cooldown Recovery II"
               ]
             },
             {
@@ -1993,16 +2341,20 @@
                 2
               ],
               "gems": [
-                "Sigil of Power"
+                "Sigil of Power",
+                "Magnified Area II",
+                "Prolonged Duration II",
+                "Rapid Casting II"
               ]
             }
           ],
-          "watch": "Add quality for damage uptime and curse effect. Patient Barrier trades 20% slower recharge start for 50% more Energy Shield; if recharge limits survival, keep its three points in recharge smalls and take Dark Entries alone. Do not trade Energy Shield for spell damage: Eldritch Empowerment spends it on each cast.",
+          "watch": "Do not trade Energy Shield for spell damage: Eternal Life protects life only while Energy Shield remains, and Heavy Buffer plus Soulless Form still let damage bypass it. Keep chaos resistance because bypassed damage can move life; keep capped elemental resistance. Mana costs stay life-based through Soulless Form: keep a mana flask and watch Heightened Curse + Decaying Hex plus Crystalline Phylactery's 50% mana cost penalty when Energy Shield is empty.",
           "goals": [
-            "Take Dark Entries for +1 to all chaos skills before any further spell damage.",
-            "Take Patient Barrier only if the Energy Shield pool, not the recharge start, is the limiter.",
-            "Push Essence Drain, Contagion and Despair to 20% quality before buying another damage roll.",
-            "Keep chaos resistance capped with Eternal Life allocated."
+            "Take Efficient Casting, Insightfulness, Lingering Whispers and Master of Hexes.",
+            "Keep 20% quality on Essence Drain, Contagion and Despair before buying more damage.",
+            "Keep 140 Spirit reserved with Clarity II, Convalescence and Blasphemy.",
+            "Keep chaos resistance capped and stay behind Energy Shield with Eternal Life allocated.",
+            "Keep a non-unique Sapphire basic jewel with 18% increased maximum Energy Shield socketed manually in Crystalline Phylactery; the exports do not carry tree jewels."
           ],
           "lookFor": [
             {
@@ -2024,7 +2376,7 @@
               "slot": "ring",
               "mods": [
                 "chaos resistance",
-                "Spirit",
+                "mana",
                 "life"
               ]
             }
@@ -2040,33 +2392,62 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Withering + Convalescence + Ravenous Swarm + Blasphemy / Spirit at level 100",
+                "context": "weapon set 1 / Spirit: Withering Presence 30 + Clarity II 20 + Convalescence 30 + Blasphemy 60 = 140 at level 100",
                 "status": "inferred",
-                "source": "Pinned quest Spirit 100 plus authored body 40 + amulet 55 + ring 22 = 217. Requirement 150.",
-                "available": 217,
-                "required": 150
+                "source": "Pinned quest Spirit 100 plus authored body +60 (IncreasedSpirit8, +57-61 range) and amulet +50 (IncreasedSpirit5, +47-50 range) = 210. Withering Presence 30 + Clarity II 20 + Convalescence 30 + Blasphemy 60 = 140. Sigil of Power reserves 0. poe2db.tw/us/Clarity_II (read 2026-12-18).",
+                "available": 210,
+                "required": 140
               },
               {
                 "check": "acquisition",
-                "context": "Dark Entries and Patient Barrier at level 100",
+                "context": "Efficient Casting, Insightfulness, Lingering Whispers and Master of Hexes at level 100",
                 "status": "validated",
-                "source": "Pinned tree: Dark Entries (+1 level of all chaos skills) is five points from the allocated chaos wheel; Patient Barrier is three points from the allocated Energy Shield wheel (read 2026-12-13).",
+                "source": "Pinned tree geometry: Efficient Casting (16790), Insightfulness (116), Lingering Whispers (16499) and Master of Hexes (40345) are reachable from the level-85 allocations; poe2db.tw/us pages for the passives (read 2026-12-18). The supplied evidence set is 340 profiles (157 SSF, 165 trade, 18 unknown mode; all patch 1.0.0 / conquerors-of-wraeclast, treeVersion 1_0; source/snapshot/variant/character metadata unknown; levels 21-99 only, 13 at 21-29, 95 at 92-99, none at 100); campaign steps below 21 are inferred.",
                 "satisfied": true
               },
               {
                 "check": "respec",
                 "context": "no further refunds; 15 points from 85 to 100",
                 "status": "validated",
-                "source": "scripts/builds-poe2/verify.mjs point budget: 123 nodes at level 100 with 24 campaign points.",
+                "source": "scripts/builds-poe2/verify.mjs point budget: 123 nodes at level 100 with 24 campaign points; ordered tree delta has no refunds.",
                 "satisfied": true
               },
               {
                 "check": "socket-capacity",
-                "context": "Essence Drain support slots (Perfect Jeweller’s Orb)",
+                "context": "Essence Drain (Perfect, 5); Contagion, Despair, Dark Effigy and the Blasphemy + Temporal Chains group (Greater, 4 each); Withering Presence and Sigil of Power (Lesser, 3 each); Convalescence (fresh, 2)",
                 "status": "inferred",
-                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five. The orb tier is an authored target, not an observed acquisition. Sources: https://guides-factory.com/guides/poe2-skill-gems-guide (1.0.0, updated 2026-12-07, read 2026-12-13) and https://game8.co/games/Path-of-Exile-2/archives/489077 (read 2026-12-13).",
+                "source": "A fresh skill gem has two support slots; Lesser, Greater and Perfect Jeweller's Orbs raise it to three, four and five; drop levels 25/45/65. Essence Drain uses five supports (Perfect Orb); Contagion, Despair, Dark Effigy and the Temporal Chains group with Blasphemy plus three supports each use four (Greater Orbs); Withering Presence and Sigil of Power each use three supports (Lesser Orbs); Convalescence uses two supports and fits a fresh gem. Orb tiers are authored targets, not observed drops. 2026-12-18 and 2026-12-19 owner-supplied offline profiles imported under .cache/evidence/poe2/essence-drain-lich (local, raw codes not committed) show common four- and five-support links but not orb ownership.",
                 "available": 5,
                 "required": 5
+              },
+              {
+                "check": "reservation",
+                "context": "weapon set 2 / Spirit: Withering Presence 30 + Clarity II 20 + Convalescence 30 + Blasphemy 60 = 140 plus Sigil of Power 0 at level 100",
+                "status": "inferred",
+                "source": "Persistent reservations are shared across weapon sets; Sigil of Power reserves 0 Spirit and is cast from the Chiming Staff in set II; Convalescence must stay active in both weapon sets. poe2db.tw/us/Sigil_of_Power, Clarity_II, Blasphemy and Convalescence (read 2026-12-18).",
+                "available": 210,
+                "required": 140
+              },
+              {
+                "check": "support-compatibility",
+                "context": "Essence Drain with Chain III, Considered Casting, Swift Affliction II, Chaos Mastery and Acrimony; Contagion with Unleash, Magnified Area II, Rapid Casting II and Chaotic Freeze; Despair with Heightened Curse, Cursed Ground, Decaying Hex and Efficiency II; Dark Effigy with Overabundance II, Urgent Totems II, Concentrated Area and Controlled Destruction; Temporal Chains in Blasphemy with Ritualistic Curse, Slow Potency and Magnified Area II; Withering Presence with Prolonged Duration II, Clarity II and Chaos Mastery; Convalescence with Prolonged Duration II and Cooldown Recovery II; Sigil of Power with Magnified Area II, Prolonged Duration II and Rapid Casting II",
+                "status": "validated",
+                "source": "poe2db.tw/us pages and pinned RePoE 1.0.0.2.4 / PoB2 v0.26.0 support types (read 2026-12-18): all supports match their skill tags and restrictions (Efficiency II cannot support Spirit-reserving skills, so it sits only on self-cast Despair; Clarity I/II support persistent buff skills; Overabundance II supports limit skills; Urgent Totems II supports totem skills; Chaotic Freeze supports non-ailment chaos DoT spells; Cooldown Recovery II supports cooldown skills).",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "authored gear bases, gem attributes and attribute choices at character level 100",
+                "status": "validated",
+                "source": "Pinned PoB2 v0.26.0 Bases requirements, TreeData/1_0 Witch base attributes 7/7/15, Gems.lua requirement weights and CalcTools.getGemStatRequirement at resolved active-gem levels; authored gear uses legal 1.0 bases at or below character level 100 with mod levels at or below ilvl 100 (pinned ModItem.lua weights and ranges); tree.attributeOverrides assigns 29 Attribute nodes assigned to Intelligence; Stellar Amulet implicit +5 all attributes; Insightfulness adds 6% increased Intelligence on top of the listed flat 328. Flat totals Str 12 / Dex 12 / Int 328 meet maximum gear/gem requirements Str 0 / Dex 0 / Int 121; poe2db +5 support requirements are met by base attributes.",
+                "satisfied": true
+              },
+              {
+                "check": "equipment-requirement",
+                "context": "Crystalline Phylactery basic jewel and tree Jewel Socket 47055",
+                "status": "validated",
+                "source": "Pinned tree geometry: Crystalline Phylactery doubles a socketed non-Unique Basic Jewel and Jewel Socket 47055 is a separate tree socket. Authored target: non-unique Sapphire basic jewel with 18% increased maximum Energy Shield (JewelEnergyShield, level 1, 12-18% range, intjewel weight 1; pinned PoB2 ModJewel.lua; doubled to 36%). The PoB2 and Build Planner exports only encode gear and charm slots, so neither jewel is exported; socket them manually in game. Read 2026-12-18.",
+                "satisfied": true
               }
             ]
           }
@@ -2076,49 +2457,51 @@
   },
   "ascendancyOrder": [
     {
-      "node": "eldritch-empowerment",
+      "node": "soulless-form",
       "award": 1
     },
     {
-      "node": "soulless-form",
+      "node": "eternal-life",
       "award": 2
     },
     {
-      "node": "eternal-life",
+      "node": "crystalline-phylactery",
       "award": 3
     },
     {
-      "node": "crystalline-phylactery",
+      "node": "rupture-the-soul",
       "award": 4
     }
   ],
   "guide": {
     "summary": {
-      "text": "Apply Despair before Contagion and Essence Drain so dying enemies spread the curses and both debuffs. Contagion grows stronger with each spread, up to 300% more damage. Dark Effigy only attacks targets already carrying a chaos debuff. Eldritch Empowerment and the later Lich passives make Energy Shield and mana management essential.",
+      "text": "Apply Despair before Contagion and Essence Drain so dying enemies spread the curses and both debuffs. Contagion grows stronger with each spread, up to 300% more damage. Dark Effigy only attacks targets already carrying a chaos debuff. Soulless Form removes inherent mana regeneration and regenerates mana from maximum life; Eternal Life protects life behind Energy Shield and Crystalline Phylactery doubles a socketed jewel.",
       "facts": [
         "Contagion spreads on death and carries curses and other chaos DoTs with it, which is why the curse goes down before the DoTs.",
         "From maps, Despair is self-cast and Blasphemy carries Temporal Chains; the aura curse has 41-47% less magnitude and costs 60 Spirit.",
-        "The build reserves Spirit for Withering Presence (30), Convalescence (30), Ravenous Swarm (30) and Blasphemy (60 for one curse)."
+        "The endgame Spirit plan reserves Withering Presence 30 + Clarity II 20, Convalescence 30 and Blasphemy 60: 140 total.",
+        "The 24 campaign weapon-set passive points are not authored in these checkpoints or exports; spend them manually on Energy Shield and chaos nodes for set I and keep set II for the Chiming Staff."
       ]
     },
     "leveling": {
-      "text": "Start with Contagion and Unearth until Essence Drain at 6. Apply both debuffs to the same target. Use Chain I, Rapid Casting I and Unleash as support gems become available; Considered Casting needs item level 16. Jeweller’s Orbs unlock additional support sockets. Activate Withering Presence at 10 with 30 Spirit, then Convalescence once another 30 Spirit is available. Despair and Dark Effigy arrive at 31; Whispers of Doom at 45 adds a curse but doubles its delay. Save Blasphemy for maps.",
+      "text": "Start with Contagion until Essence Drain unlocks at 6. Take the Spell Damage path through Raw Power and Principal Infusion, then Lingering Horror and Void. Use Chain I and Rapid Casting I early; Chain II, Considered Casting, Acrimony and Swift Affliction II arrive as item-level supports become available. Activate Withering Presence at 10 with 30 Spirit. Take Soulless Form at the first trial and Eternal Life at the second. Despair and Dark Effigy arrive at 31; Whispers of Doom at 45 unlocks two curses, and Temporal Chains moves into Blasphemy with Slow Potency once 90 Spirit is available.",
       "facts": [
         "Contagion first, Essence Drain second: the spread happens when the affected enemy dies and copies both debuffs.",
-        "Withering Presence is level 10 and 30 Spirit; it cannot be part of the level-1 or level-7 loadout.",
-        "Blasphemy is 60 Spirit per curse and arrives in maps, not in the campaign."
+        "Withering Presence is level 10 and 30 Spirit from an Uncut Spirit Gem (Level 4), matching the +30 Spirit Act 1 reward; it cannot be part of the level-1 or level-7 loadout.",
+        "Blasphemy is level 26 and 60 Spirit per socketed curse from an Uncut Spirit Gem (Level 8); Withering Presence 30 + Blasphemy 60 = 90 fits the 100 Spirit available at level 45, while Convalescence waits for maps."
       ]
     },
     "maps": {
-      "text": "Invest in Void for cursed enemies, then Energy Shield and recharge to sustain Eldritch Empowerment. Heightened Curse and Chaos Mastery need item level 55; add Chaos Mastery to Essence Drain once its fifth support slot opens at 85. At 70, aim for 193 Spirit to reserve the three 30-Spirit buffs and 60-Spirit Blasphemy. Drop Ravenous Swarm before Convalescence if short. Eternal Life comes after the third trial in this route.",
+      "text": "Invest in Energy Shield, Enhanced Barrier and the curse clusters while the tree reaches Wither Away and Pure Chaos. Heightened Curse, Chaos Mastery and Chain III need item level 55; add Chaos Mastery to Essence Drain with a Perfect Jeweller's Orb at 70. At 70, aim for 200 Spirit to reserve Withering Presence with Clarity, Convalescence and Blasphemy; drop Convalescence before Blasphemy if short. Crystalline Phylactery comes after the third trial and doubles the socketed basic jewel's effect.",
       "facts": [
         "Void only pays on cursed enemies: Despair goes down first on every rare.",
         "Blasphemy costs 60 Spirit for one curse and its curse has 41-47% less magnitude.",
-        "Chaos Mastery and Heightened Curse are item level 55 supports and do not exist before maps."
+        "Chaos Mastery, Heightened Curse and Chain III are item level 55 and do not exist before maps.",
+        "Gear checkpoints are authored rare targets, not observed drops; the 340 supplied 1.0 profiles are 157 SSF, 165 trade and 18 unknown mode, so self-found characters should keep lower affix tiers until they drop."
       ]
     },
     "bossing": {
-      "text": "Cast Despair before the boss reaches you. Focused Curse keeps the delay at 1.5 seconds after Whispers of Doom. Apply Contagion and Essence Drain before placing eight-second Dark Effigy. Use Sigil of Power from set II’s Chiming Staff, spend mana to build its stages, then swap back. Refresh Essence Drain before its four-second base duration ends. Maintain Temporal Chains and use Convalescence when Energy Shield breaks; keep it active in both sets.",
+      "text": "Cast Despair before the boss reaches you. Focused Curse keeps its delay at 1.5 seconds through the campaign; from maps, Whispers of Doom doubles the delay to 3 seconds once Cursed Ground and Efficiency II replace it, so pre-cast Despair early. Apply Contagion and Essence Drain before placing Dark Effigy, and keep Temporal Chains in Blasphemy so it applies while you cast. Place Sigil of Power with set II's Chiming Staff, stand inside and spend mana for stages, then swap back. Refresh Essence Drain before the debuff expires; Swift Affliction II shortens its duration. Use Convalescence when Energy Shield breaks and keep it active in both weapon sets.",
       "facts": [
         "Despair first, then Contagion, then Essence Drain: the effigy needs an existing chaos DoT and the boss needs the curse.",
         "Sigil of Power needs the Chiming Staff in weapon set 2 and the caster standing in the sigil.",
@@ -2151,1143 +2534,1090 @@
       "notes": [
         "Added the missing focus in the wand set and removed the old one-main-hand-slot notes."
       ]
+    },
+    {
+      "season": "conquerors-of-wraeclast",
+      "date": "2026-12-19",
+      "notes": [
+        "Rebuilt progression around Soulless Form, Eternal Life, Crystalline Phylactery and Rupture the Soul: spell damage and curse clusters replace the recharge and Eldritch Empowerment path.",
+        "Updated support links for Essence Drain, Contagion, Despair, Dark Effigy, Temporal Chains in Blasphemy, Withering Presence, Convalescence and Sigil of Power; Ravenous Swarm is removed.",
+        "Temporal Chains moves into Blasphemy at level 45, Convalescence returns at level 70, and the Spirit ledger now uses Clarity I/II on Withering Presence.",
+        "Added Chaos Mastery to Essence Drain with a Perfect Jeweller's Orb at level 70 and finished the level-100 tree with Efficient Casting, Insightfulness, Lingering Whispers and Master of Hexes.",
+        "Re-authored gear to legal 1.0 bases and affixes, added explicit attribute choices for every checkpoint, and moved Spirit to legal body and amulet rolls."
+      ]
     }
   ],
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "gear": {
     "campaign-contagion": [
       {
         "slot": "Weapon 1",
         "base": "Withered Wand",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
         "mods": [
-          "15% increased Spell Damage",
-          "+8 to maximum Mana"
-        ]
+          "20% more Spell Damage"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 2",
         "base": "Twig Focus",
         "mods": [
-          "+10 to maximum Energy Shield",
-          "+5 to maximum Mana"
+          "10% more Spell Damage",
+          "9% increased Cast Speed"
         ],
         "rarity": "MAGIC",
-        "ilvl": 3,
+        "ilvl": 1,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
         "base": "Shabby Hood",
+        "mods": [],
         "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "+8 to maximum Energy Shield"
-        ]
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Tattered Robe",
-        "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
         "mods": [
           "+10 to maximum Energy Shield"
-        ]
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
         "base": "Torn Gloves",
+        "mods": [],
         "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "+5 to maximum Mana"
-        ]
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
         "base": "Straw Sandals",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
         "mods": [
           "10% increased Movement Speed"
-        ]
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Linen Belt",
+        "mods": [],
         "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "+10 to maximum Life",
-          "Has 1 Charm Slot"
-        ]
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
         "base": "Azure Amulet",
-        "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
         "mods": [
           "+10 to maximum Mana"
-        ]
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Iron Ring",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "+10% to Cold Resistance"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 1,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Lazuli Ring",
+        "mods": [],
         "rarity": "NORMAL",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "+10 to maximum Mana"
-        ]
+        "ilvl": 1,
+        "budget": "authored"
       }
     ],
     "campaign-drain": [
       {
         "slot": "Weapon 1",
         "base": "Withered Wand",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
         "mods": [
-          "25% increased Spell Damage",
-          "+1 to Level of all Chaos Spell Skills"
-        ]
+          "22% more Spell Damage",
+          "10% increased Cast Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 2",
         "base": "Woven Focus",
         "mods": [
-          "+15 to maximum Energy Shield",
-          "+10 to maximum Mana"
+          "11% more Spell Damage",
+          "10% increased Cast Speed"
         ],
         "rarity": "MAGIC",
-        "ilvl": 8,
+        "ilvl": 7,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
         "base": "Twig Circlet",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
         "mods": [
-          "15% increased maximum Energy Shield",
-          "+12% to Cold Resistance"
-        ]
+          "+12 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Tattered Robe",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
+        "base": "Feathered Robe",
         "mods": [
-          "20% increased maximum Energy Shield",
-          "+15 to maximum Life"
-        ]
+          "+15 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Gauze Wraps",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+10 to maximum Mana"
-        ]
+        "base": "Torn Gloves",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Frayed Shoes",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
+        "base": "Straw Sandals",
         "mods": [
-          "15% increased Movement Speed",
-          "+10% to Lightning Resistance"
-        ]
+          "10% increased Movement Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Linen Belt",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
         "mods": [
-          "+15 to maximum Life",
-          "Has 1 Charm Slot"
-        ]
+          "+12 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Lapis Amulet",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
+        "base": "Azure Amulet",
         "mods": [
-          "+1 to Level of all Spell Skills"
-        ]
+          "+15 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Iron Ring",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
         "mods": [
-          "+12% to Cold Resistance"
-        ]
+          "+6% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 7,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Lazuli Ring",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "+10 to maximum Mana"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 7,
+        "budget": "authored"
       }
     ],
     "campaign-es": [
       {
         "slot": "Weapon 1",
         "base": "Siphoning Wand",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
           "+1 to Level of all Chaos Spell Skills",
-          "25% increased Spell Damage"
-        ]
+          "13% increased Cast Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Engraved Focus",
+        "base": "Woven Focus",
         "mods": [
-          "+25 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills"
+          "14% more Spell Damage",
+          "13% increased Cast Speed"
         ],
         "rarity": "MAGIC",
-        "ilvl": 19,
+        "ilvl": 15,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
         "base": "Wicker Tiara",
-        "rarity": "RARE",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
-          "20% increased maximum Energy Shield",
-          "+30 to maximum Life",
-          "+18% to Cold Resistance"
-        ]
+          "+20 to maximum Energy Shield",
+          "+12% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Hexer's Robe",
-        "rarity": "RARE",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
-          "35% increased maximum Energy Shield",
-          "+40 to maximum Life",
-          "+18% to Lightning Resistance"
-        ]
+          "+22 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Rope Cuffs",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
+        "base": "Sombre Gloves",
         "mods": [
-          "20% increased maximum Energy Shield"
-        ]
+          "+14 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Laced Boots",
-        "rarity": "RARE",
-        "ilvl": 19,
-        "budget": "authored",
+        "base": "Wrapped Sandals",
         "mods": [
-          "20% increased Movement Speed",
-          "+25 to maximum Life"
-        ]
+          "10% increased Movement Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Wide Belt",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
-          "+25 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+22 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
         "base": "Lunar Amulet",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
-          "+1 to Level of all Chaos Spell Skills"
-        ]
+          "+18 to maximum Mana",
+          "+1 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Sapphire Ring",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
         "mods": [
-          "+20% to Cold Resistance"
-        ]
+          "+10 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 15,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Lazuli Ring",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
-        "mods": [
-          "+15 to maximum Mana"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 15,
+        "budget": "authored"
       }
     ],
     "campaign-trial": [
       {
         "slot": "Weapon 1",
         "base": "Siphoning Wand",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
           "+1 to Level of all Chaos Spell Skills",
-          "30% increased Spell Damage",
-          "18% increased Cast Speed"
-        ]
+          "14% increased Cast Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 2",
         "base": "Tonal Focus",
         "mods": [
-          "+40 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills",
-          "10% increased Cast Speed"
+          "15% more Spell Damage",
+          "14% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 27,
+        "rarity": "MAGIC",
+        "ilvl": 22,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
         "base": "Beaded Circlet",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
-          "30% increased maximum Energy Shield",
-          "+40 to maximum Life",
-          "+20% to Cold Resistance"
-        ]
+          "+25 to maximum Energy Shield",
+          "+12% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Silk Robe",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
-          "45% increased maximum Energy Shield",
-          "+50 to maximum Life",
-          "+20% to Lightning Resistance"
-        ]
+          "+28 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Linen Wraps",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
+        "base": "Stitched Gloves",
         "mods": [
-          "25% increased maximum Energy Shield",
-          "+15 to maximum Life"
-        ]
+          "+20 to maximum Energy Shield"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Threaded Shoes",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
+        "base": "Lattice Sandals",
         "mods": [
-          "25% increased Movement Speed",
-          "+30 to maximum Life",
-          "+15% to Chaos Resistance"
-        ]
+          "15% increased Movement Speed"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Wide Belt",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
-          "+35 to maximum Life",
-          "Has 2 Charm Slots"
-        ]
+          "+32 to maximum Life"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Stellar Amulet",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
+        "base": "Lapis Amulet",
         "mods": [
-          "+1 to Level of all Spell Skills",
-          "+30 to maximum Mana"
-        ]
+          "+26 to maximum Mana",
+          "+1 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Amethyst Ring",
-        "rarity": "RARE",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
-          "+15% to Chaos Resistance",
-          "+20 to maximum Life"
-        ]
+          "+18 to maximum Mana",
+          "+8% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Sapphire Ring",
-        "rarity": "MAGIC",
-        "ilvl": 27,
-        "budget": "authored",
         "mods": [
-          "+20% to Cold Resistance"
-        ]
+          "+10 to maximum Mana"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 22,
+        "budget": "authored"
       }
     ],
     "campaign-curse": [
       {
         "slot": "Weapon 1",
-        "base": "Volatile Wand",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
+        "base": "Siphoning Wand",
         "mods": [
-          "+1 to Level of all Chaos Spell Skills",
-          "35% increased Spell Damage",
-          "20% increased Cast Speed"
-        ]
+          "28% more Spell Damage",
+          "+2 to Level of all Chaos Spell Skills",
+          "16% increased Cast Speed"
+        ],
+        "rarity": "RARE",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 2",
-        "base": "Voodoo Focus",
+        "base": "Tonal Focus",
         "mods": [
-          "+55 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills",
-          "10% increased Cast Speed",
-          "+15% to Cold Resistance"
+          "15% more Spell Damage",
+          "+36 to maximum Mana",
+          "16% increased Cast Speed"
         ],
         "rarity": "RARE",
-        "ilvl": 36,
+        "ilvl": 32,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
         "base": "Chain Tiara",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "35% increased maximum Energy Shield",
+          "+32 to maximum Energy Shield",
           "+45 to maximum Life",
-          "+22% to Cold Resistance"
-        ]
+          "+12% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Keth Raiment",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "50% increased maximum Energy Shield",
-          "+55 to maximum Life",
-          "+22% to Lightning Resistance"
-        ]
+          "+34 to maximum Energy Shield",
+          "+45 to maximum Life",
+          "+12% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
         "base": "Jewelled Gloves",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "30% increased maximum Energy Shield",
-          "+20% to Chaos Resistance"
-        ]
+          "+28 to maximum Energy Shield",
+          "+4% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
         "base": "Silk Slippers",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "25% increased Movement Speed",
-          "+35 to maximum Life",
-          "+18% to Chaos Resistance"
-        ]
+          "15% increased Movement Speed",
+          "+12% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Ornate Belt",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "+40 to maximum Life",
-          "Has 2 Charm Slots",
-          "+20% to Cold Resistance"
-        ]
+          "+45 to maximum Life",
+          "+12% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
         "base": "Stellar Amulet",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "+1 to Level of all Chaos Spell Skills",
           "+30 to Spirit",
-          "+25 to maximum Mana"
-        ]
+          "+1 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Amethyst Ring",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "+18% to Chaos Resistance",
-          "+25 to maximum Life"
-        ]
+          "+45 to maximum Life",
+          "+16% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Topaz Ring",
-        "rarity": "RARE",
-        "ilvl": 36,
-        "budget": "authored",
         "mods": [
-          "+25% to Lightning Resistance",
-          "+25 to maximum Life"
-        ]
+          "+28 to maximum Mana",
+          "+12% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 32,
+        "budget": "authored"
       }
     ],
     "campaign-soulless": [
       {
         "slot": "Weapon 1",
         "base": "Acrid Wand",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
+          "35% more Spell Damage",
           "+2 to Level of all Chaos Spell Skills",
-          "40% increased Spell Damage",
-          "20% increased Cast Speed"
-        ]
+          "19% increased Cast Speed",
+          "+17 to Intelligence"
+        ],
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "Grants Skill: Sigil of Power",
-          "60% increased Spell Damage"
+          "52% more Spell Damage",
+          "30% increased Cast Speed"
         ],
-        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored",
+        "note": "Weapon set 2 Chiming Staff; its implicit grants Sigil of Power."
       },
       {
         "slot": "Weapon 2",
         "base": "Wreath Focus",
         "mods": [
-          "+75 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills",
-          "12% increased Cast Speed",
-          "+20% to Cold Resistance"
+          "18% more Spell Damage",
+          "19% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 50,
+        "rarity": "MAGIC",
+        "ilvl": 45,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
-        "base": "Spiritbone Crown",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
+        "base": "Druidic Circlet",
         "mods": [
-          "40% increased maximum Energy Shield",
-          "+55 to maximum Life",
-          "+25% to Cold Resistance"
-        ]
+          "+38 to maximum Energy Shield",
+          "+85 to maximum Life",
+          "+21% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Votive Raiment",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "60% increased maximum Energy Shield",
-          "+70 to maximum Life",
-          "+25% to Lightning Resistance"
-        ]
+          "+38 to maximum Energy Shield",
+          "+85 to maximum Life",
+          "+16% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Spiral Wraps",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
+        "base": "Pauascale Gloves",
         "mods": [
-          "35% increased maximum Energy Shield",
-          "+22% to Chaos Resistance"
-        ]
+          "+38 to maximum Energy Shield",
+          "+12% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
         "base": "Feathered Sandals",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "30% increased Movement Speed",
-          "+45 to maximum Life",
-          "+20% to Chaos Resistance"
-        ]
+          "20% increased Movement Speed",
+          "+21% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Mail Belt",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "+55 to maximum Life",
-          "Has 2 Charm Slots",
-          "+22% to Cold Resistance"
-        ]
+          "+85 to maximum Life",
+          "+12% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Corona Amulet",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
+        "base": "Stellar Amulet",
         "mods": [
-          "+1 to Level of all Chaos Spell Skills",
-          "+35 to Spirit",
-          "+30 to maximum Mana"
-        ]
+          "+40 to Spirit",
+          "+2 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Amethyst Ring",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "+20% to Chaos Resistance",
-          "+30 to maximum Life"
-        ]
+          "+70 to maximum Mana",
+          "+21% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 50,
-        "budget": "authored",
         "mods": [
-          "+20% to all Elemental Resistances",
-          "+30 to maximum Life"
-        ]
+          "+85 to maximum Life",
+          "+16% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 45,
+        "budget": "authored"
       }
     ],
     "maps-entry": [
       {
         "slot": "Weapon 1",
         "base": "Torture Wand",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "+2 to Level of all Chaos Spell Skills",
-          "45% increased Spell Damage",
-          "22% increased Cast Speed"
-        ]
+          "38% more Spell Damage",
+          "+3 to Level of all Chaos Spell Skills",
+          "20% increased Cast Speed",
+          "+21 to Intelligence"
+        ],
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "Grants Skill: Sigil of Power",
-          "70% increased Spell Damage"
+          "60% more Spell Damage",
+          "30% increased Cast Speed"
         ],
-        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored",
+        "note": "Weapon set 2 Chiming Staff; its implicit grants Sigil of Power."
       },
       {
         "slot": "Weapon 2",
-        "base": "Druidic Focus",
+        "base": "Attuned Focus",
         "mods": [
-          "+100 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills",
-          "14% increased Cast Speed",
-          "+25% to Cold Resistance"
+          "20% more Spell Damage",
+          "20% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 68,
+        "rarity": "MAGIC",
+        "ilvl": 58,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
-        "base": "Cabalist Helm",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
+        "base": "Sandsworn Tiara",
         "mods": [
-          "45% increased maximum Energy Shield",
-          "+65 to maximum Life",
-          "+28% to Cold Resistance",
-          "+20% to Chaos Resistance"
-        ]
+          "+50 to maximum Energy Shield",
+          "+125 to maximum Life",
+          "+26% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
         "base": "Cursespeaker's Robe",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "70% increased maximum Energy Shield",
-          "+80 to maximum Life",
-          "+28% to Lightning Resistance"
-        ]
+          "+50 to maximum Energy Shield",
+          "+125 to maximum Life",
+          "+26% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Cambric Wraps",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
+        "base": "Embroidered Gloves",
         "mods": [
-          "40% increased maximum Energy Shield",
-          "+25% to Chaos Resistance"
-        ]
+          "+52 to maximum Energy Shield",
+          "+16% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Sleek Boots",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
+        "base": "Elegant Slippers",
         "mods": [
-          "30% increased Movement Speed",
-          "+55 to maximum Life",
-          "+22% to Chaos Resistance"
-        ]
+          "25% increased Movement Speed",
+          "+16% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Heavy Belt",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "+65 to maximum Life",
-          "Has 2 Charm Slots",
-          "+25% to Cold Resistance"
-        ]
+          "+125 to maximum Life",
+          "+26% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Absent Amulet",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
+        "base": "Stellar Amulet",
         "mods": [
-          "+2 to Level of all Chaos Spell Skills",
-          "+40 to Spirit",
-          "+35 to maximum Mana"
-        ]
+          "+45 to Spirit",
+          "+2 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Oneiric Ring",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "+22% to Chaos Resistance",
-          "+35 to maximum Life",
-          "+15 to Spirit"
-        ]
+          "+90 to maximum Mana",
+          "+16% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 68,
-        "budget": "authored",
         "mods": [
-          "+22% to all Elemental Resistances",
-          "+35 to maximum Life"
-        ]
+          "+80 to maximum Mana",
+          "+26% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 58,
+        "budget": "authored"
       }
     ],
     "maps-es": [
       {
         "slot": "Weapon 1",
-        "base": "Twisted Wand",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "Torture Wand",
         "mods": [
-          "+2 to Level of all Chaos Spell Skills",
-          "50% increased Spell Damage",
-          "25% increased Cast Speed"
-        ]
+          "43% more Spell Damage",
+          "+3 to Level of all Chaos Spell Skills",
+          "22% increased Cast Speed",
+          "+25 to Intelligence"
+        ],
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
         "mods": [
-          "Grants Skill: Sigil of Power",
-          "80% increased Spell Damage"
+          "68% more Spell Damage",
+          "34% increased Cast Speed"
         ],
-        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored",
+        "note": "Weapon set 2 Chiming Staff; its implicit grants Sigil of Power."
       },
       {
         "slot": "Weapon 2",
-        "base": "Sacred Focus",
+        "base": "Druidic Focus",
         "mods": [
-          "+125 to maximum Energy Shield",
-          "+1 to Level of all Chaos Spell Skills",
-          "16% increased Cast Speed",
-          "+25% to Cold Resistance",
-          "+15% to Chaos Resistance"
+          "20% more Spell Damage",
+          "22% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 78,
+        "rarity": "MAGIC",
+        "ilvl": 70,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
-        "base": "Tenebrous Crown",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "Skycrown Tiara",
         "mods": [
-          "50% increased maximum Energy Shield",
-          "+70 to maximum Life",
-          "+30% to Cold Resistance",
-          "+22% to Chaos Resistance"
-        ]
+          "+82 to maximum Energy Shield",
+          "+160 to maximum Life",
+          "+31% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Occultist Mantle",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "River Raiment",
         "mods": [
-          "80% increased maximum Energy Shield",
-          "+90 to maximum Life",
-          "+30 to Spirit",
-          "+30% to Lightning Resistance"
-        ]
+          "+82 to maximum Energy Shield",
+          "+160 to maximum Life",
+          "+50 to Spirit",
+          "+31% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Adorned Wraps",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "Embroidered Gloves",
         "mods": [
-          "45% increased maximum Energy Shield",
-          "+28% to Chaos Resistance"
-        ]
+          "+74 to maximum Energy Shield",
+          "+20% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Ancient Leggings",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "Studded Sandals",
         "mods": [
-          "35% increased Movement Speed",
-          "+65 to maximum Life",
-          "+25% to Chaos Resistance"
-        ]
+          "30% increased Movement Speed",
+          "+20% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Fine Belt",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
         "mods": [
-          "+75 to maximum Life",
-          "Has 3 Charm Slots",
-          "+28% to Cold Resistance"
-        ]
+          "+160 to maximum Life",
+          "+31% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
+        "base": "Stellar Amulet",
         "mods": [
-          "+2 to Level of all Chaos Spell Skills",
-          "+45 to Spirit",
-          "+40 to maximum Mana"
-        ]
+          "+50 to Spirit",
+          "+2 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Oneiric Ring",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
         "mods": [
-          "+25% to Chaos Resistance",
-          "+40 to maximum Life",
-          "+18 to Spirit"
-        ]
+          "+90 to maximum Mana",
+          "+31% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 78,
-        "budget": "authored",
         "mods": [
-          "+25% to all Elemental Resistances",
-          "+40 to maximum Life"
-        ]
+          "+90 to maximum Mana",
+          "+31% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 70,
+        "budget": "authored"
       }
     ],
     "endgame-es": [
       {
         "slot": "Weapon 1",
-        "base": "Twisted Wand",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Torture Wand",
         "mods": [
+          "53% more Spell Damage",
           "+3 to Level of all Chaos Spell Skills",
-          "55% increased Spell Damage",
           "25% increased Cast Speed",
-          "+30 to maximum Mana"
-        ]
+          "+31 to Intelligence"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
         "mods": [
-          "Grants Skill: Sigil of Power",
-          "90% increased Spell Damage"
+          "78% more Spell Damage",
+          "43% increased Cast Speed"
         ],
-        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored",
+        "note": "Weapon set 2 Chiming Staff; its implicit grants Sigil of Power."
       },
       {
         "slot": "Weapon 2",
         "base": "Sacred Focus",
         "mods": [
-          "+145 to maximum Energy Shield",
-          "+2 to Level of all Chaos Spell Skills",
-          "18% increased Cast Speed",
-          "+28% to Cold Resistance",
-          "+18% to Chaos Resistance"
+          "20% more Spell Damage",
+          "25% increased Cast Speed"
         ],
-        "rarity": "RARE",
-        "ilvl": 86,
+        "rarity": "MAGIC",
+        "ilvl": 85,
         "budget": "authored"
       },
       {
         "slot": "Helmet",
-        "base": "Tenebrous Crown",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Kamasan Tiara",
         "mods": [
-          "55% increased maximum Energy Shield",
-          "+80 to maximum Life",
-          "+32% to Cold Resistance",
-          "+25% to Chaos Resistance"
-        ]
+          "+92 to maximum Energy Shield",
+          "+160 to maximum Life",
+          "+41% to Cold Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Occultist Mantle",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Sacramental Robe",
         "mods": [
-          "90% increased maximum Energy Shield",
-          "+100 to maximum Life",
-          "+35 to Spirit",
-          "+32% to Lightning Resistance"
-        ]
+          "+92 to maximum Energy Shield",
+          "+200 to maximum Life",
+          "+55 to Spirit",
+          "+41% to Lightning Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Grand Manchettes",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Vaal Gloves",
         "mods": [
-          "50% increased maximum Energy Shield",
-          "+30% to Chaos Resistance"
-        ]
+          "+82 to maximum Energy Shield",
+          "+24% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Ancient Leggings",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Sandsworn Sandals",
         "mods": [
           "35% increased Movement Speed",
-          "+75 to maximum Life",
-          "+28% to Chaos Resistance"
-        ]
+          "+92 to maximum Energy Shield",
+          "+24% to Chaos Resistance"
+        ],
+        "rarity": "RARE",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Fine Belt",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
         "mods": [
-          "+85 to maximum Life",
-          "Has 3 Charm Slots",
-          "+30% to Cold Resistance"
-        ]
+          "+160 to maximum Life",
+          "+41% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
+        "base": "Stellar Amulet",
         "mods": [
-          "+2 to Level of all Chaos Spell Skills",
           "+50 to Spirit",
-          "+45 to maximum Mana"
-        ]
+          "+3 to Level of all Spell Skills"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Oneiric Ring",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
         "mods": [
-          "+28% to Chaos Resistance",
-          "+45 to maximum Life",
-          "+20 to Spirit"
-        ]
+          "+105 to maximum Mana",
+          "+41% to Cold Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
-        "rarity": "RARE",
-        "ilvl": 86,
-        "budget": "authored",
         "mods": [
-          "+28% to all Elemental Resistances",
-          "+45 to maximum Life"
-        ]
+          "+105 to maximum Mana",
+          "+41% to Lightning Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 85,
+        "budget": "authored"
       }
     ],
     "endgame-minmax": [
       {
         "slot": "Weapon 1",
-        "base": "Twisted Wand",
+        "base": "Torture Wand",
+        "mods": [
+          "57% more Spell Damage",
+          "+3 to Level of all Chaos Spell Skills",
+          "28% increased Cast Speed",
+          "+33 to Intelligence"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+3 to Level of all Chaos Spell Skills",
-          "+1 to Level of all Spell Skills",
-          "70% increased Spell Damage",
-          "30% increased Cast Speed"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Weapon 1 Swap",
         "base": "Chiming Staff",
-        "rarity": "RARE",
+        "mods": [
+          "90% more Spell Damage",
+          "44% increased Cast Speed"
+        ],
+        "rarity": "MAGIC",
         "ilvl": 100,
         "budget": "authored",
-        "mods": [
-          "Grants Skill: Sigil of Power",
-          "100% increased Spell Damage"
-        ],
-        "note": "Weapon set 2 staff, carried for Sigil of Power on bosses."
+        "note": "Weapon set 2 Chiming Staff; its implicit grants Sigil of Power."
       },
       {
         "slot": "Weapon 2",
         "base": "Sacred Focus",
         "mods": [
-          "+180 to maximum Energy Shield",
-          "+2 to Level of all Chaos Spell Skills",
-          "20% increased Cast Speed",
-          "+30% to Cold Resistance",
-          "+25% to Chaos Resistance"
+          "21% more Spell Damage",
+          "+1 to Level of all Spell Skills",
+          "27% increased Cast Speed",
+          "+33 to Intelligence"
         ],
         "rarity": "RARE",
         "ilvl": 100,
@@ -3295,344 +3625,286 @@
       },
       {
         "slot": "Helmet",
-        "base": "Tenebrous Crown",
+        "base": "Kamasan Tiara",
+        "mods": [
+          "+96 to maximum Energy Shield",
+          "+160 to maximum Life",
+          "+45% to Cold Resistance",
+          "+36 to Intelligence"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "60% increased maximum Energy Shield",
-          "+90 to maximum Life",
-          "+35% to Cold Resistance",
-          "+28% to Chaos Resistance"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Body Armour",
-        "base": "Occultist Mantle",
+        "base": "Sacramental Robe",
+        "mods": [
+          "+96 to maximum Energy Shield",
+          "+230 to maximum Life",
+          "+60 to Spirit",
+          "+45% to Lightning Resistance"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "100% increased maximum Energy Shield",
-          "+110 to maximum Life",
-          "+40 to Spirit",
-          "+35% to Lightning Resistance"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Gloves",
-        "base": "Grand Manchettes",
-        "rarity": "RARE",
-        "ilvl": 100,
-        "budget": "authored",
+        "base": "Sirenscale Gloves",
         "mods": [
-          "55% increased maximum Energy Shield",
-          "20% increased Cast Speed",
-          "+32% to Chaos Resistance"
-        ]
+          "+96 to maximum Energy Shield",
+          "+27% to Chaos Resistance"
+        ],
+        "rarity": "MAGIC",
+        "ilvl": 100,
+        "budget": "authored"
       },
       {
         "slot": "Boots",
-        "base": "Ancient Leggings",
+        "base": "Sandsworn Sandals",
+        "mods": [
+          "35% increased Movement Speed",
+          "+96 to maximum Energy Shield",
+          "+27% to Chaos Resistance",
+          "+45% to Cold Resistance"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "40% increased Movement Speed",
-          "+85 to maximum Life",
-          "+30% to Chaos Resistance"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Belt",
         "base": "Fine Belt",
+        "mods": [
+          "+160 to maximum Life",
+          "+105 to maximum Mana",
+          "+45% to Cold Resistance",
+          "+27% to Chaos Resistance"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+95 to maximum Life",
-          "Has 3 Charm Slots",
-          "+32% to Cold Resistance",
-          "+30 to maximum Mana"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Amulet",
-        "base": "Veridical Chain",
+        "base": "Stellar Amulet",
+        "mods": [
+          "+50 to Spirit",
+          "+165 to maximum Mana",
+          "+3 to Level of all Spell Skills",
+          "+45% to Cold Resistance"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+3 to Level of all Chaos Spell Skills",
-          "+55 to Spirit",
-          "+50 to maximum Mana"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Ring 1",
         "base": "Oneiric Ring",
+        "mods": [
+          "+125 to maximum Mana",
+          "+125 to maximum Life",
+          "+45% to Cold Resistance",
+          "+33 to Intelligence"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+30% to Chaos Resistance",
-          "+50 to maximum Life",
-          "+22 to Spirit"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Ring 2",
         "base": "Prismatic Ring",
+        "mods": [
+          "+125 to maximum Mana",
+          "+125 to maximum Life",
+          "+41% to Lightning Resistance",
+          "+27% to Chaos Resistance"
+        ],
         "rarity": "RARE",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "+30% to all Elemental Resistances",
-          "+50 to maximum Life",
-          "+20 to maximum Mana"
-        ]
+        "budget": "authored"
       }
     ]
   },
   "charms": {
-    "campaign-contagion": [
-      {
-        "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 3,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      }
-    ],
+    "campaign-contagion": [],
     "campaign-drain": [
       {
         "slot": "Charm 1",
-        "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 8,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "base": "Sapphire Charm",
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 7,
+        "budget": "authored"
       }
     ],
     "campaign-es": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
-      },
-      {
-        "slot": "Charm 2",
-        "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 19,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 15,
+        "budget": "authored"
       }
     ],
     "campaign-trial": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 27,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 22,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 27,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 22,
+        "budget": "authored"
       }
     ],
     "campaign-curse": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 36,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 32,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 36,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 32,
+        "budget": "authored"
       }
     ],
     "campaign-soulless": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 50,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 45,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 50,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 45,
+        "budget": "authored"
       }
     ],
     "maps-entry": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 68,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 68,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 58,
+        "budget": "authored"
       },
       {
         "slot": "Charm 3",
         "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 68,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 58,
+        "budget": "authored"
       }
     ],
     "maps-es": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 78,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 78,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 70,
+        "budget": "authored"
       },
       {
         "slot": "Charm 3",
         "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 78,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 70,
+        "budget": "authored"
       }
     ],
     "endgame-es": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 85,
+        "budget": "authored"
       },
       {
         "slot": "Charm 3",
         "base": "Dousing Charm",
-        "rarity": "MAGIC",
-        "ilvl": 86,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
+        "mods": [],
+        "rarity": "NORMAL",
+        "ilvl": 85,
+        "budget": "authored"
       }
     ],
     "endgame-minmax": [
       {
         "slot": "Charm 1",
         "base": "Thawing Charm",
-        "rarity": "MAGIC",
+        "mods": [],
+        "rarity": "NORMAL",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Frozen"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Charm 2",
         "base": "Stone Charm",
-        "rarity": "MAGIC",
+        "mods": [],
+        "rarity": "NORMAL",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "Used when you are Stunned"
-        ]
+        "budget": "authored"
       },
       {
         "slot": "Charm 3",
         "base": "Dousing Charm",
-        "rarity": "MAGIC",
+        "mods": [],
+        "rarity": "NORMAL",
         "ilvl": 100,
-        "budget": "authored",
-        "mods": [
-          "Used when you become Ignited"
-        ]
+        "budget": "authored"
       }
     ]
   }
