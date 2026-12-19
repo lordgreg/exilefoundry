@@ -248,24 +248,6 @@
         }
       }
     ],
-    "Armour Break II": [
-      {
-        "name": "Armour Break II",
-        "id": "Metadata/Items/Gems/SupportGemSplinterTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [
-          "physical"
-        ],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
-          "intelligence": 0
-        }
-      }
-    ],
     "Armour Breaker": [
       {
         "name": "Armour Breaker",
@@ -678,25 +660,6 @@
         "attribute": "Strength",
         "tags": [
           "physical"
-        ],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Brutus' Brain": [
-      {
-        "name": "Brutus' Brain",
-        "id": "Metadata/Items/Gems/SupportGemBrutusBrain",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [
-          "lineage",
-          "minion"
         ],
         "requirements": {
           "strength": 100,
@@ -2899,6 +2862,22 @@
         }
       }
     ],
+    "Heightened Charges": [
+      {
+        "name": "Heightened Charges",
+        "id": "Metadata/Items/Gem/SupportGemTwofold",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Heightened Curse": [
       {
         "name": "Heightened Curse",
@@ -4311,6 +4290,31 @@
         }
       }
     ],
+    "Perforate": [
+      {
+        "name": "Perforate",
+        "id": "Metadata/Items/Gems/SkillGemPerforate",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "attack",
+          "sword",
+          "melee",
+          "strike",
+          "area",
+          "sustained",
+          "physical",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
+          "intelligence": 0
+        }
+      }
+    ],
     "Permafrost Bolts": [
       {
         "name": "Permafrost Bolts",
@@ -4575,24 +4579,6 @@
       {
         "name": "Prolonged Duration II",
         "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [
-          "duration"
-        ],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Prolonged Duration III": [
-      {
-        "name": "Prolonged Duration III",
-        "id": "Metadata/Items/Gems/SupportGemPersistenceThree",
         "kind": "support",
         "gemType": "Support",
         "colour": "red",
@@ -4874,6 +4860,30 @@
         "requirements": {
           "strength": 100,
           "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Rending Dash": [
+      {
+        "name": "Rending Dash",
+        "id": "Metadata/Items/Gems/SkillGemRendingDash",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Strength / Dexterity",
+        "tags": [
+          "attack",
+          "sword",
+          "melee",
+          "area",
+          "physical",
+          "travel",
+          "payoff"
+        ],
+        "requirements": {
+          "strength": 50,
+          "dexterity": 50,
           "intelligence": 0
         }
       }
@@ -6160,6 +6170,26 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 100
+        }
+      }
+    ],
+    "Vampirism": [
+      {
+        "name": "Vampirism",
+        "id": "Metadata/Items/Gems/SupportGemVampirism",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [
+          "attack",
+          "melee",
+          "strike"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
         }
       }
     ],
