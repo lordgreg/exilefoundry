@@ -49,8 +49,9 @@ archetypes under one ID; use distinct variants for different builds.
 compact local generator-to-reviewer handoff with guide changes against the base
 revision (default `origin/develop`, else `HEAD`; override with `--base`),
 evidence cohort coverage, checkpoint comparison excerpts and recorded read-only
-preflight checks. The packet is a derived pointer, never proof, and is ignored
-by Git.
+preflight checks. Pass `--stdout` to print it without writing files (read-only
+reviewer use). The packet is a derived pointer, never proof, and is ignored by
+Git.
 
 Outputs under `.cache/evidence/<game>/<build>/`: individual JSON records with
 raw code, analysis.json / analysis.md, comparison.json / comparison.md,

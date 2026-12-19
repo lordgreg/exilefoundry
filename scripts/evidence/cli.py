@@ -728,13 +728,12 @@ def run_preflight(game, guide_path):
     return lines
 
 
-def write_review_packet(game, build, base=None):
+def write_review_packet(game, build, base=None, stdout=False):
     path = guide_path(game, build)
     if not path:
         raise FileNotFoundError(f"No guide found for {game}/{build}")
     guide = json.loads(path.read_text())
     folder = ROOT / ".cache" / "evidence" / game / build
-    folder.mkdir(parents=True, exist_ok=True)
     base_ref = base or ("origin/develop" if git_text("rev-parse", "--verify", "origin/develop") else "HEAD")
     base_commit = git_text("rev-parse", "--short", base_ref) or base_ref
     status = git_text("status", "--short") or "(clean)"
@@ -784,8 +783,13 @@ def write_review_packet(game, build, base=None):
         "- Record what was independently checked, what was sampled, and any remaining unknowns in the final Markdown report.",
         "",
     ]
+    content = "\n".join(lines)
+    if stdout:
+        print(content)
+        return None
+    folder.mkdir(parents=True, exist_ok=True)
     packet = folder / "review-packet.md"
-    packet.write_text("\n".join(lines))
+    packet.write_text(content)
     return packet
 
 
@@ -897,6 +901,7 @@ def main():
     parser.add_argument("--build")
     parser.add_argument("--file", type=Path)
     parser.add_argument("--base", help="Git revision for the review packet diff (default origin/develop, else HEAD)")
+    parser.add_argument("--stdout", action="store_true", help="Print the review packet without writing it (for read-only reviewer use)")
     parser.add_argument("--level-window", type=int, default=DEFAULT_LEVEL_WINDOW, help="Nearby comparison distance (0 = exact only)")
     for key in META:
         parser.add_argument("--" + key)
@@ -907,10 +912,11 @@ def main():
         if not args.build or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.build):
             parser.error("pack requires --build with a lowercase guide ID")
         try:
-            packet = write_review_packet(args.game, args.build, args.base)
+            packet = write_review_packet(args.game, args.build, args.base, stdout=args.stdout)
         except FileNotFoundError as exc:
             parser.error(str(exc))
-        print(f"Review packet: {packet.relative_to(ROOT)}")
+        if packet is not None:
+            print(f"Review packet: {packet.relative_to(ROOT)}")
         return
     if not args.build and (args.action != "import" or not args.file):
         parser.error("--build is required unless importing --file")

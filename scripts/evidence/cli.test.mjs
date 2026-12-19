@@ -209,6 +209,11 @@ test('pack writes a compact review packet with guide changes, evidence coverage 
     assert.match(packet, /## Generator preflight/);
     assert.match(packet, /builds:verify:poe2/);
     assert.match(packet, /## Reviewer focus/);
+    rmSync(`${local}/review-packet.md`, { force: true });
+    const stdoutPacket = run('pack', 'poe2', fixture, '', ['--stdout']);
+    assert.match(stdoutPacket, /## Evidence summary/);
+    assert.match(stdoutPacket, /## Generator preflight/);
+    assert.equal(existsSync(`${local}/review-packet.md`), false);
   } finally {
     rmSync(target, { force: true });
     rmSync(local, { recursive: true, force: true });

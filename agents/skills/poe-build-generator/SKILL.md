@@ -56,8 +56,9 @@ For review, use `poe-guide-reviewer` once.
    `npm run evidence:pack:<game> -- --build <id>`: it records the guide change
    summary against the base revision, evidence coverage, and read-only
    preflight check results in `.cache/evidence/<game>/<id>/review-packet.md`
-   (local and ignored; never commit it). Fix findings and recheck affected data
-   and evidence.
+   (local and ignored; never commit it). The generator agent runs this command
+   itself; the owner only runs `evidence:import` and invokes the skill. Fix
+   findings and recheck affected data and evidence.
 6. **Handoff.** Report the guide path, asset paths, lifecycle action, pinned
    PoB import results, Build Planner result for PoE 2, checks run, trade-offs,
    unresolved gaps, evidence still needed, and the review-packet path. Hand off

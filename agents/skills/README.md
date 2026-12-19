@@ -16,13 +16,16 @@ reviewer for one independent, read-only review. New and existing guides follow
 the same evidence-first workflow and lifecycle actions
 (`CREATE`, `KEEP`, `REFRESH`, `REWORK`, `REBUILD`, `REMOVE`).
 
-After the generator's self-check, run
+After the generator's self-check, the generator agent runs
 `npm run evidence:pack:<game> -- --build <id>`. It writes the local, ignored
 `.cache/evidence/<game>/<id>/review-packet.md` (change summary, evidence
 coverage and recorded read-only preflight checks). The reviewer starts from
 that packet and focuses independent spot checks on changed steps and high-risk
-claims instead of redoing every generator check. The packet is a pointer, not
-proof, and is never committed.
+claims instead of redoing every generator check. If the reviewer is invoked
+directly after `evidence:import` without a packet, it runs the packet command
+with `--stdout` to read the same summary without writing files. The owner only
+runs `evidence:import` before either skill. The packet is a pointer, not proof,
+and is never committed.
 
 ## Shared references
 
