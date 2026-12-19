@@ -50,8 +50,12 @@
    "weight": 2
   },
   {
-   "text": "Blood of the Arena Spirit cost is unconfirmed",
+   "text": "Blood of the Arena Spirit cost is not yet confirmed",
    "weight": 3
+  },
+  {
+   "text": "Eviscerate jumps into packs and dangerous ground effects",
+   "weight": 2
   }
  ],
  "funRatings": {
@@ -1046,7 +1050,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySwordTwoHand"
+        }
        ],
        "weaponSets": [
         1
@@ -1118,9 +1125,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 1: all 9 item bases drop by their authored ilvl and meet enabled requirements; 0 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 1: all non-unique bases drop by their authored ilvl and meet enabled requirements; no charms are equipped",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -1222,7 +1229,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySwordTwoHand"
+        }
        ],
        "weaponSets": [
         1
@@ -1294,9 +1304,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 8: all 9 item bases drop by their authored ilvl and meet enabled requirements; 0 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 8: all non-unique bases drop by their authored ilvl and meet enabled requirements; no charms are equipped",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -1346,7 +1356,7 @@
       "Kill the King in the Mists in Freythorn for +30 Spirit and reserve War Banner.",
       "Add Perforate with Brutality I for single-target damage and Rending Dash for travel.",
       "Add Infernal Cry with Tireless to empower attacks near packs and bosses.",
-      "Keep Parry and Engage to build Frenzy Charges; upgrade armour and keep resistances near cap."
+      "Take Overwhelm for two-handed damage and keep Parry and Engage ready to build charges."
      ],
      "lookFor": [
       {
@@ -1440,7 +1450,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySwordTwoHand"
+        }
        ],
        "weaponSets": [
         1
@@ -1461,18 +1474,18 @@
       "facts": [
        {
         "check": "reservation",
-        "context": "weapon set I / Spirit: active Spirit reservation: War Banner 30 on both weapon sets; available 50 Spirit from Freythorn +30 Act 1 and the authored amulet +20; 20 spare before the first trial.",
+        "context": "weapon set I / Spirit: active Spirit reservation: War Banner 30 on both weapon sets; available 63 Spirit from Freythorn +30 Act 1 and the authored amulet +33; 33 spare before the first trial.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 50,
+        "available": 63,
         "required": 30
        },
        {
         "check": "reservation",
-        "context": "weapon set II / Spirit: active Spirit reservation: War Banner 30 on both weapon sets; available 50 Spirit from Freythorn +30 Act 1 and the authored amulet +20; 20 spare before the first trial.",
+        "context": "weapon set II / Spirit: active Spirit reservation: War Banner 30 on both weapon sets; available 63 Spirit from Freythorn +30 Act 1 and the authored amulet +33; 33 spare before the first trial.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 50,
+        "available": 63,
         "required": 30
        },
        {
@@ -1512,9 +1525,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 16: all 9 item bases drop by their authored ilvl and meet enabled requirements; 1 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 16: all non-unique bases drop by their authored ilvl and meet enabled requirements; 1 charm(s) assume a belt with 1 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -1559,12 +1572,12 @@
      "label": "First trial, Blood of the Arena and Infernal Cry",
      "main": "Charged Slash",
      "summary": "Run the first trial at level 22, allocate Armour and Evasion then Formative Years, and select Pit Fighter for Blood of the Arena. Keep Infernal Cry and War Banner active while you finish Act 3 and wait for Eviscerate at level 41.",
-     "watch": "Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target's Blood Loss, but its Spirit reservation cost is UNKNOWN in pinned data. Keep at least 30 Spirit spare, check the in-game Skills panel, and select Pit Fighter on Formative Years in game.",
+     "watch": "Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target's Blood Loss, but its Spirit reservation cost is not yet confirmed in game. Check the Skills panel; if it reserves more than the 30 Spirit spare at level 24, leave War Banner disabled or defer Blood of the Arena until Ignagduk's +30 Spirit later in Act 3. Use a belt with 2 Charm Slots before equipping both charms, and select Pit Fighter on Formative Years in game.",
      "goals": [
       "Complete the first trial at level 22 and take Armour and Evasion then Formative Years (Pit Fighter).",
       "Add Blood of the Arena; keep Infernal Cry with Tireless and place War Banner at maximum Glory.",
       "Upgrade to a Ritual Sword with physical damage and mana leech.",
-      "Keep at least 30 Spirit unallocated until Blood of the Arena's cost is confirmed."
+      "Check Blood of the Arena's Spirit cost and use a belt with 2 Charm Slots for both charms."
      ],
      "lookFor": [
       {
@@ -1667,7 +1680,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySwordTwoHand"
+        }
        ],
        "weaponSets": [
         1
@@ -1745,9 +1761,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 24: all 9 item bases drop by their authored ilvl and meet enabled requirements; 2 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 24: all non-unique bases drop by their authored ilvl and meet enabled requirements; 2 charm(s) assume a belt with 2 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -1791,12 +1807,12 @@
      "band": "leveling",
      "label": "Herald of Blood and Overwhelm",
      "main": "Charged Slash",
-     "summary": "Act 3 adds Ignagduk's +30 Spirit and Herald of Blood for Bleeding damage and Blood Loss explosions. Overwhelm and Battle Trance come online as the tree grows; keep Charged Slash and Perforate until Eviscerate is ready at level 41.",
-     "watch": "Herald of Blood reserves 30 Spirit and explodes enemies killed with Blood Loss using 15% of their Blood Loss; its physical hit prerequisite is met by your attacks. Complete The Azak Bog for Ignagduk before adding it and keep 30 Spirit spare for Blood of the Arena's unknown cost.",
+     "summary": "Act 3 adds Ignagduk's +30 Spirit and Herald of Blood for Bleeding damage and Blood Loss explosions. Heavy Weaponry and Battle Trance come online as the tree grows; keep Charged Slash and Perforate until Eviscerate is ready at level 41.",
+     "watch": "Herald of Blood reserves 30 Spirit and explodes enemies killed with Blood Loss using 15% of their Blood Loss; its physical hit prerequisite is met by your attacks. Complete The Azak Bog for Ignagduk before adding it. Use a Lesser Jeweller's Orb on Charged Slash and Perforate for their third supports; keep two supports on either gem until you own the orbs. Keep 30 Spirit spare for Blood of the Arena's unconfirmed cost and use a belt with 2 Charm Slots for both charms.",
      "goals": [
       "Kill Ignagduk in The Azak Bog for +30 Spirit and add Herald of Blood.",
-      "Finish the two-handed damage cluster and Overwhelm, then take Battle Trance for maximum Rage.",
-      "Take Heavy Weaponry and keep Strength and Dexterity ahead of sword and support requirements.",
+      "Take Heavy Weaponry and Battle Trance for melee damage, Strength and maximum Rage.",
+      "Use Lesser Jeweller's Orbs for the third support on Charged Slash and Perforate; keep two supports until owned.",
       "Keep Charged Slash for packs and Perforate with physical supports for bosses."
      ],
      "lookFor": [
@@ -1914,7 +1930,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySwordTwoHand"
+        }
        ],
        "weaponSets": [
         1
@@ -1935,18 +1954,18 @@
       "facts": [
        {
         "check": "reservation",
-        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 90 Spirit from Freythorn +30 Act 1, authored amulet +40 and body armour +20; Ignagduk +30 can lift it to 120; 30 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 112 Spirit from Freythorn +30 Act 1, authored amulet +40 and body armour +42; Ignagduk +30 can lift it to 142; 52 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 90,
+        "available": 112,
         "required": 60
        },
        {
         "check": "reservation",
-        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 90 Spirit from Freythorn +30 Act 1, authored amulet +40 and body armour +20; Ignagduk +30 can lift it to 120; 30 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 112 Spirit from Freythorn +30 Act 1, authored amulet +40 and body armour +42; Ignagduk +30 can lift it to 142; 52 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 90,
+        "available": 112,
         "required": 60
        },
        {
@@ -1992,9 +2011,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 34: all 9 item bases drop by their authored ilvl and meet enabled requirements; 2 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 34: all non-unique bases drop by their authored ilvl and meet enabled requirements; 2 charm(s) assume a belt with 2 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -2038,13 +2057,13 @@
      "band": "leveling",
      "label": "Eviscerate and the second trial",
      "main": "Eviscerate",
-     "summary": "At 42 use an Uncut Skill Gem (Level 11) for Eviscerate, put two Greentusk swords in weapon set II, and keep Eviscerate, Rending Dash and War Banner on set I; Parry and Engage stay on set II. Take the level-40 trial for Manifold Master and assign the six designated physical nodes to weapon set I in game.",
-     "watch": "Eviscerate needs at least one Frenzy Charge, spends all held charges, and cannot gain charges while used; each charge gives three fast strikes. Engage with two Greentusk applies and consumes Parried automatically in set II; without two Greentusk, use Parry before Engage. Manifold Master converts six normal points to weapon-set points and adds a third set, which this guide leaves optional. Assign Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) as the six weapon-set nodes for set I in game; the PoB export treats every checkpoint node as normal allocation.",
+     "summary": "At 42 use an Uncut Skill Gem (Level 11) for Eviscerate, put two Greentusk swords in weapon set II, and keep Eviscerate and Rending Dash on set I; keep War Banner active on both sets and Parry and Engage on set II. Take the level-40 trial for Manifold Master and assign the six designated physical nodes to weapon set I in game.",
+     "watch": "Eviscerate needs at least one Frenzy Charge, spends all held charges, and cannot gain charges while used; each charge gives three fast strikes. Use a Lesser Jeweller's Orb on Eviscerate for its third support; keep two supports until you own the orb. Engage with two Greentusk applies and consumes Parried automatically in set II; without two Greentusk, use Parry before Engage. Manifold Master converts six normal points to weapon-set points and adds a third set, which this guide leaves optional. Assign Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) as the six weapon-set nodes for set I in game; the share code lists every checkpoint node as normal passives. Use a belt with 3 Charm Slots before equipping all three charms.",
      "goals": [
       "Socket Eviscerate from an Uncut Skill Gem (Level 11) and take the level-40 trial for Manifold Master.",
       "Equip two Greentusk in weapon set II; use Parry before Engage if either Greentusk is missing.",
-      "Engage, then Eviscerate as soon as a pack is in range; use Rending Dash to cull or move.",
-      "Assign Overwhelm, Volatile Catalyst, Cooldown Recovery Rate, Heavy Weaponry, Battle Trance and For Battle to weapon set I in game."
+      "Use a Lesser Jeweller's Orb for Eviscerate's third support; keep two supports until owned.",
+      "Assign Overwhelm, Volatile Catalyst, Cooldown Recovery Rate, Heavy Weaponry, Battle Trance and For Battle to set I in game."
      ],
      "lookFor": [
       {
@@ -2098,7 +2117,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySword"
+        }
        ],
        "weaponSets": [
         2
@@ -2163,18 +2185,18 @@
       "facts": [
        {
         "check": "reservation",
-        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 100 Spirit from Freythorn +30 Act 1, authored amulet +50 and body armour +20 before Ignagduk's +30; 40 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 114 Spirit from Freythorn +30 Act 1, authored amulet +42 and body armour +42; Ignagduk +30 can lift it to 144; 54 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 100,
+        "available": 114,
         "required": 60
        },
        {
         "check": "reservation",
-        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 100 Spirit from Freythorn +30 Act 1, authored amulet +50 and body armour +20 before Ignagduk's +30; 40 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 114 Spirit from Freythorn +30 Act 1, authored amulet +42 and body armour +42; Ignagduk +30 can lift it to 144; 54 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 100,
+        "available": 114,
         "required": 60
        },
        {
@@ -2220,9 +2242,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 42: all 11 item bases drop by their authored ilvl and meet enabled requirements; 3 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 42: all non-unique bases drop by their authored ilvl and meet enabled requirements; two Greentusk uniques are externally corroborated at level 10 (pinned items.json lists the unique class but no dropLevel); 3 charm(s) assume a belt with 3 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -2270,8 +2292,8 @@
      "band": "maps",
      "label": "Maps, Manifold Master and the full physical links",
      "main": "Eviscerate",
-     "summary": "Campaign end opens Greater Jeweller's Orb sockets and rare Claymore upgrades. Keep Eviscerate on set I, Parry and Engage with dual Greentusk on set II, and use Infernal Cry and War Banner before packs and bosses. Add Close Combat II, Momentum, Heavy Swing and Vampirism once four supports fit.",
-     "watch": "Eviscerate costs 48 mana at gem level 13 and reaches 85 at gem level 20; keep a mana flask until mana leech on the sword covers the full link. Keep Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) assigned as set I weapon-set nodes in game and leave the optional third set empty; the PoB export treats all checkpoint nodes as normal allocation.",
+     "summary": "Campaign end opens Greater Jeweller's Orb sockets and rare Claymore upgrades. Keep Eviscerate on set I, Parry and Engage with dual Greentusk on set II, and use Infernal Cry and War Banner before packs and bosses. Upgrade Close Combat I to II, keep Heavy Swing and add Momentum and Vampirism once four supports fit.",
+     "watch": "Eviscerate costs 48 mana at gem level 13 and reaches 85 at gem level 20; keep a mana flask until mana leech on the sword covers the full link. Keep Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) assigned as set I weapon-set nodes in game and leave the optional third set empty; the share code lists all checkpoint nodes as normal passives. Use a belt with 3 Charm Slots for all three charms.",
      "goals": [
       "Upgrade to a rare Claymore with physical damage, attack speed and mana leech.",
       "Use Greater Jeweller's Orb sockets for four Eviscerate supports.",
@@ -2331,7 +2353,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySword"
+        }
        ],
        "weaponSets": [
         2
@@ -2398,18 +2423,18 @@
       "facts": [
        {
         "check": "reservation",
-        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 140 Spirit from Freythorn +30 Act 1, Ignagduk +30 Act 3, authored amulet +50 and body armour +30; Blighted Crypt +40 is not assumed until Act 5 is complete; 80 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set I / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 136 Spirit from Freythorn +30 Act 1, Ignagduk +30 Act 3, authored amulet +46 and body armour +30; Blighted Crypt +40 is not assumed until Act 5 is complete; 76 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 140,
+        "available": 136,
         "required": 60
        },
        {
         "check": "reservation",
-        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 140 Spirit from Freythorn +30 Act 1, Ignagduk +30 Act 3, authored amulet +50 and body armour +30; Blighted Crypt +40 is not assumed until Act 5 is complete; 80 spare while Blood of the Arena is UNKNOWN.",
+        "context": "weapon set II / Spirit: active Spirit reservations: War Banner 30 and Herald of Blood 30 on both sets; available 136 Spirit from Freythorn +30 Act 1, Ignagduk +30 Act 3, authored amulet +46 and body armour +30; Blighted Crypt +40 is not assumed until Act 5 is complete; 76 spare while Blood of the Arena is UNKNOWN.",
         "status": "validated",
         "source": "src/presets/poe2/campaign-checklist.yaml (Freythorn +30, Ignagduk +30, Blighted Crypt +40); poe2db 1.0.0 War Banner 30 Spirit and Herald of Blood 30 Spirit; authored explicit +Spirit gear in this step",
-        "available": 140,
+        "available": 136,
         "required": 60
        },
        {
@@ -2455,9 +2480,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 52: all 11 item bases drop by their authored ilvl and meet enabled requirements; 3 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 52: all non-unique bases drop by their authored ilvl and meet enabled requirements; two Greentusk uniques are externally corroborated at level 10 (pinned items.json lists the unique class but no dropLevel); 3 charm(s) assume a belt with 3 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -2502,7 +2527,7 @@
      "label": "Third trial, Defensive Styles and Bloodthirsty",
      "main": "Eviscerate",
      "summary": "Take Defensive Styles at the level-60 trial and choose Abundance so life leech can overflow maximum life. Complete The Blighted in Act 5 to consume the Gemcrust Skull for +40 Spirit, add Heightened Charges to Eviscerate, and move to a Dread Longsword.",
-     "watch": "Abundance only works while leeching; Blood of the Arena supplies leech on physical hits. Eviscerate's link is capped at four supports until Perfect Jeweller's Orb drops at 65. Keep Infernal Cry and War Banner active across both weapon sets; leave the Blood of the Arena cost UNKNOWN and do not count it as zero.",
+     "watch": "Abundance only works while leeching; Blood of the Arena supplies leech on physical hits. Eviscerate's link is capped at four supports until Perfect Jeweller's Orb drops at 65. Keep Infernal Cry and War Banner active across both weapon sets; check Blood of the Arena's cost in the Skills panel rather than assuming it is zero. Use a belt with 3 Charm Slots for all three charms.",
      "goals": [
       "Run the third trial at level 60 and choose Defensive Styles then Abundance.",
       "Complete The Blighted in Act 5 and consume the Gemcrust Skull for +40 Spirit.",
@@ -2561,7 +2586,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySword"
+        }
        ],
        "weaponSets": [
         2
@@ -2685,9 +2713,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 64: all 11 item bases drop by their authored ilvl and meet enabled requirements; 3 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 64: all non-unique bases drop by their authored ilvl and meet enabled requirements; two Greentusk uniques are externally corroborated at level 10 (pinned items.json lists the unique class but no dropLevel); 3 charm(s) assume a belt with 3 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -2735,13 +2763,13 @@
      "band": "endgame",
      "label": "Giant's Blood and the dual two-handed sword set",
      "main": "Eviscerate",
-     "summary": "At 85, with 163 Strength and 115 Dexterity, allocate Giant's Blood to wield two Regalia Longswords in weapon set I. Take Traditions of Combat at the level-75 trial for Karui Artefacts and 200 life, add Rageforged II as the fifth Eviscerate support, and upgrade rare armour.",
-     "watch": "Giant's Blood triples martial weapon Attribute requirements; Manifold Master's 20% reduction leaves 163 Strength and 115 Dexterity for two Regalia Longswords. Do not allocate Giant's Blood before both values are met. Keep two Greentusk in set II for automatic Engage charges and leave the Traditions of Combat culture choice to the in-game panel; the PoB export does not encode the choice.",
+     "summary": "At 85, with 163 Strength and 115 Dexterity, allocate Giant's Blood to wield two Regalia Longswords in weapon set I. Take Traditions of Combat at the level-75 trial for Karui Artefacts and 200 life, finish Polished Iron, add Rageforged II as the fifth Eviscerate support, and upgrade rare armour.",
+     "watch": "Giant's Blood triples martial weapon Attribute requirements; Manifold Master's 20% reduction leaves 163 Strength and 115 Dexterity for two Regalia Longswords. Do not allocate Giant's Blood before both values are met. Keep two Greentusk in set II for automatic Engage charges and choose Karui Artefacts in the Traditions of Combat panel; the share code does not encode the culture choice. Use a belt with 3 Charm Slots for all three charms.",
      "goals": [
       "Reach 163 Strength and 115 Dexterity before taking Giant's Blood.",
       "Equip two Regalia Longswords in weapon set I and keep two Greentusk in set II.",
       "Take Traditions of Combat at the level-75 trial and choose Karui Artefacts for 200 life.",
-      "Add Rageforged II as the fifth Eviscerate support once Perfect Jeweller's Orb allows it."
+      "Finish Polished Iron, add Rageforged II as the fifth Eviscerate support and use a 3-charm belt."
      ],
      "lookFor": [
       {
@@ -2797,7 +2825,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySword"
+        }
        ],
        "weaponSets": [
         2
@@ -2921,9 +2952,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 85: all 12 item bases drop by their authored ilvl and meet enabled requirements; 3 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 85: all non-unique bases drop by their authored ilvl and meet enabled requirements; two Greentusk uniques are externally corroborated at level 10 (pinned items.json lists the unique class but no dropLevel); 3 charm(s) assume a belt with 3 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -2967,11 +2998,11 @@
      "band": "endgame",
      "label": "Level 100 min-max",
      "main": "Eviscerate",
-     "summary": "The level-100 target keeps the same links and rotation, pushes both Regalia Longswords to high physical damage and attack speed, raises life and elemental resistance on every rare, and spends the last points on Bloodthirsty, Polished Iron, Vocal Empowerment and the remaining attributes.",
-     "watch": "Keep 163 Strength and 115 Dexterity for Giant's Blood and the two Regalia Longswords; the tree supplies 181 Strength and 116 Dexterity before gear. Leave the optional third weapon set empty, keep Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) assigned to set I in game, and do not treat the PoB export as measured damage or in-game confirmation.",
+     "summary": "The level-100 target keeps the same links and rotation, pushes both Regalia Longswords to high physical damage and attack speed, raises life and elemental resistance on every rare, and spends the last points on Bloodthirsty, Vocal Empowerment and the remaining attributes.",
+     "watch": "Keep 163 Strength and 115 Dexterity for Giant's Blood and the two Regalia Longswords; the tree supplies 181 Strength and 116 Dexterity before gear. Leave the optional third weapon set empty, keep Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) assigned to set I in game, and do not treat the share code as measured damage or in-game confirmation. Use a belt with 3 Charm Slots for all three charms.",
      "goals": [
       "Upgrade both Regalia Longswords to high physical damage, added physical damage and attack speed.",
-      "Finish Bloodthirsty, Polished Iron, Vocal Empowerment and the remaining attribute nodes.",
+      "Finish Bloodthirsty, Vocal Empowerment and the remaining attribute nodes.",
       "Keep all elemental resistances at 75% and life on every rare.",
       "Keep Eviscerate, Parry, Engage, War Banner, Infernal Cry, Herald of Blood and Blood of the Arena linked."
      ],
@@ -3029,7 +3060,10 @@
       {
        "slot": "Parry",
        "gems": [
-        "Parry"
+        {
+         "name": "Parry",
+         "variant": "ParrySword"
+        }
        ],
        "weaponSets": [
         2
@@ -3153,9 +3187,9 @@
        },
        {
         "check": "equipment-requirement",
-        "context": "gear bases and item levels at level 100: all 12 item bases drop by their authored ilvl and meet enabled requirements; 3 charm(s) fit the belt slots",
+        "context": "gear bases and item levels at level 100: all non-unique bases drop by their authored ilvl and meet enabled requirements; two Greentusk uniques are externally corroborated at level 10 (pinned items.json lists the unique class but no dropLevel); 3 charm(s) assume a belt with 3 Charm Slots (base implicit rolls 1-3); keep fewer charms until the belt has enough slots",
         "status": "validated",
-        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables; src/generated/poe2/pob2-metadata.json",
+        "source": "src/generated/poe2/items.json base dropLevel and itemClass; pinned PoB2 v0.26.0 Data/Bases requirement tables, Data/ModItem.lua affix levels/rolls and Data/Bases/belt.lua (Has (1-3) Charm Slot); poe2db 1.0.0 Greentusk; src/generated/poe2/pob2-metadata.json",
         "satisfied": true
        },
        {
@@ -3277,7 +3311,7 @@
     "mods": [
      "63% increased Physical Damage",
      "Adds 5 to 9 Physical Damage",
-     "8% increased Attack Speed"
+     "7% increased Attack Speed"
     ],
     "rarity": "RARE",
     "ilvl": 8,
@@ -3288,7 +3322,7 @@
     "base": "Brimmed Helm",
     "mods": [
      "+28 to maximum Life",
-     "+12% to Fire Resistance"
+     "+10% to Fire Resistance"
     ],
     "rarity": "RARE",
     "ilvl": 8,
@@ -3299,7 +3333,7 @@
     "base": "Leather Vest",
     "mods": [
      "+28 to maximum Life",
-     "+12% to Cold Resistance"
+     "+10% to Cold Resistance"
     ],
     "rarity": "RARE",
     "ilvl": 8,
@@ -3403,7 +3437,7 @@
     "slot": "Body Armour",
     "base": "Vagabond Armour",
     "mods": [
-     "+40 to maximum Life",
+     "+39 to maximum Life",
      "+15% to Fire Resistance",
      "+12% to Cold Resistance"
     ],
@@ -3417,7 +3451,7 @@
     "mods": [
      "+25 to maximum Life",
      "Adds 3 to 6 Physical Damage to Attacks",
-     "8% increased Attack Speed"
+     "7% increased Attack Speed"
     ],
     "rarity": "RARE",
     "ilvl": 16,
@@ -3451,7 +3485,7 @@
     "slot": "Amulet",
     "base": "Amber Amulet",
     "mods": [
-     "+20 to Spirit",
+     "+33 to Spirit",
      "+25 to maximum Life",
      "+8 to Strength",
      "+8 to Dexterity"
@@ -3490,10 +3524,10 @@
     "slot": "Weapon 1",
     "base": "Ritual Sword",
     "mods": [
-     "85% increased Physical Damage",
+     "84% increased Physical Damage",
      "Adds 11 to 18 Physical Damage",
      "12% increased Attack Speed",
-     "Leeches 4% of Physical Damage as Mana"
+     "Leeches 5.9% of Physical Damage as Mana"
     ],
     "rarity": "RARE",
     "ilvl": 24,
@@ -3619,7 +3653,7 @@
     "base": "Elite Greathelm",
     "mods": [
      "+75 to maximum Life",
-     "+25% to Fire Resistance",
+     "+20% to Fire Resistance",
      "+20% to Cold Resistance",
      "+20% to Lightning Resistance"
     ],
@@ -3632,7 +3666,7 @@
     "base": "Explorer Armour",
     "mods": [
      "+75 to maximum Life",
-     "+20 to Spirit",
+     "+42 to Spirit",
      "+20% to Fire Resistance",
      "+20% to Cold Resistance"
     ],
@@ -3646,7 +3680,7 @@
     "mods": [
      "+65 to maximum Life",
      "Adds 5 to 9 Physical Damage to Attacks",
-     "12% increased Attack Speed"
+     "10% increased Attack Speed"
     ],
     "rarity": "RARE",
     "ilvl": 34,
@@ -3720,8 +3754,8 @@
     "slot": "Weapon 1",
     "base": "Saw Blade",
     "mods": [
-     "130% increased Physical Damage",
-     "Adds 20 to 30 Physical Damage",
+     "109% increased Physical Damage",
+     "Adds 16 to 28 Physical Damage",
      "16% increased Attack Speed",
      "Leeches 6% of Physical Damage as Mana"
     ],
@@ -3781,7 +3815,7 @@
     "base": "Explorer Armour",
     "mods": [
      "+90 to maximum Life",
-     "+20 to Spirit",
+     "+42 to Spirit",
      "+22% to Fire Resistance",
      "+22% to Cold Resistance"
     ],
@@ -3795,7 +3829,7 @@
     "mods": [
      "+75 to maximum Life",
      "Adds 6 to 10 Physical Damage to Attacks",
-     "14% increased Attack Speed"
+     "13% increased Attack Speed"
     ],
     "rarity": "RARE",
     "ilvl": 42,
@@ -3830,7 +3864,7 @@
     "slot": "Amulet",
     "base": "Stellar Amulet",
     "mods": [
-     "+50 to Spirit",
+     "+42 to Spirit",
      "+45 to maximum Life",
      "+15 to Strength",
      "+15 to Dexterity"
@@ -3869,10 +3903,10 @@
     "slot": "Weapon 1",
     "base": "Claymore",
     "mods": [
-     "150% increased Physical Damage",
-     "Adds 30 to 45 Physical Damage",
+     "134% increased Physical Damage",
+     "Adds 20 to 34 Physical Damage",
      "20% increased Attack Speed",
-     "Leeches 7% of Physical Damage as Mana"
+     "Leeches 6.9% of Physical Damage as Mana"
     ],
     "rarity": "RARE",
     "ilvl": 52,
@@ -3929,7 +3963,7 @@
     "slot": "Body Armour",
     "base": "Explorer Armour",
     "mods": [
-     "+120 to maximum Life",
+     "+119 to maximum Life",
      "+30 to Spirit",
      "+25% to Fire Resistance",
      "+25% to Cold Resistance"
@@ -3943,8 +3977,8 @@
     "base": "Tempered Mitts",
     "mods": [
      "+90 to maximum Life",
-     "Adds 8 to 13 Physical Damage to Attacks",
-     "16% increased Attack Speed"
+     "Adds 7 to 13 Physical Damage to Attacks",
+     "13% increased Attack Speed"
     ],
     "rarity": "RARE",
     "ilvl": 52,
@@ -3979,7 +4013,7 @@
     "slot": "Amulet",
     "base": "Stellar Amulet",
     "mods": [
-     "+50 to Spirit",
+     "+46 to Spirit",
      "+90 to maximum Life",
      "+18 to Dexterity",
      "+25% to Fire Resistance"
@@ -4020,10 +4054,10 @@
     "slot": "Weapon 1",
     "base": "Dread Longsword",
     "mods": [
-     "165% increased Physical Damage",
-     "Adds 35 to 52 Physical Damage",
+     "154% increased Physical Damage",
+     "Adds 32 to 54 Physical Damage",
      "22% increased Attack Speed",
-     "Leeches 8% of Physical Damage as Mana"
+     "Leeches 7.9% of Physical Damage as Mana"
     ],
     "rarity": "RARE",
     "ilvl": 64,
@@ -4095,7 +4129,7 @@
     "mods": [
      "+105 to maximum Life",
      "Adds 10 to 16 Physical Damage to Attacks",
-     "18% increased Attack Speed",
+     "16% increased Attack Speed",
      "+15 to Dexterity"
     ],
     "rarity": "RARE",
@@ -4172,7 +4206,7 @@
     "slot": "Weapon 1",
     "base": "Regalia Longsword",
     "mods": [
-     "190% increased Physical Damage",
+     "179% increased Physical Damage",
      "Adds 45 to 75 Physical Damage",
      "24% increased Attack Speed",
      "Leeches 8% of Physical Damage as Mana",
@@ -4186,7 +4220,7 @@
     "slot": "Weapon 2",
     "base": "Regalia Longsword",
     "mods": [
-     "185% increased Physical Damage",
+     "179% increased Physical Damage",
      "Adds 40 to 70 Physical Damage",
      "22% increased Attack Speed",
      "Leeches 8% of Physical Damage as Mana",
@@ -4262,7 +4296,7 @@
     "mods": [
      "+140 to maximum Life",
      "Adds 15 to 24 Physical Damage to Attacks",
-     "18% increased Attack Speed",
+     "16% increased Attack Speed",
      "+20 to Dexterity"
     ],
     "rarity": "RARE",
@@ -4340,10 +4374,10 @@
     "slot": "Weapon 1",
     "base": "Regalia Longsword",
     "mods": [
-     "200% increased Physical Damage",
+     "179% increased Physical Damage",
      "Adds 50 to 85 Physical Damage",
      "26% increased Attack Speed",
-     "Leeches 9% of Physical Damage as Mana",
+     "Leeches 8.9% of Physical Damage as Mana",
      "+20 to Strength"
     ],
     "rarity": "RARE",
@@ -4354,10 +4388,10 @@
     "slot": "Weapon 2",
     "base": "Regalia Longsword",
     "mods": [
-     "195% increased Physical Damage",
+     "179% increased Physical Damage",
      "Adds 48 to 80 Physical Damage",
      "24% increased Attack Speed",
-     "Leeches 9% of Physical Damage as Mana",
+     "Leeches 8.9% of Physical Damage as Mana",
      "+20 to Dexterity"
     ],
     "rarity": "RARE",
@@ -4430,7 +4464,7 @@
     "mods": [
      "+150 to maximum Life",
      "Adds 16 to 26 Physical Damage to Attacks",
-     "20% increased Attack Speed",
+     "16% increased Attack Speed",
      "+20 to Dexterity"
     ],
     "rarity": "RARE",
@@ -4468,7 +4502,7 @@
     "base": "Stellar Amulet",
     "mods": [
      "+50 to Spirit",
-     "+160 to maximum Life",
+     "+159 to maximum Life",
      "+20 to Dexterity",
      "+42% to Fire Resistance"
     ],
@@ -4684,7 +4718,7 @@
    }
   ]
  },
- "notice": "Not yet playtested; Blood of the Arena's Spirit reservation cost is UNKNOWN and the pinned PoB export does not encode Greentusk or the ascendancy choice variants.",
+ "notice": "Not yet playtested; Blood of the Arena's Spirit cost is not yet confirmed in game. The share code does not encode Greentusk or the ascendancy choice variants.",
  "guide": {
   "summary": {
    "text": "Eviscerate spends every Frenzy Charge to blink between enemies and strike three times per charge, each consecutive strike hitting harder. Level with Bloodied Blade, Charged Slash and Perforate, then take Formative Years at the first trial for Blood of the Arena and its Blood Loss leech. Two Greentusk swords make Engage grant charges without parrying; Manifold Master adds weapon-set points, and Giant's Blood unlocks dual two-handed swords once the attributes are met.",
@@ -4692,13 +4726,13 @@
     "Owner evidence: 208 offline Duelist/Master at Arms profiles, 105 with Eviscerate at character levels 41-98; metadata patch, league, mode, variant and source are unknown and no same-character progression is recorded, so early levels are inferred from pinned 1.0.0 facts and dated 1.0 reference guides (https://maxroll.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide, https://raiddex.com/en/path-of-exile-2/builds/eviscerate-master-at-arms, https://poe2db.tw/us/Eviscerate).",
     "Eviscerate is a Tier 11 sword skill: it needs character level 41, an Uncut Skill Gem (Level 11), at least one Frenzy Charge and 40 mana at gem level 11; it strikes three times per charge at 480% more Attack Speed, deals 5% more damage per previous strike, and cannot gain Frenzy Charges while used.",
     "Blood of the Arena comes from Formative Years through Pit Fighter; Manifold Master adds a weapon set, one free Weapon Mastery per set and converts six normal points into weapon-set points.",
-    "Pinned facts split: the official 1.0.0 tree geometry, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0 share codes are pinned in the repository; the guide is not playtested and Blood of the Arena's Spirit reservation cost is UNKNOWN."
+    "Pinned facts split: the official 1.0.0 tree geometry, RePoE 1.0.0.2.4 gems and items, and PoB2 v0.26.0 share codes are pinned in the repository; the guide is not playtested and Blood of the Arena's Spirit reservation cost is not yet confirmed in game."
    ]
   },
   "leveling": {
-   "text": "Open with Bloodied Blade held to enter Ready Stance, then release and use Charged Slash; Parry a hit and Engage to gain a Frenzy Charge. Add Perforate for bosses at 16, War Banner after Freythorn and Rending Dash for movement and culling. Take Formative Years at the level-22 trial for Blood of the Arena, add Infernal Cry, and take Herald of Blood after Ignagduk. At 42 socket Eviscerate from an Uncut Skill Gem (Level 11), move two Greentusk to weapon set II and leave Eviscerate on set I. Take Manifold Master at the level-40 trial.",
+   "text": "Open with Bloodied Blade held to enter Ready Stance, then release and use Charged Slash; Parry a hit and Engage to gain a Frenzy Charge. Add Perforate for bosses at 16, add Infernal Cry with Tireless, War Banner after Freythorn and Rending Dash for movement and culling. Take Formative Years at the level-22 trial for Blood of the Arena, then take Herald of Blood after Ignagduk. At 42 socket Eviscerate from an Uncut Skill Gem (Level 11), move two Greentusk to weapon set II and leave Eviscerate on set I. Take Manifold Master at the level-40 trial.",
    "facts": [
-    "Bloodied Blade, Charged Slash, Parry and Engage are level-1 sword gems; Perforate and Rending Dash arrive from level 14, Echoing Strikes from level 31, War Banner and Herald of Blood from level 10.",
+    "Bloodied Blade, Charged Slash, Parry and Engage are level-1 sword gems; Perforate and Rending Dash arrive from level 14; War Banner and Herald of Blood are usable from character level 10 and drop from item level 11.",
     "Quest Spirit: Freythorn in Act 1 grants +30, Ignagduk in The Azak Bog grants +30, and completing The Blighted in Act 5 Blighted Crypt and consuming the Gemcrust Skull grants +40.",
     "Trial gates are level 22, 40, 60 and 75; each trial awards two ascendancy points and the guide never spends a point before its gate.",
     "No full respec is required; every checkpoint grows from the previous connected tree and the Attribute choice assignment does not change."
@@ -4711,17 +4745,17 @@
     "War Banner reserves 30 Spirit and grants 25% more Attack damage, 25% increased Attack Speed and 50% increased Accuracy while placed; it needs maximum Glory built by attacking.",
     "Blood of the Arena makes physical hits cause Blood Loss and leech life based on the target's Blood Loss; Herald of Blood reserves 30 Spirit and explodes enemies killed with Blood Loss.",
     "Greentusk applies Parried on hit while in the Off-hand, keeps Parried while in the Main Hand and makes Engage count as consuming Parried; without two Greentusk use Parry before Engage.",
-    "Manifold Master converts six normal points into weapon-set points; assign Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) as set I weapon-set nodes in game. The PoB export emits no weapon-set assignment and treats all checkpoint nodes as normal allocation.",
-    "Blood of the Arena's reservation cost is UNKNOWN in pinned data; leave at least 30 Spirit spare and verify the in-game Skills panel rather than assuming zero."
+    "Manifold Master converts six normal points into weapon-set points; assign Overwhelm (25513), Volatile Catalyst (11037), Cooldown Recovery Rate (57039), Heavy Weaponry (41512), Battle Trance (37276) and For Battle (44424) as set I weapon-set nodes in game. The share code lists every checkpoint node as normal passives.",
+    "Blood of the Arena's reservation cost is not yet confirmed in game; leave at least 30 Spirit spare and check the Skills panel rather than assuming zero. If it costs more than the spare at level 24, keep War Banner disabled or defer Blood of the Arena until Ignagduk's +30 Spirit."
    ]
   },
   "bossing": {
-   "text": "Open bosses with Infernal Cry and place War Banner at maximum Glory, then Engage to build three Frenzy Charges and cast Eviscerate when the boss or its summons are in range. Use Rending Dash to cull or dodge, keep Blood Loss active through physical hits and refresh Herald of Blood after any swap. Take Defensive Styles for Abundance life-leech overflow and Traditions of Combat for Karui Artefacts; do not allocate Giant's Blood until both swords meet its tripled requirements.",
+   "text": "Open bosses with Infernal Cry and place War Banner at maximum Glory, then Engage to build Frenzy Charges and cast Eviscerate when the boss or its summons are in range. Engage grants one Frenzy Charge per hit at gem levels 1-7, two at 8-15 and three from gem level 16; keep it at gem level 16 unless you can pay the higher mana cost. Use Rending Dash to cull or dodge, keep Blood Loss active through physical hits and refresh Herald of Blood after any swap. If Blood of the Arena reserves more than your spare Spirit early, keep War Banner disabled until Ignagduk's +30 Spirit. Take Defensive Styles for Abundance life-leech overflow and Traditions of Combat for Karui Artefacts; do not allocate Giant's Blood until both swords meet its tripled requirements.",
    "facts": [
-    "The core boss loop is Engage then Eviscerate; Rending Dash grants one Frenzy Charge per Normal or Magic kill, two per Rare and three per Unique.",
+    "The core boss loop is Engage then Eviscerate; Rending Dash grants one Frenzy Charge per Normal or Magic kill, two per Rare and three per Unique. Engage grants one charge per hit at gem levels 1-7, two at 8-15 and three from gem level 16; keep it at level 16 or lower unless its mana cost is covered.",
     "Giant's Blood triples Martial Weapon Attribute requirements; Manifold Master's 20% reduction leaves 163 Strength and 115 Dexterity for two Regalia Longswords.",
-    "Defensive Styles can choose Abundance so life leech fills maximum life; Traditions of Combat chooses a culture bonus and is not encoded by the PoB export.",
-    "Blood of the Arena's Spirit cost is UNKNOWN and not counted as zero; the build is not yet playtested."
+    "Defensive Styles can choose Abundance so life leech fills maximum life; Traditions of Combat chooses a culture bonus and is not encoded by the share code.",
+    "Blood of the Arena's Spirit cost is not yet confirmed in game and is never counted as zero; if it exceeds the spare at level 24, keep War Banner disabled or defer Blood of the Arena until more Spirit. The build is not yet playtested."
    ]
   }
  },
@@ -4731,7 +4765,7 @@
    "date": "2026-12-19",
    "notes": [
     "New guide for 1.0: Duelist Master at Arms Eviscerate with Bloodied Blade, Charged Slash and Perforate leveling, Blood of the Arena from Formative Years, two Greentusk for Engage charges, Manifold Master weapon sets, Defensive Styles Abundance and Giant's Blood dual Regalia Longswords.",
-    "Authored ten checkpoints from level 1 to 100 using 208 owner-supplied offline Duelist/Master at Arms profiles (105 with Eviscerate at levels 41-98), pinned 1.0.0 tree, RePoE 1.0.0.2.4 gems and items, and dated 1.0 reference guides; progression is inferred and not playtested."
+    "Blood of the Arena's Spirit reservation cost is not yet confirmed in game; check the Skills panel and keep spare Spirit before adding other reservations."
    ]
   }
  ],
