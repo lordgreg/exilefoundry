@@ -105,7 +105,7 @@ export default function BuildIntroduction({
   artSrc,
   showProgressionLink = true,
 }: {
-  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings' | 'gameplayVideo'>;
+  build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide' | 'ratings' | 'gameplayVideos'>;
   notice?: string;
   artSrc?: string;
   showProgressionLink?: boolean;
@@ -153,8 +153,8 @@ export default function BuildIntroduction({
         </p>
       )}
 
-      {build.gameplayVideo && (
-        <GameplayVideoCard video={build.gameplayVideo} artSrc={artSrc} />
+      {build.gameplayVideos && build.gameplayVideos.length > 0 && (
+        <GameplayVideoCard videos={build.gameplayVideos} artSrc={artSrc} />
       )}
 
       <div className="grid gap-3 md:grid-cols-2">
