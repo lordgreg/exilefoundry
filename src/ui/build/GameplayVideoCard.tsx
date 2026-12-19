@@ -157,87 +157,94 @@ export default function GameplayVideoCard({
       onMouseLeave={() => setHovered(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className={multiple ? 'flex flex-col gap-1.5' : undefined}
     >
-      <a
-        href={video.url}
-        target="_blank"
-        rel="noreferrer noopener"
-        title={`${video.title} — ${video.channel}`}
-        className="group grid grid-cols-1 gap-3 rounded-[11px] border border-ink-700 bg-ink-900/45 p-2.5 no-underline transition-colors hover:border-gold-400/55 hover:bg-ink-900/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:grid-cols-[13.75rem_minmax(0,1fr)]"
-      >
-        <VideoThumbnail key={`${video.url}-${activeIndex}`} video={video} artSrc={artSrc} />
-        <span className="flex min-w-0 flex-col gap-1 px-1 pb-1 pt-0.5 sm:pr-1">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-            {multiple ? `Gameplay video ${activeIndex + 1} of ${videos.length}` : 'Gameplay video'}
-          </span>
-          <span className="text-sm font-semibold leading-snug text-white">{video.title}</span>
-          <span className="text-[10px] leading-relaxed text-zinc-400">
-            <span className="font-medium text-gold-300">{video.channel}</span> · {video.patch}
-            {video.duration ? ` · ${video.duration}` : ''}
-          </span>
-          {video.note && (
-            <span className="text-[10px] leading-relaxed text-zinc-400">{video.note}</span>
-          )}
-          <span className="mt-auto inline-flex items-center gap-1 pt-1 text-[11px] font-semibold text-gold-300">
-            Watch on YouTube <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </span>
-        </span>
-      </a>
-      {multiple && (
-        <div className="flex items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-1" role="group" aria-label="Choose gameplay video">
-            {videos.map((entry, entryIndex) => {
-              const active = entryIndex === activeIndex;
-              return (
-                <button
-                  key={`${entry.url}-${entryIndex}`}
-                  type="button"
-                  aria-label={`Show gameplay video ${entryIndex + 1} of ${videos.length}: ${entry.title}`}
-                  aria-current={active ? 'true' : undefined}
-                  onClick={() => setIndex(entryIndex)}
-                  className={`h-6 min-w-6 rounded-md border px-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
-                    active
-                      ? 'border-gold-400/70 bg-gold-400/10 text-gold-200'
-                      : 'border-ink-700 bg-ink-900/45 text-zinc-400 hover:border-gold-400/40 hover:text-zinc-200'
-                  }`}
-                >
-                  {entryIndex + 1}
-                </button>
-              );
-            })}
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label="Previous gameplay video"
-              onClick={() => setIndex((activeIndex - 1 + videos.length) % videos.length)}
-              className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-ink-700 bg-ink-900/45 px-1.5 text-xs text-zinc-300 transition-colors hover:border-gold-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-            >
-              <span aria-hidden="true">‹</span>
-            </button>
-            {!reducedMotion && (
-              <button
-                type="button"
-                aria-label={paused ? 'Play gameplay video rotation' : 'Pause gameplay video rotation'}
-                onClick={() => setPaused((current) => !current)}
-                className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-ink-700 bg-ink-900/45 px-2 text-[10px] font-semibold text-zinc-300 transition-colors hover:border-gold-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-              >
-                {paused ? 'Play' : 'Pause'}
-              </button>
+      <div className="relative rounded-[11px] border border-ink-700 bg-ink-900/45 transition-colors hover:border-gold-400/55 hover:bg-ink-900/65">
+        <a
+          href={video.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          title={`${video.title} — ${video.channel}`}
+          aria-label={`${video.title} — ${video.channel} on YouTube (opens in a new tab)`}
+          className="absolute inset-0 z-0 rounded-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        />
+        <div className="pointer-events-none relative grid grid-cols-1 gap-3 p-2.5 sm:grid-cols-[13.75rem_minmax(0,1fr)]">
+          <VideoThumbnail key={`${video.url}-${activeIndex}`} video={video} artSrc={artSrc} />
+          <div className="flex min-w-0 flex-col gap-1 px-1 pb-1 pt-0.5 sm:pr-1">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+              {multiple ? `Gameplay video ${activeIndex + 1} of ${videos.length}` : 'Gameplay video'}
+            </span>
+            <span className="text-sm font-semibold leading-snug text-white">{video.title}</span>
+            <span className="text-[10px] leading-relaxed text-zinc-400">
+              <span className="font-medium text-gold-300">{video.channel}</span> · {video.patch}
+              {video.duration ? ` · ${video.duration}` : ''}
+            </span>
+            {video.note && (
+              <span className="text-[10px] leading-relaxed text-zinc-400">{video.note}</span>
             )}
-            <button
-              type="button"
-              aria-label="Next gameplay video"
-              onClick={() => setIndex((activeIndex + 1) % videos.length)}
-              className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-ink-700 bg-ink-900/45 px-1.5 text-xs text-zinc-300 transition-colors hover:border-gold-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-            >
-              <span aria-hidden="true">›</span>
-            </button>
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-300">
+                Watch on YouTube <span aria-hidden="true">↗</span>
+              </span>
+              {multiple && (
+                <div
+                  className="pointer-events-auto flex items-center gap-1"
+                  role="group"
+                  aria-label="Gameplay video controls"
+                >
+                  {videos.map((entry, entryIndex) => {
+                    const active = entryIndex === activeIndex;
+                    return (
+                      <button
+                        key={`${entry.url}-${entryIndex}`}
+                        type="button"
+                        aria-label={`Show gameplay video ${entryIndex + 1} of ${videos.length}: ${entry.title}`}
+                        aria-current={active ? 'true' : undefined}
+                        onClick={() => setIndex(entryIndex)}
+                        className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md border px-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
+                          active
+                            ? 'border-gold-400/70 bg-gold-400/10 text-gold-200'
+                            : 'border-ink-700 bg-ink-900/45 text-zinc-400 hover:border-gold-400/40 hover:text-zinc-200'
+                        }`}
+                      >
+                        {entryIndex + 1}
+                      </button>
+                    );
+                  })}
+                  {!reducedMotion && (
+                    <button
+                      type="button"
+                      aria-label={
+                        paused ? 'Play gameplay video rotation' : 'Pause gameplay video rotation'
+                      }
+                      onClick={() => setPaused((current) => !current)}
+                      className="inline-flex h-5 w-5 items-center justify-center rounded-md border border-ink-700/70 bg-ink-900/30 text-zinc-400 transition-colors hover:border-gold-400/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                    >
+                      {paused ? (
+                        <svg
+                          viewBox="0 0 10 12"
+                          aria-hidden="true"
+                          className="ml-0.5 h-2.5 w-2.5 fill-current"
+                        >
+                          <path d="M1 1.1v9.8L9 6 1 1.1Z" />
+                        </svg>
+                      ) : (
+                        <svg
+                          viewBox="0 0 10 12"
+                          aria-hidden="true"
+                          className="h-2.5 w-2.5 fill-current"
+                        >
+                          <rect x="1" y="1" width="2.6" height="10" rx="0.8" />
+                          <rect x="6.4" y="1" width="2.6" height="10" rx="0.8" />
+                        </svg>
+                      )}
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
