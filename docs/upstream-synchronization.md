@@ -16,6 +16,9 @@ tiers both affect compiled filter data); the next source sees the previous
 source's output, not a stale independent snapshot.
 
 Only changed allowlisted paths are committed, one commit per source per run.
+If `develop` retires a previously synchronized path (for example after removing
+golden snapshots), obsolete bot edits to that path are dropped from the rolling
+branch before merging; human commits and unexpected new paths still fail.
 A failure rolls back that source's tracked and untracked changes, retains
 ignored download caches, and reports the failure. Authored guides (JSON build
 seeds and YAML presets), manual review decisions and gameplay configurations
