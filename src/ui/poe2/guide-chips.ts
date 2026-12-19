@@ -17,15 +17,15 @@ export function titleCase(slug: string): string {
 }
 
 /**
- * Uniques authored anywhere in the guide. The draft treats any authored unique
- * as a requirement, matching the tier list's SSF rule.
+ * Required uniques authored in the guide. Optional upgrades carry a non-unique
+ * fallback and do not gate the SSF claim, matching the tier list's SSF rule.
  */
 export function poe2RequiredUniques(guide: Pick<Poe2Guide, 'gear'>): string[] {
   return [
     ...new Set(
       Object.values(guide.gear ?? {})
         .flat()
-        .filter((item) => item.rarity === 'UNIQUE')
+        .filter((item) => item.rarity === 'UNIQUE' && !item.optional)
         .map((item) => item.base),
     ),
   ];

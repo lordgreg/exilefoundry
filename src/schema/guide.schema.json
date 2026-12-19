@@ -746,6 +746,10 @@
           "note": {
             "type": "string"
           },
+          "optional": {
+            "type": "boolean",
+            "description": "Optional unique upgrade with an authored non-unique fallback; it does not count as a required unique for SSF."
+          },
           "implicits": {
             "type": "array",
             "items": {
