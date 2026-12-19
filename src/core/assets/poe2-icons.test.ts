@@ -32,13 +32,15 @@ describe('PoE 2 item artwork', () => {
   });
 
   it('returns local artwork paths only and leaves non-exact generic gear to fallback', () => {
-    expect(poe2IconUrl('base', 'Crude Bow')).toBe('/__poe2-icons/bow01.png');
-    expect(poe2IconUrl('base', 'Rare Crude Bow', '/exilefoundry/')).toBe('/exilefoundry/__poe2-icons/bow01.png');
+    const manifest = parsePoe2IconManifest(data);
+    const version = (key: string) => manifest.icons[key]!.pixelSha256.slice(0, 16);
+    expect(poe2IconUrl('base', 'Crude Bow')).toBe(`/__poe2-icons/bow01.png?v=${version('base:Crude Bow')}`);
+    expect(poe2IconUrl('base', 'Rare Crude Bow', '/exilefoundry/')).toBe(`/exilefoundry/__poe2-icons/bow01.png?v=${version('base:Crude Bow')}`);
     expect(poe2IconUrl('base', 'Rare Armour Helmet')).toBeUndefined();
     expect(poe2IconUrl('base', 'not an item')).toBeUndefined();
     expect(poe2IconUrl('base', 'Leather Bracers')).toBeUndefined();
-    expect(poe2IconUrl('base', 'Basket Trap')).toBe('/__poe2-icons/trap01.png');
-    expect(poe2IconUrl('flask', 'Lesser Life Flask')).toBe('/__poe2-icons/flasklife01.png');
+    expect(poe2IconUrl('base', 'Basket Trap')).toBe(`/__poe2-icons/trap01.png?v=${version('base:Basket Trap')}`);
+    expect(poe2IconUrl('flask', 'Lesser Life Flask')).toBe(`/__poe2-icons/flasklife01.png?v=${version('base:Lesser Life Flask')}`);
   });
 
   it('only serves role-resolved exact gem IDs and never the blank generic sheet', () => {
@@ -46,16 +48,25 @@ describe('PoE 2 item artwork', () => {
     const link = poe2GemFact('Accelerated Growth', 'link')!;
     expect(skill.id).not.toBe(link.id);
     expect(poe2IconUrl('gem', skill.id!)).toBeUndefined();
-    expect(poe2IconUrl('gem', link.id!)).toBe('/__poe2-icons/explosivegrowthsupportgem.png');
-    expect(poe2IconUrl('gem', poe2GemFact('Arc', 'main')!.id!)).toBe('/__poe2-icons/arcskillgem.png');
-    expect(poe2IconUrl('gem', poe2GemFact('Spark', 'main')!.id!)).toBe('/__poe2-icons/sparkskillgem.png');
-    expect(poe2IconUrl('gem', 'Accelerated Growth')).toBeUndefined();
     const manifest = parsePoe2IconManifest(data);
+    const version = (id: string) => manifest.icons[`gem:${id}`]!.pixelSha256.slice(0, 16);
+    expect(poe2IconUrl('gem', link.id!)).toBe(`/__poe2-icons/explosivegrowthsupportgem.png?v=${version(link.id!)}`);
+    expect(poe2IconUrl('gem', poe2GemFact('Arc', 'main')!.id!)).toBe(`/__poe2-icons/arcskillgem.png?v=${version(poe2GemFact('Arc', 'main')!.id!)}`);
+    expect(poe2IconUrl('gem', poe2GemFact('Spark', 'main')!.id!)).toBe(`/__poe2-icons/sparkskillgem.png?v=${version(poe2GemFact('Spark', 'main')!.id!)}`);
+    expect(poe2IconUrl('gem', 'Accelerated Growth')).toBeUndefined();
     const knownIds = new Set(Object.values(POE2_GEM_DATA.gems).flatMap((facts) => facts.map((fact) => fact.id)));
     for (const entry of Object.values(manifest.icons).filter((entry) => entry.kind === 'gem')) {
       expect(knownIds.has(entry.name)).toBe(true);
       expect(entry.artPath).not.toMatch(/blank|generic|placeholder/i);
     }
+  });
+
+  it('versions each campaign-curse skill artwork across the five links', () => {
+    const ids = ['Essence Drain', 'Contagion', 'Despair', 'Dark Effigy', 'Withering Presence']
+      .map((name) => poe2GemFact(name, 'main')!.id!);
+    const urls = ids.map((id) => poe2IconUrl('gem', id)!);
+    expect(new Set(urls).size).toBe(5);
+    for (const url of urls) expect(url).toMatch(/\?v=[0-9a-f]{16}$/);
   });
 
   it('rejects unknown gem IDs, unrelated item records and generic artwork', () => {

@@ -24,19 +24,21 @@ and compares against the authored PoE2 or compiled PoE1 guide if present.
 
 Use `--file path/to/codes.txt` for a batch of multiple codes (one per line).
 `--file` also accepts a directory, importing each non-hidden regular file in
-sorted filename order; the inferred build and mode for each file (and any
+sorted filename order; the inferred build, league and mode for each file (and any
 skipped file) are shown before confirmation. For `--file` imports, `--build` may be omitted and is
 inferred from the filename portion after the league and optional `ssf` mode
 (for example `poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt`
 is build `whirling-assault-martial-artist`; for a directory, each file can
-name its own build). Pass `--build` explicitly to override it. The resolved
-version, league and mode are shown before import and confirmed once
-interactively; non-interactive runs print the same summary once and continue.
-Pass `--patch`, `--league` or `--mode` to override. For `--file` imports, when
-`--mode` is omitted it is inferred from each filename: `ssf` found after the
-league portion means `ssf`, otherwise `trade` (for example
-`poe2-conquerorsofwraeclastssf-hollow-focus-martial-artist.txt` is `ssf` and
-`poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt` is `trade`).
+name its own build and league). The league is read from the filename when
+present and `--build` or `--league` explicitly overrides it. The resolved
+version defaults to the pinned latest patch, league and mode are shown before
+import and confirmed once interactively; non-interactive runs print the same
+summary once and continue. Pass `--patch`, `--league` or `--mode` to override.
+For `--file` imports, when `--mode` is omitted it is inferred from each
+filename: `ssf` found after the league portion means `ssf`, otherwise `trade`
+(for example `poe2-conquerorsofwraeclastssf-hollow-focus-martial-artist.txt` is
+`ssf` and `poe2-conquerorsofwraeclast-whirling-assault-martial-artist.txt` is
+`trade`).
 Optionally supply
 `--source URL --league NAME --patch VERSION --mode MODE --snapshot hour-3
 --variant NAME --character ACCOUNT/CHARACTER` for provenance. Change defaults

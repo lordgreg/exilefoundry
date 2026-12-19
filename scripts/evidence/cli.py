@@ -804,6 +804,28 @@ def context_defaults(game):
          str(path)], cwd=ROOT, text=True))
 
 
+def strip_game_prefix(stem):
+    return re.sub(r"^poe[12][-_.\s]*", "", stem, flags=re.I)
+
+
+def league_from_filename(path, default_league):
+    """Infer the league recorded in a batch filename; unknown names need --league."""
+    default = str(default_league) if default_league else ""
+    stem = strip_game_prefix(path.stem)
+    compact = re.sub(r"[^a-z0-9]", "", stem.lower())
+    default_key = re.sub(r"[^a-z0-9]", "", default.lower())
+    if default_key and compact.startswith(default_key):
+        return default
+    # Only parse an unfamiliar league when the filename carries the game prefix
+    # convention (`poe2-<league>[ssf]-<build>.txt`); generic files like input.txt
+    # must keep the pinned default.
+    if not re.match(r"^poe[12][-_.\s]", path.stem, re.I):
+        return None
+    token = re.split(r"[-_.\s]+", stem, maxsplit=1)[0] if stem else ""
+    token = re.sub(r"ssf$", "", token, flags=re.I).lower()
+    return token or None
+
+
 def mode_from_filename(path, league):
     """Infer ladder mode from a batch filename after the league portion."""
     stem = re.sub(r"[^a-z0-9]", "", path.stem.lower())
@@ -838,12 +860,13 @@ def build_from_filename(path, league):
 def scan_directory(path, args, league):
     plans = []
     for file_path in sorted(p for p in path.iterdir() if p.is_file() and not p.name.startswith(".")):
-        build = args.build or build_from_filename(file_path, league) or build_from_filename(path, league)
+        file_league = getattr(args, "league", None) or league_from_filename(file_path, league) or league
+        build = args.build or build_from_filename(file_path, file_league) or build_from_filename(path, file_league)
         if not build or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", build):
             plans.append((file_path, None, None, None))
             continue
-        mode = args.mode or mode_from_filename(file_path, league)
-        file_args = argparse.Namespace(**{**vars(args), "build": build, "mode": mode})
+        mode = args.mode or mode_from_filename(file_path, file_league)
+        file_args = argparse.Namespace(**{**vars(args), "build": build, "mode": mode, "league": file_league})
         plans.append((file_path, build, mode, file_args))
     return plans
 
@@ -860,24 +883,49 @@ def print_directory_plan(plans):
             print(f"    {path.name} -> skipped (could not infer a valid build ID; pass --build)", flush=True)
 
 
+def directory_leagues(directory_plans):
+    return sorted({
+        str(file_args.league)
+        for _, build, _, file_args in (directory_plans or [])
+        if build and file_args is not None and getattr(file_args, "league", None)
+    })
+
+
 def confirm_context(args, interactive, directory_plans=None):
     defaults = context_defaults(args.game)
+    file_path = getattr(args, "file", None)
+    directory = bool(file_path) and file_path.is_dir()
+    plan_leagues = directory_leagues(directory_plans)
+    if args.league:
+        league, league_display = args.league, args.league
+    elif directory:
+        if len(plan_leagues) == 1:
+            league = league_display = plan_leagues[0]
+        elif plan_leagues:
+            league = str(defaults["league"])
+            league_display = f"from filename ({', '.join(plan_leagues)})"
+        else:
+            league = league_display = str(defaults["league"])
+    elif file_path:
+        league = league_from_filename(file_path, str(defaults["league"])) or str(defaults["league"])
+        league_display = league
+    else:
+        league = league_display = str(defaults["league"])
     values = {
         "patch": args.patch or str(defaults["patch"]),
-        "league": args.league or str(defaults["league"]),
+        "league": league,
     }
-    directory = bool(getattr(args, "file", None)) and args.file.is_dir()
     if getattr(args, "mode", None):
         values["mode"] = args.mode
     elif directory:
         values["mode"] = "from filename (ssf or trade)"
-    elif getattr(args, "file", None):
-        values["mode"] = mode_from_filename(args.file, values["league"])
+    elif file_path:
+        values["mode"] = mode_from_filename(file_path, values["league"])
     else:
         values["mode"] = "unknown"
     print("Import context", flush=True)
     print(f"  Version: {values['patch']}", flush=True)
-    print(f"  League:  {values['league']}", flush=True)
+    print(f"  League:  {league_display}", flush=True)
     print(f"  Mode:    {values['mode']}", flush=True)
     if directory_plans is not None:
         print_directory_plan(directory_plans)
@@ -937,6 +985,19 @@ def main():
             print("Import cancelled before confirmation.")
             return
         if directory:
+            # scan_directory ran before confirmation, when args.patch/league
+            # were still unset. Apply the confirmed context to each file plan
+            # without overwriting a per-file league inferred from its filename.
+            for _, build, _, file_args in directory_plans:
+                if not build or file_args is None:
+                    continue
+                file_args.patch = args.patch
+                if not getattr(file_args, "league", None):
+                    file_args.league = args.league
+                for key in ("source", "snapshot", "variant", "character"):
+                    value = getattr(args, key, None)
+                    if value:
+                        setattr(file_args, key, value)
             inputs = [(path, build, file_args) for path, build, _, file_args in directory_plans if build]
         else:
             if not args.build:
