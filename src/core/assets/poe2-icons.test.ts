@@ -4,7 +4,7 @@ import { POE2_ITEM_DATA } from '../data/poe2-items.ts';
 import { POE2_GEM_DATA, poe2GemFact } from '../data/poe2-gems.ts';
 import data from '../../generated/poe2/icons.json';
 import { parseItemIconRequestPath } from './poe1-icons.ts';
-import { parsePoe2IconManifest, normalizePoe2IconArtPath, resolvePoe2GemArtPath, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, POE2_ICON_URL_PREFIX, poe2IconSourceUrl } from './poe2-icons.ts';
+import { parsePoe2IconManifest, normalizePoe2IconArtPath, resolvePoe2GemArtPath, resolvePoe2GemArtPaths, resolvePoe2GemSkillArtPath, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, POE2_ICON_URL_PREFIX, poe2IconSourceUrl } from './poe2-icons.ts';
 
 describe('PoE 2 item artwork', () => {
   it('pins artwork to the same RePoE export as item facts', () => {
@@ -67,6 +67,53 @@ describe('PoE 2 item artwork', () => {
     const urls = ids.map((id) => poe2IconUrl('gem', id)!);
     expect(new Set(urls).size).toBe(5);
     for (const url of urls) expect(url).toMatch(/\?v=[0-9a-f]{16}$/);
+  });
+
+  it('uses the pinned skill_gems icon only when base-item art is missing or blank', () => {
+    const baseItems = {
+      'Metadata/Items/Gem/SkillGemParry': {
+        item_class: 'Active Skill Gem',
+        visual_identity: { dds_file: 'Art/2DItems/Gems/New/BlankGem.dds' },
+      },
+      'Metadata/Items/Gems/SkillGemArc': {
+        item_class: 'Active Skill Gem',
+        visual_identity: { dds_file: 'Art/2DItems/Gems/New/ArcSkillGem.dds' },
+      },
+      'Metadata/Items/Gems/SkillGemSafe': {
+        item_class: 'Active Skill Gem',
+        visual_identity: { dds_file: 'Art/2DItems/Gems/New/SafeGem.dds' },
+      },
+    };
+    const skillGems = {
+      'Metadata/Items/Gem/SkillGemParry': { icon_dds_file: 'Art/2DArt/SkillIcons/4k/HuntressBucklerParry.dds' },
+      'Metadata/Items/Gems/SkillGemArc': { icon_dds_file: 'Art/2DArt/SkillIcons/4k/ArcSkill.dds' },
+      'Metadata/Items/Gems/SkillGemSafe': { icon_dds_file: 'Art/2DArt/SkillIcons/4k/SafeIcon.dds' },
+      'Metadata/Items/Gems/SkillGemUnsafe': { icon_dds_file: 'Art/2DItems/Gems/Unsafe.dds' },
+      'Metadata/Items/Gems/SkillGemBlankIcon': { icon_dds_file: 'Art/2DArt/SkillIcons/4k/BlankGem.dds' },
+      'Metadata/Items/Gems/SkillGemTraversal': { icon_dds_file: 'Art/2DArt/SkillIcons/../../secret.dds' },
+    };
+    expect(resolvePoe2GemSkillArtPath(skillGems, 'Metadata/Items/Gem/SkillGemParry'))
+      .toBe('Art/2DArt/SkillIcons/4k/HuntressBucklerParry.dds');
+    expect(resolvePoe2GemArtPaths(baseItems, skillGems, 'Metadata/Items/Gem/SkillGemParry'))
+      .toEqual({ artPath: 'Art/2DArt/SkillIcons/4k/HuntressBucklerParry.dds', artVia: 'skill-icon' });
+    expect(resolvePoe2GemArtPaths(baseItems, skillGems, 'Metadata/Items/Gems/SkillGemArc'))
+      .toEqual({ artPath: 'Art/2DItems/Gems/New/ArcSkillGem.dds', artVia: 'base-item' });
+    expect(resolvePoe2GemArtPaths(baseItems, skillGems, 'Metadata/Items/Gems/SkillGemSafe'))
+      .toEqual({ artPath: 'Art/2DItems/Gems/New/SafeGem.dds', artVia: 'base-item' });
+    expect(resolvePoe2GemSkillArtPath(skillGems, 'Metadata/Items/Gems/SkillGemUnsafe')).toBeNull();
+    expect(resolvePoe2GemSkillArtPath(skillGems, 'Metadata/Items/Gems/SkillGemBlankIcon')).toBeNull();
+    expect(resolvePoe2GemSkillArtPath(skillGems, 'Metadata/Items/Gems/SkillGemTraversal')).toBeNull();
+    expect(resolvePoe2GemSkillArtPath(skillGems, 'Arc')).toBeNull();
+  });
+
+  it('pins the Parry skill icon through the secondary RePoE metadata', () => {
+    const manifest = parsePoe2IconManifest(data);
+    const parry = manifest.icons['gem:Metadata/Items/Gem/SkillGemParry'];
+    expect(parry?.artVia).toBe('skill-icon');
+    expect(parry?.artPath).toBe('Art/2DArt/SkillIcons/4k/HuntressBucklerParry.dds');
+    expect(poe2IconUrl('gem', 'Metadata/Items/Gem/SkillGemParry')).toMatch(
+      /^\/__poe2-icons\/huntressbucklerparry\.png\?v=[0-9a-f]{16}$/,
+    );
   });
 
   it('rejects unknown gem IDs, unrelated item records and generic artwork', () => {

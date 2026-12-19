@@ -22,7 +22,7 @@ export const POE1_ICON_CDN_ROOT = 'https://web.poecdn.com/image/';
 export const poe1IconKinds = ['gem', 'flask', 'unique', 'base'] as const;
 export type Poe1IconKind = (typeof poe1IconKinds)[number];
 
-export type Poe1IconArtVia = 'base-item' | 'base-gem' | 'unique';
+export type Poe1IconArtVia = 'base-item' | 'base-gem' | 'unique' | 'skill-icon';
 
 export interface Poe1IconEntry {
   readonly kind: Poe1IconKind;
@@ -36,7 +36,9 @@ export interface Poe1IconEntry {
   readonly bytes: number;
   /**
    * How the art was resolved. `base-gem` means a transfigured gem without its
-   * own base item in the RePoE export and reuses the parent gem's art.
+   * own base item in the RePoE export and reuses the parent gem's art;
+   * `skill-icon` means the pinned `skill_gems.json` icon path filled in when
+   * the base-item art sheet was blank or unavailable.
    */
   readonly artVia: Poe1IconArtVia;
 }
@@ -52,7 +54,7 @@ const ICON_KEY = /^(gem|flask|unique|base):.+$/;
 const ICON_FILE = /^[a-z0-9][a-z0-9._-]*\.png$/;
 const ART_PATH = /^Art\/[A-Za-z0-9_./ -]+\.dds$/;
 const SHA256 = /^[a-f0-9]{64}$/;
-const ART_VIA = new Set<Poe1IconArtVia>(['base-item', 'base-gem', 'unique']);
+const ART_VIA = new Set<Poe1IconArtVia>(['base-item', 'base-gem', 'unique', 'skill-icon']);
 
 export function poe1IconKey(kind: Poe1IconKind, name: string): string {
   return `${kind}:${name}`;
