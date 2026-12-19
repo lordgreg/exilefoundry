@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BUILDS } from '../../compiled-data/builds.ts';
 import { backupName, parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.ts';
 import { snapshotFor } from '../../sync/snapshot.ts';
@@ -12,7 +12,12 @@ import { asSelected } from '../wizard-state.ts';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import type { ValidatedPoe2Artifact } from '../../sync/poe2-file.ts';
-import { compileLocalPoe2Filter } from '../poe2/local-candidate.ts';
+import { compileLocalPoe2Filter, POE2_LOCAL_BUILDS, POE2_LOCAL_CATALOGUE_IDS, POE2_PRESET_VERSION } from '../poe2/local-candidate.ts';
+import { poe2BuildIds } from '../poe2/catalogue.ts';
+import { savePoe2Rules } from '../poe2/rules.ts';
+import { savePoe2Build } from '../poe2/saved-builds.ts';
+import { saveBuild } from '../presets/storage.ts';
+import { saveCustomRules } from '../rules/storage.ts';
 import { poe2BuildFilterState } from './build-filter-files.ts';
 import { generatePoe1BuildFilter, poe1BuildFilterState } from './build-filter-files.ts';
 import BuildFilterFiles from './BuildFilterFiles.tsx';
@@ -27,6 +32,7 @@ vi.mock('../../sync/handles.ts', async (importOriginal) => ({
 }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 const cleanup: Array<() => void> = [];
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 afterEach(() => {
   for (const fn of cleanup.splice(0)) fn();
   vi.clearAllMocks();
@@ -176,10 +182,12 @@ describe('BuildFilterFiles batch export', () => {
     const render = async (phase = recommendedPhase) => act(async () => {
       root.render(<BuildFilterFiles game={game} buildId={buildId} recommendedPhase={phase} autoUpdate={false} syncRequest={0} onNotice={onNotice} />);
     });
-    const check = (phase: string) => [...host.querySelectorAll('fieldset label')].find((label) => label.textContent?.trim() === phase)!.querySelector('input')!;
+    const phase = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')].find((item) => item.textContent?.includes(label))!;
+    const selected = (label: string) => phase(label).getAttribute('aria-pressed') === 'true';
+    const strictness = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('fieldset button')].find((item) => item.textContent?.trim() === label)!;
     const click = async (label: string) => act(async () => { [...host.querySelectorAll('button')].find((item) => item.textContent === label)!.click(); });
     const names = () => [...host.querySelectorAll('[aria-label="Selected filter files"] li .font-mono')].map((item) => item.textContent);
-    return { host, render, check, click, names };
+    return { host, render, phase, selected, strictness, click, names };
   }
 
   it('selects both PoE1 phases, applies one strictness, downloads both and resets to the checkpoint', async () => {
@@ -191,14 +199,13 @@ describe('BuildFilterFiles batch export', () => {
     };
     const view = mount('poe1', id, 'maps');
     await view.render();
-    expect(view.check('Campaign / early maps').checked).toBe(true);
-    expect(view.check('Endgame').checked).toBe(false);
+    expect(view.selected('Campaign / early maps')).toBe(true);
+    expect(view.selected('Endgame')).toBe(false);
     await act(async () => { view.host.querySelector<HTMLButtonElement>('[aria-label="Not connected: Download selected filters"]')!.click(); });
     expect(mocks.download).toHaveBeenCalledTimes(1);
     mocks.download.mockClear();
-    await act(async () => { view.check('Endgame').click(); });
-    const select = view.host.querySelector('select')!;
-    await act(async () => { select.value = 'uber'; select.dispatchEvent(new Event('change', { bubbles: true })); });
+    await act(async () => { view.phase('Endgame').click(); });
+    await act(async () => { view.strictness('Uber').click(); });
     const artifacts = (['leveling', 'endgame'] as const).map((phase) => generatePoe1BuildFilter(poe1BuildFilterState(id, phase, 'uber')!));
     expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
     await view.click('Download all (2)');
@@ -206,10 +213,10 @@ describe('BuildFilterFiles batch export', () => {
     await view.render('endgame');
     expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
     await view.click('Use recommendation');
-    expect(view.check('Campaign / early maps').checked).toBe(false);
-    expect(view.check('Endgame').checked).toBe(true);
+    expect(view.selected('Campaign / early maps')).toBe(false);
+    expect(view.selected('Endgame')).toBe(true);
     expect(view.names()).toEqual([generatePoe1BuildFilter(poe1BuildFilterState(id, 'endgame', 'strict')!).fileName]);
-    await act(async () => { view.check('Endgame').click(); });
+    await act(async () => { view.phase('Endgame').click(); });
     expect(view.names()).toEqual([]);
     expect([...view.host.querySelectorAll('button')].find((item) => item.textContent === 'Download .filter')?.disabled).toBe(true);
   });
@@ -247,8 +254,8 @@ describe('BuildFilterFiles batch export', () => {
     cleanup.push(() => vi.unstubAllGlobals());
     const view = mount('poe2', id, 'maps');
     await view.render();
-    expect(view.check('Mapping').checked).toBe(true);
-    await act(async () => { view.check('Campaign').click(); view.check('Endgame').click(); });
+    expect(view.selected('Mapping')).toBe(true);
+    await act(async () => { view.phase('Campaign').click(); view.phase('Endgame').click(); });
     expect(view.names()).toEqual(artifacts.map((artifact) => artifact.fileName));
     await view.click('Download all (3)');
     expect(mocks.download.mock.calls).toEqual(artifacts.map((artifact) => [artifact.fileName, artifact.text]));
@@ -290,7 +297,7 @@ describe('BuildFilterFiles batch export', () => {
     const status = () => view.host.querySelector<HTMLButtonElement>('button[aria-label*="Save selected filters"]');
     await view.render();
     expect(status()?.textContent).toContain('Up to date');
-    await act(async () => { view.check('Endgame').click(); });
+    await act(async () => { view.phase('Endgame').click(); });
     expect(status()?.textContent).toContain('Not saved locally');
     await act(async () => { status()?.click(); });
     expect(write.mock.calls.map(([name]) => name)).toEqual(artifacts.map((artifact) => artifact.fileName));
@@ -318,5 +325,95 @@ describe('BuildFilterFiles batch export', () => {
     await act(async () => { view.host.querySelector<HTMLButtonElement>('[aria-label="Permission needed: Grant filters folder access"]')!.click(); });
     expect(grant).toHaveBeenCalledTimes(1);
     expect([...view.host.querySelectorAll('button')].find((item) => item.textContent === 'Download all (2)')?.disabled).toBe(false);
+  });
+});
+
+describe('BuildFilterFiles custom origins', () => {
+  const rules = [
+    { action: 'Show' as const, baseTypes: ['Chaos Orb'] },
+    { action: 'Show' as const, rarity: 'Unique' as const },
+    { action: 'Hide' as const, rarity: 'Normal' as const },
+  ];
+
+  it('lists this guide\'s live My rules and saved builds, downloads them, and saves them to the folder', async () => {
+    const id = BUILDS[0]!.id;
+    const savedState = poe1BuildFilterState(id, 'endgame', 'strict')!;
+    saveCustomRules(`build:${id}`, rules);
+    const saved = saveBuild('Absolution endgame', savedState, rules);
+    const write = vi.fn(async () => ({ ok: true, message: 'written' }));
+    mocks.folder = {
+      supported: true, platform: 'linux', handle: { name: 'Path of Exile' } as FileSystemDirectoryHandle,
+      permission: 'granted', files: [], status: null, probe: 'ok', busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined, forget: async () => undefined,
+      write, autoWrite: async () => ({ ok: true }), remove: async () => undefined,
+    };
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+    await act(async () => {
+      root.render(<BuildFilterFiles game="poe1" buildId={id} recommendedPhase="leveling" autoUpdate={false} syncRequest={0} onNotice={() => undefined} />);
+    });
+
+    const shelf = host.querySelector<HTMLElement>('[aria-label="Custom filters from Absolution Guardian"]')!;
+    expect(shelf).toBeTruthy();
+    expect(host.textContent).toContain('2 origins');
+    expect(shelf.textContent).toContain('My rules');
+    expect(shelf.textContent).toContain('Absolution endgame');
+    expect(shelf.textContent).toContain('3 rules · Endgame · Strict · named configuration');
+    const savedHref = shelf.querySelector<HTMLAnchorElement>(`a[href*="saved=${saved.id}"]`)?.getAttribute('href');
+    expect(savedHref).toContain('phase=endgame');
+    expect(savedHref).toContain('strictness=strict');
+
+    const liveArtifact = generatePoe1BuildFilter(poe1BuildFilterState(id, 'leveling', 'soft')!, rules);
+    await act(async () => {
+      [...shelf.querySelectorAll<HTMLButtonElement>('button')].find((button) => button.textContent === 'Download')!.click();
+    });
+    expect(mocks.download).toHaveBeenCalledWith(liveArtifact.fileName, liveArtifact.text);
+
+    const savedArtifact = generatePoe1BuildFilter(savedState, rules);
+    await act(async () => {
+      [...shelf.querySelectorAll<HTMLButtonElement>('button')].find((button) => button.textContent === 'Save to folder')!.click();
+      await Promise.resolve();
+    });
+    expect(write).toHaveBeenCalledWith(
+      savedArtifact.fileName,
+      savedArtifact.text,
+      expect.objectContaining({
+        source: expect.objectContaining({ rules }),
+      }),
+    );
+  });
+
+  it('lists PoE 2 live and saved custom filters derived from the guide', async () => {
+    const id = 'entangle-oracle';
+    const liveState = poe2BuildFilterState(id, 'maps', 'strict')!;
+    const poe2Rules = [{ action: 'Show' as const, Class: 'Crossbows' }];
+    savePoe2Rules(liveState, poe2Rules);
+    const catalogue = { ...POE2_LOCAL_CATALOGUE_IDS!, builds: poe2BuildIds(POE2_LOCAL_BUILDS) };
+    const saved = savePoe2Build({
+      name: 'Oracle endgame',
+      state: poe2BuildFilterState(id, 'endgame', 'strict')!,
+      rules: poe2Rules,
+      presetVersion: POE2_PRESET_VERSION,
+    }, catalogue);
+    mocks.poe2Folder = {
+      supported: true, platform: 'linux', handle: null, permission: 'unknown', files: [], status: null, probe: null, busy: false,
+      choose: async () => undefined, grant: async () => undefined, test: async () => undefined, forget: async () => undefined,
+      write: async () => ({ ok: true, message: 'written' }), autoWrite: async () => ({ ok: true, message: 'written' }), remove: async () => undefined,
+    };
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+    await act(async () => {
+      root.render(<BuildFilterFiles game="poe2" buildId={id} recommendedPhase="maps" autoUpdate={false} syncRequest={0} onNotice={() => undefined} />);
+    });
+    const shelf = host.querySelector<HTMLElement>('[aria-label="Custom filters from Entangle Oracle"]')!;
+    expect(shelf).toBeTruthy();
+    expect(shelf.textContent).toContain('My rules');
+    expect(shelf.textContent).toContain('Oracle endgame');
+    expect(shelf.textContent).toContain('1 rule · Endgame · Strict · named configuration');
+    expect(shelf.querySelector(`a[href*="saved=${saved!.id}"]`)).toBeTruthy();
   });
 });

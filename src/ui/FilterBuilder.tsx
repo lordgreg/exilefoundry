@@ -591,6 +591,21 @@ function FilterPageBody({
     () =>
       new URLSearchParams(window.location.hash.slice(1)).get('code') ?? null,
   );
+  const [initialSavedBuildId] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('saved'),
+  );
+
+  useEffect(() => {
+    if (!initialSavedBuildId) return;
+    const build = listBuilds().find((entry) => entry.id === initialSavedBuildId);
+    if (!build) {
+      setNotice('That saved build no longer exists.');
+      return;
+    }
+    loadBuild(build);
+    // Load the linked saved build once, before the hash is rewritten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSavedBuildId]);
 
   // Deep links from the loot simulator: focus the deciding rule, or prefill a
   // new rule from the pasted item. Read once, before the hash rewrites.

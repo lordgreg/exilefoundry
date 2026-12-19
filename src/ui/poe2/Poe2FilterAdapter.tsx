@@ -165,6 +165,9 @@ export function Poe2FilterAdapter({
   const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
     listPoe2SavedBuilds(ids),
   );
+  const [initialSavedBuildId] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('saved'),
+  );
   const folder = usePoe2FiltersFolder();
   const currentFileSelections = useMemo(() => {
     const selections = new Set<string>();
@@ -463,6 +466,22 @@ export function Poe2FilterAdapter({
     setCommitted({ state: build.state, rules: build.rules });
     setBuildName(build.name);
   };
+
+  useEffect(() => {
+    if (!initialSavedBuildId) return;
+    const build = builds.find((entry) => entry.id === initialSavedBuildId);
+    if (!build) {
+      setError('That saved build no longer exists.');
+      return;
+    }
+    loadBuild(build);
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    params.delete('saved');
+    const hash = params.toString();
+    window.history.replaceState(null, '', hash ? `#${hash}` : '#');
+    // Load the linked saved build once, before the hash changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSavedBuildId]);
 
   const toSharedBuild = (build: Poe2SavedBuild): SavedBuild => ({
     id: build.id,
