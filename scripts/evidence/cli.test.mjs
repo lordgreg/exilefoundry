@@ -224,6 +224,36 @@ test('both game formats and real authored guide comparison', () => {
     } finally { rmSync(target, { force: true }); rmSync(local, { recursive: true, force: true }); }
   }
 });
+test('pack writes a compact review packet with guide changes, evidence coverage and recorded preflight checks', () => {
+  const fixture = 'minion-army-spirit-walker-pack-' + randomUUID();
+  const target = `src/builds-poe2/${fixture}.json`;
+  const local = `.cache/evidence/poe2/${fixture}`;
+  try {
+    writeFileSync(target, readFileSync('src/builds-poe2/minion-army-spirit-walker.json'), { flag: 'wx' });
+    run('import', 'poe2', fixture, code('poe2', 85, '1,2') + '\n');
+    const output = run('pack', 'poe2', fixture);
+    assert.match(output, new RegExp(`Review packet: \\.cache/evidence/poe2/${fixture}/review-packet\\.md`));
+    const packet = readFileSync(`${local}/review-packet.md`, 'utf8');
+    assert.match(packet, new RegExp(`# Review packet: poe2/${fixture}`));
+    assert.match(packet, /## Changed files \/ working tree/);
+    assert.match(packet, /## Guide change summary/);
+    assert.match(packet, /New guide: not present in the comparison base/);
+    assert.match(packet, /## Evidence summary/);
+    assert.match(packet, /Samples: \*\*1\*\*/);
+    assert.match(packet, /Checkpoint comparison/);
+    assert.match(packet, /## Generator preflight/);
+    assert.match(packet, /builds:verify:poe2/);
+    assert.match(packet, /## Reviewer focus/);
+    rmSync(`${local}/review-packet.md`, { force: true });
+    const stdoutPacket = run('pack', 'poe2', fixture, '', ['--stdout']);
+    assert.match(stdoutPacket, /## Evidence summary/);
+    assert.match(stdoutPacket, /## Generator preflight/);
+    assert.equal(existsSync(`${local}/review-packet.md`), false);
+  } finally {
+    rmSync(target, { force: true });
+    rmSync(local, { recursive: true, force: true });
+  }
+});
 test('repository PoB exports decode with active character level and gear coverage', async () => {
   for (const [game, code, expectedLevel] of [
     ['poe1', (await generatePob1(readEnrichedGuide('src/builds-poe1/absolution-guardian.json'))).code, 1],

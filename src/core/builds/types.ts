@@ -239,6 +239,8 @@ export interface GearItem {
   budget: string;
   ilvl: number;
   rarity?: 'NORMAL' | 'MAGIC' | 'RARE' | 'UNIQUE';
+  /** Optional unique upgrade with an authored non-unique fallback; it does not gate SSF. */
+  optional?: boolean;
   /** Original unique item definition (variant/implicit metadata) retained as source evidence. */
   pobItemText?: string;
   /** Authored caveat or sourcing note shown with the item hint. */
