@@ -21,6 +21,7 @@ import sparkStormweaver from '../builds-poe2/spark-stormweaver.json';
 import assassinShroud from '../builds-poe2/assassin-shroud.json';
 import heraldOfChayulaAcolyteOfChayula from '../builds-poe2/herald-of-chayula-acolyte-of-chayula.json';
 import eviscerateMasterAtArms from '../builds-poe2/eviscerate-master-at-arms.json';
+import gasArrowInfiltrator from '../builds-poe2/gas-arrow-infiltrator.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings, FunRatings } from '../core/builds/ratings.ts';
 import type {
@@ -151,6 +152,7 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   assassinShroud as unknown as Poe2Guide,
   heraldOfChayulaAcolyteOfChayula as unknown as Poe2Guide,
   eviscerateMasterAtArms as unknown as Poe2Guide,
+  gasArrowInfiltrator as unknown as Poe2Guide,
 ];
 
 const LEGACY_POE2_GUIDE_IDS: Record<string, string> = {
