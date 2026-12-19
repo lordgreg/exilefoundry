@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { poe2GemFact, type Poe2GemFact } from '../../core/data/poe2-gems.ts';
 import { gemArtFallbackKey } from '../assets/item-art-fallback.ts';
-import Poe2GemArt, { poe2GemArtRole } from './Poe2GemArt.tsx';
+import Poe2GemArt, { poe2GemArtRole, poe2GemGlyph } from './Poe2GemArt.tsx';
 
 vi.mock('../../compiled-data/poe2-icons.ts', () => ({
   poe2IconUrl: (kind: string, id: string) => kind === 'gem' ? ({
@@ -35,11 +35,13 @@ describe('PoE 2 gem artwork', () => {
     expect(supportMarkup).not.toContain('AI generated');
   });
 
-  it('does not guess at an official image when source identity is missing', () => {
+  it('does not guess at an official image when source identity is missing and uses the SVG glyph', () => {
     const markup = renderToStaticMarkup(<Poe2GemArt name="Arc" kind="skill" />);
     expect(markup).not.toContain('incorrect-unresolved-name.png');
-    expect(markup).toContain('/assets/ai/gem-active.webp');
-    expect(markup).toContain('AI generated');
+    expect(markup).not.toContain('/assets/ai/gem-active.webp');
+    expect(markup).not.toContain('AI generated');
+    expect(markup).toContain('data-artwork-status="missing"');
+    expect(markup).toContain('data-original-gem-glyph="true"');
   });
 
   it('distinguishes skill, support, spirit and meta, sharing spirit imagery for meta', () => {
@@ -50,11 +52,12 @@ describe('PoE 2 gem artwork', () => {
     expect(poe2GemArtRole(poe2GemFact('Multishot I', 'link'), 'skill')).toBe('support');
     const markup = renderToStaticMarkup(<Poe2GemArt name="Blasphemy" fact={meta} />);
     expect(markup).toContain('data-gem-art-role="meta"');
-    expect(markup).toContain('/assets/ai/gem-spirit.webp');
-    expect(markup).toContain('AI generated');
+    expect(markup).not.toContain('/assets/ai/gem-spirit.webp');
+    expect(markup).not.toContain('AI generated');
+    expect(markup).toContain('data-original-gem-glyph="true"');
   });
 
-  it('falls back to AI on file error, then preserves the original labelled-missing SVG', () => {
+  it('falls back directly to the original per-gem SVG when the official image errors', () => {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
     const container = document.createElement('div');
     const root = createRoot(container);
@@ -62,14 +65,28 @@ describe('PoE 2 gem artwork', () => {
       act(() => root.render(<Poe2GemArt name="Arc" fact={poe2GemFact('Arc', 'main')} />));
       expect(container.querySelector('[data-artwork-status="official"]')).not.toBeNull();
       act(() => container.querySelector('img')?.dispatchEvent(new Event('error')));
-      expect(container.querySelector('[data-artwork-status="ai"]')).not.toBeNull();
-      expect(container.querySelector('[aria-label="AI generated"]')).not.toBeNull();
-      act(() => container.querySelector('img')?.dispatchEvent(new Event('error')));
       expect(container.querySelector('[data-artwork-status="missing"] [data-original-gem-glyph]')).not.toBeNull();
-      expect(container.querySelector('[aria-label="AI generated"]')).toBeNull();
+      expect(container.querySelector('[data-artwork-status="ai"]')).toBeNull();
+      expect(container.textContent).not.toContain('AI generated');
     } finally {
       act(() => root.unmount());
       Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: false });
+    }
+  });
+
+  it('maps missing Duelist skills to distinct per-gem glyphs', () => {
+    const cases: [string, 'main' | 'link', string][] = [
+      ['Charged Slash', 'main', 'bolt'],
+      ['Bloodied Blade', 'main', 'droplet'],
+      ['Engage', 'main', 'engage'],
+      ['Eviscerate', 'main', 'eviscerate'],
+      ['Perforate', 'main', 'perforate'],
+      ['Rending Dash', 'main', 'dash'],
+      ['Blood of the Arena', 'main', 'droplet'],
+      ['Vampirism', 'link', 'rune'],
+    ];
+    for (const [name, role, expected] of cases) {
+      expect(poe2GemGlyph(poe2GemFact(name, role), name), name).toBe(expected);
     }
   });
 

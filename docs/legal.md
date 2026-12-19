@@ -16,7 +16,7 @@ When using folder writing via the File System Access API, ExileFoundry verifies 
 
 ## Illustrative PoE 2 item art
 
-Some Path of Exile 2 guide inventory slots show original AI-generated artwork labelled **AI generated**. These images illustrate a slot and defensive or weapon archetype; they are not official game art and may not match the exact item's appearance. See [Licensing](./licensing.html) for provenance.
+Some Path of Exile 2 guide inventory slots show original AI-generated artwork labelled **AI generated**. These images illustrate a slot and defensive or weapon archetype; they are not official game art and may not match the exact item's appearance. Gems without official artwork use original per-gem SVG glyphs instead. See [Licensing](./licensing.html) for provenance.
 
 ## Editorial ratings are not guarantees
 
