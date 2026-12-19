@@ -11,6 +11,8 @@ import { POE2_CANDIDATE_FORMAT_VERSION } from '../../core/filter/poe2/starter.ts
 import { asSelected, coerceWizardState, type WizardState } from '../wizard-state.ts';
 import type { Poe2CandidateState, Poe2Phase } from '../poe2/candidate-state.ts';
 import { POE2_LOCAL_BUILDS } from '../poe2/local-candidate.ts';
+import type { SavedFilterVariant } from '../../core/filter/name.ts';
+import { poe1VariantFileName } from '../filter/filter-variants.ts';
 
 export type GuidePhase = 'leveling' | 'maps' | 'endgame';
 
@@ -42,8 +44,12 @@ export function filterBelongsToGuide(file: FilterFileInfo, game: GameId, buildId
   return params.get('mode') === 'build' && params.get('build') === buildId;
 }
 
-export function generatePoe1BuildFilter(state: WizardState, rules: Rule[] = []) {
-  return poe1.generate({
+export function generatePoe1BuildFilter(
+  state: WizardState,
+  rules: Rule[] = [],
+  savedBuild?: SavedFilterVariant,
+) {
+  const generated = poe1.generate({
     selection: asSelected(state),
     phase: state.phase,
     strictness: state.strictness,
@@ -53,6 +59,10 @@ export function generatePoe1BuildFilter(state: WizardState, rules: Rule[] = []) 
     customRules: rules,
     buildName: state.name,
   });
+  return {
+    ...generated,
+    fileName: poe1VariantFileName(state, rules.length, savedBuild),
+  };
 }
 
 /** A guide revision can change its rules without changing its preset or app

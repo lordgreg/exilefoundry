@@ -10,6 +10,7 @@ import {
 } from '../../core/filter/poe2/defence.ts';
 import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2-file.ts';
+import { customFilterFileName, type SavedFilterVariant } from '../../core/filter/name.ts';
 import { APP_VERSION } from '../../version.ts';
 import type { Poe2Evaluator, StyleFields } from '../filter-simulator/poe2/Poe2ClipboardView.tsx';
 import {
@@ -75,6 +76,8 @@ export function compileLocalPoe2Filter(input: {
   state: Poe2CandidateState;
   rules: readonly Record<string, unknown>[];
   fileName?: string;
+  customFile?: boolean;
+  savedBuild?: SavedFilterVariant;
 }) {
   if (!POE2_LOCAL_CATALOGUE || !POE2_LOCAL_CATALOGUE_IDS) {
     return failure('The PoE 2 starter catalogue could not be loaded.');
@@ -180,15 +183,19 @@ export function compileLocalPoe2Filter(input: {
   if (!prepared.ok) return prepared;
 
   const title = summary.title;
+  const officialFileName = poe2FilterFileName(
+    input.fileName?.trim() || `${title}-${state.phase}-${state.strictness}`,
+  );
+  const fileName = input.customFile || input.savedBuild
+    ? customFilterFileName(officialFileName, input.savedBuild)
+    : officialFileName;
   const artifact = validatePoe2ArtifactOwnership({
     compiled: true,
     game: 'poe2',
     appVersion: APP_VERSION,
     formatVersion: POE2_CANDIDATE_FORMAT_VERSION,
     presetVersion: POE2_PRESET_VERSION,
-    fileName: poe2FilterFileName(
-      input.fileName?.trim() || `${title}-${state.phase}-${state.strictness}`,
-    ),
+    fileName,
     text: prepared.text,
   });
   if (!artifact.ok) return failure(`PoE 2 file validation failed: ${artifact.reason}.`);

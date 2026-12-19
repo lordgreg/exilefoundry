@@ -9,6 +9,7 @@ import {
   summarizePoe1SavedBuilds,
   summarizePoe2SavedBuilds,
 } from './stored-filters.ts';
+import { poe1VariantFileName } from './filter-variants.ts';
 
 const OLD = 'old-presets';
 const CURRENT = 'current-presets';
@@ -107,5 +108,41 @@ describe('saved-filter badge reconciliation', () => {
 
     const stale = summarizePoe2SavedBuilds([poe2Build()], CURRENT, ids);
     expect(stale.total).toMatchObject({ current: 0, outdated: 1 });
+  });
+});
+
+describe('saved-filter badge variants', () => {
+  it('counts the official and custom folder files for one build selection', () => {
+    const summary = summarizePoe1SavedBuilds([], CURRENT, new Set(), [
+      { identity: 'build:absolution-guardian', fileName: 'exilefoundry-absolution-guardian-leveling-soft.filter', current: true },
+      { identity: 'build:absolution-guardian', fileName: 'exilefoundry-absolution-guardian-leveling-soft-custom.filter', current: true },
+    ]);
+    expect(summary.builds['absolution-guardian']).toMatchObject({ total: 2, current: 2 });
+  });
+
+  it('reconciles a saved build with its file and still counts a separate official file', () => {
+    const state = poe1State({ mode: 'build', buildId: 'absolution-guardian', familyId: 'minion', name: '' });
+    const customRules = [{ action: 'Show' as const, baseTypes: ['Chaos Orb'] }];
+    const build = poe1Build({ state, customRules });
+    const expected = poe1VariantFileName(state, customRules.length, { id: build.id, name: build.name });
+    expect(expected).toContain('-custom-');
+    const matched = summarizePoe1SavedBuilds([build], CURRENT, new Set(), [
+      { identity: 'build:absolution-guardian', fileName: expected, current: true },
+    ]);
+    expect(matched.builds['absolution-guardian']).toMatchObject({ total: 1, current: 1 });
+    const both = summarizePoe1SavedBuilds([build], CURRENT, new Set(), [
+      { identity: 'build:absolution-guardian', fileName: expected, current: true },
+      { identity: 'build:absolution-guardian', fileName: 'exilefoundry-absolution-guardian-leveling-soft.filter', current: true },
+    ]);
+    expect(both.builds['absolution-guardian']).toMatchObject({ total: 2, current: 2 });
+  });
+
+  it('counts PoE 2 official and custom folder files without saved builds', () => {
+    const ids = { families: ['minion'], ascendancies: [], builds: ['entangle-oracle'] };
+    const summary = summarizePoe2SavedBuilds([], CURRENT, ids, new Set(), [
+      { identity: 'build:entangle-oracle', fileName: 'exilefoundry2-entangle-oracle-maps-strict.filter', current: true },
+      { identity: 'build:entangle-oracle', fileName: 'exilefoundry2-entangle-oracle-maps-strict-custom.filter', current: true },
+    ]);
+    expect(summary.builds['entangle-oracle']).toMatchObject({ total: 2, current: 2 });
   });
 });
