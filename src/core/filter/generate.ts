@@ -24,7 +24,7 @@ import { uniqueRules } from './rules/uniques.ts';
 import { COLORS, type FilterAction, type Rule, type RuleSection } from './types.ts';
 import { applyTheme, type ThemeId } from './themes.ts';
 import { filterNameFor, validateFilter, type FilterIssue } from './validate.ts';
-import { buildFileName } from './name.ts';
+import { buildFileName, type SavedFilterVariant } from './name.ts';
 import { DEFAULT_FILTER_VERSION, FILTER_FORMAT_VERSION } from './version.ts';
 import { SITE_NAME, SITE_ORIGIN, FILTER_PREFIX } from '../site.ts';
 
@@ -62,6 +62,10 @@ export interface FilterConfig {
   version?: string;
   /** Optional user name for the downloaded file. */
   buildName?: string;
+  /** Append the `-custom` filename suffix for My-rules variants. */
+  customFile?: boolean;
+  /** Stable saved-build identity for a named custom variant. */
+  savedBuild?: SavedFilterVariant;
 }
 
 export interface CompiledFilter {
@@ -358,6 +362,8 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
           phase: config.phase,
           strictness: config.strictness,
           name: config.buildName,
+          custom: config.customFile,
+          savedBuild: config.savedBuild,
         })
       : filterNameFor(
           `${FILTER_PREFIX}${compiled.archetype.id}-${config.phase}-${config.strictness}`,

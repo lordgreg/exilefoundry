@@ -23,6 +23,7 @@ import FilterSelectionControls, {
 } from '../filter/FilterSelectionControls.tsx';
 import { summarizePoe2SavedBuilds } from '../filter/stored-filters.ts';
 import { poe2FileSelectionId, poe2SelectionId } from '../filter/stored-filters.ts';
+import { poe2VariantFileName } from '../filter/filter-variants.ts';
 import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from '../filter/FilterSharePanel.tsx';
 import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
@@ -58,7 +59,7 @@ import type { FiltersFolder } from '../save/useFiltersFolder.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { Rule } from '../../core/filter/types.ts';
 import type { WizardState } from '../wizard-state.ts';
-import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, isOwnedFilterFile } from '../../sync/file-system.ts';
+import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, isOwnedFilterFile, sameFileName } from '../../sync/file-system.ts';
 import { parsePoe2FilterMetadata } from './filter-metadata.ts';
 import { poe2OwnedFiles, poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { POE2_FILTER_PREFIX } from '../../core/site.ts';
@@ -165,28 +166,49 @@ export function Poe2FilterAdapter({
   const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
     listPoe2SavedBuilds(ids),
   );
+  const [initialSavedBuildId] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('saved'),
+  );
   const folder = usePoe2FiltersFolder();
-  const currentFileSelections = useMemo(() => {
-    const selections = new Set<string>();
-    for (const file of folder.files) {
-      if (!file.selection || file.game !== 'poe2' || file.ambiguous) continue;
-      if (filterUpdateKind(file, APP_VERSION, presetVersion ?? '') !== null) {
-        continue;
-      }
-      const identity = poe2FileSelectionId(file.selection);
-      if (identity) selections.add(identity);
+  const storedFolderFiles = useMemo(
+    () =>
+      folder.files.flatMap((file) => {
+        if (!file.selection || !isOwnedFilterFile(file, 'poe2')) return [];
+        const identity = poe2FileSelectionId(file.selection);
+        if (!identity) return [];
+        return [{
+          identity,
+          fileName: file.name,
+          current: filterUpdateKind(file, APP_VERSION, presetVersion ?? '') === null,
+        }];
+      }),
+    [folder.files, presetVersion],
+  );
+  const savedFileNames = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const build of builds) {
+      if (!build.state) continue;
+      const title = describePoe2Selection(catalogue, build.state, buildProfiles).title;
+      names.set(build.id, poe2VariantFileName(
+        title,
+        build.state,
+        build.rules.length,
+        build.rules.length > 0 ? { id: build.id, name: build.name } : undefined,
+      ));
     }
-    return selections;
-  }, [folder.files, presetVersion]);
+    return names;
+  }, [builds, catalogue, buildProfiles]);
   const storedFilters = useMemo(
     () =>
       summarizePoe2SavedBuilds(
         builds,
         presetVersion,
         ids,
-        currentFileSelections,
+        new Set(),
+        storedFolderFiles,
+        savedFileNames,
       ),
-    [builds, currentFileSelections, ids, presetVersion],
+    [builds, ids, presetVersion, savedFileNames, storedFolderFiles],
   );
   const markSavedBuildsCurrent = (savedState: Poe2CandidateState | null) => {
     if (!savedState) return;
@@ -214,14 +236,22 @@ export function Poe2FilterAdapter({
   const [error, setError] = useState<string | null>(null);
   const [storageFailed, setStorageFailed] = useState(false);
   const skipInitialSave = useRef(preserveStoredGood);
+  const savedVariant = activeBuildId && rules.length > 0
+    ? {
+        id: activeBuildId,
+        name: builds.find((build) => build.id === activeBuildId)?.name || buildName || 'saved',
+      }
+    : undefined;
   const compiled = useMemo(
     () => state
       ? compile.compile({
           state,
           rules,
+          ...(rules.length > 0 ? { customFile: true } : {}),
+          ...(savedVariant ? { savedBuild: savedVariant } : {}),
         })
       : null,
-    [compile, rules, state],
+    [compile, rules, state, savedVariant?.id, savedVariant?.name],
   );
   const previewEvaluate = useMemo(() => {
     if (!compiled?.ok || !compiled.evaluate) return undefined;
@@ -439,6 +469,7 @@ export function Poe2FilterAdapter({
     setRuleNotices(savedRules.ok ? [] : [savedRules.message]);
     setCommitted({ state: nextState, rules: nextRules });
     setBuildName('');
+    setActiveBuildId(null);
     return true;
   };
 
@@ -463,6 +494,23 @@ export function Poe2FilterAdapter({
     setCommitted({ state: build.state, rules: build.rules });
     setBuildName(build.name);
   };
+
+  useEffect(() => {
+    if (!initialSavedBuildId) return;
+    const build = builds.find((entry) => entry.id === initialSavedBuildId);
+    if (!build) {
+      setError('That saved build no longer exists.');
+      return;
+    }
+    loadBuild(build);
+    setActiveBuildId(build.id);
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    params.delete('saved');
+    const hash = params.toString();
+    window.history.replaceState(null, '', hash ? `#${hash}` : '#');
+    // Load the linked saved build once, before the hash changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSavedBuildId]);
 
   const toSharedBuild = (build: Poe2SavedBuild): SavedBuild => ({
     id: build.id,
@@ -594,7 +642,11 @@ export function Poe2FilterAdapter({
         setNotice(`${file.name} has no validated restore metadata and was not updated.`);
         return;
       }
-      const next = compile.compile({ state: metadata.state, rules: metadata.rules });
+      const next = compile.compile({
+        state: metadata.state,
+        rules: metadata.rules,
+        ...(metadata.rules.length > 0 ? { customFile: true } : {}),
+      });
       if (!next.ok || !next.artifact) {
         setNotice(`Could not generate an update for ${file.name}.`);
         return;
@@ -615,8 +667,17 @@ export function Poe2FilterAdapter({
         syncingRef.current || folder.busy) return;
     const artifact = compiled.artifact;
     const selection = encodePoe2CandidateHash(state).slice(1);
-    const targets = poe2OwnedFiles(folder.files).filter((file) => file.selection === selection &&
-      Boolean(filterUpdateKind(file, APP_VERSION, artifact.presetVersion)))
+    const officialName = summary ? poe2VariantFileName(summary.title, state, 0) : '';
+    const liveCustomName = summary ? poe2VariantFileName(summary.title, state, 1) : '';
+    const targets = poe2OwnedFiles(folder.files).filter((file) => {
+      if (file.selection !== selection ||
+          !filterUpdateKind(file, APP_VERSION, artifact.presetVersion)) return false;
+      if (sameFileName(file.name, resolvedFileName)) return true;
+      const lower = file.name.toLowerCase();
+      return !lower.includes('-custom-') &&
+        !sameFileName(file.name, officialName) &&
+        !sameFileName(file.name, liveCustomName);
+    })
       .filter((file) => {
         const key = `${folder.handle?.name}:${file.name}:${selection}:${dirty}:${file.modified}:${file.presetVersion}:${file.appVersion}:${folder.permission}:${folder.probe}:${JSON.stringify(rules)}`;
         if (autoSyncRef.current.has(key)) return false;
@@ -653,7 +714,7 @@ export function Poe2FilterAdapter({
         detail: `${updated.join(', ')} updated with the latest presets/version.`,
       });
     })();
-  }, [compiled, state, rules, folder, dirty, ids]);
+  }, [compiled, state, rules, folder, dirty, ids, resolvedFileName]);
 
   const registry = getPoe2Registry();
   const ruleVocabulary = useMemo(
@@ -894,6 +955,14 @@ export function Poe2FilterAdapter({
               dirty={dirty}
               name={buildName}
               autoName={summary?.title ?? 'PoE 2 filter'}
+              fileNameForBuild={(build) => state && summary
+                ? poe2VariantFileName(
+                    summary.title,
+                    state,
+                    rules.length,
+                    rules.length > 0 ? { id: build.id, name: build.name } : undefined,
+                  )
+                : resolvedFileName}
               activeBuildId={activeBuildId}
               folder={sharedFolder}
               presetVersion={presetVersion}

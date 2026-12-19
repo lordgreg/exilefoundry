@@ -53,6 +53,7 @@ export default function SaveBuildPanel({
   updateBuild = defaultUpdateBuild,
   deleteBuild = defaultDeleteBuild,
   onDownload,
+  fileNameForBuild,
   permissionHint,
   staleFilterFiles = defaultStaleFilterFiles,
   isOwnedFilterFile = defaultIsOwnedFilterFile,
@@ -91,6 +92,8 @@ export default function SaveBuildPanel({
   updateBuild?: (id: string, name: string, state: WizardState, rules?: Rule[]) => SavedBuild | null;
   deleteBuild?: (id: string) => void;
   onDownload?: (fileName: string) => void;
+  /** Resolve the canonical filename for a saved configuration after saving. */
+  fileNameForBuild?: (build: SavedBuild) => string;
   permissionHint?: string;
   staleFilterFiles?: typeof defaultStaleFilterFiles;
   isOwnedFilterFile?: typeof defaultIsOwnedFilterFile;
@@ -119,9 +122,9 @@ export default function SaveBuildPanel({
     presetVersion,
   );
 
-  const writeToFolder = async (): Promise<WriteResult> => {
+  const writeToFolder = async (targetFileName = fileName): Promise<WriteResult> => {
     if (!folder.handle) return { ok: false, message: '' };
-    return folder.write(fileName, text, {
+    return folder.write(targetFileName, text, {
       confirmOverwrite: true,
       source: { selection: asSelected(state), rules: customRules ?? [] },
     });
@@ -136,7 +139,7 @@ export default function SaveBuildPanel({
 
       let message = 'Build saved locally.';
       if (folder.handle) {
-        const result = await writeToFolder();
+        const result = await writeToFolder(fileNameForBuild?.(build) ?? fileName);
         message = `${message} ${result.message}`;
         if (result.ok) onWritten();
       } else if (folder.supported) {
@@ -170,7 +173,7 @@ export default function SaveBuildPanel({
       onUpdated(build);
       let message = `Updated ${build.name}.`;
       if (folder.handle) {
-        const result = await writeToFolder();
+        const result = await writeToFolder(fileNameForBuild?.(build) ?? fileName);
         message = `${message} ${result.message}`;
         if (result.ok) onWritten();
       }

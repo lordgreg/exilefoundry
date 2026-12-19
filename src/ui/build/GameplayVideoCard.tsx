@@ -170,17 +170,37 @@ export default function GameplayVideoCard({
         <div className="pointer-events-none relative grid grid-cols-1 gap-3 p-2.5 sm:grid-cols-[13.75rem_minmax(0,1fr)]">
           <VideoThumbnail key={`${video.url}-${activeIndex}`} video={video} artSrc={artSrc} />
           <div className="flex min-w-0 flex-col gap-1 px-1 pb-1 pt-0.5 sm:pr-1">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-              {multiple ? `Gameplay video ${activeIndex + 1} of ${videos.length}` : 'Gameplay video'}
-            </span>
-            <span className="text-sm font-semibold leading-snug text-white">{video.title}</span>
-            <span className="text-[10px] leading-relaxed text-zinc-400">
-              <span className="font-medium text-gold-300">{video.channel}</span> · {video.patch}
-              {video.duration ? ` · ${video.duration}` : ''}
-            </span>
-            {video.note && (
-              <span className="text-[10px] leading-relaxed text-zinc-400">{video.note}</span>
-            )}
+            <div className="grid">
+              {videos.map((entry, entryIndex) => {
+                const active = entryIndex === activeIndex;
+                return (
+                  <div
+                    key={`${entry.url}-${entryIndex}`}
+                    aria-hidden={active ? undefined : 'true'}
+                    className={`col-start-1 row-start-1 flex flex-col gap-1 ${
+                      active ? 'visible' : 'invisible'
+                    }`}
+                  >
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
+                      {multiple
+                        ? `Gameplay video ${entryIndex + 1} of ${videos.length}`
+                        : 'Gameplay video'}
+                    </span>
+                    <span className="text-sm font-semibold leading-snug text-white">
+                      {entry.title}
+                    </span>
+                    <span className="text-[10px] leading-relaxed text-zinc-400">
+                      <span className="font-medium text-gold-300">{entry.channel}</span> ·{' '}
+                      {entry.patch}
+                      {entry.duration ? ` · ${entry.duration}` : ''}
+                    </span>
+                    {entry.note && (
+                      <span className="text-[10px] leading-relaxed text-zinc-400">{entry.note}</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1">
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-300">
                 Watch on YouTube <span aria-hidden="true">↗</span>
