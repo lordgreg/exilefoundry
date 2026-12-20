@@ -85,7 +85,7 @@ Minions deal 10% increased Damage</Item>
 </PathOfBuilding>`;
 
 describe('parsePobXml', () => {
-  it('aligns matching PoB sets into steps and skips the empty opening for the default', () => {
+  it('aligns matching PoB sets into steps and opens on step 1', () => {
     const build = parsePobXml(POB1_FIXTURE);
     expect(build.game).toBe('poe1');
     expect(build.title).toBe('Absolution Guardian');
@@ -97,7 +97,9 @@ describe('parsePobXml', () => {
       'Lv 28 — Absolution',
     ]);
     expect(build.steps.map((step) => step.level)).toEqual([1, 12, 28]);
-    expect(build.defaultStepId).toBe('step-3');
+    expect(build.defaultStepId).toBe('step-1');
+    expect(build.generatedByExileFoundry).toBe(false);
+    expect(build.sourceTitle).toBeUndefined();
     expect(build.warnings).toEqual([]);
 
     const lv12 = build.steps[1]!;
@@ -192,7 +194,7 @@ Simple Robe</Item></Items>
     expect(build.steps).toHaveLength(2);
     expect(build.warnings).toHaveLength(1);
     expect(build.warnings[0]).toContain('did not share titles');
-    expect(build.defaultStepId).toBe('step-2');
+    expect(build.defaultStepId).toBe('step-1');
     expect(build.steps[1]!.mainSkill).toBe('Lightning Arrow');
   });
 

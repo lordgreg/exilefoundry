@@ -8,7 +8,7 @@ import type {
   TreeView,
 } from '../../core/builds/types.ts';
 import type { Poe1GemData } from '../../core/builds/poe1-guide.ts';
-import type { PobGame, PobItem, PobStep } from '../../core/pob/types.ts';
+import type { PobBuild, PobGame, PobItem, PobStep } from '../../core/pob/types.ts';
 import type { InventoryDisplayItem } from '../InventoryPanel.tsx';
 import { loadPoe1TreeGeometry, type Poe1TreeGeometry } from '../poe1/PassiveTreePoe1.tsx';
 import {
@@ -232,4 +232,53 @@ export function pobGameLabel(game: PobGame): string {
 
 export function stepShortLabel(step: PobStep): string {
   return `Lv ${step.level}`;
+}
+
+export interface PobSourceLinks {
+  name: string;
+  guideHref: string;
+  filterHref: string;
+}
+
+/**
+ * Link an ExileFoundry-generated PoB back to its guide and build filter.
+ * User codes that merely share a guide's name are ignored unless the Notes
+ * carry the ExileFoundry export signature.
+ */
+export async function findPobSourceLinks(build: PobBuild): Promise<PobSourceLinks | null> {
+  if (!build.generatedByExileFoundry || !build.sourceTitle) return null;
+  const { buildGuidePath } = await import('../../core/build-urls.ts');
+
+  if (build.game === 'poe1') {
+    const { BUILDS } = await import('../../compiled-data/builds.ts');
+    const match = BUILDS.find((entry) => entry.name === build.sourceTitle);
+    if (!match) return null;
+    return {
+      name: match.name,
+      guideHref: buildGuidePath('poe1', match.id),
+      filterHref: `/filter.html#mode=build&build=${encodeURIComponent(match.id)}&phase=endgame&strictness=strict`,
+    };
+  }
+
+  const [{ POE2_GUIDES }, { encodePoe2CandidateHash }, { DEFAULT_THEME }] = await Promise.all([
+    import('../../compiled-data/poe2-guides.ts'),
+    import('../poe2/candidate-state.ts'),
+    import('../../core/filter/themes.ts'),
+  ]);
+  const match = POE2_GUIDES.find((guide) =>
+    build.sourceTitle === guide.name || build.sourceTitle!.startsWith(`${guide.name} —`),
+  );
+  if (!match) return null;
+  return {
+    name: match.name,
+    guideHref: buildGuidePath('poe2', match.id),
+    filterHref: `/filter.html?game=poe2${encodePoe2CandidateHash({
+      mode: 'build',
+      buildId: match.id,
+      phase: 'endgame',
+      strictness: 'strict',
+      league: 'current',
+      theme: DEFAULT_THEME,
+    })}`,
+  };
 }

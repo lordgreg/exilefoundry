@@ -10,10 +10,12 @@ import { pageGame } from '../site-header-navigation.ts';
 import PobImportCard from './PobImportCard.tsx';
 import PobStepView from './PobStepView.tsx';
 import {
+  findPobSourceLinks,
   getPobStepStats,
   loadPobGeometry,
   pobGameLabel,
   type PobGeometry,
+  type PobSourceLinks,
 } from './pob-view-data.ts';
 
 const SIDEBAR_STORAGE_KEY = 'exilefoundry.pob.sidebar-collapsed';
@@ -102,6 +104,12 @@ function Icon({ name, className = 'size-4' }: { name: string; className?: string
       return <svg {...common}><path d="M20 7v5h-5" /><path d="M4 17v-5h5" /><path d="M6.1 8.2A7 7 0 0 1 18.5 9M5.5 15a7 7 0 0 0 12.4.8" /></svg>;
     case 'lock':
       return <svg {...common}><rect x="5" y="10.5" width="14" height="9.5" rx="1.8" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>;
+    case 'book':
+      return <svg {...common}><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4V5.5Z" /><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7V5.5Z" /></svg>;
+    case 'filter':
+      return <svg {...common}><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z" /></svg>;
+    case 'arrow':
+      return <svg {...common}><path d="M5 12h14M14 7l5 5-5 5" /></svg>;
     case 'chevron':
       return <svg {...common}><path d="m6 9 6 6 6-6" /></svg>;
     case 'collapse-left':
@@ -243,6 +251,7 @@ function SheetView({
   build,
   geometry,
   stepId,
+  source,
   onSelectStep,
   onReset,
   collapsed,
@@ -251,6 +260,7 @@ function SheetView({
   build: PobBuild;
   geometry: PobGeometry | null;
   stepId: string;
+  source: PobSourceLinks | null;
   onSelectStep: (id: string) => void;
   onReset: () => void;
   collapsed: boolean;
@@ -388,6 +398,40 @@ function SheetView({
                 </ul>
               </nav>
 
+              {source && (
+                <div className="mt-4">
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500">From ExileFoundry</p>
+                  <div className="mt-2 grid gap-2">
+                    <a
+                      href={source.guideHref}
+                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2.5 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                    >
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-gold-400/25 bg-gold-400/10 text-gold-300">
+                        <Icon name="book" className="size-3.5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-xs font-medium text-zinc-200 group-hover:text-gold-200">Build guide</span>
+                        <span className="mt-0.5 block truncate text-[10px] text-zinc-500">{source.name}</span>
+                      </span>
+                      <Icon name="arrow" className="size-3.5 shrink-0 text-zinc-500 group-hover:text-gold-300" />
+                    </a>
+                    <a
+                      href={source.filterHref}
+                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2.5 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                    >
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-gold-400/25 bg-gold-400/10 text-gold-300">
+                        <Icon name="filter" className="size-3.5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-xs font-medium text-zinc-200 group-hover:text-gold-200">Loot filter</span>
+                        <span className="mt-0.5 block truncate text-[10px] text-zinc-500">Open in Filter builder</span>
+                      </span>
+                      <Icon name="arrow" className="size-3.5 shrink-0 text-zinc-500 group-hover:text-gold-300" />
+                    </a>
+                  </div>
+                </div>
+              )}
+
               <ImportButton onClick={onReset} className="mt-5 w-full" />
               <p className="mt-3 flex items-center gap-1.5 text-[10px] text-zinc-500">
                 <Icon name="lock" className="size-3" /> Decoded locally in your browser
@@ -415,6 +459,7 @@ export default function PobSheetPage() {
     build: PobBuild;
     geometry: PobGeometry | null;
     stepId: string;
+    source: PobSourceLinks | null;
   } | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -435,7 +480,10 @@ export default function PobSheetPage() {
   const applyCode = useCallback(async (rawCode: string) => {
     const xml = await decodePobCode(rawCode);
     const build = parsePobXml(xml);
-    const geometry = await loadPobGeometry(build.game);
+    const [geometry, source] = await Promise.all([
+      loadPobGeometry(build.game),
+      findPobSourceLinks(build),
+    ]);
     const requestedStep = new URLSearchParams(window.location.search).get(STEP_PARAM);
     const step = build.steps.find((entry) => entry.id === requestedStep)
       ?? build.steps.find((entry) => entry.id === build.defaultStepId)
@@ -446,7 +494,7 @@ export default function PobSheetPage() {
     });
     setGame(build.game);
     setError(null);
-    setView({ build, geometry, stepId: step.id });
+    setView({ build, geometry, stepId: step.id, source });
   }, []);
 
   const importCode = async () => {
@@ -516,6 +564,7 @@ export default function PobSheetPage() {
           build={view.build}
           geometry={view.geometry}
           stepId={view.stepId}
+          source={view.source}
           onSelectStep={selectStep}
           onReset={reset}
           collapsed={collapsed}

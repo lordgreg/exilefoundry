@@ -60,5 +60,9 @@ export interface PobBuild {
   mainSkill?: string;
   steps: PobStep[];
   defaultStepId: string;
+  /** First non-empty Notes line, used to link a PoB exported by ExileFoundry back to its guide. */
+  sourceTitle?: string;
+  /** True when the Notes carry the ExileFoundry export signature. */
+  generatedByExileFoundry: boolean;
   warnings: string[];
 }

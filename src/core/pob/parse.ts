@@ -325,38 +325,22 @@ export function parsePobXml(xml: string): PobBuild {
     };
   });
 
-  const activeIndex = Math.min(
-    steps.length - 1,
-    Math.max(0, integer(attr(treeEl, 'activeSpec'), 1) - 1),
-  );
-  const isEmpty = (step: PobStep) =>
-    step.skills.length === 0 &&
-    step.gear.length === 0 &&
-    step.jewels.length === 0 &&
-    step.flasks.length === 0 &&
-    step.charms.length === 0 &&
-    step.treeNodes.length <= 1;
-  let defaultIndex = activeIndex;
-  const activeStep = steps[defaultIndex]!;
-  const wantsFallback = isEmpty(activeStep)
-    || (activeStep.treeNodes.length === 0 && steps.some((step) => step.treeNodes.length > 0));
-  if (wantsFallback) {
-    for (let index = steps.length - 1; index >= 0; index -= 1) {
-      const candidate = steps[index]!;
-      if (!isEmpty(candidate) && candidate.treeNodes.length > 0) {
-        defaultIndex = index;
-        break;
-      }
-    }
-  }
+  // Always open the first step, matching the order shown in Path of Building.
+  const defaultIndex = 0;
   const defaultStep = steps[defaultIndex]!;
+  const ascendancySpec = specs.find((spec) => integer(attr(spec, 'ascendClassId'), 0) > 0);
   const ascendancy = game === 'poe1'
-    ? poe1Ascendancy(className, specs[defaultIndex], buildAscendancy)
+    ? poe1Ascendancy(className, ascendancySpec, buildAscendancy)
     : buildAscendancy;
   const mainSkill = steps.find((step) => step.mainSkill)?.mainSkill;
   const title = mainSkill
     ? `${mainSkill}${ascendancy ? ` ${ascendancy}` : ''}`
     : [ascendancy, className].filter(Boolean).join(' ') || 'Path of Building character';
+
+  const notes = child(root, 'Notes')?.textContent?.replace(/\r\n?/g, '\n') ?? '';
+  const sourceTitle = notes.split('\n').map((line) => line.trim()).find(Boolean) || undefined;
+  const generatedByExileFoundry = /ExileFoundry/i.test(notes)
+    || (game === 'poe2' && /Step order/i.test(notes) && /PoB has one global character level/i.test(notes));
 
   const warnings: string[] = [];
   if (mismatchedTitles) {
@@ -371,6 +355,8 @@ export function parsePobXml(xml: string): PobBuild {
     ...(mainSkill ? { mainSkill } : {}),
     steps,
     defaultStepId: defaultStep.id,
+    ...(sourceTitle ? { sourceTitle } : {}),
+    generatedByExileFoundry,
     warnings,
   };
 }
