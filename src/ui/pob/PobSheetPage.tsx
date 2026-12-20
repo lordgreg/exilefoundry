@@ -1,0 +1,538 @@
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import type { PobBuild, PobGame } from '../../core/pob/types.ts';
+import { decodePobCode } from '../../core/pob/decode.ts';
+import { parsePobXml } from '../../core/pob/parse.ts';
+import SiteFooter from '../SiteFooter.tsx';
+import SiteHeader from '../SiteHeader.tsx';
+import SkipLink from '../SkipLink.tsx';
+import { usePageMeta } from '../seo/meta.ts';
+import { pageGame } from '../site-header-navigation.ts';
+import PobImportCard from './PobImportCard.tsx';
+import PobStepView from './PobStepView.tsx';
+import {
+  getPobStepStats,
+  loadPobGeometry,
+  pobGameLabel,
+  type PobGeometry,
+} from './pob-view-data.ts';
+
+const SIDEBAR_STORAGE_KEY = 'exilefoundry.pob.sidebar-collapsed';
+const STEP_PARAM = 'step';
+
+function readSidebarCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeSidebarCollapsed(collapsed: boolean): void {
+  try {
+    window.localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0');
+  } catch {
+    // Private mode or storage denied: the toggle still works for this visit.
+  }
+}
+
+function replaceQuery(update: (params: URLSearchParams) => void): void {
+  const params = new URLSearchParams(window.location.search);
+  update(params);
+  const query = params.toString();
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+  );
+}
+
+async function samplePobCode(): Promise<string> {
+  const [raw, guide, exporter] = await Promise.all([
+    import('../../builds-poe1/absolution-guardian.json'),
+    import('../../compiled-data/poe1-guide.ts'),
+    import('../../core/builds/pob1-export.mjs'),
+  ]);
+  const build = guide.enrichPoe1(raw.default);
+  const result = await exporter.generatePob1(build);
+  return result.code;
+}
+
+function FeatureIcon({ name }: { name: 'steps' | 'tree' | 'gems' | 'gear' }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    className: 'size-3.5',
+    'aria-hidden': true,
+  };
+  if (name === 'steps') {
+    return <svg {...common}><path d="M4 18h5v-5h5V8h6" /><path d="M4 18v-3h3M15 8V5h3" /></svg>;
+  }
+  if (name === 'tree') {
+    return <svg {...common}><circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="12" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="12" cy="19" r="2.2" /><path d="M12 7.2v3.1M10 10.3h4M7.2 12h2.8M14 12h2.8M12 13.7v3.1" /></svg>;
+  }
+  if (name === 'gems') {
+    return <svg {...common}><path d="M12 3.5 18.5 12 12 20.5 5.5 12 12 3.5Z" /><path d="M5.5 12h13M12 3.5v17" /></svg>;
+  }
+  return <svg {...common}><path d="M12 3.5 19 7v5.2c0 4.2-2.7 6.9-7 8.3-4.3-1.4-7-4.1-7-8.3V7l7-3.5Z" /><path d="m9 12 2 2 4-4" /></svg>;
+}
+
+function Icon({ name, className = 'size-4' }: { name: string; className?: string }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    className,
+    'aria-hidden': true,
+  };
+  switch (name) {
+    case 'tree':
+      return <svg {...common}><circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="12" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="12" cy="19" r="2.2" /><path d="M12 7.2v3.1M10 10.3h4M7.2 12h2.8M14 12h2.8M12 13.7v3.1" /></svg>;
+    case 'gems':
+      return <svg {...common}><path d="M12 3.5 18.5 12 12 20.5 5.5 12 12 3.5Z" /><path d="M5.5 12h13M12 3.5v17" /></svg>;
+    case 'gear':
+      return <svg {...common}><path d="M12 3.5 19 7v5.2c0 4.2-2.7 6.9-7 8.3-4.3-1.4-7-4.1-7-8.3V7l7-3.5Z" /><path d="m9 12 2 2 4-4" /></svg>;
+    case 'refresh':
+      return <svg {...common}><path d="M20 7v5h-5" /><path d="M4 17v-5h5" /><path d="M6.1 8.2A7 7 0 0 1 18.5 9M5.5 15a7 7 0 0 0 12.4.8" /></svg>;
+    case 'lock':
+      return <svg {...common}><rect x="5" y="10.5" width="14" height="9.5" rx="1.8" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>;
+    case 'chevron':
+      return <svg {...common}><path d="m6 9 6 6 6-6" /></svg>;
+    case 'collapse-left':
+      return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /><path d="m16 10-3 2 3 2" /></svg>;
+    case 'expand-right':
+      return <svg {...common}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /><path d="m14 10 3 2-3 2" /></svg>;
+    default:
+      return null;
+  }
+}
+
+function ImportButton({ onClick, className = '' }: { onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-ink-600 bg-ink-900/60 px-3 py-1.5 text-xs font-semibold text-zinc-200 transition-colors hover:border-gold-400/50 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${className}`}
+    >
+      <Icon name="refresh" className="size-3.5" />
+      Import another
+    </button>
+  );
+}
+
+function StepSelect({
+  build,
+  stepId,
+  onSelect,
+}: {
+  build: PobBuild;
+  stepId: string;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <div className="mt-4">
+      <label htmlFor="pob-step" className="mb-1 flex items-baseline gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
+        Step
+        <span className="font-normal normal-case tracking-normal text-zinc-500">· PoB loadout</span>
+      </label>
+      <span className="relative block">
+        <select
+          id="pob-step"
+          value={stepId}
+          onChange={(event) => onSelect(event.target.value)}
+          className="w-full appearance-none rounded-lg border border-ink-600 bg-ink-950/80 py-2 pl-3 pr-8 text-xs font-medium text-zinc-100 outline-none transition-colors focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40"
+        >
+          {build.steps.map((entry) => (
+            <option key={entry.id} value={entry.id}>{entry.title}</option>
+          ))}
+        </select>
+        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400">
+          <Icon name="chevron" className="size-3.5" />
+        </span>
+      </span>
+      <p className="mt-1.5 text-[10px] leading-snug text-zinc-500">
+        Tree, gems and gear follow this step together.
+      </p>
+    </div>
+  );
+}
+
+function SidebarStat({ label, children, valueClass = 'text-white' }: {
+  label: string;
+  children: ReactNode;
+  valueClass?: string;
+}) {
+  return (
+    <div>
+      <dt className="text-[9px] uppercase tracking-[0.16em] text-zinc-500">{label}</dt>
+      <dd className={`mt-1 text-base font-semibold leading-none ${valueClass}`}>{children}</dd>
+    </div>
+  );
+}
+
+function ImportScreen({
+  game,
+  code,
+  onCodeChange,
+  onImport,
+  onSample,
+  busy,
+  error,
+}: {
+  game: PobGame;
+  code: string;
+  onCodeChange: (value: string) => void;
+  onImport: () => void;
+  onSample: () => void;
+  busy: boolean;
+  error: string | null;
+}) {
+  return (
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-5 py-12 pb-24 sm:px-8 sm:py-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 bg-gold-400/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-gold-200">
+            <FeatureIcon name="steps" /> Path of Building import
+          </span>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            A compact character dossier from any PoB code.
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+            Keep the character summary, step switcher and section links at hand while the tree, gems and gear scroll beside it.
+            Read-only for {pobGameLabel(game)}; paste either game&apos;s Path of Building code.
+          </p>
+          <ul className="mt-6 space-y-3 text-sm text-zinc-300">
+            {([
+              ['steps', 'Switchable steps', 'Every PoB loadout moves tree, gems and gear together'],
+              ['tree', 'Full passive tree', 'Allocated points, notables and jewel sockets'],
+              ['gems', 'Gem links', 'Socket colours, levels and quality per item'],
+              ['gear', 'Equipment sheet', 'Rare and unique items with modifiers on hover'],
+            ] as const).map(([icon, title, detail]) => (
+              <li key={title} className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border border-gold-400/25 bg-gold-400/10 text-gold-300">
+                  <FeatureIcon name={icon} />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold text-zinc-200">{title}</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-zinc-400">{detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <PobImportCard
+          code={code}
+          onCodeChange={onCodeChange}
+          onImport={onImport}
+          onSample={onSample}
+          busy={busy}
+          error={error}
+        />
+      </div>
+    </main>
+  );
+}
+
+function SheetView({
+  build,
+  geometry,
+  stepId,
+  onSelectStep,
+  onReset,
+  collapsed,
+  onCollapsedChange,
+}: {
+  build: PobBuild;
+  geometry: PobGeometry | null;
+  stepId: string;
+  onSelectStep: (id: string) => void;
+  onReset: () => void;
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
+}) {
+  const step = useMemo(
+    () => build.steps.find((entry) => entry.id === stepId)
+      ?? build.steps.find((entry) => entry.id === build.defaultStepId)
+      ?? build.steps[0]!,
+    [build, stepId],
+  );
+  const stats = getPobStepStats(step, geometry);
+  const classLine = [build.className, build.ascendancy].filter(Boolean).join(' / ').toUpperCase();
+  const showSteps = build.steps.length > 1;
+
+  return (
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-5 py-8 pb-20 sm:px-8">
+      <div className={`lg:grid lg:items-start lg:gap-8 ${collapsed ? 'lg:grid-cols-[3.25rem_minmax(0,1fr)]' : 'lg:grid-cols-[18rem_minmax(0,1fr)]'}`}>
+        <aside className="mb-4 lg:sticky lg:top-[calc(var(--site-header-height)_+_1rem)] lg:mb-0">
+          {collapsed ? (
+            <div className="flex items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900/55 p-1.5 shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)] lg:flex-col lg:rounded-2xl">
+              <h1 className="sr-only">{build.title}</h1>
+              <button
+                type="button"
+                onClick={() => onCollapsedChange(false)}
+                aria-label="Expand character sidebar"
+                aria-expanded={false}
+                title="Expand character sidebar"
+                className="grid size-9 shrink-0 place-items-center rounded-lg border border-gold-400/35 bg-gold-400/10 text-gold-200 transition-colors hover:bg-gold-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+              >
+                <Icon name="expand-right" className="size-4" />
+              </button>
+              <div className="min-w-0 flex-1 px-1.5 lg:hidden">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gold-300">PoB import</p>
+                <p className="truncate text-xs font-semibold text-white">{build.title}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onCollapsedChange(false)}
+                aria-label={`Expand sidebar to change step. Current step ${step.title}`}
+                title={`Step: ${step.title} — expand sidebar to change`}
+                className="grid size-9 shrink-0 place-items-center rounded-lg border border-ink-700 bg-ink-950/60 leading-none transition-colors hover:border-gold-400/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+              >
+                <span className="block text-[8px] font-semibold uppercase tracking-wide text-zinc-500">Lv</span>
+                <span className="mt-0.5 block text-xs font-semibold text-gold-200">{step.level}</span>
+              </button>
+              <span className="my-0.5 hidden h-px w-6 bg-ink-700 lg:block" aria-hidden="true" />
+              {[
+                ['pob-tree', 'Jump to passive tree', 'tree'],
+                ['pob-gems', 'Jump to gems', 'gems'],
+                ['pob-gear', 'Jump to gear', 'gear'],
+              ].map(([id, label, icon]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-label={label}
+                  title={label}
+                  className="hidden size-9 shrink-0 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 lg:grid"
+                >
+                  <Icon name={icon} className="size-4" />
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={onReset}
+                aria-label="Import another build"
+                title="Import another build"
+                className="grid size-9 shrink-0 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+              >
+                <Icon name="refresh" className="size-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-ink-700 bg-ink-900/55 p-4 shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)] sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+                    <span className="size-1.5 rounded-full bg-gold-400" />
+                    PoB import
+                  </p>
+                  <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">{classLine || 'Path of Building'}</p>
+                  <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight text-white">{build.title}</h1>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onCollapsedChange(true)}
+                  aria-label="Collapse character sidebar"
+                  aria-expanded={true}
+                  title="Collapse character sidebar"
+                  className="grid size-7 shrink-0 place-items-center rounded-md border border-ink-700 bg-ink-950/45 text-zinc-400 transition-colors hover:border-gold-400/45 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                >
+                  <Icon name="collapse-left" className="size-3.5" />
+                </button>
+              </div>
+              <p className="mt-2 text-xs text-zinc-400">
+                Imported from Path of Building <span className="mx-1.5 text-zinc-600">·</span> {pobGameLabel(build.game)}
+              </p>
+
+              {showSteps ? (
+                <StepSelect build={build} stepId={step.id} onSelect={onSelectStep} />
+              ) : (
+                <p className="mt-4 text-[10px] text-zinc-500">Single PoB loadout</p>
+              )}
+
+              <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 border-y border-ink-700 py-4">
+                <SidebarStat label="Level" valueClass="text-xl text-gold-200">{step.level}</SidebarStat>
+                <SidebarStat label="Passive points" valueClass="text-xl">{stats.points}</SidebarStat>
+                <SidebarStat label="Notables">{stats.notables.length}</SidebarStat>
+                <SidebarStat label="Jewels">{stats.jewels}</SidebarStat>
+              </dl>
+
+              <nav aria-label="Character sections" className="mt-4">
+                <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500">Sections</p>
+                <ul className="mt-2 grid gap-1 text-xs">
+                  {[
+                    ['pob-tree', 'Passive tree', `${stats.points} pts`, 'tree'],
+                    ['pob-gems', 'Gems', `${stats.gems}`, 'gems'],
+                    ['pob-gear', 'Gear', `${stats.gear}`, 'gear'],
+                  ].map(([id, label, count, icon], index) => (
+                    <li key={id}>
+                      <a
+                        href={`#${id}`}
+                        className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${
+                          index === 0
+                            ? 'bg-gold-400/10 text-gold-200'
+                            : 'text-zinc-300 hover:bg-ink-800/70 hover:text-zinc-100'
+                        }`}
+                      >
+                        <Icon name={icon} className="size-3.5 text-gold-400/80" />
+                        <span className="flex-1">{label}</span>
+                        <span className="text-[10px] text-zinc-500">{count}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <ImportButton onClick={onReset} className="mt-5 w-full" />
+              <p className="mt-3 flex items-center gap-1.5 text-[10px] text-zinc-500">
+                <Icon name="lock" className="size-3" /> Decoded locally in your browser
+              </p>
+            </div>
+          )}
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-10">
+          {build.warnings.map((warning) => (
+            <p key={warning} role="status" className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
+              {warning}
+            </p>
+          ))}
+          <PobStepView build={build} step={step} geometry={geometry} />
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default function PobSheetPage() {
+  const [game, setGame] = useState<PobGame>(() => pageGame(window.location.search));
+  const [view, setView] = useState<{
+    build: PobBuild;
+    geometry: PobGeometry | null;
+    stepId: string;
+  } | null>(null);
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [collapsed, setCollapsed] = useState(readSidebarCollapsed);
+
+  usePageMeta({
+    title: view ? `${view.build.title} — PoB character sheet | ExileFoundry` : 'PoB Character Sheet | ExileFoundry',
+    description: 'Import a Path of Building code and inspect its passive tree, gems and gear as a clean, read-only character sheet with switchable PoB loadouts.',
+    canonicalPath: '/pob.html',
+  });
+
+  const setSidebarCollapsed = useCallback((next: boolean) => {
+    setCollapsed(next);
+    writeSidebarCollapsed(next);
+  }, []);
+
+  const applyCode = useCallback(async (rawCode: string) => {
+    const xml = await decodePobCode(rawCode);
+    const build = parsePobXml(xml);
+    const geometry = await loadPobGeometry(build.game);
+    const requestedStep = new URLSearchParams(window.location.search).get(STEP_PARAM);
+    const step = build.steps.find((entry) => entry.id === requestedStep)
+      ?? build.steps.find((entry) => entry.id === build.defaultStepId)
+      ?? build.steps[0]!;
+    replaceQuery((params) => {
+      params.set('game', build.game);
+      params.set(STEP_PARAM, step.id);
+    });
+    setGame(build.game);
+    setError(null);
+    setView({ build, geometry, stepId: step.id });
+  }, []);
+
+  const importCode = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await applyCode(code);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : String(reason));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const importSample = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const sampleCode = await samplePobCode();
+      setCode(sampleCode);
+      await applyCode(sampleCode);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : String(reason));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const selectStep = useCallback((id: string) => {
+    setView((current) => (current ? { ...current, stepId: id } : current));
+    replaceQuery((params) => {
+      params.set(STEP_PARAM, id);
+    });
+  }, []);
+
+  const reset = useCallback(() => {
+    setView(null);
+    setCode('');
+    setError(null);
+    replaceQuery((params) => {
+      params.delete(STEP_PARAM);
+    });
+  }, []);
+
+  const changeGame = (nextGame: PobGame) => {
+    setGame(nextGame);
+    setView(null);
+    setCode('');
+    setError(null);
+    replaceQuery((params) => {
+      params.set('game', nextGame);
+      params.delete(STEP_PARAM);
+    });
+  };
+
+  const changeCode = (value: string) => {
+    setCode(value);
+    if (error) setError(null);
+  };
+
+  return (
+    <div className="min-h-dvh">
+      <SkipLink />
+      <SiteHeader active="pob" game={game} onGameChange={changeGame} />
+      {view ? (
+        <SheetView
+          build={view.build}
+          geometry={view.geometry}
+          stepId={view.stepId}
+          onSelectStep={selectStep}
+          onReset={reset}
+          collapsed={collapsed}
+          onCollapsedChange={setSidebarCollapsed}
+        />
+      ) : (
+        <ImportScreen
+          game={game}
+          code={code}
+          onCodeChange={changeCode}
+          onImport={() => void importCode()}
+          onSample={() => void importSample()}
+          busy={busy}
+          error={error}
+        />
+      )}
+      <SiteFooter />
+    </div>
+  );
+}

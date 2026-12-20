@@ -349,13 +349,14 @@ export function InventorySlotCell({
 
 /** One proportional sheet, including the consumable row, at every viewport. */
 export function InventorySheet({
-  label, note, slots, items, uniqueNames, weaponSkills, consumables, children, game = 'poe1',
+  label, note, slots, items, uniqueNames, annotation, weaponSkills, consumables, children, game = 'poe1',
 }: {
   label: string;
   note?: string;
   slots: readonly InventorySheetSlot[];
   items: readonly InventoryDisplayItem[];
   uniqueNames?: ReadonlyMap<string, string | undefined>;
+  annotation?: string;
   weaponSkills?: readonly { name: string; sets: readonly (1 | 2)[] }[];
   consumables?: ReactNode;
   children?: ReactNode;
@@ -401,7 +402,7 @@ export function InventorySheet({
               const slot = hand === -1 ? entry.slot : names[hand]!;
               return (
                 <InventorySlotCell key={entry.slot} entry={entry} item={bySlot.get(normalizeSlotName(slot))}
-                  uniqueName={uniqueNames?.get(slot)} game={game} emptyText="Not authored" />
+                  uniqueName={uniqueNames?.get(slot)} annotation={annotation} game={game} emptyText="Not authored" />
               );
             })}
           </div>
@@ -509,6 +510,8 @@ export default function InventoryPanel({
   note = 'budget gear',
   showFlasks = true,
   slotLabels,
+  annotation,
+  uniqueNames: importedUniqueNames,
   weaponSkills,
   game = 'poe1',
 }: {
@@ -520,6 +523,10 @@ export default function InventoryPanel({
   note?: string;
   showFlasks?: boolean;
   slotLabels?: Partial<Record<string, string>>;
+  /** Tooltip source line, e.g. "Imported from Path of Building". */
+  annotation?: string;
+  /** Explicit slot → unique name map, e.g. from an imported PoB item text. */
+  uniqueNames?: ReadonlyMap<string, string | undefined>;
   weaponSkills?: readonly { name: string; sets: readonly (1 | 2)[] }[];
   game?: InventoryGame;
 }) {
@@ -528,6 +535,9 @@ export default function InventoryPanel({
     ...entry,
     label: slotLabels?.[entry.slot] ?? entry.label,
   }));
+  const uniqueNames = new Map([...bySlot].map(([slot, item]) => [
+    slot, importedUniqueNames?.get(slot) ?? uniqueNameForItem(item, uniques, checkpointBand),
+  ]));
 
   return (
     <InventorySheet
@@ -536,9 +546,8 @@ export default function InventoryPanel({
       slots={slots}
       items={gear}
       consumables={showFlasks && <ConsumableRow game={game} flasks={flasks} charms={charms} />}
-      uniqueNames={new Map([...bySlot].map(([slot, item]) => [
-        slot, uniqueNameForItem(item, uniques, checkpointBand),
-      ]))}
+      uniqueNames={uniqueNames}
+      annotation={annotation}
       weaponSkills={weaponSkills}
       game={game}
     >
@@ -550,7 +559,8 @@ export default function InventoryPanel({
           <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {jewels.map((jewel) => {
               const rarity = jewel.rarity ?? 'RARE';
-              const jewelUnique = uniqueNameForItem(jewel, uniques, checkpointBand);
+              const jewelUnique = importedUniqueNames?.get(jewel.slot)
+                ?? uniqueNameForItem(jewel, uniques, checkpointBand);
               return (
                 <Tooltip
                   key={jewel.slot}
@@ -562,6 +572,7 @@ export default function InventoryPanel({
                       item={jewel}
                       slotLabel={jewel.slot}
                       uniqueName={jewelUnique}
+                      annotation={annotation}
                       game={game}
                     />
                   }

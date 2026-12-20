@@ -35,7 +35,7 @@ import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 import type { OfficialPoe1TreeBackground } from '../assets/official-tree-artwork.ts';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../tree-connection-style.ts';
 
-interface GeometryNode {
+export interface Poe1TreeGeometryNode {
   id: number;
   x: number;
   y: number;
@@ -46,19 +46,19 @@ interface GeometryNode {
   stats?: string[];
 }
 
-interface Geometry {
+export interface Poe1TreeGeometry {
   version: string;
-  nodes: GeometryNode[];
+  nodes: Poe1TreeGeometryNode[];
   edges: [number, number][];
 }
 
 interface Tooltip {
-  node: GeometryNode;
+  node: Poe1TreeGeometryNode;
   x: number;
   y: number;
 }
 
-let geometryPromise: Promise<Geometry> | null = null;
+let geometryPromise: Promise<Poe1TreeGeometry> | null = null;
 
 /** A zoom-out at the whole-tree view computes the same view; skip the redraw. */
 function sameView(a: View, b: View): boolean {
@@ -82,9 +82,9 @@ function loadSpriteImage(url: string): Promise<HTMLImageElement | null> {
 }
 
 /** Loaded lazily; the full tree is ~450 kB the builder never needs. */
-function loadGeometry(): Promise<Geometry> {
+export function loadPoe1TreeGeometry(): Promise<Poe1TreeGeometry> {
   geometryPromise ??= import('../../generated/poe1/tree-geometry.json').then(
-    (module) => module.default as unknown as Geometry,
+    (module) => module.default as unknown as Poe1TreeGeometry,
   );
   return geometryPromise;
 }
@@ -144,6 +144,7 @@ export default function PassiveTreePoe1({
   notableProgress = [],
   treeArt,
   treeBackgrounds = [],
+  snapshot = false,
   onPreviousStep,
   onNextStep,
 }: {
@@ -157,10 +158,12 @@ export default function PassiveTreePoe1({
   /** Optional opt-in local tree art; omitted in production and by default. */
   treeArt?: (nodeId: number, allocated: boolean) => TreeSpriteFrame | undefined;
   treeBackgrounds?: readonly OfficialPoe1TreeBackground[];
+  /** Read-only imported character snapshot: omit guide-only step comparison copy. */
+  snapshot?: boolean;
   onPreviousStep?: () => void;
   onNextStep?: () => void;
 }) {
-  const [geometry, setGeometry] = useState<Geometry | null>(null);
+  const [geometry, setGeometry] = useState<Poe1TreeGeometry | null>(null);
   const [geometryFailed, setGeometryFailed] = useState(false);
   const { view, setView, animateTo } = useAnimatedView();
   const [fullscreen, setFullscreen] = useState(false);
@@ -229,7 +232,7 @@ export default function PassiveTreePoe1({
 
   useEffect(() => {
     let cancelled = false;
-    void loadGeometry()
+    void loadPoe1TreeGeometry()
       .then((loaded) => {
         if (cancelled) return;
         setGeometry(loaded);
@@ -255,7 +258,7 @@ export default function PassiveTreePoe1({
   );
   const progression = useMemo(() => treeProgression(tree, previousTree), [tree, previousTree]);
   const byId = useMemo(() => {
-    const map = new Map<number, GeometryNode>();
+    const map = new Map<number, Poe1TreeGeometryNode>();
     for (const node of geometry?.nodes ?? []) map.set(node.id, node);
     return map;
   }, [geometry]);
@@ -1049,7 +1052,7 @@ export default function PassiveTreePoe1({
       const worldX = view.x + (event.clientX - rect.left - offsetX) / pixelsPerUnit;
       const worldY = view.y + (event.clientY - rect.top - offsetY) / pixelsPerUnit;
       // `hitRadius` is already in tree units, matching the screen-pixel target.
-      let nearest: GeometryNode | null = null;
+      let nearest: Poe1TreeGeometryNode | null = null;
       let closest = hitRadius * hitRadius;
       for (const node of geometry.nodes) {
         const dx = node.x - worldX;
@@ -1261,7 +1264,7 @@ export default function PassiveTreePoe1({
    * The announced form of the tooltip: its visible text plus the comparisons a
    * screen reader cannot infer from colour. Only geometry facts are used.
    */
-  const describeNode = (node: GeometryNode): string => {
+  const describeNode = (node: Poe1TreeGeometryNode): string => {
     const kind = node.keystone
       ? 'Keystone'
       : node.notable
@@ -1336,25 +1339,29 @@ export default function PassiveTreePoe1({
     >
       {fullscreen && (
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onPreviousStep}
-            disabled={!onPreviousStep}
-            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            ← Previous step
-          </button>
+          {!snapshot && (
+            <button
+              type="button"
+              onClick={onPreviousStep}
+              disabled={!onPreviousStep}
+              className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ← Previous step
+            </button>
+          )}
           <span className="min-w-0 flex-1 truncate text-center text-xs font-medium text-zinc-200">
             {label}
           </span>
-          <button
-            type="button"
-            onClick={onNextStep}
-            disabled={!onNextStep}
-            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Next step →
-          </button>
+          {!snapshot && (
+            <button
+              type="button"
+              onClick={onNextStep}
+              disabled={!onNextStep}
+              className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next step →
+            </button>
+          )}
         </div>
       )}
       <div
@@ -1579,8 +1586,8 @@ export default function PassiveTreePoe1({
         node to read it; click to pin it, and scrolling or Escape dismisses it. With the
         tree focused, the arrow keys step between neighbouring nodes and announce them.
         Pinch or scroll to zoom; drag pans once you are zoomed in.
-        <span className="text-zinc-300"> fit</span> frames the points you took; green
-        marks the next step's additions.
+        <span className="text-zinc-300"> fit</span> frames the points you took
+        {!snapshot && <>; green marks the next step's additions</>}.
       </figcaption>
 
       <p className="sr-only" role="status" aria-live="polite">
@@ -1592,16 +1599,18 @@ export default function PassiveTreePoe1({
           ? 'Tree preview: green nodes and lines are the next step\'s additions, gold nodes are allocated now, and red outlined nodes were refunded since the comparison checkpoint.'
           : 'The allocation is shown without next-step preview highlighting.'}
       </p>
-      <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
-        <li><span className="text-emerald-300">●</span> Next step</li>
-        <li><span className="text-gold-300">●</span> Allocated</li>
-        <li><span className="text-rose-300">○</span> Refunded</li>
-      </ul>
+      {!snapshot && (
+        <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
+          <li><span className="text-emerald-300">●</span> Next step</li>
+          <li><span className="text-gold-300">●</span> Allocated</li>
+          <li><span className="text-rose-300">○</span> Refunded</li>
+        </ul>
+      )}
 
       {tree.jewels && tree.jewels.length > 0 && (
         <div className="mt-2 rounded-md border border-[#3f4f8f]/70 bg-[#11182a]/60 px-2.5 py-2">
           <p className="text-[10px] uppercase tracking-[0.16em] text-[#7ea9d8]">
-            Jewels at this step · blue diamonds on the tree · click to focus
+            {snapshot ? 'Jewels socketed' : 'Jewels at this step'} · blue diamonds on the tree · click to focus
           </p>
           <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-zinc-400">
             {tree.jewels.map((jewel) => (

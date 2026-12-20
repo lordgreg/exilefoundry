@@ -78,6 +78,21 @@ describe('splitGemLinks', () => {
       ['Skill', 'Second Skill'],
     ]);
   });
+
+  it('honours explicit link starts from PoB skill groups without gem data', () => {
+    const imported: GemGroup = {
+      slot: 'Body Armour',
+      gems: [
+        { name: 'Absolution', level: 21, linkStart: true },
+        { name: 'Added Lightning Damage', level: 21 },
+        { name: 'Clarity', level: 21, linkStart: true },
+      ],
+    };
+    expect(names(splitGemLinks(imported, undefined))).toEqual([
+      ['Absolution', 'Added Lightning Damage'],
+      ['Clarity'],
+    ]);
+  });
 });
 
 describe('socketLimit', () => {

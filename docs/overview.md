@@ -45,6 +45,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 
 - **Build catalogue** (`builds.html?game=poe1` or `builds.html?game=poe2`, chosen from `index.html`) — browse builds, chips, and medals.
 - **Build tier list** (`tier-list.html?game=poe1` or `tier-list.html?game=poe2`) — compare builds for league start, endgame bossing, and SSF with one shared scoring rule.
+- **PoB character sheet** (`pob.html`) — paste a Path of Building code to inspect that character's passive tree, gems and gear as a read-only sheet, with each aligned PoB loadout available as a switchable step.
 - **Build guides** (`build/<game>/<id>.html`) — inspect step plans, passive trees, inventory sheets, and gear snapshots. Each guide has its own static page so shared links preview the build title, summary and cover image; legacy `build.html#build=<id>` links forward to it.
 - **Filter builder** (`filter.html`) — generate, customise, and sync `.filter` files.
 - **Loot simulator** (`filter-simulator.html`) — test drops and `Ctrl+V` clipboard items against the active filter.
@@ -56,6 +57,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 - **No accounts or cloud sync** — there is no login, database, or OAuth integration. Saving filters directly to your game folder uses the browser's File System Access API.
 - **No runtime network calls except video thumbnails** — economy tiers and base item registries are compiled at build time and committed; the browser never calls poe.ninja or Path of Exile APIs. Build guides may hotlink the thumbnail image of each linked creator video from YouTube (`i.ytimg.com`) as the card shows it, without embedding a player or loading YouTube scripts.
 - **No general-purpose filter editor** — you can add custom rules on top of a locked preset or start from scratch, but ExileFoundry does not import and round-trip arbitrary external `.filter` files.
+- **No build planning or PoB round-trip** — the PoB character sheet is read-only: it decodes and displays a pasted code in the browser, but cannot edit trees, gems or gear or export a modified build.
 - **No ladder scraping or popularity claims** — builds are curated by hand rather than scraped from character ladders.
 - **No monetisation or telemetry** — there are no ads, trackers, or analytics scripts.
 

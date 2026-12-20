@@ -261,9 +261,9 @@ agents/skills/    guide generator/reviewer instructions
 ```
 
 - Multi-page Vite build: `index.html`, `builds.html` (catalogue), `tier-list.html`
-  (build tier list), `build.html` (guide), `filter.html` (builder),
-  `poe2-filter.html`, `changelog.html`, `filter-simulator.html` (loot simulator)
-  and `filter-audit.html` (behaviour audit).
+  (build tier list), `pob.html` (read-only PoB character sheet), `build.html`
+  (guide), `filter.html` (builder), `poe2-filter.html`, `changelog.html`,
+  `filter-simulator.html` (loot simulator) and `filter-audit.html` (behaviour audit).
   `npm run docs:build` renders `docs/*.md` into `public/docs/`.
 - No router: wizard state lives in the URL hash, which gives shareable links.
 - Presets are authored in YAML and build guides in JSON; the browser imports the

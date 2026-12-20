@@ -2,6 +2,12 @@
 
 ExileFoundry is a multi-page static application. The landing page asks which game you are playing; the catalogue for Path of Exile 1 or Path of Exile 2 opens at `builds.html?game=poe1` or `builds.html?game=poe2`, and the build tier list, filter builder, loot simulator, behaviour audit, and changelog are one navigation click away in the shared site header.
 
+## PoB character sheet
+
+`pob.html` is a read-only character sheet for Path of Building codes. Paste a PoE 1 (`PathOfBuilding`) or PoE 2 (`PathOfBuilding2`) export code, or use the sample build, and the page decodes it locally in the browser. It shows the passive tree, gems by socket group and the inventory sheet using the same components as the build guides.
+
+When the code contains multiple PoB loadouts, the sidebar's **Step · PoB loadout** selector switches the tree, gems, gear and counts together. The selected step is kept in the `step` query parameter; the sidebar can be collapsed to an icon rail and remembers that preference in local storage. Codes whose tree, skill and item set titles do not align are paired by active set or list position with a warning. This is a viewer only: it does not edit the imported build or write a PoB code back.
+
 ## Build tier list
 
 `tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank every published build on three boards: **League start** (leveling and cost lead), **Endgame bossing** (boss damage leads), and **SSF** (cost and survivability for self-found play). Each category weights the editorial 1–10 ratings with shared weights and `S+` to `C` thresholds for both games; role tags such as SSF and Bosskiller are shown on cards. Every entry links to its build guide.
