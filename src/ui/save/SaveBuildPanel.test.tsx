@@ -138,6 +138,7 @@ describe('SaveBuildPanel saved-filter list', () => {
     expect(savedRows[0]).toContain('Leveling');
     expect(savedRows[0]).toContain('Strict');
     expect(savedRows[0]).toContain(strictFile);
+    expect(savedRows[0]).not.toContain('Update');
     expect(savedRows[1]).not.toContain('current');
     expect(savedRows[1]).toContain('Leveling');
     expect(savedRows[1]).toContain('Soft');
@@ -157,5 +158,11 @@ describe('SaveBuildPanel saved-filter list', () => {
 
     await render(true);
     expect(saveButton?.disabled).toBe(false);
+    const dirtySavedList = [...host.querySelectorAll('h3')]
+      .find((heading) => heading.textContent === 'Saved filters')?.nextElementSibling;
+    const dirtyRows = [...(dirtySavedList?.querySelectorAll('li') ?? [])]
+      .map((row) => row.textContent?.replace(/\s+/g, ' ').trim());
+    expect(dirtyRows[0]).toContain('Update');
+    expect(dirtyRows[1]).not.toContain('Update');
   });
 });

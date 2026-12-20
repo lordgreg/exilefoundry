@@ -312,7 +312,7 @@ export default function SaveBuildPanel({
                   >
                     Load
                   </button>
-                  {build.id === activeBuildId && (
+                  {build.id === activeBuildId && dirty && (
                     <button
                       type="button"
                       onClick={() => void updateActive()}

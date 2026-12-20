@@ -222,7 +222,6 @@ export function Poe2FilterAdapter({
     );
     if (changed > 0) setBuilds(listPoe2SavedBuilds(ids));
   };
-  const [buildName, setBuildName] = useState('');
   const [shareCode, setShareCode] = useState('');
   const [copied, setCopied] = useState(false);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
@@ -245,6 +244,11 @@ export function Poe2FilterAdapter({
       JSON.stringify(build.rules) === rulesJson,
     )?.id ?? null;
   });
+  const [buildName, setBuildName] = useState(() =>
+    activeBuildId
+      ? builds.find((build) => build.id === activeBuildId)?.name ?? ''
+      : '',
+  );
   const [notice, setNotice] = useState<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
   const autoSyncRef = useRef(new Set<string>());
