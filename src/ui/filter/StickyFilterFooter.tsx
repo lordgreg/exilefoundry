@@ -118,8 +118,8 @@ export default function StickyFilterFooter({
           <button
             type="button"
             onClick={onSave}
-            disabled={busy}
-            title="Save this filter locally"
+            disabled={!dirty || busy}
+            title={dirty ? 'Save this filter locally' : 'No unsaved changes'}
             className="inline-flex h-8 items-center rounded-lg bg-gold-400 px-2.5 text-[11px] font-semibold text-ink-950 transition-colors hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs"
           >
             {busy ? 'Saving…' : 'Save'}

@@ -34,6 +34,12 @@ export interface SaveBuildPanelFooter {
   onDownload: () => void;
 }
 
+export interface SavedBuildMeta {
+  phaseLabel: string;
+  strictnessLabel: string;
+  current: boolean;
+}
+
 export default function SaveBuildPanel({
   state,
   customRules,
@@ -69,6 +75,7 @@ export default function SaveBuildPanel({
   isOwnedFilterFile = defaultIsOwnedFilterFile,
   fileUpdateKind = defaultFilterUpdateKind,
   footer,
+  buildMeta,
   children,
 }: {
   state: WizardState;
@@ -110,6 +117,7 @@ export default function SaveBuildPanel({
   isOwnedFilterFile?: typeof defaultIsOwnedFilterFile;
   fileUpdateKind?: typeof defaultFilterUpdateKind;
   footer?: SaveBuildPanelFooter;
+  buildMeta?: (build: SavedBuild) => SavedBuildMeta;
   children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
@@ -132,6 +140,28 @@ export default function SaveBuildPanel({
     fileName,
     appVersion,
     presetVersion,
+  );
+  const savedBuilds = builds.map((build) => ({
+    build,
+    meta: buildMeta?.(build),
+    fileName: build.state ? fileNameForBuild?.(build) : undefined,
+  }));
+  // A saved build and its current folder file are the same filter. Keep the
+  // saved-build row for metadata/actions and list only unmatched or outdated
+  // folder files separately, so the same filter is not presented twice.
+  const savedFileNames = new Set(
+    savedBuilds.flatMap(({ fileName: name }) =>
+      name ? [name.toLowerCase()] : [],
+    ),
+  );
+  const hiddenFolderFiles = folder.files.filter((file) =>
+    isOwnedFilterFile(file) &&
+    fileUpdateKind(file, appVersion, presetVersion) === null &&
+    savedFileNames.has(file.name.toLowerCase()),
+  );
+  const hiddenFileNames = new Set(hiddenFolderFiles.map((file) => file.name));
+  const listedFolderFiles = folder.files.filter(
+    (file) => !hiddenFileNames.has(file.name),
   );
 
   const writeToFolder = async (targetFileName = fileName): Promise<WriteResult> => {
@@ -220,62 +250,94 @@ export default function SaveBuildPanel({
       {children}
 
       {builds.length > 0 && (
-        <ul className="mt-3 space-y-1.5">
-          {builds.map((build) => (
-            <li
-              key={build.id}
-              className="flex flex-wrap items-center gap-2 rounded border border-ink-700 bg-ink-900/50 px-2 py-1.5 text-xs"
-            >
-              <span className="min-w-0 flex-1 truncate text-zinc-300">
-                {build.name}
-                {build.id === activeBuildId && (
-                  <span className="ml-2 rounded bg-gold-400/15 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-gold-300">
-                    editing
-                  </span>
-                )}
-              </span>
-              <span className="text-[10px] text-zinc-400">
-                {savedDateTime(build.updatedAt ?? build.createdAt)}
-              </span>
-              <span className="text-[10px] text-zinc-400">
-                {build.customRules?.length
-                  ? `${build.customRules.length} custom rules`
-                  : 'preset only'}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  onLoad(build);
-                  setStatus(`Loaded ${build.name}.`);
-                }}
-                className="rounded border border-ink-600 px-2 py-0.5 text-zinc-300"
-              >
-                Load
-              </button>
-              {build.id === activeBuildId && (
-                <button
-                  type="button"
-                  onClick={() => void updateActive()}
-                  disabled={busy || folder.busy}
-                  className="rounded border border-gold-400/50 px-2 py-0.5 text-gold-300 disabled:opacity-40"
+        <div className="mt-4">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+            Saved filters
+          </h3>
+          <ul className="mt-2 space-y-1.5">
+            {savedBuilds.map(({ build, meta, fileName: buildFileName }) => {
+              const current = meta?.current ?? build.id === activeBuildId;
+              return (
+                <li
+                  key={build.id}
+                  className={current
+                    ? 'flex flex-wrap items-center gap-2 rounded border border-gold-400/45 bg-gold-400/[0.06] px-2 py-1.5 text-xs'
+                    : 'flex flex-wrap items-center gap-2 rounded border border-ink-700 bg-ink-900/50 px-2 py-1.5 text-xs'}
                 >
-                  Update
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  deleteBuild(build.id);
-                  setBuilds(listBuilds());
-                  onDeleted(build.id);
-                }}
-                className="rounded border border-ink-600 px-2 py-0.5 text-red-300"
-              >
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
+                  <div className="flex min-w-0 flex-1 basis-52 flex-col gap-1">
+                    <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                      <span className="min-w-0 truncate font-medium text-zinc-200">
+                        {build.name}
+                      </span>
+                      {current && (
+                        <span className="rounded bg-gold-400/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-gold-300">
+                          current
+                        </span>
+                      )}
+                      {meta && (
+                        <>
+                          <span className="rounded border border-ink-700 bg-ink-800/70 px-1.5 py-0.5 text-[10px] text-zinc-300">
+                            {meta.phaseLabel}
+                          </span>
+                          <span className="rounded border border-ink-700 bg-ink-800/70 px-1.5 py-0.5 text-[10px] text-zinc-300">
+                            {meta.strictnessLabel}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    {buildFileName && (
+                      <code
+                        className="block truncate font-mono text-[10px] text-zinc-500"
+                        title={buildFileName}
+                      >
+                        {buildFileName}
+                      </code>
+                    )}
+                  </div>
+                  <span className="text-[10px] text-zinc-400">
+                    {savedDateTime(build.updatedAt ?? build.createdAt)}
+                  </span>
+                  <span className="text-[10px] text-zinc-400">
+                    {build.customRules?.length
+                      ? `${build.customRules.length} custom rules`
+                      : 'preset only'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onLoad(build);
+                      setStatus(`Loaded ${build.name}.`);
+                    }}
+                    className="rounded border border-ink-600 px-2 py-0.5 text-zinc-300"
+                  >
+                    Load
+                  </button>
+                  {build.id === activeBuildId && (
+                    <button
+                      type="button"
+                      onClick={() => void updateActive()}
+                      disabled={busy || folder.busy}
+                      className="rounded border border-gold-400/50 px-2 py-0.5 text-gold-300 disabled:opacity-40"
+                    >
+                      Update
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      deleteBuild(build.id);
+                      setBuilds(listBuilds());
+                      onDeleted(build.id);
+                    }}
+                    className="rounded border border-ink-600 px-2 py-0.5 text-red-300"
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
 
       <FolderSyncPanel
@@ -320,89 +382,101 @@ export default function SaveBuildPanel({
         }
         className="mt-4 border-t border-ink-700 pt-3"
       >
-        {folder.files.length > 0 && (
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-left text-[11px] text-zinc-400">
-              <thead className="text-[10px] uppercase tracking-wide text-zinc-400">
-                <tr>
-                  <th className="py-1 pr-3">File</th>
-                  <th className="py-1 pr-3">Version</th>
-                  <th className="py-1 pr-3">Saved</th>
-                  <th className="py-1">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {folder.files.map((file) => {
-                  const updateKind = fileUpdateKind(
-                    file,
-                    appVersion,
-                    presetVersion,
-                  );
-                  return (
-                    <tr key={file.name} className="border-t border-ink-800">
-                      <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
-                      <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
-                      <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
-                      <td className="py-1">
-                        {updateKind !== null && file.selection && isOwnedFilterFile(file) && (
-                          <button
-                            type="button"
-                            title={`Regenerate ${file.name} with the current presets`}
-                            onClick={() => (onUpdateFile ?? onLoadFile)(file)}
-                            className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
-                          >
-                            Update
-                          </button>
-                        )}
-                        {file.selection && file.name !== fileName && (
-                          <button
-                            type="button"
-                            onClick={() => onLoadFile(file)}
-                            className="mr-2 rounded border border-ink-600 px-1.5 py-0.5 text-zinc-300 transition-colors hover:border-ink-500"
-                          >
-                            Load
-                          </button>
-                        )}
-                        {isOwnedFilterFile(file) && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (
-                                window.confirm(
-                                  `Remove ${file.name} and its ${SITE_NAME} .bak copy from ${folder.handle?.name}?`,
-                                )
-                              ) {
-                                void folder.remove([file.name]);
-                              }
-                            }}
-                            disabled={folder.busy}
-                            className="mr-2 rounded border border-ink-600 px-1.5 py-0.5 text-red-300 transition-colors hover:border-ink-500 disabled:opacity-40"
-                          >
-                            Delete
-                          </button>
-                        )}
-                        {file.name === fileName && (
-                          <span className="mr-2 rounded bg-gold-400/15 px-1.5 py-0.5 text-gold-300">
-                            current
-                          </span>
-                        )}
-                        {updateKind === 'version' && (
-                          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
-                            stale
-                          </span>
-                        )}
-                        {updateKind === 'presets' && (
-                          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
-                            old presets
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        {listedFolderFiles.length > 0 && (
+          <div className="mt-3">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+              Folder files
+            </p>
+            <div className="mt-1 overflow-x-auto">
+              <table className="w-full text-left text-[11px] text-zinc-400">
+                <thead className="text-[10px] uppercase tracking-wide text-zinc-400">
+                  <tr>
+                    <th className="py-1 pr-3">File</th>
+                    <th className="py-1 pr-3">Version</th>
+                    <th className="py-1 pr-3">Saved</th>
+                    <th className="py-1">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {listedFolderFiles.map((file) => {
+                    const updateKind = fileUpdateKind(
+                      file,
+                      appVersion,
+                      presetVersion,
+                    );
+                    return (
+                      <tr key={file.name} className="border-t border-ink-800">
+                        <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
+                        <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
+                        <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
+                        <td className="py-1">
+                          {updateKind !== null && file.selection && isOwnedFilterFile(file) && (
+                            <button
+                              type="button"
+                              title={`Regenerate ${file.name} with the current presets`}
+                              onClick={() => (onUpdateFile ?? onLoadFile)(file)}
+                              className="mr-2 rounded border border-gold-400/40 px-1.5 py-0.5 text-gold-300 transition-colors hover:border-gold-400"
+                            >
+                              Update
+                            </button>
+                          )}
+                          {file.selection && file.name !== fileName && (
+                            <button
+                              type="button"
+                              onClick={() => onLoadFile(file)}
+                              className="mr-2 rounded border border-ink-600 px-1.5 py-0.5 text-zinc-300 transition-colors hover:border-ink-500"
+                            >
+                              Load
+                            </button>
+                          )}
+                          {isOwnedFilterFile(file) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (
+                                  window.confirm(
+                                    `Remove ${file.name} and its ${SITE_NAME} .bak copy from ${folder.handle?.name}?`,
+                                  )
+                                ) {
+                                  void folder.remove([file.name]);
+                                }
+                              }}
+                              disabled={folder.busy}
+                              className="mr-2 rounded border border-ink-600 px-1.5 py-0.5 text-red-300 transition-colors hover:border-ink-500 disabled:opacity-40"
+                            >
+                              Delete
+                            </button>
+                          )}
+                          {file.name === fileName && (
+                            <span className="mr-2 rounded bg-gold-400/15 px-1.5 py-0.5 text-gold-300">
+                              current
+                            </span>
+                          )}
+                          {updateKind === 'version' && (
+                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
+                              stale
+                            </span>
+                          )}
+                          {updateKind === 'presets' && (
+                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
+                              old presets
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
+        )}
+        {listedFolderFiles.length === 0 && hiddenFolderFiles.length > 0 && (
+          <p className="mt-3 text-[11px] text-zinc-500">
+            {hiddenFolderFiles.length} folder file
+            {hiddenFolderFiles.length === 1 ? ' is' : 's are'} shown under Saved
+            filters above.
+          </p>
         )}
       </FolderSyncPanel>
 

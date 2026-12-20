@@ -1,4 +1,6 @@
 import { buildGuidePath } from '../core/build-urls.ts';
+import { buildHash } from './build-snapshot.ts';
+import type { Rule } from '../core/filter/types.ts';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
@@ -133,6 +135,19 @@ const STRICTNESS_OPTIONS = STRICTNESS_ORDER.map((id) => ({
 
 type Copied = 'code' | null;
 
+function matchesSavedBuild(
+  build: SavedBuild,
+  state: WizardState,
+  customRules: Rule[],
+): boolean {
+  if (isRetiredPresetState(build.state)) return false;
+  const savedState = coerceWizardState(build.state);
+  return buildHash(
+    { ...savedState, name: '' },
+    shapeRules(build.customRules ?? []).rules,
+  ) === buildHash({ ...state, name: '' }, shapeRules(customRules).rules);
+}
+
 function FilterPageBody({
   route,
 }: {
@@ -158,7 +173,12 @@ function FilterPageBody({
   );
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
-  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(() => {
+    if (route.payload !== undefined || state.mode === 'start') return null;
+    return listBuilds().find((build) =>
+      matchesSavedBuild(build, state, customRules),
+    )?.id ?? null;
+  });
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
   const [storedRevision, setStoredRevision] = useState(0);
@@ -692,6 +712,15 @@ function FilterPageBody({
     : state.mode === 'build' && buildEntry
       ? buildEntry.name
       : (filter?.archetype.name ?? '');
+  const savedBuildMeta = (build: SavedBuild) => {
+    const savedState = coerceWizardState(build.state);
+    return {
+      phaseLabel: savedState.phase === 'leveling' ? 'Leveling' : 'Endgame',
+      strictnessLabel:
+        STRICTNESS_LABELS_PUBLIC[savedState.strictness] ?? savedState.strictness,
+      current: build.id === activeBuildId,
+    };
+  };
   const eyebrow = isStart
     ? 'New filter'
     : state.mode === 'scratch'
@@ -830,15 +859,19 @@ function FilterPageBody({
               autoName={autoName}
               activeBuildId={activeBuildId}
               folder={folder}
-              fileNameForBuild={(build) => buildFileName({
-                selection: asSelected(state),
-                phase: state.phase,
-                strictness: state.strictness,
-                custom: customRules.length > 0,
-                savedBuild: customRules.length > 0
-                  ? { id: build.id, name: build.name }
-                  : undefined,
-              })}
+              fileNameForBuild={(build) => {
+                const savedState = coerceWizardState(build.state);
+                const rules = build.customRules ?? [];
+                return buildFileName({
+                  selection: asSelected(savedState),
+                  phase: savedState.phase,
+                  strictness: savedState.strictness,
+                  custom: rules.length > 0,
+                  savedBuild: rules.length > 0
+                    ? { id: build.id, name: build.name }
+                    : undefined,
+                });
+              }}
               onNameChange={(name) => update({ name })}
               onLoad={loadBuild}
               onLoadFile={loadFile}
@@ -882,6 +915,7 @@ function FilterPageBody({
                 onReset: resetChanges,
                 onDownload: () => void download(),
               }}
+              buildMeta={savedBuildMeta}
             />
 
             <AdvancedRules
