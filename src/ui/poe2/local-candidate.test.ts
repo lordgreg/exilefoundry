@@ -551,6 +551,42 @@ describe('local PoE 2 filter candidate', () => {
     expect(outputs.size).toBe(8);
   });
 
+  it('emits arbitrary custom rule styles and returns them in evaluation', () => {
+    const style = {
+      textColor: [255, 255, 119, 255] as [number, number, number, number],
+      borderColor: [255, 255, 119, 255] as [number, number, number, number],
+      backgroundColor: [0, 0, 0, 255] as [number, number, number, number],
+      fontSize: 44,
+    };
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [{
+        action: 'Show',
+        BaseType: 'Gold',
+        style,
+      }],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.artifact.text).toContain('SetFontSize 44');
+    expect(compiled.artifact.text).toContain('SetBorderColor 255 255 119 255');
+    expect(compiled.evaluate({
+      className: 'Stackable Currency',
+      baseType: 'Gold',
+      stackSize: 1,
+      areaLevel: 1,
+    })).toMatchObject({
+      status: 'matched',
+      action: 'Show',
+      style: {
+        textColor: style.textColor,
+        borderColor: style.borderColor,
+        backgroundColor: style.backgroundColor,
+        fontSize: 44,
+      },
+    });
+  });
+
   it('refuses an entire filter when an imported rule is unsupported', () => {
     expect(compileLocalPoe2Filter({
       state,

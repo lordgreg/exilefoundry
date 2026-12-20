@@ -100,7 +100,13 @@ describe('AdvancedRules copy action', () => {
     expect(onChange).toHaveBeenCalledTimes(1);
     const copied = onChange.mock.calls[0]![0][0];
     expect(copied.classNames).toEqual(['Sceptres']);
-    expect(copied.style).toBeUndefined();
+    // The preset style is omitted, then the active theme fills the new rule.
+    expect(copied.style).toEqual({
+      textColor: [255, 255, 119, 255],
+      borderColor: [255, 255, 119, 255],
+      backgroundColor: [0, 0, 0, 255],
+      fontSize: 40,
+    });
     act(() => root.unmount());
   });
 
@@ -137,7 +143,12 @@ describe('AdvancedRules copy action', () => {
       'Rattling Sceptre',
       'Shrine Sceptre',
     ]);
-    expect(onChange.mock.calls[0]![0][0].style).toBeUndefined();
+    expect(onChange.mock.calls[0]![0][0].style).toEqual({
+      textColor: [255, 255, 119, 255],
+      borderColor: [255, 255, 119, 255],
+      backgroundColor: [0, 0, 0, 255],
+      fontSize: 40,
+    });
     expect(element.textContent).toContain('Added rule to My rules.');
     act(() => root.unmount());
 
@@ -487,6 +498,94 @@ describe('AdvancedRules copy action', () => {
       comment: 'Sceptres upgrade',
       baseTypes: ['Rattling Sceptre', 'Shrine Sceptre'],
     });
+    act(() => root.unmount());
+  });
+
+  it('saves a PoE 2 custom style on Done', async () => {
+    const onChange = vi.fn();
+    const saved: Rule = {
+      action: 'Show',
+      id: 'poe2-my-0',
+      section: 'custom',
+      comment: 'Sceptres',
+      baseTypes: ['Rattling Sceptre'],
+    };
+    const element = host();
+    const root = createRoot(element);
+    await act(async () => {
+      root.render(createElement(AdvancedRules, {
+        baseRules: [],
+        customRules: [saved],
+        game: 'poe2',
+        themeId: 'rarity',
+        onChange,
+      }));
+    });
+
+    const open = [...element.querySelectorAll('button')].find(
+      (button) => button.getAttribute('aria-expanded') === 'false',
+    );
+    await act(async () => {
+      open!.click();
+    });
+    const color = element.querySelector<HTMLInputElement>('input[type="color"]')!;
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      'value',
+    )!.set!;
+    await act(async () => {
+      setter.call(color, '#00ffff');
+      color.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(onChange).not.toHaveBeenCalled();
+
+    const done = [...element.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Done',
+    );
+    await act(async () => {
+      done!.click();
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0]![0][0]).toMatchObject({
+      style: { textColor: [0, 255, 255, 255] },
+    });
+    expect(element.textContent).not.toContain('Done');
+    act(() => root.unmount());
+  });
+
+  it('shows a rejected Done error beside the editor', async () => {
+    const onChange = vi.fn().mockReturnValue('adapter rejected the rule');
+    const saved: Rule = {
+      action: 'Show',
+      id: 'poe2-my-0',
+      section: 'custom',
+      baseTypes: ['Rattling Sceptre'],
+    };
+    const element = host();
+    const root = createRoot(element);
+    await act(async () => {
+      root.render(createElement(AdvancedRules, {
+        baseRules: [],
+        customRules: [saved],
+        game: 'poe2',
+        defaultCustomStyle: null,
+        onChange,
+      }));
+    });
+    const open = [...element.querySelectorAll('button')].find(
+      (button) => button.getAttribute('aria-expanded') === 'false',
+    );
+    await act(async () => {
+      open!.click();
+    });
+    const done = [...element.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Done',
+    );
+    await act(async () => {
+      done!.click();
+    });
+    expect(element.textContent).toContain('Rule not saved: adapter rejected the rule');
+    expect(element.textContent).toContain('Done');
     act(() => root.unmount());
   });
 });

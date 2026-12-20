@@ -9,6 +9,8 @@ import {
   poe2DefenceConditions,
 } from '../../core/filter/poe2/defence.ts';
 import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
+import type { Style } from '../../core/filter/types.ts';
+import { styleToPoe2 } from './rules-adapter.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2-file.ts';
 import { customFilterFileName, type SavedFilterVariant } from '../../core/filter/name.ts';
 import { APP_VERSION } from '../../version.ts';
@@ -138,12 +140,18 @@ export function compileLocalPoe2Filter(input: {
         conditions.push({ condition, operator: '<=', value: range.max });
       }
     }
+    const explicitStyle =
+      rule.action === 'Show' && rule.style && typeof rule.style === 'object'
+        ? styleToPoe2(rule.style as Style)
+        : [];
     return {
       action: rule.action as 'Show' | 'Hide',
       conditions,
       styles: rule.action === 'Hide'
         ? []
-        : [...(getPoe2CandidateAppearance(rule.appearance) ?? defaultRuleStyles)],
+        : explicitStyle.length > 0
+          ? explicitStyle
+          : [...(getPoe2CandidateAppearance(rule.appearance) ?? defaultRuleStyles)],
       ...(rule.continue === true ? { continue: true } : {}),
     };
   });

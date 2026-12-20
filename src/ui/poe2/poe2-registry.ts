@@ -163,6 +163,70 @@ const MY_RULE_RANGES: Readonly<Record<string, Poe2Condition['condition']>> = {
 };
 
 const MY_RULE_RARITIES = new Set(['Normal', 'Magic', 'Rare', 'Unique']);
+const STYLE_COLORS = new Set([
+  'Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow',
+  'Cyan', 'Grey', 'Orange', 'Pink', 'Purple',
+]);
+const STYLE_SHAPES = new Set([
+  'Circle', 'Diamond', 'Hexagon', 'Square', 'Star',
+  'Triangle', 'Kite', 'Moon', 'Pentagon',
+]);
+
+function isStyleColor(value: unknown): boolean {
+  return Array.isArray(value) &&
+    (value.length === 3 || value.length === 4) &&
+    value.every((channel) => Number.isInteger(channel) && channel >= 0 && channel <= 255);
+}
+
+function hasOnlyKeys(record: Record<string, unknown>, keys: readonly string[]): boolean {
+  return Object.keys(record).every((key) => keys.includes(key));
+}
+
+function validMyRuleStyle(value: unknown): boolean {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const style = value as Record<string, unknown>;
+  if (!hasOnlyKeys(style, [
+    'textColor', 'borderColor', 'backgroundColor', 'fontSize',
+    'alertSound', 'alertVolume', 'playEffect', 'minimapIcon',
+  ])) return false;
+  if (
+    (style.textColor !== undefined && !isStyleColor(style.textColor)) ||
+    (style.borderColor !== undefined && !isStyleColor(style.borderColor)) ||
+    (style.backgroundColor !== undefined && !isStyleColor(style.backgroundColor))
+  ) return false;
+  if (
+    style.fontSize !== undefined &&
+    !(Number.isInteger(style.fontSize) && (style.fontSize as number) >= 0 &&
+      (style.fontSize as number) <= 999)
+  ) return false;
+  if (
+    style.alertSound !== undefined &&
+    !(
+      style.alertSound === 'None' ||
+      (Number.isInteger(style.alertSound) && (style.alertSound as number) >= 1 &&
+        (style.alertSound as number) <= 16)
+    )
+  ) return false;
+  if (
+    style.alertVolume !== undefined &&
+    !(Number.isInteger(style.alertVolume) && (style.alertVolume as number) >= 0 &&
+      (style.alertVolume as number) <= 300)
+  ) return false;
+  if (
+    style.playEffect !== undefined &&
+    !(typeof style.playEffect === 'string' && STYLE_COLORS.has(style.playEffect))
+  ) return false;
+  if (style.minimapIcon !== undefined) {
+    if (!style.minimapIcon || typeof style.minimapIcon !== 'object' ||
+        Array.isArray(style.minimapIcon)) return false;
+    const icon = style.minimapIcon as Record<string, unknown>;
+    if (!hasOnlyKeys(icon, ['size', 'color', 'shape'])) return false;
+    if (!(icon.size === 0 || icon.size === 1 || icon.size === 2)) return false;
+    if (typeof icon.color !== 'string' || !STYLE_COLORS.has(icon.color)) return false;
+    if (typeof icon.shape !== 'string' || !STYLE_SHAPES.has(icon.shape)) return false;
+  }
+  return true;
+}
 
 function validateMyRuleRange(
   key: string,
@@ -270,6 +334,12 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
   if (rule.action === 'Hide' && 'appearance' in rule) {
     return { ok: false, message: 'Hide rules cannot have an appearance.' };
   }
+  if ('style' in rule && !validMyRuleStyle(rule.style)) {
+    return {
+      ok: false,
+      message: 'Style must contain valid text, border, background, font, sound or minimap values.',
+    };
+  }
 
   if (rule.comment !== undefined && typeof rule.comment !== 'string') {
     return { ok: false, message: 'Comment must be a string.' };
@@ -282,6 +352,7 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     'defence',
     'rarity',
     'appearance',
+    'style',
     'comment',
     'continue',
     'disabled',
@@ -289,7 +360,7 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
   ];
   const extraKeys = Object.keys(rule).filter((key) => !allowedKeys.includes(key));
   if (extraKeys.length > 0) {
-    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, defence, rarity, range conditions, continue, a comment, and an exact-probe appearance are allowed.` };
+    return { ok: false, message: `Unsupported keys: ${extraKeys.join(', ')}. Only action, Class, BaseType, defence, rarity, range conditions, continue, a comment, a style, and an exact-probe appearance are allowed.` };
   }
   if ('appearance' in rule && !isPoe2CandidateAppearance(rule.appearance)) {
     return { ok: false, message: 'Appearance is not an exact reviewed PoE 2 probe variant.' };

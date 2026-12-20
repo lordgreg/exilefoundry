@@ -217,7 +217,9 @@ export function encodePoe2CandidateHash(state: Poe2CandidateState): string {
 /**
  * Key for the game-scoped My rules record. The storage key already separates
  * the games; this adds the selection so PoE 1 and PoE 2 selections can never
- * share a record even if the same human-readable ids exist in both.
+ * share a record even if the same human-readable ids exist in both. Phase,
+ * strictness, theme and league are not part of the key: My rules are authored
+ * item conditions, so changing strictness must keep them.
  */
 export function poe2SelectionKey(state: Poe2CandidateState): string {
   const selector =
@@ -228,5 +230,5 @@ export function poe2SelectionKey(state: Poe2CandidateState): string {
         : state.mode === 'build'
           ? state.buildId
           : 'from-scratch';
-  return `poe2:${state.mode}:${selector}:${state.phase}:${state.strictness}`;
+  return `poe2:${state.mode}:${selector}`;
 }

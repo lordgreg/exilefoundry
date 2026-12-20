@@ -26,7 +26,6 @@ import { poe2FileSelectionId, poe2SelectionId } from '../filter/stored-filters.t
 import { poe2VariantFileName } from '../filter/filter-variants.ts';
 import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from '../filter/FilterSharePanel.tsx';
-import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
 import EconomyTierNote from '../filter/EconomyTierNote.tsx';
 import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
@@ -223,12 +222,33 @@ export function Poe2FilterAdapter({
     );
     if (changed > 0) setBuilds(listPoe2SavedBuilds(ids));
   };
-  const [buildName, setBuildName] = useState('');
   const [shareCode, setShareCode] = useState('');
   const [copied, setCopied] = useState(false);
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<string>('tier');
-  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(() => {
+    if (
+      !state ||
+      initialSavedBuildId ||
+      (initialRules && initialRules.length > 0) ||
+      preserveStoredGood
+    ) {
+      return null;
+    }
+    const stateHash = encodePoe2CandidateHash(state);
+    const rulesJson = JSON.stringify(rules);
+    return builds.find((build) =>
+      build.state !== null &&
+      !build.problem &&
+      encodePoe2CandidateHash(build.state) === stateHash &&
+      JSON.stringify(build.rules) === rulesJson,
+    )?.id ?? null;
+  });
+  const [buildName, setBuildName] = useState(() =>
+    activeBuildId
+      ? builds.find((build) => build.id === activeBuildId)?.name ?? ''
+      : '',
+  );
   const [notice, setNotice] = useState<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<SyncNotice | null>(null);
   const autoSyncRef = useRef(new Set<string>());
@@ -836,6 +856,20 @@ export function Poe2FilterAdapter({
     label: entry.name,
   }));
 
+  const savedBuildMeta = (build: SavedBuild) => {
+    const savedState = validatePoe2CandidateState(build.state, ids);
+    const phase = savedState?.phase ?? 'campaign';
+    const strictness = savedState?.strictness ?? 'soft';
+    return {
+      phaseLabel:
+        catalogue.phases.find((entry) => entry.id === phase)?.name ?? phase,
+      strictnessLabel:
+        catalogue.strictness.find((entry) => entry.id === strictness)?.name ??
+        strictness,
+      current: build.id === activeBuildId,
+    };
+  };
+
   const selectionBuilds = buildProfiles.map((build) => ({
     id: build.id,
     name: build.name,
@@ -955,14 +989,19 @@ export function Poe2FilterAdapter({
               dirty={dirty}
               name={buildName}
               autoName={summary?.title ?? 'PoE 2 filter'}
-              fileNameForBuild={(build) => state && summary
-                ? poe2VariantFileName(
-                    summary.title,
-                    state,
-                    rules.length,
-                    rules.length > 0 ? { id: build.id, name: build.name } : undefined,
-                  )
-                : resolvedFileName}
+              fileNameForBuild={(build) => {
+                const savedState = validatePoe2CandidateState(build.state, ids);
+                if (!savedState) return resolvedFileName;
+                const rulesCount = build.customRules?.length ?? 0;
+                return poe2VariantFileName(
+                  describePoe2Selection(catalogue, savedState, buildProfiles).title,
+                  savedState,
+                  rulesCount,
+                  rulesCount > 0
+                    ? { id: build.id, name: build.name }
+                    : undefined,
+                );
+              }}
               activeBuildId={activeBuildId}
               folder={sharedFolder}
               presetVersion={presetVersion}
@@ -1005,6 +1044,20 @@ export function Poe2FilterAdapter({
                 game: file.game ?? null,
                 ambiguous: file.ambiguous ?? false,
               }]).length > 0}
+              footer={{
+                title: summary?.title ?? 'PoE 2 filter',
+                phaseLabel:
+                  catalogue.phases.find((phase) => phase.id === state.phase)
+                    ?.name ?? state.phase,
+                strictnessLabel:
+                  catalogue.strictness.find(
+                    (entry) => entry.id === state.strictness,
+                  )?.name ?? state.strictness,
+                customRuleCount: rules.length,
+                onReset: resetChanges,
+                onDownload: downloadCompiled,
+              }}
+              buildMeta={savedBuildMeta}
             />
           )}
 
@@ -1028,7 +1081,6 @@ export function Poe2FilterAdapter({
                 chips={[]}
                 templates={[]}
                 parseItem={parsePoe2PreviewItem}
-                defaultCustomStyle={null}
                 game="poe2"
                 themeId={state?.theme ?? DEFAULT_THEME}
               />
@@ -1069,17 +1121,6 @@ export function Poe2FilterAdapter({
             </p>
           )}
         </main>
-
-        {state && compiled?.ok && compiled.artifact && (
-          <FilterMobileDownloadBar
-            title={summary?.title ?? 'PoE 2 filter'}
-            phaseLabel={catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
-            strictnessLabel={catalogue.strictness.find((entry) => entry.id === state.strictness)?.name ?? state.strictness}
-            ruleCount={compiled.metrics?.ruleCount ?? 0}
-            busy={folder.busy}
-            onDownload={downloadCompiled}
-          />
-        )}
 
         <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-400">
           PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.

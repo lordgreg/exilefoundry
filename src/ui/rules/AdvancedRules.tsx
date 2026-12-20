@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule, RuleSection } from '../../core/filter/types.ts';
-import { SLOT_STYLES } from '../../core/filter/types.ts';
 import {
   DEFAULT_THEME,
-  themeColors,
   type ThemeId,
 } from '../../core/filter/themes.ts';
+import { defaultRuleStyle } from '../../core/filter/rule-style.ts';
 import { colorToHex, hexToColor } from '../../core/filter/style-utils.ts';
 import { getGameEquipmentClasses } from '../../core/data/classes.ts';
 import { getGameBaseTypeNames } from '../../core/data/game-base-registry.ts';
@@ -43,6 +42,10 @@ import {
   RuleEditorField,
 } from './RuleEditorPrimitives.tsx';
 import { usePersistedOpen } from '../usePersistedOpen.ts';
+import {
+  LOOT_LABEL_CLASS,
+  lootLabelStyle,
+} from '../filter-simulator/loot-label.ts';
 const SECTION_LABELS: Record<RuleSection, string> = {
   gear: 'Build gear',
   gems: 'Gems',
@@ -486,6 +489,47 @@ function tidyRule(rule: Rule): Rule {
   return next;
 }
 
+function DropStylePreview({
+  rule,
+  style,
+}: {
+  rule: Rule;
+  style: NonNullable<Rule['style']>;
+}) {
+  const label = rule.baseTypes?.[0]?.trim() || 'Example drop';
+  const shown = rule.action !== 'Hide';
+  const fontSize = Math.round(
+    Math.min(22, Math.max(11, (style.fontSize ?? 40) * 0.45)),
+  );
+  return (
+    <div className="mt-2 rounded-lg border border-ink-700 bg-ink-950/70 px-3 py-2">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[10px] uppercase tracking-wide text-zinc-500">
+          Drop preview
+        </span>
+        {!shown && (
+          <span className="text-[10px] text-zinc-500">hidden rule</span>
+        )}
+      </div>
+      <div className="mt-2 flex min-h-10 items-center justify-center overflow-hidden rounded bg-black/30 px-2 py-2">
+        <span
+          className={cx(
+            LOOT_LABEL_CLASS,
+            'inline-block',
+            !shown && 'opacity-40 grayscale',
+          )}
+          style={{
+            ...lootLabelStyle(style, 'Rare', shown),
+            fontSize: `${fontSize}px`,
+          }}
+        >
+          {label}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function StyleEditor({
   rule,
   onChange,
@@ -497,6 +541,7 @@ function StyleEditor({
 }) {
   const update = (style: Partial<NonNullable<Rule['style']>>) =>
     onChange({ style: { ...defaultStyle, ...rule.style, ...style } });
+  const previewStyle = { ...defaultStyle, ...rule.style };
 
   return (
     <details className="mt-1">
@@ -578,10 +623,11 @@ function StyleEditor({
             onClick={() => onChange({ style: undefined })}
             className="rounded border border-ink-600 px-2 py-1 text-[10px] text-zinc-400"
           >
-            Clear style
+            Reset to theme
           </button>
         </div>
       </div>
+      <DropStylePreview rule={rule} style={previewStyle} />
     </details>
   );
 }
@@ -630,7 +676,7 @@ function RuleFields({
   basesByClass,
   defenceOptions,
   conditionLimits,
-  defaultStyle,
+  themeId,
   chips,
   showChips = false,
   dropEmptyLists = false,
@@ -641,11 +687,12 @@ function RuleFields({
   basesByClass?: Readonly<Record<string, readonly string[]>>;
   defenceOptions?: readonly Poe2DefenceOption[];
   conditionLimits: ConditionLimits;
-  defaultStyle: NonNullable<Rule['style']>;
+  themeId: ThemeId;
   chips: typeof CHIPS;
   showChips?: boolean;
   dropEmptyLists?: boolean;
 }) {
+  const defaultStyle = defaultRuleStyle(rule, themeId);
   const classNames = rule.classNames ?? [];
   const selectedBases = rule.baseTypes ?? [];
   const classSet = new Set(classNames);
@@ -1090,19 +1137,14 @@ export default function AdvancedRules({
   templates?: typeof TEMPLATES;
   parseItem?: (text: string, options?: { areaLevel?: number }) => PreviewItem[];
   evaluate?: (rules: readonly Rule[], item: PreviewItem) => MatchResult;
-  /** `null` disables the default style for games without one. */
+  /** Optional override for the initial custom style; otherwise the active theme supplies it. */
   defaultCustomStyle?: Rule['style'] | null;
   game?: 'poe1' | 'poe2';
   themeId?: ThemeId;
 }) {
-  const customStyle =
-    defaultCustomStyle === undefined ? SLOT_STYLES.accessory : defaultCustomStyle;
+  const customStyle = defaultCustomStyle ?? undefined;
   const conditionLimits =
     game === 'poe2' ? POE2_CONDITION_LIMITS : POE1_CONDITION_LIMITS;
-  const defaultStyle: NonNullable<Rule['style']> = {
-    ...themeColors(themeId, 'gold'),
-    fontSize: 40,
-  };
   const [draft, setDraft] = useState<Rule>(() => draftFromPrefill(prefill));
   const [adding, setAdding] = useState(prefill !== undefined);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -1111,6 +1153,7 @@ export default function AdvancedRules({
   const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
   const [message, setMessage] = useState<string | null>(null);
+  const [editError, setEditError] = useState<string | null>(null);
   const [testText, setTestText] = useState('');
   const [testAreaLevel, setTestAreaLevel] = useState(68);
   const [testResult, setTestResult] = useState<string | null>(null);
@@ -1133,6 +1176,7 @@ export default function AdvancedRules({
       setEditDraft(null);
       setDraft(defaultDraft());
       setMessage(null);
+      setEditError(null);
     }
   }, [resetKey, setOpen]);
 
@@ -1304,8 +1348,8 @@ export default function AdvancedRules({
     if (!rule.chips?.length) delete rule.chips;
     if (!rule.continue) delete rule.continue;
     rule.comment = draft.comment?.trim() || autoRuleComment(rule);
-    if (rule.action === 'Show' && !rule.style && customStyle) {
-      rule.style = customStyle;
+    if (rule.action === 'Show' && !rule.style) {
+      rule.style = customStyle ?? defaultRuleStyle(rule, themeId);
     }
     const problem = customRuleProblem(rule, ruleVocabulary);
     if (problem) {
@@ -1337,6 +1381,7 @@ export default function AdvancedRules({
   const startAdding = () => {
     setExpandedId(null);
     setEditDraft(null);
+    setEditError(null);
     setAdding(true);
     setMessage(null);
   };
@@ -1346,6 +1391,7 @@ export default function AdvancedRules({
     if (!rule) return;
     const key = customRuleKey(rule, index);
     setAdding(false);
+    setEditError(null);
     if (expandedId === key) {
       setExpandedId(null);
       setEditDraft(null);
@@ -1364,6 +1410,7 @@ export default function AdvancedRules({
   };
 
   const updateEditDraft = (patch: Partial<Rule>) => {
+    setEditError(null);
     setEditDraft((current) =>
       current ? tidyRule({ ...current, ...patch }) : current,
     );
@@ -1376,23 +1423,28 @@ export default function AdvancedRules({
     if (index < 0 || !editDraft) {
       setExpandedId(null);
       setEditDraft(null);
+      setEditError(null);
       return;
     }
     const savedDraft: Rule = {
       ...editDraft,
       comment: editDraft.comment?.trim() || autoRuleComment(editDraft),
     };
+    if (savedDraft.action === 'Show' && !savedDraft.style) {
+      savedDraft.style = customStyle ?? defaultRuleStyle(savedDraft, themeId);
+    }
     const error = onChange(
       customRules.map((rule, ruleIndex) =>
         ruleIndex === index ? savedDraft : rule,
       ),
     );
     if (typeof error === 'string') {
-      setMessage(`Rule not saved: ${error}`);
+      setEditError(error);
       return;
     }
     setExpandedId(null);
     setEditDraft(null);
+    setEditError(null);
     setMessage(null);
   };
 
@@ -1409,6 +1461,7 @@ export default function AdvancedRules({
     if (rule && customRuleKey(rule, index) === expandedId) {
       setExpandedId(null);
       setEditDraft(null);
+      setEditError(null);
     }
     onChange(customRules.filter((_, ruleIndex) => ruleIndex !== index));
   };
@@ -1643,9 +1696,17 @@ export default function AdvancedRules({
                             game === 'poe2' ? POE2_DEFENCE_OPTIONS : undefined
                           }
                           conditionLimits={conditionLimits}
-                          defaultStyle={defaultStyle}
+                          themeId={themeId}
                           chips={chips}
                         />
+                        {editError && (
+                          <p
+                            role="alert"
+                            className="mt-2 rounded border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200"
+                          >
+                            Rule not saved: {editError}
+                          </p>
+                        )}
                         <div className="mt-3 flex justify-end">
                           <button
                             type="button"
@@ -1784,7 +1845,7 @@ export default function AdvancedRules({
                     game === 'poe2' ? POE2_DEFENCE_OPTIONS : undefined
                   }
                   conditionLimits={conditionLimits}
-                  defaultStyle={defaultStyle}
+                  themeId={themeId}
                   chips={chips}
                   showChips
                   dropEmptyLists

@@ -35,6 +35,31 @@ describe('PoE 2 shared rules adapter', () => {
     });
   });
 
+  it('round-trips a custom theme style outside candidate appearances', () => {
+    const style = {
+      textColor: [255, 255, 119, 255] as [number, number, number, number],
+      borderColor: [255, 255, 119, 255] as [number, number, number, number],
+      backgroundColor: [0, 0, 0, 255] as [number, number, number, number],
+      fontSize: 44,
+    };
+    const converted = rulesToPoe2CustomRules([
+      {
+        action: 'Show',
+        classNames: ['Body Armours'],
+        rarity: 'Rare',
+        style,
+      },
+    ]);
+    expect(converted.error).toBeUndefined();
+    expect(converted.rules[0]).toMatchObject({
+      action: 'Show',
+      Class: 'Body Armours',
+      rarity: 'Rare',
+      style,
+    });
+    expect(poe2CustomRulesToRules(converted.rules)[0]?.style).toEqual(style);
+  });
+
   it('combines one Class with each BaseType as PoE 2 My rules', () => {
     const converted = rulesToPoe2CustomRules([
       {

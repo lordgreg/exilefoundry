@@ -54,13 +54,16 @@ const JEWEL_COVERAGE_STYLE: Style = {
   fontSize: 40,
 };
 
-/** The build's own abyss eye gets the loudest jewel treatment. */
+/** The build's own abyss eye gets a green-conscious jewel treatment. */
 const JEWEL_BUILD_STYLE: Style = {
   ...JEWEL_COVERAGE_STYLE,
-  borderColor: COLORS.pink,
+  textColor: COLORS.green,
+  borderColor: COLORS.green,
+  backgroundColor: COLORS.darkGreen,
+  fontSize: 42,
   alertSound: 3,
   alertVolume: 200,
-  minimapIcon: { size: 2, color: 'Pink', shape: 'Star' },
+  minimapIcon: { size: 2, color: 'Green', shape: 'Star' },
 };
 
 /** Cluster jewels keep the green hexagon and a larger tooltip. */
@@ -121,7 +124,7 @@ export function jewelCoverageRules(
       action: 'Show',
       comment: `Abyss jewels - ${archetype.familyId}`,
       baseTypes: [abyss],
-      styleKind: 'jewel-build',
+      styleKind: 'abyss-currency',
       style: JEWEL_BUILD_STYLE,
     });
 
@@ -134,7 +137,7 @@ export function jewelCoverageRules(
           action: 'Show',
           comment: 'Abyss jewels - all families',
           baseTypes: others,
-          styleKind: 'jewel-other',
+          styleKind: 'abyss-currency',
           style: JEWEL_COVERAGE_STYLE,
         });
       }
@@ -326,6 +329,13 @@ export function gearRules(
   }
 
   const slots = Object.entries(archetype.slots) as [ItemSlot, SlotSpec][];
+  const campaignSoft = isLeveling && strictness === 'soft';
+  const campaignSlotStyle = (slot: ItemSlot): Style => {
+    const base = slotStyle(slot);
+    return campaignSoft
+      ? { ...base, fontSize: Math.max(44, base.fontSize ?? 40) }
+      : base;
+  };
 
   // Rare floors do not change by area, so they need no band. Rare jewels are
   // handled class-wide in jewelCoverageRules; magic and normal jewels below
@@ -354,7 +364,7 @@ export function gearRules(
       rarity: 'Rare',
       itemLevel: { min: rareMinItemLevel },
       ...(categoryFor(slot) ? { styleKind: categoryFor(slot) } : {}),
-      style: slotStyle(slot),
+      style: campaignSlotStyle(slot),
     });
   }
 
