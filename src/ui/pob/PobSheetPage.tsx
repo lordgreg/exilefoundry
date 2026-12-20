@@ -1,7 +1,8 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { PobBuild, PobGame } from '../../core/pob/types.ts';
 import { decodePobCode } from '../../core/pob/decode.ts';
 import { parsePobXml } from '../../core/pob/parse.ts';
+import { copyText } from '../download.ts';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SkipLink from '../SkipLink.tsx';
@@ -20,6 +21,7 @@ import {
 
 const SIDEBAR_STORAGE_KEY = 'exilefoundry.pob.sidebar-collapsed';
 const STEP_PARAM = 'step';
+const SHARE_HASH_PARAM = 'pob';
 
 function readSidebarCollapsed(): boolean {
   try {
@@ -46,6 +48,30 @@ function replaceQuery(update: (params: URLSearchParams) => void): void {
     '',
     `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
   );
+}
+
+function readSharedCode(): string | null {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (!hash) return null;
+  const value = new URLSearchParams(hash).get(SHARE_HASH_PARAM)?.trim();
+  return value || null;
+}
+
+function clearSharedHash(): void {
+  if (!window.location.hash) return;
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  if (!hashParams.has(SHARE_HASH_PARAM)) return;
+  hashParams.delete(SHARE_HASH_PARAM);
+  const hash = hashParams.toString();
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${window.location.search}${hash ? `#${hash}` : ''}`,
+  );
+}
+
+function normalizePobCode(code: string): string {
+  return code.replace(/\s+/g, '');
 }
 
 async function samplePobCode(): Promise<string> {
@@ -110,6 +136,10 @@ function Icon({ name, className = 'size-4' }: { name: string; className?: string
       return <svg {...common}><path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z" /></svg>;
     case 'arrow':
       return <svg {...common}><path d="M5 12h14M14 7l5 5-5 5" /></svg>;
+    case 'share':
+      return <svg {...common}><path d="M10 13a5 5 0 0 0 7.07 0l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15" /><path d="M14 11a5 5 0 0 0-7.07 0l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15" /></svg>;
+    case 'check':
+      return <svg {...common}><path d="m5 12.5 4.2 4.2L19 7" /></svg>;
     case 'chevron':
       return <svg {...common}><path d="m6 9 6 6 6-6" /></svg>;
     case 'collapse-left':
@@ -144,7 +174,7 @@ function StepSelect({
   onSelect: (id: string) => void;
 }) {
   return (
-    <div className="mt-4">
+    <div className="mt-3">
       <label htmlFor="pob-step" className="mb-1 flex items-baseline gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">
         Step
         <span className="font-normal normal-case tracking-normal text-zinc-500">· PoB loadout</span>
@@ -164,7 +194,7 @@ function StepSelect({
           <Icon name="chevron" className="size-3.5" />
         </span>
       </span>
-      <p className="mt-1.5 text-[10px] leading-snug text-zinc-500">
+      <p className="mt-1 text-[10px] leading-snug text-zinc-500">
         Tree, gems and gear follow this step together.
       </p>
     </div>
@@ -249,6 +279,7 @@ function ImportScreen({
 
 function SheetView({
   build,
+  code,
   geometry,
   stepId,
   source,
@@ -258,6 +289,7 @@ function SheetView({
   onCollapsedChange,
 }: {
   build: PobBuild;
+  code: string;
   geometry: PobGeometry | null;
   stepId: string;
   source: PobSourceLinks | null;
@@ -275,11 +307,39 @@ function SheetView({
   const stats = getPobStepStats(step, geometry);
   const classLine = [build.className, build.ascendancy].filter(Boolean).join(' / ').toUpperCase();
   const showSteps = build.steps.length > 1;
+  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (shareStatus === 'idle') return;
+    const timer = window.setTimeout(() => setShareStatus('idle'), 2200);
+    return () => window.clearTimeout(timer);
+  }, [shareStatus]);
+
+  const copyShareLink = async () => {
+    const params = new URLSearchParams();
+    params.set('game', build.game);
+    params.set(STEP_PARAM, step.id);
+    const hash = new URLSearchParams({ [SHARE_HASH_PARAM]: code }).toString();
+    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}#${hash}`;
+    const ok = await copyText(url);
+    setShareStatus(ok ? 'copied' : 'failed');
+  };
+
+  const jumpToSection = (id: string) => (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const shareLabel = shareStatus === 'copied'
+    ? 'Link copied'
+    : shareStatus === 'failed'
+      ? 'Copy failed'
+      : 'Copy share link';
 
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-5 py-8 pb-20 sm:px-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-5 py-6 pb-20 sm:px-8">
       <div className={`lg:grid lg:items-start lg:gap-8 ${collapsed ? 'lg:grid-cols-[3.25rem_minmax(0,1fr)]' : 'lg:grid-cols-[18rem_minmax(0,1fr)]'}`}>
-        <aside className="mb-4 lg:sticky lg:top-[calc(var(--site-header-height)_+_1rem)] lg:mb-0">
+        <aside className="mb-4 lg:sticky lg:top-[calc(var(--site-header-height)_+_1rem)] lg:mb-0 lg:max-h-[calc(100dvh-var(--site-header-height)-2rem)] lg:overflow-y-auto">
           {collapsed ? (
             <div className="flex items-center gap-1.5 rounded-xl border border-ink-700 bg-ink-900/55 p-1.5 shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)] lg:flex-col lg:rounded-2xl">
               <h1 className="sr-only">{build.title}</h1>
@@ -316,6 +376,7 @@ function SheetView({
                 <a
                   key={id}
                   href={`#${id}`}
+                  onClick={jumpToSection(id)}
                   aria-label={label}
                   title={label}
                   className="hidden size-9 shrink-0 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 lg:grid"
@@ -325,6 +386,19 @@ function SheetView({
               ))}
               <button
                 type="button"
+                onClick={() => void copyShareLink()}
+                aria-label={shareStatus === 'copied' ? 'Share link copied' : 'Copy share link'}
+                title={shareStatus === 'copied' ? 'Link copied' : 'Copy share link'}
+                className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
+                  shareStatus === 'copied'
+                    ? 'text-emerald-300'
+                    : 'text-zinc-400 hover:bg-ink-800/70 hover:text-gold-200'
+                }`}
+              >
+                <Icon name={shareStatus === 'copied' ? 'check' : 'share'} className="size-4" />
+              </button>
+              <button
+                type="button"
                 onClick={onReset}
                 aria-label="Import another build"
                 title="Import another build"
@@ -332,16 +406,19 @@ function SheetView({
               >
                 <Icon name="refresh" className="size-4" />
               </button>
+              <span role="status" className="sr-only">
+                {shareStatus === 'copied' ? 'Share link copied.' : shareStatus === 'failed' ? 'Could not copy share link.' : ''}
+              </span>
             </div>
           ) : (
-            <div className="rounded-2xl border border-ink-700 bg-ink-900/55 p-4 shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)] sm:p-5">
+            <div className="rounded-2xl border border-ink-700 bg-ink-900/55 p-4 shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)]">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300">
                     <span className="size-1.5 rounded-full bg-gold-400" />
                     PoB import
                   </p>
-                  <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">{classLine || 'Path of Building'}</p>
+                  <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">{classLine || 'Path of Building'}</p>
                   <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight text-white">{build.title}</h1>
                 </div>
                 <button
@@ -356,25 +433,25 @@ function SheetView({
                 </button>
               </div>
               <p className="mt-2 text-xs text-zinc-400">
-                Imported from Path of Building <span className="mx-1.5 text-zinc-600">·</span> {pobGameLabel(build.game)}
+                Imported from Path of Building <span className="mx-1.5 text-zinc-600">·</span> {build.game === 'poe1' ? 'PoE 1' : 'PoE 2'}
               </p>
 
               {showSteps ? (
                 <StepSelect build={build} stepId={step.id} onSelect={onSelectStep} />
               ) : (
-                <p className="mt-4 text-[10px] text-zinc-500">Single PoB loadout</p>
+                <p className="mt-3 text-[10px] text-zinc-500">Single PoB loadout</p>
               )}
 
-              <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 border-y border-ink-700 py-4">
+              <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-ink-700 py-3">
                 <SidebarStat label="Level" valueClass="text-xl text-gold-200">{step.level}</SidebarStat>
                 <SidebarStat label="Passive points" valueClass="text-xl">{stats.points}</SidebarStat>
                 <SidebarStat label="Notables">{stats.notables.length}</SidebarStat>
                 <SidebarStat label="Jewels">{stats.jewels}</SidebarStat>
               </dl>
 
-              <nav aria-label="Character sections" className="mt-4">
+              <nav aria-label="Character sections" className="mt-3">
                 <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500">Sections</p>
-                <ul className="mt-2 grid gap-1 text-xs">
+                <ul className="mt-2 grid gap-0.5 text-xs">
                   {[
                     ['pob-tree', 'Passive tree', `${stats.points} pts`, 'tree'],
                     ['pob-gems', 'Gems', `${stats.gems}`, 'gems'],
@@ -383,7 +460,8 @@ function SheetView({
                     <li key={id}>
                       <a
                         href={`#${id}`}
-                        className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${
+                        onClick={jumpToSection(id)}
+                        className={`flex items-center gap-2 rounded-lg px-2 py-1 ${
                           index === 0
                             ? 'bg-gold-400/10 text-gold-200'
                             : 'text-zinc-300 hover:bg-ink-800/70 hover:text-zinc-100'
@@ -399,12 +477,12 @@ function SheetView({
               </nav>
 
               {source && (
-                <div className="mt-4">
+                <div className="mt-3">
                   <p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500">From ExileFoundry</p>
-                  <div className="mt-2 grid gap-2">
+                  <div className="mt-1.5 grid gap-1.5">
                     <a
                       href={source.guideHref}
-                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2.5 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                     >
                       <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-gold-400/25 bg-gold-400/10 text-gold-300">
                         <Icon name="book" className="size-3.5" />
@@ -417,7 +495,7 @@ function SheetView({
                     </a>
                     <a
                       href={source.filterHref}
-                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2.5 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                      className="group flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-900/45 p-2 transition-colors hover:border-gold-400/40 hover:bg-ink-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                     >
                       <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-gold-400/25 bg-gold-400/10 text-gold-300">
                         <Icon name="filter" className="size-3.5" />
@@ -432,8 +510,25 @@ function SheetView({
                 </div>
               )}
 
-              <ImportButton onClick={onReset} className="mt-5 w-full" />
-              <p className="mt-3 flex items-center gap-1.5 text-[10px] text-zinc-500">
+              <button
+                type="button"
+                onClick={() => void copyShareLink()}
+                className={`mt-4 inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
+                  shareStatus === 'copied'
+                    ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200'
+                    : shareStatus === 'failed'
+                      ? 'border-rose-400/40 bg-rose-400/10 text-rose-200'
+                      : 'border-gold-400/40 bg-gold-400/10 text-gold-200 hover:border-gold-400/70 hover:bg-gold-400/15'
+                }`}
+              >
+                <Icon name={shareStatus === 'copied' ? 'check' : 'share'} className="size-3.5" />
+                {shareLabel}
+              </button>
+              <span role="status" className="sr-only">
+                {shareStatus === 'copied' ? 'Share link copied.' : shareStatus === 'failed' ? 'Could not copy share link.' : ''}
+              </span>
+              <ImportButton onClick={onReset} className="mt-1.5 w-full" />
+              <p className="mt-2 flex items-center gap-1.5 text-[10px] text-zinc-500">
                 <Icon name="lock" className="size-3" /> Decoded locally in your browser
               </p>
             </div>
@@ -457,14 +552,16 @@ export default function PobSheetPage() {
   const [game, setGame] = useState<PobGame>(() => pageGame(window.location.search));
   const [view, setView] = useState<{
     build: PobBuild;
+    code: string;
     geometry: PobGeometry | null;
     stepId: string;
     source: PobSourceLinks | null;
   } | null>(null);
   const [code, setCode] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(() => Boolean(readSharedCode()));
   const [error, setError] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState(readSidebarCollapsed);
+  const lastSharedCode = useRef<string | null>(null);
 
   usePageMeta({
     title: view ? `${view.build.title} — PoB character sheet | ExileFoundry` : 'PoB Character Sheet | ExileFoundry',
@@ -494,8 +591,33 @@ export default function PobSheetPage() {
     });
     setGame(build.game);
     setError(null);
-    setView({ build, geometry, stepId: step.id, source });
+    setView({ build, code: normalizePobCode(rawCode), geometry, stepId: step.id, source });
   }, []);
+
+  useEffect(() => {
+    const loadSharedCode = () => {
+      const sharedCode = readSharedCode();
+      if (!sharedCode || sharedCode === lastSharedCode.current) return;
+      lastSharedCode.current = sharedCode;
+      setBusy(true);
+      void (async () => {
+        try {
+          await applyCode(sharedCode);
+        } catch (reason) {
+          lastSharedCode.current = null;
+          setError(reason instanceof Error
+            ? `This share link could not be opened: ${reason.message}`
+            : 'This share link could not be opened.');
+          clearSharedHash();
+        } finally {
+          setBusy(false);
+        }
+      })();
+    };
+    loadSharedCode();
+    window.addEventListener('hashchange', loadSharedCode);
+    return () => window.removeEventListener('hashchange', loadSharedCode);
+  }, [applyCode]);
 
   const importCode = async () => {
     setBusy(true);
@@ -537,6 +659,8 @@ export default function PobSheetPage() {
     replaceQuery((params) => {
       params.delete(STEP_PARAM);
     });
+    lastSharedCode.current = null;
+    clearSharedHash();
   }, []);
 
   const changeGame = (nextGame: PobGame) => {
@@ -548,6 +672,8 @@ export default function PobSheetPage() {
       params.set('game', nextGame);
       params.delete(STEP_PARAM);
     });
+    lastSharedCode.current = null;
+    clearSharedHash();
   };
 
   const changeCode = (value: string) => {
@@ -562,6 +688,7 @@ export default function PobSheetPage() {
       {view ? (
         <SheetView
           build={view.build}
+          code={view.code}
           geometry={view.geometry}
           stepId={view.stepId}
           source={view.source}
