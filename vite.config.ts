@@ -48,6 +48,7 @@ const PAGE_FILES = {
   build: 'build.html',
   builds: 'builds.html',
   tierList: 'tier-list.html',
+  pob: 'pob.html',
   questChecklist: 'quest-checklist.html',
   findMyBuild: 'find-my-build.html',
 } as const;

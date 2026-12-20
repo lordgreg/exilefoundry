@@ -2,6 +2,12 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## Unreleased
+
+Read-only PoB character sheet
+
+- **PoB character sheet.** Paste a Path of Building code for either game to inspect its passive tree, gems and gear in a compact, read-only sheet with switchable PoB loadouts starting at step 1, collapsible sidebar, local-only decoding, shareable links that keep the code in the URL fragment, and back-links to the source build guide and filter when the code was exported by ExileFoundry.
+
 ## 1.9.0 — 2026-12-20
 
 Three new PoE 2 guides, guide custom filters and filter builder polish
