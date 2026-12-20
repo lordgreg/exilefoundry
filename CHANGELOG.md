@@ -2,6 +2,17 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.9.0 — 2026-12-20
+
+Three new PoE 2 guides, guide custom filters and filter builder polish
+
+- **Three new PoE 2 guides join the catalogue.** Eviscerate Master at Arms, Gas Arrow Infiltrator and Oil Grenade Gemling Legionnaire arrive with authored checkpoints, gear, gems, flasks and cover art. Existing PoE 2 guides are refreshed with life and mana flasks at every step, dual-dagger Herald of Chayula links and support gems, corrected Eviscerate gear and exports, updated Essence Drain Lich 1.0 evidence, optional unique upgrades marked SSF-compatible, and glyph and icon fallbacks for missing gem artwork.
+- **Guide pages surface custom filters and delete individual saved filters.** Each guide separates its default filter from live My rules and saved builds derived from that guide, with open, download and save-to-folder actions; custom filter variants keep stable isolated filenames and saved counts, and individual saved filters can be deleted from the build page.
+- **Guide gameplay video cards rotate multiple clips.** Guide cards cycle through additional hotlinked YouTube gameplay videos with controls inside the card, stable height across slides and a fallback from placeholder thumbnails to local artwork.
+- **Filter Builder adds a persistent status footer and clearer saved filters.** The footer shows the active filter name, filename, saved state, phase, strictness and custom-rule count with Reset, Save and Download actions. Saved-filter rows show phase, strictness, generated filename and the current configuration after reload; matching current folder files are listed once, and Update appears only while there are unsaved edits.
+- **Custom rules and drop styling are more consistent across both games.** New Show rules inherit the active theme category colours, PoE 2 My rules support arbitrary styles and a base-defence selector, and My rules survive phase and strictness changes. Campaign-soft gear, Chaos/Exalted/Divine, essences, gems, abyss drops, Vaal Orbs and league drops receive clearer colours, sizes, icons and sounds, while PoE 2 waystones mirror PoE 1 map tiers and strictness rules.
+- **PoE 2 artwork refreshes cleanly.** Bundled artwork URLs include the manifest pixel digest, so browser and CDN caches fetch updated artwork after a deploy.
+
 ## 1.8.0 — 2026-12-17
 
 Per-build link previews, tier list coverage and Endgame ratings

@@ -1,16 +1,10 @@
 /**
- * Catalogue snapshot hashing (compiler-only).
+ * Catalogue snapshot hashing (browser-safe).
  *
- * `seedHash` covers what Path of Building measured; editorial content no longer
- * belongs to it, so the version needs its own editorial digest. SHA-256 keeps
- * the repository's existing content-hash convention. Browser code never imports
- * this module; it reads the committed `version` and `editorialHash` values.
+ * `seedHash` covers what Path of Building measured; editorial content no
+ * longer belongs to it, so the version needs its own editorial digest.
  */
-import { createHash } from 'node:crypto';
-
-function sha256Hex16(input: string): string {
-  return createHash('sha256').update(input).digest('hex').slice(0, 16);
-}
+import { digestHex } from './digest.ts';
 
 /**
  * Editorial content changed even when the mechanics hash did not: index the
@@ -25,9 +19,9 @@ export function editorialDigestFor(build: {
   wickerman?: unknown;
   stepPlans?: unknown;
   guide?: unknown;
-  gameplayVideo?: unknown;
+  gameplayVideos?: unknown;
 }): string {
-  return sha256Hex16(
+  return digestHex(
     JSON.stringify({
       ratings: build.ratings ?? null,
       funRatings: build.funRatings ?? null,
@@ -36,7 +30,7 @@ export function editorialDigestFor(build: {
       wickerman: build.wickerman ?? null,
       stepPlans: build.stepPlans ?? null,
       guide: build.guide ?? null,
-      ...(build.gameplayVideo ? { gameplayVideo: build.gameplayVideo } : {}),
+      ...(build.gameplayVideos ? { gameplayVideos: build.gameplayVideos } : {}),
     }),
   );
 }
@@ -48,7 +42,7 @@ export interface CatalogueVersionEntry {
 }
 
 export function catalogueVersionFor(entries: CatalogueVersionEntry[]): string {
-  return sha256Hex16(
+  return digestHex(
     JSON.stringify(entries.map((entry) => [entry.id, entry.seedHash, entry.editorialHash])),
   );
 }

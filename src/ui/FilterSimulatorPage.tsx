@@ -125,6 +125,7 @@ function Poe1FilterSimulatorPage({ route }: { route: Extract<HashRoute, { status
             version: APP_VERSION,
             customRules,
             buildName: state.name,
+            customFile: customRules.length > 0,
           }),
     [state, customRules],
   );

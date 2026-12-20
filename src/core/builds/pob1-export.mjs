@@ -31,7 +31,10 @@ export function pob1Checkpoints(build) {
   const source = build.steps?.flatMap((root) => root.sub) ?? [];
   const steps = source.filter((step) => build.measurements?.[step.id]).map((step) => ({
     ...step,
-    snapshot: build.measurements[step.id],
+    snapshot: {
+      ...build.measurements[step.id],
+      gear: build.gear?.[step.id] ?? build.measurements[step.id].gear ?? [],
+    },
     title: `Lv ${build.measurements[step.id].level} — ${step.main}`,
   }));
   if (!steps.length) throw new Error(`${build.id}: no authored checkpoint snapshots`);

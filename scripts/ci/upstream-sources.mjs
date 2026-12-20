@@ -43,9 +43,8 @@ const client = () => createGithubClient({
   token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
   fetchImpl: (url, options) => fetchWithRetry(url, options),
 });
-const goldens = ['src/core/filter/__golden__', 'src/core/audit/__golden__'];
 const basePinFile = 'src/core/data/base-types.json';
-const buildsDir = 'src/generated/poe1/builds';
+const buildsDir = 'src/builds-poe1';
 const ggState = 'docs/review/asset-upstream-state.json';
 
 export function requireCommit(commit) {
@@ -109,9 +108,9 @@ export function assertFrozenBuilds(before, after) {
   }
 }
 function frozenBuilds() {
-  return Object.fromEntries(readdirSync(buildsDir).filter(name => name.endsWith('.json') && name !== 'index.json').sort().map(name => {
+  return Object.fromEntries(readdirSync(buildsDir).filter(name => name.endsWith('.json')).sort().map(name => {
     // Only the derived gem catalogue metadata may change. Guard the entire
-    // remaining compiled guide, including gear, ascendancy, bandit/Pantheon,
+    // remaining guide, including gear, ascendancy, bandit/Pantheon,
     // configuration, nested snapshots, ratings and future authored fields.
     const { gemInfo, ...frozen } = read(`${buildsDir}/${name}`);
     return [name, frozen];
@@ -124,7 +123,7 @@ const repoe1 = {
     basePinFile, 'src/core/data/known-base-types.json', 'src/core/data/known-classes.json',
     'src/generated/poe1/gem-levels.json', 'src/generated/poe1/icons.json', 'src/generated/poe1/presets.json',
   ],
-  dirs: [...goldens, buildsDir],
+  dirs: [],
   async run({ observe = () => {} } = {}) {
     const before = requireCommit(read(basePinFile).meta.ref);
     observe({ before });
@@ -137,10 +136,8 @@ const repoe1 = {
     if (read(basePinFile).meta.ref !== after) throw new Error('RePoE generator did not record the candidate SHA');
     run('gems:levels:extract:poe1');
     run('presets:build:poe1');
-    run('builds:build:poe1');
     assertFrozenBuilds(frozen, frozenBuilds());
     if (JSON.stringify(oldArt) !== JSON.stringify(newArt)) run('icons:refresh:poe1');
-    run('test', { GOLDEN_WRITE: '1', AUDIT_WRITE: '1' });
     run('test');
     return { before, after, status: 'updated' };
   },
@@ -336,7 +333,7 @@ function marketAdapter(game) {
   return {
     id: `market-${game}`,
     paths: poe1 ? [path, 'src/generated/poe1/presets.json'] : [path],
-    dirs: poe1 ? goldens : [],
+    dirs: [],
     async run({ observe = () => {} } = {}) {
       const before = digest(path);
       observe({ before });
@@ -344,10 +341,7 @@ function marketAdapter(game) {
       const after = digest(path);
       observe({ before, after });
       if (before === after) return { before, after, status: 'unchanged' };
-      if (poe1) {
-        run('presets:build:poe1');
-        run('test', { GOLDEN_WRITE: '1', AUDIT_WRITE: '1' });
-      }
+      if (poe1) run('presets:build:poe1');
       run('test');
       return { before, after, status: 'updated' };
     },

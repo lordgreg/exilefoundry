@@ -99,15 +99,9 @@ function gemShown(preset: Preset, quality: number, itemLevel: number): boolean {
   );
 }
 
-/**
- * Leveling strictness keeps scrolls from a decent stack instead of showing
- * every single one; elsewhere the tier cutoff decides.
- */
-function scrollShown(preset: Preset, stackSize: number): boolean {
-  if (preset.currency.scrollMinStack !== null) {
-    return stackSize >= preset.currency.scrollMinStack;
-  }
-  return 3 <= preset.currency.maxVisibleTier;
+/** Scroll of Wisdom shows only in leveling soft; Portal follows the tier cutoff. */
+function wisdomShown(phase: Phase, preset: Preset): boolean {
+  return phase === 'leveling' && preset.currency.scrollMinStack === null;
 }
 
 /** Gold visibility follows the item's area, independent of character level. */
@@ -165,7 +159,17 @@ export const AUDIT_CASES: AuditCase[] = [
     expect: () => true,
   },
   currency('currency-transmute', 'Orb of Transmutation', 'Orb of Transmutation'),
-  currency('currency-wisdom', 'Scroll of Wisdom', 'Scroll of Wisdom'),
+  {
+    id: 'currency-wisdom',
+    label: 'Scroll of Wisdom',
+    category: 'currency',
+    note: 'campaign soft only',
+    item: item('currency-wisdom', 'Stackable Currency', 'Scroll of Wisdom', 'Currency', {
+      itemLevel: 1,
+      stackSize: 1,
+    }),
+    expect: ({ phase, preset }) => wisdomShown(phase, preset),
+  },
   currency('currency-portal', 'Portal Scroll', 'Portal Scroll'),
   {
     id: 'currency-wisdom-stack-2',
@@ -176,7 +180,7 @@ export const AUDIT_CASES: AuditCase[] = [
       itemLevel: 1,
       stackSize: 2,
     }),
-    expect: ({ preset }) => scrollShown(preset, 2),
+    expect: ({ phase, preset }) => wisdomShown(phase, preset),
   },
   {
     id: 'currency-wisdom-stack-3',
@@ -187,7 +191,7 @@ export const AUDIT_CASES: AuditCase[] = [
       itemLevel: 1,
       stackSize: 3,
     }),
-    expect: ({ preset }) => scrollShown(preset, 3),
+    expect: ({ phase, preset }) => wisdomShown(phase, preset),
   },
 
   // Gold in this report uses area 83: every stack below 251 is hidden.

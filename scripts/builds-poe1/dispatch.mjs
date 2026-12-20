@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const commands = {
-  build: { poe1: 'compile-builds.mjs' },
   sign: { poe1: 'sign-guide.mjs' },
 };
 
@@ -35,7 +34,7 @@ function parseArgs(args) {
       forwarded.push(arg);
     }
   }
-  if (!operation) throw new Error('expected a build operation (build, sign)');
+  if (!operation) throw new Error('expected a build operation (sign)');
   if (!game) throw new Error('--game requires a value');
   return { operation, game, forwarded };
 }

@@ -14,6 +14,7 @@ import type {
   StyleKind,
 } from '../filter/types.ts';
 import { migrateRuleClasses } from './class-migration.ts';
+import { isPoe2DefenceTag } from '../filter/poe2/defence.ts';
 
 const LIST_KEYS = ['classNames', 'baseTypes', 'hasExplicitMod'] as const;
 type ListKey = (typeof LIST_KEYS)[number];
@@ -56,6 +57,7 @@ const STRING_KEYS = [
   'rarity',
   'styleKind',
   'socketGroup',
+  'defence',
 ] as const;
 const BOOLEAN_KEYS = ['disabled', 'continue', 'corrupted', 'identified'] as const;
 
@@ -145,18 +147,30 @@ function isPrintable(value: string): boolean {
   );
 }
 
+/** Reviewed registry names for a game whose editor does not use the PoE 1 sets. */
+export interface RuleVocabulary {
+  baseTypes: ReadonlySet<string>;
+  classNames: ReadonlySet<string>;
+}
+
 /**
  * Values the emitter can write exactly. Anything else is dropped, never
  * altered: the game rejects the whole filter for a name it does not know, and a
  * quoted name would change under `==`. Class names must be in the registry;
  * base names must also survive the emitter's quote handling.
  */
-function usableValues(key: ListKey, values: readonly string[]): string[] {
+function usableValues(
+  key: ListKey,
+  values: readonly string[],
+  vocabulary?: RuleVocabulary,
+): string[] {
   if (key === 'baseTypes') {
-    return values.filter((value) => EMIT_SAFE_BASE_TYPES.has(value));
+    const allowed = vocabulary?.baseTypes ?? EMIT_SAFE_BASE_TYPES;
+    return values.filter((value) => isPrintable(value) && allowed.has(value));
   }
   if (key === 'classNames') {
-    return values.filter((value) => EMIT_SAFE_CLASSES.has(value));
+    const allowed = vocabulary?.classNames ?? EMIT_SAFE_CLASSES;
+    return values.filter((value) => isPrintable(value) && allowed.has(value));
   }
   return values.filter(isPrintable).filter((value) => !value.includes('"'));
 }
@@ -332,12 +346,18 @@ export function sanitizeRule(input: unknown): SanitizedRule | null {
  * rule is never written with a condition removed or a value altered: that
  * would widen it or make the game reject the filter.
  */
-export function customRuleProblem(rule: Rule): string | null {
+export function customRuleProblem(
+  rule: Rule,
+  vocabulary?: RuleVocabulary,
+): string | null {
   if (!isWellFormed(rule)) {
     return 'one of its fields is malformed. Delete the rule and add it again.';
   }
   if (rule.rarity !== undefined && !RARITIES.has(rule.rarity)) {
     return `its rarity "${rule.rarity}" is not one the game knows.`;
+  }
+  if (rule.defence !== undefined && !isPoe2DefenceTag(rule.defence)) {
+    return `its defence "${rule.defence}" is not a known PoE 2 base defence.`;
   }
   for (const key of RANGE_KEYS) {
     const range = rule[key];
@@ -353,7 +373,7 @@ export function customRuleProblem(rule: Rule): string | null {
   }
   for (const key of LIST_KEYS) {
     const values = rule[key];
-    if (!values || usableValues(key, values).length > 0) continue;
+    if (!values || usableValues(key, values, vocabulary).length > 0) continue;
     if (values.length === 0) {
       return `its ${LIST_LABELS[key]} list is empty. Add a value or delete the rule.`;
     }

@@ -140,7 +140,7 @@ jobs:
 
           builds=""
           if [ -n "$previous" ]; then
-            builds="$(git diff --name-only --diff-filter=A "$previous" "$tag" -- src/generated/poe1/builds | paste -sd, -)"
+            builds="$(git diff --name-only --diff-filter=A "$previous" "$tag" -- src/builds-poe1 | paste -sd, -)"
           fi
 
           node scripts/announce-release.mjs --version "$version" --tag "$tag" --builds "$builds"

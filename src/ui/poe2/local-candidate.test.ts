@@ -185,10 +185,11 @@ describe('local PoE 2 filter candidate', () => {
     expect(herald.ok).toBe(true);
     if (herald.ok) {
       expect(classValues(herald.rules ?? [], 'Show')).toEqual(
-        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears']),
+        expect.arrayContaining(['Daggers']),
       );
+      expect(classValues(herald.rules ?? [], 'Show')).not.toContain('Spears');
       expect(herald.evaluate({
-        className: 'Bucklers', baseType: 'Bladeguard Buckler', rarity: 'Rare',
+        className: 'Daggers', baseType: 'Phantom Kris', rarity: 'Rare',
         itemLevel: 90, areaLevel: 90,
       })).toMatchObject({ status: 'matched', action: 'Show' });
     }
@@ -449,9 +450,9 @@ describe('local PoE 2 filter candidate', () => {
       index: 0,
       action: 'Show',
       style: {
-        textColor: themeColors('rarity', 'fallback').textColor,
-        borderColor: themeColors('rarity', 'fallback').borderColor,
-        backgroundColor: themeColors('rarity', 'fallback').backgroundColor,
+        textColor: themeColors('rarity', 'gold').textColor,
+        borderColor: themeColors('rarity', 'gold').borderColor,
+        backgroundColor: themeColors('rarity', 'gold').backgroundColor,
       },
     });
     expect(compiled.evaluate({ className: 'Waystones' })).toMatchObject({ status: 'matched', action: 'Show' });
@@ -463,6 +464,32 @@ describe('local PoE 2 filter candidate', () => {
     if (!compiled.ok) return;
     expect(compiled.rules).toEqual(compiled.presetRules);
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
+  });
+
+  it('hides low-stack Gold with a StackSize max condition', () => {
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [{
+        action: 'Hide',
+        BaseType: 'Gold',
+        stackSize: { max: 999 },
+        comment: 'Hide small Gold',
+      }],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.rules?.[0]).toMatchObject({
+      action: 'Hide',
+      conditions: [
+        { condition: 'BaseType', operator: '==', value: 'Gold' },
+        { condition: 'StackSize', operator: '<=', value: 999 },
+      ],
+    });
+    expect(compiled.artifact.text).toContain(
+      'Hide\n    BaseType == "Gold"\n    StackSize <= 999',
+    );
+    expect(compiled.evaluate({ className: 'Stackable Currency', baseType: 'Gold', stackSize: 999 }))
+      .toMatchObject({ status: 'matched', index: 0, action: 'Hide' });
   });
 
   it('compiles and previews only the exact offline Hide Waystones variant', () => {
@@ -522,6 +549,42 @@ describe('local PoE 2 filter candidate', () => {
       expect(compiled.artifact.text).toContain('# Game: poe2');
     }
     expect(outputs.size).toBe(8);
+  });
+
+  it('emits arbitrary custom rule styles and returns them in evaluation', () => {
+    const style = {
+      textColor: [255, 255, 119, 255] as [number, number, number, number],
+      borderColor: [255, 255, 119, 255] as [number, number, number, number],
+      backgroundColor: [0, 0, 0, 255] as [number, number, number, number],
+      fontSize: 44,
+    };
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [{
+        action: 'Show',
+        BaseType: 'Gold',
+        style,
+      }],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.artifact.text).toContain('SetFontSize 44');
+    expect(compiled.artifact.text).toContain('SetBorderColor 255 255 119 255');
+    expect(compiled.evaluate({
+      className: 'Stackable Currency',
+      baseType: 'Gold',
+      stackSize: 1,
+      areaLevel: 1,
+    })).toMatchObject({
+      status: 'matched',
+      action: 'Show',
+      style: {
+        textColor: style.textColor,
+        borderColor: style.borderColor,
+        backgroundColor: style.backgroundColor,
+        fontSize: 44,
+      },
+    });
   });
 
   it('refuses an entire filter when an imported rule is unsupported', () => {

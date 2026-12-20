@@ -21,7 +21,11 @@ export default function Poe2FilterSimulator({
   }
   const activeState = state ?? defaultPoe2State(POE2_LOCAL_CATALOGUE);
   const activeRules = rules ?? loadPoe2Rules(activeState).rules;
-  const compiled = compileLocalPoe2Filter({ state: activeState, rules: activeRules });
+  const compiled = compileLocalPoe2Filter({
+    state: activeState,
+    rules: activeRules,
+    customFile: activeRules.length > 0,
+  });
   if (!compiled.ok) {
     return <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-dvh max-w-2xl items-center px-6 text-sm text-red-300">The local PoE 2 preview could not compile: {compiled.diagnostics[0]?.message}</main>;
   }

@@ -20,11 +20,15 @@ import ravenousSwarmInfernalist from '../builds-poe2/ravenous-swarm-infernalist.
 import sparkStormweaver from '../builds-poe2/spark-stormweaver.json';
 import assassinShroud from '../builds-poe2/assassin-shroud.json';
 import heraldOfChayulaAcolyteOfChayula from '../builds-poe2/herald-of-chayula-acolyte-of-chayula.json';
+import eviscerateMasterAtArms from '../builds-poe2/eviscerate-master-at-arms.json';
+import gasArrowInfiltrator from '../builds-poe2/gas-arrow-infiltrator.json';
+import oilGrenadeGemlingLegionnaire from '../builds-poe2/oil-grenade-gemling-legionnaire.json';
 import type { StepRootId } from '../core/builds/steps.ts';
 import type { BuildRatings, FunRatings } from '../core/builds/ratings.ts';
 import type {
   BuildChangelogEntry,
   BuildTradeoff,
+  FlaskChoice,
   GameplayVideo,
   GearItem,
   SkillGroup,
@@ -48,6 +52,7 @@ export interface Poe2GuideStep {
   summary?: string;
   main?: string;
   gems?: SkillGroup[];
+  flasks?: FlaskChoice[];
   watch?: string;
   reason?: string;
   /** The authored condition for switching the guide's main skill at this step. */
@@ -97,7 +102,7 @@ export interface Poe2Guide {
   family?: string;
   mainSkill: string;
   summary: string;
-  gameplayVideo?: GameplayVideo;
+  gameplayVideos?: GameplayVideo[];
   pros?: BuildTradeoff[];
   cons?: BuildTradeoff[];
   ratings?: BuildRatings;
@@ -115,6 +120,7 @@ export interface Poe2Guide {
   };
   gear?: Record<string, GearItem[]>;
   charms?: Record<string, GearItem[]>;
+  flasks?: Partial<Record<StepRootId, FlaskChoice[]>>;
   steps: Partial<Record<StepRootId, Poe2GuideRoot>>;
   ascendancyOrder: Poe2AscendancyAward[];
   guide: Poe2GuideSections;
@@ -146,6 +152,9 @@ export const POE2_GUIDES: readonly Poe2Guide[] = [
   sparkStormweaver as unknown as Poe2Guide,
   assassinShroud as unknown as Poe2Guide,
   heraldOfChayulaAcolyteOfChayula as unknown as Poe2Guide,
+  eviscerateMasterAtArms as unknown as Poe2Guide,
+  gasArrowInfiltrator as unknown as Poe2Guide,
+  oilGrenadeGemlingLegionnaire as unknown as Poe2Guide,
 ];
 
 const LEGACY_POE2_GUIDE_IDS: Record<string, string> = {
@@ -179,6 +188,7 @@ export interface Poe2StepSnapshot {
   ascendancy: number[];
   gear: GearItem[];
   charms: GearItem[];
+  flasks: FlaskChoice[];
 }
 
 export function poe2StepSnapshot(
@@ -222,5 +232,6 @@ export function poe2StepSnapshot(
     ascendancy: canonical.ascendancy,
     gear: canonical.gear,
     charms: canonical.charms,
+    flasks: canonical.flasks,
   };
 }

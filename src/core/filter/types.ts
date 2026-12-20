@@ -1,3 +1,5 @@
+import type { Poe2DefenceTag } from './poe2/defence.ts';
+
 export type FilterAction = 'Show' | 'Hide';
 
 export type RuleSection =
@@ -20,6 +22,10 @@ export type StyleKind =
   | 's-tier'
   | 'currency-top'
   | 'currency-mid'
+  | 'currency-exalted'
+  | 'currency-chaos'
+  | 'essence'
+  | 'vaal'
   | 'abyss-currency'
   | 'card'
   | 'card-top'
@@ -141,6 +147,8 @@ export interface Rule {
   comment?: string;
   classNames?: string[];
   baseTypes?: string[];
+  /** PoE 2 base defence tag, compiled to BaseArmour/Evasion/EnergyShield conditions. */
+  defence?: Poe2DefenceTag;
   /** Explicit mod names; the game matches a mod whose name contains the value. */
   hasExplicitMod?: string[];
   rarity?: Rarity;
@@ -177,6 +185,7 @@ export const COLORS = {
   nearBlack: [9, 9, 0, 255],
   divineGold: [255, 223, 0, 255],
   divineBorder: [255, 48, 48, 255],
+  ember: [255, 138, 96, 255],
   gem: [27, 162, 155, 255],
   map: [226, 214, 176, 255],
   card: [176, 196, 222, 255],
@@ -287,6 +296,51 @@ export const SLOT_STYLES = {
     alertVolume: 220,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Diamond' },
   },
+  currencyExalted: {
+    textColor: COLORS.yellow,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.darkBrown,
+    fontSize: 45,
+    alertSound: 7,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Yellow', shape: 'Star' },
+  },
+  currencyChaos: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.darkBrown,
+    fontSize: 45,
+    alertSound: 8,
+    alertVolume: 220,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Diamond' },
+  },
+  essence: {
+    textColor: COLORS.purple,
+    borderColor: COLORS.purple,
+    backgroundColor: COLORS.darkPurple,
+    fontSize: 42,
+    alertSound: 4,
+    alertVolume: 180,
+    minimapIcon: { size: 1, color: 'Purple', shape: 'Hexagon' },
+  },
+  vaal: {
+    textColor: COLORS.red,
+    borderColor: COLORS.red,
+    backgroundColor: COLORS.darkRed,
+    fontSize: 42,
+    alertSound: 5,
+    alertVolume: 200,
+    minimapIcon: { size: 1, color: 'Red', shape: 'Diamond' },
+  },
+  league: {
+    textColor: COLORS.ember,
+    borderColor: COLORS.ember,
+    backgroundColor: COLORS.leagueBg,
+    fontSize: 42,
+    alertSound: 4,
+    alertVolume: 180,
+    minimapIcon: { size: 1, color: 'Orange', shape: 'Moon' },
+  },
   currencyLow: {
     textColor: COLORS.grey,
     borderColor: COLORS.gold,
@@ -329,7 +383,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.cyan,
     borderColor: COLORS.blue,
     backgroundColor: COLORS.gemBg,
-    fontSize: 40,
+    fontSize: 42,
     alertSound: 8,
     alertVolume: 180,
     minimapIcon: { size: 0, color: 'Cyan', shape: 'Hexagon' },

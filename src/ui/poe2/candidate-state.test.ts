@@ -96,7 +96,7 @@ describe('PoE 2 candidate state', () => {
   it('rejects registry-invalid rules on encode', async () => {
     const rules = [
       { action: 'Show' as const, Class: 'Waystones' },
-      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'NotAClass' },
     ];
     const state = {
       mode: 'family' as const,
@@ -129,7 +129,9 @@ describe('PoE 2 candidate state', () => {
     expect(encodePoe2CandidateHash(family)).toBe(
       '#game=poe2&mode=family&family=crossbow&phase=endgame&strictness=uber',
     );
-    expect(poe2SelectionKey(family)).toBe('poe2:family:crossbow:endgame:uber');
+    expect(poe2SelectionKey(family)).toBe('poe2:family:crossbow');
+    expect(poe2SelectionKey({ ...family, phase: 'campaign', strictness: 'soft' }))
+      .toBe(poe2SelectionKey(family));
 
     const ascendancy = {
       mode: 'ascendancy' as const,
@@ -142,10 +144,10 @@ describe('PoE 2 candidate state', () => {
       'ascendancy=amazon&family=spear-shield',
     );
     expect(poe2SelectionKey(ascendancy)).toBe(
-      'poe2:ascendancy:amazon@spear-shield:campaign:soft',
+      'poe2:ascendancy:amazon@spear-shield',
     );
     expect(poe2SelectionKey({ mode: 'from-scratch', phase: 'campaign', strictness: 'soft' }))
-      .toBe('poe2:from-scratch:from-scratch:campaign:soft');
+      .toBe('poe2:from-scratch:from-scratch');
   });
 
   it('round-trips explicit league and theme choices in local share state', () => {

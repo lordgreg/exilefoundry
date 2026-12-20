@@ -89,7 +89,7 @@ describe('PoE 2 saved builds', () => {
     const invalidRules = saveGameBuild('poe2', 'Bad rules', state, [null]);
     const invalidRegistry = saveGameBuild('poe2', 'Invalid registry', state, [
       { action: 'Show', Class: 'Waystones' },
-      { action: 'Hide', Class: 'Crossbows' },
+      { action: 'Hide', Class: 'NotAClass' },
       { action: 'Show', BaseType: 'NotABase' },
     ]);
     const view = listPoe2SavedBuilds(ids);
@@ -124,7 +124,7 @@ describe('PoE 2 saved builds', () => {
     ).toBeNull();
     expect(
       savePoe2Build(
-        { name: 'Bad registry', state, rules: [{ action: 'Hide' as const, Class: 'Crossbows' }] },
+        { name: 'Bad registry', state, rules: [{ action: 'Hide' as const, Class: 'NotAClass' }] },
         ids,
       ),
     ).toBeNull();

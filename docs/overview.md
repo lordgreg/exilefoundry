@@ -1,6 +1,6 @@
 # Overview
 
-ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides start from reviewed build seeds and generate matching `.filter` files from the same build data.
+ExileFoundry publishes Path of Exile 1 build guides and build-specific loot filters. Guides are committed as JSON build guides and generate matching `.filter` files from the same build data.
 
 The site is static, account-free, and runs entirely in your browser with no runtime network calls or analytics beyond hotlinked YouTube thumbnails on build guide gameplay video cards.
 
@@ -8,13 +8,13 @@ The site is static, account-free, and runs entirely in your browser with no runt
 
 - **Players looking for a build guide** — browse the catalogue, inspect playable progression steps, trees, gear, and next actions, generate and copy a Path of Building code, and launch a build-specific loot filter.
 - **Players who only want a fast loot filter** — pick a skill family, an ascendancy, or one of our builds, choose Leveling or Endgame and a strictness tier, and download or write a `.filter` in a few clicks without logging in or importing a character.
-- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and compiled build data are committed for independent inspection.
+- **Reviewers and contributors** — technical evidence, guide snapshots, rating records, and build data are committed for independent inspection.
 
 ## What "validated" means
 
 Technical validation in ExileFoundry is a reproducible check, not a gameplay endorsement:
 
-1. **Seed compilation** — a hand-curated YAML seed defines the build's skills, passive tree, gear budget, and ordered step plan.
+1. **Build data** — a hand-curated JSON guide defines the build's skills, passive tree, gear budget, and ordered step plan.
 2. **Technical validation** — allocations, points, requirements, skills/supports, configuration, and data bindings must be valid.
 3. **Guide compilation** — the authored snapshots and prose are resolved into the committed build JSON.
 4. **On-demand PoB code** — the browser generates a full progression import from the current guide, with the level-1 opening tree, skill and item sets selected by default.
@@ -54,7 +54,7 @@ ExileFoundry ships as a static multi-page site with a shared header across:
 ## What ExileFoundry does not do
 
 - **No accounts or cloud sync** — there is no login, database, or OAuth integration. Saving filters directly to your game folder uses the browser's File System Access API.
-- **No runtime network calls except video thumbnails** — economy tiers and base item registries are compiled at build time and committed; the browser never calls poe.ninja or Path of Exile APIs. Build guides may hotlink the linked creator video's thumbnail image from YouTube (`i.ytimg.com`), without embedding a player or loading YouTube scripts.
+- **No runtime network calls except video thumbnails** — economy tiers and base item registries are compiled at build time and committed; the browser never calls poe.ninja or Path of Exile APIs. Build guides may hotlink the thumbnail image of each linked creator video from YouTube (`i.ytimg.com`) as the card shows it, without embedding a player or loading YouTube scripts.
 - **No general-purpose filter editor** — you can add custom rules on top of a locked preset or start from scratch, but ExileFoundry does not import and round-trip arbitrary external `.filter` files.
 - **No ladder scraping or popularity claims** — builds are curated by hand rather than scraped from character ladders.
 - **No monetisation or telemetry** — there are no ads, trackers, or analytics scripts.

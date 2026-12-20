@@ -1,4 +1,4 @@
-import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
+import type { CharacterClass } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
 import type { BuildMedal, BuildRatings, FunRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
@@ -125,17 +125,6 @@ export interface BuildIndexEntry {
   verifiedAt?: string;
   /** Staleness / waiting state, when the build is delisted (R10). */
   stale?: Staleness;
-  /**
-   * Filter slots per PoE 1 filter phase, derived from the authored Inventory
-   * (measurements) for each phase. A seed may still override any slot (D15),
-   * and a null slot removes the default, e.g. a two-handed build has no
-   * offhand.
-   */
-  filter?: {
-    phases: Partial<Record<'leveling' | 'endgame', {
-      slots: Partial<Record<ItemSlot, SlotSpec | null>>;
-    }>>;
-  };
 }
 
 /**
@@ -250,6 +239,8 @@ export interface GearItem {
   budget: string;
   ilvl: number;
   rarity?: 'NORMAL' | 'MAGIC' | 'RARE' | 'UNIQUE';
+  /** Optional unique upgrade with an authored non-unique fallback; it does not gate SSF. */
+  optional?: boolean;
   /** Original unique item definition (variant/implicit metadata) retained as source evidence. */
   pobItemText?: string;
   /** Authored caveat or sourcing note shown with the item hint. */
@@ -282,7 +273,6 @@ export interface GemGroup {
 export interface CheckpointMeasurement {
   level: number;
   budget: string;
-  gear?: GearItem[];
   gems?: GemGroup[];
   flasks?: FlaskChoice[];
   /** Exact allocated ascendancy path nodes; excludes the free ascendancy start. */
@@ -375,12 +365,14 @@ export interface GameplayVideo {
 
 export interface Build extends BuildIndexEntry {
   schemaVersion: 1;
-  /** Optional external gameplay video rendered as an Introduction card. */
-  gameplayVideo?: GameplayVideo;
+  /** Optional external gameplay videos rendered as an Introduction card; multiple rotate. */
+  gameplayVideos?: GameplayVideo[];
   skillGroups: SkillGroup[];
   minionCount?: number;
   /** Per-gem quest/level provenance, compiled from RePoE's gem data. */
   gemInfo?: Record<string, GemAvailability>;
+  /** Per-step authored inventory snapshots, shared with the build filter profile. */
+  gear?: Record<string, GearItem[]>;
   measurements?: Record<string, CheckpointMeasurement>;
   tree?: BuildTree;
   pipeline?: BuildPipelineInfo;
@@ -414,7 +406,7 @@ export interface Build extends BuildIndexEntry {
   spectres?: string[];
   /** Extra PoB config inputs, e.g. frenzy charges. */
   config?: { name: string; value: string }[];
-  /** Resolved, checked prose. The seed YAML is the authoring home. */
+  /** Resolved, checked prose. The seed JSON is the authoring home. */
   guide?: BuildGuide;
   /** Temporary in-page notice while the guide is re-authored for a new patch. */
   notice?: string;

@@ -1,4 +1,6 @@
 import { buildGuidePath } from '../core/build-urls.ts';
+import { buildHash } from './build-snapshot.ts';
+import type { Rule } from '../core/filter/types.ts';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
@@ -11,6 +13,7 @@ import {
   isOwnedFilterFile,
   parseFilterHeader,
   readFilterText,
+  sameFileName,
   ensurePermission,
   type FilterFileInfo,
 } from '../sync/file-system.ts';
@@ -36,7 +39,6 @@ import FilterSelectionControls from './filter/FilterSelectionControls.tsx';
 import EconomyTierNote from './filter/EconomyTierNote.tsx';
 import FilterSummaryPanel from './filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from './filter/FilterSharePanel.tsx';
-import FilterMobileDownloadBar from './filter/FilterMobileDownloadBar.tsx';
 export { default as EconomyTierNote } from './filter/EconomyTierNote.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
@@ -133,6 +135,19 @@ const STRICTNESS_OPTIONS = STRICTNESS_ORDER.map((id) => ({
 
 type Copied = 'code' | null;
 
+function matchesSavedBuild(
+  build: SavedBuild,
+  state: WizardState,
+  customRules: Rule[],
+): boolean {
+  if (isRetiredPresetState(build.state)) return false;
+  const savedState = coerceWizardState(build.state);
+  return buildHash(
+    { ...savedState, name: '' },
+    shapeRules(build.customRules ?? []).rules,
+  ) === buildHash({ ...state, name: '' }, shapeRules(customRules).rules);
+}
+
 function FilterPageBody({
   route,
 }: {
@@ -158,7 +173,12 @@ function FilterPageBody({
   );
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
-  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(() => {
+    if (route.payload !== undefined || state.mode === 'start') return null;
+    return listBuilds().find((build) =>
+      matchesSavedBuild(build, state, customRules),
+    )?.id ?? null;
+  });
   const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [buildSort, setBuildSort] = useState<CatalogueSort>('tier');
   const [storedRevision, setStoredRevision] = useState(0);
@@ -191,6 +211,16 @@ function FilterPageBody({
     );
   }, [storageFailed]);
 
+  const activeSavedBuild = activeBuildId
+    ? listBuilds().find((build) => build.id === activeBuildId)
+    : undefined;
+  const savedVariant = activeBuildId && customRules.length > 0
+    ? {
+        id: activeBuildId,
+        name: activeSavedBuild?.name || state.name || autoName || 'saved',
+      }
+    : undefined;
+
   const baseFilter = useMemo(
     () =>
       isStart
@@ -220,12 +250,18 @@ function FilterPageBody({
             version: APP_VERSION,
             customRules,
             buildName: state.name,
+            customFile: customRules.length > 0,
+            savedBuild: savedVariant,
           }),
-    [state, customRules, isStart],
+    [state, customRules, isStart, savedVariant?.id, savedVariant?.name],
   );
 
   const resolvedFileName = isStart ? '' : buildFileName({
-    selection: asSelected(state), phase: state.phase, strictness: state.strictness,
+    selection: asSelected(state),
+    phase: state.phase,
+    strictness: state.strictness,
+    custom: customRules.length > 0,
+    savedBuild: savedVariant,
   });
 
   useEffect(() => {
@@ -248,28 +284,32 @@ function FilterPageBody({
     () => sortBuilds(BUILDS, buildSort, 'desc'),
     [buildSort],
   );
-  // Saved builds are local storage, not reactive; saving, updating or deleting
-  // one bumps the revision so the card badges follow.
-  const currentFileSelections = useMemo(() => {
-    const selections = new Set<string>();
-    for (const file of folder.files) {
-      if (!file.selection || !isOwnedFilterFile(file)) continue;
-      if (filterUpdateKind(file, APP_VERSION, PRESET_VERSION) !== null) continue;
-      if (isRetiredPresetHash(file.selection)) continue;
-      const state = parseWizardHash(`#${file.selection}`);
-      const identity = poe1SelectionId(state);
-      if (identity) selections.add(identity);
-    }
-    return selections;
-  }, [folder.files]);
+  // Saved builds and connected-folder files are reconciled by variant, so an
+  // official file and its custom copies all count without double-counting.
+  const storedFolderFiles = useMemo(
+    () =>
+      folder.files.flatMap((file) => {
+        if (!file.selection || !isOwnedFilterFile(file)) return [];
+        if (isRetiredPresetHash(file.selection)) return [];
+        const identity = poe1SelectionId(parseWizardHash(`#${file.selection}`));
+        if (!identity) return [];
+        return [{
+          identity,
+          fileName: file.name,
+          current: filterUpdateKind(file, APP_VERSION, PRESET_VERSION) === null,
+        }];
+      }),
+    [folder.files],
+  );
   const storedFilters = useMemo(
     () =>
       summarizePoe1SavedBuilds(
         listBuilds(),
         PRESET_VERSION,
-        currentFileSelections,
+        new Set(),
+        storedFolderFiles,
       ),
-    [storedRevision, currentFileSelections],
+    [storedRevision, storedFolderFiles],
   );
 
   const markSavedBuildsCurrent = (savedState: WizardState) => {
@@ -382,8 +422,22 @@ function FilterPageBody({
     if (!filter || !folder.handle || syncingRef.current || folder.busy) return;
     const selection = asSelected(state);
     const selectionHash = parseFilterHeader(filter.text).selection;
-    const targets = folder.files.filter((file) => isOwnedFilterFile(file) &&
-      file.selection === selectionHash && Boolean(filterUpdateKind(file, APP_VERSION, PRESET_VERSION)))
+    const officialName = buildFileName({
+      selection: asSelected(state), phase: state.phase, strictness: state.strictness,
+    });
+    const liveCustomName = buildFileName({
+      selection: asSelected(state), phase: state.phase, strictness: state.strictness,
+      custom: true,
+    });
+    const targets = folder.files.filter((file) => {
+      if (!isOwnedFilterFile(file) || file.selection !== selectionHash ||
+          !filterUpdateKind(file, APP_VERSION, PRESET_VERSION)) return false;
+      if (sameFileName(file.name, resolvedFileName)) return true;
+      const lower = file.name.toLowerCase();
+      if (lower.includes('-custom-') || sameFileName(file.name, officialName) ||
+          sameFileName(file.name, liveCustomName)) return false;
+      return true;
+    })
       .filter((file) => {
         const key = `${folder.handle?.name}:${file.name}:${file.modified}:${file.presetVersion}:${file.appVersion}:${folder.permission}:${folder.probe}:${dirty}:${hashText(filter.text)}`;
         if (outdatedNoticeRef.current.has(key)) return false;
@@ -415,7 +469,7 @@ function FilterPageBody({
         detail: `${updated.join(', ')} updated with the latest presets/version.`,
       });
     })();
-  }, [filter, folder, state, customRules, dirty]);
+  }, [filter, folder, state, customRules, dirty, resolvedFileName]);
 
   const loadBuild = (build: SavedBuild) => {
     if (isRetiredPresetState(build.state)) {
@@ -591,6 +645,21 @@ function FilterPageBody({
     () =>
       new URLSearchParams(window.location.hash.slice(1)).get('code') ?? null,
   );
+  const [initialSavedBuildId] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('saved'),
+  );
+
+  useEffect(() => {
+    if (!initialSavedBuildId) return;
+    const build = listBuilds().find((entry) => entry.id === initialSavedBuildId);
+    if (!build) {
+      setNotice('That saved build no longer exists.');
+      return;
+    }
+    loadBuild(build);
+    // Load the linked saved build once, before the hash is rewritten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSavedBuildId]);
 
   // Deep links from the loot simulator: focus the deciding rule, or prefill a
   // new rule from the pasted item. Read once, before the hash rewrites.
@@ -643,6 +712,15 @@ function FilterPageBody({
     : state.mode === 'build' && buildEntry
       ? buildEntry.name
       : (filter?.archetype.name ?? '');
+  const savedBuildMeta = (build: SavedBuild) => {
+    const savedState = coerceWizardState(build.state);
+    return {
+      phaseLabel: savedState.phase === 'leveling' ? 'Leveling' : 'Endgame',
+      strictnessLabel:
+        STRICTNESS_LABELS_PUBLIC[savedState.strictness] ?? savedState.strictness,
+      current: build.id === activeBuildId,
+    };
+  };
   const eyebrow = isStart
     ? 'New filter'
     : state.mode === 'scratch'
@@ -781,6 +859,19 @@ function FilterPageBody({
               autoName={autoName}
               activeBuildId={activeBuildId}
               folder={folder}
+              fileNameForBuild={(build) => {
+                const savedState = coerceWizardState(build.state);
+                const rules = build.customRules ?? [];
+                return buildFileName({
+                  selection: asSelected(savedState),
+                  phase: savedState.phase,
+                  strictness: savedState.strictness,
+                  custom: rules.length > 0,
+                  savedBuild: rules.length > 0
+                    ? { id: build.id, name: build.name }
+                    : undefined,
+                });
+              }}
               onNameChange={(name) => update({ name })}
               onLoad={loadBuild}
               onLoadFile={loadFile}
@@ -809,6 +900,22 @@ function FilterPageBody({
                 if (activeBuildId === id) setActiveBuildId(null);
                 setStoredRevision((revision) => revision + 1);
               }}
+              footer={{
+                title,
+                phaseLabel:
+                  state.mode === 'scratch'
+                    ? state.scratchStart === 'hide'
+                      ? 'Hide everything'
+                      : 'Show everything'
+                    : state.phase === 'leveling'
+                      ? 'Leveling'
+                      : 'Endgame',
+                strictnessLabel: STRICTNESS_LABELS_PUBLIC[state.strictness],
+                customRuleCount: customRules.length,
+                onReset: resetChanges,
+                onDownload: () => void download(),
+              }}
+              buildMeta={savedBuildMeta}
             />
 
             <AdvancedRules
@@ -818,6 +925,7 @@ function FilterPageBody({
               focusIndex={focusIndex}
               prefill={prefill}
               onChange={setRules}
+              themeId={state.theme}
             />
 
             <FilterPreview
@@ -836,17 +944,6 @@ function FilterPageBody({
           fileName={resolvedFileName || undefined}
         />
       </main>
-
-      {filter && (
-        <FilterMobileDownloadBar
-          title={title}
-          phaseLabel={state.phase === 'leveling' ? 'Leveling' : 'Endgame'}
-          strictnessLabel={STRICTNESS_LABELS_PUBLIC[state.strictness]}
-          ruleCount={filter.ruleCount}
-          busy={folder.busy}
-          onDownload={() => void download()}
-        />
-      )}
 
       <SyncToast notice={syncNotice} onDismiss={() => setSyncNotice(null)} />
     </FilterPageShell>

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import type { Poe2GemColour, Poe2GemFact, Poe2GemKind } from '../../core/data/poe2-gems.ts';
 import { poe2GemColourHex } from '../../core/data/poe2-gems.ts';
 import ItemArtwork from '../assets/ItemArtwork.tsx';
-import { gemArtFallbackKey, type GemArtRole } from '../assets/item-art-fallback.ts';
+import type { GemArtRole } from '../assets/item-art-fallback.ts';
 
-type GlyphKind =
+export type Poe2GemGlyph =
   | 'chaos'
   | 'seal'
   | 'flame'
@@ -18,6 +18,10 @@ type GlyphKind =
   | 'minion'
   | 'curse'
   | 'rune'
+  | 'eviscerate'
+  | 'perforate'
+  | 'dash'
+  | 'engage'
   | 'diamond';
 
 const DEEP_COLOURS: Record<Poe2GemColour, string> = {
@@ -27,7 +31,7 @@ const DEEP_COLOURS: Record<Poe2GemColour, string> = {
   white: '#4a4a50',
 };
 
-function glyphFor(fact: Poe2GemFact | undefined, name: string): GlyphKind {
+function glyphFor(fact: Poe2GemFact | undefined, name: string): Poe2GemGlyph {
   const label = name.toLowerCase();
   const tags = new Set((fact?.tags ?? []).map((tag) => tag.toLowerCase()));
   if (label.includes('contagion') || label.includes('essence drain')) return 'chaos';
@@ -38,6 +42,10 @@ function glyphFor(fact: Poe2GemFact | undefined, name: string): GlyphKind {
   if (label.includes('totem') || tags.has('totem')) return 'totem';
   if (label.includes('skeleton') || label.includes('zombie') || tags.has('minion')) return 'minion';
   if (label.includes('curse') || tags.has('curse')) return 'curse';
+  if (label.includes('eviscerate')) return 'eviscerate';
+  if (label.includes('perforate')) return 'perforate';
+  if (label.includes('rending dash')) return 'dash';
+  if (label.includes('engage')) return 'engage';
   if (label.includes('swift') || label.includes('rapid') || tags.has('duration')) return 'swift';
   if (label.includes('zenith') || label.includes('mastery')) return 'star';
   if (label.includes('shatter') || label.includes('cascade')) return 'shatter';
@@ -46,7 +54,11 @@ function glyphFor(fact: Poe2GemFact | undefined, name: string): GlyphKind {
   return 'diamond';
 }
 
-const GLYPHS: Record<GlyphKind, ReactNode> = {
+export function poe2GemGlyph(fact: Poe2GemFact | undefined, name: string): Poe2GemGlyph {
+  return glyphFor(fact, name);
+}
+
+const GLYPHS: Record<Poe2GemGlyph, ReactNode> = {
   chaos: (
     <>
       <path d="M32 19c8 0 13 5 13 11s-5 10-12 10-10-3-10-8 3-7 8-7 7 2 7 6-3 5-6 5" />
@@ -134,6 +146,41 @@ const GLYPHS: Record<GlyphKind, ReactNode> = {
       <circle cx="32" cy="32" r="15" />
     </>
   ),
+  eviscerate: (
+    <>
+      <path d="M17 16l22 32" />
+      <path d="M26 13l21 30" />
+      <path d="M35 16l16 24" />
+      <circle cx="48" cy="16" r="1.8" fill="rgba(255,255,255,.82)" stroke="none" />
+      <circle cx="51" cy="28" r="1.4" fill="rgba(255,255,255,.65)" stroke="none" />
+    </>
+  ),
+  perforate: (
+    <>
+      <path d="M22 18l20 28" />
+      <path d="M42 18L22 46" />
+      <circle cx="22" cy="20" r="2.4" fill="rgba(255,255,255,.85)" stroke="none" />
+      <circle cx="42" cy="20" r="2.4" fill="rgba(255,255,255,.85)" stroke="none" />
+      <circle cx="32" cy="32" r="2" fill="rgba(255,255,255,.75)" stroke="none" />
+      <circle cx="22" cy="44" r="2.4" fill="rgba(255,255,255,.85)" stroke="none" />
+      <circle cx="42" cy="44" r="2.4" fill="rgba(255,255,255,.85)" stroke="none" />
+    </>
+  ),
+  dash: (
+    <>
+      <path d="M15 24h27" />
+      <path d="M20 32h31" />
+      <path d="M15 40h27" />
+      <path d="M43 24l6 8-6 8" />
+    </>
+  ),
+  engage: (
+    <>
+      <circle cx="32" cy="32" r="17" />
+      <circle cx="32" cy="32" r="5" />
+      <path d="M32 9v8M32 47v8M9 32h8M47 32h8" />
+    </>
+  ),
   diamond: <path d="M32 14l17 18-17 18-17-18z" />,
 };
 
@@ -145,7 +192,7 @@ export function poe2GemArtRole(fact: Poe2GemFact | undefined, kind: Poe2GemKind)
   return type === 'spirit' ? 'spirit' : 'skill';
 }
 
-/** Exact official gem source first, then original shared AI archetype and SVG. */
+/** Exact official gem source first, then the original per-gem SVG glyph fallback. */
 export default function Poe2GemArt({
   fact,
   name,
@@ -206,7 +253,6 @@ export default function Poe2GemArt({
     >
       <ItemArtwork game="poe2" kind="gem" name={name}
         officialName={fact?.id ?? null}
-        fallbackKey={gemArtFallbackKey(artRole)}
         compactLabel
         className="absolute inset-[1px] flex items-center justify-center"
         lastResort={lastResort}

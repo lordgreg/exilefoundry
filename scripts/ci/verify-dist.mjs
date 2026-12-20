@@ -36,9 +36,9 @@ const DIRECTORIES = [
 ];
 
 const guideIds = [
-  ...JSON.parse(readFileSync('src/generated/poe1/builds/index.json', 'utf8')).builds.map(
-    (build) => ['poe1', build.id],
-  ),
+  ...readdirSync('src/builds-poe1')
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => ['poe1', JSON.parse(readFileSync(join('src/builds-poe1', name), 'utf8')).id]),
   ...readdirSync('src/builds-poe2')
     .filter((name) => name.endsWith('.json'))
     .map((name) => ['poe2', JSON.parse(readFileSync(join('src/builds-poe2', name), 'utf8')).id]),

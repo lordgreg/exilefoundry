@@ -61,37 +61,46 @@ The site build automatically emits each guide's static `/build/<game>/<id>.html`
 
 `extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
-`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 1.0.0.2.4 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. The shared icon pipeline looks up PoE 2 gem artwork by pinned base-item ID (not the display name), imports the matching PNG and verifies the decoded pixel hash. Missing artwork uses the shared category-specific AI icons in `public/assets/ai/`; official PNGs remain gitignored. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
+`gems:poe2:extract` writes `src/generated/poe2/gems.json` from the pinned RePoE PoE 2 1.0.0.2.4 `skill_gems.json` export. It carries the game's colour, tags, attribute weights and requirements, plus the guide aliases; it does not carry descriptions or artwork. The shared icon pipeline looks up PoE 2 gem artwork by pinned base-item ID (not the display name), prefers the base-item gem sheet and falls back to the pinned `skill_gems.json` `icon_dds_file` when that sheet is blank or unavailable; it imports the matching PNG and verifies the decoded pixel hash. Official PNGs remain gitignored. Gems still missing official artwork render original per-gem SVG glyph fallbacks in `Poe2GemArt`; other missing items use the shared category-specific AI icons in `public/assets/ai/`. `items:poe2:extract` writes `src/generated/poe2/items.json` from the same export's base and unique item tables. `tree:poe2:extract` writes `src/generated/poe2/tree-geometry.json` from the pinned GGG `poe2-skilltree-export` 1.0.0 `data.json`. It verifies the file's SHA-256 against the pin and refuses to compile an unpinned export. Pass `--source` when a synced export is somewhere other than the documented `.cache` path.
 
-## Build compilation
+## Build guides
 
-Compiling build YAML (`npm run builds:build:poe1`) runs offline in Node:
+PoE 1 and PoE 2 build guides are authored JSON in `src/builds-poe1/` and
+`src/builds-poe2/` and imported directly by the site. Both are verify-only:
+there is no build or normalisation step.
 
 ```bash
-npm run builds:build:poe1          # validate src/builds-poe1/*.yaml -> src/generated/poe1/builds/
+npm run yaml:validate
+npm run builds:verify:poe1
+npm run builds:verify:poe2
 npm run builds:sign:poe1 -- --build <id> --section summary --by "name"
 ```
 
-`builds:build` and `builds:sign` take `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/poe1/builds/` has only one writer at a time.
+PoE 1 presentation fields (filter phases, gem availability, step plans,
+Wickerman picks, guide facts hashes, medal and status) are derived at load time
+by `src/core/builds/poe1-guide.ts`. `builds:sign:poe1` edits the guide JSON in
+place under `.cache/builds/pipeline.lock`.
 
 ## Signing guide prose
 
-Each guide section in `src/builds-poe1/<id>.yaml` can carry a sign-off:
+Each guide section in `src/builds-poe1/<id>.json` can carry a sign-off:
 
-```yaml
-guide:
-  summary:
-    signed: { by: "your name", at: "2026-11-26T00:00:00Z" }
+```json
+"guide": {
+  "summary": {
+    "signed": { "by": "your name", "at": "2026-11-26T00:00:00Z" }
+  }
+}
 ```
 
-The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:
+The helper stamps the sign-off in the source guide; loading the guide derives the section status and facts hash:
 
 ```bash
 npm run builds:sign:poe1 -- --build summon-raging-spirit-necromancer --section summary --by "your name"
-npm run builds:build:poe1
+npm run builds:verify:poe1
 ```
 
-If a declared fact moves, the section becomes `stale` and the build compiles back to `draft` until it is reviewed and signed again. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
+If a declared fact moves, review the section and sign it again; an unsigned summary cannot publish. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
 
 ## Release workflow
 
@@ -132,7 +141,7 @@ Both are native GitHub badges linked to the workflow's Actions page; no third-pa
 | Task | Starting path |
 |---|---|
 | Presets, families, ascendancies | [`src/presets/`](https://github.com/lordgreg/exilefoundry/tree/master/src/presets) |
-| Build seeds and gear profiles | [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) |
+| Build guides and gear profiles | [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) |
 | PoE 2 guide seeds and config | [`src/builds-poe2/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe2) |
 | Guide steps and tree routing | [`src/core/builds/steps.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/steps.ts), [`src/core/builds/tree-route.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/builds/tree-route.ts) |
 | Filter emission and matching | [`src/core/filter/`](https://github.com/lordgreg/exilefoundry/tree/master/src/core/filter), [`src/core/preview/match.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/preview/match.ts) |

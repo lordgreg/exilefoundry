@@ -12,10 +12,11 @@ import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { Window } from 'happy-dom';
 import { generatePob1 } from '../../src/core/builds/pob1-export.mjs';
+import { readEnrichedGuide } from './enrich.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PIN = JSON.parse(readFileSync(join(ROOT, 'src/core/builds/pob1-metadata.json'), 'utf8'));
-const BUILDS = join(ROOT, 'src/generated/poe1/builds');
+const BUILDS = join(ROOT, 'src/builds-poe1');
 const WORK = join(ROOT, '.cache/pob1-check');
 const LUA = join(ROOT, 'scripts/builds-poe1/pob1-runtime.lua');
 const flags = process.argv.slice(2);
@@ -161,7 +162,7 @@ const check = (state, parsed, build, checkpoints) => {
     // receives an ID in checkpoint/gear order. Independently compare identity,
     // rarity, modifiers and item level, then validate the exact equipped IDs.
     const expectedSlots = new Map();
-    for (const item of measurement.gear) {
+    for (const item of build.gear?.[expected.id] ?? measurement.gear ?? []) {
       const encoded = encodedItems[itemOffset++];
       const id = num(encoded, 'id');
       const actual = actualItems.get(id);
@@ -202,7 +203,7 @@ mkdirSync(WORK, { recursive: true });
 const generated = [];
 for (const name of readdirSync(BUILDS).sort()) {
   if (!name.endsWith('.json') || (onlyBuild && name !== `${onlyBuild}.json`)) continue;
-  const build = JSON.parse(readFileSync(join(BUILDS, name), 'utf8'));
+  const build = readEnrichedGuide(join(BUILDS, name));
   if (!build.id || !build.measurements) continue;
   const result = await generatePob1(build);
   assert.match(result.code, /^[A-Za-z0-9_-]+={0,2}$/);
@@ -214,7 +215,7 @@ for (const name of readdirSync(BUILDS).sort()) {
   writeFileSync(path, decoded);
   generated.push({ build, result, parsed, path });
 }
-assert.ok(generated.length, 'no compiled builds to validate');
+assert.ok(generated.length, 'no build guides to validate');
 const output = execFileSync(executable, [LUA, ...generated.map(entry => entry.path)], {
   cwd: join(source, 'src'), env, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 600_000,
 });

@@ -14,6 +14,23 @@ describe('PoE 2 registry', () => {
     expect(registry.classes).toContain('Crossbows');
     expect(registry.bases).toContain('Gold');
     expect(registry.bases).toContain('Divine Orb');
+    expect(registry.basesByClass.Sceptres).toEqual(expect.arrayContaining([
+      'Rattling Sceptre',
+      'Shrine Sceptre',
+    ]));
+    expect(registry.basesByClass.Sceptres).not.toContain('Gold');
+    expect(registry.basesByClass['Stackable Currency']).toEqual(
+      expect.arrayContaining(['Gold', 'Verisium', 'Core Destabiliser']),
+    );
+    expect(registry.basesByClass.Jewels).toEqual(
+      expect.arrayContaining(['Ruby', 'Sapphire']),
+    );
+    expect(registry.basesByClass.Augment).toEqual(
+      expect.arrayContaining(['Adept Rune']),
+    );
+    expect(registry.basesByClass['Uncut Skill Gems']).toEqual(
+      expect.arrayContaining(['Uncut Skill Gem (Level 1)']),
+    );
   });
 
   it('validates known classes', () => {
@@ -25,6 +42,9 @@ describe('PoE 2 registry', () => {
   it('validates known base types', () => {
     expect(isValidPoe2BaseType('Gold')).toBe(true);
     expect(isValidPoe2BaseType('Divine Orb')).toBe(true);
+    expect(isValidPoe2BaseType('Verisium')).toBe(true);
+    expect(isValidPoe2BaseType('Ruby')).toBe(true);
+    expect(isValidPoe2BaseType('Adept Rune')).toBe(true);
     expect(isValidPoe2BaseType('InvalidBase')).toBe(false);
   });
 
@@ -39,11 +59,15 @@ describe('PoE 2 registry', () => {
       expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
     });
 
-    it('allows only the exact reviewed offline Hide Waystones block', () => {
-      const rule = { action: 'Hide', Class: 'Waystones' };
-      expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
-      expect(validatePoe2MyRule({ action: 'Hide', Class: 'Crossbows' }).ok).toBe(false);
-      expect(validatePoe2MyRule({ action: 'Hide', BaseType: 'Gold' }).ok).toBe(false);
+    it('accepts Hide rules without an appearance', () => {
+      expect(validatePoe2MyRule({ action: 'Hide', Class: 'Waystones' })).toEqual({ ok: true });
+      expect(validatePoe2MyRule({ action: 'Hide', Class: 'Crossbows' })).toEqual({ ok: true });
+      expect(validatePoe2MyRule({ action: 'Hide', BaseType: 'Gold' })).toEqual({ ok: true });
+      expect(validatePoe2MyRule({
+        action: 'Hide',
+        BaseType: 'Gold',
+        stackSize: { max: 999 },
+      })).toEqual({ ok: true });
       expect(validatePoe2MyRule({
         action: 'Hide',
         Class: 'Waystones',
@@ -55,14 +79,12 @@ describe('PoE 2 registry', () => {
       const rule = { action: 'Show' };
       const result = validatePoe2MyRule(rule);
       expect(result.ok).toBe(false);
-      expect(result.message).toContain('must have a Class or BaseType condition');
+      expect(result.message).toContain('must have a Class, BaseType, rarity or range');
     });
 
-    it('rejects both Class and BaseType', () => {
-      const rule = { action: 'Show', Class: 'Waystones', BaseType: 'Gold' };
-      const result = validatePoe2MyRule(rule);
-      expect(result.ok).toBe(false);
-      expect(result.message).toContain('cannot have both Class and BaseType');
+    it('accepts one Class with one BaseType', () => {
+      const rule = { action: 'Show', Class: 'Sceptres', BaseType: 'Rattling Sceptre' };
+      expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
     });
 
     it('rejects unknown Class', () => {
@@ -79,8 +101,41 @@ describe('PoE 2 registry', () => {
       expect(result.message).toContain('not in the reviewed PoE 2 registry');
     });
 
+    it('accepts an optional comment', () => {
+      expect(validatePoe2MyRule({
+        action: 'Show',
+        BaseType: 'Shrine Sceptre',
+        comment: 'Sceptres',
+      })).toEqual({ ok: true });
+      expect(validatePoe2MyRule({
+        action: 'Show',
+        BaseType: 'Shrine Sceptre',
+        comment: 3,
+      }).ok).toBe(false);
+    });
+
+    it('validates crafted conditions within their bounds', () => {
+      expect(validatePoe2MyRule({
+        action: 'Show',
+        BaseType: 'Gold',
+        rarity: 'Normal',
+        stackSize: { min: 1, max: 999 },
+        quality: { min: 20 },
+      })).toEqual({ ok: true });
+      expect(validatePoe2MyRule({
+        action: 'Show',
+        BaseType: 'Gold',
+        stackSize: { max: 9999999 },
+      }).ok).toBe(false);
+      expect(validatePoe2MyRule({
+        action: 'Show',
+        BaseType: 'Gold',
+        rarity: 'Legendary',
+      }).ok).toBe(false);
+    });
+
     it('rejects extra keys', () => {
-      const rule = { action: 'Show', Class: 'Waystones', Rarity: 'Unique' };
+      const rule = { action: 'Show', Class: 'Waystones', script: 'Show' };
       const result = validatePoe2MyRule(rule);
       expect(result.ok).toBe(false);
       expect(result.message).toContain('Unsupported keys');
@@ -115,7 +170,7 @@ describe('PoE 2 registry', () => {
     it('rejects a list with invalid rules and returns only valid ones', () => {
       const rules = [
         { action: 'Show' as const, Class: 'Waystones' },
-        { action: 'Hide' as const, Class: 'Crossbows' },
+        { action: 'Hide' as const, Class: 'NotAClass' },
         { action: 'Show' as const, BaseType: 'NotABase' },
         { action: 'Show' as const, Class: 'Spears' },
       ];
@@ -132,7 +187,7 @@ describe('PoE 2 registry', () => {
 
     it('returns empty valid rules when all are invalid', () => {
       const rules = [
-        { action: 'Hide' as const, Class: 'Crossbows' },
+        { action: 'Hide' as const, Class: 'NotAClass' },
         { action: 'Show' as const, Class: 'InvalidClass' },
       ];
       const result = validatePoe2MyRules(rules);

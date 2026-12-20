@@ -1,4 +1,4 @@
-import { COLORS, type Rule } from '../types.ts';
+import { SLOT_STYLES, type Rule } from '../types.ts';
 
 /**
  * Covens league drops. The Wickerman turns viscera into attachments, so these
@@ -15,12 +15,7 @@ export function leagueRules(): Rule[] {
       comment: 'League drops - Viscera',
       classNames: [...LEAGUE_CLASSES],
       styleKind: 'league',
-      style: {
-        textColor: COLORS.brown,
-        borderColor: COLORS.brown,
-        fontSize: 40,
-        minimapIcon: { size: 1, color: 'Brown', shape: 'Moon' },
-      },
+      style: SLOT_STYLES.league,
     },
   ];
 }

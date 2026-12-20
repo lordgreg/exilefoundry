@@ -1,4 +1,6 @@
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
+import type { Range, Rarity, Style } from '../../core/filter/types.ts';
+import type { Poe2DefenceTag } from '../../core/filter/poe2/defence.ts';
 import {
   POE2_CANDIDATE_APPEARANCES,
   type Poe2CandidateAppearanceId,
@@ -9,13 +11,46 @@ export interface Poe2MyRule extends Record<string, unknown> {
   action: 'Show' | 'Hide';
   Class?: string;
   BaseType?: string;
+  defence?: Poe2DefenceTag;
+  rarity?: Rarity;
+  itemLevel?: Range;
+  areaLevel?: Range;
+  stackSize?: Range;
+  quality?: Range;
+  sockets?: Range;
+  linkedSockets?: Range;
+  mapTier?: Range;
+  continue?: boolean;
+  disabled?: boolean;
+  comment?: string;
   appearance?: Poe2CandidateAppearanceId;
+  style?: Style;
 }
+
+const MY_RULE_KEYS = [
+  'action',
+  'Class',
+  'BaseType',
+  'defence',
+  'rarity',
+  'itemLevel',
+  'areaLevel',
+  'stackSize',
+  'quality',
+  'sockets',
+  'linkedSockets',
+  'mapTier',
+  'continue',
+  'disabled',
+  'comment',
+  'appearance',
+  'style',
+];
 
 export function isPoe2MyRule(value: unknown): value is Poe2MyRule {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const record = value as Record<string, unknown>;
-  if (Object.keys(record).some((key) => !['action', 'Class', 'BaseType', 'appearance'].includes(key))) {
+  if (Object.keys(record).some((key) => !MY_RULE_KEYS.includes(key))) {
     return false;
   }
   return validatePoe2MyRule(record).ok;
@@ -26,7 +61,12 @@ function stable(value: unknown): string {
 }
 
 export function poe2RuleSignature(rule: Record<string, unknown>): string {
-  return stable([rule.action ?? 'Show', rule.Class ?? null, rule.BaseType ?? null]);
+  return stable([
+    rule.action ?? 'Show',
+    rule.Class ?? null,
+    rule.BaseType ?? null,
+    rule.defence ?? null,
+  ]);
 }
 
 export function poe2RuleProblem(rule: Record<string, unknown>): string | null {

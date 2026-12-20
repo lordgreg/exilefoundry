@@ -2,6 +2,7 @@
 import {
   itemIconSourceUrl,
   parsePoe1IconManifest,
+  type Poe1IconArtVia,
   type Poe1IconManifest,
 } from './poe1-icons.ts';
 
@@ -61,4 +62,36 @@ export function resolvePoe2GemArtPath(baseItems: unknown, itemId: string): strin
   if (typeof path !== 'string' || !path.startsWith('Art/2DItems/Gems/')) return null;
   if (/(?:^|\/)(?:Blank|Generic|Placeholder)[^/]*\.dds$/i.test(path)) return null;
   return path;
+}
+
+/** Skill/gem artwork from the pinned `skill_gems.json` `icon_dds_file` when
+ * the base item has no usable gem sheet. Only approved SkillIcons paths are
+ * accepted, never generic or blank sheets. */
+export function resolvePoe2GemSkillArtPath(skillGems: unknown, itemId: string): string | null {
+  if (!/^Metadata\/Items\/Gems?\//.test(itemId) || skillGems === null || typeof skillGems !== 'object') return null;
+  const row = (skillGems as Record<string, unknown>)[itemId];
+  if (row === null || typeof row !== 'object') return null;
+  const icon = (row as { icon_dds_file?: unknown }).icon_dds_file;
+  if (typeof icon !== 'string' || !icon.startsWith('Art/2DArt/SkillIcons/') || icon.includes('..')) return null;
+  if (!/^Art\/2DArt\/SkillIcons\/[A-Za-z0-9_./ -]+\.dds$/.test(icon)) return null;
+  if (/(?:^|\/)(?:Blank|Generic|Placeholder)[^/]*\.dds$/i.test(icon)) return null;
+  return icon;
+}
+
+export interface ResolvedPoe2GemArt {
+  readonly artPath: string;
+  readonly artVia: Extract<Poe1IconArtVia, 'base-item' | 'skill-icon'>;
+}
+
+/** Prefer the gem's item sheet; fall back to its pinned skill icon when the
+ * item sheet is absent, blank or generic. */
+export function resolvePoe2GemArtPaths(
+  baseItems: unknown,
+  skillGems: unknown,
+  itemId: string,
+): ResolvedPoe2GemArt | null {
+  const basePath = resolvePoe2GemArtPath(baseItems, itemId);
+  if (basePath) return { artPath: basePath, artVia: 'base-item' };
+  const skillPath = resolvePoe2GemSkillArtPath(skillGems, itemId);
+  return skillPath ? { artPath: skillPath, artVia: 'skill-icon' } : null;
 }

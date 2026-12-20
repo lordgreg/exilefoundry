@@ -25,13 +25,13 @@ import {
   type ResolvedPoe1Icon,
 } from '../../../src/core/assets/poe1-icons-resolve.ts';
 import { collectPoe1IconRefs, collectPoe2IconRefs } from './collect.ts';
-import { POE2_ICON_CACHE_DIR, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, parsePoe2IconManifest, poe2IconSourceUrl, filterPoe2EquipmentMetadata, normalizePoe2IconArtPath, resolvePoe2GemArtPath } from '../../../src/core/assets/poe2-icons.ts';
+import { POE2_ICON_CACHE_DIR, POE2_ICON_CDN_ROOT, POE2_ICON_COMMIT, parsePoe2IconManifest, poe2IconSourceUrl, filterPoe2EquipmentMetadata, normalizePoe2IconArtPath, resolvePoe2GemArtPaths } from '../../../src/core/assets/poe2-icons.ts';
 import { pngPixelSha256 } from './png.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const GAME = process.argv[2] === 'poe2' ? 'poe2' : 'poe1';
 const IS_POE2 = GAME === 'poe2';
-const BUILDS_DIR = resolve(ROOT, IS_POE2 ? 'src/builds-poe2' : 'src/generated/poe1/builds');
+const BUILDS_DIR = resolve(ROOT, IS_POE2 ? 'src/builds-poe2' : 'src/builds-poe1');
 const MANIFEST_PATH = resolve(ROOT, `src/generated/${GAME}/icons.json`);
 const CDN_ROOT = IS_POE2 ? POE2_ICON_CDN_ROOT : POE1_ICON_CDN_ROOT;
 const collectRefs = IS_POE2 ? collectPoe2IconRefs : collectPoe1IconRefs;
@@ -80,6 +80,7 @@ async function main(): Promise<void> {
 async function refresh(options: Options): Promise<Record<string, unknown>> {
   const refs = await collectRefs(BUILDS_DIR);
   const [baseItems, uniques] = await loadSourceMetadata();
+  const skillGems = IS_POE2 ? await loadPoe2SkillMetadata() : null;
   const index = buildRepoeIconIndex(
     IS_POE2 ? filterPoe2EquipmentMetadata(baseItems) : baseItems,
     IS_POE2 ? filterPoe2EquipmentMetadata(uniques) : uniques,
@@ -88,9 +89,11 @@ async function refresh(options: Options): Promise<Record<string, unknown>> {
   const fallback: string[] = [];
   for (const ref of refs) {
     const normalized = IS_POE2 && ref.kind === 'base' ? { ...ref, name: ref.name.replace(/^Rare /, '') } : ref;
-    const gemPath = IS_POE2 && ref.kind === 'gem' ? resolvePoe2GemArtPath(baseItems, ref.name) : null;
+    const gemArt = IS_POE2 && ref.kind === 'gem'
+      ? resolvePoe2GemArtPaths(baseItems, skillGems, ref.name)
+      : null;
     const hit = IS_POE2 && ref.kind === 'gem'
-      ? (gemPath ? { ...ref, artPath: gemPath, artVia: 'base-item' as const } : null)
+      ? (gemArt ? { ...ref, ...gemArt } : null)
       : resolveRef(normalized, index);
     if (hit) resolved.push({ ...hit, name: ref.name, artPath: IS_POE2 ? normalizePoe2IconArtPath(hit.artPath) : hit.artPath });
     else fallback.push(poe1IconKey(ref.kind, ref.name));
@@ -319,6 +322,22 @@ async function loadSourceMetadata(): Promise<[unknown, unknown]> {
     throw new Error('base-types.json meta.source must point at the pinned RePoE base_items.json');
   }
   return Promise.all([fetchJson(source), fetchJson(source.replace(/base_items\.json$/, 'uniques.json'))]);
+}
+
+async function loadPoe2SkillMetadata(): Promise<unknown> {
+  const gems = JSON.parse(await readFile(resolve(ROOT, 'src/generated/poe2/gems.json'), 'utf8')) as {
+    source: { commit: string; path: string; sha256: string };
+  };
+  if (gems.source.commit !== POE2_ICON_COMMIT) throw new Error('PoE 2 gem fact and artwork pins differ');
+  if (gems.source.path !== 'data/skill_gems.json') {
+    throw new Error(`Invalid PoE 2 pinned gem metadata path: ${gems.source.path}`);
+  }
+  const local = process.env.UPSTREAM_POE2_SKILL_GEMS;
+  const body = local
+    ? await readFile(local)
+    : Buffer.from(await (await fetchWithRetry(`${CDN_ROOT}skill_gems.json`)).arrayBuffer());
+  if (sha256(body) !== gems.source.sha256) throw new Error('PoE 2 gem metadata checksum mismatch for data/skill_gems.json');
+  return JSON.parse(body.toString('utf8'));
 }
 
 async function fetchJson(url: string): Promise<unknown> {

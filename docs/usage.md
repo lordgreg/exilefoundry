@@ -8,7 +8,7 @@ ExileFoundry is a multi-page static application. The landing page asks which gam
 
 ## Build catalogue and guides
 
-The catalogue lists builds compiled from [`src/generated/poe1/builds/index.json`](https://github.com/lordgreg/exilefoundry/blob/master/src/generated/poe1/builds/index.json) (filtered to `status: "verified"`). That index, not prose, is the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, defence and a defining trait — alongside the editorial medal.
+The catalogue lists builds from [`src/builds-poe1/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe1) (filtered to `status: "verified"`) and [`src/builds-poe2/`](https://github.com/lordgreg/exilefoundry/tree/master/src/builds-poe2). Those committed guides, not prose, are the canonical published-build count. Catalogue cards display descriptive chips — such as SSF, playstyle, defence and a defining trait — alongside the editorial medal.
 
 Opening a build guide presents:
 
@@ -23,9 +23,10 @@ Opening a build guide presents:
 ### Build & Loot Filter files
 
 - Select one or more progression phases and one strictness. Download or save all the selected filters in one operation. Each phase gets its own automatically generated filename. PoE 1 uses its existing Leveling and Endgame filter phases; PoE 2 also supports Mapping separately. Your browser may ask permission to download multiple files.
+- The panel keeps the **guide default** separate from **Custom filters from this guide**: live My rules and saved builds that originated from the current build appear in their own list with open, download, and save-to-folder actions.
 - Choose **Copy Code** to generate and copy a fresh share code for Path of Building. PoB has no local file connection. PoE 2 also supports the game's separate native `.build` planner export.
-- Open **Build & Loot Filter** immediately before the guide changelog. The loot filter and native planner use separate folder connections: use **Choose folder**, select the game's folder, grant permission if asked, then click the status chip in the section header to save the files. The chip also updates the selected files manually, or downloads them if no folder is connected. On returning to the guide, ExileFoundry automatically checks previously saved files when write access is granted. A shared popup reports updates or problems; unchanged files are silent. Connecting a folder does not create a file.
-- Open the folder options menu for secondary actions. **Change folder** selects a different directory; **Grant access** restores permission when the browser asks again; **Forget** removes the remembered connection without deleting anything. **Clear local files** (or the specific file type) removes only the indicated files for this guide, after confirmation, and does not disconnect the directory. Modified or untracked native planner files are kept. See [Filter folder sync](filter-folder-sync.md) and [PoE 2 Build Planner sync](poe2-build-planner-sync.md) for platform-specific setup.
+- Open **Build & Loot Filter** immediately before the guide changelog. The loot filter and native planner use separate folder connections: use **Choose folder**, select the game's folder, grant permission if asked, then click the status chip in the **Guide preset files** row to save the files. The chip also updates the selected files manually, or downloads them if no folder is connected. On returning to the guide, ExileFoundry automatically checks previously saved files when write access is granted. A shared popup reports updates or problems; unchanged files are silent. Connecting a folder does not create a file.
+- Open the folder options menu for secondary actions. **Change folder** selects a different directory; **Grant access** restores permission when the browser asks again; **Forget** removes the remembered connection without deleting anything. **Clear local files** (or the specific file type) removes only the indicated files for this guide, after confirmation, and does not disconnect the directory. Each saved filter row also has **Delete** to remove that single file and its ExileFoundry `.bak` copy after confirmation. Modified or untracked native planner files are kept. See [Filter folder sync](filter-folder-sync.md) and [PoE 2 Build Planner sync](poe2-build-planner-sync.md) for platform-specific setup.
 - Automatic rewriting requires a remembered folder, granted write permission, and verification of the previous file. Previously saved custom-named filters can still be updated in place; new filter and native planner downloads and saves always use the generated filename. No files are automatically renamed or deleted.
 - A plain browser download is not a connected file: the site cannot update it automatically. Folder permissions are browser- and origin-specific, and updates run while a guide is open, not while the site is closed.
 
@@ -52,6 +53,8 @@ Presets support **Leveling** and **Endgame** phases and **Soft**, **Strict**, an
 - **Always-shown essentials** — quest items, Labyrinth treasure keys, and veiled items are always shown.
 - **Jewels and maps** — rare jewel bases at every strictness sized by item level, cluster jewels at every rarity, one abyss jewel per family, unique maps above the tier cutoff, and Tier 16 / Nightmare maps with a large label, red star, and red beam on rare drops.
 - **Economy-aware tiers** — currency, divination card, and unique tiers refreshed daily at build time from poe.ninja data. Mirror of Kalandra and Divine Orb receive dedicated high-contrast labels while the rest of tier 1 stays calmer; Eldritch Embers and Ichors always show with orange and cyan minimap diamonds.
+- **Special drop styling** — campaign-soft gear labels grow to 44px; Chaos, Exalted and Divine Orbs get distinct 45px labels; essences, skill gems, abyss drops, Vaal Orbs and league drops get category colours, minimap icons and alerts in both games. Low-level shards and Scroll of Wisdom appear only in campaign soft.
+- **PoE 2 waystones** — use the same tier bands as PoE 1 maps (T1–5 white, T6–10 yellow, T11–15 red, T16+ red star/dark red). Campaign uses 45px with alert 2/180; Maps/Endgame use the 40px silent style. Maps Strict/Uber hide Normal-rarity waystones and show T1–T4 Magic/Rare waystones at reduced size while keeping higher tiers visible.
 
 ### Themes
 
@@ -59,15 +62,17 @@ Eight themes are available. **Rarity** is the base theme, and the other seven re
 
 ## Custom rules, saved builds, and share codes
 
-- **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them.
-- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. The selection cards show how many saved filters each family, ascendancy or build has, with a badge for current, older presets or needing attention.
+- **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them. New rules inherit the active theme's category colours; the Style section previews an example drop label and lets you edit text, border, background, font size and sound. My rules follow the selection across phase and strictness changes.
+- **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. Each saved-filter row shows its phase, strictness, generated filename and marks the current configuration after a reload; **Update** appears on the current saved filter only while it has unsaved edits. Current folder files already represented by a saved filter are listed once; other folder files remain in the folder file table. The selection cards show how many saved filters each family, ascendancy or build has, counting saved builds plus connected-folder files by variant (including the guide default and custom copies), with a badge for current, older presets or needing attention.
 - **Share codes** — copy or import **full-build** or **rules-only** share codes, or share the URL directly (wizard state is stored in the URL hash).
 
 ## Download, copy, and folder writing
 
+- **Persistent filter footer** — shows the active filter name, filename, saved state, phase, strictness and custom-rule count, with Reset, Save (disabled when there are no unsaved changes) and icon-only Download actions while editing.
+
 You can download the `.filter` file, copy its text, or write it directly to your Path of Exile filter folder using the File System Access API.
 
-- **Stable filenames and headers** — filenames are generated from your selection and cannot be changed in the builder. Previously saved custom filenames remain available for in-place updates. The file header includes a version and preset hash.
+- **Stable filenames and headers** — official filenames are generated from your selection and cannot be changed in the builder. My-rules variants add `-custom`; each saved custom build adds a stable saved-build token (`-custom-<label>-<token>`), so the official filter and multiple custom filters never overwrite each other. Previously saved custom filenames remain available for in-place updates. The file header includes a version and preset hash.
 - **Safe rewrites and backups** — connected filters are rewritten automatically only when a stored snapshot confirms the file belongs to the same build and has not been edited externally; otherwise the panel prompts you to check and save, creating `.bak` backups.
 - **OS-aware hints and read/write check** — the panel displays OS-aware path hints and verifies read/write access.
 - **Autosave details** — the popups, the verified rewrite checks, and the cleanup of outdated files are explained in [Filter autosave and folder sync](./filter-folder-sync.html). The PoE 2 equivalent is [PoE 2 Build Planner autosave](./poe2-build-planner-sync.html).

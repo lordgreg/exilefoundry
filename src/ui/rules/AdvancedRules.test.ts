@@ -35,4 +35,33 @@ describe('PoE 1 advanced rules panel', () => {
     expect(html).toContain('Cancel');
     expect(html).toContain('Gold');
   });
+
+  it('shows a live drop-style example inside the Style section', () => {
+    const html = renderToStaticMarkup(createElement(AdvancedRules, {
+      baseRules: [],
+      customRules: [],
+      prefill: { bases: 'Divine Orb' },
+      onChange: () => undefined,
+    }));
+
+    expect(html).toContain('Style');
+    expect(html).toContain('Drop preview');
+    expect(html).toContain('Divine Orb');
+    expect(html).toMatch(/background-color:rgba\(/);
+  });
+
+  it('uses the active theme and category colours for new custom rules', () => {
+    const html = renderToStaticMarkup(createElement(AdvancedRules, {
+      baseRules: [],
+      customRules: [],
+      prefill: { classes: ['Sceptres'], bases: 'Rattling Sceptre', rarity: 'Rare' },
+      game: 'poe2',
+      themeId: 'rarity',
+      onChange: () => undefined,
+    }));
+
+    expect(html).toContain('type="color"');
+    expect(html).toContain('Drop preview');
+    expect(html).not.toContain('Appearance');
+  });
 });

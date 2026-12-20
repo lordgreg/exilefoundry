@@ -43,6 +43,36 @@ describe('PoE 2 My rules', () => {
     expect(data.has('exilefoundry.custom-rules.v2')).toBe(false);
   });
 
+  it('keeps My rules when only phase or strictness changes', () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
+    expect(savePoe2Rules(crossbow, rules)).toEqual({ ok: true });
+    for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        expect(
+          loadPoe2Rules({ ...crossbow, phase, strictness }).rules,
+          `${phase}/${strictness}`,
+        ).toEqual(rules);
+      }
+    }
+  });
+
+  it('migrates legacy phase/strictness-scoped rules to the selection key', () => {
+    const rules = [{ action: 'Show' as const, Class: 'Crossbows' }];
+    const legacyKey = 'poe2:family:crossbow:endgame:soft';
+    data.set(
+      'exilefoundry.custom-rules.v2.poe2',
+      JSON.stringify({ [legacyKey]: rules }),
+    );
+    const loaded = loadPoe2Rules({ ...crossbow, strictness: 'strict' });
+    expect(loaded.rules).toEqual(rules);
+    expect(
+      JSON.parse(data.get('exilefoundry.custom-rules.v2.poe2') ?? '{}'),
+    ).toEqual({ 'poe2:family:crossbow': rules });
+  });
+
   it('keeps PoE 1 rules separate even for the same human-readable selection', () => {
     saveCustomRules(poe2SelectionKey(crossbow), [
       { action: 'Show', id: 'poe1-rule' },
@@ -69,7 +99,7 @@ describe('PoE 2 My rules', () => {
   it('rejects registry-invalid rules on save with clear diagnostics', () => {
     const rules = [
       { action: 'Show' as const, Class: 'Waystones' },
-      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'NotAClass' },
       { action: 'Show' as const, BaseType: 'NotABase' },
     ];
     const result = savePoe2Rules(crossbow, rules);
@@ -77,7 +107,7 @@ describe('PoE 2 My rules', () => {
     if (!result.ok) {
       expect(result.message).toContain('Rule 2:');
       expect(result.message).toContain('Rule 3:');
-      expect(result.message).toContain('Hide');
+      expect(result.message).toContain('NotAClass');
       expect(result.message).toContain('NotABase');
     }
     // Storage unchanged
@@ -100,7 +130,7 @@ describe('PoE 2 My rules', () => {
     const key = poe2SelectionKey(crossbow);
     const storedRules = [
       { action: 'Show', Class: 'Waystones' },
-      { action: 'Hide', Class: 'Crossbows' },
+      { action: 'Hide', Class: 'NotAClass' },
       { action: 'Show', BaseType: 'NotABase' },
     ];
     data.set(
@@ -113,7 +143,7 @@ describe('PoE 2 My rules', () => {
     expect(loaded.notices.some((n) => n.includes('Rule 3:'))).toBe(true);
     expect(loaded.notices.some((n) => n.includes('left in storage'))).toBe(true);
     // Storage unchanged
-    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain('Hide');
+    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain('NotAClass');
   });
 
   it('migrates legacy PoE 2 custom rules to the new key', () => {

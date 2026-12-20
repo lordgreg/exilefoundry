@@ -124,7 +124,7 @@ function StoredFilterLegend({ summary }: { summary: StoredFilterSummary }) {
   if (summary.total.total === 0) return null;
   return (
     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-400">
-      <span>Saved in this browser:</span>
+      <span>Saved filters:</span>
       <span className="inline-flex items-center gap-1">
         <span aria-hidden="true" className="text-emerald-300">✓</span>
         current
@@ -243,7 +243,7 @@ export default function FilterSelectionControls({
   scratchNote?: string;
   phaseAppliesToScratch?: boolean;
   strictnessAppliesToScratch?: boolean;
-  /** Filters saved in this browser, grouped by the card that reopens them. */
+  /** Saved builds and connected-folder files, grouped by the card that reopens them. */
   storedFilters?: StoredFilterSummary;
 }) {
   const isStart = state.mode === 'start';

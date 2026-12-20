@@ -4,10 +4,12 @@ import { Window } from 'happy-dom';
 import { describe, expect, it } from 'vitest';
 import type { Build } from './types.ts';
 import { generatePob1 } from './pob1-export.mjs';
+import { enrichPoe1 } from '../../compiled-data/poe1-guide.ts';
 
-const guides = Object.values(import.meta.glob('../../generated/poe1/builds/*.json', {
+const guides = Object.values(import.meta.glob('../../builds-poe1/*.json', {
   eager: true, import: 'default',
-})).filter((entry): entry is Build => !!entry && typeof entry === 'object' && 'measurements' in entry);
+})).filter((entry): entry is Record<string, unknown> => !!entry && typeof entry === 'object' && 'measurements' in entry)
+  .map((entry) => enrichPoe1(entry)) as Build[];
 
 function parseXml(xml: string) {
   return new (new Window().DOMParser)().parseFromString(xml, 'application/xml');
@@ -99,7 +101,7 @@ describe('PoE1 browser PoB exports', () => {
 
         const slots = new Map(Array.from(itemSet.querySelectorAll('Slot')).map((item) => [item.getAttribute('name'), pool.get(item.getAttribute('itemId'))]));
         const sockets = new Map(Array.from(spec.querySelectorAll('Socket')).map((item) => [Number(item.getAttribute('nodeId')), pool.get(item.getAttribute('itemId'))]));
-        for (const gear of snapshot.gear!) {
+        for (const gear of build.gear?.[step.id] ?? []) {
           const treeJewel = snapshot.tree!.jewels?.find(({label}) => label === gear.slot);
           const equipped = treeJewel ? sockets.get(treeJewel.node) : slots.get(gear.slot === 'ring' ? 'Ring 2' : gear.slot);
           const match = (raw: string) => raw.includes(gear.base) && raw.includes('Rarity: ' + gear.rarity) && raw.includes('Item Level: ' + gear.ilvl);
@@ -129,9 +131,10 @@ describe('PoE1 browser PoB exports', () => {
     const build = structuredClone(guides[0]);
     const step = build.steps!.flatMap(root => root.sub).find(entry => build.measurements?.[entry.id])!;
     const snapshot = build.measurements![step.id];
-    const main = snapshot.gear!.find(item => item.slot === 'Weapon 1')!;
+    const stepGear = build.gear?.[step.id] ?? [];
+    const main = stepGear.find(item => item.slot === 'Weapon 1')!;
     const gem = snapshot.gems!.flatMap(group => group.gems)[0]!;
-    snapshot.gear!.push(
+    stepGear.push(
       { slot: 'Weapon 1 Swap', base: 'Convoking Wand', ilvl: 68, budget: main.budget, rarity: 'NORMAL', mods: [] },
       { slot: 'Weapon 2 Swap', base: 'Chiming Spirit Shield', ilvl: 68, budget: main.budget, rarity: 'NORMAL', mods: [] },
     );
@@ -161,8 +164,9 @@ describe('PoE1 browser PoB exports', () => {
   it('reflects an edited canonical checkpoint without regenerating stored codes', async () => {
     const build = structuredClone(guides[0]);
     const before = await generatePob1(build);
-    const snapshot = Object.values(build.measurements!)[0];
-    snapshot.gear![0].mods.push('+1 to maximum Life');
+    const [stepId] = Object.entries(build.measurements!)[0]!;
+    const stepGear = build.gear![stepId]!;
+    stepGear[0].mods.push('+1 to maximum Life');
     const after = await generatePob1(build);
     expect(after.code).not.toBe(before.code);
     expect(after.xml).toContain('+1 to maximum Life');

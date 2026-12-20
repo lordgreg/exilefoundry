@@ -1,7 +1,58 @@
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
+import type { ItemSlot } from '../../archetypes/types.ts';
+import {
+  poe2FilterClass,
+  type BuildFilterFallbackGroup,
+  type BuildFilterFocusProfile,
+  type BuildFilterPhaseProfile,
+} from '../../builds/build-filter-profile.ts';
+import {
+  isPoe2DefenceTag,
+  poe2DefenceConditions,
+} from './defence.ts';
 import type { Poe2Condition, Poe2Filter, Poe2Rule, Poe2StyleAction, Poe2Theme } from './types.ts';
+import type { RuleSection } from '../types.ts';
 import { DEFAULT_THEME, themeColors, type ThemeColorRole } from '../themes.ts';
+import { poe2BaseItemNames } from '../../data/poe2-items.ts';
+
+const POE2_NAMES = new Set(poe2BaseItemNames());
+const ESSENCE_BASES = [...POE2_NAMES]
+  .filter((name) =>
+    /^(?:(?:Lesser|Greater|Perfect) )?Essence of /.test(name) ||
+    name === 'Coalesced Essence',
+  )
+  .sort();
+const LOW_SHARDS = [
+  'Alchemy Shard',
+  'Alteration Shard',
+  "Artificer's Shard",
+  'Binding Shard',
+  'Chance Shard',
+  'Chaos Shard',
+  "Engineer's Shard",
+  'Regal Shard',
+  'Transmutation Shard',
+].filter((name) => POE2_NAMES.has(name));
+const LOW_CURRENCY_BASES = [...LOW_SHARDS, 'Scroll of Wisdom'];
+const LEAGUE_BASES = [...POE2_NAMES]
+  .filter((name) =>
+    [
+      'Breach Splinter',
+      'Ritual Splinter',
+      'Ritual Vessel',
+      'Ritual Tablet',
+      'Breach Tablet',
+      'Delirium Tablet',
+      'Viscera Cauldron',
+      'Visceral Reliquary Key',
+      "Breachlord's Amalgam",
+      "Breachlord's Rift",
+      'Breachlord Sac',
+    ].includes(name) ||
+    name.endsWith('Breachstone'),
+  )
+  .sort();
 
 type PresetPhase = 'campaign' | 'maps' | 'endgame';
 type PresetStrictness = 'soft' | 'strict' | 'uber';
@@ -19,36 +70,12 @@ export type Poe2PresetSelection = Poe2PresetProfile & {
   theme?: Poe2Theme;
 };
 
-export interface Poe2BuildFallbackGroup {
-  itemClasses: readonly string[];
-  tags?: readonly string[];
-}
-
-export interface Poe2BuildPhaseFocus {
-  weaponBases: readonly string[];
-  offhandBases: readonly string[];
-  armourBases: readonly string[];
-  weaponClasses: readonly string[];
-  offhandClasses: readonly string[];
-  armourClasses: readonly string[];
-  armourTags: readonly string[];
-  shieldTags: readonly string[];
-  fallbackGroups: readonly Poe2BuildFallbackGroup[];
-  excludedBases: readonly string[];
-  excludedMagicBases: readonly string[];
-  excludedClasses: readonly string[];
-}
-
 export interface Poe2BuildFilterFocus {
   id: string;
   /** The family the build belongs to; supplies fallback and exclusions. */
   familyId?: string;
-  /** Authored phase focus from the guide Inventory; null falls back to family. */
-  phases?: Readonly<Partial<Record<PresetPhase, Poe2BuildPhaseFocus | null>>>;
-  /** Legacy reviewed overrides, only used by direct preset tests. */
-  armourTags?: readonly string[];
-  shieldTags?: readonly string[];
-  classesByPhase?: Readonly<Record<PresetPhase, readonly string[]>>;
+  /** Shared generated build profile; a null phase falls back to the family. */
+  focus?: BuildFilterFocusProfile;
 }
 
 interface GearFocus {
@@ -68,7 +95,62 @@ interface GearFocus {
     weaponBases: readonly string[];
     offhandBases: readonly string[];
     armourBases: readonly string[];
-    fallbackGroups: readonly Poe2BuildFallbackGroup[];
+    fallbackGroups: readonly BuildFilterFallbackGroup[];
+  };
+}
+
+const ARMOUR_ITEM_SLOTS: readonly ItemSlot[] = ['helmet', 'body', 'gloves', 'boots'];
+
+function uniqueSorted(values: Iterable<string>): string[] {
+  return [...new Set(values)].sort();
+}
+
+/** Adapt one shared slot-based phase profile to the PoE 2 rule engine. */
+function gearFocusFromSharedPhase(phaseFocus: BuildFilterPhaseProfile): GearFocus {
+  const slots = phaseFocus.slots ?? {};
+  const classesFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(
+      itemSlots.flatMap((slot) =>
+        (slots[slot]?.itemClasses ?? []).map(poe2FilterClass),
+      ),
+    );
+  const basesFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(itemSlots.flatMap((slot) => slots[slot]?.bases ?? []));
+  const tagsFor = (itemSlots: readonly ItemSlot[]) =>
+    uniqueSorted(itemSlots.flatMap((slot) => slots[slot]?.tags ?? []));
+  const weaponBases = basesFor(['weapon']);
+  const offhandBases = basesFor(['offhand']);
+  const armourBases = basesFor(ARMOUR_ITEM_SLOTS);
+  const fallbackGroups = phaseFocus.fallbackGroups
+    .map((group) => ({
+      itemClasses: uniqueSorted(group.itemClasses.map(poe2FilterClass)),
+      ...(group.tags?.length ? { tags: uniqueSorted(group.tags) } : {}),
+    }))
+    .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  const hasBaseSelection =
+    weaponBases.length > 0 ||
+    offhandBases.length > 0 ||
+    armourBases.length > 0 ||
+    fallbackGroups.length > 0;
+  return {
+    weaponClasses: classesFor(['weapon']),
+    offhandClasses: classesFor(['offhand']),
+    armourClasses: classesFor(ARMOUR_ITEM_SLOTS),
+    armourTags: tagsFor(ARMOUR_ITEM_SLOTS),
+    shieldTags: tagsFor(['offhand']),
+    excludedBases: [...phaseFocus.excludedBases],
+    excludedMagicBases: [...phaseFocus.excludedMagicBases],
+    excludedClasses: [...phaseFocus.excludedClasses],
+    ...(hasBaseSelection
+      ? {
+          baseSelection: {
+            weaponBases,
+            offhandBases,
+            armourBases,
+            fallbackGroups,
+          },
+        }
+      : {}),
   };
 }
 
@@ -94,40 +176,8 @@ function familyFocus(
     const family = buildFocus.familyId
       ? catalogue.families.find(({ id }) => id === buildFocus.familyId)
       : undefined;
-    const phaseFocus = buildFocus.phases?.[selection.phase];
-    if (phaseFocus) {
-      return {
-        ...empty,
-        weaponClasses: [...phaseFocus.weaponClasses],
-        offhandClasses: [...phaseFocus.offhandClasses],
-        armourClasses: [...phaseFocus.armourClasses],
-        armourTags: [...phaseFocus.armourTags],
-        shieldTags: [...phaseFocus.shieldTags],
-        excludedBases: [...phaseFocus.excludedBases],
-        excludedMagicBases: [...phaseFocus.excludedMagicBases],
-        excludedClasses: [...phaseFocus.excludedClasses],
-        baseSelection: {
-          weaponBases: [...phaseFocus.weaponBases],
-          offhandBases: [...phaseFocus.offhandBases],
-          armourBases: [...phaseFocus.armourBases],
-          fallbackGroups: phaseFocus.fallbackGroups.map((group) => ({
-            itemClasses: [...group.itemClasses],
-            ...(group.tags ? { tags: [...group.tags] } : {}),
-          })),
-        },
-      };
-    }
-    if (buildFocus.classesByPhase) {
-      return {
-        ...empty,
-        weaponClasses: [...buildFocus.classesByPhase[selection.phase]],
-        armourTags: buildFocus.armourTags ?? family?.armourTags ?? [],
-        shieldTags: buildFocus.shieldTags ?? family?.shieldTags ?? [],
-        excludedBases: family?.excludedBases ?? [],
-        excludedMagicBases: family?.excludedMagicBases ?? [],
-        excludedClasses: family?.excludedClasses ?? [],
-      };
-    }
+    const phaseFocus = buildFocus.focus?.phases?.[selection.phase];
+    if (phaseFocus) return gearFocusFromSharedPhase(phaseFocus);
     return {
       ...empty,
       weaponClasses: family?.gearFocus.weaponClasses ?? [],
@@ -178,6 +228,37 @@ function mediaFor(priority: string): Poe2StyleAction[] {
         { action: 'PlayEffect', values: ['Yellow'] },
         { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
       ];
+    case 'divine-orb':
+      return [
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'PlayEffect', values: ['Yellow'] },
+        { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ];
+    case 'exalted-orb':
+      return [
+        { action: 'PlayAlertSound', values: [7, 300] },
+        { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ];
+    case 'chaos-orb':
+      return [
+        { action: 'PlayAlertSound', values: [8, 220] },
+        { action: 'MinimapIcon', values: [2, 'Orange', 'Diamond'] },
+      ];
+    case 'vaal-orb':
+      return [
+        { action: 'PlayAlertSound', values: [5, 200] },
+        { action: 'MinimapIcon', values: [1, 'Red', 'Diamond'] },
+      ];
+    case 'essence':
+      return [
+        { action: 'PlayAlertSound', values: [4, 180] },
+        { action: 'MinimapIcon', values: [1, 'Purple', 'Hexagon'] },
+      ];
+    case 'league':
+      return [
+        { action: 'PlayAlertSound', values: [4, 180] },
+        { action: 'MinimapIcon', values: [1, 'Orange', 'Moon'] },
+      ];
     case 'currency-tier-2':
       return [
         { action: 'PlayAlertSound', values: [5, 220] },
@@ -185,6 +266,8 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       ];
     case 'currency-tier-3':
       return [];
+    case 'skill-gem-materials':
+      return [{ action: 'PlayAlertSound', values: [8, 180] }];
     case 'gem-high':
       return [
         { action: 'PlayAlertSound', values: [8, 220] },
@@ -195,6 +278,7 @@ function mediaFor(priority: string): Poe2StyleAction[] {
         { action: 'PlayAlertSound', values: [1, 300] },
         { action: 'MinimapIcon', values: [1, 'Yellow', 'Kite'] },
       ];
+    case 'gear-focus':
     case 'gear-armour':
     case 'gear-rare':
       return [
@@ -230,14 +314,27 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       ];
     case 'gear-magic':
       return [];
-    case 'waystones':
+    case 'waystones-white':
+      return [{ action: 'MinimapIcon', values: [1, 'White', 'Moon'] }];
+    case 'waystones-white-small':
+      return [{ action: 'MinimapIcon', values: [1, 'White', 'Moon'] }];
+    case 'waystones-yellow':
+      return [{ action: 'MinimapIcon', values: [1, 'Yellow', 'Moon'] }];
+    case 'waystones-red':
+      return [{ action: 'MinimapIcon', values: [1, 'Red', 'Moon'] }];
+    case 'waystones-t16':
+      return [{ action: 'MinimapIcon', values: [2, 'Red', 'Star'] }];
+    case 'waystones-t16-rare':
       return [
-        { action: 'PlayAlertSound', values: [2, 180] },
-        { action: 'MinimapIcon', values: [1, 'Red', 'Moon'] },
+        { action: 'PlayEffect', values: ['Red'] },
+        { action: 'MinimapIcon', values: [2, 'Red', 'Star'] },
       ];
+    case 'waystones':
+      return [{ action: 'MinimapIcon', values: [1, 'White', 'Moon'] }];
+    case 'waystones-small':
+      return [{ action: 'MinimapIcon', values: [1, 'White', 'Moon'] }];
     case 'waystone-high':
       return [
-        { action: 'PlayAlertSound', values: [2, 180] },
         { action: 'PlayEffect', values: ['Red'] },
         { action: 'MinimapIcon', values: [2, 'Red', 'Star'] },
       ];
@@ -248,6 +345,9 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       ];
     case 'socketables':
       return [{ action: 'MinimapIcon', values: [1, 'Yellow', 'Moon'] }];
+    case 'abyss-currency-gnawed':
+    case 'abyss-currency-preserved':
+      return [{ action: 'MinimapIcon', values: [1, 'Green', 'Circle'] }];
     case 'abyss-currency-ancient':
       return [
         { action: 'PlayEffect', values: ['Green'] },
@@ -261,15 +361,28 @@ function mediaFor(priority: string): Poe2StyleAction[] {
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const role: ThemeColorRole =
     priority === 'gold' ? 'gold'
-      : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
+      : priority === 'divine-orb' ? 'divine'
+        : priority === 'exalted-orb' ? 'exalted'
+          : priority === 'chaos-orb' ? 'chaos'
+            : priority === 'vaal-orb' ? 'vaal'
+              : priority === 'essence' ? 'essence'
+                : priority === 'league' ? 'league'
+                  : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
           priority === 'abyss-currency-ancient' ? 'abyss'
         : priority === 'known-currency-bases' || priority === 'currency-tier-1'
         ? 'valuable-currency'
         : priority === 'currency-stack-class' || priority === 'currency-tier-2' ||
-            priority === 'currency-tier-3' ? 'currency'
+            priority === 'currency-tier-3' || priority === 'low-currency' ? 'currency'
           : priority === 'skill-gem-materials' || priority === 'gem-high' ? 'gem'
             : priority === 'socketables' ? 'fragment'
-              : priority === 'waystones' || priority === 'waystone-high' ? 'map'
+              : priority === 'waystones-white' || priority === 'waystones-white-small'
+                ? 'map-white'
+                : priority === 'waystones-yellow' ? 'map-yellow'
+                  : priority === 'waystones-red' ? 'map-red'
+                    : priority === 'waystones-t16' || priority === 'waystones-t16-rare'
+                      ? 'map-t16'
+                      : priority === 'waystones' || priority === 'waystone-high' ||
+                          priority === 'waystones-small' ? 'map'
                 : priority === 'quest-items' ? 'quest'
                   : priority === 'gear-focus' || priority === 'gear-rare' ||
                       priority === 'gear-weapon' || priority === 'gear-armour' ||
@@ -304,6 +417,38 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
     (selection.phase === 'maps' && mappingPriority) ||
     (selection.phase === 'endgame' && endgamePriority);
   if (focus && selection.strictness === 'uber') {
+    styles.push({ action: 'SetFontSize', values: [42] });
+  }
+  if (
+    selection.phase === 'campaign' &&
+    selection.strictness === 'soft' &&
+    priority.startsWith('gear-') &&
+    !priority.includes('unique')
+  ) {
+    styles.push({ action: 'SetFontSize', values: [44] });
+  }
+  const isWaystone = priority.startsWith('waystones') || priority === 'waystone-high';
+  if (selection.phase === 'campaign' && isWaystone && selection.theme !== 'muted') {
+    styles.push({ action: 'PlayAlertSound', values: [2, 180] });
+  }
+  if (
+    isWaystone &&
+    selection.phase === 'campaign' &&
+    priority !== 'waystones-t16' &&
+    priority !== 'waystones-t16-rare'
+  ) {
+    styles.push({ action: 'SetFontSize', values: [45] });
+  }
+  if (priority === 'waystones-t16' || priority === 'waystones-t16-rare') {
+    styles.push({ action: 'SetFontSize', values: [45] });
+  }
+  if (priority === 'waystones-white-small') {
+    styles.push({ action: 'SetFontSize', values: [selection.strictness === 'uber' ? 32 : 34] });
+  }
+  if (priority === 'waystones-small') {
+    styles.push({ action: 'SetFontSize', values: [selection.strictness === 'uber' ? 32 : 34] });
+  }
+  if (priority === 'skill-gem-materials' || priority === 'gem-high') {
     styles.push({ action: 'SetFontSize', values: [42] });
   }
   // Abyss desecration currency keeps one green role and grows by tier, so the
@@ -371,7 +516,6 @@ const CURRENCY_HIDE: Record<PresetStrictness, ReadonlySet<string>> = {
     'Lesser Jeweller\'s Orb',
     'Orb of Augmentation',
     'Orb of Transmutation',
-    'Scroll of Wisdom',
   ]),
   uber: new Set([
     'Arcanist\'s Etcher',
@@ -383,7 +527,6 @@ const CURRENCY_HIDE: Record<PresetStrictness, ReadonlySet<string>> = {
     'Orb of Augmentation',
     'Orb of Transmutation',
     'Regal Orb',
-    'Scroll of Wisdom',
   ]),
 };
 
@@ -395,7 +538,10 @@ const GEM_MIN_LEVEL: Record<PresetPhase, Record<PresetStrictness, number>> = {
 
 const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> = {
   campaign: { soft: 0, strict: 0, uber: 0 },
-  maps: { soft: 0, strict: 5, uber: 10 },
+  // The maps phase starts at T1: strictness must never hide the low-tier
+  // waystones needed to progress through the atlas, matching PoE 1 leveling
+  // and the guide-filter "Maps T1+" contract.
+  maps: { soft: 0, strict: 0, uber: 0 },
   endgame: { soft: 10, strict: 15, uber: 15 },
 };
 
@@ -460,47 +606,32 @@ const EQUIPMENT_CLASSES: readonly string[] = [
   'Traps',
 ];
 
-const ARMOUR_TAG_CONDITIONS: Record<string, Poe2Condition[]> = {
-  str_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  dex_armour: [
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  int_armour: [
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-  ],
-  str_dex_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '<=', value: 0 },
-  ],
-  str_int_armour: [
-    { condition: 'BaseArmour', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseEvasion', operator: '<=', value: 0 },
-  ],
-  dex_int_armour: [
-    { condition: 'BaseEvasion', operator: '>=', value: 1 },
-    { condition: 'BaseEnergyShield', operator: '>=', value: 1 },
-    { condition: 'BaseArmour', operator: '<=', value: 0 },
-  ],
-};
-
 function tagConditions(tag: string): Poe2Condition[] {
-  const conditions = ARMOUR_TAG_CONDITIONS[tag];
-  if (!conditions) throw new Error(`Unknown armour tag "${tag}"`);
-  return conditions;
+  if (!isPoe2DefenceTag(tag)) throw new Error(`Unknown armour tag "${tag}"`);
+  return poe2DefenceConditions(tag);
 }
 
-function goldRules(selection: Poe2PresetSelection): Poe2Rule[] {
-  const rules: Poe2Rule[] = [];
+interface LabeledPoe2Rule extends Poe2Rule {
+  comment: string;
+  section: RuleSection;
+}
+
+/** UI-only metadata for a generated preset rule; stripped before emitting. */
+export interface Poe2PresetRuleMeta {
+  comment: string;
+  section: RuleSection;
+}
+
+function presetRule(
+  rule: Poe2Rule,
+  comment: string,
+  section: RuleSection,
+): LabeledPoe2Rule {
+  return { ...rule, comment, section };
+}
+
+function goldRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  const rules: LabeledPoe2Rule[] = [];
   for (const { areaLevel, minStack } of GOLD_BANDS) {
     const conditions: Poe2Condition[] = [
       { condition: 'BaseType', operator: '==', value: 'Gold' },
@@ -512,79 +643,227 @@ function goldRules(selection: Poe2PresetSelection): Poe2Rule[] {
     if (minStack !== undefined) {
       conditions.push({ condition: 'StackSize', operator: '>=', value: minStack });
     }
-    rules.push({ action: 'Show', conditions, styles: stylesFor('gold', selection) });
+    const area = areaLevel.max === undefined
+      ? `area ${areaLevel.min}+`
+      : `area ${areaLevel.min}-${areaLevel.max}`;
+    const stack = minStack === undefined ? '' : `, stack ${minStack}+`;
+    rules.push(presetRule(
+      { action: 'Show', conditions, styles: stylesFor('gold', selection) },
+      `Gold - ${area}${stack}`,
+      'currency',
+    ));
   }
   // Keep the Gold-only fallback before generic currency and catch-all rules.
-  rules.push({
-    action: 'Hide',
-    conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
-    styles: [],
-  });
+  rules.push(presetRule(
+    {
+      action: 'Hide',
+      conditions: [{ condition: 'BaseType', operator: '==', value: 'Gold' }],
+      styles: [],
+    },
+    'Gold - below stack thresholds',
+    'currency',
+  ));
   return rules;
 }
 
-function currencyTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
+function currencyTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   const hidden = CURRENCY_HIDE[selection.strictness];
   const tiers = economy.tiers.currency as Record<string, number>;
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const [name, tier] of Object.entries(tiers)) {
     if (!Number.isInteger(tier)) continue;
+    if (LOW_CURRENCY_BASES.includes(name)) continue;
     const visible = !hidden.has(name);
-    rules.push({
-      action: visible ? 'Show' : 'Hide',
-      conditions: [{ condition: 'BaseType', operator: '==', value: name }],
-      styles: visible ? stylesFor(`currency-tier-${Math.min(tier, 3)}`, selection) : [],
-    });
+    const priority =
+      name === 'Divine Orb' ? 'divine-orb'
+        : name === 'Exalted Orb' ? 'exalted-orb'
+          : name === 'Chaos Orb' ? 'chaos-orb'
+            : name === 'Vaal Orb' ? 'vaal-orb'
+              : `currency-tier-${Math.min(tier, 3)}`;
+    rules.push(presetRule(
+      {
+        action: visible ? 'Show' : 'Hide',
+        conditions: [{ condition: 'BaseType', operator: '==', value: name }],
+        styles: visible ? stylesFor(priority, selection) : [],
+      },
+      `Currency tier ${tier} - ${name}`,
+      'currency',
+    ));
   }
   return rules;
 }
 
-function gemTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
+function essenceRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  return ESSENCE_BASES.map((name) =>
+    presetRule(
+      {
+        action: 'Show',
+        conditions: [{ condition: 'BaseType', operator: '==', value: name }],
+        styles: stylesFor('essence', selection),
+      },
+      `Essence - ${name}`,
+      'currency',
+    ),
+  );
+}
+
+function lowCurrencyRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  const campaignSoft =
+    selection.phase === 'campaign' && selection.strictness === 'soft';
+  return LOW_CURRENCY_BASES.map((name) =>
+    presetRule(
+      {
+        action: campaignSoft ? 'Show' : 'Hide',
+        conditions: [{ condition: 'BaseType', operator: '==', value: name }],
+        styles: campaignSoft ? stylesFor('low-currency', selection) : [],
+      },
+      campaignSoft
+        ? `Low shards and Scroll of Wisdom - campaign soft - ${name}`
+        : `Low shards and Scroll of Wisdom - campaign soft only - ${name}`,
+      'currency',
+    ),
+  );
+}
+
+function leagueRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  return LEAGUE_BASES.map((name) =>
+    presetRule(
+      {
+        action: 'Show',
+        conditions: [{ condition: 'BaseType', operator: '==', value: name }],
+        styles: stylesFor('league', selection),
+      },
+      `League drops - ${name}`,
+      'league',
+    ),
+  );
+}
+
+function gemTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   const min = GEM_MIN_LEVEL[selection.phase][selection.strictness];
   if (min <= 0) return [];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const className of ['Uncut Skill Gems', 'Uncut Support Gems', 'Uncut Spirit Gems']) {
-    rules.push({
-      action: 'Show',
-      conditions: [
-        { condition: 'Class', operator: '==', value: className },
-        { condition: 'GemLevel', operator: '>=', value: min },
-      ],
-      styles: stylesFor('gem-high', selection),
-    });
-    rules.push({
-      action: 'Hide',
-      conditions: [
-        { condition: 'Class', operator: '==', value: className },
-        { condition: 'GemLevel', operator: '<=', value: min - 1 },
-      ],
-      styles: [],
-    });
+    rules.push(presetRule(
+      {
+        action: 'Show',
+        conditions: [
+          { condition: 'Class', operator: '==', value: className },
+          { condition: 'GemLevel', operator: '>=', value: min },
+        ],
+        styles: stylesFor('gem-high', selection),
+      },
+      `Uncut gems - ${className} level ${min}+`,
+      'gems',
+    ));
+    rules.push(presetRule(
+      {
+        action: 'Hide',
+        conditions: [
+          { condition: 'Class', operator: '==', value: className },
+          { condition: 'GemLevel', operator: '<=', value: min - 1 },
+        ],
+        styles: [],
+      },
+      `Uncut gems - ${className} below level ${min}`,
+      'gems',
+    ));
   }
   return rules;
 }
 
-function waystoneTierRules(selection: Poe2PresetSelection): Poe2Rule[] {
-  const min = WAYSTONE_MIN_TIER[selection.phase][selection.strictness];
-  if (min <= 0) return [];
-  return [
-    {
-      action: 'Show',
-      conditions: [
-        { condition: 'Class', operator: '==', value: 'Waystones' },
-        { condition: 'WaystoneTier', operator: '>=', value: min },
-      ],
-      styles: stylesFor('waystone-high', selection),
-    },
-    {
-      action: 'Hide',
-      conditions: [
-        { condition: 'Class', operator: '==', value: 'Waystones' },
-        { condition: 'WaystoneTier', operator: '<=', value: min - 1 },
-      ],
-      styles: [],
-    },
-  ];
+function waystoneTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  const min = Math.max(1, WAYSTONE_MIN_TIER[selection.phase][selection.strictness]);
+  const rules: LabeledPoe2Rule[] = [];
+  const showBand = (
+    label: string,
+    minTier: number,
+    maxTier: number | undefined,
+    priority: string,
+    rarity?: 'Rare' | 'Normal',
+  ) => {
+    if (maxTier !== undefined && minTier > maxTier) return;
+    rules.push(presetRule(
+      {
+        action: 'Show',
+        conditions: [
+          { condition: 'Class', operator: '==', value: 'Waystones' },
+          ...(rarity ? [{ condition: 'Rarity' as const, operator: '==' as const, value: rarity }] : []),
+          { condition: 'WaystoneTier', operator: '>=', value: minTier },
+          ...(maxTier !== undefined
+            ? [{ condition: 'WaystoneTier' as const, operator: '<=' as const, value: maxTier }]
+            : []),
+        ],
+        styles: stylesFor(priority, selection),
+      },
+      label,
+      'maps',
+    ));
+  };
+
+  if (min > 1) {
+    rules.push(presetRule(
+      {
+        action: 'Hide',
+        conditions: [
+          { condition: 'Class', operator: '==', value: 'Waystones' },
+          { condition: 'WaystoneTier', operator: '<=', value: min - 1 },
+        ],
+        styles: [],
+      },
+      `Waystones - below tier ${min}`,
+      'maps',
+    ));
+  }
+  if (selection.phase === 'maps' && selection.strictness !== 'soft') {
+    rules.push(presetRule(
+      {
+        action: 'Hide',
+        conditions: [
+          { condition: 'Class', operator: '==', value: 'Waystones' },
+          { condition: 'Rarity', operator: '==', value: 'Normal' },
+        ],
+        styles: [],
+      },
+      'Waystones - normal maps hidden',
+      'maps',
+    ));
+  }
+
+  if (selection.phase === 'maps' && selection.strictness !== 'soft') {
+    showBand('Waystones - tier 1-4 reduced', 1, 4, 'waystones-white-small');
+    showBand('Waystones - tier 5', 5, 5, 'waystones-white');
+  } else if (min <= 5) {
+    showBand(`Waystones - tier ${min}-5`, min, 5, 'waystones-white');
+  }
+  if (min <= 10) {
+    const from = Math.max(min, 6);
+    showBand(`Waystones - tier ${from}-10`, from, 10, 'waystones-yellow');
+  }
+  if (min <= 15) {
+    const from = Math.max(min, 11);
+    showBand(`Waystones - tier ${from}-15`, from, 15, 'waystones-red');
+  }
+  if (min <= 16) {
+    const from = Math.max(min, 16);
+    if (min <= 16) {
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'Class', operator: '==', value: 'Waystones' },
+            { condition: 'Rarity', operator: '==', value: 'Rare' },
+            { condition: 'WaystoneTier', operator: '>=', value: from },
+          ],
+          styles: stylesFor('waystones-t16-rare', selection),
+        },
+        'Waystones - tier 16+ rare',
+        'maps',
+      ));
+    }
+    showBand(`Waystones - tier ${from}+`, from, undefined, 'waystones-t16');
+  }
+  return rules;
 }
 
 /**
@@ -611,9 +890,9 @@ function gearMatrixRules(
   selection: Poe2PresetSelection,
   equipment: readonly string[],
   { sockets = true, tags = [] }: { sockets?: boolean; tags?: readonly string[] } = {},
-): Poe2Rule[] {
+): LabeledPoe2Rule[] {
   const gate = GEAR_GATES[selection.phase][selection.strictness];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   const tagSets = tags.length > 0 ? tags.map(tagConditions) : [[]];
   for (const defence of tagSets) {
     for (const className of equipment) {
@@ -622,45 +901,61 @@ function gearMatrixRules(
         ['Magic', gate.magic, 'magic'],
         ['Normal', gate.normal, 'normal'],
       ] as const) {
-        rules.push({
-          action: 'Show',
-          conditions: [
-            ...defence,
-            { condition: 'Class', operator: '==', value: className },
-            { condition: 'Rarity', operator: '==', value: rarity },
-            { condition: 'ItemLevel', operator: '>=', value: minLevel },
-          ],
-          styles: stylesFor(gearStylePriority(className, kind), selection),
-        });
+        rules.push(presetRule(
+          {
+            action: 'Show',
+            conditions: [
+              ...defence,
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'Rarity', operator: '==', value: rarity },
+              { condition: 'ItemLevel', operator: '>=', value: minLevel },
+            ],
+            styles: stylesFor(gearStylePriority(className, kind), selection),
+          },
+          `Gear - ${className} ${rarity} ilvl ${minLevel}+`,
+          'gear',
+        ));
       }
-      rules.push({
-        action: 'Show',
-        conditions: [
-          ...defence,
-          { condition: 'Class', operator: '==', value: className },
-          { condition: 'Rarity', operator: '==', value: 'Unique' },
-        ],
-        styles: stylesFor(gearStylePriority(className, 'unique'), selection),
-      });
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            ...defence,
+            { condition: 'Class', operator: '==', value: className },
+            { condition: 'Rarity', operator: '==', value: 'Unique' },
+          ],
+          styles: stylesFor(gearStylePriority(className, 'unique'), selection),
+        },
+        `Gear - ${className} unique`,
+        'gear',
+      ));
       if (sockets) {
-        rules.push({
-          action: 'Show',
-          conditions: [
-            ...defence,
-            { condition: 'Class', operator: '==', value: className },
-            { condition: 'Sockets', operator: '>=', value: 3 },
-          ],
-          styles: stylesFor('gear-sockets', selection),
-        });
-        rules.push({
-          action: 'Show',
-          conditions: [
-            ...defence,
-            { condition: 'Class', operator: '==', value: className },
-            { condition: 'Sockets', operator: '>=', value: 2 },
-          ],
-          styles: stylesFor('gear-sockets', selection),
-        });
+        rules.push(presetRule(
+          {
+            action: 'Show',
+            conditions: [
+              ...defence,
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'Sockets', operator: '>=', value: 3 },
+            ],
+            styles: stylesFor('gear-sockets', selection),
+          },
+          `Gear - ${className} 3+ sockets`,
+          'gear',
+        ));
+        rules.push(presetRule(
+          {
+            action: 'Show',
+            conditions: [
+              ...defence,
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'Sockets', operator: '>=', value: 2 },
+            ],
+            styles: stylesFor('gear-sockets', selection),
+          },
+          `Gear - ${className} 2+ sockets`,
+          'gear',
+        ));
       }
     }
   }
@@ -676,32 +971,36 @@ function campaignGearBandRules(
   selection: Poe2PresetSelection,
   equipment: readonly string[],
   { tags = [] }: { tags?: readonly string[] } = {},
-): Poe2Rule[] {
+): LabeledPoe2Rule[] {
   if (selection.phase !== 'campaign' || selection.mode === 'from-scratch') return [];
   const bands = [
     { min: 0, max: 9, rarities: ['Normal', 'Magic'] as const },
     { min: 10, max: 19, rarities: ['Magic'] as const },
   ];
   const tagSets = tags.length > 0 ? tags.map(tagConditions) : [[]];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const defence of tagSets) {
     for (const className of equipment) {
       for (const band of bands) {
         for (const rarity of band.rarities) {
-          rules.push({
-            action: 'Show',
-            conditions: [
-              ...defence,
-              { condition: 'AreaLevel', operator: '>=', value: band.min },
-              { condition: 'AreaLevel', operator: '<=', value: band.max },
-              { condition: 'Class', operator: '==', value: className },
-              { condition: 'Rarity', operator: '==', value: rarity },
-            ],
-            styles: stylesFor(
-              gearStylePriority(className, rarity === 'Magic' ? 'magic' : 'normal'),
-              selection,
-            ),
-          });
+          rules.push(presetRule(
+            {
+              action: 'Show',
+              conditions: [
+                ...defence,
+                { condition: 'AreaLevel', operator: '>=', value: band.min },
+                { condition: 'AreaLevel', operator: '<=', value: band.max },
+                { condition: 'Class', operator: '==', value: className },
+                { condition: 'Rarity', operator: '==', value: rarity },
+              ],
+              styles: stylesFor(
+                gearStylePriority(className, rarity === 'Magic' ? 'magic' : 'normal'),
+                selection,
+              ),
+            },
+            `Leveling gear - ${className} ${rarity} area ${band.min}-${band.max}`,
+            'gear',
+          ));
         }
       }
     }
@@ -712,49 +1011,62 @@ function campaignGearBandRules(
 function gearJunkRules(
   selection: Poe2PresetSelection,
   groups: readonly { classes: readonly string[]; tags?: readonly string[] }[],
-): Poe2Rule[] {
+): LabeledPoe2Rule[] {
   const gate = GEAR_GATES[selection.phase][selection.strictness];
   if (gate.normal <= 1) return [];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const { classes, tags = [] } of groups) {
     const tagSets = tags.length > 0 ? tags.map(tagConditions) : [[]];
     for (const defence of tagSets) {
       for (const className of classes) {
-        rules.push({
-          action: 'Hide',
-          conditions: [
-            ...defence,
-            { condition: 'Class', operator: '==', value: className },
-            { condition: 'ItemLevel', operator: '<=', value: gate.normal - 1 },
-          ],
-          styles: [],
-        });
+        rules.push(presetRule(
+          {
+            action: 'Hide',
+            conditions: [
+              ...defence,
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'ItemLevel', operator: '<=', value: gate.normal - 1 },
+            ],
+            styles: [],
+          },
+          `Junk gear - ${className} ilvl <=${gate.normal - 1}`,
+          'junk',
+        ));
       }
     }
   }
   return rules;
 }
 
-function gearDefenceHides(classes: readonly string[]): Poe2Rule[] {
-  return classes.map((className) => ({
-    action: 'Hide',
-    conditions: [{ condition: 'Class', operator: '==', value: className }],
-    styles: [],
-  }));
+function gearDefenceHides(classes: readonly string[]): LabeledPoe2Rule[] {
+  return classes.map((className) =>
+    presetRule(
+      {
+        action: 'Hide',
+        conditions: [{ condition: 'Class', operator: '==', value: className }],
+        styles: [],
+      },
+      `Unused defence - ${className}`,
+      'junk',
+    ));
 }
 
-function excludedBaseRules(focus: GearFocus): Poe2Rule[] {
-  const rules: Poe2Rule[] = [];
+function excludedBaseRules(focus: GearFocus): LabeledPoe2Rule[] {
+  const rules: LabeledPoe2Rule[] = [];
   for (const baseType of focus.excludedBases) {
     for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
-      rules.push({
-        action: 'Hide',
-        conditions: [
-          { condition: 'BaseType', operator: '==', value: baseType },
-          { condition: 'Rarity', operator: '==', value: rarity },
-        ],
-        styles: [],
-      });
+      rules.push(presetRule(
+        {
+          action: 'Hide',
+          conditions: [
+            { condition: 'BaseType', operator: '==', value: baseType },
+            { condition: 'Rarity', operator: '==', value: rarity },
+          ],
+          styles: [],
+        },
+        `Excluded base - ${baseType} ${rarity}`,
+        'junk',
+      ));
     }
   }
   return rules;
@@ -767,18 +1079,22 @@ function excludedBaseRules(focus: GearFocus): Poe2Rule[] {
  * whose fixed granted skill is not a minion skill, except the bases hidden at
  * every rarity by `excludedBases`.
  */
-function excludedMagicBaseRules(focus: GearFocus): Poe2Rule[] {
-  const rules: Poe2Rule[] = [];
+function excludedMagicBaseRules(focus: GearFocus): LabeledPoe2Rule[] {
+  const rules: LabeledPoe2Rule[] = [];
   for (const baseType of focus.excludedMagicBases) {
     for (const rarity of ['Normal', 'Magic'] as const) {
-      rules.push({
-        action: 'Hide',
-        conditions: [
-          { condition: 'BaseType', operator: '==', value: baseType },
-          { condition: 'Rarity', operator: '==', value: rarity },
-        ],
-        styles: [],
-      });
+      rules.push(presetRule(
+        {
+          action: 'Hide',
+          conditions: [
+            { condition: 'BaseType', operator: '==', value: baseType },
+            { condition: 'Rarity', operator: '==', value: rarity },
+          ],
+          styles: [],
+        },
+        `Excluded base (rare kept) - ${baseType} ${rarity}`,
+        'junk',
+      ));
     }
   }
   return rules;
@@ -788,29 +1104,33 @@ function baseCampaignGearBandRules(
   selection: Poe2PresetSelection,
   bases: readonly string[],
   styleClass: string,
-): Poe2Rule[] {
+): LabeledPoe2Rule[] {
   if (selection.phase !== 'campaign' || selection.mode === 'from-scratch') return [];
   const bands = [
     { min: 0, max: 9, rarities: ['Normal', 'Magic'] as const },
     { min: 10, max: 19, rarities: ['Magic'] as const },
   ];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const base of bases) {
     for (const band of bands) {
       for (const rarity of band.rarities) {
-        rules.push({
-          action: 'Show',
-          conditions: [
-            { condition: 'BaseType', operator: '==', value: base },
-            { condition: 'AreaLevel', operator: '>=', value: band.min },
-            { condition: 'AreaLevel', operator: '<=', value: band.max },
-            { condition: 'Rarity', operator: '==', value: rarity },
-          ],
-          styles: stylesFor(
-            gearStylePriority(styleClass, rarity === 'Magic' ? 'magic' : 'normal'),
-            selection,
-          ),
-        });
+        rules.push(presetRule(
+          {
+            action: 'Show',
+            conditions: [
+              { condition: 'BaseType', operator: '==', value: base },
+              { condition: 'AreaLevel', operator: '>=', value: band.min },
+              { condition: 'AreaLevel', operator: '<=', value: band.max },
+              { condition: 'Rarity', operator: '==', value: rarity },
+            ],
+            styles: stylesFor(
+              gearStylePriority(styleClass, rarity === 'Magic' ? 'magic' : 'normal'),
+              selection,
+            ),
+          },
+          `Leveling gear - ${base} ${rarity} area ${band.min}-${band.max}`,
+          'gear',
+        ));
       }
     }
   }
@@ -821,44 +1141,78 @@ function baseGearMatrixRules(
   selection: Poe2PresetSelection,
   bases: readonly string[],
   styleClass: string,
-): Poe2Rule[] {
+): LabeledPoe2Rule[] {
   const gate = GEAR_GATES[selection.phase][selection.strictness];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   for (const base of bases) {
     for (const [rarity, minLevel, kind] of [
       ['Rare', gate.rare, 'rare'],
       ['Magic', gate.magic, 'magic'],
       ['Normal', gate.normal, 'normal'],
     ] as const) {
-      rules.push({
-        action: 'Show',
-        conditions: [
-          { condition: 'BaseType', operator: '==', value: base },
-          { condition: 'Rarity', operator: '==', value: rarity },
-          { condition: 'ItemLevel', operator: '>=', value: minLevel },
-        ],
-        styles: stylesFor(gearStylePriority(styleClass, kind), selection),
-      });
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'BaseType', operator: '==', value: base },
+            { condition: 'Rarity', operator: '==', value: rarity },
+            { condition: 'ItemLevel', operator: '>=', value: minLevel },
+          ],
+          styles: stylesFor(gearStylePriority(styleClass, kind), selection),
+        },
+        `Gear - ${base} ${rarity} ilvl ${minLevel}+`,
+        'gear',
+      ));
     }
     for (const sockets of [3, 2] as const) {
-      rules.push({
-        action: 'Show',
-        conditions: [
-          { condition: 'BaseType', operator: '==', value: base },
-          { condition: 'Sockets', operator: '>=', value: sockets },
-        ],
-        styles: stylesFor('gear-sockets', selection),
-      });
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'BaseType', operator: '==', value: base },
+            { condition: 'Sockets', operator: '>=', value: sockets },
+          ],
+          styles: stylesFor('gear-sockets', selection),
+        },
+        `Gear - ${base} ${sockets}+ sockets`,
+        'gear',
+      ));
     }
   }
   return rules;
 }
 
+const PRIORITY_LABELS: Record<string, string> = {
+  'known-currency-bases': 'Valuable currency',
+  'abyss-currency-gnawed': 'Abyss currency (gnawed)',
+  'abyss-currency-preserved': 'Abyss currency (preserved)',
+  'abyss-currency-ancient': 'Abyss currency (ancient)',
+  'currency-stack-class': 'Stackable currency',
+  'skill-gem-materials': 'Uncut gems',
+  socketables: 'Socketables',
+  waystones: 'Waystones',
+  'quest-items': 'Quest items',
+  'gear-focus': 'Build gear',
+};
+
+const PRIORITY_SECTIONS: Record<string, RuleSection> = {
+  'known-currency-bases': 'currency',
+  'abyss-currency-gnawed': 'currency',
+  'abyss-currency-preserved': 'currency',
+  'abyss-currency-ancient': 'currency',
+  'currency-stack-class': 'currency',
+  'skill-gem-materials': 'gems',
+  socketables: 'currency',
+  waystones: 'maps',
+  'quest-items': 'quest',
+  'gear-focus': 'gear',
+};
+
 /** Combines the authored matrix with a final safety show for unlisted drops. */
-export function buildPoe2Preset(
+function buildLabeledPoe2Preset(
   selection: Poe2PresetSelection,
   buildFocus?: Poe2BuildFilterFocus,
-): Poe2Filter {
+): { rules: LabeledPoe2Rule[] } {
   if (!catalogue.phases.some(({ id }) => id === selection.phase)) {
     throw new Error(`Unknown PoE 2 preset phase: ${selection.phase}`);
   }
@@ -875,7 +1229,7 @@ export function buildPoe2Preset(
     !(SHIELD_CLASSES as readonly string[]).includes(className),
   );
   const equipment = [...focus.weaponClasses, ...otherOffhand];
-  const rules: Poe2Rule[] = [];
+  const rules: LabeledPoe2Rule[] = [];
   const priorityById = new Map(
     catalogue.visibility.priorities.map((priority) => [priority.id, priority]),
   );
@@ -884,22 +1238,34 @@ export function buildPoe2Preset(
     if (!priority) return;
     const classes = priority.familySpecific ? equipment : priority.condition?.classes ?? [];
     const baseTypes = orderedBaseTypes(priority, selection);
+    const label = PRIORITY_LABELS[id] ?? id;
+    const section = PRIORITY_SECTIONS[id] ?? 'gear';
     for (const [condition, names] of [
       ['BaseType', baseTypes],
       ['Class', classes],
     ] as const) {
       for (const value of names) {
-        rules.push({
-          action: 'Show',
-          conditions: [{ condition, operator: '==', value }],
-          styles: stylesFor(priority.id, selection),
-        });
+        const comment = label.toLowerCase() === value.toLowerCase()
+          ? label
+          : `${label} - ${value}`;
+        rules.push(presetRule(
+          {
+            action: 'Show',
+            conditions: [{ condition, operator: '==', value }],
+            styles: stylesFor(priority.id, selection),
+          },
+          comment,
+          section,
+        ));
       }
     }
   };
 
   rules.push(...goldRules(selection));
   rules.push(...currencyTierRules(selection));
+  rules.push(...essenceRules(selection));
+  rules.push(...lowCurrencyRules(selection));
+  rules.push(...leagueRules(selection));
   pushPriority('abyss-currency-gnawed');
   pushPriority('abyss-currency-preserved');
   pushPriority('abyss-currency-ancient');
@@ -968,30 +1334,61 @@ export function buildPoe2Preset(
     for (const className of hiddenClasses) {
       if (!baseSelection && usedClasses.has(className)) continue;
       for (const rarity of ['Magic', 'Normal', 'Rare'] as const) {
-        rules.push({
-          action: 'Hide',
-          conditions: [
-            { condition: 'Class', operator: '==', value: className },
-            { condition: 'Rarity', operator: '==', value: rarity },
-          ],
-          styles: [],
-        });
+        rules.push(presetRule(
+          {
+            action: 'Hide',
+            conditions: [
+              { condition: 'Class', operator: '==', value: className },
+              { condition: 'Rarity', operator: '==', value: rarity },
+            ],
+            styles: [],
+          },
+          `Unused class - ${className} ${rarity}`,
+          'junk',
+        ));
       }
     }
   }
   pushPriority('gear-focus');
-  rules.push({
-    action: 'Show',
-    conditions: [{ condition: 'Rarity', operator: '==', value: 'Unique' }],
-    styles: stylesFor('gear-unique', selection),
-  });
+  rules.push(presetRule(
+    {
+      action: 'Show',
+      conditions: [{ condition: 'Rarity', operator: '==', value: 'Unique' }],
+      styles: stylesFor('gear-unique', selection),
+    },
+    'Uniques - any item',
+    'uniques',
+  ));
   if (focus.armourTags.length > 0 || focus.shieldTags.length > 0) {
     rules.push(...gearDefenceHides([...ARMOUR_CLASSES, ...shieldClasses]));
   }
-  rules.push({
-    action: 'Show',
-    conditions: [],
-    styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }],
-  });
+  rules.push(presetRule(
+    {
+      action: 'Show',
+      conditions: [],
+      styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }],
+    },
+    'Everything else',
+    'custom',
+  ));
   return { rules };
+}
+
+/** UI labels and sections for the generated preset rules, keyed by index. */
+export function buildPoe2PresetWithMeta(
+  selection: Poe2PresetSelection,
+  buildFocus?: Poe2BuildFilterFocus,
+): { rules: Poe2Rule[]; ruleMeta: Poe2PresetRuleMeta[] } {
+  const labeled = buildLabeledPoe2Preset(selection, buildFocus).rules;
+  return {
+    rules: labeled.map(({ comment: _comment, section: _section, ...rule }) => rule),
+    ruleMeta: labeled.map(({ comment, section }) => ({ comment, section })),
+  };
+}
+
+export function buildPoe2Preset(
+  selection: Poe2PresetSelection,
+  buildFocus?: Poe2BuildFilterFocus,
+): Poe2Filter {
+  return { rules: buildPoe2PresetWithMeta(selection, buildFocus).rules };
 }

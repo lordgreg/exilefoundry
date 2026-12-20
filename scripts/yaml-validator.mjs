@@ -35,6 +35,7 @@ for (const directory of [
 const readJson = (path) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
 const readYaml = (path) => parse(readFileSync(resolve(ROOT, path), 'utf8'));
 const validators = new Map();
+const poe1GuidePath = /^src\/builds-poe1\/[^/]+\.json$/;
 const poe2GuidePath = /^src\/builds-poe2\/[^/]+\.json$/;
 
 function compile(key, schema, engine = ajv) {
@@ -73,7 +74,7 @@ function schemaFor(path) {
     'src/presets/poe2/league.yaml': 'build-poe2-league',
   };
   if (exact[path]) return `src/schema/${exact[path]}.schema.json`;
-  if (/^src\/builds-poe1\/[^/]+\.yaml$/.test(path) || poe2GuidePath.test(path)) {
+  if (poe1GuidePath.test(path) || poe2GuidePath.test(path)) {
     return 'src/schema/guide.schema.json';
   }
   return undefined;
@@ -122,7 +123,9 @@ for (const file of files.sort()) {
   const validate = compile(schemaPath, readJson(schemaPath));
   checked.push(path);
   if (!validate(data)) failures.push(fail(path, validate.errors));
-  else if (poe2GuidePath.test(path) && data.game !== 'poe2') {
+  else if (poe1GuidePath.test(path) && data.game !== 'poe1') {
+    failures.push(`${path}: game must be poe1`);
+  } else if (poe2GuidePath.test(path) && data.game !== 'poe2') {
     failures.push(`${path}: game must be poe2`);
   }
 }

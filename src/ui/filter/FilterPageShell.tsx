@@ -13,7 +13,7 @@ export default function FilterPageShell({
   return (
     <div className="min-h-dvh">
       <SiteHeader active="filter" game={game} />
-      <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
+      <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-28">
         {children}
       </div>
     </div>

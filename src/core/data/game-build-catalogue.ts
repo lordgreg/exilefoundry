@@ -1,5 +1,5 @@
-import index from '../../generated/poe1/builds/index.json';
 import patchFacts from '../../generated/poe1/patch-facts.json';
+import { BUILDS, BUILD_VERSION } from '../../compiled-data/builds.ts';
 import type { BuildIndexEntry } from '../builds/types.ts';
 import type { GameId } from '../games/types.ts';
 
@@ -13,8 +13,8 @@ export interface GameBuildCatalogue {
 
 const poe1Catalogue: GameBuildCatalogue = {
   gameId: 'poe1',
-  builds: index.builds as BuildIndexEntry[],
-  version: index.version,
+  builds: BUILDS,
+  version: BUILD_VERSION,
   patch: patchFacts.patch,
   patchHash: patchFacts.patchHash,
 };

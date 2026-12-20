@@ -32,7 +32,7 @@ export function coerceSelection(input: Partial<BuildSelection> = {}): BuildSelec
   }
   if (input.mode === 'build') {
     const build = getBuildEntry(input.buildId ?? '') ?? BUILDS[0];
-    if (!build) throw new Error('No build seeds are compiled');
+    if (!build) throw new Error('No builds are available');
     return {
       mode: 'build',
       buildId: build.id,
