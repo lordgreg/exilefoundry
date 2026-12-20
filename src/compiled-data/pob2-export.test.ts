@@ -111,6 +111,9 @@ describe('published PoB 2 exports', () => {
     expect(heraldExport.xml).toContain('<AttributeOverride strNodes="');
     expect(heraldExport.xml).toContain('dexNodes="');
     expect(heraldExport.xml).toContain('intNodes="');
+    expect(heraldExport.xml).toContain('variantId="PlayerDefaultDaggerDagger"');
+    expect(heraldExport.xml).toContain('skillId="MeleeDaggerDaggerPlayer"');
+    expect(heraldExport.xml).not.toContain('variantId="PlayerDefaultDagger"');
 
     const djinn = POE2_GUIDES.find((guide) => guide.id === 'djinn-minion-disciple-of-varashta')!;
     const djinnExport = await generatePob2(djinn);

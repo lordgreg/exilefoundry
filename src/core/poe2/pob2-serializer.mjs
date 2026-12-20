@@ -66,6 +66,11 @@ function selectDefaultAttackRecord(name, records, group, context) {
   const main = weaponTypeFor(context, set === 2 ? 'Weapon 1 Swap' : 'Weapon 1');
   const off = weaponTypeFor(context, set === 2 ? 'Weapon 2 Swap' : 'Weapon 2');
   const mace = (type) => typeof type === 'string' && /mace/i.test(type);
+  const dagger = (type) => typeof type === 'string' && /dagger/i.test(type);
+  if (name === 'Dagger Stab') {
+    const wanted = dagger(main) && dagger(off) ? 'PlayerDefaultDaggerDagger' : 'PlayerDefaultDagger';
+    return records.find((record) => record.variantId === wanted) ?? records[0];
+  }
   if (name === 'Mace Strike') {
     const wanted = mace(main) && mace(off)
       ? 'PlayerDefaultMaceMace'
@@ -125,7 +130,7 @@ export function buildSkillGroups(step, gemsByName, context = {}) {
         // position is the active skill; later positions are supports, matching
         // the guide and Build Planner conventions. Weapon-specific default
         // attacks choose their variant from the equipped weapon classes.
-        const defaultAttack = ['Mace Strike', 'Spear Stab', 'Quarterstaff Strike'].includes(name);
+        const defaultAttack = ['Dagger Stab', 'Mace Strike', 'Spear Stab', 'Quarterstaff Strike'].includes(name);
         const record = defaultAttack && index === 0
           ? selectDefaultAttackRecord(name, records, group, context)
           : (records.find((entry) => (index === 0 ? !entry.support : entry.support)) ?? records[0]);

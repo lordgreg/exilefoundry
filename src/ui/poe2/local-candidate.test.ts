@@ -185,10 +185,11 @@ describe('local PoE 2 filter candidate', () => {
     expect(herald.ok).toBe(true);
     if (herald.ok) {
       expect(classValues(herald.rules ?? [], 'Show')).toEqual(
-        expect.arrayContaining(['Quarterstaves', 'Two Hand Maces', 'Spears']),
+        expect.arrayContaining(['Daggers']),
       );
+      expect(classValues(herald.rules ?? [], 'Show')).not.toContain('Spears');
       expect(herald.evaluate({
-        className: 'Bucklers', baseType: 'Bladeguard Buckler', rarity: 'Rare',
+        className: 'Daggers', baseType: 'Phantom Kris', rarity: 'Rare',
         itemLevel: 90, areaLevel: 90,
       })).toMatchObject({ status: 'matched', action: 'Show' });
     }
