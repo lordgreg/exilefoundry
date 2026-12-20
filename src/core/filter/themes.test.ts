@@ -207,8 +207,8 @@ describe('rarity theme', () => {
       backgroundColor: COLORS.goldBg,
     });
     expect(styleOf(league)).toMatchObject({
-      textColor: COLORS.brown,
-      backgroundColor: [42, 26, 10, 255],
+      textColor: [255, 97, 124, 255],
+      backgroundColor: [89, 34, 43, 255],
     });
   });
 

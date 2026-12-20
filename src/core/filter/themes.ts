@@ -102,8 +102,12 @@ const BACKGROUND_KINDS: { kind: StyleKind; accent: AccentKey; weight: number }[]
     { kind: 'jewel-build', accent: 'purple', weight: 0.6 },
     { kind: 'jewel-cluster', accent: 'magic', weight: 0.6 },
     { kind: 'jewel-other', accent: 'magic', weight: 0.22 },
-    { kind: 'league', accent: 'brown', weight: 0.35 },
+    { kind: 'league', accent: 'league', weight: 0.35 },
     { kind: 'currency-top', accent: 'gold', weight: 0.22 },
+    { kind: 'currency-exalted', accent: 'exalted', weight: 0.35 },
+    { kind: 'currency-chaos', accent: 'chaos', weight: 0.35 },
+    { kind: 'essence', accent: 'purple', weight: 0.35 },
+    { kind: 'vaal', accent: 'red', weight: 0.35 },
     { kind: 'abyss-currency', accent: 'green', weight: 0.28 },
     { kind: 'link', accent: 'gold', weight: 0.6 },
     { kind: 'gear-high', accent: 'gold', weight: 0.6 },
@@ -132,6 +136,10 @@ interface ThemeColors {
   magic: Color;
   pink: Color;
   brown: Color;
+  red: Color;
+  exalted: Color;
+  chaos: Color;
+  league: Color;
 }
 
 type AccentKey = keyof ThemeColors;
@@ -216,6 +224,10 @@ function buildPalette(spec: PaletteSpec): ThemePalette {
     magic: hex(spec.magic),
     pink: hex(spec.pink),
     brown: hex(spec.brown),
+    red: hex(spec.red),
+    exalted: mix(hex(spec.gold), hex(spec.unique), 0.3),
+    chaos: mix(hex(spec.unique), hex(spec.red), 0.55),
+    league: mix(hex(spec.red), hex(spec.pink), 0.3),
   };
 
   const backgrounds: Partial<Record<StyleKind, Color>> = {};
@@ -313,7 +325,6 @@ const RARITY_PALETTE = buildPalette({
     'jewel-build': '#5a1a8a',
     'jewel-cluster': '#1a3a6a',
     'jewel-other': '#141a3a',
-    league: '#2a1a0a',
     'currency-top': '#3a2600',
     link: '#8a6a00',
     'gear-high': '#8a6a00',
@@ -598,6 +609,14 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
     case 'currency-top':
     case 'currency-mid':
       return withColors(rule, palette.colors.currency, palette.colors.currency, background);
+    case 'currency-exalted':
+      return withColors(rule, palette.colors.exalted, palette.colors.exalted, background);
+    case 'currency-chaos':
+      return withColors(rule, palette.colors.chaos, palette.colors.chaos, background);
+    case 'essence':
+      return withColors(rule, palette.colors.purple, palette.colors.purple, background);
+    case 'vaal':
+      return withColors(rule, palette.colors.red, palette.colors.red, background);
     case 'abyss-currency':
       return withColors(rule, palette.colors.green, palette.colors.green, background);
     case 'card':
@@ -614,7 +633,7 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
     case 'gold':
       return withColors(rule, palette.colors.gold, palette.colors.gold, background);
     case 'league':
-      return withColors(rule, palette.colors.brown, palette.colors.brown, background);
+      return withColors(rule, palette.colors.league, palette.colors.league, background);
     case 'flask':
     case 'flask-quality':
     case 'link':
@@ -643,13 +662,14 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
         ? withColors(rule, palette.colors.gold, palette.colors.gold, background)
         : withColors(rule, palette.colors.map, palette.colors.map, background);
     case 'uniques':
-    case 'league':
       return withColors(
         rule,
         palette.colors.unique,
         palette.colors.unique,
         background,
       );
+    case 'league':
+      return withColors(rule, palette.colors.league, palette.colors.league, background);
     case 'custom': {
       // A custom rule's own colours are the user's choice; the theme only fills
       // what the rule leaves unset.
@@ -719,12 +739,22 @@ export type ThemeColorRole =
   | 'rare'
   | 'unique'
   | 'currency'
+  | 'valuable-currency'
+  | 'divine'
+  | 'exalted'
+  | 'chaos'
+  | 'essence'
+  | 'vaal'
+  | 'league'
   | 'abyss'
   | 'gold'
-  | 'valuable-currency'
   | 'card'
   | 'gem'
   | 'map'
+  | 'map-white'
+  | 'map-yellow'
+  | 'map-red'
+  | 'map-t16'
   | 'fragment'
   | 'quest'
   | 'equipment'
@@ -752,12 +782,22 @@ export function themeColors(
     abyss: { styleKind: 'abyss-currency' },
     gold: { styleKind: 'gold' },
     'valuable-currency': { styleKind: 'currency-top' },
+    divine: { styleKind: 'divine' },
+    exalted: { styleKind: 'currency-exalted' },
+    chaos: { styleKind: 'currency-chaos' },
+    essence: { styleKind: 'essence' },
+    vaal: { styleKind: 'vaal' },
+    league: { styleKind: 'league' },
     card: { section: 'currency', comment: 'Divination cards' },
     gem: { section: 'gems' },
     map: { section: 'maps' },
+    'map-white': { styleKind: 'map-white' },
+    'map-yellow': { styleKind: 'map-yellow' },
+    'map-red': { styleKind: 'map-red' },
+    'map-t16': { styleKind: 'map-t16' },
     fragment: { styleKind: 'fragment' },
     quest: { styleKind: 'quest' },
-    equipment: { styleKind: 'gear-high' },
+    equipment: {},
     fallback: {},
   };
   const rule: Rule = {
@@ -795,7 +835,9 @@ export function themePreviewColors(theme: ThemeId): readonly Color[] {
 export function allThemeStyleColors(): readonly Color[] {
   const colors = THEMES.flatMap(({ id }) =>
     (['normal', 'magic', 'rare', 'unique', 'currency', 'valuable-currency',
-      'gold', 'abyss', 'card', 'gem', 'map', 'fragment', 'quest', 'equipment', 'fallback'] as const)
+      'divine', 'exalted', 'chaos', 'essence', 'vaal', 'league', 'gold',
+      'abyss', 'card', 'gem', 'map', 'map-white', 'map-yellow', 'map-red',
+      'map-t16', 'fragment', 'quest', 'equipment', 'fallback'] as const)
       .flatMap((role) => {
         const colors = themeColors(id, role);
         return [colors.textColor, colors.borderColor, colors.backgroundColor]

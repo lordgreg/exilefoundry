@@ -53,6 +53,8 @@ Presets support **Leveling** and **Endgame** phases and **Soft**, **Strict**, an
 - **Always-shown essentials** — quest items, Labyrinth treasure keys, and veiled items are always shown.
 - **Jewels and maps** — rare jewel bases at every strictness sized by item level, cluster jewels at every rarity, one abyss jewel per family, unique maps above the tier cutoff, and Tier 16 / Nightmare maps with a large label, red star, and red beam on rare drops.
 - **Economy-aware tiers** — currency, divination card, and unique tiers refreshed daily at build time from poe.ninja data. Mirror of Kalandra and Divine Orb receive dedicated high-contrast labels while the rest of tier 1 stays calmer; Eldritch Embers and Ichors always show with orange and cyan minimap diamonds.
+- **Special drop styling** — campaign-soft gear labels grow to 44px; Chaos, Exalted and Divine Orbs get distinct 45px labels; essences, skill gems, abyss drops, Vaal Orbs and league drops get category colours, minimap icons and alerts in both games. Low-level shards and Scroll of Wisdom appear only in campaign soft.
+- **PoE 2 waystones** — use the same tier bands as PoE 1 maps (T1–5 white, T6–10 yellow, T11–15 red, T16+ red star/dark red). Campaign uses 45px with alert 2/180; Maps/Endgame use the 40px silent style. Maps Strict/Uber hide Normal-rarity waystones and show T1–T4 Magic/Rare waystones at reduced size while keeping higher tiers visible.
 
 ### Themes
 
@@ -60,11 +62,13 @@ Eight themes are available. **Rarity** is the base theme, and the other seven re
 
 ## Custom rules, saved builds, and share codes
 
-- **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them.
+- **My rules** — add custom rules on top of a locked preset using templates, quick chips, conflict warnings, and an item test box. Templates are marked **In preset** when the active phase and strictness already cover them. New rules inherit the active theme's category colours; the Style section previews an example drop label and lets you edit text, border, background, font size and sound. My rules follow the selection across phase and strictness changes.
 - **Saved builds** — save selections locally in your browser and update them in place; one global strictness setting applies across saved builds. The selection cards show how many saved filters each family, ascendancy or build has, counting saved builds plus connected-folder files by variant (including the guide default and custom copies), with a badge for current, older presets or needing attention.
 - **Share codes** — copy or import **full-build** or **rules-only** share codes, or share the URL directly (wizard state is stored in the URL hash).
 
 ## Download, copy, and folder writing
+
+- **Persistent filter footer** — shows the active filter name, filename, saved state, phase, strictness and custom-rule count, with Reset, Save and icon-only Download actions while editing.
 
 You can download the `.filter` file, copy its text, or write it directly to your Path of Exile filter folder using the File System Access API.
 

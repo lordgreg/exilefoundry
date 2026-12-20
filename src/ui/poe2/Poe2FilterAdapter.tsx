@@ -26,7 +26,6 @@ import { poe2FileSelectionId, poe2SelectionId } from '../filter/stored-filters.t
 import { poe2VariantFileName } from '../filter/filter-variants.ts';
 import FilterSummaryPanel from '../filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from '../filter/FilterSharePanel.tsx';
-import FilterMobileDownloadBar from '../filter/FilterMobileDownloadBar.tsx';
 import EconomyTierNote from '../filter/EconomyTierNote.tsx';
 import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
@@ -1005,6 +1004,19 @@ export function Poe2FilterAdapter({
                 game: file.game ?? null,
                 ambiguous: file.ambiguous ?? false,
               }]).length > 0}
+              footer={{
+                title: summary?.title ?? 'PoE 2 filter',
+                phaseLabel:
+                  catalogue.phases.find((phase) => phase.id === state.phase)
+                    ?.name ?? state.phase,
+                strictnessLabel:
+                  catalogue.strictness.find(
+                    (entry) => entry.id === state.strictness,
+                  )?.name ?? state.strictness,
+                customRuleCount: rules.length,
+                onReset: resetChanges,
+                onDownload: downloadCompiled,
+              }}
             />
           )}
 
@@ -1028,7 +1040,6 @@ export function Poe2FilterAdapter({
                 chips={[]}
                 templates={[]}
                 parseItem={parsePoe2PreviewItem}
-                defaultCustomStyle={null}
                 game="poe2"
                 themeId={state?.theme ?? DEFAULT_THEME}
               />
@@ -1069,17 +1080,6 @@ export function Poe2FilterAdapter({
             </p>
           )}
         </main>
-
-        {state && compiled?.ok && compiled.artifact && (
-          <FilterMobileDownloadBar
-            title={summary?.title ?? 'PoE 2 filter'}
-            phaseLabel={catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
-            strictnessLabel={catalogue.strictness.find((entry) => entry.id === state.strictness)?.name ?? state.strictness}
-            ruleCount={compiled.metrics?.ruleCount ?? 0}
-            busy={folder.busy}
-            onDownload={downloadCompiled}
-          />
-        )}
 
         <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-400">
           PoE 2 filter output is generated locally in your browser; item matching is not verified against the live client.

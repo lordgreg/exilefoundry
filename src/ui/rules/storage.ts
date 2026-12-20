@@ -84,6 +84,11 @@ export function loadCustomRulesWithNotices(key: string): {
   return { rules: shaped.rules, notices: shaped.notices };
 }
 
+export function listGameCustomRuleKeys(game: GameId): string[] {
+  if (game === 'poe1') return Object.keys(readAll(game));
+  return Object.keys(readOpaqueMap(game));
+}
+
 export function loadGameCustomRulesWithNotices(game: GameId, key: string): {
   rules: Rule[] | unknown[];
   notices: string[];

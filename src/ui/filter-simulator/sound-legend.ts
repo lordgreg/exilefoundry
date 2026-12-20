@@ -67,8 +67,8 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       {
         id: 'exalted',
         title: 'Exalted Orb',
-        detail: 'Dark gold label, yellow star and alert 7.',
-        icons: iconsOf(SLOT_STYLES.currencyTop),
+        detail: 'Gold-yellow label, yellow star and alert 7.',
+        icons: iconsOf(SLOT_STYLES.currencyExalted),
         sounds: [7],
       },
       {
@@ -96,9 +96,23 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       {
         id: 'chaos',
         title: 'Chaos Orb',
-        detail: 'Yellow diamond and alert 8.',
-        icons: iconsOf(SLOT_STYLES.currencyMid),
+        detail: 'Orange-red label, orange diamond and alert 8.',
+        icons: iconsOf(SLOT_STYLES.currencyChaos),
         sounds: [8],
+      },
+      {
+        id: 'vaal',
+        title: 'Vaal Orb',
+        detail: 'Red label, red diamond and alert 5.',
+        icons: iconsOf(SLOT_STYLES.vaal),
+        sounds: [5],
+      },
+      {
+        id: 'essence',
+        title: 'Essences',
+        detail: 'Purple label, purple hexagon and alert 4.',
+        icons: iconsOf(SLOT_STYLES.essence),
+        sounds: [4],
       },
       {
         id: 'eldritch-currency',
@@ -322,9 +336,9 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       {
         id: 'league',
         title: 'League drops',
-        detail: 'Brown moon, no alert, e.g. Viscera.',
-        icons: [{ size: 1, color: 'Brown', shape: 'Moon' }],
-        sounds: [],
+        detail: 'Coral-red moon and alert 4, e.g. Viscera.',
+        icons: iconsOf(SLOT_STYLES.league),
+        sounds: [4],
       },
     ],
   },

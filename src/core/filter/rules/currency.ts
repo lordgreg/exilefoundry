@@ -1,4 +1,5 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
+import { getGameBaseTypeNames } from '../../data/game-base-registry.ts';
 import type { Phase, Preset } from '../presets.ts';
 import { emittableNames } from '../rule-lists.ts';
 import {
@@ -8,6 +9,25 @@ import {
   type Rule,
   type Style,
 } from '../types.ts';
+
+const KNOWN_NAMES = new Set(getGameBaseTypeNames('poe1'));
+const ESSENCE_BASES = emittableNames(
+  [...KNOWN_NAMES]
+    .filter((name) =>
+      /^(?:(?:Muttering|Screaming|Shrieking|Deafening|Wailing|Weeping|Whispering) )?Essence of /.test(
+        name,
+      ),
+    )
+    .sort(),
+);
+const LOW_SHARDS = [
+  'Alchemy Shard',
+  'Alteration Shard',
+  'Binding Shard',
+  "Engineer's Shard",
+  'Regal Shard',
+  'Transmutation Shard',
+].filter((name) => KNOWN_NAMES.has(name));
 
 const FALLBACK_TIER_1 = [
   'Divine Orb',
@@ -145,7 +165,14 @@ const SIGNATURE_ALERTS: {
   sound: AlertSound;
   tier: 1 | 2;
   style: Style;
-  styleKind: 's-tier' | 'currency-top' | 'currency-mid' | 'chase' | 'divine';
+  styleKind:
+    | 's-tier'
+    | 'currency-top'
+    | 'currency-mid'
+    | 'currency-exalted'
+    | 'currency-chaos'
+    | 'chase'
+    | 'divine';
 }[] = [
   {
     name: 'Mirror of Kalandra',
@@ -167,45 +194,61 @@ const SIGNATURE_ALERTS: {
     name: 'Exalted Orb',
     sound: 7,
     tier: 1,
-    style: SLOT_STYLES.currencyTop,
-    styleKind: 'currency-top',
+    style: SLOT_STYLES.currencyExalted,
+    styleKind: 'currency-exalted',
   },
   {
     name: 'Chaos Orb',
     sound: 8,
     tier: 2,
-    style: SLOT_STYLES.currencyMid,
-    styleKind: 'currency-mid',
+    style: SLOT_STYLES.currencyChaos,
+    styleKind: 'currency-chaos',
   },
 ];
 
 export function currencyRules(preset: Preset, phase: Phase): Rule[] {
   const rules: Rule[] = [];
+  const campaignSoft =
+    phase === 'leveling' && preset.currency.scrollMinStack === null;
 
-  // Leveling strictness hides the vendor scrolls with the rest of tier 3, but
-  // a stack worth carrying is still shown.
-  if (preset.currency.scrollMinStack !== null) {
-    rules.push({
-      action: 'Hide',
-      comment: `Scrolls - stacks below ${preset.currency.scrollMinStack}`,
-      baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
-      stackSize: { max: preset.currency.scrollMinStack - 1 },
-    });
+  if (ESSENCE_BASES.length > 0) {
     rules.push({
       action: 'Show',
-      comment: `Scrolls - stacks of ${preset.currency.scrollMinStack}+`,
-      baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
-      stackSize: { min: preset.currency.scrollMinStack },
-      style:
-        phase === 'leveling' ? SCROLL_STYLE : SLOT_STYLES.currencyLow,
+      comment: 'Essences',
+      baseTypes: ESSENCE_BASES,
+      styleKind: 'essence',
+      style: SLOT_STYLES.essence,
     });
-  } else if (phase === 'leveling') {
+  }
+
+  if (campaignSoft) {
     rules.push({
       action: 'Show',
-      comment: 'Scrolls - all stacks',
-      baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
+      comment: 'Low shards and scrolls - campaign soft',
+      baseTypes: [...LOW_SHARDS, 'Scroll of Wisdom', 'Portal Scroll'],
       style: SCROLL_STYLE,
     });
+  } else {
+    rules.push({
+      action: 'Hide',
+      comment: 'Low shards and Scroll of Wisdom - campaign soft only',
+      baseTypes: [...LOW_SHARDS, 'Scroll of Wisdom'],
+    });
+    if (preset.currency.scrollMinStack !== null) {
+      rules.push({
+        action: 'Hide',
+        comment: `Portal Scrolls - stacks below ${preset.currency.scrollMinStack}`,
+        baseTypes: ['Portal Scroll'],
+        stackSize: { max: preset.currency.scrollMinStack - 1 },
+      });
+      rules.push({
+        action: 'Show',
+        comment: `Portal Scrolls - stacks of ${preset.currency.scrollMinStack}+`,
+        baseTypes: ['Portal Scroll'],
+        stackSize: { min: preset.currency.scrollMinStack },
+        style: phase === 'leveling' ? SCROLL_STYLE : SLOT_STYLES.currencyLow,
+      });
+    }
   }
 
   // AreaLevel is the only supported way to express these tiers. Do not use
@@ -244,6 +287,14 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
     action: 'Hide',
     comment: 'Gold - small stacks',
     baseTypes: ['Gold'],
+  });
+
+  rules.push({
+    action: 'Show',
+    comment: 'Vaal Orb',
+    baseTypes: ['Vaal Orb'],
+    styleKind: 'vaal',
+    style: SLOT_STYLES.vaal,
   });
 
   for (const entry of SIGNATURE_ALERTS) {

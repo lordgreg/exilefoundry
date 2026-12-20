@@ -3,6 +3,7 @@ import registry from '../../data/poe2-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
 import generatedBuilds from '../../../generated/poe2/filter-builds.json';
+import { poe2BaseItemNames } from '../../data/poe2-items.ts';
 import {
   compilePoe2StarterCandidate,
   matchPoe2StarterCandidate,
@@ -84,7 +85,11 @@ describe('PoE 2 preset rule composition', () => {
           const classes = conditionValues(specific, 'Class');
           const bases = conditionValues(specific, 'BaseType');
           expect(classes.every((name) => registry.classes.includes(name))).toBe(true);
-          expect(bases.every((name) => registry.bases.includes(name))).toBe(true);
+          expect(
+            bases.every((name) =>
+              registry.bases.includes(name) || poe2BaseItemNames().includes(name),
+            ),
+          ).toBe(true);
           expect(classes).toEqual(expect.arrayContaining([
             'Stackable Currency', 'Uncut Skill Gems', 'Uncut Support Gems',
             'Uncut Spirit Gems', 'Quest Items', 'Augment', 'Waystones',
@@ -570,6 +575,39 @@ describe('PoE 2 preset rule composition', () => {
       .toThrow('Unknown PoE 2 ascendancy');
   });
 
+  it('keeps T1 waystones visible in the maps phase at every strictness', () => {
+    const generated = generatedBuilds.builds.find(
+      (build) => build.id === 'minion-army-spirit-walker',
+    )!;
+    const focus = {
+      id: generated.id,
+      familyId: generated.familyId,
+      focus: generated.focus,
+    };
+    for (const strictness of ['soft', 'strict', 'uber'] as const) {
+      const filter = buildPoe2Preset(
+        {
+          mode: 'build',
+          buildId: focus.id,
+          phase: 'maps',
+          strictness,
+        },
+        focus,
+      );
+      for (const waystoneTier of [1, 4, 5, 15]) {
+        const match = matchPoe2StarterCandidate(filter, {
+          className: 'Waystones',
+          baseType: 'Waystone',
+          waystoneTier,
+        });
+        expect(
+          match.match?.action,
+          `${strictness} T${waystoneTier}`,
+        ).toBe('Show');
+      }
+    }
+  });
+
   it('keeps the Exalted Orb visible at every phase and strictness', () => {
     for (const phase of ['campaign', 'maps', 'endgame'] as const) {
       for (const strictness of ['soft', 'strict', 'uber'] as const) {
@@ -603,8 +641,12 @@ describe('PoE 2 preset rule composition', () => {
         )
         .sort();
     };
-    expect(hiddenAt('soft')).toEqual([]);
+    expect(hiddenAt('soft')).toEqual([
+      'Chance Shard',
+      'Scroll of Wisdom',
+    ]);
     expect(hiddenAt('strict')).toEqual([
+      'Chance Shard',
       'Lesser Jeweller\'s Orb',
       'Orb of Augmentation',
       'Orb of Transmutation',
@@ -613,6 +655,7 @@ describe('PoE 2 preset rule composition', () => {
     expect(hiddenAt('uber')).toEqual([
       'Arcanist\'s Etcher',
       'Artificer\'s Orb',
+      'Chance Shard',
       'Greater Orb of Augmentation',
       'Greater Orb of Transmutation',
       'Lesser Jeweller\'s Orb',
@@ -622,6 +665,84 @@ describe('PoE 2 preset rule composition', () => {
       'Regal Orb',
       'Scroll of Wisdom',
     ]);
+  });
+
+  it('shows essences with a distinct style and hides low shards outside campaign soft', () => {
+    const campaign = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'campaign',
+      strictness: 'soft',
+      theme: 'rarity',
+    });
+    const essence = matchPoe2StarterCandidate(campaign, {
+      className: 'Stackable Currency',
+      baseType: 'Essence of the Body',
+    });
+    expect(essence.match?.action).toBe('Show');
+    expect(campaign.rules[essence.match!.ruleIndex]?.styles).toContainEqual({
+      action: 'SetTextColor',
+      values: themeColors('rarity', 'essence').textColor,
+    });
+    const lowShard = matchPoe2StarterCandidate(campaign, {
+      className: 'Stackable Currency',
+      baseType: 'Alchemy Shard',
+    });
+    expect(lowShard.match?.action).toBe('Show');
+
+    for (const phase of ['maps', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        const filter = buildPoe2Preset({
+          mode: 'from-scratch',
+          phase,
+          strictness,
+        });
+        for (const baseType of ['Alchemy Shard', 'Scroll of Wisdom']) {
+          expect(
+            matchPoe2StarterCandidate(filter, {
+              className: 'Stackable Currency',
+              baseType,
+            }).match?.action,
+            `${phase}/${strictness} ${baseType}`,
+          ).toBe('Hide');
+        }
+      }
+    }
+  });
+
+  it('reduces T1-4 waystones and hides normal waystones in strict maps', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'rarity',
+    });
+    const normalT1 = matchPoe2StarterCandidate(filter, {
+      className: 'Waystones',
+      baseType: 'Waystone',
+      rarity: 'Normal',
+      waystoneTier: 1,
+    });
+    expect(normalT1.match?.action).toBe('Hide');
+
+    const magicT1 = matchPoe2StarterCandidate(filter, {
+      className: 'Waystones',
+      baseType: 'Waystone',
+      rarity: 'Magic',
+      waystoneTier: 1,
+    });
+    expect(magicT1.match?.action).toBe('Show');
+    expect(filter.rules[magicT1.match!.ruleIndex]?.styles).toContainEqual({
+      action: 'SetFontSize',
+      values: [34],
+    });
+
+    const rareT10 = matchPoe2StarterCandidate(filter, {
+      className: 'Waystones',
+      baseType: 'Waystone',
+      rarity: 'Rare',
+      waystoneTier: 10,
+    });
+    expect(rareT10.match?.action).toBe('Show');
   });
 
   it('uses the selected league economy order and applies the selected theme', () => {
@@ -634,12 +755,20 @@ describe('PoE 2 preset rule composition', () => {
     const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = conditionValues(current.rules, 'BaseType');
     const standardCurrency = conditionValues(standard.rules, 'BaseType');
-    const currencyTiers = Object.keys(economy.tiers.currency);
+    const currencyTiers = Object.keys(economy.tiers.currency).filter(
+      (name) => name !== 'Chance Shard' && name !== 'Scroll of Wisdom',
+    );
     // Five Gold bands plus their Gold-only fallback precede the currency tiers.
     expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);
-    expect(currentCurrency.slice(6, 6 + currencyTiers.length)).toEqual(currencyTiers);
-    // The abyss desecration bases follow the economy tiers with the green role.
-    expect(currentCurrency.slice(6 + currencyTiers.length)).toEqual([
+    const afterGold = currentCurrency.slice(6);
+    expect(afterGold).toEqual(
+      expect.arrayContaining(['Chance Shard', 'Scroll of Wisdom']),
+    );
+    const tierPositions = currencyTiers.map((name) => afterGold.indexOf(name));
+    expect(tierPositions.every((index) => index >= 0)).toBe(true);
+    expect(tierPositions).toEqual([...tierPositions].sort((a, b) => a - b));
+    // The abyss desecration bases follow the currency/essence/league rules with the green role.
+    const abyssBases = [
       'Gnawed Collarbone',
       'Gnawed Jawbone',
       'Gnawed Rib',
@@ -651,7 +780,10 @@ describe('PoE 2 preset rule composition', () => {
       'Ancient Collarbone',
       'Ancient Jawbone',
       'Ancient Rib',
-    ]);
+    ];
+    const abyssPositions = abyssBases.map((name) => afterGold.indexOf(name));
+    expect(abyssPositions.every((index) => index >= 0)).toBe(true);
+    expect(abyssPositions).toEqual([...abyssPositions].sort((a, b) => a - b));
     expect(standardCurrency).toEqual(currentCurrency);
     for (const { id } of THEMES) {
       const filter = buildPoe2Preset({ ...shared, theme: id });
@@ -660,7 +792,7 @@ describe('PoE 2 preset rule composition', () => {
           condition === 'BaseType' && value === 'Divine Orb',
         ),
       );
-      const expected = themeColors(id, 'valuable-currency');
+      const expected = themeColors(id, 'divine');
       expect(currency?.styles).toContainEqual({
         action: 'SetTextColor',
         values: expected.textColor,

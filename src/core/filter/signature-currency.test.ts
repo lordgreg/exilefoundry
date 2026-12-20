@@ -57,11 +57,31 @@ describe('signature currency', () => {
     expect(filter.text).toContain('MinimapIcon 2 Yellow Star');
   });
 
-  it('keeps the other tier-1 orbs on the darker shared label', () => {
+  it('gives Exalted a gold label, size 45 and its own alert', () => {
     const exalted = rule('Exalted Orb - alert');
-    expect(exalted?.styleKind).toBe('currency-top');
-    expect(exalted?.style?.backgroundColor).toEqual([58, 38, 0, 255]);
-    expect(exalted?.style?.textColor).toEqual([217, 178, 106, 255]);
-    expect(exalted?.style?.playEffect).toBeUndefined();
+    expect(exalted?.styleKind).toBe('currency-exalted');
+    expect(exalted?.style?.backgroundColor).toEqual([80, 61, 26, 255]);
+    expect(exalted?.style?.textColor).toEqual([228, 174, 74, 255]);
+    expect(exalted?.style?.fontSize).toBe(45);
+    expect(exalted?.style?.alertSound).toBe(7);
+    expect(exalted?.style?.minimapIcon).toEqual({
+      size: 2,
+      color: 'Yellow',
+      shape: 'Star',
+    });
+  });
+
+  it('gives Chaos and Vaal distinct orange-red and red labels', () => {
+    const chaos = rule('Chaos Orb - alert');
+    expect(chaos?.styleKind).toBe('currency-chaos');
+    expect(chaos?.style?.textColor).toEqual([255, 125, 51, 255]);
+    expect(chaos?.style?.fontSize).toBe(45);
+    expect(chaos?.style?.alertSound).toBe(8);
+
+    const vaal = rule('Vaal Orb');
+    expect(vaal?.styleKind).toBe('vaal');
+    expect(vaal?.style?.textColor).toEqual([255, 92, 92, 255]);
+    expect(vaal?.style?.borderColor).toEqual([255, 92, 92, 255]);
+    expect(vaal?.style?.fontSize).toBe(42);
   });
 });

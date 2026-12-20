@@ -43,6 +43,36 @@ describe('PoE 2 My rules', () => {
     expect(data.has('exilefoundry.custom-rules.v2')).toBe(false);
   });
 
+  it('keeps My rules when only phase or strictness changes', () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
+    expect(savePoe2Rules(crossbow, rules)).toEqual({ ok: true });
+    for (const phase of ['campaign', 'maps', 'endgame'] as const) {
+      for (const strictness of ['soft', 'strict', 'uber'] as const) {
+        expect(
+          loadPoe2Rules({ ...crossbow, phase, strictness }).rules,
+          `${phase}/${strictness}`,
+        ).toEqual(rules);
+      }
+    }
+  });
+
+  it('migrates legacy phase/strictness-scoped rules to the selection key', () => {
+    const rules = [{ action: 'Show' as const, Class: 'Crossbows' }];
+    const legacyKey = 'poe2:family:crossbow:endgame:soft';
+    data.set(
+      'exilefoundry.custom-rules.v2.poe2',
+      JSON.stringify({ [legacyKey]: rules }),
+    );
+    const loaded = loadPoe2Rules({ ...crossbow, strictness: 'strict' });
+    expect(loaded.rules).toEqual(rules);
+    expect(
+      JSON.parse(data.get('exilefoundry.custom-rules.v2.poe2') ?? '{}'),
+    ).toEqual({ 'poe2:family:crossbow': rules });
+  });
+
   it('keeps PoE 1 rules separate even for the same human-readable selection', () => {
     saveCustomRules(poe2SelectionKey(crossbow), [
       { action: 'Show', id: 'poe1-rule' },

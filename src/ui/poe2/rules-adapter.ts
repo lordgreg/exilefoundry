@@ -198,6 +198,10 @@ function compactRange(range: Range | undefined): Range | undefined {
 
 export function ruleFromPoe2MyRule(rule: Poe2MyRule, index: number): Rule {
   const actions = rule.appearance ? getPoe2CandidateAppearance(rule.appearance) : undefined;
+  const style =
+    rule.action === 'Show'
+      ? rule.style ?? (actions ? styleFromPoe2(actions) : undefined)
+      : undefined;
   return {
     action: rule.action,
     id: `poe2-my-${index}`,
@@ -214,7 +218,7 @@ export function ruleFromPoe2MyRule(rule: Poe2MyRule, index: number): Rule {
     ),
     ...(rule.continue ? { continue: true } : {}),
     ...(rule.disabled ? { disabled: true } : {}),
-    ...(actions && rule.action === 'Show' ? { style: styleFromPoe2(actions) } : {}),
+    ...(style ? { style } : {}),
   };
 }
 
@@ -258,12 +262,10 @@ function rulesToPoe2MyRules(rules: readonly Rule[]): {
     }
     const appearance =
       rule.action === 'Hide' ? undefined : appearanceForStyle(rule.style);
-    if (appearance === null) {
-      return {
-        rules: [],
-        error: 'PoE 2 My rules only support a candidate appearance preset.',
-      };
-    }
+    const style =
+      rule.action === 'Show' && rule.style && appearance === null
+        ? rule.style
+        : undefined;
     const comment = rule.comment?.trim();
     const classOptions = classes.length > 0 ? classes : [undefined];
     const baseOptions = bases.length > 0 ? bases : [undefined];
@@ -279,6 +281,7 @@ function rulesToPoe2MyRules(rules: readonly Rule[]): {
           ...(rule.continue ? { continue: true } : {}),
           ...(rule.disabled ? { disabled: true } : {}),
           ...(comment ? { comment } : {}),
+          ...(style ? { style } : {}),
           ...(appearance ? { appearance } : {}),
         };
         const validation = validatePoe2MyRules([candidate]);

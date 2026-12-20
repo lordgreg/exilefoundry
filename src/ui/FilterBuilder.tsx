@@ -37,7 +37,6 @@ import FilterSelectionControls from './filter/FilterSelectionControls.tsx';
 import EconomyTierNote from './filter/EconomyTierNote.tsx';
 import FilterSummaryPanel from './filter/FilterSummaryPanel.tsx';
 import FilterSharePanel from './filter/FilterSharePanel.tsx';
-import FilterMobileDownloadBar from './filter/FilterMobileDownloadBar.tsx';
 export { default as EconomyTierNote } from './filter/EconomyTierNote.tsx';
 import { FilterPageHeader } from './FilterPageHeader.tsx';
 import { InstallInstructions } from './InstallInstructions.tsx';
@@ -868,6 +867,21 @@ function FilterPageBody({
                 if (activeBuildId === id) setActiveBuildId(null);
                 setStoredRevision((revision) => revision + 1);
               }}
+              footer={{
+                title,
+                phaseLabel:
+                  state.mode === 'scratch'
+                    ? state.scratchStart === 'hide'
+                      ? 'Hide everything'
+                      : 'Show everything'
+                    : state.phase === 'leveling'
+                      ? 'Leveling'
+                      : 'Endgame',
+                strictnessLabel: STRICTNESS_LABELS_PUBLIC[state.strictness],
+                customRuleCount: customRules.length,
+                onReset: resetChanges,
+                onDownload: () => void download(),
+              }}
             />
 
             <AdvancedRules
@@ -896,17 +910,6 @@ function FilterPageBody({
           fileName={resolvedFileName || undefined}
         />
       </main>
-
-      {filter && (
-        <FilterMobileDownloadBar
-          title={title}
-          phaseLabel={state.phase === 'leveling' ? 'Leveling' : 'Endgame'}
-          strictnessLabel={STRICTNESS_LABELS_PUBLIC[state.strictness]}
-          ruleCount={filter.ruleCount}
-          busy={folder.busy}
-          onDownload={() => void download()}
-        />
-      )}
 
       <SyncToast notice={syncNotice} onDismiss={() => setSyncNotice(null)} />
     </FilterPageShell>

@@ -4,6 +4,7 @@ import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import FolderSyncPanel, { savedDateTime } from './FolderSyncPanel.tsx';
+import StickyFilterFooter from '../filter/StickyFilterFooter.tsx';
 import { FILTER_PREFIX, SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
@@ -23,6 +24,15 @@ import {
 import type { WizardState } from '../wizard-state.ts';
 import { asSelected } from '../wizard-state.ts';
 import type { FiltersFolder, WriteResult } from './useFiltersFolder.ts';
+
+export interface SaveBuildPanelFooter {
+  title: string;
+  phaseLabel: string;
+  strictnessLabel: string;
+  customRuleCount: number;
+  onReset: () => void;
+  onDownload: () => void;
+}
 
 export default function SaveBuildPanel({
   state,
@@ -58,6 +68,7 @@ export default function SaveBuildPanel({
   staleFilterFiles = defaultStaleFilterFiles,
   isOwnedFilterFile = defaultIsOwnedFilterFile,
   fileUpdateKind = defaultFilterUpdateKind,
+  footer,
   children,
 }: {
   state: WizardState;
@@ -98,6 +109,7 @@ export default function SaveBuildPanel({
   staleFilterFiles?: typeof defaultStaleFilterFiles;
   isOwnedFilterFile?: typeof defaultIsOwnedFilterFile;
   fileUpdateKind?: typeof defaultFilterUpdateKind;
+  footer?: SaveBuildPanelFooter;
   children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
@@ -193,7 +205,8 @@ export default function SaveBuildPanel({
   };
 
   return (
-    <SaveBuildPanelShell dirty={dirty}>
+    <>
+      <SaveBuildPanelShell dirty={dirty}>
       <SaveBuildFields
         name={nameDraft}
         placeholder={`${autoName} (auto)`}
@@ -394,6 +407,24 @@ export default function SaveBuildPanel({
       </FolderSyncPanel>
 
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
-    </SaveBuildPanelShell>
+      </SaveBuildPanelShell>
+      {footer && (
+        <StickyFilterFooter
+          title={footer.title}
+          fileName={fileName}
+          dirty={dirty}
+          phaseLabel={footer.phaseLabel}
+          strictnessLabel={footer.strictnessLabel}
+          customRuleCount={footer.customRuleCount}
+          busy={busy || folder.busy}
+          onReset={footer.onReset}
+          onSave={() => {
+            if (activeBuildId) void updateActive();
+            else void save();
+          }}
+          onDownload={footer.onDownload}
+        />
+      )}
+    </>
   );
 }
