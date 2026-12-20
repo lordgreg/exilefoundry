@@ -209,7 +209,7 @@ describe('PoE 2 Build Planner export', () => {
   });
 
   it('keeps unique item names and markup in gear hints', () => {
-    const guide = POE2_GUIDES.find((entry) => entry.id === 'herald-of-chayula-acolyte-of-chayula')!;
+    const guide = POE2_GUIDES.find((entry) => entry.id === 'minion-army-spirit-walker')!;
     const exported = buildPoe2BuildPlannerFile(guide);
     const unique = exported.document.inventory_slots.find(
       (entry) => entry.unique_name === 'The Hammer of Faith',

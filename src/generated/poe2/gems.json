@@ -905,6 +905,22 @@
         }
       }
     ],
+    "Charge Profusion I": [
+      {
+        "name": "Charge Profusion I",
+        "id": "Metadata/Items/Gems/SupportGemProfusion",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
+          "intelligence": 0
+        }
+      }
+    ],
     "Charge Profusion II": [
       {
         "name": "Charge Profusion II",
@@ -1352,6 +1368,26 @@
       {
         "name": "Crescendo I",
         "id": "Metadata/Items/Gems/SupportGemCrescendo",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "attack",
+          "melee",
+          "strike"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
+    "Crescendo II": [
+      {
+        "name": "Crescendo II",
+        "id": "Metadata/Items/Gems/SupportGemCrescendoTwo",
         "kind": "support",
         "gemType": "Support",
         "colour": "blue",
@@ -2215,22 +2251,6 @@
         "requirements": {
           "strength": 50,
           "dexterity": 50,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Execute III": [
-      {
-        "name": "Execute III",
-        "id": "Metadata/Items/Gems/SupportGemExecuteThree",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -3255,25 +3275,6 @@
         }
       }
     ],
-    "Holy Descent": [
-      {
-        "name": "Holy Descent",
-        "id": "Metadata/Items/Gem/SupportGemHolyDescent",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [
-          "area",
-          "duration"
-        ],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
-          "intelligence": 0
-        }
-      }
-    ],
     "Hulking Minions": [
       {
         "name": "Hulking Minions",
@@ -3995,29 +3996,6 @@
         }
       }
     ],
-    "Malignant Growth": [
-      {
-        "name": "Malignant Growth",
-        "id": "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "spell",
-          "attack",
-          "trigger",
-          "area",
-          "physical",
-          "plant"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
     "Mana Remnants": [
       {
         "name": "Mana Remnants",
@@ -4268,6 +4246,22 @@
         "requirements": {
           "strength": 0,
           "dexterity": 0,
+          "intelligence": 0
+        }
+      }
+    ],
+    "Mobility": [
+      {
+        "name": "Mobility",
+        "id": "Metadata/Items/Gems/SupportGemMobility",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "green",
+        "attribute": "Dexterity",
+        "tags": [],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 100,
           "intelligence": 0
         }
       }
@@ -4749,24 +4743,6 @@
         }
       }
     ],
-    "Profanity": [
-      {
-        "name": "Profanity",
-        "id": "Metadata/Items/Gem/SupportGemProfanity",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "blue",
-        "attribute": "Intelligence",
-        "tags": [
-          "chaos"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 0,
-          "intelligence": 100
-        }
-      }
-    ],
     "Projected Mirage": [
       {
         "name": "Projected Mirage",
@@ -5140,6 +5116,27 @@
         }
       }
     ],
+    "Reprieve": [
+      {
+        "name": "Reprieve",
+        "id": "Metadata/Items/Gems/SupportGemReprieve",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "trigger",
+          "area",
+          "duration",
+          "nova"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
+        }
+      }
+    ],
     "Ricochet II": [
       {
         "name": "Ricochet II",
@@ -5150,25 +5147,6 @@
         "attribute": "Dexterity",
         "tags": [
           "projectile"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 100,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Rigwald's Ferocity": [
-      {
-        "name": "Rigwald's Ferocity",
-        "id": "Metadata/Items/Gem/SupportGemRigwaldsFerocity",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "green",
-        "attribute": "Dexterity",
-        "tags": [
-          "lineage",
-          "attack"
         ],
         "requirements": {
           "strength": 0,
@@ -5391,22 +5369,6 @@
         "requirements": {
           "strength": 0,
           "dexterity": 100,
-          "intelligence": 0
-        }
-      }
-    ],
-    "Seismic Upheaval": [
-      {
-        "name": "Seismic Upheaval",
-        "id": "Metadata/Items/Gem/SupportGemUpheavalTwo",
-        "kind": "support",
-        "gemType": "Support",
-        "colour": "red",
-        "attribute": "Strength",
-        "tags": [],
-        "requirements": {
-          "strength": 100,
-          "dexterity": 0,
           "intelligence": 0
         }
       }
@@ -6292,30 +6254,6 @@
         }
       }
     ],
-    "Thunderous Leap": [
-      {
-        "name": "Thunderous Leap",
-        "id": "Metadata/Items/Gem/SkillGemThunderousLeap",
-        "kind": "skill",
-        "gemType": "Skill",
-        "colour": "green",
-        "attribute": "Dexterity",
-        "tags": [
-          "attack",
-          "melee",
-          "slam",
-          "area",
-          "lightning",
-          "detonator",
-          "travel"
-        ],
-        "requirements": {
-          "strength": 0,
-          "dexterity": 100,
-          "intelligence": 0
-        }
-      }
-    ],
     "Thunderstorm": [
       {
         "name": "Thunderstorm",
@@ -6774,6 +6712,26 @@
         }
       }
     ],
+    "Whirling Blades": [
+      {
+        "name": "Whirling Blades",
+        "id": "Metadata/Items/Gems/SkillGemWhirlingBlades",
+        "kind": "skill",
+        "gemType": "Skill",
+        "colour": "white",
+        "attribute": "Dexterity / Intelligence",
+        "tags": [
+          "attack",
+          "projectile",
+          "physical"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 50,
+          "intelligence": 50
+        }
+      }
+    ],
     "Whispers of the Damned": [
       {
         "name": "Whispers of the Damned",
@@ -6877,6 +6835,25 @@
           "strength": 0,
           "dexterity": 0,
           "intelligence": 0
+        }
+      }
+    ],
+    "Withering Touch": [
+      {
+        "name": "Withering Touch",
+        "id": "Metadata/Items/Gems/SupportGemWitheringTouch",
+        "kind": "support",
+        "gemType": "Support",
+        "colour": "blue",
+        "attribute": "Intelligence",
+        "tags": [
+          "chaos",
+          "duration"
+        ],
+        "requirements": {
+          "strength": 0,
+          "dexterity": 0,
+          "intelligence": 100
         }
       }
     ],
