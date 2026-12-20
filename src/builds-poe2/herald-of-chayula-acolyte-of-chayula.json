@@ -1336,8 +1336,8 @@
           "band": "leveling",
           "label": "Killing Palm and Entangle",
           "main": "Killing Palm",
-          "summary": "A fresh Monk starts with a Wrapped Quarterstaff and no passive points. Cut Killing Palm from the first uncut skill gem, take Entangle from the Clearfell chest, and cull low-life enemies for Power Charges.",
-          "watch": "Level 1 has no passive points, so the first tree point is spent at level 2. Killing Palm is a quarterstaff attack that culls low-life enemies; Entangle is a spell that slows and needs no weapon. Carry a life flask and a mana flask; vendor upgrades are enough until a rare quarterstaff drops.",
+          "summary": "A fresh Monk starts with a Wrapped Quarterstaff and no passive points. Cut Killing Palm from the first uncut skill gem, take Entangle from the Clearfell chest, add Tier 1 supports as uncut gems drop, and cull low-life enemies for Power Charges.",
+          "watch": "Level 1 has no passive points, so the first tree point is spent at level 2. Killing Palm is a quarterstaff attack that culls low-life enemies; Entangle is a spell that slows and needs no weapon. Carry a life flask and a mana flask; vendor upgrades are enough until a rare quarterstaff drops. Link Charge Profusion I to Killing Palm, Prolonged Duration I to Entangle and Rapid Attacks I to Quarterstaff Strike as Tier 1 uncut supports arrive.",
           "reason": "Start here: cut Killing Palm and Entangle, identify a rare quarterstaff when one drops, and head for Flow Like Water.",
           "goals": [
             "Take Killing Palm from Renly and Entangle from the Act 1 Clearfell chest.",
@@ -1374,7 +1374,8 @@
                 {
                   "name": "Killing Palm",
                   "maxLevel": 1
-                }
+                },
+                "Charge Profusion I"
               ]
             },
             {
@@ -1383,7 +1384,8 @@
                 {
                   "name": "Entangle",
                   "maxLevel": 1
-                }
+                },
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1392,7 +1394,8 @@
                 {
                   "name": "Quarterstaff Strike",
                   "maxLevel": 1
-                }
+                },
+                "Rapid Attacks I"
               ]
             }
           ],
@@ -1423,16 +1426,16 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "One active skill plus at most five supports per link; authored links fit the 6-gem cap",
+                "context": "One active skill plus at most five supports per link; authored leveling links fit the 6-gem cap and each listed support is compatible with its main skill in pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 gem tables verified on poe2db/poe2skills checked 2026-12-14; exact 1.0 compatibility of unpinned supports is not proven by pinned data.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and Skills/sup_*.lua records (requireSkillTypes/excludeSkillTypes) checked for every linked leveling support; external poe2db/poe2skills pages checked 2026-12-14; exact 1.0 behavior beyond pinned compatibility records is not simulated.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Tier 1 Killing Palm and Entangle from Act 1 rewards and the Clearfell chest",
+                "context": "Tier 1 Killing Palm and Entangle from Act 1 rewards and the Clearfell chest. Charge Profusion I, Prolonged Duration I and Rapid Attacks I are Tier 1 supports at Uncut Support Gem item level 1; uncut support drops are not guaranteed.",
                 "status": "inferred",
-                "source": "Pinned PoB2 Gems.lua Tier 1 records; ConquestCapped Monk Leveling (updated 2026-12-12) and OutputLag Monk guide (updated 2026-12-11), checked 2026-12-14.",
+                "source": "Pinned PoB2 Gems.lua Tier 1 records and Gems.lua Tier fields; pinned src/generated/poe2/items.json Uncut Support Gem (Level 1) dropLevel 1; pinned PoB2 v0.26.0 Skills support compatibility records; ConquestCapped Monk Leveling (updated 2026-12-12) and OutputLag Monk guide (updated 2026-12-11), checked 2026-12-14.",
                 "satisfied": true
               },
               {
@@ -1446,7 +1449,7 @@
                 "check": "equipment-requirement",
                 "context": "Level 1 starts at 7/11/11 Str/Dex/Int; Wrapped Quarterstaff and level-1 bases meet requirements; normal mods are legal.",
                 "status": "validated",
-                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored Attribute-node mapping (36 Str / 12 Dex / 12 Int at L100) and gear snapshot.",
+                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored per-step Attribute-node overrides (L100 11 Strength / 9 Dexterity / 15 Intelligence) and gear snapshot.",
                 "satisfied": true
               },
               {
@@ -1467,7 +1470,7 @@
           "label": "Glacial Cascade and Frozen Locus",
           "main": "Glacial Cascade",
           "summary": "Add Glacial Cascade, Frozen Locus, Tempest Bell, Frost Bomb and Herald of Ice. Glacial Cascade detonates the Frozen Locus crystal with its final spike; Tempest Bell supplies single-target damage.",
-          "watch": "Herald of Ice reserves 30 Spirit from the Act 1 King in the Mists reward. Frost Bomb applies cold exposure; keep it under rares and bosses. Frozen Locus only explodes when you or an enemy destroy the crystal, so place it before Glacial Cascade and aim the final spike through it. Minimum links are single gems; add Concentrated Area and Magnified Area I as sockets and uncut supports arrive. Frost Bomb is capped at gem level 5 here and your Attribute nodes cover the cold skills and boots.",
+          "watch": "Herald of Ice reserves 30 Spirit from the Act 1 King in the Mists reward. Frost Bomb applies cold exposure; keep it under rares and bosses. Frozen Locus only explodes when you or an enemy destroy the crystal, so place it before Glacial Cascade and aim the final spike through it. Minimum links: Glacial Cascade + Concentrated Area, Frozen Locus + Ice Bite I, Tempest Bell + Rage I, Frost Bomb + Prolonged Duration I, Herald of Ice + Magnified Area I and Killing Palm + Charge Profusion I; add Elemental Armament I, Cold Attunement and the remaining listed Tier 1 supports as sockets and uncut supports arrive. Frost Bomb is capped at gem level 5 here and your Attribute nodes cover the cold skills and boots.",
           "reason": "Use this checkpoint to add the cold quarterstaff package and Herald of Ice before the first trial.",
           "trigger": {
             "from": 1,
@@ -1512,7 +1515,8 @@
                   "name": "Glacial Cascade",
                   "maxLevel": 5
                 },
-                "Concentrated Area"
+                "Concentrated Area",
+                "Elemental Armament I"
               ]
             },
             {
@@ -1521,7 +1525,9 @@
                 {
                   "name": "Frozen Locus",
                   "maxLevel": 5
-                }
+                },
+                "Ice Bite I",
+                "Cold Attunement"
               ]
             },
             {
@@ -1530,7 +1536,9 @@
                 {
                   "name": "Tempest Bell",
                   "maxLevel": 5
-                }
+                },
+                "Rage I",
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1539,7 +1547,8 @@
                 {
                   "name": "Frost Bomb",
                   "maxLevel": 5
-                }
+                },
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1548,7 +1557,8 @@
                 {
                   "name": "Entangle",
                   "maxLevel": 5
-                }
+                },
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1557,7 +1567,8 @@
                 {
                   "name": "Killing Palm",
                   "maxLevel": 5
-                }
+                },
+                "Charge Profusion I"
               ]
             },
             {
@@ -1567,7 +1578,8 @@
                   "name": "Herald of Ice",
                   "maxLevel": 5
                 },
-                "Magnified Area I"
+                "Magnified Area I",
+                "Elemental Armament I"
               ]
             }
           ],
@@ -1576,9 +1588,9 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area I adds 0 Spirit (pinned PoB2 data has manaMultiplier 30 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area I and Elemental Armament I add 0 Spirit (pinned PoB2 data has manaMultiplier 30/20 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area I has manaMultiplier 30 and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so it adds 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Active alone in this step.",
+                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area I and Elemental Armament I have manaMultiplier 30/20 only and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so they add 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Herald of Ice is the only active persistent Spirit reservation.",
                 "available": 30,
                 "required": 30
               },
@@ -1598,16 +1610,16 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "One active skill plus at most five supports per link; authored links fit the 6-gem cap",
+                "context": "One active skill plus at most five supports per link; authored leveling links fit the 6-gem cap and each listed support is compatible with its main skill in pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 gem tables verified on poe2db/poe2skills checked 2026-12-14; exact 1.0 compatibility of unpinned supports is not proven by pinned data.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and Skills/sup_*.lua records (requireSkillTypes/excludeSkillTypes) checked for every linked leveling support; external poe2db/poe2skills pages checked 2026-12-14; exact 1.0 behavior beyond pinned compatibility records is not simulated.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Tier 1 Glacial Cascade and Frozen Locus; Herald of Ice from the Act 1 Spirit reward",
+                "context": "Tier 1 Glacial Cascade and Frozen Locus; Herald of Ice from the Act 1 Spirit reward. Linked supports Concentrated Area, Elemental Armament I, Ice Bite I, Cold Attunement, Rage I, Prolonged Duration I, Magnified Area I and Charge Profusion I are all Tier 1 at item level 1; uncut support drops are not guaranteed.",
                 "status": "inferred",
-                "source": "Pinned PoB2 Gems.lua tiers and src/presets/poe2/campaign-checklist.yaml Act 1 Freythorn +30 Spirit; ConquestCapped Monk Leveling (2026-12-12), checked 2026-12-14.",
+                "source": "Pinned PoB2 Gems.lua tiers and support compatibility records; pinned src/generated/poe2/items.json Uncut Support Gem (Level 1) dropLevel 1 for Tier 1 supports; src/presets/poe2/campaign-checklist.yaml Act 1 Freythorn +30 Spirit; ConquestCapped Monk Leveling (2026-12-12), checked 2026-12-14.",
                 "satisfied": true
               },
               {
@@ -1621,7 +1633,7 @@
                 "check": "equipment-requirement",
                 "context": "Level 14 totals are 40 Strength / 26 Dexterity / 41 Intelligence with authored Attribute-node choices; base requirements met; Frost Bomb maxLevel 5.",
                 "status": "validated",
-                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored Attribute-node mapping (36 Str / 12 Dex / 12 Int at L100) and gear snapshot.",
+                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored per-step Attribute-node overrides (L100 11 Strength / 9 Dexterity / 15 Intelligence) and gear snapshot.",
                 "satisfied": true
               },
               {
@@ -1642,7 +1654,7 @@
           "label": "Storm Wave and the first trial",
           "main": "Storm Wave",
           "summary": "Storm Wave unlocks at 22 and clears long lines with your quarterstaff. At the first trial take Waking Dream; Herald of Ice remains your active 30-Spirit reservation, while Into the Breach is an optional Flames fallback whose Spirit cost is not listed in current exports.",
-          "watch": "Storm Wave is a Tier 7 uncut skill gem requiring character level 22; keep Glacial Cascade and Frozen Locus for single targets and crystal detonation. Waking Dream grants Into the Breach, but its numeric Spirit cost is absent from pinned PoB2, current PoE2DB and 1.0.0 game-file exports; its cost is UNKNOWN and not zero, so keep Into the Breach inactive by default. If you prefer Flames of Chayula leech and remnants, deactivate Herald of Ice first and swap Into the Breach in alone only after the Skills panel confirms it fits your 30 Spirit; never enable both without confirming the combined cost. Frost Bomb is capped at gem level 7.",
+          "watch": "Storm Wave is a Tier 7 uncut skill gem requiring character level 22; keep Glacial Cascade and Frozen Locus for single targets and crystal detonation. Waking Dream grants Into the Breach, but its numeric Spirit cost is absent from pinned PoB2, current PoE2DB and 1.0.0 game-file exports; its cost is UNKNOWN and not zero, so keep Into the Breach inactive by default. If you prefer Flames of Chayula leech and remnants, deactivate Herald of Ice first and swap Into the Breach in alone only after the Skills panel confirms it fits your 30 Spirit; never enable both without confirming the combined cost. Minimum links: Storm Wave + Elemental Armament II + Innervate, Glacial Cascade + Concentrated Area, Frozen Locus + Ice Bite I, Frost Bomb + Potent Exposure + Prolonged Duration I and Herald of Ice + Magnified Area I + Elemental Armament II; Tempest Bell and Entangle keep Rage I and Prolonged Duration I. Elemental Armament II and Potent Exposure are Tier 2 supports at item level 16. Frost Bomb is capped at gem level 7.",
           "reason": "Take the level-22 trial award Waking Dream and add Storm Wave for longer clear.",
           "trigger": {
             "from": 14,
@@ -1684,7 +1696,9 @@
                 {
                   "name": "Storm Wave",
                   "maxLevel": 7
-                }
+                },
+                "Elemental Armament II",
+                "Innervate"
               ]
             },
             {
@@ -1694,7 +1708,8 @@
                   "name": "Glacial Cascade",
                   "maxLevel": 7
                 },
-                "Concentrated Area"
+                "Concentrated Area",
+                "Elemental Armament II"
               ]
             },
             {
@@ -1703,7 +1718,9 @@
                 {
                   "name": "Frozen Locus",
                   "maxLevel": 7
-                }
+                },
+                "Ice Bite I",
+                "Elemental Armament II"
               ]
             },
             {
@@ -1712,7 +1729,9 @@
                 {
                   "name": "Tempest Bell",
                   "maxLevel": 7
-                }
+                },
+                "Rage I",
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1721,7 +1740,9 @@
                 {
                   "name": "Frost Bomb",
                   "maxLevel": 7
-                }
+                },
+                "Potent Exposure",
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1730,7 +1751,8 @@
                 {
                   "name": "Entangle",
                   "maxLevel": 7
-                }
+                },
+                "Prolonged Duration I"
               ]
             },
             {
@@ -1740,7 +1762,8 @@
                   "name": "Herald of Ice",
                   "maxLevel": 7
                 },
-                "Magnified Area I"
+                "Magnified Area I",
+                "Elemental Armament II"
               ]
             }
           ],
@@ -1749,9 +1772,9 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area I adds 0 Spirit (pinned PoB2 data has manaMultiplier 30 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area I and Elemental Armament II add 0 Spirit (pinned PoB2 data has manaMultiplier 30/20 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area I has manaMultiplier 30 and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so it adds 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Active alone in this step.",
+                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area I and Elemental Armament II have manaMultiplier 30/20 only and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so they add 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Herald of Ice is the only active persistent Spirit reservation.",
                 "available": 30,
                 "required": 30
               },
@@ -1777,16 +1800,16 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "One active skill plus at most five supports per link; authored links fit the 6-gem cap",
+                "context": "One active skill plus at most five supports per link; authored leveling links fit the 6-gem cap and each listed support is compatible with its main skill in pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 gem tables verified on poe2db/poe2skills checked 2026-12-14; exact 1.0 compatibility of unpinned supports is not proven by pinned data.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and Skills/sup_*.lua records (requireSkillTypes/excludeSkillTypes) checked for every linked leveling support; external poe2db/poe2skills pages checked 2026-12-14; exact 1.0 behavior beyond pinned compatibility records is not simulated.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Storm Wave at level 22; Waking Dream and Into the Breach from the first trial",
+                "context": "Storm Wave at level 22; Waking Dream and Into the Breach from the first trial. Elemental Armament II and Potent Exposure are Tier 2 supports at item level 16; Innervate, Rage I, Prolonged Duration I, Concentrated Area, Ice Bite I and Magnified Area I are Tier 1 at item level 1; uncut support drops are not guaranteed.",
                 "status": "inferred",
-                "source": "Pinned PoB2 Gems.lua Storm Wave Tier 7 and tree-geometry node 50098; trial gate 22 pinned by scripts/builds-poe2/verify.mjs.",
+                "source": "Pinned PoB2 Gems.lua Storm Wave Tier 7 and tree-geometry node 50098; trial gate 22 pinned by scripts/builds-poe2/verify.mjs; pinned PoB2 support compatibility records; pinned src/generated/poe2/items.json Uncut Support Gem (Level 1-2) dropLevels 1/16.",
                 "satisfied": true
               },
               {
@@ -1800,7 +1823,7 @@
                 "check": "equipment-requirement",
                 "context": "Level 22 totals are 44 Strength / 40 Dexterity / 66 Intelligence with authored Attribute-node choices; base requirements met; Frost Bomb maxLevel 7.",
                 "status": "validated",
-                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored Attribute-node mapping (36 Str / 12 Dex / 12 Int at L100) and gear snapshot.",
+                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored per-step Attribute-node overrides (L100 11 Strength / 9 Dexterity / 15 Intelligence) and gear snapshot.",
                 "satisfied": true
               },
               {
@@ -1821,7 +1844,7 @@
           "label": "Chaos scaling and optional remnants",
           "main": "Storm Wave",
           "summary": "Keep Storm Wave and Glacial Cascade for clear while the passive tree adds the first chaos and Decay nodes that Herald of Chayula will use. Bank Harmonic Remnants II for the optional Into the Breach fallback; it is not active while Herald of Ice uses your 30 Spirit.",
-          "watch": "Harmonic Remnants II is a Tier 3 support (item level 33) for the optional Into the Breach setup; keep it banked until the Skills panel confirms Into the Breach and the rest of your reservations fit together. Keep the quarterstaff cold package through Act 3; the level-40 second trial unlocks Herald of the Dreamer on the next step. Frost Bomb is capped at gem level 9 and your attributes cover the level-33 quarterstaff and boots.",
+          "watch": "Harmonic Remnants II is a Tier 3 support (item level 33) for the optional Into the Breach setup; keep it banked until the Skills panel confirms Into the Breach and the rest of your reservations fit together. Keep the quarterstaff cold package through Act 3; the level-40 second trial unlocks Herald of the Dreamer on the next step. Rebuild the level-35 links: Magnified Area II (Tier 3) on Storm Wave and Herald of Ice, Ice Bite II (Tier 3) plus Freeze on Frozen Locus, Cold Attunement on Glacial Cascade, Elemental Armament II on Tempest Bell, and Magnified Area I on Frost Bomb and Entangle; use Lesser Jeweller's Orbs (drop level 25) for the three-support links. Frost Bomb is capped at gem level 9 and your attributes cover the level-33 quarterstaff and boots.",
           "reason": "Bank Harmonic Remnants II for the optional Into the Breach fallback and add the first chaos and Decay nodes while keeping the cold quarterstaff links until level 40.",
           "trigger": {
             "from": 22
@@ -1863,7 +1886,10 @@
                 {
                   "name": "Storm Wave",
                   "maxLevel": 9
-                }
+                },
+                "Elemental Armament II",
+                "Innervate",
+                "Magnified Area II"
               ]
             },
             {
@@ -1873,7 +1899,9 @@
                   "name": "Glacial Cascade",
                   "maxLevel": 9
                 },
-                "Concentrated Area"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Cold Attunement"
               ]
             },
             {
@@ -1882,7 +1910,10 @@
                 {
                   "name": "Frozen Locus",
                   "maxLevel": 9
-                }
+                },
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Freeze"
               ]
             },
             {
@@ -1891,7 +1922,10 @@
                 {
                   "name": "Tempest Bell",
                   "maxLevel": 9
-                }
+                },
+                "Rage I",
+                "Prolonged Duration I",
+                "Elemental Armament II"
               ]
             },
             {
@@ -1900,7 +1934,10 @@
                 {
                   "name": "Frost Bomb",
                   "maxLevel": 9
-                }
+                },
+                "Potent Exposure",
+                "Prolonged Duration I",
+                "Magnified Area I"
               ]
             },
             {
@@ -1909,7 +1946,9 @@
                 {
                   "name": "Entangle",
                   "maxLevel": 9
-                }
+                },
+                "Prolonged Duration I",
+                "Magnified Area I"
               ]
             },
             {
@@ -1919,7 +1958,8 @@
                   "name": "Herald of Ice",
                   "maxLevel": 9
                 },
-                "Magnified Area I"
+                "Magnified Area II",
+                "Elemental Armament II"
               ]
             }
           ],
@@ -1928,9 +1968,9 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area I adds 0 Spirit (pinned PoB2 data has manaMultiplier 30 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
+                "context": "Herald of Ice reserves 30 Spirit; 30 campaign Spirit available; 30 required. Magnified Area II and Elemental Armament II add 0 Spirit (pinned PoB2 data has manaMultiplier 30/20 only, no reservationMultiplier or spiritReservationFlat); Herald of Ice is the only active persistent Spirit reservation.",
                 "status": "validated",
-                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area I has manaMultiplier 30 and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so it adds 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Active alone in this step.",
+                "source": "Pinned src/presets/poe2/campaign-checklist.yaml (Act 1 Freythorn +30; Act 3 The Azak Bog +30 after level 44) and pinned PoB2 Skills/act_int.lua Herald of Ice spiritReservationFlat 30. Support check: Magnified Area II and Elemental Armament II have manaMultiplier 30/20 only and no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0, so they add 0 Spirit. No gear or tree Spirit Reservation Efficiency applies. Herald of Ice is the only active persistent Spirit reservation.",
                 "available": 30,
                 "required": 30
               },
@@ -1956,16 +1996,16 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "One active skill plus at most five supports per link; authored links fit the 6-gem cap",
+                "context": "One active skill plus at most five supports per link; authored leveling links fit the 6-gem cap and each listed support is compatible with its main skill in pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 gem tables verified on poe2db/poe2skills checked 2026-12-14; exact 1.0 compatibility of unpinned supports is not proven by pinned data.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and Skills/sup_*.lua records (requireSkillTypes/excludeSkillTypes) checked for every linked leveling support; external poe2db/poe2skills pages checked 2026-12-14; exact 1.0 behavior beyond pinned compatibility records is not simulated.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Harmonic Remnants II is a Tier 3 support at item level 33; fallback Harmonic Remnants I or unsupported Into the Breach",
+                "context": "Harmonic Remnants II is a Tier 3 support at item level 33 for the optional Into the Breach setup. New linked supports: Magnified Area II and Ice Bite II are Tier 3 at item level 33; Freeze, Elemental Armament II and carried Potent Exposure are Tier 2 at item level 16; Cold Attunement and Magnified Area I are Tier 1 at item level 1; uncut support drops are not guaranteed.",
                 "status": "inferred",
-                "source": "Pinned gem table/RePoE tier data and guide exceptions record; external poe2db Harmonic_Remnants_II checked 2026-12-14.",
+                "source": "Pinned PoB2 support compatibility records and Gems.lua Tier fields; pinned src/generated/poe2/items.json Uncut Support Gem (Level 1-3) dropLevels 1/16/33; pinned gem table/RePoE tier data and guide exceptions record; external poe2db Harmonic_Remnants_II checked 2026-12-14.",
                 "satisfied": true
               },
               {
@@ -1979,7 +2019,7 @@
                 "check": "equipment-requirement",
                 "context": "Level 35 totals are 74 Strength / 52 Dexterity / 66 Intelligence with authored Attribute-node choices; base requirements met; Frost Bomb maxLevel 9.",
                 "status": "validated",
-                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored Attribute-node mapping (36 Str / 12 Dex / 12 Int at L100) and gear snapshot.",
+                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored per-step Attribute-node overrides (L100 11 Strength / 9 Dexterity / 15 Intelligence) and gear snapshot.",
                 "satisfied": true
               },
               {
@@ -1999,15 +2039,15 @@
           "band": "leveling",
           "label": "Herald of the Dreamer and Herald of Chayula",
           "main": "Herald of Chayula",
-          "summary": "At the level-40 trial take Herald of the Dreamer and activate Herald of Chayula alone. Its base Spirit reservation is verified 0 in game, so all 30 campaign Spirit stays free. It turns non-Herald attack hits into Decay, and attack killing blows on Decayed enemies explode for chaos damage.",
-          "watch": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer, not cut from uncut gems; they live in your Skills panel and Dreamer's Wrath is not a spammable attack. Keep Storm Wave and Glacial Cascade hitting to apply Decay, and bind Dreamer's Wrath to its own key for living rares or bosses with Decay. Owner-confirmed in-game observation (VERIFIED, 2026-12-15): Herald of Chayula's base Spirit reservation is 0 in Path of Exile 2 1.0, checked in the in-game Skills panel. This is direct in-game evidence, distinct from extracted data, where pinned PoB2/RePoE and current PoE2DB/game-file exports omit the numeric value. Herald of Chayula is linked alone here, so it reserves 0 of your 30 campaign Spirit. Do not also enable Herald of Ice (30) or Into the Breach (unknown cost) unless your Skills panel confirms the combined total fits. Frost Bomb is capped at gem level 10 here.",
+          "summary": "At the level-40 trial take Herald of the Dreamer and make Herald of Chayula your only persistent Spirit reservation. Its base Spirit reservation is verified 0 in game, so all 30 campaign Spirit stays free. It turns non-Herald attack hits into Decay, and attack killing blows on Decayed enemies explode for chaos damage.",
+          "watch": "Herald of Chayula and Dreamer's Wrath are granted by Herald of the Dreamer, not cut from uncut gems; they live in your Skills panel and Dreamer's Wrath is not a spammable attack. Keep Storm Wave and Glacial Cascade hitting to apply Decay, and bind Dreamer's Wrath to its own key for living rares or bosses with Decay. Owner-confirmed in-game observation (VERIFIED, 2026-12-15): Herald of Chayula's base Spirit reservation is 0 in Path of Exile 2 1.0, checked in the in-game Skills panel. This is direct in-game evidence, distinct from extracted data, where pinned PoB2/RePoE and current PoE2DB/game-file exports omit the numeric value. Herald of Chayula is linked with Magnified Area II and Chaos Attunement, both of which add 0 Spirit, so it reserves 0 of your 30 campaign Spirit. Do not also enable Herald of Ice (30) or Into the Breach (unknown cost) unless your Skills panel confirms the combined total fits. Frost Bomb is capped at gem level 10 here.",
           "reason": "Take Herald of the Dreamer at the level-40 trial and start layering Herald of Chayula onto your cold attacks.",
           "trigger": {
             "from": 35,
             "skill": "Herald of Chayula"
           },
           "goals": [
-            "Take Herald of the Dreamer as the second trial pair and activate Herald of Chayula alone.",
+            "Take Herald of the Dreamer as the second trial pair and make Herald of Chayula your only persistent Spirit reservation.",
             "Apply Decay with Storm Wave and Glacial Cascade, then use Dreamer's Wrath on living rares.",
             "Keep Herald of Chayula active at its verified 0 base Spirit; leave Herald of Ice and Into the Breach inactive unless the Skills panel confirms the combined total fits.",
             "Keep your cold quarterstaff setup until you have dual daggers ready in maps.",
@@ -2046,7 +2086,9 @@
                 {
                   "name": "Herald of Chayula",
                   "maxLevel": 11
-                }
+                },
+                "Magnified Area II",
+                "Chaos Attunement"
               ]
             },
             {
@@ -2055,7 +2097,10 @@
                 {
                   "name": "Storm Wave",
                   "maxLevel": 11
-                }
+                },
+                "Elemental Armament II",
+                "Innervate",
+                "Magnified Area II"
               ]
             },
             {
@@ -2065,7 +2110,9 @@
                   "name": "Glacial Cascade",
                   "maxLevel": 11
                 },
-                "Concentrated Area"
+                "Concentrated Area",
+                "Elemental Armament II",
+                "Cold Attunement"
               ]
             },
             {
@@ -2074,7 +2121,10 @@
                 {
                   "name": "Frozen Locus",
                   "maxLevel": 11
-                }
+                },
+                "Elemental Armament II",
+                "Ice Bite II",
+                "Freeze"
               ]
             },
             {
@@ -2083,7 +2133,10 @@
                 {
                   "name": "Tempest Bell",
                   "maxLevel": 11
-                }
+                },
+                "Rage I",
+                "Prolonged Duration I",
+                "Elemental Armament II"
               ]
             },
             {
@@ -2093,7 +2146,10 @@
                   "name": "Frost Bomb",
                   "maxLevel": 10,
                   "note": "Capped at gem level 10 to fit available Intelligence; level 11 needs more Intelligence."
-                }
+                },
+                "Potent Exposure",
+                "Prolonged Duration I",
+                "Magnified Area I"
               ]
             },
             {
@@ -2102,7 +2158,9 @@
                 {
                   "name": "Entangle",
                   "maxLevel": 11
-                }
+                },
+                "Prolonged Duration I",
+                "Magnified Area I"
               ]
             }
           ],
@@ -2111,9 +2169,9 @@
             "facts": [
               {
                 "check": "reservation",
-                "context": "Herald of Chayula linked alone reserves 0 Spirit (verified in-game base reservation); 30 campaign Spirit available; 0 required; 30 spare. Do not also enable Herald of Ice (30) or Into the Breach (unknown) unless the Skills panel confirms the combined total.",
+                "context": "Herald of Chayula linked with Magnified Area II and Chaos Attunement reserves 0 Spirit (verified in-game base reservation); 30 campaign Spirit available; 0 required; 30 spare. Linked supports add 0 Spirit. Do not also enable Herald of Ice (30) or Into the Breach (unknown) unless the Skills panel confirms the combined total.",
                 "status": "verified",
-                "source": "Owner-confirmed in-game observation (VERIFIED, 2026-12-15): Herald of Chayula's base Spirit reservation is 0 in Path of Exile 2 1.0, checked in the in-game Skills panel. This direct in-game evidence is distinct from extracted game data: pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 omit the numeric reservation field, current poe2db.tw/us/Herald_of_Chayula and the vaal.tools 1.0.0 raw game-file export only tag HasReservation without a numeric value, and the secondary Fextralife 30 Spirit claim is contradicted by the in-game panel. Herald is linked alone at this checkpoint (no support gems), so no support-added Spirit cost or support reservation multiplier applies. No allocated passive or authored gear grants Spirit Reservation Efficiency or +Spirit; 30 campaign Spirit from Act 1 Freythorn is available.",
+                "source": "Owner-confirmed in-game observation (VERIFIED, 2026-12-15): Herald of Chayula's base Spirit reservation is 0 in Path of Exile 2 1.0, checked in the in-game Skills panel. This direct in-game evidence is distinct from extracted game data: pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 omit the numeric reservation field, current poe2db.tw/us/Herald_of_Chayula and the vaal.tools 1.0.0 raw game-file export only tag HasReservation without a numeric value, and the secondary Fextralife 30 Spirit claim is contradicted by the in-game panel. Herald of Chayula is linked with Magnified Area II and Chaos Attunement; pinned PoB2 v0.26.0 support records give them manaMultiplier 30/20 only with no reservationMultiplier or spiritReservationFlat, so they add 0 Spirit. No allocated passive or authored gear grants Spirit Reservation Efficiency or +Spirit; 30 campaign Spirit from Act 1 Freythorn is available.",
                 "available": 30,
                 "required": 0
               },
@@ -2139,16 +2197,16 @@
               },
               {
                 "check": "support-compatibility",
-                "context": "One active skill plus at most five supports per link; authored links fit the 6-gem cap",
+                "context": "One active skill plus at most five supports per link; authored leveling links fit the 6-gem cap and each listed support is compatible with its main skill in pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes.",
                 "status": "inferred",
-                "source": "Pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0 gem tables verified on poe2db/poe2skills checked 2026-12-14; exact 1.0 compatibility of unpinned supports is not proven by pinned data.",
+                "source": "Pinned PoB2 v0.26.0 Gems.lua and Skills/sup_*.lua records (requireSkillTypes/excludeSkillTypes) checked for every linked leveling support; external poe2db/poe2skills pages checked 2026-12-14; exact 1.0 behavior beyond pinned compatibility records is not simulated.",
                 "satisfied": true
               },
               {
                 "check": "acquisition",
-                "context": "Herald of Chayula and Dreamer's Wrath are granted by the level-40 Herald of the Dreamer trial pair",
+                "context": "Herald of Chayula and Dreamer's Wrath are granted by the level-40 Herald of the Dreamer trial pair. Magnified Area II and Chaos Attunement are Tier 3 supports at item level 33; the cold quarterstaff links carry over the Tier 1-3 supports from level 35; uncut support drops are not guaranteed.",
                 "status": "inferred",
-                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; trial gate 40 pinned; external poe2db Herald_of_the_Dreamer and OutputLag Monk guide (2026-12-11, checked 2026-12-14) confirm Dreamer's Wrath grant.",
+                "source": "Pinned tree-geometry node 34817 grants Herald of Chayula; trial gate 40 pinned; pinned PoB2 Gems.lua/support compatibility records and src/generated/poe2/items.json Uncut Support Gem (Level 1-3) dropLevels 1/16/33; external poe2db Herald_of_the_Dreamer and OutputLag Monk guide (2026-12-11, checked 2026-12-14) confirm Dreamer's Wrath grant.",
                 "satisfied": true
               },
               {
@@ -2162,7 +2220,7 @@
                 "check": "equipment-requirement",
                 "context": "Level 42 totals are 87 Strength / 52 Dexterity / 66 Intelligence with authored Attribute-node choices; base requirements met; Frost Bomb maxLevel 10.",
                 "status": "validated",
-                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored Attribute-node mapping (36 Str / 12 Dex / 12 Int at L100) and gear snapshot.",
+                "source": "historical PoB2 v0.25.0 Bases.lua base level/attribute requirements, ModItem.lua affix levels/ranges/slot weights, Gems.lua + CalcTools.lua gem attribute formula, and pinned tree-geometry.json; authored per-step Attribute-node overrides (L100 11 Strength / 9 Dexterity / 15 Intelligence) and gear snapshot.",
                 "satisfied": true
               },
               {
@@ -5484,20 +5542,21 @@
         "Selection rationale: the guide follows the endgame Herald of Chayula identity and the dominant dual-dagger variant (85/121 Herald profiles) rather than the previous mace/spear variant (3/121 with any Spear, all 3 also carrying a Mace) or the separate bow/cold Acolyte majority. The previous 10-profile evidence subset was replaced by all 277 imported profiles (207 imported 2026-12-19). The authored 123-point tree shares the early cold-quarterstaff path through level 42 and branches into dagger, chaos, Evasion/Energy Shield, remnant and Withering Disintegration clusters at level 57+, with no passive respecs.",
         "Manual poe.ninja Time Machine attempts on 2026-12-14: https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte%20of%20Chayula&timemachine=latest, =day-2, =day-1, =hour-18, =hour-12, =hour-6, =hour-3. Each returned only the client-rendered navigation shell; historical snapshots were inaccessible and no profile data was read. No scraping or API use. Cohort is static imported profiles only (70 imported 2026-12-14 and 207 imported 2026-12-19); levels 1-18 and 100 are inferred.",
         "External 1.0 checks on 2026-12-14 and 2026-12-20: official 1.0.0 patch notes (Herald of the Dreamer); poe2db.tw/us/Herald_of_Chayula, /Herald_of_the_Dreamer, /Dreamers_Wrath, /Into_the_Breach, /Archon_of_Chayula, /Blade_of_Night, /Shroud, /Eclipse and /Withering_Disintegration; ExileDB Herald of Chayula; vaal.tools 1.0.0 raw game-file export; OutputLag Monk guide (2026-12-11); ConquestCapped Monk Leveling (2026-12-12); N3BST4R Chayula build (2026-12-12). Herald of Chayula and Dreamer's Wrath are present in pinned RePoE 1.0.0.2.4 and PoB2 v0.26.0; current PoE2DB/game-file data confirm Herald mechanics and its HasReservation tag but list no numeric Spirit reservation. Owner-confirmed in-game observation (VERIFIED, 2026-12-15): Herald of Chayula activated in the PoE 2 1.0 in-game Skills panel has 0 base Spirit reservation; this direct in-game evidence is distinct from extracted data and supersedes the earlier UNKNOWN. The secondary Fextralife wiki's 30 Spirit claim is contradicted by the in-game panel and is not used. Numeric Spirit cost for Into the Breach remains UNKNOWN and is not assumed zero. Withering Disintegration (poe2db checked 2026-12-20) makes Withered enemies take increased Chaos Hit Damage and sets You deal no Damage over Time.",
-        "Spirit ledger: Act 1-3 leveling uses Herald of Ice (30 Spirit verified) through level 35. At level 42 Herald of Chayula linked alone reserves verified 0 base Spirit. From level 57 Herald of Chayula is linked with 0-Spirit supports (Magnified Area II and Chaos Attunement, later Chaos Mastery, Withering Touch and Close Combat II; all have no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0), while Ghost Dance reserves 30 Spirit (60 campaign Spirit available from Act 1 Freythorn +30 and Act 3 Azak Bog +30; 30 spare). From level 67 Ghost Dance (30) + Wind Dancer (30) = 60 of 100 campaign Spirit; this still fits the 60 available without the Act 5 Blighted Crypt +40 reward. From level 84 Withering Presence (30) + Prolonged Duration II and Chaos Mastery (0) raises required Spirit to 90 of 100. From level 96 The Soul Meridian grants 10% increased Reservation Efficiency of non-Minion Skills; pinned PoB2 v0.26.0 rounds each 30-Spirit reservation to round(30 / 1.1) = 27, so Ghost Dance, Wind Dancer and Withering Presence use 81 of 100 campaign Spirit with 19 spare (with only 60 Spirit drop Withering Presence and keep Ghost Dance + Wind Dancer at 54). No authored gear grants +Spirit or Reservation Efficiency; Heightened Curse's reservationMultiplier applies only to reserved curses and self-cast Despair does not reserve Spirit. Into the Breach's numeric Spirit cost is UNKNOWN and it stays inactive by default; Deadly Herald (+20 Spirit) is not linked. Herald's verified 0 base cost is the 2026-12-15 owner-confirmed in-game observation; all other Spirit reservations are pinned PoB2 data.",
+        "Spirit ledger: Act 1-3 leveling uses Herald of Ice (30 Spirit verified) through level 35, with Magnified Area I/II and Elemental Armament I/II adding 0 Spirit (manaMultiplier 30/20 only, no reservationMultiplier or spiritReservationFlat in pinned PoB2 v0.26.0). At level 42 Herald of Chayula linked with Magnified Area II and Chaos Attunement reserves verified 0 base Spirit; those supports add 0 Spirit. From level 57 it adds Chaos Mastery, Withering Touch and Close Combat II (all 0 reservationMultiplier or spiritReservationFlat), while Ghost Dance reserves 30 Spirit (60 campaign Spirit available from Act 1 Freythorn +30 and Act 3 Azak Bog +30; 30 spare). From level 67 Ghost Dance (30) + Wind Dancer (30) = 60 of 100 campaign Spirit; this still fits the 60 available without the Act 5 Blighted Crypt +40 reward. From level 84 Withering Presence (30) + Prolonged Duration II and Chaos Mastery (0) raises required Spirit to 90 of 100. From level 96 The Soul Meridian grants 10% increased Reservation Efficiency of non-Minion Skills; pinned PoB2 v0.26.0 rounds each 30-Spirit reservation to round(30 / 1.1) = 27, so Ghost Dance, Wind Dancer and Withering Presence use 81 of 100 campaign Spirit with 19 spare (with only 60 Spirit drop Withering Presence and keep Ghost Dance + Wind Dancer at 54). No authored gear grants +Spirit or Reservation Efficiency; Heightened Curse's reservationMultiplier applies only to reserved curses and self-cast Despair does not reserve Spirit. Into the Breach's numeric Spirit cost is UNKNOWN and it stays inactive by default; Deadly Herald (+20 Spirit) is not linked. Herald's verified 0 base cost is the 2026-12-15 owner-confirmed in-game observation; all other Spirit reservations are pinned PoB2 data.",
         "Artwork provenance: derived from supplied source image; source PNG not committed and provenance not independently verified. Not an extracted game asset.",
         "Runtime pin: live PoB2 exports are validated against pinned PoB2 v0.26.0; source notes citing historical PoB2 v0.25.0 record earlier data checks made before the v0.26.0 pin update."
       ]
     },
     "leveling": {
-      "text": "Open with Killing Palm and Entangle from the Act 1 rewards, then add Glacial Cascade, Frozen Locus, Tempest Bell, Frost Bomb and Herald of Ice (30 Spirit). Storm Wave arrives at 22 with the first trial: take Waking Dream; Into the Breach is an optional Flames setup whose numeric Spirit cost is not listed in available 1.0 data, so keep Herald of Ice as the active reservation and leave Into the Breach inactive unless the Skills panel confirms it fits alone. At the level-40 trial take Herald of the Dreamer and switch from Herald of Ice to Herald of Chayula alone. Owner-confirmed in-game observation (VERIFIED, 2026-12-15) verifies Herald of Chayula's base Spirit reservation is 0, so it fits within 30 campaign Spirit and leaves all 30 free; this is direct in-game evidence separate from extracted data, which omits the numeric value. Do not enable Herald of Ice (30) or Into the Breach (unknown cost) alongside it unless the Skills panel confirms the combined total fits. Keep the cold quarterstaff setup through level 42, then swap to dual daggers at level 57. Assign the Attribute nodes as listed at each step: Dexterity and Intelligence carry the cold skills, daggers and later gems, while the early Strength choices cover early gear. Gem levels are capped to the character level and to the attributes shown in each step. Keep the old links until new sockets and uncut supports are ready.",
+      "text": "Open with Killing Palm and Entangle from the Act 1 rewards, then add Glacial Cascade, Frozen Locus, Tempest Bell, Frost Bomb and Herald of Ice (30 Spirit). Storm Wave arrives at 22 with the first trial: take Waking Dream; Into the Breach is an optional Flames setup whose numeric Spirit cost is not listed in available 1.0 data, so keep Herald of Ice as the active reservation and leave Into the Breach inactive unless the Skills panel confirms it fits alone. At the level-40 trial take Herald of the Dreamer and switch from Herald of Ice to Herald of Chayula alone. Owner-confirmed in-game observation (VERIFIED, 2026-12-15) verifies Herald of Chayula's base Spirit reservation is 0, so it fits within 30 campaign Spirit and leaves all 30 free; this is direct in-game evidence separate from extracted data, which omits the numeric value. Do not enable Herald of Ice (30) or Into the Breach (unknown cost) alongside it unless the Skills panel confirms the combined total fits. Keep the cold quarterstaff setup through level 42, then swap to dual daggers at level 57. Assign the Attribute nodes as listed at each step: Dexterity and Intelligence carry the cold skills, daggers and later gems, while the early Strength choices cover early gear. Gem levels are capped to the character level and to the attributes shown in each step. The listed Tier 1-3 supports use Uncut Support Gem item levels (1/16/33); none adds Spirit. Keep the old links until new sockets and uncut supports are ready.",
       "facts": [
         "Level 1 has no passive points; the first point is spent at level 2. Monk starts with 7 Strength, 11 Dexterity and 11 Intelligence (OutputLag Monk guide, updated 2026-12-11, checked 2026-12-14; pinned tree/PoB2 class data).",
         "Killing Palm is Tier 1 and requires a quarterstaff; Entangle is a spell and the Clearfell chest reward (pinned RePoE/PoB2 gem data; poe2db pages checked 2026-12-14).",
         "Glacial Cascade's final spike detonates Frozen Locus and consumes Freeze for more damage (OutputLag Monk guide 2026-12-11; ConquestCapped Monk Leveling updated 2026-12-12).",
         "Storm Wave is Tier 7 and requires level 22; the first trial at 22 grants Waking Dream and Into the Breach (pinned PoB2 Gems.lua Tier 7 and tree-geometry nodes 50098; trial gates pinned by scripts/builds-poe2/verify.mjs). Into the Breach is tagged HasReservation in pinned PoB2 and its 0.3.0 patch note references a Spirit cost affected by supports, but no numeric cost is present in current exports, so it is inactive by default, UNKNOWN, and not assumed zero-cost.",
         "The level-40 second trial grants Herald of the Dreamer, which grants Herald of Chayula and Dreamer's Wrath. Official 1.0.0 patch notes and current PoE2DB/game-file data verify the granted skills and Decay/explosion mechanics; they do not list a numeric Spirit reservation for Herald of Chayula. Owner-confirmed in-game observation (VERIFIED, 2026-12-15) verifies the base Spirit reservation is 0 in the Path of Exile 2 1.0 Skills panel, distinct from pinned PoB2 v0.26.0/RePoE 1.0.0.2.4 and current game-file extracts, which provide no numeric reservation value.",
-        "Attribute nodes are +5 to one chosen attribute, not +5 to all three. Per-step cumulative Strength/Dexterity/Intelligence choices: L14 5/2/5, L22 5/3/10, L35 9/4/10, L42 11/4/10, L57 11/5/12, L67 11/6/12, L75 11/7/12, L84 11/8/14, L96 11/9/15, L100 11/9/15. The final L100 Attribute-node mapping is 11 Strength / 9 Dexterity / 15 Intelligence (35 nodes)."
+        "Attribute nodes are +5 to one chosen attribute, not +5 to all three. Per-step cumulative Strength/Dexterity/Intelligence choices: L14 5/2/5, L22 5/3/10, L35 9/4/10, L42 11/4/10, L57 11/5/12, L67 11/6/12, L75 11/7/12, L84 11/8/14, L96 11/9/15, L100 11/9/15. The final L100 Attribute-node mapping is 11 Strength / 9 Dexterity / 15 Intelligence (35 nodes).",
+        "Support gems use Uncut Support Gem drop item levels, not character levels: Tier 1 = item level 1, Tier 2 = 16, Tier 3 = 33, Tier 4 = 45 and Tier 5 = 55 (pinned src/generated/poe2/items.json Uncut Support Gem dropLevels). Authored leveling links use only Tier 1-3 supports by level 42; each linked support was checked against pinned PoB2 v0.26.0 requireSkillTypes/excludeSkillTypes and has no reservationMultiplier or spiritReservationFlat; uncut support drops are not guaranteed."
       ]
     },
     "maps": {
@@ -5554,7 +5613,8 @@
         "Replaced the mace/spear, Giant's Blood, Mind Over Matter and dual The Hammer of Faith endgame tree, gear, gems and facts with dagger physical/critical, chaos/Decay, Evasion/Energy Shield nodes including Withering Disintegration, The Soul Meridian, Patient Barrier, Wither Away and Dark Entries; Attribute choices now finish at 11 Strength / 9 Dexterity / 15 Intelligence.",
         "Switched the maps/endgame Spirit plan from Herald of Chayula plus Eternal Rage to Ghost Dance (30), Wind Dancer (30) and Withering Presence (30) with the Act 5 Blighted Crypt +40 Spirit reward; The Soul Meridian's 10% non-minion Reservation Efficiency reduces each 30-Spirit reservation to 27 (81 of 100) from level 96. Into the Breach remains inactive because its numeric Spirit cost is UNKNOWN.",
         "Updated guide prose, gear snapshots and sources for the dagger variant; early cold quarterstaff leveling through level 42 remains unchanged. Evidence now covers all 277 imported 1.0 profiles (101 SSF, 106 trade, 70 mode-unknown) with 207 imported 2026-12-19.",
-        "Review follow-up: corrected support acquisition to Uncut Support Gem drop item levels (Tier 1-5 = item levels 1/16/33/45/55; active skills keep character-level Tiers), listed every support newly added at each maps step, corrected Archon/Eclipse completion levels, fixed the level-84 Attribute mapping and the Blighted Crypt source to campaign-checklist.yaml, and added guaranteed Lightning Resistance suffixes so level-75 and endgame snapshots are capped with minimum ring implicits."
+        "Review follow-up: corrected support acquisition to Uncut Support Gem drop item levels (Tier 1-5 = item levels 1/16/33/45/55; active skills keep character-level Tiers), listed every support newly added at each maps step, corrected Archon/Eclipse completion levels, fixed the level-84 Attribute mapping and the Blighted Crypt source to campaign-checklist.yaml, and added guaranteed Lightning Resistance suffixes so level-75 and endgame snapshots are capped with minimum ring implicits.",
+        "Preview follow-up: authored support gems for every leveling step from the 277-profile cohort's cold quarterstaff links (Charge Profusion I, Prolonged Duration I, Rapid Attacks I, Concentrated Area, Elemental Armament I/II, Cold Attunement, Ice Bite I/II, Rage I, Potent Exposure, Innervate, Freeze, Magnified Area I/II and Chaos Attunement), tiered by Uncut Support Gem item levels; updated reservation/compatibility/acquisition facts and removed stale 36/12/12 attribute references from leveling sources."
       ]
     }
   ],
