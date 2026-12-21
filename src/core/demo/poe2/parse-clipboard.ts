@@ -158,9 +158,9 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
     }
   } else if (
     (className === 'Body Armours' || className === 'Sceptres') &&
-    headerLines.length === 2
+    (headerLines.length === 1 || headerLines.length === 2)
   ) {
-    item.baseType = headerLines[1]!.value;
+    item.baseType = headerLines[headerLines.length - 1]!.value;
   } else {
     diagnostics.push(diag(rarityLine!, 'Unsupported class/rarity/name layout; header is unusable.'));
     usable = false;
@@ -178,23 +178,31 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
   } else if (itemLevelFields.length > 1) {
     diagnostics.push(diag(itemLevelFields[1]!, 'Repeated Item Level field; level omitted.'));
   }
-  const defenceField = (name: string): number | undefined => {
-    const fields = entries.filter((entry) => isField(entry, name));
+  const defenceField = (
+    name: string,
+    aliases: readonly string[] = [],
+  ): number | undefined => {
+    const labels = [name, ...aliases];
+    const fields = entries.filter((entry) =>
+      labels.some((label) => isField(entry, label)),
+    );
     if (fields.length === 0) return undefined;
     if (fields.length > 1) {
       diagnostics.push(diag(fields[1]!, `Repeated ${name} field; value omitted.`));
       return undefined;
     }
-    const raw = fields[0]!.value.slice(name.length + 1).trim();
+    const field = fields[0]!;
+    const label = labels.find((candidate) => isField(field, candidate)) ?? name;
+    const raw = field.value.slice(label.length + 1).trim();
     const match = /^(\d+)/.exec(raw);
     if (!match || !Number.isSafeInteger(Number(match[1]))) {
-      diagnostics.push(diag(fields[0]!, `Invalid ${name}; value omitted.`));
+      diagnostics.push(diag(field, `Invalid ${name}; value omitted.`));
       return undefined;
     }
     return Number(match[1]);
   };
   item.baseArmour = defenceField('Armour');
-  item.baseEvasion = defenceField('Evasion');
+  item.baseEvasion = defenceField('Evasion', ['Evasion Rating']);
   item.baseEnergyShield = defenceField('Energy Shield');
   if (className === 'Body Armours' || className === 'Bucklers') {
     item.baseArmour ??= 0;

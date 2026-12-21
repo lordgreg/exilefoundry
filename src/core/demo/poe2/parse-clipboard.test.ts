@@ -178,6 +178,32 @@ Allies in your Presence Regenerate 8.1(6.1-9) Life per second`,
     });
   });
 
+  it('accepts an unidentified rare Body Armour capture with one header line', () => {
+    const [result] = parsePoe2ClipboardText(`Item Class: Body Armours
+Rarity: Rare
+Monastic Garb
+--------
+Evasion Rating: 223
+Energy Shield: 69
+--------
+Requires: 51 Dexterity, 51 Int
+--------
+Item Level: 66
+--------
+Unidentified`);
+    expect(result).toMatchObject({
+      usable: true,
+      item: {
+        className: 'Body Armours',
+        rarity: 'Rare',
+        baseType: 'Monastic Garb',
+        itemLevel: 66,
+        baseEvasion: 223,
+        baseEnergyShield: 69,
+      },
+    });
+  });
+
   it('accepts a full Magic Crossbow capture and keeps its item level', () => {
     const [result] = parsePoe2ClipboardText(
       'Item Class: Crossbows\nRarity: Magic\nFrozen Bleak Crossbow\n--------\nPhysical Damage: 27-109\nCold Damage: 33-64 (cold)\n--------\nItem Level: 77',
