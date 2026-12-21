@@ -23,14 +23,19 @@ export function splitGemLinks(
   group: GemGroup,
   gemInfo: Record<string, GemAvailability> | undefined,
 ): GemLinkGroup[] {
-  if (!gemInfo) return [{ gems: group.gems }];
-  const isSupport = (gem: GemLink) => gemInfo[gem.name]?.support === true;
-  const isTrigger = (gem: GemLink) => gemInfo[gem.name]?.tags?.includes('trigger') === true;
+  if (!gemInfo && !group.gems.some((gem) => gem.linkStart)) return [{ gems: group.gems }];
+  const isSupport = (gem: GemLink) => gemInfo?.[gem.name]?.support === true;
+  const isTrigger = (gem: GemLink) => gemInfo?.[gem.name]?.tags?.includes('trigger') === true;
+  const explicit = group.gems.some((gem) => gem.linkStart);
   const links: GemLinkGroup[] = [];
   for (const gem of group.gems) {
     const current = links[links.length - 1];
-    if (!current) {
+    if (!current || gem.linkStart) {
       links.push({ gems: [gem] });
+      continue;
+    }
+    if (explicit) {
+      current.gems.push(gem);
       continue;
     }
     const hasOrdinarySkill = current.gems.some(

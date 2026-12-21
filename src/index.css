@@ -79,6 +79,29 @@
     }
   }
 
+  /* PoB character sheet: the embedded tree follows the compact dossier rhythm. */
+  .pob-sheet-tree figure > div > div > svg {
+    height: 33rem;
+  }
+
+  .pob-sheet-tree figcaption {
+    display: none;
+  }
+
+  .pob-gems-embed h3 {
+    display: none;
+  }
+
+  .pob-gems-embed section > p:first-of-type {
+    margin-top: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .pob-sheet-tree figure > div > div > svg {
+      height: 25rem;
+    }
+  }
+
   pre {
     scrollbar-width: thin;
     scrollbar-color: var(--color-ink-600) transparent;

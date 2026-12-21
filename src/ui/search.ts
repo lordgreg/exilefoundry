@@ -4,7 +4,7 @@ import type { Poe2Guide } from '../compiled-data/poe2-guides.ts';
 import { getAscendancy } from '../compiled-data/ascendancies.ts';
 import { guideChips, titleCase } from './poe2/guide-chips.ts';
 import { buildGuidePath } from '../core/build-urls.ts';
-import { buildsPageHref, filterToolHref, tierListPageHref } from './site-header-navigation.ts';
+import { buildsPageHref, filterToolHref, pobPageHref, tierListPageHref } from './site-header-navigation.ts';
 
 export interface SearchPage {
   id: string;
@@ -40,6 +40,13 @@ const SEARCH_PAGE_DEFINITIONS: SearchPageDefinition[] = [
     description: 'League start, endgame and SSF rankings',
     keywords: ['tier list', 'tierlist', 'ranking', 'league start', 'endgame', 'ssf', 'bosskiller'],
     href: tierListPageHref,
+  },
+  {
+    id: 'pob',
+    title: 'PoB character sheet',
+    description: 'Import a Path of Building code',
+    keywords: ['pob', 'path of building', 'character sheet', 'import', 'loadout', 'steps'],
+    href: pobPageHref,
   },
   {
     id: 'filter',

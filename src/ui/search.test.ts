@@ -77,6 +77,8 @@ describe('site search', () => {
   it('matches a site page', () => {
     const results = searchSite('changelog', entries);
     expect(results.some((result) => result.kind === 'page' && result.id === 'changelog')).toBe(true);
+    const pob = searchSite('path of building', entries, searchPages('poe1'));
+    expect(pob.some((result) => result.kind === 'page' && result.id === 'pob')).toBe(true);
   });
 
   it('returns pages for an empty query', () => {
@@ -107,6 +109,7 @@ describe('site search', () => {
     const href = (id: string) => pages.find((page) => page.id === id)?.href;
     expect(href('builds')).toBe(buildsPageHref('poe2'));
     expect(href('tier-list')).toBe('/tier-list.html?game=poe2');
+    expect(href('pob')).toBe('/pob.html?game=poe2');
     expect(href('filter')).toBe('/filter.html?game=poe2');
     expect(href('demo')).toBe('/filter-simulator.html#game=poe2');
     expect(href('tests')).toBe('/filter-audit.html#game=poe2');

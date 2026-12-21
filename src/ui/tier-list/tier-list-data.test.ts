@@ -15,13 +15,30 @@ describe('tier list game data', () => {
     }
   });
 
-  it('ranks every published guide on every category board for both games', () => {
+  it('ranks every published guide on Endgame and only eligible builds on gated boards', () => {
     for (const game of GAMES) {
       const builds = tierListBuilds(game);
-      for (const category of TIER_LIST_CATEGORIES) {
-        expect(rankTierList(builds, category.id), `${game} ${category.id}`).toHaveLength(
-          builds.length,
-        );
+      expect(rankTierList(builds, 'endgame'), `${game} endgame`).toHaveLength(builds.length);
+      for (const categoryId of ['league-start', 'ssf'] as const) {
+        const ranked = rankTierList(builds, categoryId);
+        expect(ranked.length, `${game} ${categoryId}`).toBeLessThan(builds.length);
+        for (const { build } of ranked) {
+          expect(build.tags, `${game} ${build.id} ${categoryId}`).toContain(categoryId);
+        }
+      }
+    }
+  });
+
+  it('keeps trade-required builds off the League start and SSF boards', () => {
+    for (const game of GAMES) {
+      const builds = tierListBuilds(game);
+      const tradeBuilds = builds.filter((build) => build.uniqueRequirement === 'trade');
+      expect(tradeBuilds.length, `${game} trade builds`).toBeGreaterThan(0);
+      for (const categoryId of ['league-start', 'ssf'] as const) {
+        const rankedIds = new Set(rankTierList(builds, categoryId).map(({ build }) => build.id));
+        for (const build of tradeBuilds) {
+          expect(rankedIds.has(build.id), `${game} ${build.id} ${categoryId}`).toBe(false);
+        }
       }
     }
   });
