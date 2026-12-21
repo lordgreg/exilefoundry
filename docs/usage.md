@@ -10,7 +10,7 @@ When the code contains multiple PoB loadouts, the sheet opens on the first step 
 
 ## Build tier list
 
-`tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank every published build on three boards: **League start** (leveling and cost lead), **Endgame bossing** (boss damage leads), and **SSF** (cost and survivability for self-found play). Each category weights the editorial 1–10 ratings with shared weights and `S+` to `C` thresholds for both games; role tags such as SSF and Bosskiller are shown on cards. Every entry links to its build guide.
+`tier-list.html?game=poe1` and `tier-list.html?game=poe2` rank published builds on three boards: **League start** (leveling and cost lead; builds with a required unique are left out), **Endgame bossing** (boss damage leads; every published build), and **SSF** (cost and survivability for self-found play; trade-only builds are left out). Each category weights the editorial 1–10 ratings with shared weights and `S+` to `C` thresholds for both games; role tags such as SSF and Bosskiller are shown on cards. Every entry links to its build guide.
 
 ## Build catalogue and guides
 

@@ -5,10 +5,11 @@ import type { GameId } from '../games/types.ts';
  * One shared tier list for both games.
  *
  * Game adapters supply the same normalized build shape; this module owns the
- * category definitions, weights and tier boundaries. Every published build is
- * scored on every board; tags are reader hints only. Nothing here branches on
- * the game, so a PoE 1 and a PoE 2 build with the same ratings always land in
- * the same tier.
+ * category definitions, eligibility tags, weights and tier boundaries. League
+ * start and SSF only rank builds carrying their eligibility tag; Endgame ranks
+ * every published build. Nothing here branches on the game, so a PoE 1 and a
+ * PoE 2 build with the same ratings and eligibility always land in the same
+ * tier.
  */
 
 export const TIER_LIST_CATEGORY_IDS = ['league-start', 'endgame', 'ssf'] as const;
@@ -17,7 +18,7 @@ export type TierListCategoryId = (typeof TIER_LIST_CATEGORY_IDS)[number];
 export const TIER_GRADES = ['S+', 'S', 'A', 'B', 'C'] as const;
 export type TierGrade = (typeof TIER_GRADES)[number];
 
-/** Editorial role tags shown as compact reader hints on the tier board. */
+/** Editorial role tags. Category tags gate board eligibility; the others are reader hints. */
 export const TIER_LIST_TAGS = [
   'league-start',
   'endgame',
@@ -79,6 +80,8 @@ export interface TierListCategory {
   shortLabel: string;
   kicker: string;
   description: string;
+  /** Tag a build must carry to be ranked on this board; omitted means every build. */
+  eligibilityTag?: TierListTag;
   weights: readonly CategoryWeight[];
   criteria: readonly string[];
 }
@@ -90,7 +93,8 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
     shortLabel: 'Start',
     kicker: 'Fresh league',
     description:
-      'Weights leveling and cost most heavily, so smooth campaigns and affordable starts rise to the top.',
+      'Only builds without a required unique are ranked; leveling and cost lead the score, so smooth campaigns and affordable starts rise to the top.',
+    eligibilityTag: 'league-start',
     weights: [
       { axis: 'leveling', weight: 40 },
       { axis: 'cost', weight: 30 },
@@ -98,7 +102,7 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
       { axis: 'tankiness', weight: 10 },
     ],
     criteria: [
-      'Every published build',
+      'No required unique',
       '40% leveling · 30% cost · 20% clear · 10% tank',
     ],
   },
@@ -126,7 +130,8 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
     shortLabel: 'SSF',
     kicker: 'Self-found & crafted',
     description:
-      'Ranks every build on cost and survivability for self-found play; the SSF tag marks guides with self-found evidence.',
+      'Ranks self-found-ready builds on cost and survivability; trade-only builds and chase uniques are left out.',
+    eligibilityTag: 'ssf',
     weights: [
       { axis: 'cost', weight: 35 },
       { axis: 'tankiness', weight: 25 },
@@ -135,8 +140,7 @@ export const TIER_LIST_CATEGORIES: readonly TierListCategory[] = [
       { axis: 'leveling', weight: 10 },
     ],
     criteria: [
-      'Every published build',
-      'SSF tag marks self-found evidence',
+      'No trade-only requirement',
       '35% cost · 25% tank · 20% clear · 10% boss · 10% leveling',
     ],
   },
@@ -209,12 +213,22 @@ export function gradeForCategory(
   return score === undefined ? undefined : { score, tier: tierForScore(score) };
 }
 
-/** Rank every scorable build, highest score first with stable tie-breaks. */
+/** Whether a build may appear on a category board. */
+export function isEligibleForCategory(
+  build: Pick<TierListBuild, 'tags'>,
+  categoryId: TierListCategoryId,
+): boolean {
+  const tag = categoryFor(categoryId).eligibilityTag;
+  return tag === undefined || build.tags.includes(tag);
+}
+
+/** Rank every eligible, scorable build, highest score first with stable tie-breaks. */
 export function rankTierList(
   builds: readonly TierListBuild[],
   categoryId: TierListCategoryId,
 ): RankedTierBuild[] {
   return builds
+    .filter((build) => isEligibleForCategory(build, categoryId))
     .flatMap((build): RankedTierBuild[] => {
       const score = scoreForCategory(build, categoryId);
       if (score === undefined) return [];
