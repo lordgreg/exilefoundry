@@ -91,6 +91,25 @@ describe('PoE 2 Build Planner export', () => {
     expect(ids).toContain('intelligence31');
   });
 
+  it('keeps the planner passive map in sync with guide checkpoints', () => {
+    const referenced = new Set<string>();
+    for (const guide of POE2_GUIDES) {
+      for (const nodes of [
+        ...Object.values(guide.tree.checkpoints ?? {}),
+        ...Object.values(guide.tree.ascendancyAllocations ?? {}),
+      ]) {
+        for (const id of nodes ?? []) referenced.add(String(id));
+      }
+    }
+    const missing = new Set(
+      POE2_BUILD_PLANNER_DATA.source.missingPassives.map(String),
+    );
+    const expected = [...referenced]
+      .filter((id) => !missing.has(id))
+      .sort();
+    expect(Object.keys(POE2_BUILD_PLANNER_DATA.passives).sort()).toEqual(expected);
+  });
+
   it('maps gem links to BaseItemTypes ids, including support-first links', () => {
     const guide = POE2_GUIDES.find((entry) => entry.id === 'entangle-oracle')!;
     const exported = buildPoe2BuildPlannerFile(guide);
