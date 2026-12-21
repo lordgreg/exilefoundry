@@ -51,59 +51,50 @@ function validateEndpoint(endpoint, body) {
     }
     return;
   }
-  if (!endpoint.startsWith('/stash/current/') && !endpoint.startsWith('/exchange/current/')) {
+  if (!endpoint.startsWith('/stash/current/item/overview?') &&
+      !endpoint.startsWith('/exchange/current/overview?')) {
     throw new Error(`Unsupported PoE 1 economy endpoint: ${endpoint}`);
   }
   if (!isOverview(body)) throw new Error(`Invalid economy overview: ${endpoint}`);
   if (body.lines.length === 0) throw new Error(`Empty economy overview: ${endpoint}`);
 
-  if (endpoint.includes('DivinationCard')) {
+  if (endpoint.startsWith('/exchange/current/overview?')) {
     if (!Array.isArray(body.items) || body.items.length === 0) {
-      throw new Error(`Invalid or empty divination-card descriptors: ${endpoint}`);
+      throw new Error(`Invalid or empty exchange descriptors: ${endpoint}`);
     }
-    const itemIds = new Set();
+    if (body.core?.primary !== 'chaos') {
+      throw new Error(`Exchange overview primary currency must be chaos: ${endpoint}`);
+    }
+    const names = new Map();
     for (const item of body.items) {
       if (!item || typeof item.id !== 'string' || !item.id.trim() ||
-          typeof item.name !== 'string' || !item.name.trim() || itemIds.has(item.id)) {
-        throw new Error(`Invalid or duplicate divination-card descriptor: ${endpoint}`);
+          typeof item.name !== 'string' || !item.name.trim() || names.has(item.id)) {
+        throw new Error(`Invalid or duplicate exchange descriptor: ${endpoint}`);
       }
-      itemIds.add(item.id);
+      names.set(item.id, item.name);
     }
     const lineIds = new Set();
     for (const line of body.lines) {
       if (!line || typeof line.id !== 'string' || !line.id.trim() ||
-          !itemIds.has(line.id) || lineIds.has(line.id) ||
+          !names.has(line.id) || lineIds.has(line.id) ||
           !Number.isFinite(line.primaryValue) || line.primaryValue < 0) {
-        throw new Error(`Invalid or incomplete divination-card valuation: ${endpoint}`);
+        throw new Error(`Invalid or incomplete exchange valuation: ${endpoint}`);
       }
       lineIds.add(line.id);
+    }
+    if (endpoint.includes('type=Currency') &&
+        !body.lines.some((line) => names.get(line.id) === 'Divine Orb' &&
+          Number.isFinite(line.primaryValue) && line.primaryValue > 0)) {
+      throw new Error(`Currency overview has no valid Divine Orb anchor: ${endpoint}`);
     }
     return;
   }
 
-  if (endpoint.includes('/stash/current/currency/')) {
-    const names = new Set();
-    for (const line of body.lines) {
-      if (!line || typeof line.currencyTypeName !== 'string' ||
-          !line.currencyTypeName.trim() || names.has(line.currencyTypeName) ||
-          !Number.isFinite(line.chaosEquivalent) || line.chaosEquivalent < 0) {
-        throw new Error(`Invalid or incomplete currency valuation: ${endpoint}`);
-      }
-      names.add(line.currencyTypeName);
+  for (const line of body.lines) {
+    if (!line || typeof line.baseType !== 'string' || !line.baseType.trim() ||
+        !Number.isFinite(line.chaosValue) || line.chaosValue < 0) {
+      throw new Error(`Invalid or incomplete unique valuation: ${endpoint}`);
     }
-  } else {
-    for (const line of body.lines) {
-      if (!line || typeof line.baseType !== 'string' || !line.baseType.trim() ||
-          !Number.isFinite(line.chaosValue) || line.chaosValue < 0) {
-        throw new Error(`Invalid or incomplete unique valuation: ${endpoint}`);
-      }
-    }
-  }
-
-  if (endpoint.includes('type=Currency') &&
-      !body.lines.some((line) => line?.currencyTypeName === 'Divine Orb' &&
-        Number.isFinite(line.chaosEquivalent) && line.chaosEquivalent > 0)) {
-    throw new Error(`Currency overview has no valid Divine Orb anchor: ${endpoint}`);
   }
 }
 
@@ -208,6 +199,15 @@ function expectLines(payload, label) {
   return payload.lines;
 }
 
+function exchangeValues(payload, label) {
+  const lines = expectLines(payload, label);
+  if (!Array.isArray(payload.items)) throw new Error(`${label}: expected item descriptors`);
+  const names = new Map(payload.items.map((item) => [item?.id, item?.name]));
+  return lines
+    .map((line) => ({ name: names.get(line?.id), value: line?.primaryValue }))
+    .filter(({ name, value }) => name && Number.isFinite(value) && value >= 0);
+}
+
 export function calculatePoe1Tiers({
   currency,
   fragments,
@@ -216,24 +216,20 @@ export function calculatePoe1Tiers({
   knownNames,
 }) {
   const known = knownNames instanceof Set ? knownNames : new Set(knownNames);
-  const currencyLines = expectLines(currency, 'currency');
-  const fragmentLines = expectLines(fragments, 'fragments');
-  const divinationLines = expectLines(divination, 'divination');
-  if (!Array.isArray(divination.items)) throw new Error('divination: expected item descriptors');
   if (!Array.isArray(uniqueGroups) || uniqueGroups.length !== UNIQUE_TYPES.length) {
     throw new Error('unique: expected one overview for each supported unique item type');
   }
-  const divineChaos = currencyLines.find((line) => line?.currencyTypeName === 'Divine Orb')?.chaosEquivalent;
+  const currencyEntries = exchangeValues(currency, 'currency');
+  const fragmentEntries = exchangeValues(fragments, 'fragments');
+  const divinationEntries = exchangeValues(divination, 'divination');
+  const divineChaos = currencyEntries.find(({ name }) => name === 'Divine Orb')?.value;
   if (!Number.isFinite(divineChaos) || divineChaos <= 0) {
     throw new Error(`Divine Orb price looks wrong: ${divineChaos}`);
   }
 
   const currencyTiers = {};
-  for (const line of currencyLines) {
-    if (line?.currencyTypeName && known.has(line.currencyTypeName) &&
-        Number.isFinite(line.chaosEquivalent) && line.chaosEquivalent >= 0) {
-      currencyTiers[line.currencyTypeName] = currencyTier(line.chaosEquivalent, divineChaos);
-    }
+  for (const { name, value } of currencyEntries) {
+    if (known.has(name)) currencyTiers[name] = currencyTier(value, divineChaos);
   }
   for (const name of STATIC_CURRENCY_T1) currencyTiers[name] = 1;
   for (const name of STATIC_CURRENCY_T2) {
@@ -241,20 +237,13 @@ export function calculatePoe1Tiers({
   }
 
   const fragmentTiers = {};
-  for (const line of fragmentLines) {
-    if (line?.currencyTypeName && known.has(line.currencyTypeName) &&
-        Number.isFinite(line.chaosEquivalent) && line.chaosEquivalent >= 0) {
-      fragmentTiers[line.currencyTypeName] = currencyTier(line.chaosEquivalent, divineChaos);
-    }
+  for (const { name, value } of fragmentEntries) {
+    if (known.has(name)) fragmentTiers[name] = currencyTier(value, divineChaos);
   }
 
-  const divinationNames = new Map(divination.items.map((item) => [item?.id, item?.name]));
   const divinationTiers = {};
-  for (const line of divinationLines) {
-    const name = divinationNames.get(line?.id);
-    if (name && known.has(name) && Number.isFinite(line.primaryValue) && line.primaryValue >= 0) {
-      divinationTiers[name] = currencyTier(line.primaryValue, divineChaos);
-    }
+  for (const { name, value } of divinationEntries) {
+    if (known.has(name)) divinationTiers[name] = currencyTier(value, divineChaos);
   }
 
   const uniqueBaseValues = new Map();
@@ -309,8 +298,8 @@ export async function refreshPoe1Economy({
     report.league = { id: league.id, name: league.name };
     const query = `?league=${encodeURIComponent(league.id)}`;
     const endpoints = [
-      `/stash/current/currency/overview${query}&type=Currency`,
-      `/stash/current/currency/overview${query}&type=Fragment`,
+      `/exchange/current/overview${query}&type=Currency`,
+      `/exchange/current/overview${query}&type=Fragment`,
       `/exchange/current/overview${query}&type=DivinationCard`,
       ...UNIQUE_TYPES.map((type) => `/stash/current/item/overview${query}&type=${type}`),
     ];
