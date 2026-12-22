@@ -3,6 +3,7 @@ import {
   categoryFor,
   formatScore,
   groupTierList,
+  isEligibleForCategory,
   rankTierList,
 } from '../../core/tier-list/tier-list.ts';
 import {
@@ -84,6 +85,7 @@ export default function TierBoard({
 }) {
   const category = categoryFor(categoryId);
   const ranked = rankTierList(builds, categoryId);
+  const excluded = builds.filter((build) => !isEligibleForCategory(build, categoryId)).length;
   const groups = groupTierList(ranked);
   const top = ranked[0];
 
@@ -103,6 +105,12 @@ export default function TierBoard({
         <p className="text-xs text-zinc-400">
           <span className="font-medium text-zinc-200">{ranked.length}</span>{' '}
           ranked {ranked.length === 1 ? 'build' : 'builds'}
+          {excluded > 0 && (
+            <>
+              {' '}
+              · {excluded} not eligible for this board
+            </>
+          )}
           {top && (
             <>
               {' '}

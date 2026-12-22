@@ -20,17 +20,33 @@ const knownNames = new Set([
   'Simulacrum', 'The Doctor', 'Leather Belt', 'Heavy Belt',
   'Iron Ring', 'Iron Hat', 'Small Life Flask',
 ]);
+const chaosCore = { primary: 'chaos' };
 const responses = [
   leagues,
-  { lines: [
-    { currencyTypeName: 'Divine Orb', chaosEquivalent: 200 },
-    { currencyTypeName: 'Chaos Orb', chaosEquivalent: 1 },
-    { currencyTypeName: 'High Currency', chaosEquivalent: 250 },
-    { currencyTypeName: 'Low Currency', chaosEquivalent: 4 },
-    { currencyTypeName: 'Unregistered Currency', chaosEquivalent: 5000 },
-  ] },
-  { lines: [{ currencyTypeName: 'Simulacrum', chaosEquivalent: 250 }] },
   {
+    core: chaosCore,
+    items: [
+      { id: 'divine', name: 'Divine Orb' },
+      { id: 'chaos', name: 'Chaos Orb' },
+      { id: 'high', name: 'High Currency' },
+      { id: 'low', name: 'Low Currency' },
+      { id: 'unknown', name: 'Unregistered Currency' },
+    ],
+    lines: [
+      { id: 'divine', primaryValue: 200 },
+      { id: 'chaos', primaryValue: 1 },
+      { id: 'high', primaryValue: 250 },
+      { id: 'low', primaryValue: 4 },
+      { id: 'unknown', primaryValue: 5000 },
+    ],
+  },
+  {
+    core: chaosCore,
+    items: [{ id: 'simulacrum', name: 'Simulacrum' }],
+    lines: [{ id: 'simulacrum', primaryValue: 250 }],
+  },
+  {
+    core: chaosCore,
     items: [{ id: 'card-1', name: 'The Doctor' }],
     lines: [{ id: 'card-1', primaryValue: 400 }],
   },
@@ -120,7 +136,7 @@ test('serially fetches documented PoE 1 endpoints and writes a validated snapsho
     assert.equal(result.snapshot.league.id, 'Keepers');
     assert.equal(maximumConcurrent, 1);
     assert.equal(calls.length, 9);
-    assert.match(calls[1], /^\/stash\/current\/currency\/overview\?league=Keepers&type=Currency$/);
+    assert.match(calls[1], /^\/exchange\/current\/overview\?league=Keepers&type=Currency$/);
     assert.equal(await readFile(outputPath, 'utf8'), `${JSON.stringify(result.snapshot, null, 2)}\n`);
   } finally {
     await rm(directory, { recursive: true, force: true });
@@ -145,7 +161,11 @@ test('source and invalid valuation failures preserve the exact last valid snapsh
     assert.deepEqual(await readFile(outputPath), lastGoodBytes);
 
     const invalidPayloads = [...responses];
-    invalidPayloads[1] = { lines: [{ currencyTypeName: 'Divine Orb', chaosEquivalent: 0 }] };
+    invalidPayloads[1] = {
+      core: chaosCore,
+      items: [{ id: 'divine', name: 'Divine Orb' }],
+      lines: [{ id: 'divine', primaryValue: 0 }],
+    };
     await assert.rejects(refreshPoe1Economy({
       outputPath, knownNames, fetchJson: fakeFetcher(invalidPayloads).fetchJson,
     }), /Divine Orb anchor/);
@@ -179,12 +199,24 @@ test('empty or malformed economy categories preserve the last valid snapshot', a
     }
 
     const invalidPayloads = [
-      [1, { lines: [
-        { currencyTypeName: 'Divine Orb', chaosEquivalent: 200 },
-        { currencyTypeName: 'Chaos Orb' },
-      ] }],
-      [2, { lines: [{ currencyTypeName: 'Simulacrum', chaosEquivalent: 'not-a-number' }] }],
+      [1, {
+        core: chaosCore,
+        items: [
+          { id: 'divine', name: 'Divine Orb' },
+          { id: 'chaos', name: 'Chaos Orb' },
+        ],
+        lines: [
+          { id: 'divine', primaryValue: 200 },
+          { id: 'chaos' },
+        ],
+      }],
+      [2, {
+        core: chaosCore,
+        items: [{ id: 'simulacrum', name: 'Simulacrum' }],
+        lines: [{ id: 'simulacrum', primaryValue: 'not-a-number' }],
+      }],
       [3, {
+        core: chaosCore,
         items: [{ id: 'card-1', name: 'The Doctor' }],
         lines: [{ id: 'unknown-card', primaryValue: 400 }],
       }],
@@ -222,7 +254,7 @@ test('refreshes changed source metadata without timestamp-only churn', async () 
     assert.deepEqual(await readFile(outputPath), initialBytes);
 
     const repriced = structuredClone(responses);
-    repriced[1].lines.find((line) => line.currencyTypeName === 'Divine Orb').chaosEquivalent = 201;
+    repriced[1].lines.find((line) => line.id === 'divine').primaryValue = 201;
     const anchorChanged = await refreshPoe1Economy({
       outputPath, knownNames, fetchJson: fakeFetcher(repriced).fetchJson,
       fetchedAt: '2026-12-05T00:00:00.000Z',
@@ -268,9 +300,9 @@ test('ETag cache only replays validated bodies for the matching endpoint', async
     assert.deepEqual(sentEtags, [null, '"league-v1"']);
     assert.equal((await readFile(cachePath(directory, endpoint), 'utf8')).includes(endpoint), true);
 
-    await writeFile(cachePath(directory, '/stash/current/currency/overview?league=x&type=Currency'),
+    await writeFile(cachePath(directory, '/exchange/current/overview?league=x&type=Currency'),
       JSON.stringify({
-        endpoint: '/stash/current/currency/overview?league=x&type=Currency',
+        endpoint: '/exchange/current/overview?league=x&type=Currency',
         etag: '"invalid"',
         body: { lines: null },
       }));
@@ -282,7 +314,7 @@ test('ETag cache only replays validated bodies for the matching endpoint', async
       },
     });
     await assert.rejects(
-      invalidCache('/stash/current/currency/overview?league=x&type=Currency'),
+      invalidCache('/exchange/current/overview?league=x&type=Currency'),
       /304 without a valid matching cache entry/,
     );
   } finally {
@@ -300,9 +332,8 @@ test('market telemetry distinguishes fresh, revalidated, unavailable and retaine
   const outputPath = join(directory, 'economy.json');
   const { createMarketReport } = await import('./economy-report.mjs');
   const initialPayloads = structuredClone(responses);
-  initialPayloads[3].core = { primary: 'chaos' };
   const repriced = structuredClone(initialPayloads);
-  repriced[1].lines.find(line => line.currencyTypeName === 'Low Currency').chaosEquivalent = 5;
+  repriced[1].lines.find(line => line.id === 'low').primaryValue = 5;
   async function run(payloads, { revalidate = false, fail = false, fetchedAt = '2026-12-03T00:00:00.000Z' } = {}) {
     const report = createMarketReport('poe1');
     let index = 0;

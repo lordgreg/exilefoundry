@@ -2,6 +2,14 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.10.0 — 2026-12-22
+
+Read-only PoB character sheet and tier list eligibility
+
+- **PoB character sheet.** Paste a Path of Building code for either game to inspect its passive tree, gems and gear in a compact, read-only sheet with switchable PoB loadouts starting at step 1, collapsible sidebar, local-only decoding, shareable links that keep the code in the URL fragment, and back-links to the source build guide and filter when the code was exported by ExileFoundry.
+- **Tier list boards only rank eligible builds.** League start leaves out builds with a required unique and SSF leaves out trade-only builds, while Endgame still ranks every published guide; each board notes how many builds were excluded.
+- **Tier list board selection survives a refresh.** Switching between League start, Endgame bossing and SSF updates the URL, so reloading or sharing the page keeps the same board.
+
 ## 1.9.0 — 2026-12-20
 
 Three new PoE 2 guides, guide custom filters and filter builder polish

@@ -251,6 +251,8 @@ export interface GemLink {
   name: string;
   level: number;
   quality?: number;
+  /** The gem begins a new socket link, e.g. one PoB `<Skill>` group per link. */
+  linkStart?: boolean;
   /** Exact PoB variant and selected skill part, when authored. */
   variant?: string;
   skillPart?: number;

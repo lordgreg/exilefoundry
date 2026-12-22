@@ -131,6 +131,7 @@ export default function PassiveTreePoe2({
   progressionAllocations,
   targets,
   className,
+  snapshot = false,
   onPreviousStep,
   onNextStep,
 }: {
@@ -146,6 +147,8 @@ export default function PassiveTreePoe2({
   targets?: readonly string[];
   /** The guide's class; its illustration is drawn at the tree's centre. */
   className?: string;
+  /** Read-only imported character snapshot: omit guide-only step comparison copy. */
+  snapshot?: boolean;
   onPreviousStep?: () => void;
   onNextStep?: () => void;
 }) {
@@ -1283,25 +1286,29 @@ export default function PassiveTreePoe2({
     >
       {fullscreen && (
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onPreviousStep}
-            disabled={!onPreviousStep}
-            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            ← Previous step
-          </button>
+          {!snapshot && (
+            <button
+              type="button"
+              onClick={onPreviousStep}
+              disabled={!onPreviousStep}
+              className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ← Previous step
+            </button>
+          )}
           <span className="min-w-0 flex-1 truncate text-center text-xs font-medium text-zinc-200">
             {label}
           </span>
-          <button
-            type="button"
-            onClick={onNextStep}
-            disabled={!onNextStep}
-            className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Next step →
-          </button>
+          {!snapshot && (
+            <button
+              type="button"
+              onClick={onNextStep}
+              disabled={!onNextStep}
+              className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next step →
+            </button>
+          )}
         </div>
       )}
       <div
@@ -1451,7 +1458,7 @@ export default function PassiveTreePoe2({
       </div>
       </div>
 
-      {notableProgress.length > 0 && (
+      {!snapshot && notableProgress.length > 0 && (
         <aside
           aria-label="Notable progression"
           className={
@@ -1522,8 +1529,8 @@ export default function PassiveTreePoe2({
         Hover a node to read it; click to pin it, and scrolling or Escape dismisses
         it. With the tree focused, the arrow keys step between neighbouring nodes
         and announce them. Pinch or scroll to zoom; drag pans once you are zoomed in.{' '}
-        <span className="text-zinc-300">fit</span> frames the points you took; green
-        marks the next step's additions.
+        <span className="text-zinc-300">fit</span> frames the points you took
+        {!snapshot && <>; green marks the next step's additions</>}.
       </figcaption>
 
       <p className="sr-only" role="status" aria-live="polite">
@@ -1537,17 +1544,19 @@ export default function PassiveTreePoe2({
         <span className="inline-flex items-center gap-1">
           <span className="h-2.5 w-2.5 rounded-full bg-[#48566b]" /> notable / keystone
         </span>
-        <span>{allocated.length} nodes at this step</span>
+        <span>{snapshot ? `${allocated.length} nodes allocated` : `${allocated.length} nodes at this step`}</span>
       </div>
 
-      <ul
-        aria-label="Tree allocation changes"
-        className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400"
-      >
-        <li><span className="text-emerald-300">●</span> Next step</li>
-        <li><span className="text-gold-300">●</span> Allocated</li>
-        <li><span className="text-rose-300">○</span> Refunded</li>
-      </ul>
+      {!snapshot && (
+        <ul
+          aria-label="Tree allocation changes"
+          className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400"
+        >
+          <li><span className="text-emerald-300">●</span> Next step</li>
+          <li><span className="text-gold-300">●</span> Allocated</li>
+          <li><span className="text-rose-300">○</span> Refunded</li>
+        </ul>
+      )}
 
       </div>
       </div>

@@ -6,6 +6,7 @@ import { DiscordIcon, GitHubIcon } from './BrandIcons.tsx';
 import {
   filterToolHref,
   gameSelectionDestination,
+  pobPageHref,
   sharedNavHref,
   tierListPageHref,
   type FilterTool,
@@ -110,6 +111,7 @@ export default function SiteHeader({
   };
   const buildsHref = sharedNavHref('builds', game);
   const tierListHref = tierListPageHref(game);
+  const pobHref = pobPageHref(game);
   return (
     <header className="sticky top-0 z-40 border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
@@ -162,6 +164,17 @@ export default function SiteHeader({
             }
           >
             Tier List
+          </a>
+          <a
+            href={pobHref}
+            aria-current={active === 'pob' ? 'page' : undefined}
+            className={
+              active === 'pob'
+                ? 'rounded-md border border-gold-400/40 bg-gold-400/10 px-2.5 py-1.5 font-medium text-gold-200'
+                : 'rounded-md px-2.5 py-1.5 text-zinc-400 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
+            }
+          >
+            PoB Sheet
           </a>
           <a
             href={sharedNavHref('filter', game)}

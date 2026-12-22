@@ -8,6 +8,7 @@ import {
   filterToolHref,
   pageGame,
   gameSelectionDestination,
+  pobPageHref,
   sharedNavHref,
   tierListPageHref,
 } from './site-header-navigation.ts';
@@ -36,6 +37,10 @@ describe('site header game selection', () => {
     expect(gameSelectionDestination('poe1', 'demo')).toBe('/filter-simulator.html');
     expect(gameSelectionDestination('poe1', 'tier-list')).toBe('/tier-list.html?game=poe1');
     expect(gameSelectionDestination('poe2', 'tier-list')).toBe('/tier-list.html?game=poe2');
+    expect(gameSelectionDestination('poe1', 'pob')).toBe('/pob.html?game=poe1');
+    expect(gameSelectionDestination('poe2', 'pob')).toBe('/pob.html?game=poe2');
+    expect(pobPageHref('poe1')).toBe('/pob.html?game=poe1');
+    expect(pobPageHref('poe2')).toBe('/pob.html?game=poe2');
   });
 
   it('keeps shared navigation game-aware', () => {
@@ -78,6 +83,22 @@ describe('site header game selection', () => {
     );
     expect(markup).toContain('href="/tier-list.html?game=poe1"');
     expect(markup).toContain('>Tier List</a>');
+    expect(markup).toContain('href="/pob.html?game=poe1"');
+    expect(markup).toContain('>PoB Sheet</a>');
+  });
+
+  it('marks PoB Sheet as its own destination instead of highlighting Builds or Filter', () => {
+    const markup = renderToStaticMarkup(
+      createElement(SiteHeader, { active: 'pob', game: 'poe2' }),
+    );
+    const openingTag = (href: string) => {
+      const hrefIndex = markup.indexOf(`href="${href}"`);
+      expect(hrefIndex).toBeGreaterThan(-1);
+      return markup.slice(markup.lastIndexOf('<a', hrefIndex), markup.indexOf('>', hrefIndex) + 1);
+    };
+    expect(openingTag('/pob.html?game=poe2')).toContain('aria-current="page"');
+    expect(openingTag('/builds.html?game=poe2')).not.toContain('aria-current');
+    expect(openingTag('/filter.html?game=poe2')).not.toContain('aria-current');
   });
 
   it('marks Tier List as its own destination instead of highlighting Builds', () => {

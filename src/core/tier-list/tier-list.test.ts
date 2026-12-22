@@ -65,15 +65,26 @@ describe('tier list categories', () => {
     }
   });
 
-  it('scores every build in every category regardless of role tags', () => {
-    const candidate = build('every-board', {
+  it('ranks every eligible build on a gated board and every build on Endgame', () => {
+    const tradeOnly = build('trade-only', {
       tags: ['endgame'],
       uniqueRequirement: 'trade',
     });
-    for (const category of TIER_LIST_CATEGORIES) {
-      expect(scoreForCategory(candidate, category.id)).toBeDefined();
-      expect(rankTierList([candidate], category.id)).toHaveLength(1);
-    }
+    const starter = build('starter', {
+      tags: ['league-start', 'endgame', 'ssf'],
+    });
+    const commonUnique = build('common-unique', {
+      tags: ['endgame', 'ssf'],
+      uniqueRequirement: 'common',
+    });
+
+    expect(rankTierList([tradeOnly], 'endgame')).toHaveLength(1);
+    expect(rankTierList([tradeOnly], 'league-start')).toHaveLength(0);
+    expect(rankTierList([tradeOnly], 'ssf')).toHaveLength(0);
+    expect(rankTierList([starter], 'league-start')).toHaveLength(1);
+    expect(rankTierList([starter], 'ssf')).toHaveLength(1);
+    expect(rankTierList([commonUnique], 'ssf')).toHaveLength(1);
+    expect(rankTierList([commonUnique], 'league-start')).toHaveLength(0);
   });
 
   it('weights each category differently', () => {

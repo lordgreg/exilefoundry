@@ -9,9 +9,21 @@ import { refresh as refreshPoe2Economy } from './refresh-economy-poe2.mjs';
 const poe1Leagues = [{ id: 'Keepers', name: 'Keepers' }];
 const poe1Responses = [
   poe1Leagues,
-  { lines: [{ currencyTypeName: 'Divine Orb', chaosEquivalent: 200 }, { currencyTypeName: 'Chaos Orb', chaosEquivalent: 1 }] },
-  { lines: [{ currencyTypeName: 'Simulacrum', chaosEquivalent: 150 }] },
-  { items: [{ id: 'card-1', name: 'The Doctor' }], lines: [{ id: 'card-1', primaryValue: 2 }] },
+  {
+    core: { primary: 'chaos' },
+    items: [{ id: 'divine', name: 'Divine Orb' }, { id: 'chaos', name: 'Chaos Orb' }],
+    lines: [{ id: 'divine', primaryValue: 200 }, { id: 'chaos', primaryValue: 1 }],
+  },
+  {
+    core: { primary: 'chaos' },
+    items: [{ id: 'simulacrum', name: 'Simulacrum' }],
+    lines: [{ id: 'simulacrum', primaryValue: 150 }],
+  },
+  {
+    core: { primary: 'chaos' },
+    items: [{ id: 'card-1', name: 'The Doctor' }],
+    lines: [{ id: 'card-1', primaryValue: 2 }],
+  },
   { lines: [{ baseType: 'Leather Belt', chaosValue: 500 }] },
   { lines: [{ baseType: 'Heavy Belt', chaosValue: 300 }] },
   { lines: [{ baseType: 'Leather Belt', chaosValue: 200 }] },
