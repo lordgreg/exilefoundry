@@ -2,7 +2,7 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
-## Unreleased
+## 1.10.0 — 2026-12-22
 
 Read-only PoB character sheet and tier list eligibility
 
