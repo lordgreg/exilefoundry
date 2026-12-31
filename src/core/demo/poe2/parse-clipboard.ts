@@ -38,6 +38,9 @@ const SUPPORTED_CLASS_RARITIES = new Map<string, Set<string>>([
   ['Uncut Skill Gems', new Set(['Currency'])],
   ['Augment', new Set(['Currency'])],
   ['Body Armours', new Set(['Rare'])],
+  ['Helmets', new Set(['Rare'])],
+  ['Gloves', new Set(['Rare'])],
+  ['Boots', new Set(['Rare'])],
   ['Crossbows', new Set(['Magic', 'Rare'])],
   ['Spears', new Set(['Magic', 'Rare'])],
   ['Bucklers', new Set(['Magic'])],
@@ -49,6 +52,14 @@ const NEW_ITEM_CLASSES_WITHOUT_BASE = new Set<string>([
   'Crossbows',
   'Spears',
   'Bucklers',
+]);
+
+/** Rare armour classes whose clipboard header carries the item name and base. */
+const NAMED_ARMOUR_CLASSES = new Set<string>([
+  'Body Armours',
+  'Gloves',
+  'Helmets',
+  'Boots',
 ]);
 
 function diag(line: ClipboardLine, message: string): Poe2ClipboardDiagnostic {
@@ -157,7 +168,8 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
       item.baseType = baseLine.value;
     }
   } else if (
-    (className === 'Body Armours' || className === 'Sceptres') &&
+    ((className !== undefined && NAMED_ARMOUR_CLASSES.has(className)) ||
+      className === 'Sceptres') &&
     (headerLines.length === 1 || headerLines.length === 2)
   ) {
     item.baseType = headerLines[headerLines.length - 1]!.value;
@@ -204,7 +216,10 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
   item.baseArmour = defenceField('Armour');
   item.baseEvasion = defenceField('Evasion', ['Evasion Rating']);
   item.baseEnergyShield = defenceField('Energy Shield');
-  if (className === 'Body Armours' || className === 'Bucklers') {
+  if (
+    (className !== undefined && NAMED_ARMOUR_CLASSES.has(className)) ||
+    className === 'Bucklers'
+  ) {
     item.baseArmour ??= 0;
     item.baseEvasion ??= 0;
     item.baseEnergyShield ??= 0;
