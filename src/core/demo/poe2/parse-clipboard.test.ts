@@ -204,6 +204,32 @@ Unidentified`);
     });
   });
 
+  it('accepts an unidentified rare Gloves capture and defaults absent defences to zero', () => {
+    const [result] = parsePoe2ClipboardText(`Item Class: Gloves
+Rarity: Rare
+Adorned Gloves
+--------
+Energy Shield: 43
+--------
+Requires: 76 Intelligence
+--------
+Item Level: 67
+--------
+Unidentified `);
+    expect(result).toMatchObject({
+      usable: true,
+      item: {
+        className: 'Gloves',
+        rarity: 'Rare',
+        baseType: 'Adorned Gloves',
+        itemLevel: 67,
+        baseArmour: 0,
+        baseEvasion: 0,
+        baseEnergyShield: 43,
+      },
+    });
+  });
+
   it('accepts a full Magic Crossbow capture and keeps its item level', () => {
     const [result] = parsePoe2ClipboardText(
       'Item Class: Crossbows\nRarity: Magic\nFrozen Bleak Crossbow\n--------\nPhysical Damage: 27-109\nCold Damage: 33-64 (cold)\n--------\nItem Level: 77',

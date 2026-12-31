@@ -297,6 +297,12 @@ function poe2Adapter(items, registry) {
     filterClassFor(itemClass) {
       return poe2FilterClass(itemClass);
     },
+    filterClassForBaseName(name) {
+      const fact = items.bases?.[name];
+      return fact
+        ? classOfItemClass(fact.itemClass, itemClasses, name)
+        : undefined;
+    },
   };
 }
 
