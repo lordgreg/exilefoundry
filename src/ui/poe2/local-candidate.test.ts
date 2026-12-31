@@ -10,6 +10,7 @@ import { encodePoe2CandidateHash } from './candidate-state.ts';
 import { POE2_GUIDES } from '../../compiled-data/poe2-guides.ts';
 import { poe2CanonicalCheckpoint } from '../../core/poe2/guide-checkpoints.ts';
 import { poe2BaseItem } from '../../core/data/poe2-items.ts';
+import { parsePoe2ClipboardText } from '../../core/demo/poe2/parse-clipboard.ts';
 import pathfinderGuide from '../../builds-poe2/poisonburst-arrow-pathfinder.json';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
@@ -420,6 +421,43 @@ describe('local PoE 2 filter candidate', () => {
     // The campaign note only describes the campaign preset.
     expect(header).not.toContain(CAMPAIGN_STAGES);
     expect(header.length).toBeLessThanOrEqual(16);
+  });
+
+  it('shows a parsed unidentified ES glove through an ES My rule in maps', () => {
+    const [parsed] = parsePoe2ClipboardText(`Item Class: Gloves
+Rarity: Rare
+Adorned Gloves
+--------
+Energy Shield: 43
+--------
+Requires: 76 Intelligence
+--------
+Item Level: 67
+--------
+Unidentified`);
+    expect(parsed?.usable).toBe(true);
+    if (!parsed) return;
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'minion-army-spirit-walker',
+        phase: 'maps',
+        strictness: 'soft',
+      },
+      rules: [{
+        action: 'Show',
+        Class: 'Gloves',
+        defence: 'int_armour',
+        rarity: 'Rare',
+        comment: 'ES Gloves Rare',
+      }],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.evaluate(parsed.item)).toMatchObject({
+      status: 'matched',
+      action: 'Show',
+    });
   });
 
   it('creates an owned filter and previews the same rules using supplied item fields', () => {
