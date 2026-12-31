@@ -117,6 +117,8 @@ export interface BuildFilterGearItem {
   slot: string;
   base: string;
   rarity?: string;
+  /** Widen the filter for this slot to every base of the item's class. */
+  filterClassWide?: boolean;
 }
 
 export interface BuildFilterGuide {
@@ -154,6 +156,8 @@ export interface BuildFilterAdapter {
   resolveItem(item: BuildFilterGearItem, where: string): BuildFilterResolvedItem;
   /** The game filter class name for a base item class. */
   filterClassFor(itemClass: string): string;
+  /** The filter class of a baseline-excluded base name, when known. */
+  filterClassForBaseName?(name: string): string | undefined;
 }
 
 export interface BuildFilterBaseline {
@@ -236,6 +240,7 @@ export function deriveBuildFilterFocus(
     };
     const inventoryBases = new Set<string>();
     const fallbackGroups = new Map<string, BuildFilterFallbackGroup>();
+    const classWideClasses = new Set<string>();
     let hasEquipment = false;
 
     for (const item of gear) {
@@ -253,6 +258,14 @@ export function deriveBuildFilterFocus(
         if (EQUIPMENT_SLOTS.has(slot) && resolved.equipment !== false) {
           hasEquipment = true;
         }
+        if (item.filterClassWide) {
+          const group: BuildFilterFallbackGroup = {
+            itemClasses: [resolved.itemClass],
+          };
+          const key = JSON.stringify(group);
+          if (!fallbackGroups.has(key)) fallbackGroups.set(key, group);
+          classWideClasses.add(adapter.filterClassFor(resolved.itemClass));
+        }
         continue;
       }
       hasEquipment = true;
@@ -260,6 +273,7 @@ export function deriveBuildFilterFocus(
       if (!slot) continue;
       const data = collector(slot);
       data.classes.add(resolved.itemClass);
+      classWideClasses.add(adapter.filterClassFor(resolved.itemClass));
       if (ARMOUR_SLOTS.has(slot)) {
         for (const tag of resolved.tags ?? []) data.tags.add(tag);
       }
@@ -307,16 +321,20 @@ export function deriveBuildFilterFocus(
       }
     }
 
+    const excluded = (names: readonly string[] | undefined) =>
+      uniqueInOrder(
+        (names ?? []).filter((name) => {
+          if (selectedForExclusions.has(name)) return false;
+          const filterClass = adapter.filterClassForBaseName?.(name);
+          return !(filterClass && classWideClasses.has(filterClass));
+        }),
+      );
     phases[phase] = {
       slots,
       fallbackGroups: [...fallbackGroups.values()].sort((a, b) =>
         JSON.stringify(a).localeCompare(JSON.stringify(b))),
-      excludedBases: uniqueInOrder(
-        (baseline.excludedBases ?? []).filter((name) => !selectedForExclusions.has(name)),
-      ),
-      excludedMagicBases: uniqueInOrder(
-        (baseline.excludedMagicBases ?? []).filter((name) => !selectedForExclusions.has(name)),
-      ),
+      excludedBases: excluded(baseline.excludedBases),
+      excludedMagicBases: excluded(baseline.excludedMagicBases),
       excludedClasses: uniqueInOrder(
         (baseline.excludedClasses ?? []).filter((name) => !usedClasses.has(name)),
       ),

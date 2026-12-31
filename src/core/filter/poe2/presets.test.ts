@@ -303,21 +303,20 @@ describe('PoE 2 preset rule composition', () => {
     };
     for (const strictness of ['soft', 'strict', 'uber'] as const) {
       for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
-        const shrine = {
-          className: 'Sceptres', baseType: 'Shrine Sceptre', rarity,
-          itemLevel: 90, areaLevel: 90,
-        };
-        expect(evaluate('campaign', strictness, shrine)).toBe('Hide');
-        expect(evaluate('maps', strictness, shrine)).toBe('Hide');
-        expect(evaluate('endgame', strictness, shrine)).toBe('Hide');
-
-        const omen = {
-          className: 'Sceptres', baseType: 'Omen Sceptre', rarity,
-          itemLevel: 90, areaLevel: 90,
-        };
-        expect(evaluate('campaign', strictness, omen)).toBe('Hide');
-        expect(evaluate('maps', strictness, omen)).toBe('Show');
-        expect(evaluate('endgame', strictness, omen)).toBe('Show');
+        for (const baseType of [
+          'Rattling Sceptre',
+          'Omen Sceptre',
+          'Shrine Sceptre',
+          'Stoic Sceptre',
+        ]) {
+          const item = {
+            className: 'Sceptres', baseType, rarity,
+            itemLevel: 90, areaLevel: 90,
+          };
+          expect(evaluate('campaign', strictness, item), `campaign ${baseType} ${rarity}`).toBe('Show');
+          expect(evaluate('maps', strictness, item), `maps ${baseType} ${rarity}`).toBe('Show');
+          expect(evaluate('endgame', strictness, item), `endgame ${baseType} ${rarity}`).toBe('Show');
+        }
       }
       expect(evaluate('endgame', strictness, {
         className: 'Sceptres', baseType: 'Omen Sceptre', rarity: 'Unique',

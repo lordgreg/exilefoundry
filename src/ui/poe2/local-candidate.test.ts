@@ -423,6 +423,43 @@ describe('local PoE 2 filter candidate', () => {
     expect(header.length).toBeLessThanOrEqual(16);
   });
 
+  it('shows the reported Rattling Sceptre in the Spirit Walker maps filter', () => {
+    const [parsed] = parsePoe2ClipboardText(`Item Class: Sceptres
+Rarity: Rare
+Rattling Sceptre
+--------
+Spirit: 100
+--------
+Item Level: 68
+--------
+Grants Skill: Level 15 Skeletal Warrior Minion
+--------
+Unidentified`);
+    expect(parsed?.usable).toBe(true);
+    if (!parsed) return;
+    const compiled = compileLocalPoe2Filter({
+      state: {
+        mode: 'build',
+        buildId: 'minion-army-spirit-walker',
+        phase: 'maps',
+        strictness: 'soft',
+      },
+      rules: [],
+    });
+    expect(compiled.ok, compiled.ok ? '' : JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.evaluate(parsed.item)).toMatchObject({
+      status: 'matched',
+      action: 'Show',
+    });
+    for (const baseType of ['Omen Sceptre', 'Shrine Sceptre']) {
+      expect(compiled.evaluate({
+        className: 'Sceptres', baseType, rarity: 'Rare',
+        itemLevel: 68, areaLevel: 68,
+      })).toMatchObject({ status: 'matched', action: 'Show' });
+    }
+  });
+
   it('shows a parsed unidentified ES glove through an ES My rule in maps', () => {
     const [parsed] = parsePoe2ClipboardText(`Item Class: Gloves
 Rarity: Rare

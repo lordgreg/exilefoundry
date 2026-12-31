@@ -234,6 +234,8 @@ export interface GearItem {
   slot: string;
   base: string;
   mods: string[];
+  /** Widen the build filter for this slot to every base of the item's class. */
+  filterClassWide?: boolean;
   /** Eldritch implicits, when the budget is endgame gear. */
   implicits?: GearImplicit[];
   budget: string;
