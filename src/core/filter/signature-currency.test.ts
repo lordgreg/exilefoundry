@@ -82,6 +82,6 @@ describe('signature currency', () => {
     expect(vaal?.styleKind).toBe('vaal');
     expect(vaal?.style?.textColor).toEqual([255, 92, 92, 255]);
     expect(vaal?.style?.borderColor).toEqual([255, 92, 92, 255]);
-    expect(vaal?.style?.fontSize).toBe(42);
+    expect(vaal?.style?.fontSize).toBe(38);
   });
 });

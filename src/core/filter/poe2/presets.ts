@@ -225,8 +225,25 @@ function mediaFor(priority: string): Poe2StyleAction[] {
     case 'currency-tier-1':
       return [
         { action: 'PlayAlertSound', values: [6, 300] },
-        { action: 'PlayEffect', values: ['Yellow'] },
         { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ];
+    case 'mirror-orb':
+      return [
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'PlayEffect', values: ['Pink'] },
+        { action: 'MinimapIcon', values: [2, 'Pink', 'Star'] },
+      ];
+    case 'hinekora-lock':
+      return [
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'PlayEffect', values: ['Purple'] },
+        { action: 'MinimapIcon', values: [2, 'Purple', 'Star'] },
+      ];
+    case 'fracturing-orb':
+      return [
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'PlayEffect', values: ['Red'] },
+        { action: 'MinimapIcon', values: [2, 'Orange', 'Star'] },
       ];
     case 'divine-orb':
       return [
@@ -242,6 +259,7 @@ function mediaFor(priority: string): Poe2StyleAction[] {
     case 'chaos-orb':
       return [
         { action: 'PlayAlertSound', values: [8, 220] },
+        { action: 'PlayEffect', values: ['Orange'] },
         { action: 'MinimapIcon', values: [2, 'Orange', 'Diamond'] },
       ];
     case 'vaal-orb':
@@ -268,6 +286,12 @@ function mediaFor(priority: string): Poe2StyleAction[] {
       return [];
     case 'skill-gem-materials':
       return [{ action: 'PlayAlertSound', values: [8, 180] }];
+    case 'gem-top':
+      return [
+        { action: 'PlayAlertSound', values: [8, 220] },
+        { action: 'PlayEffect', values: ['Cyan'] },
+        { action: 'MinimapIcon', values: [2, 'Cyan', 'Star'] },
+      ];
     case 'gem-high':
       return [
         { action: 'PlayAlertSound', values: [8, 220] },
@@ -361,19 +385,23 @@ function mediaFor(priority: string): Poe2StyleAction[] {
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const role: ThemeColorRole =
     priority === 'gold' ? 'gold'
-      : priority === 'divine-orb' ? 'divine'
-        : priority === 'exalted-orb' ? 'exalted'
-          : priority === 'chaos-orb' ? 'chaos'
-            : priority === 'vaal-orb' ? 'vaal'
-              : priority === 'essence' ? 'essence'
-                : priority === 'league' ? 'league'
-                  : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
+      : priority === 'mirror-orb' ? 'chase'
+        : priority === 'hinekora-lock' ? 'signature-purple'
+          : priority === 'fracturing-orb' ? 'signature-ember'
+            : priority === 'divine-orb' ? 'divine'
+              : priority === 'exalted-orb' ? 'exalted'
+                : priority === 'chaos-orb' ? 'chaos'
+                  : priority === 'vaal-orb' ? 'vaal'
+                    : priority === 'essence' ? 'essence'
+                      : priority === 'league' ? 'league'
+                        : priority === 'abyss-currency-gnawed' || priority === 'abyss-currency-preserved' ||
           priority === 'abyss-currency-ancient' ? 'abyss'
         : priority === 'known-currency-bases' || priority === 'currency-tier-1'
         ? 'valuable-currency'
         : priority === 'currency-stack-class' || priority === 'currency-tier-2' ||
             priority === 'currency-tier-3' || priority === 'low-currency' ? 'currency'
-          : priority === 'skill-gem-materials' || priority === 'gem-high' ? 'gem'
+          : priority === 'skill-gem-materials' || priority === 'gem-high' ||
+              priority === 'gem-top' ? 'gem'
             : priority === 'socketables' ? 'fragment'
               : priority === 'waystones-white' || priority === 'waystones-white-small'
                 ? 'map-white'
@@ -404,60 +432,66 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
   ];
   // This helper only controls emphasis; the matrix controls matching. Themes
   // never change matching, sounds, minimap actions, or font-size semantics.
-  const campaignPriority = priority === 'quest-items' || priority === 'skill-gem-materials' ||
-    priority === 'gem-high';
+  const campaignPriority = priority === 'quest-items';
   const mappingPriority = priority === 'waystones' || priority === 'waystone-high' ||
-    priority === 'socketables' || priority === 'currency-stack-class' ||
-    priority === 'currency-tier-1';
+    priority === 'socketables' || priority === 'currency-stack-class';
   const endgamePriority = priority === 'waystones' || priority === 'waystone-high' ||
-    priority === 'socketables' || priority === 'known-currency-bases' ||
-    priority === 'currency-tier-1';
+    priority === 'socketables' || priority === 'known-currency-bases';
   const focus = priority === 'gear-focus' || priority === 'gear-rare' ||
     (selection.phase === 'campaign' && campaignPriority) ||
     (selection.phase === 'maps' && mappingPriority) ||
     (selection.phase === 'endgame' && endgamePriority);
-  if (focus && selection.strictness === 'uber') {
-    styles.push({ action: 'SetFontSize', values: [42] });
-  }
+  let fontSize: number | undefined;
+  if (focus && selection.strictness === 'uber') fontSize = 42;
   if (
     selection.phase === 'campaign' &&
     selection.strictness === 'soft' &&
     priority.startsWith('gear-') &&
     !priority.includes('unique')
   ) {
-    styles.push({ action: 'SetFontSize', values: [44] });
+    fontSize = 44;
   }
   const isWaystone = priority.startsWith('waystones') || priority === 'waystone-high';
   if (selection.phase === 'campaign' && isWaystone && selection.theme !== 'muted') {
     styles.push({ action: 'PlayAlertSound', values: [2, 180] });
   }
-  if (
-    isWaystone &&
-    selection.phase === 'campaign' &&
-    priority !== 'waystones-t16' &&
-    priority !== 'waystones-t16-rare'
-  ) {
-    styles.push({ action: 'SetFontSize', values: [45] });
-  }
   if (priority === 'waystones-t16' || priority === 'waystones-t16-rare') {
-    styles.push({ action: 'SetFontSize', values: [45] });
+    fontSize = 45;
+  } else if (priority === 'waystones-red') {
+    fontSize = 38;
+  } else if (priority === 'waystones-yellow' || priority === 'waystones-white') {
+    fontSize = 34;
+  } else if (priority === 'waystones-white-small' || priority === 'waystones-small') {
+    fontSize = selection.strictness === 'uber' ? 32 : 34;
+  } else if (
+    priority === 'mirror-orb' ||
+    priority === 'hinekora-lock' ||
+    priority === 'fracturing-orb' ||
+    priority === 'divine-orb' ||
+    priority === 'exalted-orb' ||
+    priority === 'chaos-orb' ||
+    priority === 'currency-tier-1'
+  ) {
+    fontSize = 45;
+  } else if (priority === 'currency-tier-2') {
+    fontSize = 38;
+  } else if (priority === 'currency-tier-3' || priority === 'vaal-orb') {
+    fontSize = 32;
+  } else if (priority === 'gem-top') {
+    fontSize = 45;
+  } else if (priority === 'gem-high') {
+    fontSize = 38;
+  } else if (priority === 'skill-gem-materials') {
+    fontSize = 42;
+  } else if (priority === 'abyss-currency-preserved') {
+    // Abyss desecration currency still grows by tier so the leveling bones
+    // stay quiet while endgame bones read across a drop pile.
+    fontSize = 40;
+  } else if (priority === 'abyss-currency-ancient') {
+    fontSize = 45;
   }
-  if (priority === 'waystones-white-small') {
-    styles.push({ action: 'SetFontSize', values: [selection.strictness === 'uber' ? 32 : 34] });
-  }
-  if (priority === 'waystones-small') {
-    styles.push({ action: 'SetFontSize', values: [selection.strictness === 'uber' ? 32 : 34] });
-  }
-  if (priority === 'skill-gem-materials' || priority === 'gem-high') {
-    styles.push({ action: 'SetFontSize', values: [42] });
-  }
-  // Abyss desecration currency keeps one green role and grows by tier, so the
-  // leveling bones stay quiet and the endgame bones read across a drop pile.
-  const abyssFontSize = priority === 'abyss-currency-preserved'
-    ? 40
-    : priority === 'abyss-currency-ancient' ? 45 : undefined;
-  if (abyssFontSize !== undefined) {
-    styles.push({ action: 'SetFontSize', values: [abyssFontSize] });
+  if (fontSize !== undefined) {
+    styles.push({ action: 'SetFontSize', values: [fontSize] });
   }
   // The muted theme intentionally drops sounds and minimap icons.
   if (selection.theme !== 'muted') styles.push(...mediaFor(priority));
@@ -535,6 +569,7 @@ const GEM_MIN_LEVEL: Record<PresetPhase, Record<PresetStrictness, number>> = {
   maps: { soft: 0, strict: 10, uber: 15 },
   endgame: { soft: 10, strict: 15, uber: 20 },
 };
+const GEM_TOP_LEVEL = 20;
 
 const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> = {
   campaign: { soft: 0, strict: 0, uber: 0 },
@@ -675,11 +710,14 @@ function currencyTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
     if (LOW_CURRENCY_BASES.includes(name)) continue;
     const visible = !hidden.has(name);
     const priority =
-      name === 'Divine Orb' ? 'divine-orb'
-        : name === 'Exalted Orb' ? 'exalted-orb'
-          : name === 'Chaos Orb' ? 'chaos-orb'
-            : name === 'Vaal Orb' ? 'vaal-orb'
-              : `currency-tier-${Math.min(tier, 3)}`;
+      name === 'Mirror of Kalandra' ? 'mirror-orb'
+        : name === "Hinekora's Lock" ? 'hinekora-lock'
+          : name === 'Fracturing Orb' ? 'fracturing-orb'
+            : name === 'Divine Orb' ? 'divine-orb'
+              : name === 'Exalted Orb' ? 'exalted-orb'
+                : name === 'Chaos Orb' ? 'chaos-orb'
+                  : name === 'Vaal Orb' ? 'vaal-orb'
+                    : `currency-tier-${Math.min(tier, 3)}`;
     rules.push(presetRule(
       {
         action: visible ? 'Show' : 'Hide',
@@ -743,19 +781,35 @@ function gemTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   const min = GEM_MIN_LEVEL[selection.phase][selection.strictness];
   if (min <= 0) return [];
   const rules: LabeledPoe2Rule[] = [];
+  const topMin = Math.max(min, GEM_TOP_LEVEL);
   for (const className of ['Uncut Skill Gems', 'Uncut Support Gems', 'Uncut Spirit Gems']) {
     rules.push(presetRule(
       {
         action: 'Show',
         conditions: [
           { condition: 'Class', operator: '==', value: className },
-          { condition: 'GemLevel', operator: '>=', value: min },
+          { condition: 'GemLevel', operator: '>=', value: topMin },
         ],
-        styles: stylesFor('gem-high', selection),
+        styles: stylesFor('gem-top', selection),
       },
-      `Uncut gems - ${className} level ${min}+`,
+      `Uncut gems - ${className} level ${topMin}+`,
       'gems',
     ));
+    if (min < GEM_TOP_LEVEL) {
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'Class', operator: '==', value: className },
+            { condition: 'GemLevel', operator: '>=', value: min },
+            { condition: 'GemLevel', operator: '<=', value: GEM_TOP_LEVEL - 1 },
+          ],
+          styles: stylesFor('gem-high', selection),
+        },
+        `Uncut gems - ${className} level ${min}-${GEM_TOP_LEVEL - 1}`,
+        'gems',
+      ));
+    }
     rules.push(presetRule(
       {
         action: 'Hide',
