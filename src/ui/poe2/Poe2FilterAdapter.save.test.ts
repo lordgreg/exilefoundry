@@ -198,7 +198,7 @@ describe('PoE 2 shared page folder restore', () => {
 
     await vi.waitFor(() => expect(autoWrite).toHaveBeenCalledTimes(1));
     expect(autoWrite.mock.calls[0]![0]).toMatchObject({ artifact: { fileName: file.name }, selection, dirty: false });
-    expect(host.textContent).toContain('Filter synced');
+    expect(host.textContent).toContain('Filters synced');
   });
 
   it('reports a failed automatic sync instead of staying silent', async () => {
@@ -281,7 +281,7 @@ describe('PoE 2 shared page folder restore', () => {
     await vi.waitFor(() => expect(autoWrite).toHaveBeenCalledTimes(1));
     const input = autoWrite.mock.calls[0]![0];
     expect(input.verifyFile?.(compiled.artifact.text)).toBe(true);
-    expect(host.textContent).toContain('Filter sync failed');
+    expect(host.textContent).toContain('Some filters could not be synced');
     expect(host.textContent).toContain('Use Update to rewrite it');
   });
 

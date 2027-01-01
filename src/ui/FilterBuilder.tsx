@@ -462,11 +462,11 @@ function FilterPageBody({
         markSavedBuildsCurrent(state);
       }
       if (failed.length) setSyncNotice({
-        kind: 'error', title: 'Filter sync failed',
+        kind: 'error', title: 'Some filters could not be synced',
         detail: `${failed.join(', ')} left untouched. Check the build, then use Update on the saved file.`,
       });
       else if (updated.length) setSyncNotice({
-        kind: 'success', title: 'Filter synced',
+        kind: 'success', title: 'Filters synced',
         detail: `${updated.join(', ')} updated with the latest presets/version.`,
       });
     })();
