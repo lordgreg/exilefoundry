@@ -109,20 +109,12 @@ describe('PoE 2 shared page folder restore', () => {
     });
     expect(host.textContent).toContain(`${family.name}`);
     expect(host.querySelector('#folder-sync-file-name')).toBeNull();
-    expect(host.textContent).toContain(compiled.artifact.fileName);
-    const update = [...host.querySelectorAll<HTMLButtonElement>('button')]
-      .find((button) => button.textContent === 'Update');
-    expect(update).toBeTruthy();
-    vi.stubGlobal('confirm', vi.fn(() => true));
-    try {
-      await act(async () => { update!.click(); });
-      expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: compiled.artifact.fileName }), file.name);
-    } finally { vi.unstubAllGlobals(); }
+    expect(host.textContent).toContain(file.name);
     const save = [...host.querySelectorAll<HTMLButtonElement>('button')]
       .find((button) => button.textContent === 'Write file now');
     expect(save).toBeTruthy();
     await act(async () => { save!.click(); });
-    expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: compiled.artifact.fileName }), compiled.artifact.fileName);
+    expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: file.name }), file.name);
   });
 
   it('auto-syncs a same-version custom file when its rendered content changed', async () => {
@@ -362,8 +354,29 @@ describe('PoE 2 shared page folder restore', () => {
       .find((button) => button.textContent === 'Load');
     expect(load).toBeTruthy();
     await act(async () => { load!.click(); });
+    const expectedParams = new URLSearchParams(encodePoe2CandidateHash(soft).slice(1));
+    expectedParams.set('file', file.name);
     await vi.waitFor(() =>
-      expect(window.location.hash.slice(1)).toBe(encodePoe2CandidateHash(soft)),
+      expect(window.location.hash.slice(1)).toBe(expectedParams.toString()),
     );
+    const footer = host.querySelector('footer[aria-label="Filter status"]');
+    expect(footer?.querySelector('code')?.textContent).toBe(file.name);
+    expect(footer?.textContent).toContain('Saved');
+
+    const reloadHost = document.createElement('div');
+    document.body.append(reloadHost);
+    const reloadRoot = createRoot(reloadHost);
+    mounted.push({ host: reloadHost, root: reloadRoot });
+    await act(async () => {
+      reloadRoot.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialState: soft,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+    });
+    const reloadFooter = reloadHost.querySelector('footer[aria-label="Filter status"]');
+    expect(reloadFooter?.querySelector('code')?.textContent).toBe(file.name);
+    expect(reloadFooter?.textContent).toContain('Saved');
   });
 });
