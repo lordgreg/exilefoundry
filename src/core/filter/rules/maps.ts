@@ -44,6 +44,11 @@ const MAP_BANDS: {
 ];
 
 const FRAGMENT_STYLE: Style = SLOT_STYLES.fragment;
+const FRAGMENT_TIER_STYLES: readonly Style[] = [
+  { ...SLOT_STYLES.fragment, fontSize: 45 },
+  { ...SLOT_STYLES.fragment, fontSize: 38 },
+  { ...SLOT_STYLES.fragment, fontSize: 32 },
+];
 
 /** Rare T16 maps and Nightmare Maps earn a beam on top of the largest label. */
 const MAP_T16_RARE_STYLE: Style = {
@@ -212,7 +217,7 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
         comment: `Map fragments - tier ${tier}`,
         baseTypes: names,
         styleKind: 'fragment',
-        style: FRAGMENT_STYLE,
+        style: FRAGMENT_TIER_STYLES[tier - 1]!,
       });
     } else {
       rules.push({

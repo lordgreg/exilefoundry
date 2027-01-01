@@ -153,7 +153,12 @@ const DIVINATION_TIERS: {
   styleKind: 'card-top' | 'card';
 }[] = [
   { tier: 1, names: DIVINATION_1!, style: SLOT_STYLES.cardTop, styleKind: 'card-top' },
-  { tier: 2, names: DIVINATION_2!, style: SLOT_STYLES.card, styleKind: 'card' },
+  {
+    tier: 2,
+    names: DIVINATION_2!,
+    style: { ...SLOT_STYLES.card, fontSize: 38 },
+    styleKind: 'card',
+  },
   { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
@@ -172,7 +177,9 @@ const SIGNATURE_ALERTS: {
     | 'currency-exalted'
     | 'currency-chaos'
     | 'chase'
-    | 'divine';
+    | 'divine'
+    | 'signature-purple'
+    | 'signature-ember';
 }[] = [
   {
     name: 'Mirror of Kalandra',
@@ -189,8 +196,22 @@ const SIGNATURE_ALERTS: {
     styleKind: 'divine',
   },
   {
-    // Only Mirror and Divine keep a voice line. FilterBlade already reserves
-    // alert 6 for Divine, so the other two signature orbs take the free ids.
+    name: "Hinekora's Lock",
+    sound: 6,
+    tier: 1,
+    style: SLOT_STYLES.signaturePurple,
+    styleKind: 'signature-purple',
+  },
+  {
+    name: 'Fracturing Orb',
+    sound: 6,
+    tier: 1,
+    style: SLOT_STYLES.signatureEmber,
+    styleKind: 'signature-ember',
+  },
+  {
+    // Only Mirror and Divine keep a voice line. The remaining signature orbs
+    // use numeric alerts rather than Shaper voice lines.
     name: 'Exalted Orb',
     sound: 7,
     tier: 1,
@@ -368,6 +389,16 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
       action: 'Hide',
       comment: 'Currency - below tier cutoff',
       baseTypes: [...names],
+    });
+  }
+
+  if (KNOWN_NAMES.has('House of Mirrors')) {
+    rules.push({
+      action: 'Show',
+      comment: 'Divination cards - House of Mirrors',
+      baseTypes: ['House of Mirrors'],
+      styleKind: 'card-top',
+      style: { ...SLOT_STYLES.cardTop, playEffect: 'Blue' },
     });
   }
 
