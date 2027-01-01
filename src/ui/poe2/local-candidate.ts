@@ -78,6 +78,7 @@ export function compileLocalPoe2Filter(input: {
   state: Poe2CandidateState;
   rules: readonly Record<string, unknown>[];
   fileName?: string;
+  exactFileName?: string;
   customFile?: boolean;
   savedBuild?: SavedFilterVariant;
 }) {
@@ -194,9 +195,10 @@ export function compileLocalPoe2Filter(input: {
   const officialFileName = poe2FilterFileName(
     input.fileName?.trim() || `${title}-${state.phase}-${state.strictness}`,
   );
-  const fileName = input.customFile || input.savedBuild
-    ? customFilterFileName(officialFileName, input.savedBuild)
-    : officialFileName;
+  const fileName = input.exactFileName ??
+    (input.customFile || input.savedBuild
+      ? customFilterFileName(officialFileName, input.savedBuild)
+      : officialFileName);
   const artifact = validatePoe2ArtifactOwnership({
     compiled: true,
     game: 'poe2',

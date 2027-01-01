@@ -188,11 +188,12 @@ export function staleFilterFiles<
   currentName: string,
   appVersion: string,
   presetVersion: string,
+  game: GameId = 'poe1',
 ): T[] {
   return files.filter(
     (file) =>
       !sameFileName(file.name, currentName) &&
-       isOwnedFilterFile(file) &&
+       isOwnedFilterFile(file, game) &&
       compareVersions(file.appVersion!, appVersion) === -1 &&
       filterUpdateKind(file, appVersion, presetVersion) !== null,
   );

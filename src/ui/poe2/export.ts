@@ -15,6 +15,8 @@ export interface Poe2CompileInput {
   rules: readonly Record<string, unknown>[];
   /** Optional user-edited filename stem; the adapter still validates ownership. */
   fileName?: string;
+  /** Keep the exact filename of a folder file the user explicitly opened. */
+  exactFileName?: string;
   /** Append the `-custom` filename suffix for My-rules variants. */
   customFile?: boolean;
   /** Stable saved-build identity for a named custom variant. */

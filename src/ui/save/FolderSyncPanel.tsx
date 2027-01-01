@@ -377,7 +377,20 @@ export default function FolderSyncPanel({
         The browser hides the full path. Pick the folder the game reads; the
         folder name above is what the browser exposes.
       </p>
-      <p className="mt-2 break-all font-mono text-[11px] text-zinc-300">{fileName}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+        <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          Current file
+        </span>
+        <code className="min-w-0 break-all font-mono text-zinc-300">{fileName}</code>
+        {connected && folder.permission === 'granted' && (
+          <span className={currentFile
+            ? 'rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300'
+            : 'rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300'}
+          >
+            {currentFile ? 'in folder' : 'not in folder'}
+          </span>
+        )}
+      </div>
       {!folder.supported && <BrowserFolderNotice folderLabel={title.toLowerCase()} />}
       {folder.handle && folder.permission === 'granted' && failedProbe && (
         <div className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">

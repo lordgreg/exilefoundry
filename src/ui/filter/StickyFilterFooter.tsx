@@ -10,6 +10,8 @@ export default function StickyFilterFooter({
   title,
   fileName,
   dirty,
+  savedTarget,
+  missingFolderFile,
   phaseLabel,
   strictnessLabel,
   customRuleCount,
@@ -21,6 +23,10 @@ export default function StickyFilterFooter({
   title: string;
   fileName: string;
   dirty: boolean;
+  /** A named saved filter or current folder file still backs this selection. */
+  savedTarget: boolean;
+  /** A connected folder is readable, but the current filter file is absent. */
+  missingFolderFile: boolean;
   phaseLabel: string;
   strictnessLabel: string;
   customRuleCount: number;
@@ -29,6 +35,21 @@ export default function StickyFilterFooter({
   onSave: () => void;
   onDownload: () => void;
 }) {
+  const state = dirty ? 'dirty' : !savedTarget ? 'not-saved'
+    : missingFolderFile ? 'missing-file' : 'saved';
+  const badge = state === 'dirty' ? 'Unsaved changes'
+    : state === 'not-saved' ? 'Not saved'
+      : state === 'missing-file' ? 'Not in folder' : 'Saved';
+  const detail = state === 'dirty' ? 'not saved yet'
+    : state === 'not-saved' ? 'no saved filter or matching folder file'
+      : state === 'missing-file' ? 'saved locally · not in folder' : 'saved locally';
+  const tone = state === 'saved'
+    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+    : 'border-amber-500/35 bg-amber-500/10 text-amber-200';
+  const dot = state === 'saved'
+    ? 'bg-emerald-300 shadow-[0_0_0_3px_rgba(110,231,183,0.14)]'
+    : 'bg-amber-300 shadow-[0_0_0_3px_rgba(252,211,77,0.14)]';
+  const saveDisabled = busy || (!dirty && savedTarget);
   const chips = [
     phaseLabel,
     strictnessLabel,
@@ -43,47 +64,33 @@ export default function StickyFilterFooter({
       className={cx(
         'fixed inset-x-0 bottom-0 z-30 border-t bg-ink-900/95 backdrop-blur-md',
         'shadow-[0_-12px_34px_rgba(0,0,0,0.35)]',
-        dirty ? 'border-amber-400/35' : 'border-ink-700',
+        state === 'saved' ? 'border-ink-700' : 'border-amber-400/35',
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-2.5 sm:gap-4 sm:px-8">
         <div className="min-w-0 flex-1 basis-48">
           <div className="flex min-w-0 items-center gap-2">
-            <span
-              aria-hidden="true"
-              className={cx(
-                'size-2 shrink-0 rounded-full',
-                dirty
-                  ? 'bg-amber-300 shadow-[0_0_0_3px_rgba(252,211,77,0.14)]'
-                  : 'bg-emerald-300 shadow-[0_0_0_3px_rgba(110,231,183,0.14)]',
-              )}
-            />
+            <span aria-hidden="true" className={cx('size-2 shrink-0 rounded-full', dot)} />
             <strong className="truncate text-xs font-semibold text-white sm:text-[13px]">
               {title}
             </strong>
             <span
               className={cx(
                 'shrink-0 rounded border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide',
-                dirty
-                  ? 'border-amber-500/35 bg-amber-500/10 text-amber-200'
-                  : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+                tone,
               )}
             >
-              {dirty ? (
+              {badge === 'Unsaved changes' ? (
                 <>
                   <span className="sm:hidden">Unsaved</span>
                   <span className="hidden sm:inline">Unsaved changes</span>
                 </>
-              ) : (
-                'Saved'
-              )}
+              ) : badge}
             </span>
           </div>
           <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-zinc-500">
             <code className="truncate font-mono">{fileName}</code>
-            <span className="hidden shrink-0 sm:inline">
-              · {dirty ? 'not saved yet' : 'saved locally'}
-            </span>
+            <span className="hidden shrink-0 sm:inline">· {detail}</span>
           </div>
         </div>
 
@@ -118,8 +125,10 @@ export default function StickyFilterFooter({
           <button
             type="button"
             onClick={onSave}
-            disabled={!dirty || busy}
-            title={dirty ? 'Save this filter locally' : 'No unsaved changes'}
+            disabled={saveDisabled}
+            title={saveDisabled
+              ? 'No unsaved changes'
+              : dirty ? 'Save this filter locally' : 'Save this filter'}
             className="inline-flex h-8 items-center rounded-lg bg-gold-400 px-2.5 text-[11px] font-semibold text-ink-950 transition-colors hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs"
           >
             {busy ? 'Saving…' : 'Save'}
