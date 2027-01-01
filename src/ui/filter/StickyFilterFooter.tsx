@@ -41,7 +41,7 @@ export default function StickyFilterFooter({
     : state === 'not-saved' ? 'Not saved'
       : state === 'missing-file' ? 'Not in folder' : 'Saved';
   const detail = state === 'dirty' ? 'not saved yet'
-    : state === 'not-saved' ? 'no saved filter or folder file'
+    : state === 'not-saved' ? 'no saved filter or matching folder file'
       : state === 'missing-file' ? 'saved locally · not in folder' : 'saved locally';
   const tone = state === 'saved'
     ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'

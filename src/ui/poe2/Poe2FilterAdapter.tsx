@@ -171,6 +171,9 @@ export function Poe2FilterAdapter({
   const [initialSavedBuildId] = useState(
     () => new URLSearchParams(window.location.hash.slice(1)).get('saved'),
   );
+  const [hashSyncReady, setHashSyncReady] = useState(
+    () => initialSavedBuildId === null,
+  );
   const folder = usePoe2FiltersFolder();
   const storedFolderFiles = useMemo(
     () =>
@@ -523,10 +526,12 @@ export function Poe2FilterAdapter({
     const build = builds.find((entry) => entry.id === initialSavedBuildId);
     if (!build) {
       setError('That saved build no longer exists.');
+      setHashSyncReady(true);
       return;
     }
     loadBuild(build);
     setActiveBuildId(build.id);
+    setHashSyncReady(true);
     const params = new URLSearchParams(window.location.hash.slice(1));
     params.delete('saved');
     const hash = params.toString();
@@ -534,6 +539,17 @@ export function Poe2FilterAdapter({
     // Load the linked saved build once, before the hash changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialSavedBuildId]);
+
+  // Mirror the live PoE 2 selection into the URL so a page reload restores the
+  // filter that was last loaded or edited, including files restored from the
+  // connected folder.
+  useEffect(() => {
+    if (!state || !hashSyncReady) return;
+    const hash = encodePoe2CandidateHash(state);
+    if (window.location.hash.slice(1) !== hash) {
+      window.history.replaceState(null, '', `#${hash}`);
+    }
+  }, [state, hashSyncReady]);
 
   const toSharedBuild = (build: Poe2SavedBuild): SavedBuild => ({
     id: build.id,

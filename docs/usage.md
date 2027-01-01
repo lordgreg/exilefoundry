@@ -74,7 +74,7 @@ Eight themes are available. **Rarity** is the base theme, and the other seven re
 
 ## Download, copy, and folder writing
 
-- **Persistent filter footer** — shows the active filter name, filename, saved state, phase, strictness and custom-rule count, with Reset, Save and icon-only Download actions while editing. It distinguishes unsaved edits, a saved filter missing from the connected folder, and an open draft with no saved filter or folder file; Save is disabled only when unchanged content still has a saved filter or current file.
+- **Persistent filter footer** — shows the active filter name, filename, saved state, phase, strictness and custom-rule count, with Reset, Save and icon-only Download actions while editing. It distinguishes unsaved edits, a saved filter missing from the connected folder, and an open draft with no saved filter or matching folder file; Save is disabled only when unchanged content still has a saved filter or current file.
 
 You can download the `.filter` file, copy its text, or write it directly to your Path of Exile filter folder using the File System Access API.
 

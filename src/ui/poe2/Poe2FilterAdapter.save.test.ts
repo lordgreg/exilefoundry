@@ -19,6 +19,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, '', '#');
 });
 
 afterEach(() => {
@@ -290,5 +291,79 @@ describe('PoE 2 shared page folder restore', () => {
     expect(input.verifyFile?.(compiled.artifact.text)).toBe(true);
     expect(host.textContent).toContain('Filter sync failed');
     expect(host.textContent).toContain('Use Update to rewrite it');
+  });
+
+  it('updates the URL hash when a folder file is loaded so reload keeps it', async () => {
+    const catalogue = POE2_LOCAL_CATALOGUE;
+    if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
+    const familyId = catalogue.families[0]!.id;
+    const strict = {
+      mode: 'family' as const,
+      familyId,
+      phase: 'maps' as const,
+      strictness: 'strict' as const,
+    };
+    const soft = { ...strict, strictness: 'soft' as const };
+    const compiled = compileLocalPoe2Filter({ state: soft, rules: [], customFile: true });
+    if (!compiled.ok) throw new Error('Expected the local filter to compile');
+    const header = parseFilterHeader(compiled.artifact.text);
+    const file: FilterFileInfo = {
+      name: 'exilefoundry2-minion-army-spirit-walker-maps-soft-custom.filter',
+      size: compiled.artifact.text.length,
+      modified: 0,
+      appVersion: header.appVersion,
+      formatVersion: header.formatVersion,
+      presetVersion: header.presetVersion,
+      build: header.build,
+      selection: header.selection,
+      game: 'poe2',
+      ambiguous: false,
+    };
+    const fileHandle = {
+      getFile: async () => new File([compiled.artifact.text], file.name),
+    };
+    const handle = {
+      name: 'Path of Exile 2',
+      queryPermission: async () => 'granted' as const,
+      getFileHandle: async () => fileHandle,
+    } as unknown as FileSystemDirectoryHandle;
+    folderState.value = {
+      supported: true,
+      platform: 'linux',
+      handle,
+      permission: 'granted',
+      files: [file],
+      status: null,
+      probe: 'ok',
+      busy: false,
+      choose: async () => undefined,
+      grant: async () => undefined,
+      test: async () => undefined,
+      autoWrite: async () => ({ ok: false, reason: 'up-to-date' }),
+      write: async () => ({ ok: true, message: 'written' }),
+      remove: async () => undefined,
+      forget: async () => undefined,
+    };
+    history.replaceState(null, '', `#${encodePoe2CandidateHash(strict)}`);
+
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2FilterAdapter, {
+        catalogue,
+        initialState: strict,
+        initialRules: [],
+        compile: { compile: compileLocalPoe2Filter },
+      }));
+    });
+    const load = [...host.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === 'Load');
+    expect(load).toBeTruthy();
+    await act(async () => { load!.click(); });
+    await vi.waitFor(() =>
+      expect(window.location.hash.slice(1)).toBe(encodePoe2CandidateHash(soft)),
+    );
   });
 });

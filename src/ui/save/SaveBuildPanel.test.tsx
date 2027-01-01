@@ -218,7 +218,7 @@ describe('SaveBuildPanel saved-filter list', () => {
 
     await render(null, [file(otherFile)]);
     expect(footer()?.textContent).toContain('Not saved');
-    expect(footer()?.textContent).toContain('no saved filter or folder file');
+    expect(footer()?.textContent).toContain('no saved filter or matching folder file');
     expect(saveButton()?.disabled).toBe(false);
 
     await render('strict-build', [file(otherFile)]);
