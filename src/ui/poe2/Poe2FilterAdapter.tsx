@@ -112,16 +112,8 @@ export interface Poe2FilterAdapterProps {
   preserveStoredGood?: boolean;
 }
 
-function initialLoadedFileName(): string | null {
-  const params = new URLSearchParams(window.location.hash.slice(1));
-  const fromUrl = params.get('file');
-  if (fromUrl && /^[^\\/]+\.filter$/i.test(fromUrl)) return fromUrl;
-  if (params.has('mode')) return null;
-  const stored = loadGameGoodState('poe2');
-  const fromStorage = stored && 'fileName' in stored ? stored.fileName : undefined;
-  return fromStorage && /^[^\\/]+\.filter$/i.test(fromStorage)
-    ? fromStorage
-    : null;
+function isLoadedFilterFileName(value: unknown): value is string {
+  return typeof value === 'string' && /^[^\\/]+\.filter$/i.test(value);
 }
 
 function initialSelection(
@@ -186,7 +178,19 @@ export function Poe2FilterAdapter({
   const [hashSyncReady, setHashSyncReady] = useState(
     () => initialSavedBuildId === null,
   );
-  const [loadedFileName, setLoadedFileName] = useState(initialLoadedFileName);
+  const [loadedFileName, setLoadedFileName] = useState<string | null>(() => {
+    if (!state) return null;
+    const stored = loadGameGoodState('poe2');
+    if (!stored || !('fileName' in stored) || !isLoadedFilterFileName(stored.fileName)) {
+      return null;
+    }
+    const storedState = validatePoe2CandidateState(stored.state, ids);
+    if (!storedState ||
+        encodePoe2CandidateHash(storedState) !== encodePoe2CandidateHash(state)) {
+      return null;
+    }
+    return stored.fileName;
+  });
   const folder = usePoe2FiltersFolder();
   const storedFolderFiles = useMemo(
     () =>
@@ -568,13 +572,11 @@ export function Poe2FilterAdapter({
   // connected folder.
   useEffect(() => {
     if (!state || !hashSyncReady) return;
-    const params = new URLSearchParams(encodePoe2CandidateHash(state).slice(1));
-    if (loadedFileName) params.set('file', loadedFileName);
-    const hash = `#${params.toString()}`;
+    const hash = encodePoe2CandidateHash(state);
     if (window.location.hash !== hash) {
       window.history.replaceState(null, '', hash);
     }
-  }, [state, hashSyncReady, loadedFileName]);
+  }, [state, hashSyncReady]);
 
   const toSharedBuild = (build: Poe2SavedBuild): SavedBuild => ({
     id: build.id,
