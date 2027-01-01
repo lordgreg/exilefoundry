@@ -19,7 +19,6 @@ import {
 } from '../sync/file-system.ts';
 import { autoBuildName, buildFileName } from '../core/filter/name.ts';
 import { loadWriteSnapshot } from '../sync/handles.ts';
-import { hashText } from '../sync/snapshot.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
   FILTER_PREFIX,
@@ -46,6 +45,8 @@ import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import SyncToast, { type SyncNotice } from './save/SyncToast.tsx';
 import { useFiltersFolder } from './save/useFiltersFolder.ts';
+import { filterNeedsContentCheck } from '../sync/filter-content-check.ts';
+import { regeneratePoe1FilterFromSnapshot } from './save/regenerate-filter.ts';
 import {
   discardLegacyBuilds,
   listBuilds,
@@ -185,7 +186,7 @@ function FilterPageBody({
   const isStart = state.mode === 'start';
   const autoName = isStart ? '' : autoBuildName(asSelected(state));
   const folder = useFiltersFolder();
-  const outdatedNoticeRef = useRef(new Set<string>());
+  const autoSyncRef = useRef(new Set<string>());
   const syncingRef = useRef(false);
   /** The build arrived from a share code in this session. */
   const importedRef = useRef<string | null>(null);
@@ -416,34 +417,21 @@ function FilterPageBody({
     commit(state, customRules);
   };
 
-  // Legacy custom names remain registered only as update targets; a new
-  // download or save always uses the canonical generated filename.
+  // Refresh every existing ExileFoundry filter from its own snapshot. This also
+  // catches code-only style changes that keep the same app/preset version, and
+  // never recreates a file the user deleted from the folder.
   useEffect(() => {
-    if (!filter || !folder.handle || syncingRef.current || folder.busy) return;
-    const selection = asSelected(state);
-    const selectionHash = parseFilterHeader(filter.text).selection;
-    const officialName = buildFileName({
-      selection: asSelected(state), phase: state.phase, strictness: state.strictness,
-    });
-    const liveCustomName = buildFileName({
-      selection: asSelected(state), phase: state.phase, strictness: state.strictness,
-      custom: true,
-    });
+    const handle = folder.handle;
+    if (!filter || !handle || folder.permission !== 'granted' ||
+        syncingRef.current || folder.busy) return;
     const targets = folder.files.filter((file) => {
-      if (!isOwnedFilterFile(file) || file.selection !== selectionHash ||
-          !filterUpdateKind(file, APP_VERSION, PRESET_VERSION)) return false;
-      if (sameFileName(file.name, resolvedFileName)) return true;
-      const lower = file.name.toLowerCase();
-      if (lower.includes('-custom-') || sameFileName(file.name, officialName) ||
-          sameFileName(file.name, liveCustomName)) return false;
+      if (!isOwnedFilterFile(file) || !file.selection ||
+          !filterNeedsContentCheck(file, 'poe1', PRESET_VERSION)) return false;
+      const key = `${handle.name}:${file.name}:${file.modified}:${file.appVersion}:${file.presetVersion}:${file.formatVersion}`;
+      if (autoSyncRef.current.has(key)) return false;
+      autoSyncRef.current.add(key);
       return true;
-    })
-      .filter((file) => {
-        const key = `${folder.handle?.name}:${file.name}:${file.modified}:${file.presetVersion}:${file.appVersion}:${folder.permission}:${folder.probe}:${dirty}:${hashText(filter.text)}`;
-        if (outdatedNoticeRef.current.has(key)) return false;
-        outdatedNoticeRef.current.add(key);
-        return true;
-      });
+    });
     if (!targets.length) return;
     syncingRef.current = true;
     void (async () => {
@@ -451,25 +439,38 @@ function FilterPageBody({
       const failed: string[] = [];
       for (const file of targets) {
         try {
+          const snapshot = await loadWriteSnapshot(file.name);
+          if (!snapshot) continue;
+          const regenerated = regeneratePoe1FilterFromSnapshot(snapshot, file.selection!);
+          if (!regenerated) continue;
+          const current = await readFilterText(handle, file.name);
+          if (current === null || current === regenerated.text) continue;
           const result = await folder.autoWrite({
-            fileName: file.name, text: filter.text, selection, rules: customRules,
-            dirty, imported: importedRef.current === ruleKey(selection),
+            fileName: file.name,
+            text: regenerated.text,
+            selection: regenerated.selection,
+            rules: regenerated.rules,
+            dirty: false,
+            imported: false,
           });
-          (result.ok ? updated : failed).push(file.name);
+          if (result.ok) updated.push(file.name);
+          else failed.push(file.name);
         } catch { failed.push(file.name); }
       }
       syncingRef.current = false;
-      if (updated.length) markSavedBuildsCurrent(state);
+      if (updated.length && updated.some((name) => sameFileName(name, resolvedFileName))) {
+        markSavedBuildsCurrent(state);
+      }
       if (failed.length) setSyncNotice({
         kind: 'error', title: 'Filter sync failed',
         detail: `${failed.join(', ')} left untouched. Check the build, then use Update on the saved file.`,
       });
-      else setSyncNotice({
+      else if (updated.length) setSyncNotice({
         kind: 'success', title: 'Filter synced',
         detail: `${updated.join(', ')} updated with the latest presets/version.`,
       });
     })();
-  }, [filter, folder, state, customRules, dirty, resolvedFileName]);
+  }, [filter, folder, state, resolvedFileName]);
 
   const loadBuild = (build: SavedBuild) => {
     if (isRetiredPresetState(build.state)) {

@@ -7,7 +7,6 @@ import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.t
 import type { Poe2AutoWriteInput, Poe2AutoWriteResult, Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './local-candidate.ts';
 import { encodePoe2CandidateHash } from './candidate-state.ts';
-import { APP_VERSION } from '../../version.ts';
 import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 
 const folderState = vi.hoisted(() => ({ value: null as Poe2FiltersFolder | null }));
@@ -125,7 +124,7 @@ describe('PoE 2 shared page folder restore', () => {
     expect(write).toHaveBeenCalledWith(expect.objectContaining({ fileName: compiled.artifact.fileName }), compiled.artifact.fileName);
   });
 
-  it('auto-syncs the current outdated file on mount and shows the toast', async () => {
+  it('auto-syncs a same-version custom file when its rendered content changed', async () => {
     const catalogue = POE2_LOCAL_CATALOGUE;
     if (!catalogue) throw new Error('Expected the local PoE 2 catalogue');
     const state = {
@@ -136,16 +135,20 @@ describe('PoE 2 shared page folder restore', () => {
     };
     const compiled = compileLocalPoe2Filter({ state, rules: [] });
     if (!compiled.ok) throw new Error('Expected the local filter to compile');
-    const header = parseFilterHeader(compiled.artifact.text);
+    const oldText = compiled.artifact.text.replace(/SetFontSize (\d+)/, (_, value: string) =>
+      `SetFontSize ${Number(value) === 45 ? 44 : 45}`,
+    );
+    expect(oldText).not.toBe(compiled.artifact.text);
+    const header = parseFilterHeader(oldText);
 
     const selection = encodePoe2CandidateHash(state).slice(1);
     const file: FilterFileInfo = {
-      name: 'exilefoundry2-old-custom.filter',
-      size: compiled.artifact.text.length,
+      name: 'exilefoundry2-test-custom-test-1tabby7.filter',
+      size: oldText.length,
       modified: 0,
-      appVersion: APP_VERSION,
+      appVersion: header.appVersion,
       formatVersion: header.formatVersion,
-      presetVersion: 'forbidden-rites',
+      presetVersion: header.presetVersion,
       build: header.build,
       selection,
       game: 'poe2',
@@ -157,9 +160,13 @@ describe('PoE 2 shared page folder restore', () => {
         message: 'written',
       }),
     );
+    const fileHandle = {
+      getFile: async () => new File([oldText], file.name),
+    };
     const handle = {
       name: 'Path of Exile 2',
       queryPermission: async () => 'granted' as const,
+      getFileHandle: async () => fileHandle,
     } as unknown as FileSystemDirectoryHandle;
     folderState.value = {
       supported: true,
@@ -193,9 +200,10 @@ describe('PoE 2 shared page folder restore', () => {
       await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
-    expect(autoWrite).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(autoWrite).toHaveBeenCalledTimes(1));
     expect(autoWrite.mock.calls[0]![0]).toMatchObject({ artifact: { fileName: file.name }, selection, dirty: false });
     expect(host.textContent).toContain('Filter synced');
   });
@@ -211,15 +219,18 @@ describe('PoE 2 shared page folder restore', () => {
     };
     const compiled = compileLocalPoe2Filter({ state, rules: [] });
     if (!compiled.ok) throw new Error('Expected the local filter to compile');
-    const header = parseFilterHeader(compiled.artifact.text);
+    const oldText = compiled.artifact.text.replace(/SetFontSize (\d+)/, (_, value: string) =>
+      `SetFontSize ${Number(value) === 45 ? 44 : 45}`,
+    );
+    const header = parseFilterHeader(oldText);
     const selection = encodePoe2CandidateHash(state).slice(1);
     const file: FilterFileInfo = {
       name: compiled.artifact.fileName,
-      size: compiled.artifact.text.length,
+      size: oldText.length,
       modified: 0,
-      appVersion: APP_VERSION,
+      appVersion: header.appVersion,
       formatVersion: header.formatVersion,
-      presetVersion: 'forbidden-rites',
+      presetVersion: header.presetVersion,
       build: header.build,
       selection,
       game: 'poe2',
@@ -231,9 +242,13 @@ describe('PoE 2 shared page folder restore', () => {
         reason: 'no-snapshot',
       }),
     );
+    const fileHandle = {
+      getFile: async () => new File([oldText], file.name),
+    };
     const handle = {
       name: 'Path of Exile 2',
       queryPermission: async () => 'granted' as const,
+      getFileHandle: async () => fileHandle,
     } as unknown as FileSystemDirectoryHandle;
     folderState.value = {
       supported: true,
@@ -267,8 +282,10 @@ describe('PoE 2 shared page folder restore', () => {
       await Promise.resolve();
       await Promise.resolve();
       await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
+    await vi.waitFor(() => expect(autoWrite).toHaveBeenCalledTimes(1));
     const input = autoWrite.mock.calls[0]![0];
     expect(input.verifyFile?.(compiled.artifact.text)).toBe(true);
     expect(host.textContent).toContain('Filter sync failed');

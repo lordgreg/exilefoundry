@@ -10,6 +10,8 @@ import { PRESET_VERSION } from '../../compiled-data/index.ts';
 import {
   filterUpdateKind as defaultFilterUpdateKind,
   isOwnedFilterFile as defaultIsOwnedFilterFile,
+  parseFilterHeader,
+  sameFileName,
   staleFilterFiles as defaultStaleFilterFiles,
   type FilterFileInfo,
 } from '../../sync/file-system.ts';
@@ -146,23 +148,30 @@ export default function SaveBuildPanel({
     meta: buildMeta?.(build),
     fileName: build.state ? fileNameForBuild?.(build) : undefined,
   }));
-  // A saved build and its current folder file are the same filter. Keep the
-  // saved-build row for metadata/actions and list only unmatched or outdated
-  // folder files separately, so the same filter is not presented twice.
   const savedFileNames = new Set(
     savedBuilds.flatMap(({ fileName: name }) =>
       name ? [name.toLowerCase()] : [],
     ),
   );
-  const hiddenFolderFiles = folder.files.filter((file) =>
-    isOwnedFilterFile(file) &&
-    fileUpdateKind(file, appVersion, presetVersion) === null &&
-    savedFileNames.has(file.name.toLowerCase()),
+  const currentFolderFile = folder.files.find((file) =>
+    sameFileName(file.name, fileName),
   );
-  const hiddenFileNames = new Set(hiddenFolderFiles.map((file) => file.name));
-  const listedFolderFiles = folder.files.filter(
-    (file) => !hiddenFileNames.has(file.name),
+  const activeBuild = builds.find((build) => build.id === activeBuildId);
+  const folderReadable = folder.supported && folder.handle !== null &&
+    folder.permission === 'granted';
+  const savedTarget = Boolean(activeBuild || currentFolderFile);
+  const missingFolderFile = folderReadable && !currentFolderFile;
+  const currentSelection = parseFilterHeader(text).selection;
+  const listedFolderFiles = folder.files.filter((file) =>
+    !sameFileName(file.name, fileName),
   );
+  const folderFileKind = (file: FilterFileInfo): string => {
+    if (savedFileNames.has(file.name.toLowerCase())) return 'saved filter';
+    if (file.selection && currentSelection && file.selection === currentSelection) {
+      return 'other copy';
+    }
+    return 'folder only';
+  };
 
   const writeToFolder = async (targetFileName = fileName): Promise<WriteResult> => {
     if (!folder.handle) return { ok: false, message: '' };
@@ -244,7 +253,8 @@ export default function SaveBuildPanel({
         onNameCommit={commitName}
         onSave={() => void save()}
         busy={busy || folder.busy}
-        buttonLabel={busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
+        saveDisabled={!dirty && Boolean(activeBuild)}
+        buttonLabel={busy ? 'Saving…' : activeBuild ? 'Save as copy' : 'Save build'}
         description={<>Saves the selection and advanced rules locally. The name is a saved configuration label only; the filter filename is always generated from its selection.</>}
       />
       {children}
@@ -255,7 +265,7 @@ export default function SaveBuildPanel({
             Saved filters
           </h3>
           <ul className="mt-2 space-y-1.5">
-            {savedBuilds.map(({ build, meta, fileName: buildFileName }) => {
+            {savedBuilds.map(({ build, meta }) => {
               const current = meta?.current ?? build.id === activeBuildId;
               return (
                 <li
@@ -285,14 +295,6 @@ export default function SaveBuildPanel({
                         </>
                       )}
                     </div>
-                    {buildFileName && (
-                      <code
-                        className="block truncate font-mono text-[10px] text-zinc-500"
-                        title={buildFileName}
-                      >
-                        {buildFileName}
-                      </code>
-                    )}
                   </div>
                   <span className="text-[10px] text-zinc-400">
                     {savedDateTime(build.updatedAt ?? build.createdAt)}
@@ -325,6 +327,10 @@ export default function SaveBuildPanel({
                   <button
                     type="button"
                     onClick={() => {
+                      const active = build.id === activeBuildId;
+                      if (!window.confirm(active
+                        ? `Delete saved filter "${build.name}"? The open filter will stay open as an unsaved draft.`
+                        : `Delete saved filter "${build.name}"?`)) return;
                       deleteBuild(build.id);
                       setBuilds(listBuilds());
                       onDeleted(build.id);
@@ -385,13 +391,17 @@ export default function SaveBuildPanel({
         {listedFolderFiles.length > 0 && (
           <div className="mt-3">
             <p className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-              Folder files
+              Other files in folder
+            </p>
+            <p className="mt-0.5 text-[10px] text-zinc-500">
+              The current file is shown above.
             </p>
             <div className="mt-1 overflow-x-auto">
               <table className="w-full text-left text-[11px] text-zinc-400">
                 <thead className="text-[10px] uppercase tracking-wide text-zinc-400">
                   <tr>
                     <th className="py-1 pr-3">File</th>
+                    <th className="py-1 pr-3">Kind</th>
                     <th className="py-1 pr-3">Version</th>
                     <th className="py-1 pr-3">Saved</th>
                     <th className="py-1">Status</th>
@@ -407,6 +417,7 @@ export default function SaveBuildPanel({
                     return (
                       <tr key={file.name} className="border-t border-ink-800">
                         <td className="py-1 pr-3 text-zinc-300">{file.name}</td>
+                        <td className="py-1 pr-3">{folderFileKind(file)}</td>
                         <td className="py-1 pr-3">{file.appVersion ?? '—'}</td>
                         <td className="py-1 pr-3 text-zinc-400">{savedDateTime(file.modified)}</td>
                         <td className="py-1">
@@ -420,7 +431,7 @@ export default function SaveBuildPanel({
                               Update
                             </button>
                           )}
-                          {file.selection && file.name !== fileName && (
+                          {file.selection && (
                             <button
                               type="button"
                               onClick={() => onLoadFile(file)}
@@ -447,13 +458,8 @@ export default function SaveBuildPanel({
                               Delete
                             </button>
                           )}
-                          {file.name === fileName && (
-                            <span className="mr-2 rounded bg-gold-400/15 px-1.5 py-0.5 text-gold-300">
-                              current
-                            </span>
-                          )}
                           {updateKind === 'version' && (
-                            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
+                            <span className="mr-2 rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">
                               stale
                             </span>
                           )}
@@ -471,13 +477,6 @@ export default function SaveBuildPanel({
             </div>
           </div>
         )}
-        {listedFolderFiles.length === 0 && hiddenFolderFiles.length > 0 && (
-          <p className="mt-3 text-[11px] text-zinc-500">
-            {hiddenFolderFiles.length} folder file
-            {hiddenFolderFiles.length === 1 ? ' is' : 's are'} shown under Saved
-            filters above.
-          </p>
-        )}
       </FolderSyncPanel>
 
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
@@ -487,13 +486,15 @@ export default function SaveBuildPanel({
           title={footer.title}
           fileName={fileName}
           dirty={dirty}
+          savedTarget={savedTarget}
+          missingFolderFile={missingFolderFile}
           phaseLabel={footer.phaseLabel}
           strictnessLabel={footer.strictnessLabel}
           customRuleCount={footer.customRuleCount}
           busy={busy || folder.busy}
           onReset={footer.onReset}
           onSave={() => {
-            if (activeBuildId) void updateActive();
+            if (activeBuild) void updateActive();
             else void save();
           }}
           onDownload={footer.onDownload}

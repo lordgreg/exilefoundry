@@ -137,19 +137,21 @@ describe('SaveBuildPanel saved-filter list', () => {
     expect(savedRows[0]).toContain('current');
     expect(savedRows[0]).toContain('Leveling');
     expect(savedRows[0]).toContain('Strict');
-    expect(savedRows[0]).toContain(strictFile);
+    expect(savedRows[0]).not.toContain(strictFile);
     expect(savedRows[0]).not.toContain('Update');
     expect(savedRows[1]).not.toContain('current');
     expect(savedRows[1]).toContain('Leveling');
     expect(savedRows[1]).toContain('Soft');
-    expect(savedRows[1]).toContain(softFile);
+    expect(savedRows[1]).not.toContain(softFile);
 
     const folderRows = [...host.querySelectorAll('table tbody tr')]
       .map((row) => row.textContent?.replace(/\s+/g, ' ').trim());
-    expect(folderRows).toHaveLength(1);
-    expect(folderRows[0]).toContain(otherFile);
-    expect(folderRows[0]).not.toContain(strictFile);
-    expect(folderRows[0]).not.toContain(softFile);
+    expect(folderRows).toHaveLength(2);
+    expect(folderRows[0]).toContain(softFile);
+    expect(folderRows[0]).toContain('saved filter');
+    expect(folderRows[1]).toContain(otherFile);
+    expect(folderRows[1]).toContain('folder only');
+    expect(folderRows.every((row) => !row?.includes(strictFile))).toBe(true);
 
     const footer = host.querySelector('footer[aria-label="Filter status"]');
     const saveButton = [...(footer?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
@@ -164,5 +166,64 @@ describe('SaveBuildPanel saved-filter list', () => {
       .map((row) => row.textContent?.replace(/\s+/g, ' ').trim());
     expect(dirtyRows[0]).toContain('Update');
     expect(dirtyRows[1]).not.toContain('Update');
+  });
+
+  it('distinguishes an unsaved draft from a missing folder file in the footer', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+
+    const render = (activeBuildId: string | null, files: FilterFileInfo[]) => act(() => {
+      root.render(
+        <SaveBuildPanel
+          state={state('strict')}
+          customRules={[]}
+          fileName={strictFile}
+          text=""
+          appVersion={APP_VERSION}
+          dirty={false}
+          name=""
+          autoName="minion"
+          activeBuildId={activeBuildId}
+          folder={{ ...folder, files }}
+          presetVersion={PRESET_VERSION}
+          listBuilds={() => builds}
+          saveBuild={() => builds[0]!}
+          updateBuild={() => builds[0]!}
+          deleteBuild={() => {}}
+          onNameChange={() => {}}
+          onLoad={() => {}}
+          onLoadFile={() => {}}
+          onSaved={() => {}}
+          onUpdated={() => {}}
+          onWritten={() => {}}
+          onDownloaded={() => {}}
+          onDeleted={() => {}}
+          fileNameForBuild={(build) => build.id === 'strict-build' ? strictFile : softFile}
+          footer={{
+            title: 'Minion Army Spirit Walker',
+            phaseLabel: 'Leveling',
+            strictnessLabel: 'Strict',
+            customRuleCount: 0,
+            onReset: () => {},
+            onDownload: () => {},
+          }}
+        />,
+      );
+    });
+    const footer = () => host.querySelector('footer[aria-label="Filter status"]');
+    const saveButton = () => [...(footer()?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((button) => button.textContent?.trim() === 'Save');
+
+    await render(null, [file(otherFile)]);
+    expect(footer()?.textContent).toContain('Not saved');
+    expect(footer()?.textContent).toContain('no saved filter or folder file');
+    expect(saveButton()?.disabled).toBe(false);
+
+    await render('strict-build', [file(otherFile)]);
+    expect(footer()?.textContent).toContain('Not in folder');
+    expect(footer()?.textContent).toContain('saved locally · not in folder');
+    expect(saveButton()?.disabled).toBe(true);
   });
 });

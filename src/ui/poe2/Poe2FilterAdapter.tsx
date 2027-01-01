@@ -55,11 +55,14 @@ import {
 import { markGameBuildsCurrent } from '../presets/storage.ts';
 import { usePoe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import type { FiltersFolder } from '../save/useFiltersFolder.ts';
+import { filterNeedsContentCheck } from '../../sync/filter-content-check.ts';
+import { regeneratePoe2FilterFromText } from '../save/regenerate-filter.ts';
 import type { SavedBuild } from '../presets/storage.ts';
 import type { Rule } from '../../core/filter/types.ts';
 import type { WizardState } from '../wizard-state.ts';
-import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, isOwnedFilterFile, sameFileName } from '../../sync/file-system.ts';
+import { ensurePermission, filterUpdateKind, parseFilterHeader, readFilterText, isOwnedFilterFile, sameFileName, staleFilterFiles as defaultStaleFilterFiles } from '../../sync/file-system.ts';
 import { parsePoe2FilterMetadata } from './filter-metadata.ts';
+import { POE2_PRESET_VERSION } from './local-candidate.ts';
 import { poe2OwnedFiles, poe2PermissionHint } from '../../sync/poe2-file.ts';
 import { POE2_FILTER_PREFIX } from '../../core/site.ts';
 import type { FilterFileInfo } from '../../sync/file-system.ts';
@@ -682,49 +685,55 @@ export function Poe2FilterAdapter({
     } catch { setNotice(`Could not update ${file.name}. The previous filter was kept.`); }
   };
 
+  // Refresh every existing PoE 2 filter from the restore metadata it carries.
+  // This covers custom variants and code-only style changes with the same
+  // version headers, and never recreates a file deleted from the folder.
   useEffect(() => {
-    if (!folder.handle || !compiled?.ok || !compiled.artifact || !state ||
-        syncingRef.current || folder.busy) return;
-    const artifact = compiled.artifact;
-    const selection = encodePoe2CandidateHash(state).slice(1);
-    const officialName = summary ? poe2VariantFileName(summary.title, state, 0) : '';
-    const liveCustomName = summary ? poe2VariantFileName(summary.title, state, 1) : '';
+    const handle = folder.handle;
+    if (!handle || folder.permission !== 'granted' || syncingRef.current || folder.busy) return;
+    const version = presetVersion ?? POE2_PRESET_VERSION;
     const targets = poe2OwnedFiles(folder.files).filter((file) => {
-      if (file.selection !== selection ||
-          !filterUpdateKind(file, APP_VERSION, artifact.presetVersion)) return false;
-      if (sameFileName(file.name, resolvedFileName)) return true;
-      const lower = file.name.toLowerCase();
-      return !lower.includes('-custom-') &&
-        !sameFileName(file.name, officialName) &&
-        !sameFileName(file.name, liveCustomName);
-    })
-      .filter((file) => {
-        const key = `${folder.handle?.name}:${file.name}:${selection}:${dirty}:${file.modified}:${file.presetVersion}:${file.appVersion}:${folder.permission}:${folder.probe}:${JSON.stringify(rules)}`;
-        if (autoSyncRef.current.has(key)) return false;
-        autoSyncRef.current.add(key);
-        return true;
-      });
+      if (!file.selection || !filterNeedsContentCheck(file, 'poe2', version)) return false;
+      const key = `${handle.name}:${file.name}:${file.modified}:${file.appVersion}:${file.presetVersion}:${file.formatVersion}`;
+      if (autoSyncRef.current.has(key)) return false;
+      autoSyncRef.current.add(key);
+      return true;
+    });
     if (!targets.length) return;
     syncingRef.current = true;
-    const verifyFile = (text: string): boolean => {
-      const metadata = parsePoe2FilterMetadata(text, ids);
-      return Boolean(metadata && encodePoe2CandidateHash(metadata.state).slice(1) === selection &&
-        JSON.stringify(metadata.rules) === JSON.stringify(rules));
-    };
     void (async () => {
       const updated: string[] = [];
       const failed: string[] = [];
       for (const file of targets) {
         try {
+          const current = await readFilterText(handle, file.name);
+          if (current === null) continue;
+          const regenerated = regeneratePoe2FilterFromText(current, file.selection!);
+          if (!regenerated || current === regenerated.artifact.text) continue;
+          const verifyFile = (text: string): boolean => {
+            const metadata = parsePoe2FilterMetadata(text, ids);
+            return Boolean(metadata &&
+              encodePoe2CandidateHash(metadata.state).slice(1) === file.selection &&
+              JSON.stringify(metadata.rules) === JSON.stringify(regenerated.rules));
+          };
           const result = await folder.autoWrite({
-            artifact: { ...artifact, fileName: file.name }, selection, dirty, verifyFile,
+            artifact: { ...regenerated.artifact, fileName: file.name },
+            selection: file.selection!,
+            dirty: false,
+            checkContent: true,
+            verifyFile,
           });
           if (result.ok) updated.push(file.name);
           else if (result.reason !== 'up-to-date') failed.push(file.name);
         } catch { failed.push(file.name); }
       }
       syncingRef.current = false;
-      if (updated.length) markSavedBuildsCurrent(state);
+      if (
+        state &&
+        updated.some((name) => sameFileName(name, resolvedFileName))
+      ) {
+        markSavedBuildsCurrent(state);
+      }
       if (failed.length) setSyncNotice({
         kind: 'error', title: 'Filter sync failed',
         detail: `${failed.join(', ')} left untouched. Grant access if needed. Use Update to rewrite it from the saved filter.`,
@@ -734,7 +743,7 @@ export function Poe2FilterAdapter({
         detail: `${updated.join(', ')} updated with the latest presets/version.`,
       });
     })();
-  }, [compiled, state, rules, folder, dirty, ids, resolvedFileName]);
+  }, [folder, state, ids, resolvedFileName, presetVersion]);
 
   const registry = getPoe2Registry();
   const ruleVocabulary = useMemo(
@@ -1037,7 +1046,8 @@ export function Poe2FilterAdapter({
                 if (activeBuildId === id) setActiveBuildId(null);
                 setBuilds(listPoe2SavedBuilds(ids));
               }}
-              staleFilterFiles={() => []}
+              staleFilterFiles={(files, currentName, appVersion, version) =>
+                defaultStaleFilterFiles(files, currentName, appVersion, version, 'poe2')}
               isOwnedFilterFile={(file) => poe2OwnedFiles([{
                 name: file.name ?? '',
                 appVersion: file.appVersion ?? null,
