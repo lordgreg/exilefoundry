@@ -113,8 +113,15 @@ export interface Poe2FilterAdapterProps {
 }
 
 function initialLoadedFileName(): string | null {
-  const value = new URLSearchParams(window.location.hash.slice(1)).get('file');
-  return value && /^[^\\/]+\.filter$/i.test(value) ? value : null;
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const fromUrl = params.get('file');
+  if (fromUrl && /^[^\\/]+\.filter$/i.test(fromUrl)) return fromUrl;
+  if (params.has('mode')) return null;
+  const stored = loadGameGoodState('poe2');
+  const fromStorage = stored && 'fileName' in stored ? stored.fileName : undefined;
+  return fromStorage && /^[^\\/]+\.filter$/i.test(fromStorage)
+    ? fromStorage
+    : null;
 }
 
 function initialSelection(
@@ -335,11 +342,12 @@ export function Poe2FilterAdapter({
       !saveGameGoodState('poe2', {
         state: committed.state,
         customRules: [...committed.rules],
+        ...(loadedFileName ? { fileName: loadedFileName } : {}),
       })
     ) {
       setStorageFailed(true);
     }
-  }, [committed]);
+  }, [committed, loadedFileName]);
 
   useEffect(() => {
     if (!storageFailed) return;

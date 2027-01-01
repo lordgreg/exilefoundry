@@ -7,6 +7,7 @@ import { parseFilterHeader, type FilterFileInfo } from '../../sync/file-system.t
 import type { Poe2AutoWriteInput, Poe2AutoWriteResult, Poe2FiltersFolder } from '../save/usePoe2FiltersFolder.ts';
 import { compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE } from './local-candidate.ts';
 import { encodePoe2CandidateHash } from './candidate-state.ts';
+import { loadGameGoodState } from '../good-state.ts';
 import { Poe2FilterAdapter } from './Poe2FilterAdapter.tsx';
 
 const folderState = vi.hoisted(() => ({ value: null as Poe2FiltersFolder | null }));
@@ -362,7 +363,12 @@ describe('PoE 2 shared page folder restore', () => {
     const footer = host.querySelector('footer[aria-label="Filter status"]');
     expect(footer?.querySelector('code')?.textContent).toBe(file.name);
     expect(footer?.textContent).toContain('Saved');
+    await vi.waitFor(() => {
+      const stored = loadGameGoodState('poe2');
+      expect(stored && 'fileName' in stored ? stored.fileName : undefined).toBe(file.name);
+    });
 
+    history.replaceState(null, '', '#');
     const reloadHost = document.createElement('div');
     document.body.append(reloadHost);
     const reloadRoot = createRoot(reloadHost);
@@ -370,7 +376,6 @@ describe('PoE 2 shared page folder restore', () => {
     await act(async () => {
       reloadRoot.render(createElement(Poe2FilterAdapter, {
         catalogue,
-        initialState: soft,
         initialRules: [],
         compile: { compile: compileLocalPoe2Filter },
       }));
