@@ -297,6 +297,8 @@ function mediaFor(priority: string): Poe2StyleAction[] {
         { action: 'PlayAlertSound', values: [8, 220] },
         { action: 'MinimapIcon', values: [2, 'Cyan', 'Star'] },
       ];
+    case 'gem-quiet':
+      return [];
     case 'gear-weapon':
       return [
         { action: 'PlayAlertSound', values: [1, 300] },
@@ -401,7 +403,7 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
         : priority === 'currency-stack-class' || priority === 'currency-tier-2' ||
             priority === 'currency-tier-3' || priority === 'low-currency' ? 'currency'
           : priority === 'skill-gem-materials' || priority === 'gem-high' ||
-              priority === 'gem-top' ? 'gem'
+              priority === 'gem-top' || priority === 'gem-quiet' ? 'gem'
             : priority === 'socketables' ? 'fragment'
               : priority === 'waystones-white' || priority === 'waystones-white-small'
                 ? 'map-white'
@@ -481,6 +483,8 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
     fontSize = 45;
   } else if (priority === 'gem-high') {
     fontSize = 38;
+  } else if (priority === 'gem-quiet') {
+    fontSize = 32;
   } else if (priority === 'skill-gem-materials') {
     fontSize = 42;
   } else if (priority === 'abyss-currency-preserved') {
@@ -548,8 +552,6 @@ const CURRENCY_HIDE: Record<PresetStrictness, ReadonlySet<string>> = {
   soft: new Set(),
   strict: new Set([
     'Lesser Jeweller\'s Orb',
-    'Orb of Augmentation',
-    'Orb of Transmutation',
   ]),
   uber: new Set([
     'Arcanist\'s Etcher',
@@ -570,13 +572,13 @@ const GEM_MIN_LEVEL: Record<PresetPhase, Record<PresetStrictness, number>> = {
   endgame: { soft: 10, strict: 15, uber: 20 },
 };
 const GEM_TOP_LEVEL = 20;
+const GEM_QUIET_UNDER_LEVEL = 18;
 
 const WAYSTONE_MIN_TIER: Record<PresetPhase, Record<PresetStrictness, number>> = {
   campaign: { soft: 0, strict: 0, uber: 0 },
-  // The maps phase starts at T1: strictness must never hide the low-tier
-  // waystones needed to progress through the atlas, matching PoE 1 leveling
-  // and the guide-filter "Maps T1+" contract.
-  maps: { soft: 0, strict: 0, uber: 0 },
+  // Soft still starts at T1 for atlas progression; Strict keeps T9+ maps and
+  // Uber T15+ so the maps phase increases with strictness.
+  maps: { soft: 0, strict: 9, uber: 15 },
   endgame: { soft: 10, strict: 15, uber: 15 },
 };
 
@@ -595,7 +597,8 @@ const GOLD_BANDS: readonly {
   { areaLevel: { min: 11, max: 30 }, minStack: 11 },
   { areaLevel: { min: 31, max: 60 }, minStack: 21 },
   { areaLevel: { min: 61, max: 75 }, minStack: 51 },
-  { areaLevel: { min: 76 }, minStack: 251 },
+  { areaLevel: { min: 76, max: 81 }, minStack: 251 },
+  { areaLevel: { min: 82 }, minStack: 1000 },
 ];
 
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;
@@ -665,7 +668,11 @@ function presetRule(
   return { ...rule, comment, section };
 }
 
-function goldRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+const GOLD_STYLES: readonly Poe2StyleAction[] = [
+  { action: 'SetBorderColor', values: [255, 255, 255, 255] },
+];
+
+function goldRules(): LabeledPoe2Rule[] {
   const rules: LabeledPoe2Rule[] = [];
   for (const { areaLevel, minStack } of GOLD_BANDS) {
     const conditions: Poe2Condition[] = [
@@ -683,7 +690,7 @@ function goldRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
       : `area ${areaLevel.min}-${areaLevel.max}`;
     const stack = minStack === undefined ? '' : `, stack ${minStack}+`;
     rules.push(presetRule(
-      { action: 'Show', conditions, styles: stylesFor('gold', selection) },
+      { action: 'Show', conditions, styles: [...GOLD_STYLES] },
       `Gold - ${area}${stack}`,
       'currency',
     ));
@@ -795,7 +802,39 @@ function gemTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
       `Uncut gems - ${className} level ${topMin}+`,
       'gems',
     ));
-    if (min < GEM_TOP_LEVEL) {
+    const quietSkillGem =
+      selection.phase === 'maps' &&
+      selection.strictness === 'strict' &&
+      className === 'Uncut Skill Gems' &&
+      min < GEM_QUIET_UNDER_LEVEL;
+    if (quietSkillGem) {
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'Class', operator: '==', value: className },
+            { condition: 'GemLevel', operator: '>=', value: GEM_QUIET_UNDER_LEVEL },
+            { condition: 'GemLevel', operator: '<=', value: GEM_TOP_LEVEL - 1 },
+          ],
+          styles: stylesFor('gem-high', selection),
+        },
+        `Uncut gems - ${className} level ${GEM_QUIET_UNDER_LEVEL}-${GEM_TOP_LEVEL - 1}`,
+        'gems',
+      ));
+      rules.push(presetRule(
+        {
+          action: 'Show',
+          conditions: [
+            { condition: 'Class', operator: '==', value: className },
+            { condition: 'GemLevel', operator: '>=', value: min },
+            { condition: 'GemLevel', operator: '<=', value: GEM_QUIET_UNDER_LEVEL - 1 },
+          ],
+          styles: stylesFor('gem-quiet', selection),
+        },
+        `Uncut gems - ${className} level ${min}-${GEM_QUIET_UNDER_LEVEL - 1} quiet`,
+        'gems',
+      ));
+    } else if (min < GEM_TOP_LEVEL) {
       rules.push(presetRule(
         {
           action: 'Show',
@@ -869,21 +908,6 @@ function waystoneTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
       'maps',
     ));
   }
-  if (selection.phase === 'maps' && selection.strictness !== 'soft') {
-    rules.push(presetRule(
-      {
-        action: 'Hide',
-        conditions: [
-          { condition: 'Class', operator: '==', value: 'Waystones' },
-          { condition: 'Rarity', operator: '==', value: 'Normal' },
-        ],
-        styles: [],
-      },
-      'Waystones - normal maps hidden',
-      'maps',
-    ));
-  }
-
   if (selection.phase === 'maps' && selection.strictness !== 'soft') {
     showBand('Waystones - tier 1-4 reduced', 1, 4, 'waystones-white-small');
     showBand('Waystones - tier 5', 5, 5, 'waystones-white');
@@ -1315,7 +1339,7 @@ function buildLabeledPoe2Preset(
     }
   };
 
-  rules.push(...goldRules(selection));
+  rules.push(...goldRules());
   rules.push(...currencyTierRules(selection));
   rules.push(...essenceRules(selection));
   rules.push(...lowCurrencyRules(selection));

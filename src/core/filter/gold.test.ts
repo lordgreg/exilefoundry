@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateRules, type PreviewItem } from '../preview/match.ts';
 import { generateFilter } from './generate.ts';
 import type { Phase, Strictness } from './presets.ts';
-import type { Rule } from './types.ts';
+import { COLORS, type Rule } from './types.ts';
 
 const selection = { mode: 'family' as const, familyId: 'minion' as const };
 const settings = [
@@ -32,7 +32,8 @@ function expectedGold(areaLevel: number, stackSize: number): boolean {
     areaLevel <= 10 ? 1 :
       areaLevel <= 30 ? 11 :
         areaLevel <= 60 ? 21 :
-          areaLevel <= 75 ? 51 : 251;
+          areaLevel <= 75 ? 51 :
+            areaLevel <= 81 ? 251 : 1000;
   return stackSize >= threshold;
 }
 
@@ -58,7 +59,19 @@ describe('PoE1 gold area thresholds', () => {
       expect(text).toContain('AreaLevel >= 11');
       expect(text).toContain('StackSize >= 11');
       expect(text).toContain('AreaLevel >= 76');
+      expect(text).toContain('AreaLevel <= 81');
       expect(text).toContain('StackSize >= 251');
+      expect(text).toContain('AreaLevel >= 82');
+      expect(text).toContain('StackSize >= 1000');
+      const goldShow = goldRules.find(
+        (rule, index) => index === 0 && rule.action === 'Show',
+      );
+      expect(goldShow?.style).toMatchObject({
+        borderColor: COLORS.white,
+        fontSize: 34,
+      });
+      expect(goldShow?.style?.textColor).toBeUndefined();
+      expect(goldShow?.style?.backgroundColor).toBeUndefined();
 
       // Both sides of every AreaLevel boundary and every minimum StackSize.
       const cases = [
@@ -66,6 +79,7 @@ describe('PoE1 gold area thresholds', () => {
         [30, 11], [31, 11], [31, 20], [31, 21],
         [60, 21], [61, 21], [61, 50], [61, 51],
         [75, 51], [76, 51], [76, 250], [76, 251],
+        [81, 251], [82, 251], [82, 999], [82, 1000],
       ] as const;
       for (const [areaLevel, stackSize] of cases) {
         expect(
@@ -95,5 +109,28 @@ describe('gold rule conditions are combined without broadening', () => {
       stackSize: { min: 11 },
     });
     expect(text).toMatch(/BaseType == "Gold"\n {4}AreaLevel >= 11\n {4}AreaLevel <= 30\n {4}StackSize >= 11/);
+  });
+
+  it('shows Gold with a neutral white border in every theme', () => {
+    for (const strictness of ['soft', 'strict', 'uber'] as const) {
+      const { rules } = generateFilter({
+        selection,
+        phase: 'endgame',
+        strictness,
+        theme: 'dracula',
+      });
+      const goldShow = rules.find(
+        (rule) =>
+          rule.action === 'Show' &&
+          rule.section === 'currency' &&
+          rule.baseTypes?.includes('Gold'),
+      );
+      expect(goldShow?.style).toMatchObject({
+        borderColor: COLORS.white,
+        fontSize: 34,
+      });
+      expect(goldShow?.style?.textColor).toBeUndefined();
+      expect(goldShow?.style?.backgroundColor).toBeUndefined();
+    }
   });
 });

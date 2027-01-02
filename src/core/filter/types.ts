@@ -56,6 +56,7 @@ export type StyleKind =
   | 'link'
   | 'gear-high'
   | 'gold'
+  | 'gold-plain'
   | 'league'
   | 'quest'
   | 'veiled'

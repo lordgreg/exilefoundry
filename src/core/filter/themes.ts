@@ -638,6 +638,8 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
       return withColors(rule, palette.colors.gold, palette.colors.gold, background);
     case 'gold':
       return withColors(rule, palette.colors.gold, palette.colors.gold, background);
+    case 'gold-plain':
+      return rule;
     case 'league':
       return withColors(rule, palette.colors.league, palette.colors.league, background);
     case 'flask':
