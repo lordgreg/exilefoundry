@@ -133,6 +133,13 @@ const git = (...args) => spawn('git', args).stdout.trim();
 const gh = (...args) => spawn('gh', args).stdout.trim();
 const ghJson = (...args) => JSON.parse(gh(...args));
 
+function isAncestor(ancestor, descendant) {
+  const result = spawn('git', ['merge-base', '--is-ancestor', ancestor, descendant], { allowFailure: true });
+  if (result.status === 0) return true;
+  if (result.status === 1) return false;
+  throw new Error(`Unable to check whether ${ancestor} is an ancestor of ${descendant}.`);
+}
+
 function sleep(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
@@ -222,6 +229,8 @@ export function main(env = process.env) {
   if (!token) throw new Error('GH_TOKEN is required.');
 
   spawn('git', ['fetch', '--tags', 'origin', 'develop', 'master']);
+  if (git('status', '--porcelain')) throw new Error('Weekly release checkout is not clean.');
+  git('checkout', '--detach', 'origin/develop');
   const tags = git('tag', '--list', 'v*', '--merged', 'origin/master').split('\n').filter(Boolean);
   const latestTag = latestVersionTag(tags);
   const latestVersion = latestTag.slice(1);
@@ -239,12 +248,17 @@ export function main(env = process.env) {
 
   let version;
   if (comparison === 0) {
-    const diff = spawn('git', ['diff', '--quiet', `${latestTag}..origin/develop`], { allowFailure: true });
-    if (diff.status === 0) {
-      console.log(`No changes since ${latestTag}; skipping weekly release.`);
+    if (!isAncestor('origin/develop', 'origin/master')) {
+      const diff = spawn('git', ['diff', '--quiet', `${latestTag}..origin/develop`], { allowFailure: true });
+      if (diff.status === 0) {
+        console.log(`No changes since ${latestTag}; skipping weekly release.`);
+        return { released: false, version: latestVersion };
+      }
+      if (diff.status !== 1) throw new Error('Unable to compare develop with the latest release tag.');
+    } else {
+      console.log(`master already includes develop since ${latestTag}; skipping weekly release.`);
       return { released: false, version: latestVersion };
     }
-    if (diff.status !== 1) throw new Error('Unable to compare develop with the latest release tag.');
     const subjects = git('log', '--no-merges', '--format=%s', `${latestTag}..origin/develop`)
       .split('\n').filter(Boolean);
     version = nextReleaseVersion(latestTag, subjects);
@@ -294,11 +308,7 @@ export function main(env = process.env) {
     spawn(process.execPath, [resolve('scripts/changelog/build-changelog.mjs'), '--check']);
   }
 
-  const noPromotion = spawn('git', ['diff', '--quiet', 'origin/master..origin/develop'], { allowFailure: true });
-  if (noPromotion.status !== 0 && noPromotion.status !== 1) {
-    throw new Error('Unable to compare master with develop.');
-  }
-  if (noPromotion.status === 1) {
+  if (!isAncestor('origin/develop', 'origin/master')) {
     const pr = createPr(
       repository,
       'master',
@@ -308,6 +318,9 @@ export function main(env = process.env) {
     );
     mergeAfterChecks(repository, pr, checkToken);
     spawn('git', ['fetch', '--tags', 'origin', 'develop', 'master']);
+  }
+  if (!isAncestor('origin/develop', 'origin/master')) {
+    throw new Error('master does not include the merged develop release commit.');
   }
 
   const tag = `v${version}`;
