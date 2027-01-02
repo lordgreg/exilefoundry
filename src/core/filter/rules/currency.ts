@@ -1,6 +1,6 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
 import { getGameBaseTypeNames } from '../../data/game-base-registry.ts';
-import type { Phase, Preset } from '../presets.ts';
+import type { Phase, Preset, Strictness } from '../presets.ts';
 import { emittableNames } from '../rule-lists.ts';
 import {
   COLORS,
@@ -28,6 +28,20 @@ const LOW_SHARDS = [
   'Regal Shard',
   'Transmutation Shard',
 ].filter((name) => KNOWN_NAMES.has(name));
+const ALWAYS_SHOWN_CURRENCY = [
+  "Elder's Exalted Orb",
+  'Tainted Chaos Orb',
+].filter((name) => KNOWN_NAMES.has(name));
+const QUIET_LOW_ORBS = [
+  'Orb of Transmutation',
+  'Orb of Augmentation',
+  'Regal Orb',
+].filter((name) => KNOWN_NAMES.has(name));
+const QUIET_ORB_STYLE: Style = {
+  textColor: COLORS.grey,
+  borderColor: COLORS.gold,
+  fontSize: 32,
+};
 
 const FALLBACK_TIER_1 = [
   'Divine Orb',
@@ -135,7 +149,9 @@ const [TIER_1, TIER_2, TIER_3] = tiersOrFallback(tiers.currency, [
   [1, FALLBACK_TIER_1],
   [2, FALLBACK_TIER_2],
   [3, FALLBACK_TIER_3],
-]);
+]).map((names) =>
+  names.filter((name) => !ALWAYS_SHOWN_CURRENCY.includes(name)),
+);
 
 const [DIVINATION_1, DIVINATION_2, DIVINATION_3] = tiersOrFallback(
   tiers.divination,
@@ -153,7 +169,12 @@ const DIVINATION_TIERS: {
   styleKind: 'card-top' | 'card';
 }[] = [
   { tier: 1, names: DIVINATION_1!, style: SLOT_STYLES.cardTop, styleKind: 'card-top' },
-  { tier: 2, names: DIVINATION_2!, style: SLOT_STYLES.card, styleKind: 'card' },
+  {
+    tier: 2,
+    names: DIVINATION_2!,
+    style: { ...SLOT_STYLES.card, fontSize: 38 },
+    styleKind: 'card',
+  },
   { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
@@ -172,7 +193,9 @@ const SIGNATURE_ALERTS: {
     | 'currency-exalted'
     | 'currency-chaos'
     | 'chase'
-    | 'divine';
+    | 'divine'
+    | 'signature-purple'
+    | 'signature-ember';
 }[] = [
   {
     name: 'Mirror of Kalandra',
@@ -189,8 +212,22 @@ const SIGNATURE_ALERTS: {
     styleKind: 'divine',
   },
   {
-    // Only Mirror and Divine keep a voice line. FilterBlade already reserves
-    // alert 6 for Divine, so the other two signature orbs take the free ids.
+    name: "Hinekora's Lock",
+    sound: 6,
+    tier: 1,
+    style: SLOT_STYLES.signaturePurple,
+    styleKind: 'signature-purple',
+  },
+  {
+    name: 'Fracturing Orb',
+    sound: 6,
+    tier: 1,
+    style: SLOT_STYLES.signatureEmber,
+    styleKind: 'signature-ember',
+  },
+  {
+    // Only Mirror and Divine keep a voice line. The remaining signature orbs
+    // use numeric alerts rather than Shaper voice lines.
     name: 'Exalted Orb',
     sound: 7,
     tier: 1,
@@ -206,7 +243,11 @@ const SIGNATURE_ALERTS: {
   },
 ];
 
-export function currencyRules(preset: Preset, phase: Phase): Rule[] {
+export function currencyRules(
+  preset: Preset,
+  phase: Phase,
+  strictness: Strictness,
+): Rule[] {
   const rules: Rule[] = [];
   const campaignSoft =
     phase === 'leveling' && preset.currency.scrollMinStack === null;
@@ -261,8 +302,8 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
     { areaLevel: { min: 1, max: 10 } },
     { areaLevel: { min: 11, max: 30 }, minStack: 11 },
     { areaLevel: { min: 31, max: 60 }, minStack: 21 },
-    { areaLevel: { min: 61, max: 75 }, minStack: 51 },
-    { areaLevel: { min: 76 }, minStack: 251 },
+    { areaLevel: { min: 61, max: 74 }, minStack: 51 },
+    { areaLevel: { min: 75 }, minStack: 1000 },
   ];
   for (const { areaLevel, minStack } of goldTiers) {
     rules.push({
@@ -274,11 +315,11 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
       baseTypes: ['Gold'],
       areaLevel,
       ...(minStack === undefined ? {} : { stackSize: { min: minStack } }),
-      styleKind: 'gold',
+      styleKind: 'gold-plain',
       style: {
-        textColor: COLORS.gold,
-        borderColor: COLORS.gold,
-        fontSize: 34,
+        textColor: COLORS.white,
+        borderColor: COLORS.white,
+        fontSize: 22,
       },
     });
   }
@@ -296,6 +337,33 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
     styleKind: 'vaal',
     style: SLOT_STYLES.vaal,
   });
+
+  if (ALWAYS_SHOWN_CURRENCY.length > 0) {
+    rules.push({
+      action: 'Show',
+      comment: 'Valuable currency variants - always shown',
+      baseTypes: [...ALWAYS_SHOWN_CURRENCY],
+      styleKind: 'currency-mid',
+      style: SLOT_STYLES.currencyMid,
+    });
+  }
+
+  if (QUIET_LOW_ORBS.length > 0) {
+    if (strictness === 'strict') {
+      rules.push({
+        action: 'Show',
+        comment: 'Low orbs - quiet strict',
+        baseTypes: [...QUIET_LOW_ORBS],
+        style: QUIET_ORB_STYLE,
+      });
+    } else if (strictness === 'uber') {
+      rules.push({
+        action: 'Hide',
+        comment: 'Low orbs - hidden uber',
+        baseTypes: [...QUIET_LOW_ORBS],
+      });
+    }
+  }
 
   for (const entry of SIGNATURE_ALERTS) {
     if (entry.tier > preset.currency.maxVisibleTier) continue;
@@ -368,6 +436,16 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
       action: 'Hide',
       comment: 'Currency - below tier cutoff',
       baseTypes: [...names],
+    });
+  }
+
+  if (KNOWN_NAMES.has('House of Mirrors')) {
+    rules.push({
+      action: 'Show',
+      comment: 'Divination cards - House of Mirrors',
+      baseTypes: ['House of Mirrors'],
+      styleKind: 'card-top',
+      style: { ...SLOT_STYLES.cardTop, playEffect: 'Blue' },
     });
   }
 

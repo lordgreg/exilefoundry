@@ -2,19 +2,62 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { atomicWrite, buildSnapshot, cachePath, createCachedFetcher, refresh, validateOverview } from './refresh-economy-poe2.mjs';
+import { atomicWrite, buildSnapshot, cachePath, createCachedFetcher, POE2_EXCHANGE_TYPES, refresh, validateOverview } from './refresh-economy-poe2.mjs';
 
 const fixture = {
   core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
   items: [{ id: 'divine', name: 'Divine Orb' }, { id: 'chaos', name: 'Chaos Orb' }],
   lines: [{ id: 'divine', primaryValue: 1 }, { id: 'chaos', primaryValue: 0.2 }],
 };
+const ritualFixture = {
+  core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+  items: [{ id: 'omen-of-abyssal-echoes', name: 'Omen of Abyssal Echoes' }],
+  lines: [{ id: 'omen-of-abyssal-echoes', primaryValue: 2.99 }],
+};
+const extraFixtures = {
+  Ritual: ritualFixture,
+  Abyss: {
+    core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+    items: [{ id: 'tecrods-gaze', name: "Tecrod's Gaze" }],
+    lines: [{ id: 'tecrods-gaze', primaryValue: 36.02 }],
+  },
+  Breach: {
+    core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+    items: [{ id: 'refined-necrotic-catalyst', name: 'Refined Necrotic Catalyst' }],
+    lines: [{ id: 'refined-necrotic-catalyst', primaryValue: 2.8 }],
+  },
+  Delirium: {
+    core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+    items: [{ id: 'potent-liquid-ferocity', name: 'Potent Liquid Ferocity' }],
+    lines: [{ id: 'potent-liquid-ferocity', primaryValue: 4.18 }],
+  },
+  Expedition: {
+    core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+    items: [{ id: 'perfect-flux', name: 'Perfect Flux' }],
+    lines: [{ id: 'perfect-flux', primaryValue: 28.56 }],
+  },
+};
+const fixtureFor = (path, currency = fixture) => {
+  const type = new URL(path, 'https://poe.ninja').searchParams.get('type');
+  if (!type || type === 'Currency') return currency;
+  return extraFixtures[type] ?? fixture;
+};
 await mkdir('.cache', { recursive: true });
 const leagues = [{ id: 'Forbidden Rites', name: 'Forbidden Rites' }, { id: 'Runes of Aldur', name: 'Runes of Aldur' }];
 
 test('normalizes valuations in explicitly reported primary-currency units', () => {
   assert.equal(validateOverview(fixture).values.get('Chaos Orb'), 0.2);
-  assert.equal(buildSnapshot(leagues[0], fixture, '2026-01-01T00:00:00Z').tiers.currency['Chaos Orb'], 2);
+  const snapshot = buildSnapshot(
+    leagues[0], fixture, '2026-01-01T00:00:00Z', null, extraFixtures,
+  );
+  assert.equal(snapshot.tiers.currency['Chaos Orb'], 2);
+  assert.equal(snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
+  assert.equal(snapshot.tiers.abyss["Tecrod's Gaze"], 1);
+  assert.equal(snapshot.tiers.breach['Refined Necrotic Catalyst'], 1);
+  assert.equal(snapshot.tiers.delirium['Potent Liquid Ferocity'], 1);
+  assert.equal(snapshot.tiers.expedition['Perfect Flux'], 1);
+  assert.equal(snapshot.coverage.ritual, 'exchange/current/overview?type=Ritual');
+  assert.equal(snapshot.coverage.expedition, 'exchange/current/overview?type=Expedition');
 });
 
 test('rejects duplicate, invalid, partial, and mismatched source data', () => {
@@ -44,7 +87,8 @@ test('explicit override finds exact ID by membership, never registry order', asy
   const calls = [];
   const response = async (path) => {
     calls.push(path);
-    return path === '/leagues' ? leagues : fixture;
+    if (path === '/leagues') return leagues;
+    return fixtureFor(path);
   };
   const directory = await mkdtemp(join(process.cwd(), '.cache/poe2-economy-'));
   try {
@@ -53,6 +97,12 @@ test('explicit override finds exact ID by membership, never registry order', asy
     assert.equal(result.changed, true);
     assert.equal(result.snapshot.league.id, 'Forbidden Rites');
     assert.match(calls[1], /league=Forbidden%20Rites/);
+    assert.deepEqual(
+      calls.slice(1).map((path) => new URL(path, 'https://poe.ninja').searchParams.get('type')),
+      POE2_EXCHANGE_TYPES,
+    );
+    assert.equal(result.snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
+    assert.equal(result.snapshot.tiers.expedition['Perfect Flux'], 1);
     const original = await readFile(outputPath);
     const originalMtime = (await stat(outputPath)).mtimeMs;
     const repeat = await refresh({ leagueId: 'Forbidden Rites', outputPath, fetchJson: response, fetchedAt: '2026-01-02T00:00:00Z' });
@@ -76,7 +126,8 @@ test('automatically follows committed league config through a league transition'
   const calls = [];
   const fetchJson = async path => {
     calls.push(path);
-    return path === '/leagues' ? registry : fixture;
+    if (path === '/leagues') return registry;
+    return fixtureFor(path);
   };
   try {
     await configure('forbidden-rites');
@@ -206,7 +257,8 @@ test('reports prices and tier changes separately, without changing unchanged sna
         if (url.endsWith('/leagues')) return new Response(JSON.stringify(leagues), { status: 200, headers: { etag: '"league"' } });
         if (fail) return new Response(null, { status: 503 });
         if (cache) return new Response(null, { status: 304 });
-        return new Response(JSON.stringify(payload), { status: 200, headers: { etag: '"prices"' } });
+        const body = fixtureFor(url, payload);
+        return new Response(JSON.stringify(body), { status: 200, headers: { etag: '"prices"' } });
       },
     });
     const options = { leagueId: leagues[0].id, outputPath, fetchJson, report, fetchedAt };
@@ -219,7 +271,7 @@ test('reports prices and tier changes separately, without changing unchanged sna
   try {
     const initial = await run(fixture);
     assert.deepEqual(initial.league, leagues[0]);
-    assert.equal(initial.pricesRetrieved, 2);
+    assert.equal(initial.pricesRetrieved, 7);
     assert.equal(initial.changedPrices, null);
     assert.equal(initial.changedTiers, null);
     assert.equal(initial.snapshotDisposition, 'updated');

@@ -13,6 +13,8 @@ import {
 import LootSimulator from './filter-simulator/LootSimulator.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/local-catalogue.ts';
+import { POE2_LOCAL_BUILDS } from './poe2/local-candidate.ts';
+import { poe2BuildIds } from './poe2/catalogue.ts';
 import {
   classifyHashRoute,
   GameUnavailable,
@@ -176,10 +178,13 @@ const Poe2FilterSimulatorPage = lazy(() =>
   import('./poe2/Poe2FilterSimulator.tsx').catch(reloadOnStaleChunk),
 );
 const POE2_DEMO_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE_IDS;
+const POE2_SIMULATOR_ROUTE = POE2_DEMO_CATALOGUE_IDS
+  ? { ...POE2_DEMO_CATALOGUE_IDS, builds: poe2BuildIds(POE2_LOCAL_BUILDS) }
+  : undefined;
 
 export default function FilterSimulatorPage() {
   const route = useHashRoute(
-    POE2_DEMO_CATALOGUE_IDS ? { catalogue: POE2_DEMO_CATALOGUE_IDS } : undefined,
+    POE2_SIMULATOR_ROUTE ? { catalogue: POE2_SIMULATOR_ROUTE } : undefined,
   );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;

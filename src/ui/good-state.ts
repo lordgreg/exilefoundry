@@ -30,6 +30,8 @@ export interface LoadedGoodState extends GoodState {
 export interface OpaqueGameGoodState {
   state: unknown;
   customRules: unknown[];
+  /** The exact folder file last opened for this selection, when known. */
+  fileName?: string;
   notices: [];
 }
 
@@ -72,11 +74,16 @@ export function loadGameGoodState(game: GameId): LoadedGoodState | OpaqueGameGoo
   try {
     const raw = readMigratedItem(storageKey(game), [legacyStorageKey(game)]);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { state?: unknown; customRules?: unknown } | null;
+    const parsed = JSON.parse(raw) as {
+      state?: unknown;
+      customRules?: unknown;
+      fileName?: unknown;
+    } | null;
     if (!parsed || typeof parsed !== 'object') return null;
     return {
       state: parsed.state,
       customRules: Array.isArray(parsed.customRules) ? parsed.customRules : [],
+      ...(typeof parsed.fileName === 'string' ? { fileName: parsed.fileName } : {}),
       notices: [],
     };
   } catch {
@@ -90,12 +97,16 @@ export function saveGoodState(good: GoodState): boolean {
 
 export function saveGameGoodState(
   game: GameId,
-  good: { state: unknown; customRules: unknown[] },
+  good: { state: unknown; customRules: unknown[]; fileName?: string },
 ): boolean {
   // Storage can be blocked or full; the caller surfaces this.
   return writeItem(
     storageKey(game),
-    JSON.stringify({ state: good.state, customRules: good.customRules }),
+    JSON.stringify({
+      state: good.state,
+      customRules: good.customRules,
+      ...(good.fileName ? { fileName: good.fileName } : {}),
+    }),
   );
 }
 

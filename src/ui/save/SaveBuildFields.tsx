@@ -7,6 +7,7 @@ export function SaveBuildFields({
   onNameCommit,
   onSave,
   busy,
+  saveDisabled = false,
   buttonLabel,
   description,
 }: {
@@ -16,6 +17,7 @@ export function SaveBuildFields({
   onNameCommit?: () => void;
   onSave: () => void;
   busy: boolean;
+  saveDisabled?: boolean;
   buttonLabel: string;
   description: ReactNode;
 }) {
@@ -40,7 +42,7 @@ export function SaveBuildFields({
         <button
           type="button"
           onClick={onSave}
-          disabled={busy}
+          disabled={busy || saveDisabled}
           className="rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 disabled:opacity-40"
         >
           {buttonLabel}

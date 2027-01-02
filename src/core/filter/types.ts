@@ -56,11 +56,14 @@ export type StyleKind =
   | 'link'
   | 'gear-high'
   | 'gold'
+  | 'gold-plain'
   | 'league'
   | 'quest'
   | 'veiled'
   | 'chase'
-  | 'divine';
+  | 'divine'
+  | 'signature-purple'
+  | 'signature-ember';
 
 /** Built-in Shaper voice lines that Path of Exile accepts as alert sounds. */
 export type NamedAlertSound =
@@ -213,7 +216,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.white,
     borderColor: COLORS.gold,
     backgroundColor: COLORS.darkBrown,
-    fontSize: 45,
+    fontSize: 32,
     alertSound: 1,
     alertVolume: 300,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Kite' },
@@ -222,7 +225,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.white,
     borderColor: COLORS.cyan,
     backgroundColor: COLORS.darkBlue,
-    fontSize: 40,
+    fontSize: 32,
     alertSound: 2,
     alertVolume: 220,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Square' },
@@ -231,7 +234,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.white,
     borderColor: COLORS.green,
     backgroundColor: COLORS.darkGreen,
-    fontSize: 40,
+    fontSize: 32,
     alertSound: 3,
     alertVolume: 150,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Circle' },
@@ -240,13 +243,13 @@ export const SLOT_STYLES = {
     textColor: COLORS.white,
     borderColor: COLORS.green,
     backgroundColor: COLORS.jewelBg,
-    fontSize: 40,
+    fontSize: 32,
   },
   flask: {
     textColor: COLORS.white,
     borderColor: COLORS.green,
     backgroundColor: COLORS.flaskBg,
-    fontSize: 40,
+    fontSize: 32,
     alertSound: 3,
     alertVolume: 150,
     minimapIcon: { size: 1, color: 'Blue', shape: 'Triangle' },
@@ -255,7 +258,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.orange,
     borderColor: COLORS.orange,
     backgroundColor: COLORS.flaskBg,
-    fontSize: 40,
+    fontSize: 32,
     alertSound: 4,
     alertVolume: 200,
     minimapIcon: { size: 2, color: 'Orange', shape: 'Triangle' },
@@ -291,7 +294,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.white,
     borderColor: COLORS.gold,
     backgroundColor: COLORS.goldBg,
-    fontSize: 40,
+    fontSize: 38,
     alertSound: 5,
     alertVolume: 220,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Diamond' },
@@ -313,12 +316,33 @@ export const SLOT_STYLES = {
     alertSound: 8,
     alertVolume: 220,
     minimapIcon: { size: 2, color: 'Orange', shape: 'Diamond' },
+    playEffect: 'Orange',
+  },
+  signaturePurple: {
+    textColor: COLORS.white,
+    borderColor: COLORS.purple,
+    backgroundColor: COLORS.darkPurple,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Purple', shape: 'Star' },
+    playEffect: 'Purple',
+  },
+  signatureEmber: {
+    textColor: COLORS.white,
+    borderColor: COLORS.ember,
+    backgroundColor: COLORS.darkBrown,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+    playEffect: 'Red',
   },
   essence: {
     textColor: COLORS.purple,
     borderColor: COLORS.purple,
     backgroundColor: COLORS.darkPurple,
-    fontSize: 42,
+    fontSize: 38,
     alertSound: 4,
     alertVolume: 180,
     minimapIcon: { size: 1, color: 'Purple', shape: 'Hexagon' },
@@ -327,7 +351,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.red,
     borderColor: COLORS.red,
     backgroundColor: COLORS.darkRed,
-    fontSize: 42,
+    fontSize: 38,
     alertSound: 5,
     alertVolume: 200,
     minimapIcon: { size: 1, color: 'Red', shape: 'Diamond' },
@@ -336,7 +360,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.ember,
     borderColor: COLORS.ember,
     backgroundColor: COLORS.leagueBg,
-    fontSize: 42,
+    fontSize: 38,
     alertSound: 4,
     alertVolume: 180,
     minimapIcon: { size: 1, color: 'Orange', shape: 'Moon' },
@@ -344,7 +368,7 @@ export const SLOT_STYLES = {
   currencyLow: {
     textColor: COLORS.grey,
     borderColor: COLORS.gold,
-    fontSize: 40,
+    fontSize: 32,
     minimapIcon: { size: 0, color: 'Yellow', shape: 'Diamond' },
   },
   cardTop: {
@@ -360,7 +384,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.card,
     borderColor: COLORS.card,
     backgroundColor: COLORS.cardBg,
-    fontSize: 40,
+    fontSize: 32,
     minimapIcon: { size: 0, color: 'Blue', shape: 'Hexagon' },
   },
   chase: {
@@ -383,7 +407,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.cyan,
     borderColor: COLORS.blue,
     backgroundColor: COLORS.gemBg,
-    fontSize: 42,
+    fontSize: 32,
     alertSound: 8,
     alertVolume: 180,
     minimapIcon: { size: 0, color: 'Cyan', shape: 'Hexagon' },
@@ -410,7 +434,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.orange,
     borderColor: COLORS.orange,
     backgroundColor: COLORS.darkBrown,
-    fontSize: 40,
+    fontSize: 32,
     alertSound: 4,
     alertVolume: 200,
     minimapIcon: { size: 1, color: 'Orange', shape: 'Star' },
@@ -418,25 +442,25 @@ export const SLOT_STYLES = {
   map: {
     textColor: COLORS.white,
     borderColor: COLORS.blue,
-    fontSize: 40,
+    fontSize: 32,
     minimapIcon: { size: 1, color: 'White', shape: 'Moon' },
   },
   mapWhite: {
     textColor: COLORS.white,
     borderColor: COLORS.white,
-    fontSize: 40,
+    fontSize: 32,
     minimapIcon: { size: 1, color: 'White', shape: 'Moon' },
   },
   mapYellow: {
     textColor: COLORS.white,
     borderColor: COLORS.yellow,
-    fontSize: 40,
+    fontSize: 34,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Moon' },
   },
   mapRed: {
     textColor: COLORS.white,
     borderColor: COLORS.red,
-    fontSize: 40,
+    fontSize: 38,
     minimapIcon: { size: 1, color: 'Red', shape: 'Moon' },
   },
   mapT16: {
@@ -450,7 +474,7 @@ export const SLOT_STYLES = {
     textColor: COLORS.gold,
     borderColor: COLORS.gold,
     backgroundColor: COLORS.fragmentBg,
-    fontSize: 40,
+    fontSize: 32,
     minimapIcon: { size: 1, color: 'Yellow', shape: 'Moon' },
   },
   uniqueMap: {
@@ -497,6 +521,7 @@ export const SLOT_STYLES = {
     alertSound: 8,
     alertVolume: 220,
     minimapIcon: { size: 2, color: 'Cyan', shape: 'Star' },
+    playEffect: 'Cyan',
   },
   bossUnique: {
     textColor: COLORS.orange,

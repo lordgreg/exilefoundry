@@ -74,7 +74,7 @@ describe('map tiers', () => {
   it('keeps tier 15 on the smaller red moon band', () => {
     const result = evaluateRules(rules('strict'), mapItem({ mapTier: 15 }));
     expect(result.rule?.comment).toBe('Maps - tier 15+');
-    expect(result.rule?.style?.fontSize).toBe(40);
+    expect(result.rule?.style?.fontSize).toBe(38);
     expect(result.rule?.style?.minimapIcon).toEqual({
       size: 1,
       color: 'Red',

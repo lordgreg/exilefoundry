@@ -106,6 +106,8 @@ const BACKGROUND_KINDS: { kind: StyleKind; accent: AccentKey; weight: number }[]
     { kind: 'currency-top', accent: 'gold', weight: 0.22 },
     { kind: 'currency-exalted', accent: 'exalted', weight: 0.35 },
     { kind: 'currency-chaos', accent: 'chaos', weight: 0.35 },
+    { kind: 'signature-purple', accent: 'purple', weight: 0.45 },
+    { kind: 'signature-ember', accent: 'red', weight: 0.45 },
     { kind: 'essence', accent: 'purple', weight: 0.35 },
     { kind: 'vaal', accent: 'red', weight: 0.35 },
     { kind: 'abyss-currency', accent: 'green', weight: 0.28 },
@@ -613,6 +615,10 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
       return withColors(rule, palette.colors.exalted, palette.colors.exalted, background);
     case 'currency-chaos':
       return withColors(rule, palette.colors.chaos, palette.colors.chaos, background);
+    case 'signature-purple':
+      return withColors(rule, palette.colors.purple, palette.colors.purple, background);
+    case 'signature-ember':
+      return withColors(rule, palette.colors.red, palette.colors.red, background);
     case 'essence':
       return withColors(rule, palette.colors.purple, palette.colors.purple, background);
     case 'vaal':
@@ -632,6 +638,8 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
       return withColors(rule, palette.colors.gold, palette.colors.gold, background);
     case 'gold':
       return withColors(rule, palette.colors.gold, palette.colors.gold, background);
+    case 'gold-plain':
+      return rule;
     case 'league':
       return withColors(rule, palette.colors.league, palette.colors.league, background);
     case 'flask':
@@ -740,9 +748,12 @@ export type ThemeColorRole =
   | 'unique'
   | 'currency'
   | 'valuable-currency'
+  | 'chase'
   | 'divine'
   | 'exalted'
   | 'chaos'
+  | 'signature-purple'
+  | 'signature-ember'
   | 'essence'
   | 'vaal'
   | 'league'
@@ -782,9 +793,12 @@ export function themeColors(
     abyss: { styleKind: 'abyss-currency' },
     gold: { styleKind: 'gold' },
     'valuable-currency': { styleKind: 'currency-top' },
+    chase: { styleKind: 'chase' },
     divine: { styleKind: 'divine' },
     exalted: { styleKind: 'currency-exalted' },
     chaos: { styleKind: 'currency-chaos' },
+    'signature-purple': { styleKind: 'signature-purple' },
+    'signature-ember': { styleKind: 'signature-ember' },
     essence: { styleKind: 'essence' },
     vaal: { styleKind: 'vaal' },
     league: { styleKind: 'league' },
@@ -835,7 +849,8 @@ export function themePreviewColors(theme: ThemeId): readonly Color[] {
 export function allThemeStyleColors(): readonly Color[] {
   const colors = THEMES.flatMap(({ id }) =>
     (['normal', 'magic', 'rare', 'unique', 'currency', 'valuable-currency',
-      'divine', 'exalted', 'chaos', 'essence', 'vaal', 'league', 'gold',
+      'chase', 'divine', 'exalted', 'chaos', 'signature-purple',
+      'signature-ember', 'essence', 'vaal', 'league', 'gold',
       'abyss', 'card', 'gem', 'map', 'map-white', 'map-yellow', 'map-red',
       'map-t16', 'fragment', 'quest', 'equipment', 'fallback'] as const)
       .flatMap((role) => {
