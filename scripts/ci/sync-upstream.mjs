@@ -174,7 +174,7 @@ export function reportBody(reports, commits) {
     r.market?.error ? `- **${cell(r.id)}**: ${cell(r.market.error)}` : null,
   ].filter(Boolean));
   return [
-    'Automated upstream synchronization for PoE1 and PoE2. Review generated data before merging; no auto-merge.',
+    'Automated upstream synchronization for PoE1 and PoE2. Pure economy snapshot PRs auto-merge after Required validation; other generated data and code changes remain manual review PRs.',
     '',
     '| Source | Old / New | Status | Duration | Candidate validation |',
     '|---|---|---|---|---|',

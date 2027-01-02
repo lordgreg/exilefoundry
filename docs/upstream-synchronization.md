@@ -39,8 +39,19 @@ dispatch. The legacy workflow token fallback explicitly dispatches `ci.yml`.
 The original `automation/refresh-economy` PR is reused; if a closed PR left an
 obsolete branch, a new bot branch is created instead of overwriting history.
 Conflicts or non-bot commits block publication. If a legacy asset PR is still
-open, merge or close it before the consolidated refresh. No workflow merges
-a PR or changes the default branch.
+open, merge or close it before the consolidated refresh. The rolling PR stays
+for manual review unless every changed path is an economy snapshot (plus the
+compiled PoE 1 presets those snapshots feed); the `auto-merge-economy.yml`
+workflow merges only that economy-only case after a successful `CI` run.
+Higher-risk data, source pins, imports, scripts and guides remain manual.
+
+A separate `weekly-release.yml` workflow runs Mondays at 06:17 UTC. When
+`develop` differs from the latest released tag on `master`, it creates a
+`chore(release): <version>` PR (minor bump for `feat` commits, patch otherwise),
+waits for `Required validation`, merges it into `develop`, opens and merges a
+promotion PR to `master`, and pushes the `v*` tag with the ExileFoundry GitHub
+App token so `release.yml` deploys production. Breaking-change commits fail
+the automation and require a manual release.
 
 No changes means no new PR or commit. An already pending proposal is retained
 and revalidated. The PR table shows detected versions, actual changes, review
@@ -104,16 +115,20 @@ required for the App. Keep its credentials in GitHub Actions settings:
 - Repository variable `EXILEFOUNDRY_APP_CLIENT_ID`: the App's client ID.
 - Repository secret `EXILEFOUNDRY_APP_PRIVATE_KEY`: the complete generated PEM.
 
-Both upstream synchronization and feedback use a short-lived token scoped to
-the current repository, with the two explicit permissions. They mint it only
-after generation/validation and use it for **both** git push and PR API
-operations. Commit identity remains the existing automation identity, so the
-rolling branch history guard continues to protect existing bot PRs. Neither
-publisher merges PRs.
+Upstream synchronization, economy-only auto-merge and weekly releases use a
+short-lived token scoped to the current repository, with the two explicit
+permissions. They mint it only after preparation and use it for git pushes,
+PR operations and merges. Commit identity remains the existing automation
+identity, so the rolling branch history guard continues to protect existing bot
+PRs. Merges are gated by CI: the auto-merge workflow only merges economy-only
+snapshot PRs after `CI` succeeds, and the weekly release workflow waits for
+`Required validation` on both the release and promotion PRs before merging.
 
-Until the client ID is configured, publication retains the legacy workflow
-token and explicit CI dispatch. Once configured, a token creation failure fails
-publication rather than silently falling back. Do not commit the PEM or share
-it in chat. Keep branch protection unchanged and never give the App merge or
-ruleset bypass privileges. The new workflow definitions need to reach the
-default branch before the scheduled runs use this configuration.
+Until the client ID is configured, upstream publication retains the legacy
+workflow token and explicit CI dispatch. The weekly release requires the App
+because a tag pushed with the workflow token would not trigger `release.yml`.
+Once configured, a token creation failure fails publication rather than
+silently falling back. Do not commit the PEM or share it in chat. Keep branch
+rules unchanged and do not give the App ruleset bypass privileges. The new
+workflow definitions need to reach the default branch before scheduled runs can
+use them.
