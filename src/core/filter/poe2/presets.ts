@@ -668,7 +668,9 @@ function presetRule(
 }
 
 const GOLD_STYLES: readonly Poe2StyleAction[] = [
+  { action: 'SetTextColor', values: [255, 255, 255, 255] },
   { action: 'SetBorderColor', values: [255, 255, 255, 255] },
+  { action: 'SetFontSize', values: [22] },
 ];
 
 function goldRules(): LabeledPoe2Rule[] {

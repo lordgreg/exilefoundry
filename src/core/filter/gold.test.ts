@@ -63,10 +63,10 @@ describe('PoE1 gold area thresholds', () => {
         (rule, index) => index === 0 && rule.action === 'Show',
       );
       expect(goldShow?.style).toMatchObject({
+        textColor: COLORS.white,
         borderColor: COLORS.white,
-        fontSize: 34,
+        fontSize: 22,
       });
-      expect(goldShow?.style?.textColor).toBeUndefined();
       expect(goldShow?.style?.backgroundColor).toBeUndefined();
 
       // Both sides of every AreaLevel boundary and every minimum StackSize.
@@ -121,10 +121,10 @@ describe('gold rule conditions are combined without broadening', () => {
           rule.baseTypes?.includes('Gold'),
       );
       expect(goldShow?.style).toMatchObject({
+        textColor: COLORS.white,
         borderColor: COLORS.white,
-        fontSize: 34,
+        fontSize: 22,
       });
-      expect(goldShow?.style?.textColor).toBeUndefined();
       expect(goldShow?.style?.backgroundColor).toBeUndefined();
     }
   });

@@ -317,8 +317,9 @@ export function currencyRules(
       ...(minStack === undefined ? {} : { stackSize: { min: minStack } }),
       styleKind: 'gold-plain',
       style: {
+        textColor: COLORS.white,
         borderColor: COLORS.white,
-        fontSize: 34,
+        fontSize: 22,
       },
     });
   }

@@ -855,7 +855,7 @@ describe('PoE 2 preset rule composition', () => {
     );
   });
 
-  it('draws Gold with a neutral white border and a level 82 stack floor', () => {
+  it('draws Gold with white text and border at 22px and an area 76 stack floor', () => {
     const filter = buildPoe2Preset({
       mode: 'from-scratch',
       phase: 'maps',
@@ -873,7 +873,9 @@ describe('PoE 2 preset rule composition', () => {
     expect(goldShows).toHaveLength(5);
     for (const rule of goldShows) {
       expect(rule.styles).toEqual([
+        { action: 'SetTextColor', values: [255, 255, 255, 255] },
         { action: 'SetBorderColor', values: [255, 255, 255, 255] },
+        { action: 'SetFontSize', values: [22] },
       ]);
     }
     const shownAt = (areaLevel: number, stackSize: number) =>
