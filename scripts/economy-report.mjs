@@ -69,7 +69,7 @@ export async function fetchMarketRequest(report, fetchJson, endpoint, validate) 
 
 export function finishMarketRequests(report, success) {
   const prices = report.requests.filter(request => request.endpoint !== '/leagues');
-  const expected = report.game === 'poe1' ? 8 : 2;
+  const expected = report.game === 'poe1' ? 8 : 6;
   const sum = key => prices.length === expected && prices.every(request => typeof request[key] === 'number')
     ? prices.reduce((total, request) => total + request[key], 0) : null;
   for (const key of ['pricesRetrieved', 'changedPrices', 'addedPrices', 'removedPrices']) report[key] = sum(key);

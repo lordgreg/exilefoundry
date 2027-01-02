@@ -895,6 +895,43 @@ describe('PoE 2 preset rule composition', () => {
       expect(style.action).not.toBe('MinimapIcon');
       expect(style.action).not.toBe('PlayEffect');
     }
+
+    const marketItems: [string, string, number, number | undefined][] = [
+      ['Abyss', "Tecrod's Gaze", 45, 6],
+      ['Breach', 'Refined Necrotic Catalyst', 45, 6],
+      ['Breach', 'Breach Splinter', 32, undefined],
+      ['Delirium', 'Potent Liquid Ferocity', 45, 6],
+      ['Expedition', 'Perfect Flux', 45, 6],
+      ['Expedition', 'Expedition Logbook', 32, undefined],
+    ];
+    for (const [label, baseType, fontSize, alert] of marketItems) {
+      const match = matchPoe2StarterCandidate(filter, { baseType });
+      expect(match.match?.action, `${label} ${baseType}`).toBe('Show');
+      const itemStyles = filter.rules[match.match!.ruleIndex]?.styles ?? [];
+      expect(itemStyles, baseType).toContainEqual({
+        action: 'SetFontSize',
+        values: [fontSize],
+      });
+      if (alert === undefined) {
+        expect(
+          itemStyles.some((style) =>
+            style.action === 'PlayAlertSound' ||
+            style.action === 'MinimapIcon' ||
+            style.action === 'PlayEffect',
+          ),
+          baseType,
+        ).toBe(false);
+      } else {
+        expect(itemStyles, baseType).toContainEqual({
+          action: 'PlayAlertSound',
+          values: [alert, 300],
+        });
+        expect(itemStyles, baseType).toContainEqual({
+          action: 'MinimapIcon',
+          values: [2, 'Yellow', 'Star'],
+        });
+      }
+    }
   });
 
   it('draws Gold with white text and border at 22px and an area 75 stack floor', () => {

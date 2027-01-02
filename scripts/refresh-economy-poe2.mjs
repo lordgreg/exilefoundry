@@ -2,8 +2,9 @@
 /**
  * PoE 2-only poe.ninja economy snapshot bootstrap.
  *
- * This intentionally covers only Currency exchange valuations: PoE 2's
- * observed stash overview routes were not available, and must not be guessed.
+ * Covers the observed PoE 2 exchange overview endpoints: Currency, Ritual,
+ * Abyss, Breach, Delirium and Expedition. PoE 2 stash overview routes were not
+ * available and must not be guessed.
  */
 import { mkdir, open, readFile, rename, unlink } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -22,6 +23,7 @@ const BASE = 'https://poe.ninja/poe2/api/economy';
 const CACHE = resolve(ROOT, '.cache/poe2-economy');
 const LEAGUE_ID = process.env.POE2_LEAGUE;
 const TIMEOUT_MS = 15_000;
+export const POE2_EXCHANGE_TYPES = ['Currency', 'Ritual', 'Abyss', 'Breach', 'Delirium', 'Expedition'];
 
 async function loadKnownNames(path = REGISTRY, itemsPath = ITEMS) {
   const parsed = JSON.parse(await readFile(path, 'utf8'));
@@ -32,14 +34,7 @@ async function loadKnownNames(path = REGISTRY, itemsPath = ITEMS) {
   if (!items || typeof items.bases !== 'object' || items.bases === null) {
     throw new Error('PoE 2 item data is invalid');
   }
-  return {
-    names: new Set([...parsed.bases, ...Object.keys(items.bases)]),
-    omens: new Set(
-      Object.entries(items.bases)
-        .filter(([, value]) => value?.itemClass === 'Omen')
-        .map(([name]) => name),
-    ),
-  };
+  return new Set([...parsed.bases, ...Object.keys(items.bases)]);
 }
 
 export function validateExchangeOverview(payload, { requirePrimaryAnchor = false } = {}) {
@@ -104,22 +99,23 @@ export function validateLeagues(leagues) {
   return leagues;
 }
 
-export function buildSnapshot(league, payload, fetchedAt, knownNames, ritualPayload = null, omenNames = null) {
+export function buildSnapshot(league, payload, fetchedAt, knownNames, extras = {}) {
   const { primary, values } = validateOverview(payload);
   // The filter registry and pinned item data are the BaseType safety net: a
   // valuation for a name they do not know can never be emitted.
   const known = knownNames ? new Set(knownNames) : null;
-  const toTiers = (entries, allowed = null) => Object.fromEntries([...entries]
-    .filter(([name]) => (!known || known.has(name)) && (!allowed || allowed.has(name)))
+  const toTiers = (entries) => Object.fromEntries([...entries]
+    .filter(([name]) => !known || known.has(name))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, value]) => [name, value >= 1 ? 1 : value >= 0.1 ? 2 : 3]));
   const coverage = { currency: 'exchange/current/overview', primaryCurrency: primary };
   const tiers = { currency: toTiers(values) };
-  if (ritualPayload) {
-    const ritual = validateExchangeOverview(ritualPayload, { requirePrimaryAnchor: false });
-    const omens = omenNames ? new Set(omenNames) : null;
-    coverage.ritual = 'exchange/current/overview?type=Ritual';
-    tiers.ritual = toTiers(ritual.values, omens);
+  for (const [type, extraPayload] of Object.entries(extras)) {
+    if (!extraPayload) continue;
+    const overview = validateExchangeOverview(extraPayload, { requirePrimaryAnchor: false });
+    const category = type.toLowerCase();
+    coverage[category] = `exchange/current/overview?type=${type}`;
+    tiers[category] = toTiers(overview.values);
   }
   return {
     schemaVersion: 1,
@@ -175,7 +171,7 @@ function validateResponse(path, body) {
   if (path === '/leagues') validateLeagues(body);
   else if (path.startsWith('/exchange/current/overview?')) {
     validateExchangeOverview(body, {
-      requirePrimaryAnchor: !path.includes('type=Ritual'),
+      requirePrimaryAnchor: path.includes('type=Currency'),
     });
   } else throw new Error(`Unsupported PoE 2 economy endpoint: ${path}`);
 }
@@ -241,10 +237,25 @@ export async function refresh({ leagueId, leagueConfigPath = LEAGUE_CONFIG, outp
     const league = await resolveLeague(leagues, leagueId, leagueConfigPath);
     report.league = { id: league.id, name: league.name };
     const query = `?league=${encodeURIComponent(league.id)}`;
-    const payload = await fetchMarketRequest(report, fetchJson, `/exchange/current/overview${query}&type=Currency`, validateResponse);
-    const ritualPayload = await fetchMarketRequest(report, fetchJson, `/exchange/current/overview${query}&type=Ritual`, validateResponse);
-    const known = await loadKnownNames();
-    const snapshot = buildSnapshot(league, payload, fetchedAt, known.names, ritualPayload, known.omens);
+    const payloads = {};
+    for (const type of POE2_EXCHANGE_TYPES) {
+      payloads[type] = await fetchMarketRequest(
+        report,
+        fetchJson,
+        `/exchange/current/overview${query}&type=${type}`,
+        validateResponse,
+      );
+    }
+    const extras = Object.fromEntries(
+      POE2_EXCHANGE_TYPES.slice(1).map((type) => [type, payloads[type]]),
+    );
+    const snapshot = buildSnapshot(
+      league,
+      payloads.Currency,
+      fetchedAt,
+      await loadKnownNames(),
+      extras,
+    );
 
     // Preserve the last successful snapshot when the league and valuations match.
     if (previous?.league?.id === league.id &&
@@ -278,7 +289,10 @@ async function main() {
     return;
   }
   const { snapshot } = result;
-  console.log(`Wrote PoE 2 ${snapshot.league.name} economy snapshot (${Object.keys(snapshot.tiers.currency).length} currency and ${Object.keys(snapshot.tiers.ritual ?? {}).length} ritual Omen valuations).`);
+  const counts = Object.entries(snapshot.tiers)
+    .map(([category, tiers]) => `${Object.keys(tiers).length} ${category}`)
+    .join(', ');
+  console.log(`Wrote PoE 2 ${snapshot.league.name} economy snapshot (${counts}).`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

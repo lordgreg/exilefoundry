@@ -38,6 +38,7 @@ const LOW_CURRENCY_BASES = [...LOW_SHARDS, 'Scroll of Wisdom'];
 const OMEN_BASES = [...POE2_NAMES]
   .filter((name) => poe2BaseItem(name)?.itemClass === 'Omen')
   .sort();
+const ABYSS_DESECRATION_BASE = /^(?:Gnawed|Preserved|Ancient) (?:Collarbone|Cranium|Jawbone|Rib|Vertebrae)$/;
 const LEAGUE_BASES = [...POE2_NAMES]
   .filter((name) =>
     [
@@ -742,23 +743,37 @@ function currencyTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   return rules;
 }
 
-function omenRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
-  const ritual = (economy.tiers as { ritual?: Record<string, number> }).ritual ?? {};
-  return OMEN_BASES.map((name) => {
-    const tier = ritual[name];
+function marketTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  const tiers = economy.tiers as unknown as Record<string, Record<string, number> | undefined>;
+  const rules: LabeledPoe2Rule[] = [];
+  const emitted = new Set<string>();
+  const add = (name: string, tier: number | undefined, label: string) => {
+    if (emitted.has(name)) return;
+    emitted.add(name);
     const priority = tier === 1 ? 'currency-tier-1'
       : tier === 2 ? 'currency-tier-2'
         : 'currency-tier-3';
-    return presetRule(
+    rules.push(presetRule(
       {
         action: 'Show',
         conditions: [{ condition: 'BaseType', operator: '==', value: name }],
         styles: stylesFor(priority, selection),
       },
-      tier ? `Omen tier ${tier} - ${name}` : `Omen - ${name}`,
+      tier ? `${label} tier ${tier} - ${name}` : `${label} - ${name}`,
       'currency',
-    );
-  });
+    ));
+  };
+  const ritual = tiers.ritual ?? {};
+  for (const name of OMEN_BASES) add(name, ritual[name], 'Omen');
+  for (const category of ['abyss', 'breach', 'delirium', 'expedition'] as const) {
+    const label = category[0]!.toUpperCase() + category.slice(1);
+    for (const name of Object.keys(tiers[category] ?? {}).sort()) {
+      if (!POE2_NAMES.has(name)) continue;
+      if (category === 'abyss' && ABYSS_DESECRATION_BASE.test(name)) continue;
+      add(name, tiers[category]?.[name], label);
+    }
+  }
+  return rules;
 }
 
 function essenceRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
@@ -1364,7 +1379,7 @@ function buildLabeledPoe2Preset(
 
   rules.push(...goldRules());
   rules.push(...currencyTierRules(selection));
-  rules.push(...omenRules(selection));
+  rules.push(...marketTierRules(selection));
   rules.push(...essenceRules(selection));
   rules.push(...lowCurrencyRules(selection));
   rules.push(...leagueRules(selection));
