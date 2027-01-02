@@ -574,7 +574,7 @@ describe('PoE 2 preset rule composition', () => {
       .toThrow('Unknown PoE 2 ascendancy');
   });
 
-  it('keeps T1 waystones visible in the maps phase at every strictness', () => {
+  it('filters waystones by tier in the maps phase strictness', () => {
     const generated = generatedBuilds.builds.find(
       (build) => build.id === 'minion-army-spirit-walker',
     )!;
@@ -583,7 +583,11 @@ describe('PoE 2 preset rule composition', () => {
       familyId: generated.familyId,
       focus: generated.focus,
     };
-    for (const strictness of ['soft', 'strict', 'uber'] as const) {
+    const matches = (
+      strictness: 'soft' | 'strict' | 'uber',
+      waystoneTier: number,
+      rarity = 'Magic',
+    ) => {
       const filter = buildPoe2Preset(
         {
           mode: 'build',
@@ -593,18 +597,23 @@ describe('PoE 2 preset rule composition', () => {
         },
         focus,
       );
-      for (const waystoneTier of [1, 4, 5, 15]) {
-        const match = matchPoe2StarterCandidate(filter, {
-          className: 'Waystones',
-          baseType: 'Waystone',
-          waystoneTier,
-        });
-        expect(
-          match.match?.action,
-          `${strictness} T${waystoneTier}`,
-        ).toBe('Show');
-      }
+      return matchPoe2StarterCandidate(filter, {
+        className: 'Waystones',
+        baseType: 'Waystone',
+        rarity,
+        waystoneTier,
+      }).match?.action;
+    };
+    for (const waystoneTier of [1, 4, 5, 15]) {
+      expect(matches('soft', waystoneTier), `soft T${waystoneTier}`).toBe('Show');
     }
+    for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+      expect(matches('strict', 8, rarity), `strict T8 ${rarity}`).toBe('Hide');
+      expect(matches('strict', 9, rarity), `strict T9 ${rarity}`).toBe('Show');
+      expect(matches('strict', 15, rarity), `strict T15 ${rarity}`).toBe('Show');
+    }
+    expect(matches('uber', 14), 'uber T14').toBe('Hide');
+    expect(matches('uber', 15), 'uber T15').toBe('Show');
   });
 
   it('keeps the Exalted Orb visible at every phase and strictness', () => {
@@ -641,19 +650,24 @@ describe('PoE 2 preset rule composition', () => {
         .sort();
     };
     expect(hiddenAt('soft')).toEqual([
+      'Artificer\'s Shard',
       'Chance Shard',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
     expect(hiddenAt('strict')).toEqual([
+      'Artificer\'s Shard',
       'Chance Shard',
       'Lesser Jeweller\'s Orb',
-      'Orb of Augmentation',
-      'Orb of Transmutation',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
     expect(hiddenAt('uber')).toEqual([
       'Arcanist\'s Etcher',
       'Artificer\'s Orb',
+      'Artificer\'s Shard',
       'Chance Shard',
       'Greater Orb of Augmentation',
       'Greater Orb of Transmutation',
@@ -662,7 +676,9 @@ describe('PoE 2 preset rule composition', () => {
       'Orb of Augmentation',
       'Orb of Transmutation',
       'Regal Orb',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
   });
 
@@ -708,32 +724,33 @@ describe('PoE 2 preset rule composition', () => {
     }
   });
 
-  it('reduces T1-4 waystones and hides normal waystones in strict maps', () => {
+  it('shows T9+ waystones and hides T8 and below in strict maps', () => {
     const filter = buildPoe2Preset({
       mode: 'from-scratch',
       phase: 'maps',
       strictness: 'strict',
       theme: 'rarity',
     });
-    const normalT1 = matchPoe2StarterCandidate(filter, {
-      className: 'Waystones',
-      baseType: 'Waystone',
-      rarity: 'Normal',
-      waystoneTier: 1,
-    });
-    expect(normalT1.match?.action).toBe('Hide');
-
-    const magicT1 = matchPoe2StarterCandidate(filter, {
-      className: 'Waystones',
-      baseType: 'Waystone',
-      rarity: 'Magic',
-      waystoneTier: 1,
-    });
-    expect(magicT1.match?.action).toBe('Show');
-    expect(filter.rules[magicT1.match!.ruleIndex]?.styles).toContainEqual({
-      action: 'SetFontSize',
-      values: [34],
-    });
+    for (const rarity of ['Normal', 'Magic', 'Rare'] as const) {
+      expect(
+        matchPoe2StarterCandidate(filter, {
+          className: 'Waystones',
+          baseType: 'Waystone',
+          rarity,
+          waystoneTier: 8,
+        }).match?.action,
+        `T8 ${rarity}`,
+      ).toBe('Hide');
+      expect(
+        matchPoe2StarterCandidate(filter, {
+          className: 'Waystones',
+          baseType: 'Waystone',
+          rarity,
+          waystoneTier: 9,
+        }).match?.action,
+        `T9 ${rarity}`,
+      ).toBe('Show');
+    }
 
     const rareT10 = matchPoe2StarterCandidate(filter, {
       className: 'Waystones',
@@ -742,6 +759,216 @@ describe('PoE 2 preset rule composition', () => {
       waystoneTier: 10,
     });
     expect(rareT10.match?.action).toBe('Show');
+    expect(filter.rules[rareT10.match!.ruleIndex]?.styles).toContainEqual({
+      action: 'SetFontSize',
+      values: [34],
+    });
+  });
+
+  it('keeps Transmutation, Augmentation and Regal quiet at strict', () => {
+    const strict = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'rarity',
+    });
+    for (const baseType of [
+      'Orb of Transmutation',
+      'Orb of Augmentation',
+      'Regal Orb',
+    ]) {
+      const match = matchPoe2StarterCandidate(strict, {
+        className: 'Stackable Currency',
+        baseType,
+      });
+      expect(match.match?.action, baseType).toBe('Show');
+      const styles = strict.rules[match.match!.ruleIndex]?.styles ?? [];
+      expect(styles, baseType).toContainEqual({
+        action: 'SetFontSize',
+        values: [32],
+      });
+      for (const style of styles) {
+        expect(style.action, baseType).not.toBe('PlayAlertSound');
+        expect(style.action, baseType).not.toBe('MinimapIcon');
+        expect(style.action, baseType).not.toBe('PlayEffect');
+      }
+    }
+
+    const uber = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'endgame',
+      strictness: 'uber',
+      theme: 'rarity',
+    });
+    for (const baseType of [
+      'Orb of Transmutation',
+      'Orb of Augmentation',
+      'Regal Orb',
+    ]) {
+      expect(
+        matchPoe2StarterCandidate(uber, {
+          className: 'Stackable Currency',
+          baseType,
+        }).match?.action,
+        `uber ${baseType}`,
+      ).toBe('Hide');
+    }
+  });
+
+  it('quiets uncut skill gems below level 18 in strict maps', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'rarity',
+    });
+    const evaluate = (className: string, gemLevel: number) =>
+      matchPoe2StarterCandidate(filter, {
+        className,
+        baseType: 'Uncut Skill Gem',
+        gemLevel,
+      });
+    const quiet = evaluate('Uncut Skill Gems', 17);
+    expect(quiet.match?.action).toBe('Show');
+    const quietStyles = filter.rules[quiet.match!.ruleIndex]?.styles ?? [];
+    expect(quietStyles).toContainEqual({
+      action: 'SetFontSize',
+      values: [32],
+    });
+    for (const style of quietStyles) {
+      expect(style.action).not.toBe('PlayAlertSound');
+      expect(style.action).not.toBe('MinimapIcon');
+      expect(style.action).not.toBe('PlayEffect');
+    }
+    expect(evaluate('Uncut Skill Gems', 9).match?.action).toBe('Hide');
+
+    const loud = evaluate('Uncut Skill Gems', 18);
+    expect(loud.match?.action).toBe('Show');
+    expect(filter.rules[loud.match!.ruleIndex]?.styles).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ action: 'PlayAlertSound' }),
+        expect.objectContaining({ action: 'MinimapIcon' }),
+        { action: 'SetFontSize', values: [38] },
+      ]),
+    );
+    expect(filter.rules[evaluate('Uncut Skill Gems', 20).match!.ruleIndex]?.styles)
+      .toEqual(expect.arrayContaining([{ action: 'PlayEffect', values: ['Cyan'] }]));
+
+    const support = evaluate('Uncut Support Gems', 17);
+    expect(support.match?.action).toBe('Show');
+    expect(filter.rules[support.match!.ruleIndex]?.styles).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ action: 'PlayAlertSound' }),
+        expect.objectContaining({ action: 'MinimapIcon' }),
+      ]),
+    );
+  });
+
+  it('shows Omens with Ritual market tier styling', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'rarity',
+    });
+    const valuables = matchPoe2StarterCandidate(filter, {
+      className: 'Omen',
+      baseType: 'Omen of Abyssal Echoes',
+    });
+    expect(valuables.match?.action).toBe('Show');
+    expect(filter.rules[valuables.match!.ruleIndex]?.styles).toEqual(
+      expect.arrayContaining([
+        { action: 'SetFontSize', values: [45] },
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ]),
+    );
+    const unpriced = matchPoe2StarterCandidate(filter, {
+      className: 'Omen',
+      baseType: 'Omen of Corruption',
+    });
+    expect(unpriced.match?.action).toBe('Show');
+    const styles = filter.rules[unpriced.match!.ruleIndex]?.styles ?? [];
+    expect(styles).toContainEqual({ action: 'SetFontSize', values: [32] });
+    for (const style of styles) {
+      expect(style.action).not.toBe('PlayAlertSound');
+      expect(style.action).not.toBe('MinimapIcon');
+      expect(style.action).not.toBe('PlayEffect');
+    }
+
+    const marketItems: [string, string, number, number | undefined][] = [
+      ['Abyss', "Tecrod's Gaze", 45, 6],
+      ['Breach', 'Refined Necrotic Catalyst', 45, 6],
+      ['Breach', 'Breach Splinter', 32, undefined],
+      ['Delirium', 'Potent Liquid Ferocity', 45, 6],
+      ['Expedition', 'Perfect Flux', 45, 6],
+      ['Expedition', 'Expedition Logbook', 32, undefined],
+    ];
+    for (const [label, baseType, fontSize, alert] of marketItems) {
+      const match = matchPoe2StarterCandidate(filter, { baseType });
+      expect(match.match?.action, `${label} ${baseType}`).toBe('Show');
+      const itemStyles = filter.rules[match.match!.ruleIndex]?.styles ?? [];
+      expect(itemStyles, baseType).toContainEqual({
+        action: 'SetFontSize',
+        values: [fontSize],
+      });
+      if (alert === undefined) {
+        expect(
+          itemStyles.some((style) =>
+            style.action === 'PlayAlertSound' ||
+            style.action === 'MinimapIcon' ||
+            style.action === 'PlayEffect',
+          ),
+          baseType,
+        ).toBe(false);
+      } else {
+        expect(itemStyles, baseType).toContainEqual({
+          action: 'PlayAlertSound',
+          values: [alert, 300],
+        });
+        expect(itemStyles, baseType).toContainEqual({
+          action: 'MinimapIcon',
+          values: [2, 'Yellow', 'Star'],
+        });
+      }
+    }
+  });
+
+  it('draws Gold with white text and border at 22px and an area 75 stack floor', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'dracula',
+    });
+    const goldShows = filter.rules.filter(
+      (rule) =>
+        rule.action === 'Show' &&
+        rule.conditions.some(
+          (condition) =>
+            condition.condition === 'BaseType' && condition.value === 'Gold',
+        ),
+    );
+    expect(goldShows).toHaveLength(5);
+    for (const rule of goldShows) {
+      expect(rule.styles).toEqual([
+        { action: 'SetTextColor', values: [255, 255, 255, 255] },
+        { action: 'SetBorderColor', values: [255, 255, 255, 255] },
+        { action: 'SetFontSize', values: [22] },
+      ]);
+    }
+    const shownAt = (areaLevel: number, stackSize: number) =>
+      matchPoe2StarterCandidate(filter, {
+        className: 'Stackable Currency',
+        baseType: 'Gold',
+        areaLevel,
+        stackSize,
+      }).match?.action;
+    expect(shownAt(74, 50)).toBe('Hide');
+    expect(shownAt(74, 51)).toBe('Show');
+    expect(shownAt(74, 999)).toBe('Show');
+    expect(shownAt(75, 999)).toBe('Hide');
+    expect(shownAt(75, 1000)).toBe('Show');
   });
 
   it('uses the selected league economy order and applies the selected theme', () => {
@@ -754,8 +981,20 @@ describe('PoE 2 preset rule composition', () => {
     const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = conditionValues(current.rules, 'BaseType');
     const standardCurrency = conditionValues(standard.rules, 'BaseType');
+    const lowShards = [
+      'Alchemy Shard',
+      'Alteration Shard',
+      'Artificer\'s Shard',
+      'Binding Shard',
+      'Chance Shard',
+      'Chaos Shard',
+      'Engineer\'s Shard',
+      'Regal Shard',
+      'Transmutation Shard',
+      'Scroll of Wisdom',
+    ];
     const currencyTiers = Object.keys(economy.tiers.currency).filter(
-      (name) => name !== 'Chance Shard' && name !== 'Scroll of Wisdom',
+      (name) => !lowShards.includes(name),
     );
     // Five Gold bands plus their Gold-only fallback precede the currency tiers.
     expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);

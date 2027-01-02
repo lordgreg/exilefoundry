@@ -36,6 +36,33 @@ const poe2Overview = {
   items: [{ id: 'divine', name: 'Divine Orb' }],
   lines: [{ id: 'divine', primaryValue: 1 }],
 };
+const poe2Extras = {
+  Ritual: {
+    core: { primary: 'divine', rates: { divine: 1 } },
+    items: [{ id: 'omen-of-abyssal-echoes', name: 'Omen of Abyssal Echoes' }],
+    lines: [{ id: 'omen-of-abyssal-echoes', primaryValue: 2.99 }],
+  },
+  Abyss: {
+    core: { primary: 'divine', rates: { divine: 1 } },
+    items: [{ id: 'tecrods-gaze', name: "Tecrod's Gaze" }],
+    lines: [{ id: 'tecrods-gaze', primaryValue: 36.02 }],
+  },
+  Breach: {
+    core: { primary: 'divine', rates: { divine: 1 } },
+    items: [{ id: 'refined-necrotic-catalyst', name: 'Refined Necrotic Catalyst' }],
+    lines: [{ id: 'refined-necrotic-catalyst', primaryValue: 2.8 }],
+  },
+  Delirium: {
+    core: { primary: 'divine', rates: { divine: 1 } },
+    items: [{ id: 'potent-liquid-ferocity', name: 'Potent Liquid Ferocity' }],
+    lines: [{ id: 'potent-liquid-ferocity', primaryValue: 4.18 }],
+  },
+  Expedition: {
+    core: { primary: 'divine', rates: { divine: 1 } },
+    items: [{ id: 'perfect-flux', name: 'Perfect Flux' }],
+    lines: [{ id: 'perfect-flux', primaryValue: 28.56 }],
+  },
+};
 
 test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-economy-isolation-'));
@@ -51,7 +78,9 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
   const poe2Calls = [];
   const poe2Fetch = async (endpoint) => {
     poe2Calls.push(endpoint);
-    return endpoint === '/leagues' ? poe2Leagues : poe2Overview;
+    if (endpoint === '/leagues') return poe2Leagues;
+    const type = new URL(endpoint, 'https://poe.ninja').searchParams.get('type');
+    return type === 'Currency' ? poe2Overview : poe2Extras[type];
   };
   try {
     const one = await refreshPoe1Economy({
@@ -76,8 +105,14 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
     assert.equal(poe1Snapshot.league.id, 'Keepers');
     assert.equal(poe2Snapshot.league.id, 'POE2-TEST');
     assert.deepEqual(Object.keys(poe1Snapshot.tiers), ['currency', 'fragment', 'divination', 'uniqueBase']);
-    assert.deepEqual(Object.keys(poe2Snapshot.tiers), ['currency']);
+    assert.deepEqual(Object.keys(poe2Snapshot.tiers), [
+      'currency', 'ritual', 'abyss', 'breach', 'delirium', 'expedition',
+    ]);
     assert.match(poe2Calls[1], /type=Currency/);
+    assert.match(poe2Calls[2], /type=Ritual/);
+    assert.equal(poe2Snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
+    assert.equal(poe2Snapshot.tiers.abyss["Tecrod's Gaze"], 1);
+    assert.equal(poe2Snapshot.tiers.expedition['Perfect Flux'], 1);
 
     await assert.rejects(refreshPoe2Economy({
       leagueId: poe2Leagues[0].id,

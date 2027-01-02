@@ -1,6 +1,6 @@
 # UNVERIFIED DEVELOPMENT PROBE - not a verified filter or client-acceptance claim.
 # Proposed Gold thresholds from #234/#259: 1-10 any stack, 11-30 >=11,
-# 31-60 >=21, 61-75 >=51, 76+ >=251. Expected styles are hypotheses.
+# 31-60 >=21, 61-74 >=51, 75+ >=1000. Expected styles are hypotheses.
 # BaseType == "Gold" matched on the target client; the Gold + AreaLevel +
 # StackSize form appears in the pinned PoE 2 filter, but area/stack matching
 # is not observed. See filter-probes/README.md.
@@ -27,14 +27,14 @@ Show
 Show
     BaseType == "Gold"
     AreaLevel >= 61
-    AreaLevel <= 75
+    AreaLevel <= 74
     StackSize >= 51
     SetBorderColor 220 50 0 255
 
 Show
     BaseType == "Gold"
-    AreaLevel >= 76
-    StackSize >= 251
+    AreaLevel >= 75
+    StackSize >= 1000
     SetBorderColor 145 30 220 255
 
 Hide

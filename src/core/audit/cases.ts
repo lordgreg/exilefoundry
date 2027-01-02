@@ -80,9 +80,14 @@ function currency(id: string, label: string, name: string): AuditCase {
       itemLevel: 1,
       stackSize: 1,
     }),
-    // Tier 1 always shows; tier 3 hides at Strict/Uber.
-    expect: ({ preset }) =>
-      (currencyTier[name] ?? 1) <= preset.currency.maxVisibleTier,
+    // Quiet low orbs stay visible at Strict and hide at Uber.
+    expect:
+      name === 'Orb of Transmutation' ||
+      name === 'Orb of Augmentation' ||
+      name === 'Regal Orb'
+        ? ({ strictness }) => strictness !== 'uber'
+        : ({ preset }) =>
+            (currencyTier[name] ?? 1) <= preset.currency.maxVisibleTier,
   };
 }
 
@@ -116,7 +121,7 @@ function gold(stackSize: number): AuditCase {
       itemLevel: 1,
       stackSize,
     }),
-    expect: () => stackSize >= 251,
+    expect: () => stackSize >= 1000,
   };
 }
 
@@ -194,7 +199,7 @@ export const AUDIT_CASES: AuditCase[] = [
     expect: ({ phase, preset }) => wisdomShown(phase, preset),
   },
 
-  // Gold in this report uses area 83: every stack below 251 is hidden.
+  // Gold in this report uses area 83: every stack below 1000 is hidden.
   gold(1),
   gold(10),
   gold(100),
