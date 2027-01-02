@@ -650,17 +650,24 @@ describe('PoE 2 preset rule composition', () => {
         .sort();
     };
     expect(hiddenAt('soft')).toEqual([
+      'Artificer\'s Shard',
       'Chance Shard',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
     expect(hiddenAt('strict')).toEqual([
+      'Artificer\'s Shard',
       'Chance Shard',
       'Lesser Jeweller\'s Orb',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
     expect(hiddenAt('uber')).toEqual([
       'Arcanist\'s Etcher',
       'Artificer\'s Orb',
+      'Artificer\'s Shard',
       'Chance Shard',
       'Greater Orb of Augmentation',
       'Greater Orb of Transmutation',
@@ -669,7 +676,9 @@ describe('PoE 2 preset rule composition', () => {
       'Orb of Augmentation',
       'Orb of Transmutation',
       'Regal Orb',
+      'Regal Shard',
       'Scroll of Wisdom',
+      'Transmutation Shard',
     ]);
   });
 
@@ -855,6 +864,39 @@ describe('PoE 2 preset rule composition', () => {
     );
   });
 
+  it('shows Omens with Ritual market tier styling', () => {
+    const filter = buildPoe2Preset({
+      mode: 'from-scratch',
+      phase: 'maps',
+      strictness: 'strict',
+      theme: 'rarity',
+    });
+    const valuables = matchPoe2StarterCandidate(filter, {
+      className: 'Omen',
+      baseType: 'Omen of Abyssal Echoes',
+    });
+    expect(valuables.match?.action).toBe('Show');
+    expect(filter.rules[valuables.match!.ruleIndex]?.styles).toEqual(
+      expect.arrayContaining([
+        { action: 'SetFontSize', values: [45] },
+        { action: 'PlayAlertSound', values: [6, 300] },
+        { action: 'MinimapIcon', values: [2, 'Yellow', 'Star'] },
+      ]),
+    );
+    const unpriced = matchPoe2StarterCandidate(filter, {
+      className: 'Omen',
+      baseType: 'Omen of Corruption',
+    });
+    expect(unpriced.match?.action).toBe('Show');
+    const styles = filter.rules[unpriced.match!.ruleIndex]?.styles ?? [];
+    expect(styles).toContainEqual({ action: 'SetFontSize', values: [32] });
+    for (const style of styles) {
+      expect(style.action).not.toBe('PlayAlertSound');
+      expect(style.action).not.toBe('MinimapIcon');
+      expect(style.action).not.toBe('PlayEffect');
+    }
+  });
+
   it('draws Gold with white text and border at 22px and an area 75 stack floor', () => {
     const filter = buildPoe2Preset({
       mode: 'from-scratch',
@@ -902,8 +944,20 @@ describe('PoE 2 preset rule composition', () => {
     const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = conditionValues(current.rules, 'BaseType');
     const standardCurrency = conditionValues(standard.rules, 'BaseType');
+    const lowShards = [
+      'Alchemy Shard',
+      'Alteration Shard',
+      'Artificer\'s Shard',
+      'Binding Shard',
+      'Chance Shard',
+      'Chaos Shard',
+      'Engineer\'s Shard',
+      'Regal Shard',
+      'Transmutation Shard',
+      'Scroll of Wisdom',
+    ];
     const currencyTiers = Object.keys(economy.tiers.currency).filter(
-      (name) => name !== 'Chance Shard' && name !== 'Scroll of Wisdom',
+      (name) => !lowShards.includes(name),
     );
     // Five Gold bands plus their Gold-only fallback precede the currency tiers.
     expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);

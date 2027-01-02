@@ -36,6 +36,11 @@ const poe2Overview = {
   items: [{ id: 'divine', name: 'Divine Orb' }],
   lines: [{ id: 'divine', primaryValue: 1 }],
 };
+const poe2Ritual = {
+  core: { primary: 'divine', rates: { divine: 1 } },
+  items: [{ id: 'omen-of-abyssal-echoes', name: 'Omen of Abyssal Echoes' }],
+  lines: [{ id: 'omen-of-abyssal-echoes', primaryValue: 2.99 }],
+};
 
 test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-economy-isolation-'));
@@ -51,7 +56,8 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
   const poe2Calls = [];
   const poe2Fetch = async (endpoint) => {
     poe2Calls.push(endpoint);
-    return endpoint === '/leagues' ? poe2Leagues : poe2Overview;
+    if (endpoint === '/leagues') return poe2Leagues;
+    return endpoint.includes('type=Ritual') ? poe2Ritual : poe2Overview;
   };
   try {
     const one = await refreshPoe1Economy({
@@ -76,8 +82,10 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
     assert.equal(poe1Snapshot.league.id, 'Keepers');
     assert.equal(poe2Snapshot.league.id, 'POE2-TEST');
     assert.deepEqual(Object.keys(poe1Snapshot.tiers), ['currency', 'fragment', 'divination', 'uniqueBase']);
-    assert.deepEqual(Object.keys(poe2Snapshot.tiers), ['currency']);
+    assert.deepEqual(Object.keys(poe2Snapshot.tiers), ['currency', 'ritual']);
     assert.match(poe2Calls[1], /type=Currency/);
+    assert.match(poe2Calls[2], /type=Ritual/);
+    assert.equal(poe2Snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
 
     await assert.rejects(refreshPoe2Economy({
       leagueId: poe2Leagues[0].id,

@@ -9,12 +9,22 @@ const fixture = {
   items: [{ id: 'divine', name: 'Divine Orb' }, { id: 'chaos', name: 'Chaos Orb' }],
   lines: [{ id: 'divine', primaryValue: 1 }, { id: 'chaos', primaryValue: 0.2 }],
 };
+const ritualFixture = {
+  core: { primary: 'divine', secondary: 'chaos', rates: { chaos: 10 } },
+  items: [{ id: 'omen-of-abyssal-echoes', name: 'Omen of Abyssal Echoes' }],
+  lines: [{ id: 'omen-of-abyssal-echoes', primaryValue: 2.99 }],
+};
 await mkdir('.cache', { recursive: true });
 const leagues = [{ id: 'Forbidden Rites', name: 'Forbidden Rites' }, { id: 'Runes of Aldur', name: 'Runes of Aldur' }];
 
 test('normalizes valuations in explicitly reported primary-currency units', () => {
   assert.equal(validateOverview(fixture).values.get('Chaos Orb'), 0.2);
-  assert.equal(buildSnapshot(leagues[0], fixture, '2026-01-01T00:00:00Z').tiers.currency['Chaos Orb'], 2);
+  const snapshot = buildSnapshot(
+    leagues[0], fixture, '2026-01-01T00:00:00Z', null, ritualFixture, ['Omen of Abyssal Echoes'],
+  );
+  assert.equal(snapshot.tiers.currency['Chaos Orb'], 2);
+  assert.equal(snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
+  assert.equal(snapshot.coverage.ritual, 'exchange/current/overview?type=Ritual');
 });
 
 test('rejects duplicate, invalid, partial, and mismatched source data', () => {
@@ -44,7 +54,8 @@ test('explicit override finds exact ID by membership, never registry order', asy
   const calls = [];
   const response = async (path) => {
     calls.push(path);
-    return path === '/leagues' ? leagues : fixture;
+    if (path === '/leagues') return leagues;
+    return path.includes('type=Ritual') ? ritualFixture : fixture;
   };
   const directory = await mkdtemp(join(process.cwd(), '.cache/poe2-economy-'));
   try {
@@ -53,6 +64,8 @@ test('explicit override finds exact ID by membership, never registry order', asy
     assert.equal(result.changed, true);
     assert.equal(result.snapshot.league.id, 'Forbidden Rites');
     assert.match(calls[1], /league=Forbidden%20Rites/);
+    assert.match(calls[2], /type=Ritual/);
+    assert.equal(result.snapshot.tiers.ritual['Omen of Abyssal Echoes'], 1);
     const original = await readFile(outputPath);
     const originalMtime = (await stat(outputPath)).mtimeMs;
     const repeat = await refresh({ leagueId: 'Forbidden Rites', outputPath, fetchJson: response, fetchedAt: '2026-01-02T00:00:00Z' });
@@ -76,7 +89,8 @@ test('automatically follows committed league config through a league transition'
   const calls = [];
   const fetchJson = async path => {
     calls.push(path);
-    return path === '/leagues' ? registry : fixture;
+    if (path === '/leagues') return registry;
+    return path.includes('type=Ritual') ? ritualFixture : fixture;
   };
   try {
     await configure('forbidden-rites');
@@ -206,7 +220,8 @@ test('reports prices and tier changes separately, without changing unchanged sna
         if (url.endsWith('/leagues')) return new Response(JSON.stringify(leagues), { status: 200, headers: { etag: '"league"' } });
         if (fail) return new Response(null, { status: 503 });
         if (cache) return new Response(null, { status: 304 });
-        return new Response(JSON.stringify(payload), { status: 200, headers: { etag: '"prices"' } });
+        const body = url.includes('type=Ritual') ? ritualFixture : payload;
+        return new Response(JSON.stringify(body), { status: 200, headers: { etag: '"prices"' } });
       },
     });
     const options = { leagueId: leagues[0].id, outputPath, fetchJson, report, fetchedAt };
@@ -219,7 +234,7 @@ test('reports prices and tier changes separately, without changing unchanged sna
   try {
     const initial = await run(fixture);
     assert.deepEqual(initial.league, leagues[0]);
-    assert.equal(initial.pricesRetrieved, 2);
+    assert.equal(initial.pricesRetrieved, 3);
     assert.equal(initial.changedPrices, null);
     assert.equal(initial.changedTiers, null);
     assert.equal(initial.snapshotDisposition, 'updated');

@@ -14,7 +14,7 @@ import {
 import type { Poe2Condition, Poe2Filter, Poe2Rule, Poe2StyleAction, Poe2Theme } from './types.ts';
 import type { RuleSection } from '../types.ts';
 import { DEFAULT_THEME, themeColors, type ThemeColorRole } from '../themes.ts';
-import { poe2BaseItemNames } from '../../data/poe2-items.ts';
+import { poe2BaseItem, poe2BaseItemNames } from '../../data/poe2-items.ts';
 
 const POE2_NAMES = new Set(poe2BaseItemNames());
 const ESSENCE_BASES = [...POE2_NAMES]
@@ -35,6 +35,9 @@ const LOW_SHARDS = [
   'Transmutation Shard',
 ].filter((name) => POE2_NAMES.has(name));
 const LOW_CURRENCY_BASES = [...LOW_SHARDS, 'Scroll of Wisdom'];
+const OMEN_BASES = [...POE2_NAMES]
+  .filter((name) => poe2BaseItem(name)?.itemClass === 'Omen')
+  .sort();
 const LEAGUE_BASES = [...POE2_NAMES]
   .filter((name) =>
     [
@@ -739,6 +742,25 @@ function currencyTierRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   return rules;
 }
 
+function omenRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
+  const ritual = (economy.tiers as { ritual?: Record<string, number> }).ritual ?? {};
+  return OMEN_BASES.map((name) => {
+    const tier = ritual[name];
+    const priority = tier === 1 ? 'currency-tier-1'
+      : tier === 2 ? 'currency-tier-2'
+        : 'currency-tier-3';
+    return presetRule(
+      {
+        action: 'Show',
+        conditions: [{ condition: 'BaseType', operator: '==', value: name }],
+        styles: stylesFor(priority, selection),
+      },
+      tier ? `Omen tier ${tier} - ${name}` : `Omen - ${name}`,
+      'currency',
+    );
+  });
+}
+
 function essenceRules(selection: Poe2PresetSelection): LabeledPoe2Rule[] {
   return ESSENCE_BASES.map((name) =>
     presetRule(
@@ -1342,6 +1364,7 @@ function buildLabeledPoe2Preset(
 
   rules.push(...goldRules());
   rules.push(...currencyTierRules(selection));
+  rules.push(...omenRules(selection));
   rules.push(...essenceRules(selection));
   rules.push(...lowCurrencyRules(selection));
   rules.push(...leagueRules(selection));

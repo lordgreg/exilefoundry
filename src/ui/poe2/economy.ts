@@ -2,6 +2,7 @@ import compiledEconomy from '../../generated/poe2/economy.json';
 
 export interface Poe2EconomyCoverage {
   currency?: string;
+  ritual?: string;
   primaryCurrency?: string;
 }
 
@@ -11,7 +12,10 @@ export interface Poe2EconomySnapshot {
   fetchedAt: string;
   source: string;
   coverage?: Poe2EconomyCoverage;
-  tiers: { currency: Record<string, number> };
+  tiers: {
+    currency: Record<string, number>;
+    ritual?: Record<string, number>;
+  };
 }
 
 export interface Poe2EconomyFreshness {
@@ -44,8 +48,9 @@ function validHttpSource(value: unknown): value is string {
 }
 
 /**
- * The PoE 2 economy artifact is currency-only. Missing or malformed values are
- * rejected instead of being interpreted as free or zero-valued items.
+ * The PoE 2 economy artifact covers currency and Ritual Omen valuations.
+ * Missing or malformed values are rejected instead of being interpreted as
+ * free or zero-valued items.
  */
 export function parsePoe2Economy(value: unknown): Poe2EconomySnapshot | null {
   if (!isRecord(value) || value.schemaVersion !== 1) return null;
@@ -57,7 +62,8 @@ export function parsePoe2Economy(value: unknown): Poe2EconomySnapshot | null {
     !Number.isFinite(Date.parse(value.fetchedAt)) ||
     !validHttpSource(value.source) ||
     !isRecord(value.tiers) ||
-    !isRecord(value.tiers.currency)
+    !isRecord(value.tiers.currency) ||
+    (value.tiers.ritual !== undefined && !isRecord(value.tiers.ritual))
   ) {
     return null;
   }
@@ -68,6 +74,8 @@ export function parsePoe2Economy(value: unknown): Poe2EconomySnapshot | null {
       !isRecord(value.coverage) ||
       (value.coverage.currency !== undefined &&
         !isNonEmptyString(value.coverage.currency)) ||
+      (value.coverage.ritual !== undefined &&
+        !isNonEmptyString(value.coverage.ritual)) ||
       (value.coverage.primaryCurrency !== undefined &&
         !isNonEmptyString(value.coverage.primaryCurrency))
     ) {
@@ -77,25 +85,34 @@ export function parsePoe2Economy(value: unknown): Poe2EconomySnapshot | null {
       ...(value.coverage.currency !== undefined
         ? { currency: value.coverage.currency }
         : {}),
+      ...(value.coverage.ritual !== undefined
+        ? { ritual: value.coverage.ritual }
+        : {}),
       ...(value.coverage.primaryCurrency !== undefined
         ? { primaryCurrency: value.coverage.primaryCurrency }
         : {}),
     };
   }
 
-  const currency: Record<string, number> = {};
-  for (const [name, tier] of Object.entries(value.tiers.currency)) {
-    if (
-      !isNonEmptyString(name) ||
-      typeof tier !== 'number' ||
-      !Number.isFinite(tier) ||
-      tier < 0
-    ) {
-      return null;
+  const parseTiers = (source: Record<string, unknown>) => {
+    const tiers: Record<string, number> = {};
+    for (const [name, tier] of Object.entries(source)) {
+      if (
+        !isNonEmptyString(name) ||
+        typeof tier !== 'number' ||
+        !Number.isFinite(tier) ||
+        tier < 0
+      ) {
+        return null;
+      }
+      tiers[name] = tier;
     }
-    currency[name] = tier;
-  }
-  if (Object.keys(currency).length === 0) return null;
+    return tiers;
+  };
+  const currency = parseTiers(value.tiers.currency);
+  if (!currency || Object.keys(currency).length === 0) return null;
+  const ritual = value.tiers.ritual !== undefined ? parseTiers(value.tiers.ritual) : undefined;
+  if (ritual === null) return null;
 
   return {
     schemaVersion: 1,
@@ -103,7 +120,10 @@ export function parsePoe2Economy(value: unknown): Poe2EconomySnapshot | null {
     fetchedAt: value.fetchedAt,
     source: value.source,
     ...(coverage ? { coverage } : {}),
-    tiers: { currency },
+    tiers: {
+      currency,
+      ...(ritual !== undefined ? { ritual } : {}),
+    },
   };
 }
 
@@ -133,7 +153,7 @@ export function poe2EconomyFreshness(
     ageLabel: relative,
     stale,
     league: snapshot.league.name,
-    notice: `${stale ? 'Stale snapshot. ' : ''}Currency tiers from poe.ninja for ${snapshot.league.name} (snapshot captured ${date}, ${relative}).${coverage} Currency only; fragments, divination cards and uniques are not covered.`,
+    notice: `${stale ? 'Stale snapshot. ' : ''}Currency and Ritual Omen tiers from poe.ninja for ${snapshot.league.name} (snapshot captured ${date}, ${relative}).${coverage} Currency and Omens only; fragments, divination cards and uniques are not covered.`,
   };
 }
 

@@ -13,15 +13,25 @@ const snapshot: Poe2EconomySnapshot = {
   league: { id: 'Forbidden Rites', name: 'Forbidden Rites' },
   fetchedAt,
   source: 'https://poe.ninja/poe2/economy',
-  coverage: { currency: 'exchange/current/overview', primaryCurrency: 'divine' },
-  tiers: { currency: { 'Divine Orb': 1, 'Exalted Orb': 3 } },
+  coverage: {
+    currency: 'exchange/current/overview',
+    ritual: 'exchange/current/overview?type=Ritual',
+    primaryCurrency: 'divine',
+  },
+  tiers: {
+    currency: { 'Divine Orb': 1, 'Exalted Orb': 3 },
+    ritual: { 'Omen of Abyssal Echoes': 1 },
+  },
 };
 
 describe('PoE 2 economy artifact', () => {
-  it('parses the committed currency-only snapshot', () => {
+  it('parses the committed currency and Ritual Omen snapshot', () => {
     // The league rotates; the artifact must stay parseable across a rotation.
     expect(POE2_ECONOMY?.league.name.length).toBeGreaterThan(0);
     expect(Object.keys(POE2_ECONOMY?.tiers.currency ?? {})).toContain('Divine Orb');
+    expect(Object.keys(POE2_ECONOMY?.tiers.ritual ?? {})).toContain(
+      'Omen of Abyssal Echoes',
+    );
     expect(parsePoe2Economy(snapshot)).toEqual(snapshot);
   });
 
@@ -44,6 +54,12 @@ describe('PoE 2 economy artifact', () => {
     expect(parsePoe2Economy({ ...snapshot, fetchedAt: 'not-a-date' })).toBeNull();
     expect(parsePoe2Economy({ ...snapshot, source: 'not a url' })).toBeNull();
     expect(parsePoe2Economy({ ...snapshot, league: { id: '', name: 'x' } })).toBeNull();
+    expect(
+      parsePoe2Economy({
+        ...snapshot,
+        tiers: { ...snapshot.tiers, ritual: { 'Omen of Abyssal Echoes': Number.NaN } },
+      }),
+    ).toBeNull();
   });
 
   it('reports the league and age, and marks a two-day-old snapshot as stale', () => {
@@ -51,8 +67,8 @@ describe('PoE 2 economy artifact', () => {
     const fresh = poe2EconomyFreshness(snapshot, fetched + 60 * 60 * 1000);
     expect(fresh).toMatchObject({ stale: false, league: 'Forbidden Rites' });
     expect(fresh.ageLabel).toBe('1 hour ago');
-    expect(fresh.notice).toContain('Currency tiers from poe.ninja');
-    expect(fresh.notice).toContain('Currency only');
+    expect(fresh.notice).toContain('Currency and Ritual Omen tiers from poe.ninja');
+    expect(fresh.notice).toContain('Currency and Omens only');
 
     const stale = poe2EconomyFreshness(
       snapshot,
