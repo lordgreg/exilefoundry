@@ -214,5 +214,5 @@ jobs:
             if [[ "$PR_URL" =~ ^https://github\.com/lordgreg/exilefoundry/pull/[0-9]+$ ]]; then
               printf '\n[View automation PR](%s)\n' "$PR_URL"
             fi
-            echo 'No automatic merge; PR CI and owner review remain separate.'
+            echo 'Pure economy snapshot PRs auto-merge after Required validation; other data and code changes remain manual review PRs.'
           } >> "$GITHUB_STEP_SUMMARY"

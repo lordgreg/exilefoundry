@@ -126,6 +126,7 @@ The README shows two GitHub Actions badges at the top:
 
 - **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request; its `Core validation` job runs the suite and `Required validation` is the required check.
 - **Release** (`.github/workflows/release.yml`) — the tag-triggered production signal. A `v*` tag validates the version and `master` ancestry, runs the reusable `.github/workflows/deploy.yml`, and publishes to GitHub Pages. The badge tracks release runs, not a `master` push.
+- **Weekly release** (`.github/workflows/weekly-release.yml`) — every Monday at 06:17 UTC, when `develop` differs from the latest released tag on `master`, it creates and merges a release PR with a generated `CHANGELOG` section, promotes `develop` to `master`, and pushes the next `v*` tag using the ExileFoundry App token. Breaking-change commits require a manual release.
 
 Both are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
 

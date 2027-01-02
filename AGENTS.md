@@ -137,6 +137,8 @@ feature/* ──green PR──▶ develop ──auto──▶ dev.exilefoundry.a
 | `release.yml` | `v*` tag push | Verifies tag version, `package.json`, `CHANGELOG.md` section and `master` ancestry, calls `deploy.yml`, then creates the GitHub Release from the changelog and announces it in the community Discord when `DISCORD_ANNOUNCEMENTS_WEBHOOK` is set. |
 | `import-official-assets.yml` | called by `deploy`, manual | Clones the pinned GGG tree exports, validates them into `.cache/official-assets`, and uploads them for the deploy build. |
 | `refresh-economy.yml` | 04:23 UTC daily, manual | Central upstream synchronization: checks RePoE, GGG exports, PoB and both economy sources; proposes one rolling PR against `develop` with source-specific commits. |
+| `auto-merge-economy.yml` | `CI` workflow completion | Merges a rolling automation PR after a successful `CI` run only when every changed path is an economy snapshot (plus compiled PoE 1 presets). Other data and code PRs remain manual review. |
+| `weekly-release.yml` | Mondays 06:17 UTC, manual | Releases `develop` when it differs from the latest tag: bumps minor for `feat` commits or patch otherwise, writes a generated `CHANGELOG` section, merges the release PR, promotes `develop` to `master`, and pushes the `v*` tag with the ExileFoundry App token so `release.yml` deploys production. Breaking-change commits require a manual release. |
 | `refresh-feedback.yml` | 05:37 UTC daily, manual | Creates the missing per-build posts in the Discord `#build-feedback` forum, re-reads their 👍/👎 reactions and updates `automation/refresh-feedback`. |
 | `check-quest-rewards.yml` | Mondays 05:17 UTC, manual | Compares wiki quest-reward data with the committed baseline and opens or comments on a review issue when it moved. |
 
@@ -146,11 +148,7 @@ compatibility cannot be established. Run outcomes and market freshness appear
 in the native Actions summary, including no-change/failed runs. See
 [upstream synchronization](docs/upstream-synchronization.md).
 
-Refresh workflows keep the last known good data on failure, never auto-merge,
-and use a repository-scoped GitHub App token for publication when configured.
-The legacy token fallback explicitly dispatches `ci.yml`; App publication
-triggers normal PR CI. Scheduled workflows only start once their definitions are on
-the default branch.
+Refresh workflows keep the last known good data on failure and use a repository-scoped GitHub App token for publication when configured. Pure economy snapshot PRs merge automatically after `Required validation`; other upstream data changes remain manual-review PRs. Weekly releases require the App token so the pushed `v*` tag triggers `release.yml`. The legacy token fallback explicitly dispatches `ci.yml`; App publication triggers normal PR CI. Scheduled workflows only start once their definitions are on the default branch.
 
 ## What this is
 
