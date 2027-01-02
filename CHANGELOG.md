@@ -2,6 +2,16 @@
 
 All notable changes to ExileFoundry. The same data powers the in-site changelog.
 
+## 1.11.0 — 2027-01-02
+
+Strict maps, poe.ninja market tiers and saved filter sync
+
+- **Strict maps and economy-aware drop styling.** PoE 2 Maps filters now show T9+ waystones at Strict and T15+ at Uber for every rarity, while Strict Maps quiets Uncut Skill Gems below level 18. Both games show Orb of Transmutation, Orb of Augmentation and Regal Orb quietly at Strict and hide them at Uber; Elder's Exalted Orb and Tainted Chaos Orb always show in PoE 1. Gold uses a white 22px label and border with a transparent background, and requires 1000+ stacks from area/monster level 75 onward.
+- **PoE 2 market tiers from poe.ninja.** The daily economy refresh now fetches Currency, Ritual, Abyss, Breach, Delirium and Expedition exchange data. Generated filters style Omens and Sagas, Abyss Gazes, Breach catalysts and Breachstones, Delirium liquids and Expedition flux and Logbook by market tier, using 45px, 38px and 32px emphasis levels with sounds, icons and beams reserved for valuable tiers.
+- **Drop size hierarchy is clearer.** Ordinary gear, gems, rares, uniques and maps use a 32px base, with 38px intermediate styling and 45px top-tier labels for high-value currency, cards, fragments and Tier 16 maps; signature currency gains distinct accents and beams.
+- **Saved filter state and folder sync.** Saved filters keep their exact filename and restore the same file after a reload, refresh existing folder files from their own stored snapshots without recreating deleted files, distinguish unsaved, missing and draft states in the persistent footer, and ask before deleting the active saved filter.
+- **PoE 2 guide and clipboard fixes.** The Spirit Walker build filter now shows every sceptre, and unidentified rare armour paste blocks parse with zero-default defence values so pure Energy Shield rules match correctly.
+
 ## 1.10.0 — 2026-12-22
 
 Read-only PoB character sheet and tier list eligibility
