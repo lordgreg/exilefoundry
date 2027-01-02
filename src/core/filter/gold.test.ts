@@ -32,7 +32,7 @@ function expectedGold(areaLevel: number, stackSize: number): boolean {
     areaLevel <= 10 ? 1 :
       areaLevel <= 30 ? 11 :
         areaLevel <= 60 ? 21 :
-          areaLevel <= 75 ? 51 : 1000;
+          areaLevel <= 74 ? 51 : 1000;
   return stackSize >= threshold;
 }
 
@@ -56,8 +56,9 @@ describe('PoE1 gold area thresholds', () => {
       expect(fallbackIndex).toBeGreaterThanOrEqual(0);
       expect(fallbackIndex).toBeLessThan(genericCurrencyIndex);
       expect(text).toContain('AreaLevel >= 61');
+      expect(text).toContain('AreaLevel <= 74');
       expect(text).toContain('StackSize >= 51');
-      expect(text).toContain('AreaLevel >= 76');
+      expect(text).toContain('AreaLevel >= 75');
       expect(text).toContain('StackSize >= 1000');
       const goldShow = goldRules.find(
         (rule, index) => index === 0 && rule.action === 'Show',
@@ -74,7 +75,7 @@ describe('PoE1 gold area thresholds', () => {
         [1, 1], [10, 1], [10, 10], [11, 10], [11, 11],
         [30, 11], [31, 11], [31, 20], [31, 21],
         [60, 21], [61, 21], [61, 50], [61, 51],
-        [75, 51], [75, 999], [76, 51], [76, 999], [76, 1000],
+        [74, 51], [74, 999], [75, 51], [75, 999], [75, 1000],
       ] as const;
       for (const [areaLevel, stackSize] of cases) {
         expect(

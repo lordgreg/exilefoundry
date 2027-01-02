@@ -90,7 +90,7 @@ The comparator fixtures test `<=`, `==`, and `>=`; do not claim coverage for
 ### Gold area/stack probe (unverified development probe, #234/#259)
 
 `gold-area-stack-size.filter` covers the proposed Gold thresholds: areas 1-10
-any stack; 11-30 `StackSize >= 11`; 31-60 `>= 21`; 61-75 `>= 51`; 76+
+any stack; 11-30 `StackSize >= 11`; 31-60 `>= 21`; 61-74 `>= 51`; 75+
 `>= 1000`. Each band has a distinct border colour. The Gold-only `Hide` precedes
 the magenta catch-all, so below-threshold Gold should stay hidden and a
 non-Gold item should reach magenta.
@@ -106,9 +106,10 @@ non-Gold item should reach magenta.
 | 60 | 21 | band 3 cyan |
 | 61 | 50 | hidden: below the band 4 threshold |
 | 61 | 51 | band 4 orange-red |
-| 75 | 51 | band 4 orange-red |
-| 76 | 999 | hidden: below the band 5 threshold |
-| 76 | 1000 | band 5 purple |
+| 74 | 51 | band 4 orange-red |
+| 75 | 51 | hidden: below the band 5 threshold |
+| 75 | 999 | hidden: below the band 5 threshold |
+| 75 | 1000 | band 5 purple |
 | any | any non-Gold (for example Divine Orb) | magenta catch-all |
 
 Evidence status: `BaseType == "Gold"` has a recorded target-client match

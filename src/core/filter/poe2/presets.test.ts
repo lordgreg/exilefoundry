@@ -855,7 +855,7 @@ describe('PoE 2 preset rule composition', () => {
     );
   });
 
-  it('draws Gold with white text and border at 22px and an area 76 stack floor', () => {
+  it('draws Gold with white text and border at 22px and an area 75 stack floor', () => {
     const filter = buildPoe2Preset({
       mode: 'from-scratch',
       phase: 'maps',
@@ -885,11 +885,11 @@ describe('PoE 2 preset rule composition', () => {
         areaLevel,
         stackSize,
       }).match?.action;
-    expect(shownAt(75, 50)).toBe('Hide');
-    expect(shownAt(75, 51)).toBe('Show');
-    expect(shownAt(75, 999)).toBe('Show');
-    expect(shownAt(76, 999)).toBe('Hide');
-    expect(shownAt(76, 1000)).toBe('Show');
+    expect(shownAt(74, 50)).toBe('Hide');
+    expect(shownAt(74, 51)).toBe('Show');
+    expect(shownAt(74, 999)).toBe('Show');
+    expect(shownAt(75, 999)).toBe('Hide');
+    expect(shownAt(75, 1000)).toBe('Show');
   });
 
   it('uses the selected league economy order and applies the selected theme', () => {

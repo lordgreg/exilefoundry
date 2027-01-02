@@ -302,8 +302,8 @@ export function currencyRules(
     { areaLevel: { min: 1, max: 10 } },
     { areaLevel: { min: 11, max: 30 }, minStack: 11 },
     { areaLevel: { min: 31, max: 60 }, minStack: 21 },
-    { areaLevel: { min: 61, max: 75 }, minStack: 51 },
-    { areaLevel: { min: 76 }, minStack: 1000 },
+    { areaLevel: { min: 61, max: 74 }, minStack: 51 },
+    { areaLevel: { min: 75 }, minStack: 1000 },
   ];
   for (const { areaLevel, minStack } of goldTiers) {
     rules.push({
