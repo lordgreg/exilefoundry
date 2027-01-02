@@ -597,8 +597,7 @@ const GOLD_BANDS: readonly {
   { areaLevel: { min: 11, max: 30 }, minStack: 11 },
   { areaLevel: { min: 31, max: 60 }, minStack: 21 },
   { areaLevel: { min: 61, max: 75 }, minStack: 51 },
-  { areaLevel: { min: 76, max: 81 }, minStack: 251 },
-  { areaLevel: { min: 82 }, minStack: 1000 },
+  { areaLevel: { min: 76 }, minStack: 1000 },
 ];
 
 const ARMOUR_CLASSES = ['Helmets', 'Body Armours', 'Gloves', 'Boots'] as const;

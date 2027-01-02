@@ -870,7 +870,7 @@ describe('PoE 2 preset rule composition', () => {
             condition.condition === 'BaseType' && condition.value === 'Gold',
         ),
     );
-    expect(goldShows).toHaveLength(6);
+    expect(goldShows).toHaveLength(5);
     for (const rule of goldShows) {
       expect(rule.styles).toEqual([
         { action: 'SetBorderColor', values: [255, 255, 255, 255] },
@@ -885,10 +885,9 @@ describe('PoE 2 preset rule composition', () => {
       }).match?.action;
     expect(shownAt(75, 50)).toBe('Hide');
     expect(shownAt(75, 51)).toBe('Show');
-    expect(shownAt(81, 250)).toBe('Hide');
-    expect(shownAt(81, 251)).toBe('Show');
-    expect(shownAt(82, 999)).toBe('Hide');
-    expect(shownAt(82, 1000)).toBe('Show');
+    expect(shownAt(75, 999)).toBe('Show');
+    expect(shownAt(76, 999)).toBe('Hide');
+    expect(shownAt(76, 1000)).toBe('Show');
   });
 
   it('uses the selected league economy order and applies the selected theme', () => {
@@ -904,9 +903,9 @@ describe('PoE 2 preset rule composition', () => {
     const currencyTiers = Object.keys(economy.tiers.currency).filter(
       (name) => name !== 'Chance Shard' && name !== 'Scroll of Wisdom',
     );
-    // Six Gold bands plus their Gold-only fallback precede the currency tiers.
-    expect(currentCurrency.slice(0, 7).every((name) => name === 'Gold')).toBe(true);
-    const afterGold = currentCurrency.slice(7);
+    // Five Gold bands plus their Gold-only fallback precede the currency tiers.
+    expect(currentCurrency.slice(0, 6).every((name) => name === 'Gold')).toBe(true);
+    const afterGold = currentCurrency.slice(6);
     expect(afterGold).toEqual(
       expect.arrayContaining(['Chance Shard', 'Scroll of Wisdom']),
     );
