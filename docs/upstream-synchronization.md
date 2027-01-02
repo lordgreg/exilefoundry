@@ -48,10 +48,11 @@ Higher-risk data, source pins, imports, scripts and guides remain manual.
 A separate `weekly-release.yml` workflow runs Mondays at 06:17 UTC. When
 `develop` differs from the latest released tag on `master`, it creates a
 `chore(release): <version>` PR (minor bump for `feat` commits, patch otherwise),
-waits for `Required validation`, merges it into `develop`, opens and merges a
-promotion PR to `master`, and pushes the `v*` tag with the ExileFoundry GitHub
-App token so `release.yml` deploys production. Breaking-change commits fail
-the automation and require a manual release.
+waits for `Required validation`, merges it into `develop`, checks whether
+`master` includes `develop` and merges a promotion PR to `master` if not,
+verifies the ancestry again, then pushes the `v*` tag with the ExileFoundry
+GitHub App token so `release.yml` deploys production. Breaking-change commits
+fail the automation and require a manual release.
 
 No changes means no new PR or commit. An already pending proposal is retained
 and revalidated. The PR table shows detected versions, actual changes, review
